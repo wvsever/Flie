@@ -170,6 +170,57 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     });
   }
 
+  it.each<[SiteRegion, string, string, readonly string[]]>([
+    [
+      'flanders',
+      'flemish-asbestos',
+      'Removing asbestos (Flanders)',
+      [
+        'Wear a P3 dust mask',
+        'No minors may be present',
+        'such as unscrewing',
+        '(art. 6.4.0.1, § 5)',
+      ],
+    ],
+    [
+      'flanders',
+      'flemish-discharge',
+      'Discharging pumped groundwater (Flanders)',
+      ['a pH from 6.5 to 9', 'at most 60 mg/l', 'a pH from 6 to 9.5', 'more than 10 m³ an hour'],
+    ],
+    [
+      'brussels',
+      'brussels-hours',
+      'Working hours of a site (Brussels)',
+      [
+        'between 7:00 and 19:00',
+        'between 7:00 and 16:00',
+        'at least ten working days',
+        '(art. 4, § 1)',
+      ],
+    ],
+    [
+      'brussels',
+      'brussels-dewatering',
+      'Lowering groundwater (Brussels)',
+      [
+        'before the declaration or permit',
+        'There is no minimum volume',
+        'written consent',
+        '(art. 3)',
+      ],
+    ],
+  ])('shows in %s the rule %s', async (region, rule, title, parts) => {
+    render(region);
+    http.expectOne(URL).flush({ rules: [rule] });
+    await settle(fixture);
+    expect(headings()).toEqual([title]);
+    expect(root().querySelector('h2')?.id).toBe(`site-${rule}-heading`);
+    for (const part of [...parts, 'What the office arranges', 'Not validated by a specialist'])
+      expect(root().textContent).toContain(part);
+    expect(root().querySelector('input, button, form, select')).toBeNull();
+  });
+
   it('shows the asbestos rules without a region, and nothing on a site abroad', async () => {
     render(null);
     http.expectOne(URL).flush({ rules: ['asbestos'] });

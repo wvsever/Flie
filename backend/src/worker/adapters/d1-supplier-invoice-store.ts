@@ -1,4 +1,4 @@
-import type { SupplierInvoiceStore } from '../../application/supplier-invoices';
+import type { ReceivedFrom, SupplierInvoiceStore } from '../../application/supplier-invoices';
 import type { SupplierInvoice, SupplierInvoiceKind } from '../../domain/supplier-invoices';
 
 interface Row {
@@ -69,7 +69,10 @@ export class D1SupplierInvoiceStore implements SupplierInvoiceStore {
       .bind(this.newId(), actorId, action, id, at);
   }
 
-  async add(value: SupplierInvoice): Promise<'added' | 'duplicate' | 'already-recorded'> {
+  async add(
+    value: SupplierInvoice,
+    received: ReceivedFrom | null,
+  ): Promise<'added' | 'duplicate' | 'already-recorded'> {
     try {
       await this.db.batch([
         this.db
@@ -93,6 +96,18 @@ export class D1SupplierInvoiceStore implements SupplierInvoiceStore {
             value.recordedAt,
           ),
         this.audit('supplier-invoice.recorded', value.id, value.recordedBy, value.recordedAt),
+        // The provider's document it came from is not offered again (ADR 0185).
+        ...(received === null
+          ? []
+          : [
+              this.db
+                .prepare(
+                  `INSERT INTO e_invoice_receipts (provider, reference, invoice_id, handled_at)
+                   VALUES (?1, ?2, ?3, ?4)
+                   ON CONFLICT DO UPDATE SET invoice_id = ?3, handled_at = ?4`,
+                )
+                .bind(received.provider, received.reference, value.id, value.recordedAt),
+            ]),
       ]);
       return 'added';
     } catch (error: unknown) {
@@ -121,18 +136,23 @@ export class D1SupplierInvoiceStore implements SupplierInvoiceStore {
 
   async remove(id: string, actorId: string, at: string): Promise<boolean> {
     // The audit event is written first, while the row still says what it was.
-    // Its order and what settled it go first: a cascade would count in the number of rows deleted.
-    const [, , , , result] = await this.db.batch([
+    // Its order and what settled it go first: a cascade would count in the number of rows
+    // deleted, as the link of an amount held back from it does (ADR 0172).
+    const [, , , , , , , result] = await this.db.batch([
       this.audit('supplier-invoice.removed', id, actorId, at),
       this.db.prepare('DELETE FROM supplier_invoice_order_lines WHERE invoice_id = ?').bind(id),
+      this.db.prepare('DELETE FROM supplier_invoice_more_lines WHERE invoice_id = ?').bind(id),
       this.db.prepare('DELETE FROM supplier_invoice_orders WHERE invoice_id = ?').bind(id),
       this.db
         .prepare(
           'DELETE FROM supplier_invoice_settlements WHERE invoice_id = ?1 OR credit_note_id = ?1',
         )
         .bind(id),
+      this.db.prepare('DELETE FROM supplier_payment_file_lines WHERE invoice_id = ?').bind(id),
+      // The provider's document it came from is offered again (ADR 0185).
+      this.db.prepare('DELETE FROM e_invoice_receipts WHERE invoice_id = ?').bind(id),
       this.db.prepare('DELETE FROM supplier_invoices WHERE id = ?').bind(id),
     ]);
-    return (result?.meta.changes ?? 0) === 1;
+    return (result?.meta.changes ?? 0) >= 1;
   }
 }

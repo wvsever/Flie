@@ -826,14 +826,20 @@ jobs:
   continue-bulk:
     name: Continue bulk publication while reviews wait
     # One run admits one batch. Without a follow-up the remaining accepted reviews waited for the next submission or
-    # the schedule, which GitHub can delay for hours. A bulk run continues only after it made progress. A publication
-    # run checks the target too, because it can replace a pending bulk run in the publication concurrency group.
+    # the schedule, which GitHub can delay for hours. A successful bulk run that reports more work continues directly.
+    # A failed main run (such as main advancing during checks) must not end the chain, but its bulk_more cannot be
+    # trusted, so it checks the durable target instead. Publication runs, including request-branch pushes, check the
+    # target too, because they can replace a pending bulk run in the publication concurrency group. The wake script
+    # coalesces active runs, applies a cooldown and backs off after repeated bulk failures.
     needs: publish
     if: >-
-      always() && !cancelled() && needs.publish.result == 'success' &&
-      github.ref == 'refs/heads/main' && vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED != 'false' &&
-      (needs.publish.outputs.bulk_more == '1' ||
-       (github.event_name == 'workflow_dispatch' && inputs.mode == 'publication'))
+      always() && !cancelled() &&
+      (needs.publish.result == 'success' || needs.publish.result == 'failure') &&
+      vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED != 'false' &&
+      (github.event_name == 'push' ||
+       (github.ref == 'refs/heads/main' &&
+        (needs.publish.result == 'failure' || needs.publish.outputs.bulk_more == '1' ||
+         (github.event_name == 'workflow_dispatch' && inputs.mode == 'publication'))))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     continue-on-error: true # accepted results are durable; schedule remains the fallback
@@ -852,7 +858,7 @@ jobs:
           sparse-checkout: scripts
       - name: Check durable bulk review target
         id: bulk_hint
-        if: needs.publish.outputs.bulk_more != '1'
+        if: needs.publish.result != 'success' || needs.publish.outputs.bulk_more != '1'
         continue-on-error: true
         timeout-minutes: 2
         env:
@@ -861,9 +867,12 @@ jobs:
           FLIE_FACTORY_BULK_MAX_AGE_SECONDS: ${{ vars.FLIE_FACTORY_BULK_MAX_AGE_SECONDS }}
         run: python3 scripts/legal-factory-bulk-wake.py hint
       - name: Dispatch the next bulk publication
-        if: needs.publish.outputs.bulk_more == '1' || (steps.bulk_hint.outcome == 'success' && steps.bulk_hint.outputs.ready == '1')
+        if: >-
+          (needs.publish.result == 'success' && needs.publish.outputs.bulk_more == '1') ||
+          (steps.bulk_hint.outcome == 'success' && steps.bulk_hint.outputs.ready == '1')
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          BULK_CURRENT_FAILED: ${{ needs.publish.result == 'failure' && github.event_name == 'workflow_dispatch' && inputs.mode == 'bulk' }}
         run: python3 scripts/legal-factory-bulk-wake.py dispatch
 
   recover-publication-prs:

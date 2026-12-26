@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-887db032f762ac13d31cbf21",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+  "startedAt": "2026-12-24T15:10:19Z",
+  "completedAt": "2026-12-24T15:14:37Z",
+  "assigned": [
+    "lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e",
+    "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d",
+    "lk-63a7db1e-f6e3-462a-96eb-43baf5e67963",
+    "lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff",
+    "lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e",
+      "inputSha256": "fbd7ff4acf08ad988a3db111fe31990a9b647dbcb76e8c7f8d4a423e35bb2cea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 5.1 (a) adds that the 5-year period after a (re)design also covers the (re)design of part of the public domain (for example a new pavement) or of domain that will be added to the public domain; the condition states only '(re)design of the public domain', although exception 6 (art. 5.3, point 3) relies on the domain-to-be-added case.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to condition 2 (a) that it includes the (re)design of part of the public domain or of domain that will be added to the public domain (art. 5.1 a, second sentence).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ea9edbadbadbd84d0be1c26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2f6ba40463dfd35af265d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1674e4b145961627904ea04d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1a42bba8555b215941cff1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b3ff26a99451306139a728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de75be82bbcf7048db669568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d5f3879af7dfd1d60e2cb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4b24f13cfd99b433ab47082",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c2e7b89bbd9259900032dbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or consolidated version of the Ghent NINF regulation after the 25 January 2021 text: not archived, so force on the review date is unverified (stated in the record's limitations)."
+      ],
+      "attestation": {
+        "propositionSha256": "fbd7ff4acf08ad988a3db111fe31990a9b647dbcb76e8c7f8d4a423e35bb2cea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The regulation binds utility companies, other clients and their contractors carrying out utility and infrastructure works on Ghent public domain, which includes Belgian construction contractors executing such works.",
+        "blind": true
+      },
+      "notes": "Checked against the archived NINF PDF (art. 4, 5.1-5.4, 50, 53, 54, 68, 69): durations, start rule, the art. 13.3 proviso for upgraded surfaces, exceptions 5.3.1 a-d, 5.3.2, the Ghent college derogation and 5.3.3 match the text; DEPENDS_ON target lk-8b58749c digest re-computed on origin/main. No other active record states art. 5. Only the Ghent 2021 version is archived; later amendments unknown, as the record says.",
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090"
+      }
+    },
+    {
+      "propositionId": "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d",
+      "inputSha256": "39fcd9f8a2a2f2e8c46cac7ed0c5c09c4d27f97d7d23c11d6ad2c85e293d08bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a5946ba62e3cd1bf8af7a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb44514aee0ce259a03137e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e86c0e097e2b8cdcac8be20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or consolidated version of the Ghent NINF regulation after the 25 January 2021 text: not archived (stated in the record's limitations)."
+      ],
+      "attestation": {
+        "propositionSha256": "39fcd9f8a2a2f2e8c46cac7ed0c5c09c4d27f97d7d23c11d6ad2c85e293d08bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The regulation binds utility companies, other clients and their contractors carrying out utility and infrastructure works on Ghent public domain, which includes Belgian construction contractors executing such works.",
+        "blind": true
+      },
+      "notes": "Checked against the archived NINF PDF (art. 38 with its Ghent interpretative note, art. 58, 59, 69, and the same parking sentence in the chapter I introduction): every condition and term matches the text; working days per art. 59. No other active record states art. 38. Later amendments of the regulation are unknown, as the record says."
+    },
+    {
+      "propositionId": "lk-63a7db1e-f6e3-462a-96eb-43baf5e67963",
+      "inputSha256": "2775f37cbf59e6a5e3503e1bc66df9495c9b4b4bd4d071bf26700840a085cecb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7958dccc94889f3bb6142e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10683a9cccc0438d9f27f8ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f266f555cdf152b9d260ab3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb7062e9e764f9c68aa0ce1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cfce0f63a3b626e66afea44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bec84aa95e0e1d7c3f6f32d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to CoDT art. R.IV.1-1 after the Justel update of 12 October 2026: not archived (stated in the record's limitations).",
+        "German-speaking Community decree of 29 August 2025 modifying R.IV.1-1: not archived, outside the Walloon text recorded."
+      ],
+      "attestation": {
+        "propositionSha256": "2775f37cbf59e6a5e3503e1bc66df9495c9b4b4bd4d071bf26700840a085cecb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The nomenclature of CoDT art. R.IV.1-1 decides which construction acts and works in Wallonia are exempt from a planning permit, of limited impact or need no architect, so it applies to Belgian construction companies working in Wallonia.",
+        "blind": true
+      },
+      "notes": "Definition 1° checked in the French Gazette text (p. 45481), the Dutch translation and the Justel consolidation updated to 12-10-2026 (single amendment note ARW 2025-04-10/08; fiche lists only the German-speaking Community decree of 29-08-2025 as a later act modifying R.IV.1-1). Art. 7 in-force date checked. No duplicate among active records."
+    },
+    {
+      "propositionId": "lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff",
+      "inputSha256": "32a9ee21177974f06eb3f74cc8ea23f542061b4efe9852940fce4a04543eb0c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b0a102d692cf54184863bc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff2c376e8a080c62277ca7c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2e06d7753d513165101bb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7239f1abcd0bd6ab4f3e6465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b00f5507d8df4d335200e61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb7062e9e764f9c68aa0ce1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cfce0f63a3b626e66afea44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bec84aa95e0e1d7c3f6f32d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flood-hazard map adopted under art. D.53-2 of book II of the Environment Code, and that article itself: not archived; the record does not rely on its content.",
+        "Amendments to CoDT art. R.IV.1-1 after the Justel update of 12 October 2026: not archived (stated in the record's limitations)."
+      ],
+      "attestation": {
+        "propositionSha256": "32a9ee21177974f06eb3f74cc8ea23f542061b4efe9852940fce4a04543eb0c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The nomenclature of CoDT art. R.IV.1-1 decides which construction acts and works in Wallonia are exempt from a planning permit, of limited impact or need no architect, so it applies to Belgian construction companies working in Wallonia.",
+        "blind": true
+      },
+      "notes": "Definitions 15° and 16° checked in the Gazette, Justel and Wallex texts; art. 7 (1 May 2025, U1/V1/V2 from 1 July 2025) checked. I extracted the Wallex table and found 57 row occurrences of the flood-zone situation condition under headings B, C, E, F, G, H, I, J, L, M, N, O, P, T, U, V, X and Y (none under A, D, K, Q, R, S, W, Z), matching the record's heading list and its 55-60 count. DEPENDS_ON target lk-dec778f0 digest re-computed on origin/main. No duplicate among active records.",
+      "dependencyDigests": {
+        "lk-dec778f0-b293-434c-b543-173c452ff437": "ea558585360c4ebb96eb1ff20f7993152ffacf589604a8988a440b613db3350b"
+      }
+    },
+    {
+      "propositionId": "lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40",
+      "inputSha256": "c034253877c53c8d2736d10d45d2d33c720577612bc7bf9ab20b3efddd0854ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or consolidated version of the Ghent NINF regulation after the 25 January 2021 text: not archived (stated in the record's limitations)."
+      ],
+      "attestation": {
+        "propositionSha256": "c034253877c53c8d2736d10d45d2d33c720577612bc7bf9ab20b3efddd0854ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The regulation binds utility companies, other clients and their contractors carrying out utility and infrastructure works on Ghent public domain, which includes Belgian construction contractors executing such works.",
+        "blind": true
+      },
+      "notes": "Art. 28 sentence 'Voor werken categorie 1 is een dagboek van de werken steeds ter inzage op de werf' checked in the archived NINF PDF with the surrounding art. 28 text; the sentence names no actor, as the record says; category 1 per art. 50.1 via DEPENDS_ON lk-8b58749c (digest re-computed). No other active record states this sentence (the split original lk-1e42c036 is history).",
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.7,
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.8,
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe"
+    }
+  ],
+  "notes": "Blind final review of the corrected revisions. The records' limitations summarise what earlier reviews of previous digests found; I saw no review conclusion on these exact digests. All quotations were matched against the archived texts on origin/main."
+}

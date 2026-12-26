@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3f01fe4b-ea48-49f3-b39c-1dbedc9ee135",
   "kind": "obligation",
   "title": "VAT Code art. 60, §§ 1-2 (current FisconetPlus text): every taxable person keeps copies of the invoices issued by itself, by its customer or by a third party in its name, and everyone keeps the invoices received; the place of storage is free if the invoices are made available to the VAT administration on request without undue delay, but a taxable person established in Belgium keeps them in Belgium unless they are stored electronically with full online access from Belgium",
@@ -68,6 +68,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "dat een volledige online toegang tot de betrokken gegevens in België waarborgt."
+    },
+    {
+      "id": "e7",
+      "sourceId": "vat-code-art-60",
+      "sourceSha256": "85a090d24d55868484f38f9645e0fd298d19ee8565b33e97e4caabcb70ed32d2",
+      "passageId": "p-9540554057bb5ae8b91de7c6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 60, met ingang van 16.05.2014 [§ 2, eerste lid, werd gewijzigd (Art. 42, W 25.04.2014, B.S. 16.05.2014, pg. 39621)]"
     }
   ],
   "actor": {
@@ -102,14 +112,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "c6d62273905c37e7e8e261f3e358354e77713a5a759e9508e10e0a44a1fa62b1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read VAT Code art. 60, §§ 1 and 2, in both copies of the current text; the duty to keep invoices and the rule on the place of storage are as stated. It applies to a company that keeps its issued and received invoices in Flie or elsewhere."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2014-05-16",
+      "evidenceIds": ["e7"],
+      "note": "FisconetPlus history of art. 60 of the VAT Code: § 2, first paragraph, was last amended with effect from 16 May 2014. The article as a whole was replaced from 1 January 2013, so most of this rule is older."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

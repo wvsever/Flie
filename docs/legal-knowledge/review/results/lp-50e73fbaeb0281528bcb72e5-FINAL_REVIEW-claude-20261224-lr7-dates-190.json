@@ -1,0 +1,445 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-50e73fbaeb0281528bcb72e5",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-190"
+  },
+  "baseCommit": "5cd53addfdfcdcfd0a71bc0cae3d3bfd54b0c69f",
+  "startedAt": "2026-12-25T04:06:34Z",
+  "completedAt": "2026-12-25T04:12:28Z",
+  "assigned": [
+    "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d",
+    "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3",
+    "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae",
+    "lk-f932b5b1-7b3f-43bb-b5ff-a41e8a146127"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d",
+      "inputSha256": "e8785b3a1bc2417b79193d67e4a9d486ce48356da2565aef310b922e7af1f2fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 66 ITC contains cases to which art. 550, and so the 50 pct. cap, does not apply. Art. 56, 1° and 3°, of the Act of 10 February 2026 shows this: art. 66, § 2, says that paragraphs 1 and 1/1 and art. 550 do not apply, and § 4 derogates from art. 550. For § 4, art. 24 of the Act of 18 December 2025 gives the text: travel between home and work is set at a flat 0.15 euro per kilometre. The record names neither. The vehicles of § 2 are not listed in the archived texts I read. The effect for an ordinary company car used by a construction company is small, so this is minor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception, with p-8aa6d1345de630f7de00e4de (and p-2b2861dcd8be52280a248fec for the flat rate) as evidence: art. 550 does not apply in the cases of art. 66, § 2, ITC and gives way to the flat rate of art. 66, § 4, for travel between home and work. State as a limitation that the list of § 2 was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c094adee9861fd745f8279e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa6d1345de630f7de00e4de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e40cd9b1b25219759e8b43a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3969ee234b58fe72aa3d9a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b2861dcd8be52280a248fec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated art. 66 ITC (in particular the vehicles listed in § 2): not found in the archive.",
+        "Title and chapter heading of the Code above art. 198bis: not archived.",
+        "Consolidated art. 550 for income year 2027 or later: not archived.",
+        "French texts not compared; no web source consulted."
+      ],
+      "notes": "Cap, vehicle period, zero-emission exception, plug-in hybrid derogation, art. 198bis effect and the period 1 January 2026 to 1 January 2027 (exclusive, by start of the taxable period) agree with arts. 57-59 of the 2026 Act and arts. 11-12 of the 2021 Act. The archived FisconetPlus texts of arts. 198bis and 550 for income 2026 confirm the current wording.",
+      "attestation": {
+        "propositionSha256": "e8785b3a1bc2417b79193d67e4a9d486ce48356da2565aef310b922e7af1f2fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company or self-employed contractor that deducts costs of an art. 65 vehicle acquired in the stated period; not a payroll rule.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-64395198-ff1a-4756-92a3-2a572d84805d": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc"
+      }
+    },
+    {
+      "propositionId": "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3",
+      "inputSha256": "d9356f5bc4ead481419c1a7389158dbf9b23dd911813e62eb2af908b8b8db04a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 66 ITC contains cases to which art. 550, and so the 25 pct. cap, does not apply. Art. 56, 1° and 3°, of the Act of 10 February 2026 shows this: art. 66, § 2, says that paragraphs 1 and 1/1 and art. 550 do not apply, and § 4 derogates from art. 550. For § 4, art. 24 of the Act of 18 December 2025 gives the text: travel between home and work is set at a flat 0.15 euro per kilometre. The record names neither. The vehicles of § 2 are not listed in the archived texts I read. The effect for an ordinary company car used by a construction company is small, so this is minor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception, with p-8aa6d1345de630f7de00e4de (and p-2b2861dcd8be52280a248fec for the flat rate) as evidence: art. 550 does not apply in the cases of art. 66, § 2, ITC and gives way to the flat rate of art. 66, § 4, for travel between home and work. State as a limitation that the list of § 2 was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c094adee9861fd745f8279e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2442ddfa06dc2013ea551e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa6d1345de630f7de00e4de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e40cd9b1b25219759e8b43a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3969ee234b58fe72aa3d9a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b2861dcd8be52280a248fec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated art. 66 ITC (in particular the vehicles listed in § 2): not found in the archive.",
+        "Title and chapter heading of the Code above art. 198bis: not archived.",
+        "Consolidated art. 550 for income year 2027 or later: not archived.",
+        "French texts not compared; no web source consulted."
+      ],
+      "notes": "Art. 11, 2° and 4°, and art. 12 of the 2021 Act support 25 pct. only for taxable periods starting in 2027 and the repeal from 1 January 2028 (exclusive end). The record is shown as a later rule. The doubt whether art. 11 still fits the art. 550 replaced in 2026 is stated openly.",
+      "attestation": {
+        "propositionSha256": "d9356f5bc4ead481419c1a7389158dbf9b23dd911813e62eb2af908b8b8db04a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Will apply to a construction company or self-employed contractor that deducts costs of an art. 65 vehicle acquired in the stated period; not a payroll rule.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-64395198-ff1a-4756-92a3-2a572d84805d": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc"
+      }
+    },
+    {
+      "propositionId": "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae",
+      "inputSha256": "d52724c875a2aa1f45e56273fa958305dbdd0432c4d4a16346e1ec87ffe461ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The structured date 2028-08-02 is the later of two start dates. For Annex III systems, which include the employment systems most relevant to an employer, the duty can bite from 2 December 2027. A reader of the date field alone would treat the duty as future for eight months in which it already applies to that group. The title, timing claim and note all state both dates, so the record as a whole does not mislead.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Record the two start dates separately (for example with legalValidity.intervals or one record per group), or use 2027-12-02 with a note that Annex I systems follow on 2 August 2028.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e12", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation describes Article 26(5) only as the deployer's duty to inform the provider. The same paragraph also says that Article 73 applies mutatis mutandis where the deployer cannot reach the provider. In that case the deployer itself can have to report, so the ten-day limit matters for a company that only uses the system.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the limitation, or as an exception with a quotation: where the deployer cannot reach the provider, Article 73 applies mutatis mutandis to the deployer (Article 26(5)).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0bf8f68d9a2de96645ee720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-656e652d721d92eb40fd8512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c4f8219beb25e4e766c489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7703580785ce574fb8a401e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdeef1367d5a51839c3aade9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b97e893121fd2b1f539379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719d45e30cefe37736a8ab6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47bee2b7107ca9cea49bfb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b082dc361adc270efaf212cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6e21b258d8a0e163a3f02d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-832a64cb73d3a07d36f3c601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74437c90f0ce84590a81d82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689 and Regulation (EU) 2026/1744: not archived, not read; no web source consulted."
+      ],
+      "notes": "All 17 quotations and the surrounding text of Articles 2, 3(49), 26(5), 60(7), 73, 75, 111 and 113 were read. Ten-day limit, trigger, exceptions and existing-system rules agree with the text. The two findings are minor.",
+      "attestation": {
+        "propositionSha256": "d52724c875a2aa1f45e56273fa958305dbdd0432c4d4a16346e1ec87ffe461ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be concerned if it provides, or uses, a high-risk AI system in the sense of Article 6; nothing suggests that Flie is one.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5": "dc594cda3adf666db9f9846a2af19456ea8a35dc7ac4b10001e065d327d740fa"
+      }
+    },
+    {
+      "propositionId": "lk-f932b5b1-7b3f-43bb-b5ff-a41e8a146127",
+      "inputSha256": "9e2dfbd7d66deb22c09131f3cedcb83c29e317e817addff61935dd515714f8f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a8fe715aecd682c2e244ff4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a541e76706b7ad19b0997f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc7f8aff8b9a906be978915",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-832a64cb73d3a07d36f3c601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74437c90f0ce84590a81d82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689 and Regulation (EU) 2026/1744: not archived, not read; no web source consulted."
+      ],
+      "notes": "Article 86 read in full with Articles 2, 6, 111 and 113 and Annex III. Actor, conditions, point 2 exclusion and both limits agree. The date 2 December 2027 fits because the right concerns only Annex III systems, and the open question on earlier effect is stated.",
+      "attestation": {
+        "propositionSha256": "9e2dfbd7d66deb22c09131f3cedcb83c29e317e817addff61935dd515714f8f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex III, point 4, covers recruitment and personnel decisions, so a construction employer that uses such a high-risk system for a decision can owe the explanation.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.7,
+      "detail": "run by the remote factory executor at 5cd53addfdfcdcfd0a71bc0cae3d3bfd54b0c69f"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 9.5,
+      "detail": "run by the remote factory executor at 5cd53addfdfcdcfd0a71bc0cae3d3bfd54b0c69f"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "act-2025-12-18-various-tax",
+      "sourceSha256": "7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f"
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "income-tax-code-art-198bis-income-2026",
+      "sourceSha256": "d1262a8004d0ecc9eac1ac2a4705a7f22cc7569317e9c8979e9988cea7526536"
+    },
+    {
+      "sourceId": "income-tax-code-art-550-income-2026",
+      "sourceSha256": "89d2f47ab01a5f96258a0e5e1764fc7895991eb7c98b0b804ec19e3fc50ece23"
+    },
+    {
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "sourceSha256": "f1d234e09edd413a56ff82ef666af80a11e3398d43f231d12e0cf382880f9499"
+    },
+    {
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "sourceSha256": "5aa080be6cdb28392a4e7d1f0dcdda25f4d5f54a95dfd3d1b8bc80976e739034"
+    }
+  ]
+}

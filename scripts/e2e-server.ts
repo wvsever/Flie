@@ -22,7 +22,12 @@ const authenticatedDemo = process.argv[3] === 'authenticated-demo';
 const backend = join(repoRoot, 'backend');
 const wrangler = join(repoRoot, 'node_modules', '.bin', 'wrangler');
 const persistDir = e2eStateDir(Number(port));
-const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_COLOR: '1' };
+const env = {
+  ...process.env,
+  WRANGLER_SEND_METRICS: 'false',
+  CLOUDFLARE_CF_FETCH_ENABLED: 'false',
+  NO_COLOR: '1',
+};
 
 rmSync(persistDir, { recursive: true, force: true });
 freshLocalDatabase(persistDir, true);
@@ -40,6 +45,8 @@ live.close();
 const testVars = {
   // The mock official attendance provider (BE2): sends nothing anywhere, loopback only.
   OFFICIAL_ATTENDANCE_MOCK: 'enabled',
+  // The mock Peppol provider (BC38, ADR 0184): sends nothing anywhere, loopback only.
+  EINVOICE_PROVIDER: 'mock',
   // A synthetic, far-future CIaO start, so declared construction resolves to CIAW in tests.
   CIAO_START_DATE: '2099-01-01',
   // A synthetic AES key for sealing national numbers in tests (ADR 0019); bytes 1 to 32.

@@ -247,3 +247,98 @@ describe('what settled a supplier invoice', () => {
     expect(await count()).toBe(1);
   });
 });
+
+// ADR 0179: the file is made in the browser; the server remembers which invoices went into it.
+describe('invoices in a payment file', () => {
+  const file = (lines: unknown, over: Record<string, unknown> = {}) => ({
+    id: crypto.randomUUID(),
+    payOn: today,
+    lines,
+    ...over,
+  });
+  const make = (body: unknown, cookie: string | null = admin) =>
+    call('/api/v1/supplier-payment-files', { method: 'POST', cookie, body });
+  const forget = (id: string, cookie: string | null = admin) =>
+    call(`/api/v1/supplier-payment-files/${id}`, { method: 'DELETE', cookie });
+  const filed = async () =>
+    (
+      await json<{ filed: unknown[] }>(
+        await call('/api/v1/supplier-invoices-to-pay', { cookie: admin }),
+      )
+    ).filed;
+
+  it('remembers a file once, settles nothing and forgets it on request', async () => {
+    const [first, second] = [await document(), await document()];
+    const body = file([
+      { invoiceId: first, amountCents: 60_000 },
+      { invoiceId: second, amountCents: 100_000 },
+    ]);
+    expect((await make(body)).status).toBe(201);
+    expect((await make(body)).status).toBe(200);
+    expect(await reasonOf(await make({ ...body, payOn: addDays(today, 1) }))).toEqual([
+      409,
+      undefined,
+      'mutation-reused',
+    ]);
+    expect(await filed()).toHaveLength(2);
+    expect(await filed()).toContainEqual(
+      expect.objectContaining({
+        fileId: body.id,
+        invoiceId: first,
+        amountCents: 60_000,
+        payOn: today,
+      }),
+    );
+    expect(await open()).toEqual({ [first]: 100_000, [second]: 100_000 });
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'supplier-invoice.payment-file'",
+    ).all<{ metadata: string }>();
+    expect(audit.results.map((row) => row.metadata)).toEqual(
+      Array(2).fill(JSON.stringify({ fileId: body.id })),
+    );
+    expect((await forget(body.id)).status).toBe(200);
+    expect((await forget(body.id)).status).toBe(404);
+    expect(await filed()).toEqual([]);
+  });
+
+  it('goes with its invoice', async () => {
+    const id = await document();
+    await make(file([{ invoiceId: id, amountCents: 1 }]));
+    const removed = await call(`/api/v1/supplier-invoices/${id}`, {
+      method: 'DELETE',
+      cookie: admin,
+    });
+    expect(removed.status).toBe(200);
+    expect(await filed()).toEqual([]);
+  });
+
+  it('refuses what cannot be right', async () => {
+    const id = await document();
+    const note = await document({ kind: 'credit-note', dueOn: null });
+    const line = { invoiceId: id, amountCents: 1 };
+    for (const [body, field, reason] of [
+      [file([]), 'lines', 'range'],
+      [file([line, line]), 'lines', 'twice'],
+      [file([{ ...line, amountCents: 0 }]), 'amountCents', 'range'],
+      [file([{ ...line, amountCents: 100_001 }]), 'amountCents', 'over-invoice'],
+      [file([{ ...line, invoiceId: note }]), 'invoiceId', 'unknown'],
+      [file([line], { payOn: addDays(today, -1) }), 'payOn', 'past'],
+      [file([line], { payOn: 'soon' }), 'payOn', 'date'],
+      [file([line], { id: 'x' }), 'id', 'uuid'],
+    ] as const)
+      expect(await reasonOf(await make(body))).toEqual([422, field, reason]);
+  });
+
+  it('refuses supervisors, workers and visitors', async () => {
+    const id = await document();
+    const body = file([{ invoiceId: id, amountCents: 1 }]);
+    for (const [cookie, status] of [
+      [await signIn(DEMO.supervisor), 403],
+      [await signIn(DEMO.employee), 403],
+      [null, 401],
+    ] as const) {
+      expect((await make(body, cookie)).status).toBe(status);
+      expect((await forget(body.id, cookie)).status).toBe(status);
+    }
+  });
+});

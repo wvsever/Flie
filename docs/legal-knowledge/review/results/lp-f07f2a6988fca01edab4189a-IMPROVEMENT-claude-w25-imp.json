@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f07f2a6988fca01edab4189a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T06:39:10Z",
+  "completedAt": "2026-12-25T06:46:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": ["lk-8048817a-c9b4-48ef-9994-c50111bec685"],
+  "items": [
+    {
+      "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+      "inputSha256": "c137efdb01235c476e74834c02feabcb8bd5ef18a0ce05e9787e862e4b8ce8b9",
+      "outputSha256": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 states the same rule (same actor 'Same investor', same action text, same art. 6.4.1/6, § 3, third paragraph, five-year bar for the same investor, building and category of works for premiums of arts. 6.4.1/1 and 6.4.1/5) and is OPEN_ENDED because, as it notes, the version from 1 January 2027 repeats the same words. Both records therefore state the identical rule for the period from 1 January 2027. I verified that versions 1527401 (1 July 2025 to 31 December 2026) and 1545978 (from 1 January 2027) contain identical wording for this paragraph; art. 18 of the decree of 29 May 2026 changes only § 5, first paragraph.",
+          "proposedCorrection": "Merge into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (keep it): add the quotation from version 1545978 and the note that arts. 18 and 69 of the decree of 29 May 2026 do not change this paragraph, then mark lk-8048817a-c9b4-48ef-9994-c50111bec685 MERGED with a MERGED_FROM edge on the kept record.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not merged, and kept as this record. Verified in the archive: art. 6.4.1/6, § 3, third paragraph reads the same in version 1527401 (1 July 2025 to 31 December 2026, passage p-e7e35217be8bdd125da67a49) and version 1545978 (from 1 January 2027, e1); art. 18 of the decree of 29 May 2026 (p-cb907779d5159db7e3920032) changes only § 5, first paragraph. So both records state the same rule. But lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 quotes only version 1527401, and this record holds the only quotation of version 1545978, so it adds evidence the other lacks. Marking this record MERGED would need a MERGED_FROM back-edge on lk-9f291f8a, which is outside this package and was not edited. The overlap from 1 January 2027 comes from the open end of lk-9f291f8a (applicationUntil OPEN_ENDED although its quoted version ends on 31 December 2026). It is recorded as an explicit limitation here and reported as a follow-up: bound lk-9f291f8a to 31 December 2026, or merge with a MERGED_FROM edge there.",
+          "resolutionEvidence": ["e1", "p-e7e35217be8bdd125da67a49", "p-cb907779d5159db7e3920032"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "BOUNDED",
+          "explanation": "[Opus claude-w25-rev-a f1] The predecessor lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 quotes the version to 31 December 2026 but keeps applicationUntil OPEN_ENDED, so from 1 January 2027 two active records state the identical five-year bar. This record is the correct one for the version from 1 January 2027; the overlap is a defect of the predecessor rather than a true duplicate of this record.",
+          "proposedCorrection": "Bound lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 to 31 December 2026 (with the art. 66 transitional cases) so that this record alone covers the version from 1 January 2027.",
+          "resolutionNote": "Agreed on the text: version 1545978 (e1) is quoted only here, and lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 quotes version 1527401, which ends on 31 December 2026 (p-e7e35217be8bdd125da67a49), but keeps an open end. That record is outside this package and was not edited. The overlap is now stated in a limitation of this record and reported as a follow-up for lk-9f291f8a.",
+          "resolutionEvidence": ["e1", "p-e7e35217be8bdd125da67a49"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e3"],
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 66 of the decree of 29 May 2026 keeps arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 for art. 6.4.1/5/2 applications made before 1 January 2027. The five-year bar concerns only premiums of arts. 6.4.1/1 and 6.4.1/5 and has the same wording in both versions, so art. 66 is not an exception to this rule.",
+          "proposedCorrection": "Move the art. 66 statement to the limitations as context, or drop it.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 66 (e3) keeps arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 for art. 6.4.1/5/2, §§ 1, 2 and 4 applications made before 1 January 2027. The five-year bar covers premiums of arts. 6.4.1/1 and 6.4.1/5 and reads the same in both versions (e1, p-e7e35217be8bdd125da67a49), so it is no exception. The statement moved from exceptions to timing, where it is marked as context that does not change this rule.",
+          "resolutionEvidence": ["e3", "e1", "p-e7e35217be8bdd125da67a49"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "[Opus claude-20261224-lr7-dates-150 f1] Art. 18 of the decree of 29 May 2026 changes only § 5 of art. 6.4.1/6. The five-year rule in § 3 is unchanged and already applies before 1 January 2027 (twin record lk-9f291f8a covers the current version). The date is right for this version-bound record, but the note reads as if the rule itself changed.",
+          "resolution": "RESOLVED",
+          "rootCause": "OTHER",
+          "proposedCorrection": "State that § 3 is unchanged and that 1 January 2027 is only the start of this version of the article.",
+          "resolutionNote": "Accepted. Art. 18 of the decree of 29 May 2026 (p-cb907779d5159db7e3920032) replaces '6.4.1/5/2, § 1,' by '6.4.1/5/1,' in § 5, first paragraph only, and art. 69 (e2) brings it into force on 1 January 2027. § 3, third paragraph has the same wording in version 1527401 (p-e7e35217be8bdd125da67a49) and version 1545978 (e1). The applicationFrom note now says that 1 January 2027 is only the start of this version, that § 3 is unchanged and that the rule already stood in the earlier version.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-cb907779d5159db7e3920032",
+            "p-e7e35217be8bdd125da67a49"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7148795b0f4d77300ec59b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db54228601a030646c1d5822",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 29 May 2026 and of earlier amending acts: only the archived Codex Vlaanderen consolidation and the archived decree were read.",
+        "Evidence passages of arts. 6.4.1/1, 6.4.1/2 and 6.4.1/5 (e4 to e6) and their timing statements were not re-read in this improvement; they are unchanged."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 66 transition moved from exceptions to timing as context; applicationFrom note corrected; overlap with lk-9f291f8a recorded as a limitation. Art. 6.4.1/6 versions 1527401 and 1545978 read in full; arts. 17, 18, 66 and 69 of the decree of 29 May 2026 read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "10051 propositions, worktree at main 908d450c673e with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10051 records, 4373 edges, 0 errors, 66 warnings (none on lk-8048817a or lk-9f291f8a), 0 dependency cycles"
+    },
+    {
+      "command": "Factory validate.proposition fr-a90f7c12-3ec6-4407-b608-cc06cdc674c2 and validate.history fr-c32eb66e-ed79-48db-a1b0-6afcdbff5dcf",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main d0d5e2a87802, 0 errors; expectedDigest c137efdb0123 matched; history requires this IMPROVEMENT chain c137efdb0123 -> 205ad3db21df"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-f07f2a6988fca01edab4189a, fence 2740 (scope improvement:lp-1a09811c656dc7ccf22effd1), routed by improvement.plan fr-b0a5f57f-784b-4100-b147-bf8f1d3ee7ac. Findings handled: blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b and FINAL_REVIEW claude-20261224-lr7-dates-150. The MAJOR merge finding (rev-b f1) is BOUNDED, not merged: this record holds the only quotation of the 2027 version, and a merge would need a MERGED_FROM edge on the unassigned lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684. Follow-up for lk-9f291f8a (not edited): it quotes version 1527401 ending 31 December 2026 but keeps applicationUntil OPEN_ENDED, so it overlaps this record from 1 January 2027. Overlapping twin also not edited: lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 (2022 wording of § 3, five- and ten-year bars, applicationUntil UNKNOWN). No split; no typed edges point to this record."
+}

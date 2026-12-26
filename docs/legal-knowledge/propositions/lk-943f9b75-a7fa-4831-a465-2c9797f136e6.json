@@ -138,6 +138,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(3)<KB 2025-12-19/29, art. 16, 033; Inwerkingtreding : 22-12-2025>"
+    },
+    {
+      "id": "e14",
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2",
+      "passageId": "p-045c78685d1a0fd3205db4b9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 22 december 2025."
+    },
+    {
+      "id": "e15",
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2",
+      "passageId": "p-76091c9e4c311b278c5bd5b0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt het vierde lid, ingevoegd bij dit besluit, opgeheven met ingang van 21 december 2027."
+    },
+    {
+      "id": "e16",
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2",
+      "passageId": "p-c033d484843fbeb0de0a350c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden de woorden \"4.4 van de norm NBN T96-102\" vervangen door de woorden \"7.2 van de norm NBN ISO 14966:2021\";"
     }
   ],
   "actor": {
@@ -166,15 +196,15 @@
   ],
   "timing": [
     {
-      "text": "The fourth paragraph (NBN T96-102 derogation) was inserted with effect from 22 December 2025 and is repealed with effect from 21 December 2027 by the royal decree of 19 December 2025, art. 62 (Justel markers); 20 December 2027 is the last day it may be used.",
-      "evidenceIds": ["e7", "e8", "e13"]
+      "text": "The reference to NBN ISO 14966:2021 and the derogation for NBN T96-102 apply from 22 December 2025 (royal decree of 19 December 2025, arts. 16 and 64). The derogation is repealed from 21 December 2027 (art. 62); 20 December 2027 is its last day. The rest of the article continues.",
+      "evidenceIds": ["e16", "e14", "e15", "e7", "e8", "e13"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 12 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters.",
     "The measurement method of art. VI.3-19 (NBN ISO 14966:2021 or an equivalent or more precise alternative, at least 4 hours of sampling, limit of quantification of 1,000 fibres/m3) is stated in lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef and not repeated here. Arts. VI.3-18 (recognised laboratories, NBN EN ISO/IEC 17025 accreditation by 20 December 2029, sampling strategy under NBN EN 689), VI.3-20 (representative of an eight-hour reference period) and VI.3-26 (also limited by art. VI.3-24) are not restated. The standards are not archived and were not read.",
-    "LR5 improvement 2026-12-12: supersedes the compound record lk-7d6c8fe9-ad65-469b-b760-423c6e96039b, which two independent reviews (run-lr5-opus-w4-fadf-a and -b) found joined the art. VI.3-19 method with the art. VI.3-25 designation and omitted the art. VI.3-24 scope; the art. VI.3-19 part is already stated in lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef, so only this record replaces it; this record is based on the archived consolidated text and the original keeps its text, evidence and history.",
+    "This record replaces lk-7d6c8fe9-ad65-469b-b760-423c6e96039b for its art. VI.3-25 part; the art. VI.3-19 part is stated elsewhere (see above).",
     "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "relationships": [
@@ -185,5 +215,36 @@
       "note": "Replaces the compound record for its art. VI.3-25 part, now with the art. VI.3-24 scope; the art. VI.3-19 method part is stated in lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-12-22",
+      "evidenceIds": ["e14", "e16", "e13"],
+      "note": "Art. 64 of the royal decree of 19 December 2025. An earlier wording of the article, with point 4.4 of NBN T96-102 as the general rule, applied before."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date for the main rule. Only the derogation for NBN T96-102 ends: 20 December 2027 is its last day, see the intervals."
+    },
+    "intervals": [
+      {
+        "from": "2025-12-22",
+        "until": "2027-12-21",
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "AMENDMENT",
+        "evidenceIds": ["e14", "e16", "e7", "e15"]
+      },
+      {
+        "from": "2027-12-21",
+        "until": null,
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "EXPIRATION",
+        "evidenceIds": ["e15", "e4"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
+  }
 }

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+  "propositionDigest": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+  "digestVersion": "2",
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv365b",
+  "lifecycleStage": "REASSESSMENT",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The main rule is quoted correctly, but the tacit authorisation is left out.",
+      "reviewedScope": "Energiedecreet art. 4.6.1 and definition art. 1.1.3, 56°/2",
+      "evidenceRefs": ["e1", "p-7acb51fee039c93c0d61c2e7"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Decision terms, tacit grant and the public-domain procedure are missing.",
+      "reviewedScope": "Energiedecreet art. 4.6.1 and definition art. 1.1.3, 56°/2",
+      "evidenceRefs": ["p-7acb51fee039c93c0d61c2e7"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The quotation supports the main rule but not the tacit grant or the terms.",
+      "reviewedScope": "Energiedecreet art. 4.6.1 and definition art. 1.1.3, 56°/2",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One actor, one trigger and one requirement.",
+      "reviewedScope": "Energiedecreet art. 4.6.1 and definition art. 1.1.3, 56°/2",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The exception for tacit grant is missing.",
+      "reviewedScope": "Energiedecreet art. 4.6.1 and definition art. 1.1.3, 56°/2",
+      "evidenceRefs": ["p-7acb51fee039c93c0d61c2e7"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The archived Codex text shows this version as current. That is publisher metadata; no binding text on the start date of this exact wording is bound to the record.",
+      "reviewedScope": "Energiedecreet art. 4.6.1 and definition art. 1.1.3, 56°/2",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search of the corpus on the cited passages and articles found no other record that states this rule.",
+      "reviewedScope": "Energiedecreet art. 4.6.1 and definition art. 1.1.3, 56°/2",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "Applies to a company that builds a closed network beyond its own site; whether a given network meets art. 1.1.3, 56°/2 depends on facts.",
+      "reviewedScope": "Energiedecreet art. 4.6.1 and definition art. 1.1.3, 56°/2",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Company that develops a closed distribution network",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "The network carries electricity or gas",
+          "It crosses the boundary of the own site"
+        ]
+      }
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONDITIONAL",
+      "rationale": "Relevant only when a construction company builds or develops such a network; the developer needs the authorisation.",
+      "reviewedScope": "Belgian construction company active in Flanders",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_EXCEPTION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "INCORRECT_TIMING"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "MISSING_CONTEXT"
+    }
+  ],
+  "resultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+  "resultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "be-2023047706-gazette-article": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c",
+    "flemish-energy-amending-decree-2021-12-17-codex": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499",
+    "flemish-energy-decree-2010-codex-2027-01-07": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+    "flemish-permit-decree-2014": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+  }
+}

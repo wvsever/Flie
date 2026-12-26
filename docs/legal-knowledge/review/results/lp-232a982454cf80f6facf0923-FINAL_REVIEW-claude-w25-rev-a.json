@@ -1,0 +1,493 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-232a982454cf80f6facf0923",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "665f4de9ae1b2ffc6bd8267ea9f9a68f3dc72d3a",
+  "startedAt": "2026-12-25T06:15:22Z",
+  "completedAt": "2026-12-25T06:19:35Z",
+  "assigned": [
+    "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+    "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+    "lk-3ddbbc43-882d-403f-af80-dec29ca41aa3",
+    "lk-7016b71a-2f4a-42a2-af92-000000000123",
+    "lk-7016b71a-2f4a-42a2-af92-000000000125",
+    "lk-7016b71a-2f4a-42a2-af92-000000000151",
+    "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "lk-889cc951-4068-4c77-9e38-0c8090998d9d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+      "inputSha256": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OTHER",
+          "explanation": "True duplicate pair: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 states the same Annex I rubric 15.5 category A row (same row text in Codex per-rubric item and in table version 1356683, both without end date). This record is the one to keep: its row, category, Art. 21 scope and exclusions and Annex I footnotes verify against the archived text. The merge needs a MERGED_FROM edge here, which is missing.",
+          "proposedCorrection": "MERGE: keep this record. Add MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000125 and retire lk-7016b71a-2f4a-42a2-af92-000000000125 as MERGED with this record as successor; optionally add lk-7016b71a-2f4a-42a2-af92-000000000125's per-rubric Codex quotation as supplementary evidence. No change to the stated rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ],
+      "attestation": {
+        "propositionSha256": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VLAREBO Annex I soil-risk classification for installations a Belgian construction company may operate or transfer in Flanders (pre-1 June 2015 operations); Flemish Region scope confirmed.",
+        "blind": false
+      },
+      "notes": "Row 15.5 (blocks 970-972) verified; Art. 21 and footnotes verified. Not blind: the duplicate's limitations name this record in earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+      "inputSha256": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OTHER",
+          "explanation": "True duplicate pair: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 states the same Annex I rubric 4.5 category A row (same row text in Codex per-rubric item and in table version 1356683, both without end date). This record is the one to keep: its row, category, Art. 21 scope and exclusions and Annex I footnotes verify against the archived text. The merge needs a MERGED_FROM edge here, which is missing.",
+          "proposedCorrection": "MERGE: keep this record. Add MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000151 and retire lk-7016b71a-2f4a-42a2-af92-000000000151 as MERGED with this record as successor; optionally add lk-7016b71a-2f4a-42a2-af92-000000000151's per-rubric Codex quotation as supplementary evidence and its quantity (more than 10 t). No change to the stated rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ],
+      "attestation": {
+        "propositionSha256": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VLAREBO Annex I soil-risk classification for installations a Belgian construction company may operate or transfer in Flanders (pre-1 June 2015 operations); Flemish Region scope confirmed.",
+        "blind": true
+      },
+      "notes": "Row 4.5 (blocks 572-574) verified; Art. 21 and footnotes verified."
+    },
+    {
+      "propositionId": "lk-3ddbbc43-882d-403f-af80-dec29ca41aa3",
+      "inputSha256": "f9611e7d7309a45e99cea3c07bff5aa89acfd26c5283581b0912f483d716d884",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OTHER",
+          "explanation": "True duplicate pair: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000123 states the same Annex I rubric 15.2 category A row (same row text in Codex per-rubric item and in table version 1356683, both without end date). This record is the one to keep: its row, category, Art. 21 scope and exclusions and Annex I footnotes verify against the archived text. The merge needs a MERGED_FROM edge here, which is missing.",
+          "proposedCorrection": "MERGE: keep this record. Add MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000123 and retire lk-7016b71a-2f4a-42a2-af92-000000000123 as MERGED with this record as successor; optionally add lk-7016b71a-2f4a-42a2-af92-000000000123's per-rubric Codex quotation as supplementary evidence. No change to the stated rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ],
+      "attestation": {
+        "propositionSha256": "f9611e7d7309a45e99cea3c07bff5aa89acfd26c5283581b0912f483d716d884",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VLAREBO Annex I soil-risk classification for installations a Belgian construction company may operate or transfer in Flanders (pre-1 June 2015 operations); Flemish Region scope confirmed.",
+        "blind": false
+      },
+      "notes": "Row 15.2 (blocks 959-961, category A token in the following passage) verified; Art. 21 version 1494946 (from 2024-02-12, no end date) verified; Annex I and Art. 21 not amended by the archived decree of 16 October 2026 (chapter 5 touches arts. 62, 135, 137, 140, 155, 157/1-2, 211, 212). Not blind: the duplicate's limitations name this record in earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000123",
+      "inputSha256": "67fd9dc7b12c25037a96ae5a0c8cff5b74c207017f0e6833205a998b87178cb0",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "successorIds": ["lk-3ddbbc43-882d-403f-af80-dec29ca41aa3"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "explanation": "True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same VLAREBO Annex I row (rubric 15.2, category A) for the same actor and scope. The archived Codex per-rubric item version 1540305 (from 2014-10-04) quoted here and the full Annex I table version 1356683 (from 2019-04-01, no end date) both give the identical row text and category A, so the two records are one rule counted twice. lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 also carries the Art. 21 scope (operation begun before 1 June 2015; after 31 May 2015 the column-8 list applies), the Art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4); this record holds them only as limitation text.",
+          "proposedCorrection": "MERGE: keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3. Retire this record as MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3] and add the matching MERGED_FROM edge on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3; carry this record's quotation from Codex version 1540305 (from 2014-10-04) into the survivor as supplementary evidence. Keep this record as history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ],
+      "attestation": {
+        "propositionSha256": "67fd9dc7b12c25037a96ae5a0c8cff5b74c207017f0e6833205a998b87178cb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VLAREBO Annex I soil-risk classification for installations a Belgian construction company may operate or transfer in Flanders (pre-1 June 2015 operations); Flemish Region scope confirmed.",
+        "blind": false
+      },
+      "notes": "Quote verified word for word in per-rubric Codex item 1540305 (Tekst block 7) and in table version 1356683 (blocks 959-961). Not blind: this record's limitations quote earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000125",
+      "inputSha256": "8e7db8be9f7e9337f5016e77d74c273a34b49a1e86fbad6f7468dd92283fba95",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "successorIds": ["lk-1241ac74-12bd-45b8-9241-925e1d39cefe"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "explanation": "True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same VLAREBO Annex I row (rubric 15.5, category A) for the same actor and scope. The archived Codex per-rubric item version 1540305 (from 2014-10-04) quoted here and the full Annex I table version 1356683 (from 2019-04-01, no end date) both give the identical row text and category A, so the two records are one rule counted twice. lk-1241ac74-12bd-45b8-9241-925e1d39cefe also carries the Art. 21 scope (operation begun before 1 June 2015; after 31 May 2015 the column-8 list applies), the Art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4); this record holds them only as limitation text.",
+          "proposedCorrection": "MERGE: keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe. Retire this record as MERGED with successorIds [lk-1241ac74-12bd-45b8-9241-925e1d39cefe] and add the matching MERGED_FROM edge on lk-1241ac74-12bd-45b8-9241-925e1d39cefe; carry this record's quotation from Codex version 1540305 (from 2014-10-04) into the survivor as supplementary evidence. Keep this record as history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ],
+      "attestation": {
+        "propositionSha256": "8e7db8be9f7e9337f5016e77d74c273a34b49a1e86fbad6f7468dd92283fba95",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VLAREBO Annex I soil-risk classification for installations a Belgian construction company may operate or transfer in Flanders (pre-1 June 2015 operations); Flemish Region scope confirmed.",
+        "blind": false
+      },
+      "notes": "Quote verified in per-rubric Codex item 1540305 (Tekst block 11) and table version 1356683 (blocks 970-972). Not blind: limitations quote earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000151",
+      "inputSha256": "6d423343a17ea96c483bc01c7ee0235b2fe536410a619f141f1dfd479fd5876c",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "successorIds": ["lk-22b74778-e2a3-425f-87ce-714a2eecdfad"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "explanation": "True duplicate: ACTIVE record lk-22b74778-e2a3-425f-87ce-714a2eecdfad states the same VLAREBO Annex I row (rubric 4.5, category A) for the same actor and scope. The archived Codex per-rubric item version 1540435 (from 2016-02-01) quoted here and the full Annex I table version 1356683 (from 2019-04-01, no end date) both give the identical row text and category A, so the two records are one rule counted twice. lk-22b74778-e2a3-425f-87ce-714a2eecdfad also carries the Art. 21 scope (operation begun before 1 June 2015; after 31 May 2015 the column-8 list applies), the Art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4); this record holds them only as limitation text.",
+          "proposedCorrection": "MERGE: keep lk-22b74778-e2a3-425f-87ce-714a2eecdfad. Retire this record as MERGED with successorIds [lk-22b74778-e2a3-425f-87ce-714a2eecdfad] and add the matching MERGED_FROM edge on lk-22b74778-e2a3-425f-87ce-714a2eecdfad; carry this record's quotation from Codex version 1540435 (from 2016-02-01) and its quantity (more than 10 t) into the survivor as supplementary evidence. Keep this record as history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ],
+      "attestation": {
+        "propositionSha256": "6d423343a17ea96c483bc01c7ee0235b2fe536410a619f141f1dfd479fd5876c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VLAREBO Annex I soil-risk classification for installations a Belgian construction company may operate or transfer in Flanders (pre-1 June 2015 operations); Flemish Region scope confirmed.",
+        "blind": true
+      },
+      "notes": "Quote verified in per-rubric Codex item 1540435 (Tekst block 31) and table version 1356683 (blocks 572-574)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "579c24c77e09b194e0b6c42b65a7117023328661afa7dc7fff93467067b75aa9",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "successorIds": ["lk-889cc951-4068-4c77-9e38-0c8090998d9d"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "explanation": "True duplicate: ACTIVE record lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same VLAREBO Annex I row (rubric 20.3.8, category A) for the same actor and scope. The archived Codex per-rubric item version 1540441 (from 2016-02-01) quoted here and the full Annex I table version 1356683 (from 2019-04-01, no end date) both give the identical row text and category A, so the two records are one rule counted twice. lk-889cc951-4068-4c77-9e38-0c8090998d9d also carries the Art. 21 scope (operation begun before 1 June 2015; after 31 May 2015 the column-8 list applies), the Art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4); this record holds them only as limitation text.",
+          "proposedCorrection": "MERGE: keep lk-889cc951-4068-4c77-9e38-0c8090998d9d. Retire this record as MERGED with successorIds [lk-889cc951-4068-4c77-9e38-0c8090998d9d] and add the matching MERGED_FROM edge on lk-889cc951-4068-4c77-9e38-0c8090998d9d; carry this record's quotation from Codex version 1540441 (from 2016-02-01), its quantity (more than 20 MW total nominal thermal input) and its legalValidity analysis into the survivor as supplementary evidence. Keep this record as history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ],
+      "attestation": {
+        "propositionSha256": "579c24c77e09b194e0b6c42b65a7117023328661afa7dc7fff93467067b75aa9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VLAREBO Annex I soil-risk classification for installations a Belgian construction company may operate or transfer in Flanders (pre-1 June 2015 operations); Flemish Region scope confirmed.",
+        "blind": true
+      },
+      "notes": "Quote verified in per-rubric Codex item 1540441 (Tekst block 83) and table version 1356683 (blocks 1368-1370). Survivor chosen for consistency with the 1356683-table records of this series; it needs the Art. 21 content added (see its item)."
+    },
+    {
+      "propositionId": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+      "inputSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OTHER",
+          "explanation": "True duplicate pair: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000155 states the same Annex I rubric 20.3.8 category A row (same text in per-rubric Codex item 1540441 and table version 1356683). Keep this record for consistency with the 1356683-table records of this series (cf. 15.2, 15.5, 4.5); its row and category verify. The merge needs a MERGED_FROM edge here, which is missing.",
+          "proposedCorrection": "MERGE: keep this record. Add MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000155 and retire lk-7016b71a-2f4a-42a2-af92-000000000155 as MERGED with this record as successor; optionally add lk-7016b71a-2f4a-42a2-af92-000000000155's per-rubric Codex quotation as supplementary evidence, its quantity (more than 20 MW) and its legalValidity. No change to the stated rule."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Art. 21 VLAREBO (Codex version 1494946, from 2024-02-12) both sets the scope of Annex I (1°: operations begun before 1 June 2015; 2°: column-8 list for operations begun after 31 May 2015) and, in its second paragraph, excludes installations closed before 11 February 1946, temporary and mobile installations or activities, specified functional paving with waste and installations within soil-remediation works. This record cites only the Annex I header and omits the exclusions and the post-2015 rule; Annex I footnotes (1) (rubric number indicative) and (4) (VLAREM I notes and exceptions of 31 May 2015 apply) are also missing. The sister survivors of this series carry them.",
+          "proposedCorrection": "When merging, add Art. 21 first paragraph 1°-2° and second paragraph 1°-5° as evidence (passage p-b564b7b32e629bfb1133cd69), state the exclusions under exceptions and the post-31 May 2015 rule under conditions, add Annex I footnotes (1) and (4) (p-4b62adab5e717eb82d53e244), and add a legalValidity block like the sister records."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "No legalValidity: the archived table version 1356683 starts 2019-04-01 without end date and Art. 21 version 1494946 starts 2024-02-12 without end date; this is not recorded.",
+          "proposedCorrection": "Add applicationFrom/applicationUntil with those version dates and notes, as in the sister survivors."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ],
+      "attestation": {
+        "propositionSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VLAREBO Annex I soil-risk classification for installations a Belgian construction company may operate or transfer in Flanders (pre-1 June 2015 operations); Flemish Region scope confirmed.",
+        "blind": true
+      },
+      "notes": "Row 20.3.8 (blocks 1368-1370) and header verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 665f4de9ae1b2ffc6bd8267ea9f9a68f3dc72d3a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 665f4de9ae1b2ffc6bd8267ea9f9a68f3dc72d3a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.0
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

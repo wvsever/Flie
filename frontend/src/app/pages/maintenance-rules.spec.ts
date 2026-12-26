@@ -1,8 +1,11 @@
 import {
   addMonths,
   leakAdvice,
+  leakLoss,
+  lossAdvice,
   maintenanceTasks,
   missingOnCopy,
+  regionNote,
   reportBy,
   serviceAdvice,
   type Appliance,
@@ -25,6 +28,7 @@ const visit = (kind: ApplianceVisit['kind'], doneOn: string, over = {}): Applian
   gasOrigin: null,
   gasSource: null,
   findings: null,
+  parts: null,
   reportedOn: null,
   recordedAt: '2026-01-01T00:00:00Z',
   ...over,
@@ -84,9 +88,19 @@ describe('maintenance rules', () => {
     }
   });
 
+  it('names what the region adds, without a date', () => {
+    expect(regionNote('boiler', 'brussels')).toBe('service.brussels');
+    expect(regionNote('boiler', 'flanders')).toBeNull();
+    expect(regionNote('boiler', null)).toBeNull();
+    expect(regionNote('heat-pump', 'flanders')).toBe('leak.flanders');
+    expect(regionNote('heat-pump', 'brussels')).toBe('leak.brussels');
+    expect(regionNote('heat-pump', 'wallonia')).toBe('leak.wallonia');
+    expect(regionNote('heat-pump', null)).toBeNull();
+  });
+
   it('says what it does not know instead of guessing', () => {
     const visits = [visit('full-service', '2026-03-10')];
-    for (const region of ['brussels', 'wallonia', null] as const)
+    for (const region of ['wallonia', null] as const)
       expect(serviceAdvice(boiler({ visits }), region)).toEqual({ kind: 'no-rule' });
     expect(serviceAdvice(boiler({ powerWatts: null }), 'flanders')).toEqual({ kind: 'unknown' });
     expect(serviceAdvice(boiler({ fuel: null }), 'flanders')).toEqual({ kind: 'unknown' });
@@ -104,9 +118,144 @@ describe('maintenance rules', () => {
     const done = visit('full-service', '2028-03-01');
     expect(reportBy(boiler(), done, 'flanders')).toBe('2028-03-31');
     expect(reportBy(boiler(), { ...done, reportedOn: '2028-03-05' }, 'flanders')).toBeNull();
-    expect(reportBy(boiler(), done, 'brussels')).toBeNull();
+    expect(reportBy(boiler(), done, 'wallonia')).toBeNull();
+    expect(reportBy(boiler(), done, null)).toBeNull();
     expect(reportBy(boiler(), visit('partial-service', '2028-03-01'), 'flanders')).toBeNull();
     expect(reportBy(boiler(), visit('full-service', '2024-06-30'), 'flanders')).toBeNull();
+  });
+
+  it('counts a Brussels boiler from its last periodic check, without extra months', () => {
+    const check = visit('full-service', '2026-03-10');
+    const acceptance = visit('first-inspection', '2024-12-05');
+    const due = (over: Partial<Appliance>) => serviceAdvice(boiler(over), 'brussels');
+    // The power does not matter there.
+    expect(due({ powerWatts: null, visits: [check, acceptance] })).toEqual({
+      kind: 'due',
+      months: 24,
+      due: '2028-03-10',
+      latest: null,
+      fromInspection: false,
+    });
+    expect(due({ visits: [acceptance] })).toMatchObject({
+      due: '2026-12-05',
+      fromInspection: true,
+    });
+    // A late check starts a new two years, also within three months.
+    expect(due({ visits: [visit('full-service', '2028-04-20'), check] })).toMatchObject({
+      due: '2030-04-20',
+    });
+    expect(due({ fuel: 'liquid', powerWatts: 10_000, visits: [check] })).toMatchObject({
+      due: '2027-03-10',
+    });
+    // Solid fuel has no acceptance check to count from.
+    expect(due({ fuel: 'solid', visits: [acceptance] })).toEqual({ kind: 'no-visit', months: 12 });
+    expect(due({ fuel: null, visits: [check] })).toEqual({ kind: 'unknown' });
+    expect(due({})).toEqual({ kind: 'no-visit', months: 24 });
+  });
+
+  it('asks for the Brussels certificate within thirty days', () => {
+    const inspected = visit('first-inspection', '2026-03-01');
+    expect(reportBy(boiler(), visit('full-service', '2026-03-01'), 'brussels')).toBe('2026-03-31');
+    expect(reportBy(boiler(), inspected, 'brussels')).toBe('2026-03-31');
+    expect(reportBy(boiler({ fuel: 'solid' }), inspected, 'brussels')).toBeNull();
+    expect(reportBy(boiler(), visit('full-service', '2024-11-30'), 'brussels')).toBeNull();
+  });
+
+  const topUp = (doneOn: string, quantityGrams: number | null): ApplianceVisit =>
+    visit('refrigerant-added', doneOn, { quantityGrams });
+
+  it('works out the leak loss per calendar year from every top-up', () => {
+    const visits = [
+      topUp('2026-11-02', 100),
+      topUp('2026-02-01', 300),
+      topUp('2025-12-31', 80),
+      visit('installed', '2025-01-10', { quantityGrams: 4_000 }),
+      visit('refrigerant-recovered', '2026-02-01', { quantityGrams: 50 }),
+    ];
+    const unit = cooling({ visits });
+    expect(leakLoss(unit, '2026')).toEqual({
+      year: '2026',
+      addedGrams: 400,
+      partial: false,
+      percent: 10,
+    });
+    expect(leakLoss(unit, '2026', '2026-02-01')).toMatchObject({ percent: 7.5 });
+    expect(leakLoss(unit, '2025')).toMatchObject({ percent: 2 });
+    expect(leakLoss(unit, '2024')).toBeNull();
+    expect(leakLoss(cooling({ visits, chargeGrams: null }), '2026')).toMatchObject({
+      percent: null,
+    });
+    expect(leakLoss(cooling({ visits: [topUp('2026-01-02', null)] }), '2026')).toMatchObject({
+      partial: true,
+      percent: 0,
+    });
+  });
+
+  it.each<[string, Partial<Appliance>, readonly string[], readonly string[]]>([
+    ['at 5 %', { visits: [topUp('2026-01-02', 200)] }, [], []],
+    ['above 5 %', { visits: [topUp('2026-01-02', 201)] }, ['over5'], ['over5']],
+    [
+      'above 10 % two years in a row',
+      { visits: [topUp('2026-01-02', 401), topUp('2025-01-02', 401)] },
+      ['over5', 'twice'],
+      ['over5', 'twice'],
+    ],
+    [
+      'above 10 % with a year between',
+      { visits: [topUp('2026-01-02', 401), topUp('2024-01-02', 401)] },
+      ['over5'],
+      ['over5'],
+    ],
+    [
+      'above 100 % over 30 kg',
+      { chargeGrams: 30_001, visits: [topUp('2026-01-02', 30_002)] },
+      ['over5', 'over100'],
+      ['over5'],
+    ],
+    ['an HFO', { gasGroup: 'hfo', visits: [topUp('2026-01-02', 401)] }, [], []],
+    ['on neither list', { gasGroup: 'none', visits: [topUp('2026-01-02', 401)] }, ['perhaps'], []],
+    ['under 5 tonnes', { co2eKg: 4_999, visits: [topUp('2026-01-02', 401)] }, [], ['perhaps']],
+    [
+      'no CO2 equivalent',
+      { co2eKg: null, visits: [topUp('2026-01-02', 401)] },
+      ['perhaps'],
+      ['perhaps'],
+    ],
+    [
+      'sealed under 10 tonnes',
+      { sealed: true, visits: [topUp('2026-01-02', 401)] },
+      [],
+      ['perhaps'],
+    ],
+    [
+      'perhaps sealed',
+      { sealed: null, visits: [topUp('2026-01-02', 401)] },
+      ['perhaps'],
+      ['perhaps'],
+    ],
+    ['no charge', { chargeGrams: null, visits: [topUp('2026-01-02', 401)] }, [], []],
+  ])('leak loss limits: %s', (_, over, flanders, brussels) => {
+    expect(lossAdvice(cooling(over), 'flanders')?.warnings.map(({ kind }) => kind)).toEqual(
+      flanders,
+    );
+    expect(lossAdvice(cooling(over), 'brussels')?.warnings.map(({ kind }) => kind)).toEqual(
+      brussels,
+    );
+  });
+
+  it('keeps naming two years above 10 % after a later, smaller top-up', () => {
+    const visits = [topUp('2026-01-02', 120), topUp('2025-01-02', 480), topUp('2024-01-02', 480)];
+    expect(lossAdvice(cooling({ visits }), 'flanders')?.warnings).toEqual([
+      { kind: 'over5', years: ['2025'] },
+      { kind: 'twice', years: ['2024', '2025'] },
+    ]);
+  });
+
+  it('works out no leak loss where Flie holds no such rule', () => {
+    const visits = [topUp('2026-01-02', 401)];
+    expect(lossAdvice(cooling({ visits }), 'wallonia')).toBeNull();
+    expect(lossAdvice(cooling({ visits }), null)).toBeNull();
+    expect(lossAdvice(cooling(), 'flanders')).toBeNull();
   });
 
   it.each<[string, Partial<Appliance>, number | 'none' | 'unknown']>([
@@ -164,7 +313,10 @@ describe('maintenance rules', () => {
       companyNumber: 'C-1',
       gasOrigin: 'reclaimed',
     });
-    expect(missingOnCopy(topUp)).toEqual(['reason', 'gasSource']);
+    expect(missingOnCopy(topUp, cooling())).toEqual(['reason', 'gasSource']);
+    // A first filling names the nominal charge in tonnes of CO2 equivalent as well.
+    const filled = { ...topUp, kind: 'installed', gasOrigin: 'new' } as const;
+    expect(missingOnCopy(filled, cooling({ co2eKg: null }))).toEqual(['co2e']);
   });
 
   it('lists what is to do, earliest first and unknown last', () => {

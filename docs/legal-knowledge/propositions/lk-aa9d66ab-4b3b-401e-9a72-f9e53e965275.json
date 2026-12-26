@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-aa9d66ab-4b3b-401e-9a72-f9e53e965275",
   "kind": "deadline",
   "title": "Flemish Environmental Permit Government Decree 2015, art. 162/3 (version from 1 June 2017): if a general technical failure occurred in the fourteen days before a mandatory digital application, request or notification is filed, and the filing date determines the applicable rules, the filing is deemed made on the filing day minus the number of days of the failure; a failure in the fourteen days before the start of the twelve-month period of art. 70, § 1, and the thirty-six-month period of art. 390, § 1, of the decree of 25 April 2014 reduces those periods by the days of failure",
@@ -52,6 +52,7 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); art. 162/3 is shown in its version from 1 June 2017. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
     "What counts as a 'general technical failure' and how it is established or announced was not found in the assigned text. Arts. 70 and 390 of the decree of 25 April 2014 were not read.",
+    "LR5 improvement 2026-12-25: split into lk-5a2ee198-8081-4ea2-93ae-644f897e872d (art. 162/3, second paragraph) and lk-5ed6752f-4bf0-4b34-8b82-9120832922f3 (art. 162/3, first paragraph), each with the art. 162/1 definition of a general technical failure and the art. 162/2 list; this record is kept as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -68,14 +69,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "165785b3ebd9776c0d9035e0f702d50a0f4de490b243a52ae2704790146fed3f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 162/3 in full; the deemed earlier filing date and the shortening of the twelve-month and thirty-six-month periods by the days of a general technical failure are as stated. It applies to a company that files digitally close to a change of rules."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the two paragraphs of art. 162/3, which have separate triggers and effects: the reduction of the twelve- and thirty-six-month periods (first paragraph) and the deemed earlier filing date for determining the applicable rules (second paragraph). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-5a2ee198-8081-4ea2-93ae-644f897e872d",
+      "lk-5ed6752f-4bf0-4b34-8b82-9120832922f3"
+    ]
   }
 }

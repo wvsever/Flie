@@ -43,4 +43,16 @@ export const PLAN_ROUTES: Routes = [
     path: 'apprentices',
     loadComponent: () => import('./apprentices').then((m) => m.ApprenticesPage),
   },
+  {
+    path: 'flexi-jobs',
+    loadComponent: () => import('./flexi-jobs').then((m) => m.FlexiJobsPage),
+  },
+  {
+    path: 'student-contracts',
+    loadComponent: () => import('./student-contracts').then((m) => m.StudentContractsPage),
+  },
+  {
+    path: 'worker-requests',
+    loadComponent: () => import('./worker-requests').then((m) => m.WorkerRequestsPage),
+  },
 ];

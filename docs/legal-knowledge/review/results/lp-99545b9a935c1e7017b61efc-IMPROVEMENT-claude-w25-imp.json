@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-99545b9a935c1e7017b61efc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:40:30Z",
+  "completedAt": "2026-12-24T15:50:00Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    }
+  ],
+  "assigned": ["lk-e70f8c51-92f3-4755-88a1-2699ab3b27af"],
+  "items": [
+    {
+      "propositionId": "lk-e70f8c51-92f3-4755-88a1-2699ab3b27af",
+      "inputSha256": "83642722c4f5ad5baaa609a97bed1b6ebdbf3ef542fe4595f4a2bd0a3f6ac55e",
+      "outputSha256": "920bb4413f9b3b5a5cdeda1c6923a643b5da522d0eae3e2f9fb94f8a7d20bd71",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Soil Decree art. 64 lets OVAM impose a duty to draw up and submit to OVAM, within a set term, a proposal for a small or large change or supplement of the conformity-declared (limited) soil remediation project, or where appropriate a new (limited) project. The action says OVAM 'may impose deadline for changes or supplementation', which states a duty to carry out changes rather than to submit a proposal, and omits the limited-project variant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Action: 'OVAM may impose the duty to draw up and submit to OVAM, within a term it sets, a proposal for a small or large change or supplement of the conformity-declared soil remediation project or limited soil remediation project (first paragraph) or, where appropriate, a new soil remediation project or new limited soil remediation project (second paragraph).'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. Art. 64, first sentence (e1): OVAM 'kan ... de verplichting opleggen om binnen een welbepaalde termijn een voorstel tot kleine of grote wijziging of aanvulling van het conformverklaard bodemsaneringsproject of conformverklaard beperkt bodemsaneringsproject op te stellen en bij de OVAM in te dienen'; second sentence (e2): 'een nieuw bodemsaneringsproject of nieuw beperkt bodemsaneringsproject op te stellen en aan de OVAM te bezorgen'. The action now states a duty to draw up and submit a proposal (or, where appropriate, a new project), includes the limited-project variants and marks both as discretionary ('kan').",
+          "resolutionEvidence": ["e1", "e2", "p-a4e58a1ec9e4c885bd802b7e"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The actor joins OVAM with an undefined 'remediation project responsible party'; art. 64 names only OVAM as actor and does not say on whom the duty is imposed, so the addressee is unknown and must not be stated as a defined party.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: OVAM. Add a limitation that art. 64 does not name the person on whom the duty is imposed (unknown; art. 63 speaks of the 'opdrachtgever' of the project or works).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. Art. 64 says only that OVAM 'kan ... de verplichting opleggen' and names no addressee. Actor is now OVAM, with the addressee stated as unknown; a limitation notes that art. 63 (version 1124457) speaks of 'de opdrachtgever van het bodemsaneringsproject, het beperkt bodemsaneringsproject of de bodemsaneringswerken' as context only, not as the art. 64 addressee.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-a4e58a1ec9e4c885bd802b7e",
+            "p-95fbebc445e1413100c5fa0e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f3] The conditions array is empty although art. 64 sets them: during the execution of the remediation works; on OVAM's own findings or a report of the soil remediation expert directing the works; the measures in the conformity-declared project do not, or not sufficiently, lead to the results laid down in the conformity certificate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add these three conditions with e1.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted. The three art. 64 triggers ('tijdens de uitvoering van de bodemsaneringswerken'; 'op basis van eigen bevindingen of op basis van een verslag van de bodemsaneringsdeskundige onder wiens leiding de bodemsaneringswerken worden uitgevoerd'; measures 'niet of in onvoldoende mate leiden tot de resultaten vastgelegd in het conformiteitsattest') are now conditions with e1; the OVAM-set term ('binnen een welbepaalde termijn') is in timing with e1 and e2.",
+          "resolutionEvidence": ["e1", "p-a4e58a1ec9e4c885bd802b7e"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f4] Art. 65 opens an appeal by any interested party against OVAM's decisions under arts. 63 and 64 (procedure of arts. 153-155); the record does not mention it, and the kind 'obligation' fits a discretionary OVAM power less well than the record wording suggests.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to the art. 65 appeal (separate rule).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted in part. Art. 65 (version 1083044): 'Alle belanghebbenden kunnen tegen de beslissing van de OVAM, vermeld in artikelen 63 en 64, een beroep indienen bij de Vlaamse Regering overeenkomstig de bepalingen van artikel 153 tot en met 155.' A limitation now points to this appeal as a separate rule. Kind 'obligation' is kept: the schema has no kind for a power, and the record concerns the obligation OVAM imposes; the action and a limitation now state that OVAM's power is discretionary.",
+          "resolutionEvidence": ["p-83d5f8b683a96fb93e7be36d", "e1"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 64 names only OVAM; it does not say on whom the obligation to submit a modification proposal or new project is imposed. \"Remediation project responsible party\" is not a term of the text, and the record (kind obligation) does not make clear that the rule is a discretionary OVAM power (\"kan\").",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: OVAM; state the power as discretionary and that the addressee of the imposed obligation is not named in art. 64 (unknown), with art. 63 (commissioning party of the project or works) as context only.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted (same point as rev-a f2). Art. 64 names only OVAM ('kan ze de verplichting opleggen') and no addressee; actor is now OVAM with the addressee unknown, the action marks the power as discretionary, and art. 63 ('opdrachtgever') is mentioned in a limitation as context only.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-a4e58a1ec9e4c885bd802b7e",
+            "p-95fbebc445e1413100c5fa0e"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f2] Conditions are left empty although art. 64 sets them: during execution of the remediation works, on OVAM's own findings or a report of the supervising soil remediation expert, OVAM judges that the measures of the declared-conform (restricted) project do not or insufficiently lead to the results set in the conformity certificate. The art. 65 appeal of all interested parties to the Flemish Government (arts. 153-155; future art. 65 reads only dots, commencement unknown) is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the trigger into /conditions and add a limitation referring to the art. 65 appeal and its future dotted version.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The art. 64 trigger is now in conditions (e1). A limitation refers to the art. 65 appeal of all interested parties to the Flemish Government under arts. 153 to 155 (version 1083044, end date to be determined by the Flemish Government) and to the archived future version 1429122 of art. 65, whose text reads only '...' and whose start date is to be determined by the Flemish Government; its effect is stated as unknown.",
+          "resolutionEvidence": ["e1", "p-83d5f8b683a96fb93e7be36d", "p-dda2e404ebb2455a0d7c6357"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4e58a1ec9e4c885bd802b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d5f8b683a96fb93e7be36d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dda2e404ebb2455a0d7c6357",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fbebc445e1413100c5fa0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication of the Soil Decree of 27 October 2006 and its amending decrees (only the archived Codex Vlaanderen consolidations were read)"
+      ],
+      "notes": "LR5 improvement 2026-12-24: action, actor, conditions, timing and two limitations corrected from Soil Decree arts. 63, 64 and 65 (Codex versions 1124457, 1083043, 1083044 and future 1429122)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9645 propositions, worktree at main ece1a45cfb05 with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9645 records, 3807 edges, 0 errors, 0 dependency cycles, 36 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-36988784-10fc-4d74-8b20-b91664afcffc and validate.history fr-60eceea2-3556-4307-b254-02db54b473b9",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main ece1a45cfb05, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 83642722c4f5 -> 920bb4413f9b"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-99545b9a935c1e7017b61efc, fence 2043 (scope improvement:lp-7f4fd166dfe5914bed308ce3), routed by improvement.plan fr-4dcc1582-8eed-449a-ac83-ef896eedfb6e. Findings handled: the blind Opus INITIAL_REVIEW results claude-w25-rev-a (CORRECT, 2 MAJOR, 2 MINOR) and claude-w25-rev-b (PASS, 2 MINOR); all resolved, none dismissed. The FINAL_REVIEW lp-f6a7553b940c67adde8ed213 claude-20261224-lr7-dates-68 had no findings. No split, merge or new record. No other proposition cites arts. 64 or 65 of the Soil Decree, so no twin or duplicate was found."
+}

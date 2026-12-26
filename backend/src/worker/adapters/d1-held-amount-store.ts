@@ -13,6 +13,8 @@ const COLUMNS = {
   reference: 'reference',
   heldOn: 'held_on',
   endsOn: 'ends_on',
+  invoiceId: 'invoice_id',
+  supplierInvoiceId: 'supplier_invoice_id',
 } as const satisfies Record<keyof HeldFields, string>;
 
 const toRelease = (row: Row): HeldRelease => ({
@@ -41,10 +43,13 @@ export class D1HeldAmountStore extends D1Records<HeldFields> implements HeldAmou
       this.db.prepare(
         `SELECT h.*, p.label AS project_label,
            COALESCE(c.provisional_on, a.provisional_on, ${breyne('provisional_on')}) AS provisional_on,
-           COALESCE(c.final_on, a.final_on, ${breyne('final_on')}) AS final_on
+           COALESCE(c.final_on, a.final_on, ${breyne('final_on')}) AS final_on,
+           COALESCE(i.number, s.number) AS invoice_number
          FROM held_amounts h JOIN projects p ON p.id = h.project_id
          LEFT JOIN project_acceptances a ON a.project_id = h.project_id
          LEFT JOIN public_contracts c ON c.project_id = h.project_id
+         LEFT JOIN invoices i ON i.id = h.invoice_id
+         LEFT JOIN supplier_invoices s ON s.id = h.supplier_invoice_id
          ORDER BY p.label, h.party, h.id LIMIT ${String(HELD_MAX)}`,
       ),
       this.db.prepare('SELECT * FROM held_releases ORDER BY asked_on, created_at, id'),
@@ -59,9 +64,32 @@ export class D1HeldAmountStore extends D1Records<HeldFields> implements HeldAmou
         projectLabel: String(row['project_label']),
         provisionalOn: row['provisional_on'] as string | null,
         finalOn: row['final_on'] as string | null,
+        invoiceNumber: row['invoice_number'] as string | null,
         releases: byAmount.get(amount.id) ?? [],
       };
     });
+  }
+
+  private async exists(sql: string, id: string, projectId: string): Promise<boolean> {
+    return (await this.db.prepare(sql).bind(id, projectId).first()) !== null;
+  }
+
+  hasInvoice(id: string, projectId: string): Promise<boolean> {
+    return this.exists(
+      `SELECT 1 FROM invoices
+       WHERE id = ? AND project_id = ? AND kind = 'invoice' AND state = 'issued'`,
+      id,
+      projectId,
+    );
+  }
+
+  hasSupplierInvoice(id: string, projectId: string): Promise<boolean> {
+    return this.exists(
+      `SELECT 1 FROM supplier_invoices
+       WHERE id = ? AND kind = 'invoice' AND (project_id = ? OR project_id IS NULL)`,
+      id,
+      projectId,
+    );
   }
 
   override remove(id: string, actorId: string, at: string): Promise<boolean> {

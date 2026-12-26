@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
   "kind": "exception",
-  "title": "Possible EPB derogations for temporary and small detached buildings",
+  "title": "Energiedecreet art. 11.1.4, 6° and 7° (version from 9 April 2022): the Flemish Government may grant exemptions or derogations from EPB requirements for temporary constructions and for detached buildings with a total usable floor area under 50 m²; Energiebesluit arts. 9.1.21 and 9.1.22, first paragraph, lay down exemptions",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -35,42 +35,102 @@
       "versionStart": "2022-04-09",
       "versionEnd": "",
       "quote": "7° voor alleenstaande gebouwen met een totale bruikbare vloeroppervlakte van minder dan 50 m2;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+      "versionId": "1545997",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "De EPB-eisen zijn niet van toepassing op alleenstaande gebouwen met een totale bruikbare vloeroppervlakte van minder dan 50 m2."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+      "versionId": "1285886",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De EPB-eisen zijn niet van toepassing voor gebouwen waarvoor een omgevingsvergunning voor stedenbouwkundige handelingen voor bepaalde duur, met toepassing van artikel 68, tweede lid, van het decreet van 25 april 2014 betreffende de omgevingsvergunning verleend wordt en voor zover de totale duur van die omgevingsvergunning van bepaalde duur twee jaar niet overschrijdt."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 37. In artikel 9.1.22, eerste lid, van hetzelfde besluit, gewijzigd bij de besluiten van de Vlaamse Regering van 4 april 2014 en 10 december 2021, wordt de zinsnede \", tenzij het gebouw een zorgwoning bevat\" opgeheven."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-219aadcb147b3ad7a79603f3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 68. Artikels 33, 34, 36, 37, 38, 39 en 54 zijn uitsluitend van toepassing op dossiers waarvoor de melding wordt gedaan, of de aanvraag van een omgevingsvergunning voor stedenbouwkundige handelingen wordt ingediend vanaf 1 januari 2027."
     }
   ],
   "actor": {
     "text": "Flemish Government",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "May grant exemptions or derogations from the EPB requirements it establishes.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "May grant exemptions or derogations from the EPB requirements it establishes, for the two categories below.",
+    "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Temporary structures or detached buildings within the stated floor-area limit.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Point 6°: temporary constructions (tijdelijke constructies).",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Point 7°: detached buildings with a total usable floor area of less than 50 m².",
+      "evidenceIds": ["e1", "e3"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "Implementing exemption: Energiebesluit art. 9.1.22, first paragraph (version from 20 July 2026): the EPB requirements do not apply to detached buildings with a total usable floor area of less than 50 m².",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Implementing exemption: Energiebesluit art. 9.1.21 (version from 23 February 2017): the EPB requirements do not apply to buildings for which an environmental permit for urban-development acts of limited duration is granted under art. 68, second paragraph, of the decree of 25 April 2014 on the environmental permit, provided the total duration of that permit does not exceed two years. The Energiebesluit does not state that this article implements point 6°.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Art. 37 of the Government decree of 29 May 2026 deleted the words \", tenzij het gebouw een zorgwoning bevat\" (unless the building contains a care dwelling) from art. 9.1.22, first paragraph; under art. 68 of that decree, art. 37 applies only to files notified or applied for from 1 January 2027. For earlier files the exemption for detached buildings under 50 m² thus did not cover a building containing a care dwelling; the complete earlier wording of art. 9.1.22 is not archived.",
+      "evidenceIds": ["e6", "e7", "e4"]
+    }
+  ],
   "quantities": [
     {
       "text": "Detached building total usable floor area strictly below 50 m².",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "evidenceIds": ["e3", "e4"]
     }
   ],
   "limitations": [
-    "Article 11.1.4 points 6–7: statutory discretion, not automatic exemption. Other categories are not assessed by this proposition; verify implementing rules.",
-    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+    "Art. 11.1.4, points 6° and 7°, is an enabling power. The Government has exercised it: Energiebesluit art. 9.1.22, first paragraph, exempts detached buildings under 50 m² from the EPB requirements, and art. 9.1.21 exempts buildings with an urban-development permit of limited duration of at most two years. Whether a temporary construction outside art. 9.1.21 is exempt is not settled by these texts and stays UNKNOWN; the unit definitions of Energiebesluit art. 1.1.1 were not assessed here. Other points of art. 11.1.4 are not assessed by this proposition.",
+    "Archived wording only (Codex Vlaanderen consolidations; amending Government decree of 29 May 2026 as archived); the Belgian Official Gazette texts were not read. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule.",
+    "LR5 improvement 2026-12-24: blind Opus initial reviews (claude-w25-rev-a, MAJOR; claude-w25-rev-b, MINOR; package lp-13abb346ef682f8d80cc65cf) found the limitation \"statutory discretion, not automatic exemption\" misleading because the archived Energiebesluit lays down the exemptions; arts. 9.1.21 and 9.1.22, first paragraph, and the transitional rule of art. 68 of the Government decree of 29 May 2026 are added, and the two categories are listed as separate conditions. The earlier formal review bound the previous digest and is cleared for re-review. Quotations re-checked against the archived text."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
-    "propositionSha256": "609a0bd556fea5b3f6556851d62e98ae9b3b34d8b2f7860ecff3ad46d1203065",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 11.1.4, points 6 and 7, lets the Government grant exemptions or derogations from EPB requirements for temporary constructions and detached buildings under 50 m2; it is a power, not an automatic exemption. It fits the EPB entry's test of works not concerned, and the implementing order is not saved."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The record joined a power of the Government with two exemptions, one of which changes for files from 1 January 2027. Successors: lk-fc118191-f2d9-475f-9930-09d04bffe484 (power, from 9 April 2022); lk-b616b826-2441-4851-b39f-0743e4257166 (temporary permit, from 23 February 2017); lk-b7347284-c73d-41ed-95bc-f87935637dc9 (buildings under 50 m², files up to 31 December 2026); lk-135bcd7f-c9d4-4341-a3f6-3d41e36d3970 (the same, files from 1 January 2027). Original text and history are kept.",
+    "successorIds": [
+      "lk-fc118191-f2d9-475f-9930-09d04bffe484",
+      "lk-b616b826-2441-4851-b39f-0743e4257166",
+      "lk-b7347284-c73d-41ed-95bc-f87935637dc9",
+      "lk-135bcd7f-c9d4-4341-a3f6-3d41e36d3970"
+    ]
   }
 }

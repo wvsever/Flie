@@ -1,0 +1,855 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f11a91080f65ea055d6319dd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:45:45Z",
+  "completedAt": "2026-12-25T04:53:31Z",
+  "assigned": [
+    "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+    "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+    "lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721",
+    "lk-539db5fe-9237-4af6-801a-3a2a7a12eecc",
+    "lk-8496503d-1101-4a38-9c7b-6dce029309aa",
+    "lk-8cc55382-ed46-4bc0-a5b5-aef4c7a79f65",
+    "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+    "lk-c4294ced-f022-4061-a427-399d68f06bed",
+    "lk-c4aabd5a-70fe-443d-aced-170b6f44c04c",
+    "lk-d88df858-7265-44d8-bf92-d9a2af248217"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+      "inputSha256": "3da17213016af6d9de71d21ef17432e9818eca6f87bd048b72b236b07c7d158f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 5.189, § 2 of the Besluit Vlaamse Codex Wonen van 2021 (version 1535853, read in full) itself says that the works of the first paragraph, 1° to 6°, 'komen in aanmerking voor een verbouwlening als vermeld in artikel 5.162/1, eerste lid, 2°', and the listed insulation work (4°, a)) is insulation 'die voldoet aan de criteria' of art. 6.4.1/1. So the read binding text links the loan to the same works list; it does not by itself support the sheet's footnote 5 that a layer below the minimum qualifies for MVL, and the loan conditions in the Energiebesluit (verbouwlening, art. 1.1.1, § 2, 102°/3 and the loan articles) were not read. The record's statement that the MVL legal basis 'was not read' understates what the cited article says.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e91"],
+          "proposedCorrection": "Add to the limitations that art. 5.189, § 2, third paragraph links the verbouwlening to the same listed works, so footnote 5's MVL statement is unconfirmed and possibly at odds with the binding list until the Energiebesluit loan provisions are read; keep it as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit provisions on the verbouwlening (art. 1.1.1, § 2, 102°/3 and the loan articles): not read; the sheet's MVL statements stay unconfirmed",
+        "Ministerial decree of 25 February 2026, art. 6, 5° (MVP floor rules from 1 March 2026): read for context only; held in separate records"
+      ],
+      "attestation": {
+        "propositionSha256": "3da17213016af6d9de71d21ef17432e9818eca6f87bd048b72b236b07c7d158f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors placing floor insulation issue the quotes and invoices on which a customer's Mijn VerbouwPremie or Mijn VerbouwLening application relies.",
+        "blind": true
+      },
+      "notes": "Quotations match the archived sheet (pp. 6/9) and Energiebesluit art. 6.4.1/1, § 1, first paragraph, 5° (version 1536065) and BVCW art. 5.189, § 2, 4°, a) (version 1535853). Rd >= 2 m2K/W, related works and exclusions correctly attributed; guidance not stated as law. No duplicate found among active records."
+    },
+    {
+      "propositionId": "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+      "inputSha256": "bc66474fe1dcb66421888fee193935d67ac182b1068f942946aeedb12679bb5d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 5.189, § 2 of the Besluit Vlaamse Codex Wonen van 2021 (version 1535853, read in full) itself says that the works of the first paragraph, 1° to 6°, 'komen in aanmerking voor een verbouwlening als vermeld in artikel 5.162/1, eerste lid, 2°', and the listed insulation work (1°, a)) is insulation 'die voldoet aan de criteria' of art. 6.4.1/1. So the read binding text links the loan to the same works list; it does not by itself support the sheet's footnote 5 that a layer below the minimum qualifies for MVL, and the loan conditions in the Energiebesluit (verbouwlening, art. 1.1.1, § 2, 102°/3 and the loan articles) were not read. The record's statement that the MVL legal basis 'was not read' understates what the cited article says.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e91"],
+          "proposedCorrection": "Add to the limitations that art. 5.189, § 2, third paragraph links the verbouwlening to the same listed works, so footnote 5's MVL statement is unconfirmed and possibly at odds with the binding list until the Energiebesluit loan provisions are read; keep it as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit provisions on the verbouwlening (art. 1.1.1, § 2, 102°/3 and the loan articles): not read",
+        "Ministerial decree of 25 February 2026, art. 6, 1° (MVP roof rules from 1 March 2026): read for context only; held in separate records"
+      ],
+      "attestation": {
+        "propositionSha256": "bc66474fe1dcb66421888fee193935d67ac182b1068f942946aeedb12679bb5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Roofing and insulation contractors issue the quotes, invoices and certificates for a customer's Mijn VerbouwPremie or Mijn VerbouwLening application.",
+        "blind": true
+      },
+      "notes": "Rd >= 4.5 m2K/W matches Energiebesluit art. 6.4.1/1, § 1, first paragraph, 1° and BVCW art. 5.189, § 2, 1°, a); Ug <= 1.0 W/m2K for roof windows and domes matches 5.189, § 2, 1°, f); footnote 3 and 5 markers verified in the archived PDF (pp. 2/9, 5/9, 6/9). Related-works rule correctly pointed to art. 5.189, § 3. No duplicate found."
+    },
+    {
+      "propositionId": "lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721",
+      "inputSha256": "706f1500422de5f4fa52a60e8f89cbc280c7149e3b4137b1ebeb853453cb617c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bada4b7a72658ea28c8fb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Snapshot dates of the VEKA web pages: not recorded (record says so)"],
+      "attestation": {
+        "propositionSha256": "706f1500422de5f4fa52a60e8f89cbc280c7149e3b4137b1ebeb853453cb617c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that grants, takes or transfers a building right or long lease on a building in Flanders, or renovates for such a party, is affected by whether the renovation obligation applies.",
+        "blind": true
+      },
+      "notes": "Circular OMG/VEKA 2022/1 point 3.1 and point 4 (effect 1 January 2023) quoted correctly; Energiebesluit arts. 9.3.1, § 1 (version 1546003) and 9.3.4 (version 1546005) from 1 September 2026 say 'vestigen of overdragen' and six years; roof exemptions in arts. 9.3.2 and 9.3.5 correctly pointed to; Energiedecreet art. 11.2/2.1, § 1 confirms the triggering transactions. Circular and pages kept as guidance. No duplicate found."
+    },
+    {
+      "propositionId": "lk-539db5fe-9237-4af6-801a-3a2a7a12eecc",
+      "inputSha256": "eb8d80d384bb36b3c354a58c2ea6bbf866c518620cb8e60efbb2ab0a258a4be8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac76564cedcc262e0f06524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab7db4e0789ee47e0ddde69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a406d1bd14a95be82359259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c60ca8940341fc657c1f8f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3a09ca4e7b7fb470e58d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-35558040-4906-4204-ab1b-54d38afa8eba": "1482d14423a1418ecf67cac8fa5b3ffa3fb6ed84baca112d9d454950db4a3c57"
+      },
+      "unreadSources": [
+        "Energiebesluit annex IX (air-supply requirements) and ministerial decree of 28 December 2018, annex 18/4, part IX.2: not read; not needed for the proof list",
+        "Binding proof rule for the Mijn VerbouwLening: not read (record says so)"
+      ],
+      "attestation": {
+        "propositionSha256": "eb8d80d384bb36b3c354a58c2ea6bbf866c518620cb8e60efbb2ab0a258a4be8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Window contractors supply the invoices and quotes that serve as ventilation proof in a customer's Mijn VerbouwPremie or loan file.",
+        "blind": true
+      },
+      "notes": "Sheet text (p. 3/9) quoted correctly and kept as guidance; binding comparison with art. 5 of the ministerial decree of 28 June 2022 (version 1528128 from 1 July 2025, no end date; the 2026 decree repeals only the 26 June 2025 decree) and BVCW art. 5.189, § 2, fourth and fifth paragraphs is accurate. DEPENDS_ON target lk-35558040 read at digest 1482d144...; it states the art. 5 proof list, no duplication of the guidance claim."
+    },
+    {
+      "propositionId": "lk-8496503d-1101-4a38-9c7b-6dce029309aa",
+      "inputSha256": "a3ba276d1e548a333c5902919f26b4d9eaea1e8b778d527a7478342b9eca454f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the binding rules on which costs count for windows and doors were not read except the veranda exclusion. The 2026 ministerial decree read for the veranda exclusion also states, in art. 6, 6°, j) (and art. 3, 6°, d)), that only glazing in rooms that are directly or indirectly heated after placement qualifies, which confirms the sheet's heated-space line for glazing; BVCW art. 5.189, § 2, 3° lists the joinery works.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Cite art. 6, 6°, j) of the ministerial decree of 25 February 2026 for the heated-space condition on glazing and narrow the 'not read' statement to the grille and other cost lines.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-694bd42d193569c5c8132947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc7c9fee2e9b01a0c8fd64f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a406d1bd14a95be82359259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c60ca8940341fc657c1f8f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3a09ca4e7b7fb470e58d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a3ba276d1e548a333c5902919f26b4d9eaea1e8b778d527a7478342b9eca454f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Window contractors draw up the quotes and invoices whose cost split the agency uses for Mijn VerbouwPremie and loan applications.",
+        "blind": true
+      },
+      "notes": "Sheet lines (pp. 7/9) quoted correctly; veranda exclusion and definition verified in the decree of 25 February 2026 (art. 1, 4°; art. 3, 6°, e); art. 6, 6°, k)); the distinction from the art. 5 proof rule of the 2022 decree is correct. No duplicate found."
+    },
+    {
+      "propositionId": "lk-8cc55382-ed46-4bc0-a5b5-aef4c7a79f65",
+      "inputSha256": "f9f44e9d55f046752f72882c20653ba6325c8bd5ec32f3aa4c5763a72edb3bd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-21339a0f505b75968765ccb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d317152e7839fe62291aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f5ed7b4cbfc92756f8c29b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed8d4c715800e41c9c370ed8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5346c4a2ca5b12fada143bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f77c33cd819a729c5efa8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The act that emptied Energiebesluit art. 12.3.8 from 1 July 2025: not identified (record says so)"
+      ],
+      "attestation": {
+        "propositionSha256": "f9f44e9d55f046752f72882c20653ba6325c8bd5ec32f3aa4c5763a72edb3bd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical rule on which contractor invoices counted for energy-premium applications filed before 1 January 2023; stated as historical.",
+        "blind": true
+      },
+      "notes": "Art. 33 text and art. 50, 2° entry into force (1 July 2022) verified in the archived Justel text; Energiebesluit art. 12.3.8 version 1527413 from 1 July 2025 has text '...', and the Codex text valid on 7 January 2027 shows the same. Stated as historical. No other active record states the 27-month rule."
+    },
+    {
+      "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+      "inputSha256": "d304e47d18e70ca113207595687391216e45928312c1cb6ebce76c792ae89c42",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins five separately amendable rules of Energiebesluit art. 6.4.1/6, § 5: (1) apply only after the final invoice (first paragraph), (2) 24-month invoice window (second), (3) 24-month window for notifying a ventilation system (third), (4) cap of each premium and of their sum at the invoice amount excluding VAT (fourth) and (5) minimum EUR 1,000 per category (fifth). Art. 18 of the decree of 29 May 2026 changes only the first paragraph from 1 January 2027, which shows they are separate rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e8"],
+          "proposedCorrection": "Split into one record per paragraph; only the cap (fourth paragraph) and the ventilation-system notification window (third paragraph) need new records, each versioned 1 July 2025 to 31 December 2026 and from 1 January 2027.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Three of the rules duplicate active atomic records on main that state the same paragraphs of art. 6.4.1/6, § 5: the final-invoice rule is lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d (wording until 31 December 2026) and lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e (from 1 January 2027); the 24-month invoice window is lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 and lk-c3ff1747-3904-4137-9f02-09acd500b88f; the EUR 1,000 minimum is lk-d3df466e-e3fd-41a2-8536-1e756708fdf2 and lk-29ff227e-c759-4435-8bee-9bc7834be3a9.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e11"],
+          "proposedCorrection": "Keep lk-c9514efe, lk-51506d46, lk-b1db21a5, lk-c3ff1747, lk-d3df466e and lk-29ff227e for those rules and retire this record into them; move only the cap and ventilation-notification rules into new atomic successors.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6478303d359629789875e008",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c980329a70519675c352cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09d24244780d49baf595ce7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cf9410b2980835166b6f08a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit art. 6.4.1/6 versions between 1 July 2022 and 1 July 2025: not archived (record says so)"
+      ],
+      "attestation": {
+        "propositionSha256": "d304e47d18e70ca113207595687391216e45928312c1cb6ebce76c792ae89c42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors' invoices must meet these invoice-date, amount and final-invoice rules for a customer's Flemish energy-premium application.",
+        "blind": true
+      },
+      "notes": "Every quotation checked against art. 23 of the decree of 4 February 2022, Energiebesluit art. 6.4.1/6, § 5 (version 1527401, 1 July 2025 to 31 December 2026), the Codex text valid on 7 January 2027 and arts. 18, 66 and 69 of the decree of 29 May 2026; the content is correct. The findings concern atomicity and duplication only."
+    },
+    {
+      "propositionId": "lk-c4294ced-f022-4061-a427-399d68f06bed",
+      "inputSha256": "0aae9c9d83e3e40e484071506cdaded633c94ee27dd669f21d6f85f55beb79d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Besides the pages' reading that an inheritance does not trigger the obligation, the title and action also state the statutory rule that a running obligation passes to the heir or legatee (Energiedecreet art. 11.2/2.1, § 1, second paragraph, 1°), which the limitations say is held in lk-2b4bb183-43c5-43ae-b09e-b1f41c41499b. The record is correct, but the second rule is better left to that record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Keep the statutory passing rule only as a pointer to lk-2b4bb183 in the limitations and drop it from the title and action.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2f308e27cda6bcac8716eac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Snapshot dates of the VEKA web pages: not recorded (record says so)"],
+      "attestation": {
+        "propositionSha256": "0aae9c9d83e3e40e484071506cdaded633c94ee27dd669f21d6f85f55beb79d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company inheriting or acquiring buildings, or advising clients on renovation duties, needs to know which transactions start the Flemish renovation obligation.",
+        "blind": true
+      },
+      "notes": "Both VEKA pages quoted correctly; Energiedecreet art. 11.2/2.1, § 1 (version 1540861 from 1 September 2026) names sale, exchange, gift, contribution and building right or long lease as triggers and passes a running obligation to the heir; inheritance is not a trigger. The residential page's '5-jarige looptijd' is correctly noted as stale. No duplicate found."
+    },
+    {
+      "propositionId": "lk-c4aabd5a-70fe-443d-aced-170b6f44c04c",
+      "inputSha256": "884033fe365e0ba344bf1c08b509c8c4a00802b98b2510b666922812c5a0c267",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d1243f066e3dcfd751ce15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Snapshot dates of the VEKA web pages: not recorded (record says so)"],
+      "attestation": {
+        "propositionSha256": "884033fe365e0ba344bf1c08b509c8c4a00802b98b2510b666922812c5a0c267",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company buying or selling shares in a company that holds buildings in Flanders needs to know whether the renovation obligation is triggered.",
+        "blind": true
+      },
+      "notes": "Both pages quoted correctly and the reading stays the agency's; Energiedecreet art. 11.2/2.1, § 1 and Energiebesluit arts. 9.3.1 and 9.3.4 name only transactions on the building or real rights, consistent with the pages; no binding text on share deals read. No duplicate found."
+    },
+    {
+      "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "inputSha256": "378b0c9eb390b0b7dbd02c884ec3f5f46b4c58fc0da74c649ab656f8aeafc2fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says it is not clear from the extraction which application rows the architect-or-certificate condition of art. 6.4.1/1, § 1, first paragraph, 4° covers. The archived Codex HTML of version 1536065 puts that condition in a cell with rowspan=\"2\", so it covers both rows (applications before 1 July 2025 and from 1 July 2025 to 28 February 2026); the STS condition for cavity filling in 2° is likewise rowspan=\"2\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e15"],
+          "proposedCorrection": "Replace the sentence with: in the archived Codex table the architect-or-certificate condition (4°) and the STS condition (2°) span both application rows (before 1 July 2025 and 1 July 2025 to 28 February 2026).",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 5.189, § 2 of the Besluit Vlaamse Codex Wonen van 2021 (version 1535853, read in full) itself says that the works of the first paragraph, 1° to 6°, 'komen in aanmerking voor een verbouwlening als vermeld in artikel 5.162/1, eerste lid, 2°', and the listed insulation work (2°, a) to c)) is insulation 'die voldoet aan de criteria' of art. 6.4.1/1. So the read binding text links the loan to the same works list; it does not by itself support the sheet's footnote 5 that a layer below the minimum qualifies for MVL, and the loan conditions in the Energiebesluit (verbouwlening, art. 1.1.1, § 2, 102°/3 and the loan articles) were not read. The record's statement that the MVL legal basis 'was not read' understates what the cited article says.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e91"],
+          "proposedCorrection": "Add to the limitations that art. 5.189, § 2, third paragraph links the verbouwlening to the same listed works, so footnote 5's MVL statement is unconfirmed and possibly at odds with the binding list until the Energiebesluit loan provisions are read; keep it as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "STS 71-1 (Belgian technical specification for cavity-wall insulation): not archived",
+        "Energiebesluit art. 8.5.1, § 1, 8° (competence certificate for inside-wall insulation): not read",
+        "Energiebesluit provisions on the verbouwlening: not read"
+      ],
+      "attestation": {
+        "propositionSha256": "378b0c9eb390b0b7dbd02c884ec3f5f46b4c58fc0da74c649ab656f8aeafc2fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors insulating outer walls issue the quotes, invoices and certificates for a customer's Mijn VerbouwPremie or Mijn VerbouwLening application.",
+        "blind": true
+      },
+      "notes": "Rd >= 2 (inside) and >= 3 (outside) m2K/W, STS for cavity filling and the architect-or-certificate condition match Energiebesluit art. 6.4.1/1, § 1, first paragraph, 2° to 4° (version 1536065, HTML table read) and BVCW art. 5.189, § 2, 2°. Sheet wording ('door gecertificeerd aannemer of aannemer begeleid door architect') correctly contrasted with the binding text. No duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.6
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+    },
+    {
+      "sourceId": "mvp-contractor-information-sheet",
+      "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Blind initial review from the prepared bundle and the archived sources at origin/main (sources unchanged since the base commit). Other reviews, second opinions and results were not opened."
+}

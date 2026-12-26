@@ -1,0 +1,441 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-23e47f4cbe8993359e4e8585",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-sr1594"
+  },
+  "baseCommit": "937631fb930fad1edfe3cc6628e459856a8b67a7",
+  "startedAt": "2026-12-24T18:22:30Z",
+  "completedAt": "2026-12-24T18:26:02Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-foreign-workers-amendment-2025-11-28",
+      "sourceSha256": "2d4c07ff1da629f954b60e49274fd056a16bd5502d7ad77770b7ecaeb37c9afe"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "sourceSha256": "c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ],
+  "assigned": [
+    "lk-85725166-d918-4cf5-b130-1879661daa97",
+    "lk-bee6f095-281a-404c-abcb-fe60eac26c79"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+      "inputSha256": "f3da24087013e97233cbf9e9206df1b768c57df38bc8ea7c92f811b95defc670",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e8", "e17"],
+          "explanation": "Art. 2, § 1, 1°, of the decree of 7 December 2018 has two alternatives: a continuous period of at most ninety days, or at most ninety days within a period of one hundred and eighty days. The text says only 'work of at most ninety days', so the reference period is lost. The quotation carries it, and a permit and card are needed in both readings, so the duty itself does not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say: work of at most ninety days, either continuous or within a period of one hundred and eighty days."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/2/text",
+          "evidenceIds": ["e10"],
+          "explanation": "Art. 6 of the decree only exempts a person authorised to work by operation of law from applying for an authorisation to work. The text follows that wording exactly, but it stands among the exceptions, and the decree does not say in so many words that the employer's work permit of the Act falls away for these persons.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the decree does not expressly mention the employer's work permit here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b73cf61f936f7c85e56da364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6046419608ca4a7175ee8239",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43e9714899f677a406998571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ad866bf10517fd958372bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dec522fca0e66c93a5707fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4594972da054853359396096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f712f823b504f7509df339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d486a8f2424b81759715ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0677303d073b8693cb1a5ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e6aad92c96d0198f0095d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbed6e0233fbbd314169feed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737c3dedc4ea309cab12ea52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-646a3be8246e447e1298a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10cd0a5f2d7de0cc3103f070",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be80bf939ec0633bff4ee6ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fddd9f5fc0dcdf94d5123ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34046fd5a0905744b0857258",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-752970ddee3515a20a7e4605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-118839aca43a2b1cecc96324",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e90c180a004a4840f519b10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69318745dae7d7d0fe90343d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20cb02b2c37fa2dd70b2c9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da85197a53bd279605a18f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a330f3ce496a8f0b1f1cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e568b408c48fab39d8b1c2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1764289d15457280d71c2d61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3c4496ec3b91ffe39abfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-636753e6f7ee1dd094241618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d060d4bc5f0d0773a849e7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 9 May 2018, art. 11 (repealing Act): not archived; the reach of the repeal in Flanders stays UNKNOWN, as the record says.",
+        "Cooperation agreement of 2 February 2018 and implementing cooperation agreement of 6 December 2018: not archived.",
+        "Royal decree of 9 June 1999: not archived; art. 2, § 1, 3°, of the Flemish decree still refers to its au pair section.",
+        "Federal norms on the work card tied to a specific residence situation: not archived."
+      ],
+      "dependencyDigests": {},
+      "notes": "Checked art. 4, §§ 1 and 2, in the Flemish variant against the base text, arts. 2, 3, 6, 7 and 8 of the Act, the publisher's repeal note and list of amending acts, the current Codex articles, art. 6, § 1, IX, 3° and 4°, of the Special Act and the legal bases of the decree of 28 November 2025. The latest Flemish amendment of the Act in the archive (19 June 2026) changes art. 12/4 only. Prior permit and use within its limits are kept together because the second is the direct effect of the same permit in the same paragraph. Not triggered, for example: a third-country national with an authorisation to work of indefinite duration.",
+      "attestation": {
+        "propositionSha256": "f3da24087013e97233cbf9e9206df1b768c57df38bc8ea7c92f811b95defc670",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish variant of art. 4 of the Act as printed in the archived consolidation, with the amendment in force from 1 October 2025, and the Codex versions of arts. 2, 3, 5, 6, 7 and 19 of the decree of 7 December 2018 without an end date. The effect of the federal repeal stays UNKNOWN and is bounded in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+      "inputSha256": "1a61ba3f11de4c9ffbaebc74012e9df84bdcc7438b166865011fb230e0762047",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e7", "e20"],
+          "explanation": "Art. 2, § 1, 1°, of the decree of 7 December 2018 has two alternatives: a continuous period of at most ninety days, or at most ninety days within a period of one hundred and eighty days. The text says only 'work of at most ninety days', so the reference period is lost. The quotation carries it, and a permit and card are needed in both readings, so the duty itself does not change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say: work of at most ninety days, either continuous or within a period of one hundred and eighty days."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "evidenceIds": ["e4"],
+          "explanation": "Art. 2, § 3, of the decree allows the joint work permit 'in toepassing van de eerste paragraaf, 1°', so only for work within the ninety-day case of art. 2, § 1, 1°. The text names the art. 18 applications and the group of fifteen, but not this limit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that it concerns only authorisations of at most ninety days under art. 2, § 1, 1°."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/3/text",
+          "evidenceIds": ["e12"],
+          "explanation": "Art. 6 of the decree only exempts a person authorised to work by operation of law from applying for an authorisation to work. The text follows that wording exactly, but it stands among the exceptions, and the decree does not say in so many words that the work card of the Act falls away for these persons.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the decree does not expressly mention the work card here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60c5f4f0b756908dd8f273fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4fd9011c2bfd869e0941e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ad866bf10517fd958372bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec522fca0e66c93a5707fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d486a8f2424b81759715ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0677303d073b8693cb1a5ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f25dc26c8931c50cd3bbd39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4594972da054853359396096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f712f823b504f7509df339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be80bf939ec0633bff4ee6ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fddd9f5fc0dcdf94d5123ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb471b099b31d1099b1dc27a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b3554452f87b1d10e6c4af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6a1fc1c0f9fb65ea2150b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10cd0a5f2d7de0cc3103f070",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-646a3be8246e447e1298a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96e6aad92c96d0198f0095d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbed6e0233fbbd314169feed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737c3dedc4ea309cab12ea52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b73cf61f936f7c85e56da364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6046419608ca4a7175ee8239",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43e9714899f677a406998571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce90b67ab5c108acbd724089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d66ec4e2bf1ca56eb9c04510",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c58d9ca0e957402def161f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34046fd5a0905744b0857258",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-752970ddee3515a20a7e4605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-118839aca43a2b1cecc96324",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e90c180a004a4840f519b10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69318745dae7d7d0fe90343d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20cb02b2c37fa2dd70b2c9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da85197a53bd279605a18f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a330f3ce496a8f0b1f1cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1764289d15457280d71c2d61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3c4496ec3b91ffe39abfd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-636753e6f7ee1dd094241618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d060d4bc5f0d0773a849e7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 9 May 2018, art. 11 (repealing Act): not archived; the reach of the repeal in Flanders stays UNKNOWN, as the record says.",
+        "Cooperation agreement of 2 February 2018 and implementing cooperation agreement of 6 December 2018: not archived.",
+        "Royal decree of 9 June 1999: not archived; art. 2, § 1, 3°, of the Flemish decree still refers to its au pair section.",
+        "Federal norms on the work card tied to a specific residence situation: not archived."
+      ],
+      "dependencyDigests": {},
+      "notes": "Checked art. 5 in the Flemish variant, arts. 2, 3, 4, §§ 3 and 4, 6 and 7 of the Act (the consolidation prints no Flemish variant of arts. 6 and 7), the repeal note, and arts. 2, 3, 5, 6, 16, 19, 82, 83 and 85 of the decree of 7 December 2018. The Codex dates art. 82 and the articles of chapter 8 read from 1 September 2019, as art. 85 implies for the start of the implementing cooperation agreement; the record rightly calls this an indication only. Not triggered, for example: a worker covered by a joint work permit, if art. 6 still applies.",
+      "attestation": {
+        "propositionSha256": "1a61ba3f11de4c9ffbaebc74012e9df84bdcc7438b166865011fb230e0762047",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish variant of art. 5 of the Act as printed in the archived consolidation, with the amendment in force from 1 October 2025; art. 5 is also on the publisher's list of articles kept for au pairs. Whether arts. 6 and 7 still apply in Flanders stays UNKNOWN and is bounded in the title, conditions and exceptions.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.1,
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.0,
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7"
+    }
+  ],
+  "notes": "Second independent final review. No other conclusion on these digests was read."
+}

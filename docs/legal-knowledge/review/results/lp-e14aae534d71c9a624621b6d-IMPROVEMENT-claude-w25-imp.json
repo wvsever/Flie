@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e14aae534d71c9a624621b6d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "startedAt": "2026-12-25T05:12:36Z",
+  "completedAt": "2026-12-25T05:19:13Z",
+  "assigned": ["lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385"],
+  "items": [
+    {
+      "propositionId": "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385",
+      "inputSha256": "5aba16dc7f5fc31b73a2e816db14ee3da4a15ea4146963cf6c5ab36724453664",
+      "outputSha256": "b3190b43b30405ea083b2a7af868f6592097d3426dc6a2967485c5a697df5cd1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[claude-w25-rev-b f1] The permit deviation from the annex V free-use values is stated as a VLAREM-only permission, but soil above the annex V values is used as soil only under the five cumulative conditions of VLAREBO art. 161, para 2 (version 1356532 from 1 April 2019, archived; no future version), which art. 162 expressly preserves and which art. 5.60.3, para 2, 2 makes binding for acceptance in a rubric 60 installation (VLAREBO title III, chapter XIII covers arts. 158-210). Those conditions include no additional groundwater pollution, no additional exposure risk, a rubric 60 ceiling expressed against the destination type 'waarin de put wordt ingedeeld' (para 2, 4), and verification by a technical report and a receiving-land study (para 4). The record says art. 161 was not read although it is archived, so the exception as stated is incomplete and may be read as sufficient on the permit alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e7"],
+          "missingSource": "flemish-vlarebo-2007 art. 161 (passage p-bec5af8153da5412d4e43dc7)",
+          "proposedCorrection": "Quote VLAREBO art. 161, para 2, 1-5 and para 4 (version 1356532) and state that soil used under a permit deviation must also meet those cumulative conditions; note that art. 161, para 2, 4 measures the rubric 60 ceiling against the destination type in which the pit is classified, add it to the open question on 'conform hun nabestemming' and annex IV art. 4/1, and link lk-05951928 for the builder's study.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREBO: art. 161 (version 1356532 from 1 April 2019, no later or future version) sits in title III, chapter XIII, and § 2 lets soil above the annex V values be used as soil only under five conditions, checked under § 4 with a technical report and a receiving-land study; VLAREM II art. 5.60.3, § 2, 2° requires compliance with all of chapter XIII for acceptance. A new linked exception quotes § 2 (1° to 5°) and § 4 with art. 5.60.3, § 2, 2°, states that a permit deviation alone does not make such soil acceptable, notes that § 2, 4° measures the rubric 60 ceiling against the destination type in which the pit lies and is classified and adds that to the open question, and cross-refers lk-05951928 and lk-8c77a728; the limitation saying art. 161 was not read is corrected and the title extended.",
+          "resolutionEvidence": ["e21", "e22", "e23", "e24", "e25", "e26", "e27"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bec5af8153da5412d4e43dc7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREBO art. 161, § 2 (version 1356532)"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREBO art. 161, § 4"
+        },
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREM II art. 5.60.3, § 2, 2° (version from 1 April 2019; same version in the Codex copy of 13 December 2026)"
+        },
+        {
+          "passageId": "p-e3a53afd7249bb400305329b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 161, § 1: free use at or below annex V"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2b816006-73e9-4802-992d-abeedc16bb2f": "4e27bcecff2ad3b641e6268a191d0c8d4f57f2753e45be5416f6bfa3bb8a31a5"
+      },
+      "unreadSources": [
+        "VLAREBO annex V values (archived, not read; the record does not restate them)",
+        "Authentic Belgian Official Gazette texts of VLAREM II and VLAREBO (only archived Codex Vlaanderen consolidations read)"
+      ],
+      "notes": "Only finding f1 of claude-w25-rev-b was open; claude-w25-rev-a passed the record with no findings. lk-8c77a728-0fdd-4533-92af-0dba058a63ab has a DEPENDS_ON edge to this record and is not edited."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10029 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10029 records, 4347 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-a56d30ed-7d79-40b1-b32c-bcc76c1585e5 and validate.history fr-88db4159-016e-4c3e-b4b9-ce104956d2f8",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true; history requires an IMPROVEMENT chain 5aba16dc7f5f -> b3190b43b304"
+    }
+  ],
+  "notes": "Findings-only improvement routed by improvement.plan fr-8b0c6ce9-cb23-40f0-81c3-d26852a254f3 for parent package lp-343a106a841e90d79a2de209; one record edited, no splits or merges. Finding copied from the published INITIAL_REVIEW result of claude-w25-rev-b."
+}

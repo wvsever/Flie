@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-577c61984f239c623a45e510",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+  "startedAt": "2026-12-25T02:40:17Z",
+  "completedAt": "2026-12-25T02:46:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ],
+  "assigned": [
+    "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+    "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+    "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+    "lk-af5c7917-954b-4905-9632-a034005128a9",
+    "lk-bff6e9cc-5066-4ff8-b42b-7573220947cd",
+    "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+    "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f",
+    "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+    "lk-f1ffdb17-24da-49e0-959a-ad0ee7b98344",
+    "lk-f41505b0-5674-4956-babe-02597df3733a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
+      "inputSha256": "d7023257de8079db7ba2a360b828b0320d534e7daac26fe7b5eafd3854ad6632",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Besluit Vlaamse Codex Wonen van 2021, book 5, part 5, title 3, chapter 1 as in force before 1 July 2025 (the allowance the rule refers to); not needed to verify the restriction itself."
+      ],
+      "attestation": {
+        "propositionSha256": "d7023257de8079db7ba2a360b828b0320d534e7daac26fe7b5eafd3854ad6632",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish energy premium rule binding any investor applicant, including a construction company applying for its own building; not a duty of the contractor as such.",
+        "blind": true
+      },
+      "notes": "Quote checked against Codex version 1527401 (1 July 2025 to 31 December 2026) of art. 6.4.1/6, § 7, and against version 1545978 (from 1 January 2027), whose § 7 is identical. Art. 66 and art. 69 of the decree of 29 May 2026 read in the archived text; art. 18 only amends § 5, first paragraph. No duplicate: lk-ffd6353d records the 2027 version."
+    },
+    {
+      "propositionId": "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+      "inputSha256": "3bf6d81f6f9c193f4528331b1a9ba86c4963d998fcc0c210e21654a11b080181",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The record states the nominal DABM art. 16.6.3quater, first and second paragraphs ranges (one month to five years and EUR 100 to 500,000 intentional; one month to three years and EUR 100 to 350,000 negligent) as the punishment and, in a limitation, says no Criminal Code conversion or surcharge applies because none is stated in the DABM. That is not the law in force: under art. 11 of the Special Act of 8 August 1980 Book I of the Criminal Code applies to decree penalties, and from 1 September 2026 Book I art. 78, § 1 (Act of 29 February 2024, commencement set by the Act of 30 March 2026) reads a special-law penalty without a level by its maximum: more than three up to five years as a level 3 penalty (6°) and one up to three years as a level 2 penalty (7°); the minimum and maximum fine amounts set in the special law are multiplied by 8 (second paragraph; art. 1, third paragraph, of the Act of 5 March 1952 sends such laws there; open question 49 settles the factor 8, the 10 reading is not law). For facts before 1 September 2026 the amounts are raised by the surcharge decimes then applicable. So the fine for facts from 1 September 2026 is EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (negligent), within a level 3 or level 2 penalty, not the nominal ranges presented. The alternative administrative fine of art. 16.6.5 is an administrative fine and is not affected.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the nominal ranges labelled as the amounts in the decree, and add (with evidence from criminal-code-book-1-introduction-act-2024-02-29 art. 78, § 1, 6° and 7° and second paragraph, and special-act-institutional-reform-1980-08-08 art. 11) that for facts from 1 September 2026 the intentional offence is read as a level 3 penalty and the negligent offence as a level 2 penalty, with fine amounts multiplied by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000); for earlier facts the surcharge decimes applicable at the time. Remove the limitation that no conversion or surcharge applies, and align the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Criminal Code Book I art. 78 (conversion of special-law penalties, multiplication by 8), read in the archived Justel text."
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Remainder of art. 78, read in the archived Justel text."
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Special Act of 8 August 1980 art. 11: Book I of the Criminal Code applies to decree penalties."
+        }
+      ],
+      "unreadSources": [
+        "Nature Conservation Decree of 21 October 1997 (annexes and art. 36bis/art. 25), not archived; affects which species, habitats and areas are covered, as the record states."
+      ],
+      "notes": "All quotations checked against the archived Codex text of DABM title XVI (art. 16.6.3quater, first and second paragraphs from 12 July 2018, arts. 16.6.1, 16.6.5 and 16.6.6 from 1 April 2026; no future version of these articles listed). Conduct, conditions, actor, exceptions and the art. 16.6.5/16.6.6 statements are correct; no active duplicate (lk-1015fa80 is the general offence and lk-22013a5e the art. 16.6.5 fine). Only the criminal penalty reading blocks."
+    },
+    {
+      "propositionId": "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+      "inputSha256": "d0ac43e63a3a9fd98fcd56df79e28ef8ebd5384c2409f434933d6e77698e7081",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The record states the nominal DABM art. 16.6.2 ranges (one month to five years and EUR 100 to 500,000 intentional; one month to three years and EUR 100 to 350,000 negligent) as the punishment and, in a limitation, says no Criminal Code conversion or surcharge applies because none is stated in the DABM. That is not the law in force: under art. 11 of the Special Act of 8 August 1980 Book I of the Criminal Code applies to decree penalties, and from 1 September 2026 Book I art. 78, § 1 (Act of 29 February 2024, commencement set by the Act of 30 March 2026) reads a special-law penalty without a level by its maximum: more than three up to five years as a level 3 penalty (6°) and one up to three years as a level 2 penalty (7°); the minimum and maximum fine amounts set in the special law are multiplied by 8 (second paragraph; art. 1, third paragraph, of the Act of 5 March 1952 sends such laws there; open question 49 settles the factor 8, the 10 reading is not law). For facts before 1 September 2026 the amounts are raised by the surcharge decimes then applicable. So the fine for facts from 1 September 2026 is EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (negligent), within a level 3 or level 2 penalty, not the nominal ranges presented. The same applies to the default fine of at most EUR 43.75 for small public nuisance (art. 16.6.2, § 2): a fine above EUR 25 is read as a level 1 penalty (art. 78, § 1, 9°), with the amount multiplied by 8 (at most EUR 350). The alternative administrative fine of art. 16.6.5 is an administrative fine and is not affected.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the nominal ranges labelled as the amounts in the decree, and add (with evidence from criminal-code-book-1-introduction-act-2024-02-29 art. 78, § 1, 6° and 7° and second paragraph, and special-act-institutional-reform-1980-08-08 art. 11) that for facts from 1 September 2026 the intentional offence is read as a level 3 penalty and the negligent offence as a level 2 penalty, with fine amounts multiplied by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000); for earlier facts the surcharge decimes applicable at the time. Remove the limitation that no conversion or surcharge applies, and align the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9295eb383e02ba79cbfd7613",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Criminal Code Book I art. 78 (conversion of special-law penalties, multiplication by 8), read in the archived Justel text."
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Remainder of art. 78, read in the archived Justel text."
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Special Act of 8 August 1980 art. 11: Book I of the Criminal Code applies to decree penalties."
+        }
+      ],
+      "unreadSources": [],
+      "notes": "All quotations checked against the archived Codex text of DABM title XVI (art. 16.6.2 from 12 July 2018, arts. 16.6.1, 16.6.5 and 16.6.6 from 1 April 2026; no future version of these articles listed). Conduct, conditions, actor, exceptions and the art. 16.6.5/16.6.6 statements are correct; no active duplicate (lk-1015fa80 is the general offence and lk-22013a5e the art. 16.6.5 fine). Only the criminal penalty reading blocks."
+    },
+    {
+      "propositionId": "lk-af5c7917-954b-4905-9632-a034005128a9",
+      "inputSha256": "fd5960a581bd1d73cc5ba969d503fc48b6e8e72860dcb18905ac44f570dc6d83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e5359dabbc4990780a137a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d7d2265382e386e5e1f5221",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9fe53fc1227ff4669d68fd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 1 (classification list) designating temporary, mobile or movable installations: not read; the record says so."
+      ],
+      "attestation": {
+        "propositionSha256": "fd5960a581bd1d73cc5ba969d503fc48b6e8e72860dcb18905ac44f570dc6d83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate classified installations on sites and yards; the definition decides how temporary or mobile installations are treated under DABM title V.",
+        "blind": true
+      },
+      "notes": "Art. 5.1.1, 11° (version from 3 November 2026) and art. 5.2.1, § 2, second paragraph (from 23 February 2017) checked word for word in the archived DABM text; the decree of 10 July 2026 art. 20 replaces only 13°, art. 23 sets commencement by the Government, at the latest 1 January 2027. No future version of art. 5.1.1 listed. No active duplicate."
+    },
+    {
+      "propositionId": "lk-bff6e9cc-5066-4ff8-b42b-7573220947cd",
+      "inputSha256": "d706fa47120b0145fd44abae2882911d7e759f9b375a80fe0edd65b0ca5dd2ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and actor do not pinpoint the provision (Energiebesluit art. 6.4.1/6, § 3, fourth paragraph) or say that the restriction concerns only the premiums of arts. 6.4.1/1/1 and 6.4.1/5/1; the action text does name them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name art. 6.4.1/6, § 3, fourth paragraph and the premiums of arts. 6.4.1/1/1 and 6.4.1/5/1 in the title; actor: the investor who was granted such a premium."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d706fa47120b0145fd44abae2882911d7e759f9b375a80fe0edd65b0ca5dd2ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish energy premium rule binding any investor applicant, including a construction company applying for its own building.",
+        "blind": true
+      },
+      "notes": "Quote checked against Codex version 1545978 (from 1 January 2027) of art. 6.4.1/6, § 3; the earlier version 1527401 has the same sentence (recorded in lk-8dd7889d; the 2022 wording in lk-fef3afda), so these are version records, not duplicates. Art. 18 of the decree of 29 May 2026 changes only § 5; art. 69 brings it into force on 1 January 2027; art. 66 read."
+    },
+    {
+      "propositionId": "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+      "inputSha256": "5ec0acbbf66fffcc6049f35ecf0ee0d4fe9809bcf74a81172a43d8ad262a7fd8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The record states the nominal DABM art. 16.6.3ter ranges (one month to five years and EUR 100 to 500,000 intentional; one month to three years and EUR 100 to 350,000 negligent) as the punishment and, in a limitation, says no Criminal Code conversion or surcharge applies because none is stated in the DABM. That is not the law in force: under art. 11 of the Special Act of 8 August 1980 Book I of the Criminal Code applies to decree penalties, and from 1 September 2026 Book I art. 78, § 1 (Act of 29 February 2024, commencement set by the Act of 30 March 2026) reads a special-law penalty without a level by its maximum: more than three up to five years as a level 3 penalty (6°) and one up to three years as a level 2 penalty (7°); the minimum and maximum fine amounts set in the special law are multiplied by 8 (second paragraph; art. 1, third paragraph, of the Act of 5 March 1952 sends such laws there; open question 49 settles the factor 8, the 10 reading is not law). For facts before 1 September 2026 the amounts are raised by the surcharge decimes then applicable. So the fine for facts from 1 September 2026 is EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (negligent), within a level 3 or level 2 penalty, not the nominal ranges presented. The alternative administrative fine of art. 16.6.5 is an administrative fine and is not affected.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the nominal ranges labelled as the amounts in the decree, and add (with evidence from criminal-code-book-1-introduction-act-2024-02-29 art. 78, § 1, 6° and 7° and second paragraph, and special-act-institutional-reform-1980-08-08 art. 11) that for facts from 1 September 2026 the intentional offence is read as a level 3 penalty and the negligent offence as a level 2 penalty, with fine amounts multiplied by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000); for earlier facts the surcharge decimes applicable at the time. Remove the limitation that no conversion or surcharge applies, and align the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Criminal Code Book I art. 78 (conversion of special-law penalties, multiplication by 8), read in the archived Justel text."
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Remainder of art. 78, read in the archived Justel text."
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Special Act of 8 August 1980 art. 11: Book I of the Criminal Code applies to decree penalties."
+        }
+      ],
+      "unreadSources": [
+        "Nature Conservation Decree of 21 October 1997 (annexes and art. 36bis/art. 25), not archived; affects which species, habitats and areas are covered, as the record states."
+      ],
+      "notes": "All quotations checked against the archived Codex text of DABM title XVI (art. 16.6.3ter from 12 July 2018, arts. 16.6.1, 16.6.5 and 16.6.6 from 1 April 2026; no future version of these articles listed). Conduct, conditions, actor, exceptions and the art. 16.6.5/16.6.6 statements are correct; no active duplicate (lk-1015fa80 is the general offence and lk-22013a5e the art. 16.6.5 fine). Only the criminal penalty reading blocks."
+    },
+    {
+      "propositionId": "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f",
+      "inputSha256": "bf66120a2a69cdaf43eeb4a4c850d512d671dd9c4131e49e72200bd369cdfe56",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The record states the nominal DABM art. 16.6.3 ranges (one month to five years and EUR 100 to 500,000 intentional; one month to three years and EUR 100 to 350,000 negligent) as the punishment and, in a limitation, says no Criminal Code conversion or surcharge applies because none is stated in the DABM. That is not the law in force: under art. 11 of the Special Act of 8 August 1980 Book I of the Criminal Code applies to decree penalties, and from 1 September 2026 Book I art. 78, § 1 (Act of 29 February 2024, commencement set by the Act of 30 March 2026) reads a special-law penalty without a level by its maximum: more than three up to five years as a level 3 penalty (6°) and one up to three years as a level 2 penalty (7°); the minimum and maximum fine amounts set in the special law are multiplied by 8 (second paragraph; art. 1, third paragraph, of the Act of 5 March 1952 sends such laws there; open question 49 settles the factor 8, the 10 reading is not law). For facts before 1 September 2026 the amounts are raised by the surcharge decimes then applicable. So the fine for facts from 1 September 2026 is EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (negligent), within a level 3 or level 2 penalty, not the nominal ranges presented. The alternative administrative fine of art. 16.6.5 is an administrative fine and is not affected.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the nominal ranges labelled as the amounts in the decree, and add (with evidence from criminal-code-book-1-introduction-act-2024-02-29 art. 78, § 1, 6° and 7° and second paragraph, and special-act-institutional-reform-1980-08-08 art. 11) that for facts from 1 September 2026 the intentional offence is read as a level 3 penalty and the negligent offence as a level 2 penalty, with fine amounts multiplied by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000); for earlier facts the surcharge decimes applicable at the time. Remove the limitation that no conversion or surcharge applies, and align the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02d59f5e8d7291bcbd58ad9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22c0d7744f0220cf24670c7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Criminal Code Book I art. 78 (conversion of special-law penalties, multiplication by 8), read in the archived Justel text."
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Remainder of art. 78, read in the archived Justel text."
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Special Act of 8 August 1980 art. 11: Book I of the Criminal Code applies to decree penalties."
+        }
+      ],
+      "unreadSources": [],
+      "notes": "All quotations checked against the archived Codex text of DABM title XVI (art. 16.6.3 from 12 July 2018, arts. 16.6.1, 16.6.5 and 16.6.6 from 1 April 2026; no future version of these articles listed). Conduct, conditions, actor, exceptions and the art. 16.6.5/16.6.6 statements are correct; no active duplicate (lk-1015fa80 is the general offence and lk-22013a5e the art. 16.6.5 fine). Only the criminal penalty reading blocks."
+    },
+    {
+      "propositionId": "lk-d9bbe379-c7dc-4687-abed-c9e396110e54",
+      "inputSha256": "b7360cc9c1dd684b2d8c75da4b9303ed15c257e2e5378fbf0dcfdc495d6e01f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 4.3.1, second paragraph (version from 1 December 2025) adds a further exclusion: for projects or project parts solely for defence, or solely aimed at the response to civil emergencies, no environmental impact assessment is required where the Flemish Government decides case by case that applying it would harm those purposes. It is not listed among the exceptions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 4.3.1, second paragraph exclusion for defence and civil-emergency projects, with its case-by-case Government decision."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Besides the version from 1 January 2100, the archived Codex also lists a version of art. 4.3.3 from 3000-01-01 (a placeholder start); neither is current law, but the limitation mentions only the 2100 version.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention that the Codex also lists a version from a placeholder date (3000-01-01), not in force."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68782345536359bb2f246f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5725a1881333b08c14e3583f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-467f1ded04ae9e7f17312c8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae73666066995d1fc672ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d24fcfaa16c1da41bc0ba84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75f08e83912105689ac9646d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5175327560d713f95d8266a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-575ea860e4cdf895a5a35dbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c50f021eedd780678b0a01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fce686caa8ab9688db4b83b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f7eb71abf47de634b01e0a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 24 October 2025 (annexes 1 and 2 designating project categories): not archived, as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "b7360cc9c1dd684b2d8c75da4b9303ed15c257e2e5378fbf0dcfdc495d6e01f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is bound when it is the permit applicant for a project (own developments, yards or depots); otherwise the duty falls on the client.",
+        "blind": false
+      },
+      "notes": "Arts. 4.1.1, 5°, d) and 13°, a), 4.3.3 (6 April 2026 to 31 December 2099) and 4.3.6 (from 20 August 2026) checked in the archived text. Not blind: member listed in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-f1ffdb17-24da-49e0-959a-ad0ee7b98344",
+      "inputSha256": "f8c798ebbae467cfd4c19b1220786f7750c8505984d9fe2000ad01185663fd01",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e5359dabbc4990780a137a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d7d2265382e386e5e1f5221",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9fe53fc1227ff4669d68fd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 1 (classification list) designating temporary, mobile or movable installations: not read; the record says so."
+      ],
+      "attestation": {
+        "propositionSha256": "f8c798ebbae467cfd4c19b1220786f7750c8505984d9fe2000ad01185663fd01",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate classified installations on sites and yards; the definition decides how temporary or mobile installations are treated under DABM title V.",
+        "blind": true
+      },
+      "notes": "Art. 5.1.1, 10° (version from 3 November 2026) and art. 5.2.1, § 2, second paragraph (from 23 February 2017) checked word for word in the archived DABM text; the decree of 10 July 2026 art. 20 replaces only 13°, art. 23 sets commencement by the Government, at the latest 1 January 2027. No future version of art. 5.1.1 listed. No active duplicate."
+    },
+    {
+      "propositionId": "lk-f41505b0-5674-4956-babe-02597df3733a",
+      "inputSha256": "da2706599be078a904ac498d58e9cb56c80215327acdcadd29cc2af1a5a9d02c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Codex also lists a future version of annex IV without a start date; it differs only in item 12 (reference to Regulation (EU) 2024/1157 instead of Regulation (EC) No 1013/2006). Not material to the items the record restates, but unmentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note the undated future version of annex IV (item 12 only)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a92a117c4350f46b13fabe75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e197bc64bd17b0fb5635b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d7f6a257f74bacc19211c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeba5e6163e10c7008a7ec7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c5b43377ccbfbb8879a13bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df936122212520ae32b3991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3103376ea0b3108c501eeabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea9511064bca33ee90bae166",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Environmental Liability Directive 2004/35/EC, not archived (relevant only to the reading of annex IV item 7, which the text itself supports).",
+        "Old VLAREM I classification list (rubric 53.2 and others), not archived, as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "da2706599be078a904ac498d58e9cb56c80215327acdcadd29cc2af1a5a9d02c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies are operators carrying out occupational activities, some listed in annex IV (waste management, water abstraction, use and storage of dangerous substances).",
+        "blind": false
+      },
+      "notes": "Arts. 15.1.1 (1°, 16°, 17°), 15.1.2, 15.1.5, 15.1.6 (§§ 1, 4, 7) and annex IV (from 29 January 2017) checked in the archived text. Not blind: member listed in knownReviewExposure; the law was verified independently."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.7
+    }
+  ],
+  "notes": "Blind initial review of the prepared bundle fr-f224ea01-5ffd-432b-8d54-357b39ddb341 against the archived sources; two members in knownReviewExposure attested non-blind."
+}

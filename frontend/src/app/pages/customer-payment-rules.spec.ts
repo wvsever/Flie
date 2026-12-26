@@ -1,6 +1,8 @@
 import {
+  askableCents,
   consumerTerm,
   groupOf,
+  letterTerm,
   openCents,
   type CollectedInvoice,
   type PaymentEntry,
@@ -19,6 +21,7 @@ const invoice = (over: Partial<CollectedInvoice> = {}): CollectedInvoice => ({
   dueOn: '2026-10-31',
   grossCents: 100_000,
   creditedCents: 0,
+  heldCents: 0,
   sellerName: 'Company Example',
   sellerAddress: '',
   sellerVatNumber: null,
@@ -70,6 +73,21 @@ describe('customer payments', () => {
     expect(groupOf(invoice({ dueOn: null }), today)).toBe('no-day');
   });
 
+  it('asks for what is open without what the customer holds back (BC68, ADR 0172)', () => {
+    const today = '2026-12-31';
+    const paid = (cents: number) => invoice({ entries: [entry('payment', cents)] });
+    const part = invoice({ heldCents: 5_000 });
+    expect([openCents(part), askableCents(part), groupOf(part, today)]).toEqual([
+      100_000,
+      95_000,
+      'late-more',
+    ]);
+    // Only the held money is left, or less than it because the customer paid a part of it.
+    expect(groupOf({ ...paid(95_000), heldCents: 5_000 }, today)).toBe('held');
+    expect(askableCents({ ...paid(97_000), heldCents: 5_000 })).toBe(0);
+    expect(groupOf({ ...paid(100_000), heldCents: 5_000 }, today)).toBe('settled');
+  });
+
   it.each([
     // Wednesday 23 December: 24 (1), Christmas out, Saturday 26 (2), Sunday out, Monday 28 (3).
     ['2026-12-23', '2026-12-28', '2027-01-10'],
@@ -86,5 +104,36 @@ describe('customer payments', () => {
       from: '2026-12-25',
       until: '2027-01-07',
     });
+  });
+});
+
+// BC66, art. XIX.2: a later reminder does not ask for payment before the first term ended.
+describe('letterTerm', () => {
+  const reminded = (over: Partial<CollectedInvoice> = {}): CollectedInvoice =>
+    invoice({
+      customerKind: 'consumer',
+      entries: [
+        { ...entry('reminder', null), happenedOn: '2026-12-23', channel: 'electronic' as const },
+      ],
+      ...over,
+    });
+
+  it('gives a first reminder the postal term from today', () => {
+    expect(letterTerm(invoice(), '2026-12-23')).toBe(consumerTerm('2026-12-23', 'post').until);
+  });
+
+  it('gives a first reminder that is e-mailed the shorter term it is then recorded with', () => {
+    expect(letterTerm(invoice(), '2026-12-23', 'electronic')).toBe('2027-01-06');
+  });
+
+  it('keeps the first term in a second reminder until it has ended', () => {
+    // Sent electronically on 23 December: 24 December to 6 January.
+    expect(letterTerm(reminded(), '2026-12-30')).toBe('2027-01-06');
+    expect(letterTerm(reminded(), '2027-01-06')).toBe('2027-01-06');
+    expect(letterTerm(reminded(), '2027-01-07')).toBeNull();
+  });
+
+  it('gives a business no such term', () => {
+    expect(letterTerm(invoice({ customerKind: 'business' }), '2026-12-23')).toBeNull();
   });
 });

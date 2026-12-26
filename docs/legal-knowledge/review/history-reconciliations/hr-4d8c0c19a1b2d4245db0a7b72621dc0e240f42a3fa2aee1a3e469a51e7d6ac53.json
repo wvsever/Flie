@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-42499355160a3fbce33fe11631d1e95d50708b296acc1e5192e4ac14083f1ed4",
+        "assessmentSha256": "42499355160a3fbce33fe11631d1e95d50708b296acc1e5192e4ac14083f1ed4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      },
+      {
+        "assessmentId": "qa-c5073b014c1f57a40e90129c410904a1afe5b34be26f73cab85bdf9966f84daf",
+        "assessmentSha256": "c5073b014c1f57a40e90129c410904a1afe5b34be26f73cab85bdf9966f84daf",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "facfe4f89fefc4ec81924873d946078d3646c9721563e59b97e73b91e7cb8f05",
+    "propositionId": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+    "results": [
+      {
+        "completedAt": "2026-12-23T19:45:48Z",
+        "disposition": "REJECT",
+        "itemSha256": "896a78db9227fac82b8c50bd4a68b9e9a97266d000dd3920d81dc31cb6eae57f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json",
+        "resultSha256": "6f7498d280a4c5e171e4bc12132524bd327a23fb048e01d2a3facc8350b309ce",
+        "reviewerSession": "claude-20261223-rev832"
+      },
+      {
+        "completedAt": "2026-12-17T16:04:47.087Z",
+        "disposition": "REJECT",
+        "itemSha256": "6012199a2b8dcdfbf75df1cdc938ecb8337d5ceb8e7389823edcf9967e066b19",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json",
+        "resultSha256": "e00415e9f7159a4e354730270000997ac12fb3f187e3a8042f335482ff2bf5d6",
+        "reviewerSession": "gpt62-lr7-agent19-20261217"
+      },
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "CORRECT",
+        "itemSha256": "d8ae0e14c94269ccd6f933fb0149bfd12a87768c4071525a188c2a258cf7643f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+        "reviewerSession": "claude-20261224-rv832b"
+      }
+    ],
+    "sourceDigests": {
+      "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    }
+  },
+  "packageId": "lp-b7802192e10a96de05468f63",
+  "fence": 2495,
+  "reviewerSession": "claude-20261224-rc832d",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["SCOPE", "MATERIALITY", "EVIDENCE_AVAILABILITY", "REMEDIATION_STRATEGY"],
+  "scope": "Compared article 23 of the royal decree of 20 July 2026 (archived Justel text, VERIFIED) and its articles 17 and 36 with point d.5 and table 7.6 of subsection 7.1.6.3 of AREI Book 3, version 05 of 28 October 2024 (VERIFIED), which is the text before the change. Not assessed: the replacement tables of articles 31 and 33, possible changes to Book 3 between version 05 of 28 October 2024 and the 2026 decree, later corrections, and the effect on any real line.",
+  "conclusion": "The reviews agree that the edits of article 23 are listed correctly. They differ on relevance and on how serious the missing context is. The archived Book 3 already set 1.45 for active conductors, guard wires and earth conductors. What disappears is the separate rule for Z-shaped locked cables: old table 7.6 gave 1.45 under normal wind pressure and lower values, down to 0.7, under exceptional pressure for most diameters. The record does not explain this. Article 17 adds that points d.1 to d.10 apply to supports of low-voltage and first-category high-voltage lines, and the record does not mention that limit. Both objections are supported. The two REJECT labels stand for no use to a construction company; CORRECT stands for a value that looks more general than it is and can be repaired from the archive. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json": "It confirmed the coefficient, the repeal and the new table numbers, and warned that article 17 and the full calculation were needed. The text supports this. It chose REJECT on relevance and did not turn the scope limit into a separate finding.",
+    "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json": "It read the old table and showed that 1.45 is not new and that the lower values for Z-shaped locked cables go. The text confirms this precisely, including that the lower values applied only under exceptional wind pressure. It treated the gap as minor and kept REJECT on relevance.",
+    "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json": "It called the missing scope of article 17 a major defect and chose CORRECT. The text confirms the limit and the record is indeed silent about it. Its phrase \"mostly lower values\" is loose: under normal wind pressure every value in the old table was also 1.45."
+  },
+  "evidence": [
+    {
+      "passageId": "p-1733c44866731c63e4306ee3",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 23 of the royal decree of 20 July 2026",
+      "passageSha256": "e4df11d32f840e560d76678a257a449091e4a654e4fa855649779376c2bb908d"
+    },
+    {
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 17 of the royal decree of 20 July 2026: scope of points d.1 to d.10",
+      "passageSha256": "b83cbe20fd383f7dd79817679b267654eab00b40c553f3eb86a743c00f7a4541"
+    },
+    {
+      "passageId": "p-ad0eb3901db285a83294aee8",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+      "versionId": "",
+      "provision": "AREI Book 3, point d.5, text before the change",
+      "passageSha256": "40ed7e09f8cf551af3b687a7776eec84d392457b474892f53b1634b6bb03362d"
+    },
+    {
+      "passageId": "p-6fb4b40ba18b0e7e8222144c",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+      "versionId": "",
+      "provision": "AREI Book 3, table 7.6 for Z-shaped locked cables, text before the change",
+      "passageSha256": "be8fb5509c7a6bb14d29c19223e82a37b518123ba5c53e5849c1c33f6d925444"
+    },
+    {
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 36 of the royal decree of 20 July 2026: entry into force",
+      "passageSha256": "06d139073342cd86ebc11859b6665692758625e4bb2838ca5082ce5375247d1d"
+    }
+  ],
+  "blockers": []
+}

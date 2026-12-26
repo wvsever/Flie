@@ -31,3 +31,7 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 - **Assembling it from the existing routes in the browser**, as other summaries are. The export could then not be audited reliably, and the scope would only be a matter of display.
 - **A free text for the recipient.** It could name an inspector, and the audit is kept for years. The kind of inspection is enough.
 - **Storing each dossier.** It would copy personal data under its own retention.
+
+## Note, 24 December 2026: the copy of the declaration
+
+Under a recorded declaration of works the dossier says that a copy belongs on the site, in a place easy to reach (agreement of joint committee 124 of 4 December 2014, 125599/CO/124, art. 4). The site page already reminds of it ([ADR 0030](0030-project-chain.md)). Flie does not record whether the copy is there. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).

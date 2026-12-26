@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0d5fa656-2cbc-4d84-8a74-4aa6e8160d7d",
   "kind": "threshold",
   "title": "Occupational exposure limit for asbestos fibres (8-hour time-weighted average): 0.01 fibre per cm3 from 21 December 2025 to 20 December 2029 and 0.002 fibre per cm3 from 21 December 2029; chrysotile now in the same Codex annex row as the amphiboles (royal decree of 19 December 2025 art. 4 and annex I, amending Codex arts. VI.3-2 and annex VI.1-1)",
@@ -202,8 +202,8 @@
     "The decree published on 30 December 2025 sets entry into force on 22 December 2025, one day after the first lowered value starts; the effect of that gap was not analysed.",
     "The annex row's column headings and unit were not visible in the extracted text.",
     "Flie does not plan or supervise asbestos removal; the relevance is records the company may keep in Flie (site, people present, training, notifications). Asbestos removal needs a recognised or listed company and a specialist prevention set-up that Flie does not replace.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "The royal decree of 25 May 2026 that replaced annex VI.1-1 is read only through the archived consolidated Codex (wellbeing-at-work-code-2017) and its Justel footnote; the decree itself was not read."
+    "The royal decree of 25 May 2026 that replaced annex VI.1-1 is read only through the archived consolidated Codex (wellbeing-at-work-code-2017) and its Justel footnote; the decree itself was not read.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -213,14 +213,36 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "ad100e7fac1da56c2cb407bed3a7270ba781efc354b4f862292dbe8255527006",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 4, art. 59 and annex I of the royal decree of 19 December 2025, Codex art. VI.3-39 and the consolidated annex VI.1-1 give the limit values and dates as stated; the FPS item is marked as guidance. It applies to an employer whose workers may be exposed to asbestos."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-12-22",
+      "evidenceIds": ["e9", "e3"],
+      "note": "Art. 64 of the royal decree of 19 December 2025: in force from 22 December 2025. The text lets the limit of 0.01 start on 21 December 2025, one day earlier; the later date is used. Before that the limit was 0.1 fibre per cm3."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date for the duty in the archived text. The value changes: 0.01 fibre per cm3 up to and including 20 December 2029, 0.002 from 21 December 2029; see the intervals. Later amendments not checked."
+    },
+    "intervals": [
+      {
+        "from": "2025-12-22",
+        "until": "2029-12-21",
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "COMMENCEMENT",
+        "evidenceIds": ["e3", "e6", "e9"]
+      },
+      {
+        "from": "2029-12-21",
+        "until": null,
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "TRANSITION_END",
+        "evidenceIds": ["e1", "e4", "e7"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
   }
 }

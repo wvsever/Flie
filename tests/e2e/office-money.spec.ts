@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
 import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
@@ -25,6 +26,34 @@ test('an administrator keeps a file for a claim, as a company choice', async ({ 
   await page.goto('/invoices/payments');
   await expect(page.getByRole('heading', { name: 'Paid and late invoices' })).toBeVisible();
   await expectNoAxeViolations(page);
+  await page.getByRole('link', { name: 'Payments from a bank file' }).click();
+  await page.getByLabel('Statement file of your bank').setInputFiles({
+    name: 'statement.xml',
+    mimeType: 'application/xml',
+    buffer: Buffer.from(
+      `<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08"><BkToCstmrStmt><Stmt>
+        <Id>SYNTH-1</Id><Ntry><Amt Ccy="EUR">12.50</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts><BookgDt><Dt>${today}</Dt></BookgDt><NtryDtls><TxDtls>
+        <RltdPties><Dbtr><Pty><Nm>Customer Example</Nm></Pty></Dbtr></RltdPties>
+        <RmtInf><Ustrd>Floor (demo)</Ustrd></RmtInf></TxDtls></NtryDtls></Ntry>
+      </Stmt></BkToCstmrStmt></Document>`,
+    ),
+  });
+  await expect(page.locator('[data-payment]')).toContainText('€12.50 · Customer Example');
+  await expectNoAxeViolations(page);
+  // A CSV export, whose columns the office confirms (BC66, ADR 0178).
+  await page.getByLabel('Statement file of your bank').setInputFiles({
+    name: 'export.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(
+      `Boekingsdatum;Bedrag;Naam tegenpartij;Mededeling\n${today};7,25;Customer Example;Floor (demo)`,
+    ),
+  });
+  const columns = page.getByRole('region', { name: 'Which column is what?' });
+  await expect(columns).toContainText('€7.25 · Customer Example · Floor (demo)');
+  await expectNoAxeViolations(page);
+  await columns.getByRole('button', { name: 'The columns are right' }).click();
+  await expect(page.locator('[data-payment]')).toContainText('€7.25 · Customer Example');
 
   await page.goto('/invoices/bankruptcies');
   const name = `Shop ${String(Date.now())} (demo)`;
@@ -75,6 +104,25 @@ test('an administrator sees what to pay a supplier and records what was paid', a
   await expect(page.locator(`[data-invoice="${number}"]`)).toBeVisible();
 
   await page.getByRole('link', { name: 'Supplier invoices to pay' }).click();
+  // The account number is an example from public documentation; it reaches only the download.
+  await page.getByRole('link', { name: 'Payment file for the bank' }).click();
+  await page.getByLabel('Name of your account').fill('Builders Example');
+  await page.getByLabel('Your account number (IBAN)').fill('BE68 5390 0754 7034');
+  const payable = page.locator(`[data-invoice="${number}"]`);
+  await payable.getByRole('checkbox').check();
+  await payable.getByLabel('Account number of the supplier (IBAN)').fill('BE68539007547034');
+  await expectNoAxeViolations(page);
+  const remembered = page.waitForRequest(
+    (request) => request.method() === 'POST' && request.url().endsWith('/supplier-payment-files'),
+  );
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Make the file' }).click();
+  expect((await remembered).postData()).not.toContain('BE68');
+  expect(await readFile(await (await download).path(), 'utf8')).toContain(
+    '<InstdAmt Ccy="EUR">121.00</InstdAmt>',
+  );
+  await expect(payable.locator('[data-filed]')).toContainText('€121.00');
+  await page.getByRole('link', { name: 'Supplier invoices to pay' }).click();
   const row = (group: string) => page.locator(`[data-group="${group}"] [data-invoice="${number}"]`);
   await expect(row('overdue')).toContainText('€121.00 open');
   await row('overdue')
@@ -108,6 +156,8 @@ test('a supervisor opens none of the pages about money', async ({ page }) => {
     ['/invoices/bankruptcies', 'Bankruptcy of a customer or subcontractor'],
     ['/quotations/follow-up', 'Quotations without an answer'],
     ['/withholding-checks/supplier-invoices/to-pay', 'Supplier invoices to pay'],
+    ['/withholding-checks/supplier-invoices/payment-file', 'Payment file for the bank'],
+    ['/invoices/bank-file', 'Payments from a bank file'],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole('heading', { name: heading })).toHaveCount(0);

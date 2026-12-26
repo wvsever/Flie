@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
   "kind": "prohibition",
-  "title": "Brominated flame retardant or antimony process bath discharge",
+  "title": "VLAREM II art. 5.41.1.5, § 4 (chapter 5.41 textile, installations in rubric 41 of the classification list): process baths containing brominated flame retardants or antimony may not be discharged",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,22 +15,89 @@
       "versionStart": "2009-03-01",
       "versionEnd": "",
       "quote": "§ 4. Procesbaden met broomhoudende vlamvertragers of antimoon mogen niet worden geloosd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5af6cfb3d03e79ae17c7e034",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 41 van de indelingslijst."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+      "passageId": "p-3f4dac1c096c19567b1e9141",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "HOOFDSTUK 5.41. TEXTIEL"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+      "passageId": "p-1ee20e5ed501a245ef32253b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5.41.1.5. (01/03/2009 - ...)"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2a5e9be407513beec617d45",
+      "versionId": "",
+      "versionStart": "2009-03-01",
+      "versionEnd": "",
+      "quote": "ART. 5.41.1.5. (vanaf 2009-03-01)"
     }
   ],
   "actor": {
-    "text": "Operator in scope of article 5.41.1.5",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an installation in rubric 41 of the classification list (chapter 5.41, textile; art. 5.41.1.1); the paragraph itself names no addressee.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "Do not discharge process baths containing brominated flame retardants or antimony.",
+    "text": "Does not discharge process baths that contain brominated flame retardants or antimony.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The installation falls under rubric 41 of the classification list, to which chapter 5.41 applies (art. 5.41.1.1).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Art. 5.41.1.5 in the version from 1 March 2009; the Codex copy of 13 December 2026 lists that version with no end date (01/03/2009 - ...).",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule."
+    "Archived Codex Vlaanderen consolidation of VLAREM II (flemish-vlarem-ii-1995) and the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which holds the same wording; force rests on that consolidation, and the Official Gazette texts were not read. Art. 5.41.1.1 carries no start date in either copy.",
+    "The classification list (rubric 41) was not read, so which textile activities fall under rubric 41 is not stated here. The environmental permit may set other or additional conditions.",
+    "Art. 5.41.1.5, §§ 1 to 3 (limiting environmentally hazardous substances, the substitution list and the banned substances) are separate records: lk-48bcf631-5399-4706-a791-82abc9e62d12, lk-df5211b6-97bf-4147-a795-cc1bc9e62d13 and lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14.",
+    "LR5 improvement 2026-12-25: the scope article 5.41.1.1 (rubric 41), the chapter heading and the current-version entry of the Codex copy were added; actor, title and condition are limited to installations in rubric 41.",
+    "Research proposition, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2009-03-01",
+      "evidenceIds": ["e5", "e1", "e4", "e2"],
+      "note": "Start of the archived version of VLAREM II art. 5.41.1.5. The scope provision, art. 5.41.1.1, is printed as one version without a start date. An earlier wording of art. 5.41.1.5 may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text (Codex Vlaanderen copy of 13 December 2026); later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

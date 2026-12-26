@@ -1,0 +1,1121 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-52992247226dae380fdf58a6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-rv12"
+  },
+  "baseCommit": "df243f52c8b81b770d8d8773eb0111e6bb2cf09d",
+  "startedAt": "2026-12-24T13:39:15Z",
+  "completedAt": "2026-12-24T13:45:23Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+    },
+    {
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "sourceSha256": "4ff076f13a5a4428d89b6b1e2e9b743c23b07b6470da65e60d35b1accdab2516"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    },
+    {
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab"
+    }
+  ],
+  "assigned": [
+    "lk-17bf4d0a-88da-48ed-ad26-c312a806d757",
+    "lk-2c5849d9-6478-4c8d-ba22-aadb9ee3113a",
+    "lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7",
+    "lk-9f12cc85-8f29-4758-a940-354cd7e382da",
+    "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43",
+    "lk-edc3a459-8300-48cb-84e9-ea87eebfb303",
+    "lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17bf4d0a-88da-48ed-ad26-c312a806d757",
+      "inputSha256": "59a4540118d11ce344c309a2c85c3cac2b6ac191d92a4515cf8a3b68ab81aa75",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The record says that Section 2 of Annex 31, Part B, covers only vehicles that require a driving licence of category C1, C1+E, C or C+E and cites 'Section 2, Article 1'. The quotation e19 (p-9ce0d04816372e7965362384) is Article 1 of Section 1, on the certificate of professional competence: the preceding passage p-c8a98df57ca69d5f1c43d881 ends with the heading of Section 1, and the next one (p-bb62079a0f861b4e6d377efb) exempts drivers from that certificate. Section 2 starts later (heading in p-d32df367b4c59817aa3c709f) and has its own Article 1 (p-91ef9306fc5b68509d78631d, p-44e38440c95a93735c4bd24d): it applies above 3.5 tonnes maximum permissible mass, trailers included, and from 1 July 2026 above 2.5 tonnes, with a list of excluded transport in paragraph 4. It has no driving licence criterion. The exception is therefore wrong for, for example, a van or van with trailer above 2.5 tonnes on an EU-UK journey since 1 July 2026. The earlier review finding (f5) that asked for this limit made the same mistake, and the correction took it over.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the driving licence sentence and its quotation. State instead, with quotations from p-91ef9306fc5b68509d78631d and p-44e38440c95a93735c4bd24d: Section 2 (Article 1(3)) applies where the maximum permissible mass, trailers or semi-trailers included, is more than 3.5 tonnes or, from 1 July 2026, more than 2.5 tonnes; Article 1(4) excludes listed transport, including point (a) (not more than 7.5 tonnes, materials, equipment or machinery for the driver's work, or craft goods, within 100 km, driving not the main activity, not for third parties) and point (h) (own account, more than 2.5 but not more than 3.5 tonnes, driving not the main activity). Correct the evidence IDs.",
+          "evidenceIds": ["e19"],
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a98df57ca69d5f1c43d881",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ends with the headings Part B, Section 1, certificate of professional competence."
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "This is Section 1 (certificate of professional competence), Article 1, not Section 2."
+        },
+        {
+          "passageId": "p-bb62079a0f861b4e6d377efb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Section 1, Article 2: exemption from the certificate of professional competence."
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex 31, Part B, Section 2, Article 1: the real scope of Section 2 (paragraphs 1 to 4)."
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Section 2, Article 1(4), rest of the excluded transport."
+        },
+        {
+          "passageId": "p-d32df367b4c59817aa3c709f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Heading of Section 2 stands here, after Section 1 and its appendices."
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Agreement on the work of crews of vehicles engaged in international road transport (AETR): not found in the archive.",
+        "Implementing Regulation (EU) 2016/799 and Regulation (EEC) No 3821/85, Annex I B: not found in the archive.",
+        "Act of 18 February 1969 and Act of 21 June 1985 (penalties): not found in the archive."
+      ],
+      "notes": "The core duty, the start date and the other exceptions are entailed by the quoted text. The split and date findings on the predecessor are resolved. Only the scope of the EU-UK exception is wrong.",
+      "dependencyDigests": {
+        "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43": "9dc3cb7a8e3baa0c532e0d0aa062b7e6016e37928e010b6f7586755b520a2b14"
+      }
+    },
+    {
+      "propositionId": "lk-2c5849d9-6478-4c8d-ba22-aadb9ee3113a",
+      "inputSha256": "af4b139050c45d1e6ad6cd6f7811ecda4f35f97c66c894f8ce99213fa9768298",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Articles 35, 36 and 37 are separate provisions; Article 37 has its own trigger (a request by inspectors). They stay in one record with a stated reason: the same company, the same data. The action keeps the rules apart and each is quoted, so nothing is misstated.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 37, second paragraph (p-670d2ae416e2feb09b4c06c7), lets the inspectors copy the data to their own storage medium for further analysis. The record does not mention it. This is a power of the inspectors, not a duty of the company.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally mention it in a limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a47c1ac003ea0cf438b398c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3b3169eb370d36b814d4c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab8017909d3288dca35a4973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-670d2ae416e2feb09b4c06c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa207be6075a798c539b61db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dbc9275e1100515102dadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94892cd1d7c5a44884195bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9707d77d8f34b88c93edfeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b005550f4c13ca90ae565374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64735617c1edbc874a04bc0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba357a391e519886a851a695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbac625ca0ac1e0cdd6c0a5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b68d62c5b7367d0dc4ddbc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ae1917e284d286842f1ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b197c262e73e54f83239b17a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-370e9d32b6e7b37f398ef69d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5da83bbfb395365378991d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449b1834aa50045069ed185b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce953dd29260a07f7468cd05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ad58eeb1e17dac086811735",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Agreement on the work of crews of vehicles engaged in international road transport (AETR): not found in the archive.",
+        "Implementing Regulation (EU) 2016/799 and Regulation (EEC) No 3821/85, Annex I B: not found in the archive.",
+        "Act of 18 February 1969 and Act of 21 June 1985 (penalties): not found in the archive."
+      ],
+      "notes": "Each claim checked against Articles 1, 3, 35 to 37, 40, 46, 47, 51 and 52 and the list of amendments. The findings on the predecessor are resolved or bounded. Non-triggering case: a vehicle listed in Article 3 in which no tachograph is used.",
+      "dependencyDigests": {
+        "lk-9f12cc85-8f29-4758-a940-354cd7e382da": "4711e6fbcb1b37b2ff12805577467fa1d9899f069438a690c33b4a33c18d4dbc"
+      },
+      "attestation": {
+        "propositionSha256": "af4b139050c45d1e6ad6cd6f7811ecda4f35f97c66c894f8ce99213fa9768298",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7",
+      "inputSha256": "2a0ab13a1ce7f014cfff86a4637f4a4c4b77edb2fb2195532cbfbec91d069ad1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "explanation": "Only the individual permits of Art. 12 are given. The same chapter also allows derogations from the ADR for national transport: small quantities of certain dangerous goods (Art. 8), local transport over a short distance (Art. 9), and temporary derogations agreed under ADR 1.5.1, which also apply to national transport (Art. 14). The rule applies only to extinguishers that the ADR itself designates, so such a derogation can remove its object. The text does not say so expressly, and the general limitation on exceptions bounds the gap; the rule itself is stated correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that names Arts. 8, 9 and 14 (p-cd495d83b96873a3d4f9e427, p-2b18f60543d1034a7d6e9ee2, p-902c55377a3abdd389c36d8b) as possible derogations from the ADR and says that whether any were granted for extinguishers is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50a4bdcabe1390aa0f0b03c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d35b50fc5a1a962ec0f0db1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901b7b3a0766f08a91da8e36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d631ed0d495f6858076b7ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7d65d335fca8db241320c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7737000c85e1d7ef2c28f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e124f3e87a65da328fe6b514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7aa9fcd7e0706ae4dfb2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc158736a084b65009435fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a1b5fe0db710d79058da40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd495d83b96873a3d4f9e427",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b18f60543d1034a7d6e9ee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-902c55377a3abdd389c36d8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb220e7653ef116d0b04ea2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ADR, in particular section 8.1.4: not found in the archive.",
+        "Brussels government decree of 22 September 2022 and the rules that apply there since 27 October 2022: not found in the archive."
+      ],
+      "notes": "Point 4.1 is identical in the base and Flemish versions of the annex. The split and both limbs of Art. 12 are correct. Non-triggering cases: a vehicle registered outside Belgium; transport wholly within an enclosed area.",
+      "dependencyDigests": {
+        "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9": "6f43649151e8e8371ed6531f8ebfc24f7baa0bd164eba9442197608864f3d27f"
+      },
+      "attestation": {
+        "propositionSha256": "2a0ab13a1ce7f014cfff86a4637f4a4c4b77edb2fb2195532cbfbec91d069ad1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9f12cc85-8f29-4758-a940-354cd7e382da",
+      "inputSha256": "4711e6fbcb1b37b2ff12805577467fa1d9899f069438a690c33b4a33c18d4dbc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The title sums up the additional downloads as 'when the vehicle or the driver leaves'. § 4 also requires one before the driver card is sent back for replacement or renewal. The conditions and timing state this case correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally add 'or the card is sent back for replacement or renewal'."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The regular and the additional downloads for two data sources stay in one record. The reason is stated and each interval and trigger is quoted and stated separately.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-370e9d32b6e7b37f398ef69d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a47c1ac003ea0cf438b398c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3b3169eb370d36b814d4c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab8017909d3288dca35a4973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9707d77d8f34b88c93edfeff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b005550f4c13ca90ae565374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64735617c1edbc874a04bc0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba357a391e519886a851a695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbac625ca0ac1e0cdd6c0a5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b68d62c5b7367d0dc4ddbc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ae1917e284d286842f1ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b197c262e73e54f83239b17a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5da83bbfb395365378991d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449b1834aa50045069ed185b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce953dd29260a07f7468cd05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dbc9275e1100515102dadd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Agreement on the work of crews of vehicles engaged in international road transport (AETR): not found in the archive.",
+        "Implementing Regulation (EU) 2016/799 and Regulation (EEC) No 3821/85, Annex I B: not found in the archive.",
+        "Act of 18 February 1969 and Act of 21 June 1985 (penalties): not found in the archive."
+      ],
+      "notes": "Each claim checked against Articles 1, 3, 34, 35, 40, 46, 47, 51 and 52 and the list of amendments. The findings on the predecessor are resolved or bounded. Non-triggering case: a vehicle listed in Article 3 in which no tachograph is used.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4711e6fbcb1b37b2ff12805577467fa1d9899f069438a690c33b4a33c18d4dbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e91a21a7-f1e8-4b49-9579-7a76dd755f43",
+      "inputSha256": "9dc3cb7a8e3baa0c532e0d0aa062b7e6016e37928e010b6f7586755b520a2b14",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The record says that Section 2 of Annex 31, Part B, covers only vehicles that require a driving licence of category C1, C1+E, C or C+E and cites 'Section 2, Article 1'. The quotation e22 (p-9ce0d04816372e7965362384) is Article 1 of Section 1, on the certificate of professional competence: the preceding passage p-c8a98df57ca69d5f1c43d881 ends with the heading of Section 1, and the next one (p-bb62079a0f861b4e6d377efb) exempts drivers from that certificate. Section 2 starts later (heading in p-d32df367b4c59817aa3c709f) and has its own Article 1 (p-91ef9306fc5b68509d78631d, p-44e38440c95a93735c4bd24d): it applies above 3.5 tonnes maximum permissible mass, trailers included, and from 1 July 2026 above 2.5 tonnes, with a list of excluded transport in paragraph 4. It has no driving licence criterion. The exception is therefore wrong for, for example, a van or van with trailer above 2.5 tonnes on an EU-UK journey since 1 July 2026. The earlier review finding (f5) that asked for this limit made the same mistake, and the correction took it over.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the driving licence sentence and its quotation. State instead, with quotations from p-91ef9306fc5b68509d78631d and p-44e38440c95a93735c4bd24d: Section 2 (Article 1(3)) applies where the maximum permissible mass, trailers or semi-trailers included, is more than 3.5 tonnes or, from 1 July 2026, more than 2.5 tonnes; Article 1(4) excludes listed transport, including point (a) (not more than 7.5 tonnes, materials, equipment or machinery for the driver's work, or craft goods, within 100 km, driving not the main activity, not for third parties) and point (h) (own account, more than 2.5 but not more than 3.5 tonnes, driving not the main activity). Correct the evidence IDs.",
+          "evidenceIds": ["e22"],
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a694eb58040964469d49c634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d16188b0e9457b6de9675bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506532382832644847f0cab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a98df57ca69d5f1c43d881",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ends with the headings Part B, Section 1, certificate of professional competence."
+        },
+        {
+          "passageId": "p-9ce0d04816372e7965362384",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "This is Section 1 (certificate of professional competence), Article 1, not Section 2."
+        },
+        {
+          "passageId": "p-bb62079a0f861b4e6d377efb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Section 1, Article 2: exemption from the certificate of professional competence."
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex 31, Part B, Section 2, Article 1: the real scope of Section 2 (paragraphs 1 to 4)."
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Section 2, Article 1(4), rest of the excluded transport."
+        },
+        {
+          "passageId": "p-d32df367b4c59817aa3c709f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Heading of Section 2 stands here, after Section 1 and its appendices."
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e006d586def825064bcfef69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Agreement on the work of crews of vehicles engaged in international road transport (AETR): not found in the archive.",
+        "Implementing Regulation (EU) 2016/799 and Regulation (EEC) No 3821/85, Annex I B: not found in the archive.",
+        "Act of 18 February 1969 and Act of 21 June 1985 (penalties): not found in the archive."
+      ],
+      "notes": "The core duty, the start date and the other exceptions are entailed by the quoted text. The split and date findings on the predecessor are resolved. Only the scope of the EU-UK exception is wrong.",
+      "dependencyDigests": {
+        "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380004": "ae4e1d16661a9c50968078be46eb8d57f57f19f5c3ceb87bdd7c33893c6779f5"
+      }
+    },
+    {
+      "propositionId": "lk-edc3a459-8300-48cb-84e9-ea87eebfb303",
+      "inputSha256": "2cd6dd89aaaa43a64e63d119eb645908ad492b4ec31e3b8725bfb75da33a6b62",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "explanation": "Only the individual permits of Art. 12 are given. The same chapter also allows derogations from the ADR for national transport: small quantities of certain dangerous goods (Art. 8), local transport over a short distance (Art. 9), and temporary derogations agreed under ADR 1.5.1, which also apply to national transport (Art. 14). The rule applies only to extinguishers that the ADR itself designates, so such a derogation can remove its object. The text does not say so expressly, and the general limitation on exceptions bounds the gap; the rule itself is stated correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that names Arts. 8, 9 and 14 (p-cd495d83b96873a3d4f9e427, p-2b18f60543d1034a7d6e9ee2, p-902c55377a3abdd389c36d8b) as possible derogations from the ADR and says that whether any were granted for extinguishers is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50a4bdcabe1390aa0f0b03c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d35b50fc5a1a962ec0f0db1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901b7b3a0766f08a91da8e36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d631ed0d495f6858076b7ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7d65d335fca8db241320c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7737000c85e1d7ef2c28f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e124f3e87a65da328fe6b514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7aa9fcd7e0706ae4dfb2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc158736a084b65009435fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a1b5fe0db710d79058da40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd495d83b96873a3d4f9e427",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b18f60543d1034a7d6e9ee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-902c55377a3abdd389c36d8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb220e7653ef116d0b04ea2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ADR, in particular section 8.1.4: not found in the archive.",
+        "Brussels government decree of 22 September 2022 and the rules that apply there since 27 October 2022: not found in the archive."
+      ],
+      "notes": "Point 4.1 is identical in the base and Flemish versions of the annex. The split and both limbs of Art. 12 are correct. Non-triggering cases: a vehicle registered outside Belgium; transport wholly within an enclosed area.",
+      "dependencyDigests": {
+        "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9": "6f43649151e8e8371ed6531f8ebfc24f7baa0bd164eba9442197608864f3d27f"
+      },
+      "attestation": {
+        "propositionSha256": "2cd6dd89aaaa43a64e63d119eb645908ad492b4ec31e3b8725bfb75da33a6b62",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5",
+      "inputSha256": "c46a8a5083805ca907e1fd2f10820748d5005daa590f93874af3ee8f64e48501",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-50a4bdcabe1390aa0f0b03c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d35b50fc5a1a962ec0f0db1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901b7b3a0766f08a91da8e36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d631ed0d495f6858076b7ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7d65d335fca8db241320c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7737000c85e1d7ef2c28f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e124f3e87a65da328fe6b514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7aa9fcd7e0706ae4dfb2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc158736a084b65009435fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a1b5fe0db710d79058da40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd495d83b96873a3d4f9e427",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b18f60543d1034a7d6e9ee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-902c55377a3abdd389c36d8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb220e7653ef116d0b04ea2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ADR, in particular section 8.1.4: not found in the archive.",
+        "Brussels government decree of 22 September 2022 and the rules that apply there since 27 October 2022: not found in the archive."
+      ],
+      "notes": "Point 4.1 is identical in the base and Flemish versions of the annex. The split and both limbs of Art. 12 are correct. Non-triggering cases: a vehicle registered outside Belgium; transport wholly within an enclosed area.",
+      "dependencyDigests": {
+        "lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7": "2a0ab13a1ce7f014cfff86a4637f4a4c4b77edb2fb2195532cbfbec91d069ad1",
+        "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9": "6f43649151e8e8371ed6531f8ebfc24f7baa0bd164eba9442197608864f3d27f"
+      },
+      "attestation": {
+        "propositionSha256": "c46a8a5083805ca907e1fd2f10820748d5005daa590f93874af3ee8f64e48501",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at df243f52c8b81b770d8d8773eb0111e6bb2cf09d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at df243f52c8b81b770d8d8773eb0111e6bb2cf09d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.4
+    }
+  ]
+}

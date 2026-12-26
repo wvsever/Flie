@@ -176,6 +176,39 @@ export function adviserQuestions(
   return (['limosa', 'a1'] as const).filter((kind) => !held(kind) && !(kind === 'limosa' && seen));
 }
 
+/** Days before the thirteenth month in which the dossier names it, so a notice can still go out. */
+export const LONG_POSTING_DAYS = 90;
+
+export interface LongPosting {
+  /** The last day of the twelfth month: the reasoned notice goes out before it ends. */
+  readonly noticeUntil: string;
+  /** The first day of the thirteenth month. */
+  readonly after12: string;
+  /** The first day of the nineteenth month, after a notice in time. */
+  readonly after18: string;
+}
+
+/**
+ * When more Belgian terms start to apply to a posted worker (Act of 5 March 2002, art. 5, § 2):
+ * after twelve months, or eighteen after a reasoned notice in time. Counted from the engagement's
+ * start; Flie does not know an earlier posting or a replaced colleague's months, which add up.
+ * Null until 90 days before, and when the engagement ends in time.
+ */
+export function longPosting(
+  engagement: Pick<Engagement, 'startsOn' | 'endsOn' | 'postingStatus'>,
+  today: string,
+): LongPosting | null {
+  if (engagement.postingStatus !== 'posted') return null;
+  const after12 = addMonths(engagement.startsOn, 12);
+  if (engagement.endsOn !== null && engagement.endsOn < after12) return null;
+  if (today < shiftDays(after12, -LONG_POSTING_DAYS)) return null;
+  return {
+    noticeUntil: shiftDays(after12, -1),
+    after12,
+    after18: addMonths(engagement.startsOn, 18),
+  };
+}
+
 /** Documents ending within the window, and those that have ended, for the reminder. */
 export function reminderCounts(
   documents: readonly DossierDocument[],

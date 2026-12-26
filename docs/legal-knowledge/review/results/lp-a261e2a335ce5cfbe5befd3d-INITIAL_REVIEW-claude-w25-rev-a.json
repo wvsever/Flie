@@ -1,0 +1,389 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a261e2a335ce5cfbe5befd3d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:45:46Z",
+  "completedAt": "2026-12-25T04:50:59Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-0e515778-4d8e-4d09-be61-86c983a6734f",
+    "lk-10885ed8-e295-4d8f-9338-c00a6656ca4d",
+    "lk-10b86675-59f5-4427-a0f1-9564dac988df",
+    "lk-3453a663-643e-4742-badf-1a0853148f6f",
+    "lk-43391dac-82b6-47e7-8491-779c8a8689ad",
+    "lk-556e2f24-443e-488f-91e4-96bdcea8c163"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e515778-4d8e-4d09-be61-86c983a6734f",
+      "inputSha256": "0cba1768b4a27058d102712e82db5c8ff8eaf89932c273af8fde0a9c7dc9821d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Energy Decree art. 13.4.7 (decree of 17 February 2017 and later amending decrees): not archived; the Codex consolidation was read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "0cba1768b4a27058d102712e82db5c8ff8eaf89932c273af8fde0a9c7dc9821d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a Belgian construction company only when it acts as a recognised EPB reporter (verslaggever, art. 1.1.3, 127°) for a Flemish EPB declaration; it is not a duty of the contractor as such.",
+        "blind": true
+      },
+      "notes": "All eight non-cumulation sentences of art. 13.4.7 § 1 (Codex version 1540876 from 21 March 2026, no later or future version archived) match the record verbatim, with the excluded items correctly listed. Read as one non-cumulation schedule qualifying the § 1 fine, in the same way as the 25-item fine schedule; no other ACTIVE record states these rules (predecessor lk-58d38ec8 is SPLIT). Administrative fine: Criminal Code art. 78 surcharges do not apply."
+    },
+    {
+      "propositionId": "lk-10885ed8-e295-4d8f-9338-c00a6656ca4d",
+      "inputSha256": "cd3cfdfb3ec39eac2206db7cd0e1e254f9cb2fd168954ff872f74c7273dd2231",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66a0edf05becc1915f8f41a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "The amending decree behind Codex version 1540854 (from 21 March 2026) is not archived separately; the consolidated Codex text was read."
+      ],
+      "attestation": {
+        "propositionSha256": "cd3cfdfb3ec39eac2206db7cd0e1e254f9cb2fd168954ff872f74c7273dd2231",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Enabling power only: a construction company is concerned as owner, emphyteutic lessee or holder of a building right of a building over the thresholds, and installs panels as a contractor for those owners; no contractor duty.",
+        "blind": true
+      },
+      "notes": "Read the whole art. 7.7.3 (Codex version 1540854, from 21 March 2026, no future version archived) and checked that Energiebesluit arts. 6.7.1 to 6.7.10/1 exist in the archived order. Quotations, the >1 GWh general test, the public-organisation derogation (500 MWh, possible 250 MWh in 2023-2025, 100 MWh from 1 January 2026) and the limitation listing the unstated fourth to sixth paragraphs and §§ 2-6 are correct. No duplicate ACTIVE record (lk-9d3139a2 is SPLIT; lk-b02d3e2f states the exception and deferral powers)."
+    },
+    {
+      "propositionId": "lk-10b86675-59f5-4427-a0f1-9564dac988df",
+      "inputSha256": "e6d6a7920555be2213cd3e5435324e6ef231bc4edbc25341ae520ffe46d9804f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3913554242a269a73ef18089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Energy Decree art. 13.4.7 (decree of 17 February 2017 and later amending decrees): not archived; the Codex consolidation was read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "e6d6a7920555be2213cd3e5435324e6ef231bc4edbc25341ae520ffe46d9804f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a Belgian construction company only when it acts as a recognised EPB reporter (verslaggever, art. 1.1.3, 127°) for a Flemish EPB declaration; it is not a duty of the contractor as such.",
+        "blind": true
+      },
+      "notes": "§ 2 quoted verbatim from Codex version 1540876; the half amount with a 250 euro minimum and the 2006 start-declaration condition are stated correctly and flagged as historical. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-3453a663-643e-4742-badf-1a0853148f6f",
+      "inputSha256": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says the decree annex (points 2.1.1 to 2.12) is not archived and was not read. The archived Codex JSON flemish-energy-decree-2009 contains the annex: part 2 \"Administratieve geldboeten voor de verslaggever\" (version 1490046 from 17 December 2023) with the deviation formulas, the 5 % tolerances of points 2.8 and 2.9 and the pro rata split of the K-level fine over EPB units in point 2.1.2, and part 3 with the rounding rules (version 1443500 from 1 January 2022). The rule stated in the record is correct; only the archive note is wrong.",
+          "proposedCorrection": "Replace the annex sentence with: the method for each deviation is in the archived annex, part 2 (Codex version 1490046, from 17 December 2023, including 5 % tolerances and the multi-unit pro rata rule of point 2.1.2, see lk-294a2dcf-b8c9-44f0-81d0-77d24e5787ae) and the rounding rules of part 3 (version 1443500); they are not restated here. Optionally add that notification, objection, payment within 60 days and the five-year limitation on recovery are in art. 13.4.8 (version 1540878)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65fa56880ba1193199e5d133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d902a2464f154da476cdd9c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b6fd0d3ae6c2299b1d87e95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2a362024e5a3027fd87faa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb578f928c47ecd5f837215",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec2e7e92ddaafb741e8fe41c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d084547c0ac56381162fe3ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe6395be419e2e5ca84d71dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a8bb3e5ae5dfc767266746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ecbc311dff2acef744bc8b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70a0ec0b71898a9d5297a943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27a644f55a03dc047ab48af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53ef370658e8681c41bc845a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-791d3810c9b2ef9d3faff237",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-967fd5c5400304fc6fc6e85a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9cbe443d9dacc3d90df09df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d326a5954229dc86cf02802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96a32c9eafa2c468cc641349",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Energy Decree art. 13.4.7 (decree of 17 February 2017 and later amending decrees): not archived; the Codex consolidation was read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a Belgian construction company only when it acts as a recognised EPB reporter (verslaggever, art. 1.1.3, 127°) for a Flemish EPB declaration; it is not a duty of the contractor as such.",
+        "blind": true
+      },
+      "notes": "All 26 quotations match Codex version 1540876 (from 21 March 2026; no later or future version archived) and the art. 1.1.3, 127° version 1547365. The trigger, VEKA as authority, the five-year limit and the 25 per-item amounts with their caps are correct. Atomicity is acceptable: one fine with its schedule. The cap, minimum, non-cumulation and § 2 halving sit in linked records. No duplicate ACTIVE record. Administrative fine: Criminal Code art. 78 surcharges do not apply."
+    },
+    {
+      "propositionId": "lk-43391dac-82b6-47e7-8491-779c8a8689ad",
+      "inputSha256": "22923910eaea63457ff7d1f1d8147a29ebc1f50b04de816d573aa12c2c35615e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Energy Decree art. 13.4.7 (decree of 17 February 2017 and later amending decrees): not archived; the Codex consolidation was read instead. The unit printed as m® cannot be verified against the authentic text."
+      ],
+      "attestation": {
+        "propositionSha256": "22923910eaea63457ff7d1f1d8147a29ebc1f50b04de816d573aa12c2c35615e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a Belgian construction company only when it acts as a recognised EPB reporter (verslaggever, art. 1.1.3, 127°) for a Flemish EPB declaration; it is not a duty of the contractor as such.",
+        "blind": true
+      },
+      "notes": "Quotation verbatim; the unit is printed m® in the archived consolidation and the record correctly declines to assert m3. I checked that the parallel art. 13.4.6 (version 1490038) uses per m3 of protected volume in its maximum. The 20,000 euro ceiling is stated correctly."
+    },
+    {
+      "propositionId": "lk-556e2f24-443e-488f-91e4-96bdcea8c163",
+      "inputSha256": "3a044694fbcb9e802365b0ce50ba4094a2b24b1ee42f754ec418a7ab7f60a89c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Energy Decree art. 13.4.7 (decree of 17 February 2017 and later amending decrees): not archived; the Codex consolidation was read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "3a044694fbcb9e802365b0ce50ba4094a2b24b1ee42f754ec418a7ab7f60a89c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a Belgian construction company only when it acts as a recognised EPB reporter (verslaggever, art. 1.1.3, 127°) for a Flemish EPB declaration; it is not a duty of the contractor as such.",
+        "blind": true
+      },
+      "notes": "The threshold sentence is quoted verbatim and correctly scoped to the total fine on the basis of art. 13.4.7. No duplicate ACTIVE record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.9
+    }
+  ],
+  "notes": "Blind initial review against the archived Codex JSON of the Energy Decree (art. 1.1.3, 7.7.3, 13.4.6, 13.4.7, 13.4.7/1, 13.4.8 and annex parts 2 and 3), plus a search of the archived 29 May 2026 Flemish amending order for changes to these articles (none found). No member was listed in knownReviewExposure."
+}

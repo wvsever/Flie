@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f638f3ac0a5c7266df75f6b9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:40:31Z",
+  "completedAt": "2026-12-24T15:49:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "sourceSha256": "50fa39d0370a35824aa72fd793b2df114b7faf01bc45455a73167fe39ec36006"
+    },
+    {
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e"
+    }
+  ],
+  "assigned": [
+    "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+    "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+      "inputSha256": "464958564a46429682dbd88823469eb1b38518759d1b3074fdbad54a7f921d15",
+      "outputSha256": "8bb77fa4e3b3657f72c048f09174cfc1a751c3c1fd57f6c122e82984b7b9c691",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The indent joins a discretionary power of the mayor (to impose signalling corrections when the holder defaults) and a cost liability of the holder for an ex officio intervention of the city; both hinge on the holder's default and are stated accurately, but they have different actors and could be amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally split the mayor's power to impose signalling corrections from the holder's liability for the costs of an ex officio intervention, or state the holder's cost liability as the main rule with the mayor's power as context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the reviewers differ on severity (rev-a MINOR, optional split; rev-b MAJOR, split) and the archived text supports the split. 2.4, first indent (p-b34a6dc234f24bef79bc07a6) holds a power of the mayor, 'Ingeval de houder van de toelating in gebreke blijft kunnen de burgemeester of zijn gemachtigde de vereiste verbeteringen aan de signalisatie opleggen.', and a separate cost liability of the holder, 'Indien het gemeentebestuur ambtshalve tussenkomt omdat de houder van de toelating in gebreke blijft, zijn alle daaruit voortvloeiende kosten ten laste van deze laatste;', whose wording is not limited to signalling. Split into lk-1bbd114d-34d7-42f2-b5da-c5186abf2a1e (power, first two sentences, quotation e1) and lk-cd77f9d6-e34c-4804-a65d-743b6b35bbb3 (kind financial, third sentence, quotation e2); the original is marked SPLIT with successorIds and keeps its content and history. No record other than the two successors has a typed edge to the original.",
+          "resolutionEvidence": ["e1", "e2", "p-b34a6dc234f24bef79bc07a6"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two rules with different main actors and consequences: a power of the mayor or a delegate to impose signalling corrections when the holder defaults (e1), and the holder's liability for all costs of any ex officio intervention of the city caused by the holder's default (e2), which is not limited to signalling. A power of an authority and a cost obligation of the permit holder are independently amendable and are filed together as one 'obligation'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) a power record: where the holder defaults, the mayor or a delegate may impose the required signalling corrections (2.4, first indent, first two sentences); and (b) an obligation record: where the city intervenes ex officio because the holder defaults, all resulting costs are borne by the holder (2.4, first indent, third sentence). Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the reviewers differ on severity (rev-a MINOR, optional split; rev-b MAJOR, split) and the archived text supports the split. 2.4, first indent (p-b34a6dc234f24bef79bc07a6) holds a power of the mayor, 'Ingeval de houder van de toelating in gebreke blijft kunnen de burgemeester of zijn gemachtigde de vereiste verbeteringen aan de signalisatie opleggen.', and a separate cost liability of the holder, 'Indien het gemeentebestuur ambtshalve tussenkomt omdat de houder van de toelating in gebreke blijft, zijn alle daaruit voortvloeiende kosten ten laste van deze laatste;', whose wording is not limited to signalling. Split into lk-1bbd114d-34d7-42f2-b5da-c5186abf2a1e (power, first two sentences, quotation e1) and lk-cd77f9d6-e34c-4804-a65d-743b6b35bbb3 (kind financial, third sentence, quotation e2); the original is marked SPLIT with successorIds and keeps its content and history. No record other than the two successors has a typed edge to the original.",
+          "resolutionEvidence": ["e1", "e2", "p-b34a6dc234f24bef79bc07a6"]
+        }
+      ],
+      "successorIds": [
+        "lk-1bbd114d-34d7-42f2-b5da-c5186abf2a1e",
+        "lk-cd77f9d6-e34c-4804-a65d-743b6b35bbb3"
+      ],
+      "passages": [
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The individual occupation permits to which the general conditions are attached: not available; a specific permit may deviate. The archived copy carries no date or version."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-1bbd114d-34d7-42f2-b5da-c5186abf2a1e and lk-cd77f9d6-e34c-4804-a65d-743b6b35bbb3; successors carry review null, no secondOpinions and a SPLIT_FROM edge. Re-read the archived PDF (sha 50fa39d0…6ec36006), sections 2.3 to 2.7; 2.7 (ex officio signalling 'op kosten en risico van de overtreder') is cross-referenced as context in lk-cd77f9d6-e34c-4804-a65d-743b6b35bbb3."
+    },
+    {
+      "propositionId": "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+      "inputSha256": "60aac7d49dda46a2816605ff659b5b5c96c35d20ff2eae880e137b8edcda2efb",
+      "outputSha256": "50a58a087b797369f4598c05ac8d756a1e8a174dbe5ba5280905cda672a74357",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 11, § 2 contains two independently amendable time limits with different triggers: the occupation may not start earlier than one working day before the works begin (e1), with a mayor's exception attached to that limit only (e2); and the occupation must stop immediately after the works and at the latest on the permit's expiry date (e3), with no exception. Joining them under one action with one exceptions array lets the mayor's exception read as covering the end rule; the record's limitation concedes the exception attaches only to the start limit, which shows the two rules are independent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) art. 11, § 2, first sentence: no occupation earlier than one working day before the works begin, save an exception by the mayor in duly justified circumstances; and (b) art. 11, § 2, second sentence: after the works and at the latest on the permit's expiry date the occupation ends immediately (no exception stated). Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; rev-a raised no finding, rev-b MAJOR. Art. 11, § 2 (p-dec8d94ab1a7880a1ef0ed76) reads: '§2. De openbare weg mag niet vroeger worden ingenomen dan één werkdag voor de aanvang van de werken. In behoorlijk verantwoorde omstandigheden kan de burgemeester hierop een uitzondering toestaan. Na de uitvoering van de werken en uiterlijk op de vervaldag van de vergunning dient de inname onmiddellijk op te houden.' The exception ('hierop') attaches to the start limit only, and the end rule has its own trigger. Split into lk-29f42de1-05ae-4e1f-86df-3cb7d61b2812 (kind prohibition, first and second sentences with the mayor's exception, e1 and e2) and lk-1fa09e80-8fa8-4619-801d-4812c6606b43 (third sentence, e3 only, no exception stated); the original is marked SPLIT with successorIds and keeps its content and history. No record other than the two successors has a typed edge to the original.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-dec8d94ab1a7880a1ef0ed76"]
+        }
+      ],
+      "successorIds": [
+        "lk-29f42de1-05ae-4e1f-86df-3cb7d61b2812",
+        "lk-1fa09e80-8fa8-4619-801d-4812c6606b43"
+      ],
+      "passages": [
+        {
+          "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent council decisions of 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023 amending the police regulation on the execution of works: not archived separately; amendments after the copy published 29 June 2023 not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-29f42de1-05ae-4e1f-86df-3cb7d61b2812 and lk-1fa09e80-8fa8-4619-801d-4812c6606b43; successors carry review null, no secondOpinions and a SPLIT_FROM edge. Re-read art. 11 to 13 of the archived regulation (sha a2c35f94…85e). Art. 11, § 5 stays in lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c (cross-referenced in lk-1fa09e80-8fa8-4619-801d-4812c6606b43)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9649 propositions, worktree at main ece1a45cfb05 with 2 SPLIT originals and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9649 records, 3811 edges, 0 errors, 0 dependency cycles, 36 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-13ca213e-c87c-4057-9aa7-cb80e3525b80; validate.history fr-e85c71ac-81d9-4be0-9836-618fc6bf07f7",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main ece1a45cfb05, no errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; 4 new records need no chain"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-f638f3ac0a5c7266df75f6b9, fence 2045 (scope improvement:lp-aa0cf1501daa2e4e676f8913). Redo of the earlier improvement lp-b70526f1f1c170a2d9f9f459 (PR 1507, not mergeable) from current main with new successor IDs; corrections re-verified against the archived texts. Findings handled: the published FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all findings resolved. Twin noted, not edited (unassigned): lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c joins art. 11, §§ 4 and 5."
+}

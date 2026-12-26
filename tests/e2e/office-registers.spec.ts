@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
 
 // BC67, BC72, BC73 and BC78 (ADRs 0137 to 0140): the office's registers, from an administrator's
 // first line to the paper it prints.
@@ -26,6 +26,12 @@ test('company papers, the office year and the reminder on the Overview', async (
   await expect(list).toContainText('Notice day soon');
   await expectNoAxeViolations(page);
 
+  await page.getByRole('button', { name: 'Note a copy: Yard lease (demo)' }).click();
+  await list.getByLabel('Copy sent to').fill('Example Bank (demo)');
+  await expectNoAxeViolations(page);
+  await list.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(list).toContainText('Copy sent to Example Bank (demo) on');
+
   await page.goto('/');
   await expect(page.locator('[data-office-due]')).toContainText(
     'Company papers that end or need notice: 1',
@@ -36,6 +42,9 @@ test('company papers, the office year and the reminder on the Overview', async (
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(list.getByRole('listitem')).toHaveCount(1);
   await expect(list).not.toContainText('Notice day soon');
+  await page.getByRole('button', { name: 'Copy sent today to Example Bank (demo)' }).click();
+  await expect(list).toContainText('Copy sent to Example Bank (demo) on');
+  await expect(list).not.toContainText('Had the paper before this one');
 
   await page.getByRole('link', { name: 'The office year' }).click();
   await page.getByRole('button', { name: 'Tick Prevention action plan for next year' }).click();
@@ -60,6 +69,23 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expect(page.getByRole('article', { name: 'Still on hire' })).toContainText(
     '2 days: €290.00',
   );
+  await page.getByLabel('Where', { exact: true }).selectOption('');
+  await expect(page.getByRole('article', { name: 'Check what is there' })).toContainText(
+    'Mini digger (demo)',
+  );
+  await page.getByLabel('Where Mini digger (demo) was').click();
+  await expect(page.locator('[data-tool-places]')).toContainText('no site or vehicle, entered on');
+  await expectNoAxeViolations(page);
+
+  // From a site's page: what the office recorded there.
+  await page.goto('/sites');
+  await page
+    .getByRole('link', { name: /Harbour Lane/ })
+    .first()
+    .click();
+  await page.getByRole('link', { name: 'Tools on this site' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tools on this site');
+  await expect(page.getByText('The office recorded no tool at this site.')).toBeVisible();
   await expectNoAxeViolations(page);
 
   await page.goto('/worker-items');
@@ -79,7 +105,10 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expect(page.getByText('Nobody has anything from the company.')).toBeVisible();
 });
 
-test('a theft with a photo and a summary, and the products on board of a van', async ({ page }) => {
+test('a theft with a photo and a summary, and the products on board of a van', async ({
+  page,
+  baseURL,
+}) => {
   await signInAs(page, /Alex Admin/);
   await page.goto('/damage-files');
   await page.getByLabel('What happened').selectOption('theft');
@@ -91,10 +120,13 @@ test('a theft with a photo and a summary, and the products on board of a van', a
   await page
     .getByLabel('Add a photo')
     .setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: PNG });
-  await expect(page.getByRole('status')).toContainText('Photo saved.');
+  await expect(page.getByRole('status').filter({ hasText: 'Photo saved.' })).toBeVisible();
   const sheet = page.getByRole('article', { name: 'Summary for the insurer' });
   await expect(sheet.getByRole('img')).toHaveCount(1);
   await expect(sheet).toContainText('Two drills gone.');
+  const letter = page.getByRole('article', { name: 'Letter: report to the insurer' });
+  await expect(letter).toContainText('Two drills gone.');
+  await expect(letter).toContainText('Photos enclosed: 1.');
   await expectNoAxeViolations(page);
 
   const made = await page.evaluate(async () => {
@@ -124,4 +156,63 @@ test('a theft with a photo and a summary, and the products on board of a van', a
   await expect(load).toContainText('UN 1950 (demo)');
   await expect(load).toContainText('In all: 4.5 l');
   await expectNoAxeViolations(page);
+
+  // Its driver of today reads the same lines on the phone, once the company shows the sheets there.
+  await setCompanyChoices(baseURL, { workerProductSheets: true });
+  const assigned = await page.evaluate(
+    async ({ workerId, startsOn }) => {
+      const answer = await fetch('/api/v1/vehicles');
+      const { vehicles } = (await answer.json()) as { vehicles: { id: string; label: string }[] };
+      const van = vehicles.find(({ label }) => label === 'Load van (demo)');
+      const response = await fetch(`/api/v1/vehicles/${van?.id ?? ''}/assignments`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ workerId, startsOn, endsOn: null }),
+      });
+      return response.status;
+    },
+    { workerId: '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02', startsOn: day(0) },
+  );
+  expect(assigned).toBe(201);
+  await signInAs(page, /Robin Worker/);
+  const aboard = page.getByRole('region', { name: 'Safety data sheets for today' });
+  await expect(aboard).toContainText('Load van (demo)');
+  await expect(aboard).toContainText('UN 1950 (demo)');
+  await expectNoAxeViolations(page);
+});
+
+test('a worker reads what the company handed to them, once the company shows it', async ({
+  page,
+  baseURL,
+}) => {
+  await setCompanyChoices(baseURL, { workerItems: true, workerOwnItems: false });
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/worker-items');
+  // Robin's worker record in the seed.
+  await page
+    .getByLabel('Worker', { exact: true })
+    .selectOption('5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02');
+  await page.getByLabel('Kind', { exact: true }).selectOption('key');
+  await page.getByLabel('What', { exact: true }).fill('Site key (demo)');
+  await page.getByLabel('Serial or key number').fill('SYNTH-K1');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Returned today: Site key/ })).toBeVisible();
+
+  await page.context().clearCookies();
+  await signInAs(page, /Robin Worker/);
+  const own = page.getByRole('region', { name: 'What you received from the company' });
+  await expect(page.getByRole('button', { name: 'Start work' })).toBeVisible();
+  await expect(own).toHaveCount(0);
+
+  await setCompanyChoices(baseURL, { workerOwnItems: true });
+  await page.reload();
+  await expect(own).toContainText('Site key (demo)');
+  await expect(own).toContainText('number SYNTH-K1');
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+  await expectNoAxeViolations(page);
+  await setCompanyChoices(baseURL, { workerItems: false, workerOwnItems: false });
 });

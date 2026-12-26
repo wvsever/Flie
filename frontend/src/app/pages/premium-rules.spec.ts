@@ -1,6 +1,7 @@
 import type { InvoiceDetail } from '../api/models';
 import { premiumInvoice, premiumRecord } from '../testing/premium-invoice';
 import {
+  quotedGaps,
   FLEMISH_KINDS,
   kindRule,
   monthsLater,
@@ -67,6 +68,33 @@ describe('premium rules (BC17, ADR 0088)', () => {
     const list = notes('flanders', { l1: roof() });
     expect(list.every((note) => note.tone === 'info')).toBe(true);
     expect(find(list, 'apply-by')?.date).toBe('2028-11-30');
+  });
+
+  it('warns that some customers lose the heat pump premium after 31 December 2027', () => {
+    const issued = (issuedOn: string): InvoiceDetail => {
+      const detail = premiumInvoice(400_000);
+      return { ...detail, invoice: { ...detail.invoice, issuedOn } };
+    };
+    const pump = (kind: PremiumKind, issuedOn = '2026-11-30', over: Partial<PremiumSheet> = {}) =>
+      find(notes('flanders', { l1: line(kind) }, over, issued(issuedOn)), 'pump-apply-by')?.tone;
+    expect(pump('heat-pump')).toBe('check');
+    expect(pump('heat-pump-boiler', '2026-01-01')).toBe('check');
+    // Two years after the invoice comes first, the application is in already, or another kind.
+    expect(pump('heat-pump', '2025-12-31')).toBeUndefined();
+    expect(pump('heat-pump', '2026-01-01', { applied: 'before-march-2026' })).toBeUndefined();
+    expect(pump('glazing')).toBeUndefined();
+  });
+
+  it('names what the 2026 decree also asks for an air-to-water pump and for asbestos', () => {
+    const air = { l1: line('heat-pump', { pumpType: 'air-water' }), l2: line('asbestos-roof') };
+    expect(ids(notes('flanders', air))).toEqual(
+      expect.arrayContaining(['pump-only-heating', 'asbestos-cost']),
+    );
+    const before = ids(notes('flanders', air, { applied: 'before-march-2026' }));
+    expect(before).not.toContain('pump-only-heating');
+    expect(before).not.toContain('asbestos-cost');
+    const ground = { l1: line('heat-pump', { pumpType: 'geothermal' }) };
+    expect(ids(notes('flanders', ground))).not.toContain('pump-only-heating');
   });
 
   it('names a missing Rd value, and typing it clears the warning', () => {
@@ -179,5 +207,29 @@ describe('premium rules (BC17, ADR 0088)', () => {
       const fields = [...rule.asked.flat(), ...rule.optional];
       expect(new Set(fields).size, kind).toBe(fields.length);
     }
+  });
+});
+
+describe('quotedGaps', () => {
+  it('names only what a quotation can hold and still lacks', () => {
+    const open = quotedGaps(
+      { kind: 'wall-inside', values: { brand: 'Example', rd: '1.9' } },
+      false,
+    );
+    expect(open.groups).toEqual([['material'], ['type'], ['area'], ['thickness']]);
+    expect(open.limits).toEqual([{ field: 'rd', min: 2 }]);
+    // Billed in square metres, the quantity is the area.
+    expect(quotedGaps({ kind: 'wall-inside', values: {} }, true).groups).not.toContainEqual([
+      'area',
+    ]);
+  });
+
+  it('takes one of two facts, and accepts a value on the limit', () => {
+    const pump = quotedGaps({ kind: 'heat-pump', values: { efficiency: '150' } }, false);
+    expect(pump.groups).toContainEqual(['compressorPower', 'gasPower']);
+    expect(pump.groups).not.toContainEqual(['energyLabel', 'efficiency']);
+    expect(quotedGaps({ kind: 'glazing', values: { ug: '1' } }, false).limits).toEqual([]);
+    expect(quotedGaps({ kind: 'glazing', values: { ug: '1.1' } }, false).limits).toHaveLength(1);
+    expect(quotedGaps({ kind: 'pipes', values: {} }, false)).toEqual({ groups: [], limits: [] });
   });
 });

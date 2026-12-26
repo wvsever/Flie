@@ -1,4 +1,5 @@
 import type {
+  FiledInvoice,
   ListedSettlement,
   PayableDocument,
   SettlementStore,
@@ -36,6 +37,10 @@ const PAYMENTS = `SELECT n.payment_id AS paymentId, n.company_number AS companyN
 const FIELDS = `s.id, s.invoice_id AS invoiceId, s.payment_id AS paymentId,
   s.credit_note_id AS creditNoteId, s.paid_on AS paidOn, s.amount_cents AS amountCents,
   s.recorded_at AS recordedAt`;
+
+const FILE_LINES = `SELECT f.file_id AS fileId, f.invoice_id AS invoiceId,
+  f.amount_cents AS amountCents, f.pay_on AS payOn, f.made_at AS madeAt
+  FROM supplier_payment_file_lines f`;
 
 /**
  * What settled a supplier's invoice (BC70, ADR 0135). Each change is written with its audit event on
@@ -105,6 +110,69 @@ export class D1SettlementStore implements SettlementStore {
       .prepare(`${PAYMENTS} AND n.payment_id = ?`)
       .bind(paymentId)
       .first<UnlinkedPayment>();
+  }
+
+  async filed(): Promise<FiledInvoice[]> {
+    const rows = await this.db
+      .prepare(`${FILE_LINES} ORDER BY f.made_at DESC, f.file_id, f.invoice_id LIMIT 2000`)
+      .all<FiledInvoice>();
+    return rows.results;
+  }
+
+  async file(fileId: string): Promise<FiledInvoice[]> {
+    const rows = await this.db
+      .prepare(`${FILE_LINES} WHERE f.file_id = ?`)
+      .bind(fileId)
+      .all<FiledInvoice>();
+    return rows.results;
+  }
+
+  /** On each invoice of the file, without an amount or a day. */
+  private auditFile(
+    action: string,
+    fileId: string,
+    actorId: string,
+    at: string,
+  ): D1PreparedStatement {
+    return this.db
+      .prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+         SELECT ?1 || ':' || f.invoice_id, ?2, ?3, 'supplier-invoice', f.invoice_id, ?5,
+           json_object('fileId', f.file_id)
+         FROM supplier_payment_file_lines f WHERE f.file_id = ?4`,
+      )
+      .bind(this.newId(), actorId, action, fileId, at);
+  }
+
+  async addFile(lines: readonly FiledInvoice[], actorId: string): Promise<boolean> {
+    const [first] = lines;
+    if (first === undefined) return false;
+    try {
+      await this.db.batch([
+        this.db
+          .prepare(
+            `INSERT INTO supplier_payment_file_lines
+               (file_id, invoice_id, amount_cents, pay_on, made_at)
+             SELECT ?1, json_extract(value, '$.invoiceId'), json_extract(value, '$.amountCents'),
+               ?2, ?3 FROM json_each(?4)`,
+          )
+          .bind(first.fileId, first.payOn, first.madeAt, JSON.stringify(lines)),
+        this.auditFile('supplier-invoice.payment-file', first.fileId, actorId, first.madeAt),
+      ]);
+      return true;
+    } catch (error: unknown) {
+      if (error instanceof Error && /UNIQUE|PRIMARY KEY|FOREIGN KEY/i.test(error.message))
+        return false;
+      throw error;
+    }
+  }
+
+  async removeFile(fileId: string, actorId: string, at: string): Promise<boolean> {
+    const [, result] = await this.db.batch([
+      this.auditFile('supplier-invoice.payment-file-removed', fileId, actorId, at),
+      this.db.prepare('DELETE FROM supplier_payment_file_lines WHERE file_id = ?').bind(fileId),
+    ]);
+    return (result?.meta.changes ?? 0) > 0;
   }
 
   private audit(action: string, id: string, actorId: string, at: string): D1PreparedStatement {

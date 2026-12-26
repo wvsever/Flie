@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c",
   "kind": "obligation",
   "title": "VLAREM II art. 6.5.3.1 §§ 1 and 3 (private heating-oil storage, tanks buried directly in the ground, version from 1 January 2025): without prejudice to the rules for water-catchment areas and protection zones, fuel may be stored in directly buried tanks only in double-walled metal tanks, reinforced thermosetting plastic tanks, stainless steel tanks, prefabricated concrete cylinders with a single-walled metal tank, or systems accepted by a recognised environmental expert for gas or dangerous-substance tanks as offering the same guarantees (signed certificate kept for the supervisor); the top of the tank lies at least 0.50 m below ground level, and loads above it are avoided or, if present, carried by a sufficiently strong cover that does not transfer them to the tank",
@@ -116,6 +116,7 @@
     "Whether a site lies in a water-catchment area (waterwingebied) or protection zone is decided under the decree of 27 March 1985 and its delimitations, which were not consulted; Flie must not infer it.",
     "Art. 6.5.3.1 § 2 lies outside this batch and is not quoted; it allows, for tanks placed in a pit, the storage types of § 1 and also single-walled metal tanks. § 3 is not worded as limited to directly buried tanks, so the 0.50 m depth and load rule may also cover tanks in a pit; that was not settled here. Single-walled metal tanks buried directly are not in the list; existing tanks first filled before 1 August 1995 are exempt from construction rules (art. 6.5.7.1, separate proposition).",
     "Directly relevant to groundworks, driveways and paving over buried heating-oil tanks in renovation projects.",
+    "LR5 improvement 2026-12-24: split into lk-9b773e05-63b1-445a-b206-d600bbd99c2e (art. 6.5.3.1 § 1) and lk-18d31b37-19af-41b4-af8e-3a54a04fbd28 (§ 3); this record keeps its original text, evidence and history and is no longer the current statement.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -126,14 +127,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "407b38b23f9a265e0538975e01d90a3499ee71fc53f81e90fcabca90c1203776",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's limitation on § 2 was checked: § 2 allows tanks in a pit ('groeve') to be single-walled metal, and § 3 is not limited to directly buried tanks; the claims on § 1 and § 3 still match."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two independently amendable rules of art. 6.5.3.1 with different scope: § 1 (permitted types for directly buried tanks) and § 3 (depth and load rule, which on its wording also covers pit tanks); two Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-6cef8c676f7267d34bcc2113) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-9b773e05-63b1-445a-b206-d600bbd99c2e",
+      "lk-18d31b37-19af-41b4-af8e-3a54a04fbd28"
+    ]
   }
 }

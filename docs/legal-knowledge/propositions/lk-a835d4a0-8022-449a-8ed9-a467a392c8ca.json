@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a835d4a0-8022-449a-8ed9-a467a392c8ca",
   "kind": "obligation",
   "title": "REACH article 7(2): notification of candidate-list substances in articles",
@@ -35,6 +35,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de stof is in een concentratie van meer dan 0,1 gewichtsprocent (g/g) in die voorwerpen aanwezig."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-e2258beaf2a5a00bc8dfed6e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De leden 2, 3 en 4 zijn zes maanden na de identificatie van een stof overeenkomstig artikel 59, lid 1, van toepassing, vanaf 1 juni 2011."
     }
   ],
   "actor": {
@@ -61,16 +71,30 @@
   ],
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+    "The two exclusions are stated in lk-f9d028f2-4c91-4fa7-8fa4-b663de68b217 (paragraph 3, exposure can be excluded) and lk-2f648a0d-4c18-4af4-8b78-616cb65a7c44 (paragraph 6, already registered use).",
+    "LR5 improvement 2026-12-26: the records on paragraphs 3, 6 and 7 named.",
     "Check the current consolidated REACH text and precise supply-chain role, six-month notification timing and prior-registration exemption. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "fa61368b004574b3314ecb34e912e4f71f861bc23736766d100dfdbdd2ac8d76",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Article 7(1)-(6) read; paragraph 2 requires a producer or importer of articles to notify candidate-list substances above 1 tonne a year and 0.1% by weight, subject to paragraphs 3 and 6, which reaches a company only if it itself imports or produces such articles."
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-4e5672d3-7448-40f4-b32e-bbf161a79925",
+      "evidenceIds": ["e1"],
+      "note": "Paragraph 7: the notification duty applies from six months after identification."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2011-06-01",
+      "evidenceIds": ["e1", "e2", "e3", "e4"],
+      "note": "Art. 7(7) of REACH: paragraphs 2, 3 and 4 apply from 1 June 2011, and for each substance only six months after it is identified under Art. 59(1). For a substance identified later the duty therefore starts later."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidated text of 22 June 2026; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
   }
 }

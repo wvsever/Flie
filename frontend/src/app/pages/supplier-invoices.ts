@@ -15,6 +15,8 @@ import { holdFocus } from '../shared/focus';
 import { InvoicePrefills } from '../shared/payment-prefill';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { formatCompanyNumber } from './chain';
+import { ClaimWarning } from './claim-warning';
+import { EInvoiceInbox, type OpenedDocument } from './e-invoice-inbox';
 import { isDay } from './payment-advice-rules';
 import {
   INVOICE_FILE_MAX_BYTES,
@@ -42,6 +44,8 @@ interface SupplierInvoiceListing {
   readonly invoices: readonly SupplierInvoice[];
   readonly truncated: boolean;
   readonly years: number;
+  /** The Peppol provider whose inbox can be read, or null. */
+  readonly provider: string | null;
 }
 
 /**
@@ -53,7 +57,7 @@ interface SupplierInvoiceListing {
  */
 @Component({
   selector: 'flie-supplier-invoices',
-  imports: [RouterLink],
+  imports: [ClaimWarning, EInvoiceInbox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -77,6 +81,14 @@ interface SupplierInvoiceListing {
         >
           {{ message.text }}
         </p>
+      }
+
+      @if (listing()?.provider; as provider) {
+        <flie-e-invoice-inbox
+          [provider]="provider"
+          [changed]="changes()"
+          (opened)="receive($event)"
+        />
       }
 
       <form
@@ -201,6 +213,7 @@ interface SupplierInvoiceListing {
             }
           </select>
         </div>
+        <flie-claim-warning [companyNumber]="typedNumber()" />
         <div class="row-actions">
           <button type="submit" class="btn btn-primary" [disabled]="busy() || body() === null">
             {{ i18n.t('supplierInvoices.save') }}
@@ -346,6 +359,10 @@ export class SupplierInvoicesPage implements OnInit {
   protected readonly kind = signal<SupplierInvoice['kind']>('invoice');
   protected readonly texts = signal(NO_TEXTS);
   protected readonly projectId = signal('');
+  /** Counts what was recorded or removed, for the provider's list. */
+  protected readonly changes = signal(0);
+  /** The provider's reference of the document in the form, when it came from there (ADR 0185). */
+  private receivedReference: string | null = null;
   /** The id of the unsaved document, kept while a request may have arrived. */
   private pendingId: string | null = null;
 
@@ -361,6 +378,8 @@ export class SupplierInvoicesPage implements OnInit {
       ),
     );
   });
+
+  protected readonly typedNumber = computed(() => readCompanyNumber(this.texts().companyNumber));
 
   /** The facts as they would be sent, or null while one is missing or can't be read. */
   protected readonly body = computed(() => {
@@ -412,12 +431,25 @@ export class SupplierInvoicesPage implements OnInit {
         : readInvoiceFile(await chosen.text());
     // The same file can be chosen again after a correction.
     input.value = '';
+    this.fill(read, null);
+  }
+
+  /** Reads a document of the provider's inbox into the form, as if it were opened as a file. */
+  protected receive(document: OpenedDocument): void {
+    this.message.set(null);
+    this.file.set(null);
+    this.fill(readInvoiceFile(document.xml), document.reference);
+    window.document.getElementById('supplier-invoice-kind')?.focus();
+  }
+
+  private fill(read: ReturnType<typeof readInvoiceFile>, reference: string | null): void {
     if ('problem' in read) {
       this.message.set({ text: this.i18n.t(problemKey(read.problem)), error: true });
       return;
     }
     const { file } = read;
     this.pendingId = null;
+    this.receivedReference = reference;
     this.file.set(file);
     this.kind.set(file.kind);
     this.projectId.set('');
@@ -438,8 +470,14 @@ export class SupplierInvoicesPage implements OnInit {
     this.pendingId ??= crypto.randomUUID();
     const id = this.pendingId;
     await this.run(async () => {
-      await this.api.send('POST', '/supplier-invoices', { id, ...body });
+      await this.api.send('POST', '/supplier-invoices', {
+        id,
+        ...body,
+        ...(this.receivedReference === null ? {} : { receivedReference: this.receivedReference }),
+      });
       this.pendingId = null;
+      this.receivedReference = null;
+      this.changes.update((count) => count + 1);
       this.file.set(null);
       this.kind.set('invoice');
       this.texts.set(NO_TEXTS);
@@ -462,6 +500,7 @@ export class SupplierInvoicesPage implements OnInit {
       return;
     await this.run(async () => {
       await this.api.send('DELETE', `/supplier-invoices/${invoice.id}`);
+      this.changes.update((count) => count + 1);
       return this.i18n.t('supplierInvoices.removed', { number: invoice.number });
     });
   }

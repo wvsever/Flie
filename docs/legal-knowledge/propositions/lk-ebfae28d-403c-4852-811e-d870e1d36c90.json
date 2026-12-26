@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ebfae28d-403c-4852-811e-d870e1d36c90",
   "kind": "obligation",
   "title": "Flemish Environmental Permit Government Decree 2015, arts. 134 and 135, §§ 1-2 (version from 23 February 2017): when the competent authority intends to suspend or revoke an operating permit, it asks the advising municipal college (unless that college decides itself) and the environmental supervisor for advice within a sixty-day lapse period, with certified copies of the official reports of infringements; the holder or operator is informed of the decision by secure delivery within ten days; unless the Flemish Government decided, the holder or operator may appeal to the Flemish Government by secure delivery within thirty days from the day after the notification, and the appeal suspends the decision",
@@ -137,6 +137,7 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); arts. 134 and 135 are shown in their version from 23 February 2017. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
     "Art. 134, §§ 1 and 3, and art. 135, § 2, were outside the assigned passages; they were read at review and are quoted from the same archived version of 23 February 2017. Art. 135, § 3 (handling of the appeal under arts. 110 to 114 of this decree) was read but is not restated; arts. 15, 29 and 92 of the decree of 25 April 2014 were not read.",
+    "LR5 improvement 2026-12-25: split into lk-802f18eb-caa4-450d-919f-5556e628aee2 (art. 134) and lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437 (art. 135, §§ 1 and 2); this record is kept as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -153,14 +154,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "161b3a74d8d14fcc67a02b50e53ac9c20664acf73f26ffa5c7fe8d71609998d5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 134 and 135 in full; the advice within sixty days, the notice of the decision within ten days and the suspensive appeal to the Flemish Government are as stated. Corrected first: the saved text does hold art. 134 §§ 1 and 3 and art. 135 § 2, so the notice with the right to be heard, the decision within 120 days and the appeal by secure delivery within thirty days are now quoted. It applies to a company that operates a classified installation."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the competent authority's suspension or revocation procedure of art. 134 with the permit holder's or operator's appeal of art. 135, which have different actors, triggers and periods. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-802f18eb-caa4-450d-919f-5556e628aee2",
+      "lk-bc8aa3e7-789e-4313-bf72-1db62e1f9437"
+    ]
   }
 }

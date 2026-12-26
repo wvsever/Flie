@@ -47,6 +47,8 @@ describe('Resend adapter', () => {
     for (const [status, reason] of [
       [401, 'unauthorized'],
       [403, 'unauthorized'],
+      // An id in use: the letter may be on its way, so it is not called refused.
+      [409, 'unavailable'],
       [422, 'rejected'],
       [429, 'rate-limited'],
       [503, 'unavailable'],

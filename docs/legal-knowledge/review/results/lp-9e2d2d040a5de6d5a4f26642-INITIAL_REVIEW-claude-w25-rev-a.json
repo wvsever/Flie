@@ -1,0 +1,509 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e2d2d040a5de6d5a4f26642",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "startedAt": "2026-12-25T10:20:42Z",
+  "completedAt": "2026-12-25T10:24:33Z",
+  "assigned": [
+    "lk-168338db-2e35-43b1-8915-bcb7091fa213",
+    "lk-1e98d88f-b74e-497c-a2d4-5de98253f3db",
+    "lk-22e229e0-a914-4d9b-bbe0-05c9d5f92b68",
+    "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
+    "lk-299dbaa4-dc6f-44f0-80f1-371349f9bf6f",
+    "lk-43390603-4cae-409c-8101-fc0e1ebbfbeb",
+    "lk-71b9bfc5-791d-4171-8dd6-1290f4adb885",
+    "lk-a183f1f8-5ddc-438b-b7f0-3628cbf7afde",
+    "lk-cfa32eaf-2511-43b5-b83c-86c293fa6c8a",
+    "lk-d4cfe5c0-bf72-402c-90e4-facda31f0350"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-168338db-2e35-43b1-8915-bcb7091fa213",
+      "inputSha256": "d36d93f3a2a988ff732bca56b8415dad4e18b45d006b5c9245c8b0a6c583c3f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-277c3e4ec3dd551f8d059b58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efce293da44c093a358a71ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63f3dd8d771ec335c9babee2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86e2155567e28ac703e97e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d36d93f3a2a988ff732bca56b8415dad4e18b45d006b5c9245c8b0a6c583c3f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": true
+      },
+      "notes": "Read the whole archived Ghent LEZ fee regulation PDF (ghent-lez-price-regulation-2025-12-17, SHA-256 c45b921a...) arts. 1-8 and the whole Ghent LEZ regulation PDF (ghent-lez-regulation-2026) for definitions, art. 4 §§ 1-7 and art. 6. Art. 4 § 1 a list and ordinary-tariff table (30/60/160/420; 45/105/350/1010; 55/140/475/1405) match the text; one tariff group = one rule. No ACTIVE duplicate found among the other Ghent LEZ records."
+    },
+    {
+      "propositionId": "lk-1e98d88f-b74e-497c-a2d4-5de98253f3db",
+      "inputSha256": "fd14cfa0b450519d508564d5ea8b1913c9f6381c79d17a6fbfac2dcb2da3e6af",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three independently amendable articles of the fee regulation with different content: art. 1 (object of the fee: access to the LEZ for vehicles without access under the Flemish decision, from 1 January 2020), art. 2 (terms follow the LEZ regulation) and art. 3 (classification into tariff classes A, B and C). The tariff-class classification is the definition other records depend on and can change without art. 1 changing; the protocol requires distinct, independently amendable requirements in separate records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 1: Ghent levies a fee from 1 January 2020 for granting LEZ access to vehicles that have no access under the Flemish LEZ decision (with art. 2 terms renvoi as a condition), and (b) art. 3: tariff classes A (M1), B (M2 up to 5 t, N1 up to 3.5 t) and C (M3 above 5 t, N2, N3, T); keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5ec1036420c5933f74d0e71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-242f7729396231c7282e26a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc341a0968a19f16c0cd37dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8716e1bc5fade973442e0b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2497b8ec86feffe2d3560de2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fd14cfa0b450519d508564d5ea8b1913c9f6381c79d17a6fbfac2dcb2da3e6af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": false
+      },
+      "notes": "Read the whole archived Ghent LEZ fee regulation PDF (ghent-lez-price-regulation-2025-12-17, SHA-256 c45b921a...) arts. 1-8 and the whole Ghent LEZ regulation PDF (ghent-lez-regulation-2026) for definitions, art. 4 §§ 1-7 and art. 6. Content of arts. 1-3 is correct (class definitions and mass limits match the table); the only blocking point is atomicity. Blind false: the member is listed in knownReviewExposure and its own limitations state an earlier Opus review of the record."
+    },
+    {
+      "propositionId": "lk-22e229e0-a914-4d9b-bbe0-05c9d5f92b68",
+      "inputSha256": "f5f98b2a1719d5d08d45db6d90020336fdde228d3cf8e58aa02d05b5f7fb72f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 4 § 2 c 1) and 2) (registration definitive on written approval; validity until the granted end date and while LEZ-besluit arts. 2 and 4 are met) describe the status of the registration, while c 3) is the holder's 30-day reporting duty. Kept as conditions this is acceptable, but a separate validity record would be cleaner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally move c 1) and 2) into a separate record on the validity of a LEZ registration and keep this record for the 30-day change-reporting duty.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09474fae78369be42f8722ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc1bb7ebb86b24626f77af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff75d65b2c46d4343b1809e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ghent website announcement of the Verapaz bridge entry into service (not archived): exact effective date of the 26 May 2025 amendment unknown; it concerns art. 3 scope, not this rule."
+      ],
+      "attestation": {
+        "propositionSha256": "f5f98b2a1719d5d08d45db6d90020336fdde228d3cf8e58aa02d05b5f7fb72f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": true
+      },
+      "notes": "Read the whole archived Ghent LEZ regulation PDF (ghent-lez-regulation-2026, SHA-256 9bdd2c43...) including art. 2 definitions, art. 3 scope, art. 4 §§ 1-7, arts. 5-8, plus the fee regulation; checked LEZ-besluit art. 2 §§ 3 and 5 and the amending Flemish Government decree of 28 November 2025 (in force 15 December 2025, replaces art. 2 § 1 and art. 3 only; annulment action pending). Quotes match art. 4 § 2 c 1)-3). The parallel 30-day duty for LEZ permits in § 3 c 5) is a different rule (covered by another record)."
+    },
+    {
+      "propositionId": "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
+      "inputSha256": "45e3fead67c37f250fe64902a6292fe272af1e7ec71c79b7738d85283ce9e702",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines three separate articles with different actors and consequences: art. 6 (debtor is the applicant; plate holder and driver jointly and severally liable), art. 7 (payment on application) and art. 8 (city sends a registered reminder with EUR 20 costs and recovers by writ of execution under art. 177 Local Government Decree or through the courts). Art. 8 was amended separately (September 2023, in force 1 October 2023), so the parts are independently amendable, and the collection rule has the city, not the applicant, as actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) art. 6 debtor and joint and several liability, (b) art. 7 payment due on application, (c) art. 8 registered reminder with EUR 20 administrative costs and recovery by writ of execution or court; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e199ba0cca80be565c94a34a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6d8401fffea3a3e8403ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8234eed821a693d85d069db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad8fdc20788c08cbbaef6367",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "45e3fead67c37f250fe64902a6292fe272af1e7ec71c79b7738d85283ce9e702",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": true
+      },
+      "notes": "Read the whole archived Ghent LEZ fee regulation PDF (ghent-lez-price-regulation-2025-12-17, SHA-256 c45b921a...) arts. 1-8 and the whole Ghent LEZ regulation PDF (ghent-lez-regulation-2026) for definitions, art. 4 §§ 1-7 and art. 6. Each quoted statement is accurate (matches arts. 6-8 and LEZ regulation art. 4 § 3 b 2(b)); blocking point is atomicity only."
+    },
+    {
+      "propositionId": "lk-299dbaa4-dc6f-44f0-80f1-371349f9bf6f",
+      "inputSha256": "766d1de9e0a039da8d9f83301812d30a8931742093cfbb2632157842e4d5317e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"administrative fine or immediate collection\" reads as two equivalent routes. Under art. 10 § 9 of the Flemish LEZ decree of 27 November 2015 (version from 20 July 2024, to which Ghent art. 6 refers), immediate collection is possible only for an offender without a fixed residence in Belgium, with the offender's agreement, at EUR 15 plus surcharges, and excludes the ordinary fine procedure. The EUR 185 fine lies within the decree range (EUR 15-60 plus surcharges for criminal fines, x8).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that immediate collection under LEZ decree art. 10 § 9 applies only to offenders without fixed Belgian residence who agree, at the decree amount, and that the EUR 185 fine is set by the city within the decree range.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says it was not verified whether EUR 185 is current after 1 January 2026, but the archived coordinated text marks art. 6 as amended by the December 2025 council with effect from 1 January 2026 and states EUR 185.00; only later amendments remain unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Reword: EUR 185 is the amount of art. 6 as in force from 1 January 2026 in the archived text; later amendments were not verified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19493dac4206f7a233a5b8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ceecd8acae1980b3ce55af06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66dcca1b39b6625165058dc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899123ec4736f127739e6ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9661e9ce4d5372a45f7a01f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09474fae78369be42f8722ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ce130ffeb94d659eb42916d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd080e9fa467cbcbbe8da822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af5d8bf570f91c4e82604648",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ghent website announcement of the Verapaz bridge entry into service (not archived); does not affect this rule."
+      ],
+      "attestation": {
+        "propositionSha256": "766d1de9e0a039da8d9f83301812d30a8931742093cfbb2632157842e4d5317e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": true
+      },
+      "notes": "Read the whole archived Ghent LEZ regulation PDF (ghent-lez-regulation-2026, SHA-256 9bdd2c43...) including art. 2 definitions, art. 3 scope, art. 4 §§ 1-7, arts. 5-8, plus the fee regulation; checked LEZ-besluit art. 2 §§ 3 and 5 and the amending Flemish Government decree of 28 November 2025 (in force 15 December 2025, replaces art. 2 § 1 and art. 3 only; annulment action pending). Art. 4 § 5 prohibition, art. 6 sanction and diversion exception treated as one prohibition with its consequence; quotes correct. No duplicate found."
+    },
+    {
+      "propositionId": "lk-43390603-4cae-409c-8101-fc0e1ebbfbeb",
+      "inputSha256": "b4d4c857879f4e769c19a024a5ce42d180483e12620bca9a4689e3a503edd158",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-19493dac4206f7a233a5b8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ceecd8acae1980b3ce55af06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66dcca1b39b6625165058dc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce130ffeb94d659eb42916d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f3f0581f323f662a4330c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29d300aa4e02604a7fa5b310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add39ae0d4a652f71496b682",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b4d4c857879f4e769c19a024a5ce42d180483e12620bca9a4689e3a503edd158",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": true
+      },
+      "notes": "Read the whole archived Ghent LEZ regulation PDF (ghent-lez-regulation-2026, SHA-256 9bdd2c43...) including art. 2 definitions, art. 3 scope, art. 4 §§ 1-7, arts. 5-8, plus the fee regulation; checked LEZ-besluit art. 2 §§ 3 and 5 and the amending Flemish Government decree of 28 November 2025 (in force 15 December 2025, replaces art. 2 § 1 and art. 3 only; annulment action pending). Art. 4 § 6 (marked amended 28/06/2022 and December 2023, in force 27/04/2024) matches; LEZ-besluit art. 2 § 3 (unknown norm set by first registration date) and § 5 (adjustment on EEC certificate) confirm the renvoi. Euronormverificatie definition from art. 2 correct."
+    },
+    {
+      "propositionId": "lk-71b9bfc5-791d-4171-8dd6-1290f4adb885",
+      "inputSha256": "66c76685c0ec260b76073146c5849652a9bcb64a24202c0643ea4bdff2102908",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-efce293da44c093a358a71ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63f3dd8d771ec335c9babee2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86e2155567e28ac703e97e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3336bf12d6708f70779b5713",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "66c76685c0ec260b76073146c5849652a9bcb64a24202c0643ea4bdff2102908",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": true
+      },
+      "notes": "Read the whole archived Ghent LEZ fee regulation PDF (ghent-lez-price-regulation-2025-12-17, SHA-256 c45b921a...) arts. 1-8 and the whole Ghent LEZ regulation PDF (ghent-lez-regulation-2026) for definitions, art. 4 §§ 1-7 and art. 6. Art. 4 § 1 b list and reduced-tariff table (15/25/65/170; 20/45/140/405; 25/60/195/560) match. One tariff group = one rule; no duplicate."
+    },
+    {
+      "propositionId": "lk-a183f1f8-5ddc-438b-b7f0-3628cbf7afde",
+      "inputSha256": "75085163d63e004cad2697b99e175ea8542fbbdc6020dcc12c96e882d1386ec5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c1034b54b8700a727acb2bc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c7614d1049755ac744cb5af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b78063e5d503c1a0cf5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bbdec957f8abd874c875e0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34b39df45f6c865891bbe91",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Adoption and effective date of annex 2 are not in the archived copy; which regulation version it accompanies is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "75085163d63e004cad2697b99e175ea8542fbbdc6020dcc12c96e882d1386ec5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": false
+      },
+      "notes": "Read the whole archived annex 2 PDF (ghent-lez-annex-2-evidence, SHA-256 a39f4b33...) and art. 4 § 3 a of the Ghent LEZ regulation. The two LEZ-permit rows quoted match the column order; \"kunnen verplicht opgevraagd worden\" is correctly rendered as \"may require\". The record discloses that the annex has no date and lists categories art. 4 § 3 a no longer names; justified non-split (same actor, same document-request rule). Blind false: the record's own limitations contain a follow-up stating the conclusion on an earlier conflict point."
+    },
+    {
+      "propositionId": "lk-cfa32eaf-2511-43b5-b83c-86c293fa6c8a",
+      "inputSha256": "34ed3c9dd3a0dc1259cf5d0d67ca802bdd1e8ee552e0cb7b82900e16a1c18f0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The linked LEZ regulation provides that a LEZ permit is withdrawn without refund when the access conditions are no longer met (art. 4 § 3 c 5)) and that refunds of permits are only possible as the fee regulation provides (§ 3 c 4)); the record does not mention the withdrawal-without-refund case.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add as exception: a permit withdrawn because the vehicle no longer meets the permit conditions is not refunded (LEZ regulation art. 4 § 3 c 5)).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3336bf12d6708f70779b5713",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e199ba0cca80be565c94a34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6d8401fffea3a3e8403ecf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "34ed3c9dd3a0dc1259cf5d0d67ca802bdd1e8ee552e0cb7b82900e16a1c18f0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": true
+      },
+      "notes": "Read the whole archived Ghent LEZ fee regulation PDF (ghent-lez-price-regulation-2025-12-17, SHA-256 c45b921a...) arts. 1-8 and the whole Ghent LEZ regulation PDF (ghent-lez-regulation-2026) for definitions, art. 4 §§ 1-7 and art. 6. Art. 5 (amended December 2023, in force 27/04/2024) quotes correct."
+    },
+    {
+      "propositionId": "lk-d4cfe5c0-bf72-402c-90e4-facda31f0350",
+      "inputSha256": "4d2d222f3f13acc5a9530f0ec2541332b2ca82bf4f62dc87458a764837cbfd36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-277c3e4ec3dd551f8d059b58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efce293da44c093a358a71ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63f3dd8d771ec335c9babee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2497b8ec86feffe2d3560de2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4d2d222f3f13acc5a9530f0ec2541332b2ca82bf4f62dc87458a764837cbfd36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose vans, trucks or specially equipped vehicles enter the Ghent low-emission zone is directly subject to these Ghent LEZ rules.",
+        "blind": true
+      },
+      "notes": "Read the whole archived Ghent LEZ fee regulation PDF (ghent-lez-price-regulation-2025-12-17, SHA-256 c45b921a...) arts. 1-8 and the whole Ghent LEZ regulation PDF (ghent-lez-regulation-2026) for definitions, art. 4 §§ 1-7 and art. 6. Art. 4 § 1 indexation formula, base index October 2025, rounding to 5 euro and exclusion of the late-registration fee match; one rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.1
+    }
+  ],
+  "notes": "Blind review of 10 Ghent LEZ records against the archived Ghent fee regulation, LEZ regulation and annex 2 PDFs (read in full) and the Flemish LEZ decree and LEZ-besluit (consulted locally, not cited as passages). Blind false for lk-1e98d88f (knownReviewExposure; text names an earlier Opus review) and lk-a183f1f8 (text states a follow-up conclusion)."
+}

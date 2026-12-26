@@ -1,0 +1,1391 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1601b83e2d58a55e84f4b10a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round7-20261225-f",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b1743448f3e9a210f6c81bd8fdb2cb27114d68a7",
+  "startedAt": "2026-12-25T08:35:40Z",
+  "completedAt": "2026-12-25T08:39:37Z",
+  "assigned": [
+    "lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d",
+    "lk-2f13166b-45b8-43ee-9d52-a518c56edefe",
+    "lk-b18e1d86-f289-4f30-8b95-9d74e32902d0",
+    "lk-76fc1da8-663a-4987-a20d-08fe75007586",
+    "lk-c4ccdc49-4055-4fbe-a1bc-1edee3c428b4",
+    "lk-03602093-9e55-432b-bfdd-4915c72ddc66",
+    "lk-65ee9c0f-be0c-494f-b3ff-5a2e35012c30",
+    "lk-1503c4ad-a35c-4e42-a1d5-88ba1ab8cdbe",
+    "lk-177535e9-511c-4845-8301-6906772d0081",
+    "lk-42149d7f-d83b-403c-b737-44f91e0ad9c7",
+    "lk-9e4b67ca-f379-45c0-adfe-97fb8b864aea",
+    "lk-9ef87052-acda-43e7-a6da-e50195bb3a26",
+    "lk-075e9aba-b73a-4a72-9173-63ff4c25c9a2",
+    "lk-1ed9a4f1-0fbd-4c39-a0ab-0a53c4e5b370",
+    "lk-35fdcd95-4b56-4ff6-9c0b-b9435b4c5a70",
+    "lk-ed07ae54-5fec-46f3-bb9c-8987a4f68d5d",
+    "lk-53edb712-3923-438c-8897-21e24a70d8cd",
+    "lk-1f159ee0-f26e-41c4-b7f9-672e60b9570d",
+    "lk-790fda5e-2e52-4ea6-ad45-e82275d56bd9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d",
+      "inputSha256": "3870ad0b01e8c7b199cd586efe6a0edf79a857cde01031866b963a0fc7131d93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 6 derogates from arts. 3 to 5, so the relaxation for multi-level consumption spaces also reaches the tourist accommodation and residential buildings of arts. 4 and 5. The title and the actor exclude those buildings for the whole record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "In the title and the art. 6 exception say that art. 6 derogates from arts. 3 to 5 and so also covers buildings of arts. 4 and 5; limit the exclusion of those buildings in the actor to the art. 3 rules.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the reading of 'met toepassing van artikelen 33 en 34, § 1' was not confirmed. The archived 2011 report (flemish-accessibility-amendment-decree-2011-02-18, p-65a320bb2363c1e9799ab548, on art. 6) confirms it: art. 6 is a concrete application of the deviation possibilities of art. 33 or 34 § 1. The title states the relaxation as automatic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Cite that report passage, replace the limitation, and say in the exception that the relaxation is a deviation under arts. 33 and 34 § 1 to be included in the application.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dc293202e1f5e21f8f553d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f67cf335b4361c5e0b9d0bb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e64b220cb480b35828cd236",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acfc68a42718bb063bed191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-747301e303259c07cacebb35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50b174eb272cc4f1927d8f22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "3870ad0b01e8c7b199cd586efe6a0edf79a857cde01031866b963a0fc7131d93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor building, renovating or extending a shop, office or restaurant in Flanders under a permit meets these area thresholds in the permitted works.",
+        "blind": true
+      },
+      "notes": "Checked arts. 1 (22°), 2, 3, 6, 33, 34 and both reports. Exactly 150 m² falls in the up-to-400 regime, as the record's 'below 150' implies. Art. 6 is recorded as an exception to the art. 3 scope rule, so no split is asked. Negative case: a 120 m² shop altered only at the back."
+    },
+    {
+      "propositionId": "lk-2f13166b-45b8-43ee-9d52-a518c56edefe",
+      "inputSha256": "ad73a9f8f8a7c44831d3859fac11316843872cf2d1a4e8a1689004acaf702bb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6 derogates expressly from arts. 3 to 5, so a multi-level consumption space in tourist accommodation need comply on one level only if the same functions are offered there. This cross-article derogation is not mentioned; only the upper-floor rule of art. 4 § 2 is.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the art. 6 derogation (p-f67cf335b4361c5e0b9d0bb0) as an exception or link the record that holds it (lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfb4534860a7539f4c902a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07fe64a6637a6adf5c32b65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed61e8530f5bd640a702a7b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "ad73a9f8f8a7c44831d3859fac11316843872cf2d1a4e8a1689004acaf702bb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor building or renovating a hotel, holiday park or guest house in Flanders under a permit has to realise these common parts and adapted units.",
+        "blind": true
+      },
+      "notes": "All of art. 4 §§ 1-3 and art. 32 compared; art. 32 operates only on art. 4 accommodations, so keeping them together is justified. Report examples (12 and 40 units) agree. Negative case: adding one unit to 39 requires one compliant unit, not two."
+    },
+    {
+      "propositionId": "lk-b18e1d86-f289-4f30-8b95-9d74e32902d0",
+      "inputSha256": "31a91b9e330ed0fc67b53b01c95558b522d0448cb440dcefd75ca9d3cbdfbc0a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The rule for buildings made of several connected parts is stated for all buildings of the record. In art. 5 it appears only in the first subparagraph (multi-family dwellings) and the second (rooming and student houses). The third subparagraph (health, welfare, boarding and penal institutions) has no such sentence, in the consolidation and in the 2011 amending text alike. The record therefore releases lower parts of an institution from the upper-floor and stair provisions without a legal basis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e9"],
+          "proposedCorrection": "Limit the exception: 'For multi-family dwellings and for rooming and student houses (first and second subparagraphs) made of several connected parts, ...; the third subparagraph has no such rule for institutions.' Quote both sentences.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "'Art. 20 § 5 exempts these buildings from the stair rules' covers all buildings of the record, but art. 20 § 5 names only the buildings of art. 5, first and second subparagraphs, not the institutions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Write: 'Art. 20 § 5 exempts the buildings of art. 5, first and second subparagraphs, ... not the institutions of the third.'",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The historical transition omits that for the ground floor, except stairs to other levels, art. 5 stayed fully applicable (art. 35/1 §§ 1 and 2, last sentence).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add: 'for the ground floor, except stairs to other levels, art. 5 applied in full'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f67cf335b4361c5e0b9d0bb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d162b7ed3ce5e1a00d48a89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d552d7e5dfd021070cb44ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a28032031a672d5c78ba40eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b34f09dc182689f4435c2bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f1ea86b01b2451b022e817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ddbd4a04389aa4f9f7d576c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3481d8d55ae036164322163a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff4ed9d8d426eae460b28d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6613df5f6094ad8e6e3b44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fa02857e1c67dc59951e200",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "31a91b9e330ed0fc67b53b01c95558b522d0448cb440dcefd75ca9d3cbdfbc0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor building or renovating apartment blocks, student housing or care homes in Flanders under a permit meets these unit and level thresholds.",
+        "blind": true
+      },
+      "notes": "Thresholds, door wording and the counting rule are correct. The 2011 report explains the wording but does not extend the connected-parts rule to institutions. Negative case: five flats on five levels."
+    },
+    {
+      "propositionId": "lk-76fc1da8-663a-4987-a20d-08fe75007586",
+      "inputSha256": "f23c278214c2c41386d292efa338e5f34820927632af429a37f65e06283442f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title announces art. 19 §§ 1-6 but § 2 (a combination of ramps is allowed only with a 120 by 150 cm landing at the transition, 150 by 150 cm with a change of direction) is left to a limitation, and no other record found states it (lk-cfa6e094 covers §§ 7 and 9). The 10% band's outdoor wording (differences of 2 to 10 cm) is also not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Add § 2 as a condition with a quotation of p-8d12777cea291e64fd03e54b, or name §§ 1 and 3-6 in the title and record § 2 separately; add 'outdoors: 2 to 10 cm' to the first band.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fc6d698147274b9ffa259d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e901ca6de65d3720504d90cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be0c2ed5a4484493760d1af9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d12777cea291e64fd03e54b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be11a7ec360ddb31e76f1558",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff468d1449966fa5a17721d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6644d00d5e8080bfa1aef829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6432ef009f6f7db2fb976c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3fe57da0147dcb09d52659d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bda3afa5dcc2f4aaaf814674",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6664929ddefdac58ac2a747a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cfeb4f89b4d15a620c09e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcb101dc13d8ffd1a32f2aa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-895be6171eb9902b27b7f7cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a320bb2363c1e9799ab548",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42a7b46ac1307b435ce22da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bd66f4bffcc67de75d633cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "f23c278214c2c41386d292efa338e5f34820927632af429a37f65e06283442f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Ramps at entrances and inside publicly accessible buildings are built by contractors who need these slopes, landings and widths.",
+        "blind": true
+      },
+      "notes": "Slope bands, turning space, landings and width compared with the consolidation, the 2011 decree and both reports; the statements on the 7% step and the replaced § 4 are right. Negative case: a 3% path needs no turning space or landing under §§ 3-5."
+    },
+    {
+      "propositionId": "lk-c4ccdc49-4055-4fbe-a1bc-1edee3c428b4",
+      "inputSha256": "0d2898f023d840955ffa20fdc28a0e0c5f9ee5d4e84edb47e708019d0f195399",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "'Turning space (150 cm)' is not in the cited art. 21 passages; the diameter comes from the definition in art. 1, 27°, which is not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a quotation of art. 1, 27° (p-c654d07146d207e486a0db04) or link the definition record lk-1503c4ad-a35c-4e42-a1d5-88ba1ab8cdbe.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13acc4fa0b9a3af231293971",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0135774c09fffb40faac79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6745ddad435b17fcda369a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f48b937635a8039808afbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca873d9b2302e960623a7cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e14621e347e8170be12e31d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0092c65c28cb04344da2f0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e6a34cf6ec23c2011c86144",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)",
+        "EN 81-70 (not archived; type 2 car dimensions)"
+      ],
+      "attestation": {
+        "propositionSha256": "0d2898f023d840955ffa20fdc28a0e0c5f9ee5d4e84edb47e708019d0f195399",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or lift installer fitting a lift in a publicly accessible building in Flanders must choose a lift type and shaft that meet art. 21.",
+        "blind": true
+      },
+      "notes": "All five paragraphs of art. 21 compared; alternatives (closed shaft or vertical platform lift) are read as alternatives. Negative case: a stair platform lift is not accepted."
+    },
+    {
+      "propositionId": "lk-03602093-9e55-432b-bfdd-4915c72ddc66",
+      "inputSha256": "c265c572a097767da662a4907bbb26d0c78626e01d8df6bae97fdcf959d8533e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record relies on the royal decree of 1 December 1975 without noting its scheduled repeal. The archived Flemish traffic regulation of 19 July 2024 repeals it, with entry into force moved to 1 June 2027 by the decree of 26 June 2026, and the federal public road code of 2024 also starts on 1 June 2027. Art. 27 itself is unchanged and correct today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation: the 1975 royal decree is to be replaced on 1 June 2027; recheck then how the references of art. 27 are to be read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96a3e864a565cd357fe57997",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd89831c7a5d3ec638ce1d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec8aba7c02d88314b89a6c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)",
+        "Ministerial decree of 11 October 1976 on road-sign dimensions (referred to in art. 27; not read for the sign details)"
+      ],
+      "attestation": {
+        "propositionSha256": "c265c572a097767da662a4907bbb26d0c78626e01d8df6bae97fdcf959d8533e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor laying out the private car park of a publicly accessible building in Flanders must provide the adapted and reserved spaces.",
+        "blind": true
+      },
+      "notes": "Counts, bands and dimensions agree with art. 27 and the 2009 report (6% applies to the first 100 spaces). The 'derde alinea' limitation is accurate. Negative case: four own spaces need one adapted space that need not be reserved."
+    },
+    {
+      "propositionId": "lk-65ee9c0f-be0c-494f-b3ff-5a2e35012c30",
+      "inputSha256": "8414484639cc3c2f93021526167745d06374ce0dd00dcb74628f287021c06b02",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two unrelated rules. Art. 28 is triggered by fitting a fixed reception element and governs the turning space and lowered part. Art. 29 is triggered by works on rooms with fixed spectator seating and governs the number and size of free wheelchair spaces. Triggers, objects, quantities and exception differ and each article can be amended alone; the record gives no reason for keeping them together. The exception and the quantities per 50 seats have no meaning for counters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split: (1) art. 28, reception element with e1 and e2; (2) art. 29, fixed seating with e3 and e4, its new-seats exception and the reading of 'below fifty' and 'from fifty'. Keep this record as the split parent.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bec8aba7c02d88314b89a6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810cfa1fc32597900b8093c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f561bdab6903847be5c6061d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06e1162a7e6fdb8df7d8e04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "8414484639cc3c2f93021526167745d06374ce0dd00dcb74628f287021c06b02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and interior fitters install reception desks and fixed seating in publicly accessible buildings in Flanders.",
+        "blind": true
+      },
+      "notes": "The figures and conditions of both halves were checked against arts. 28 and 29 and the 2009 report and are correct (two spaces below 50 seats, three from 50); only the combination is a defect. Negative case: a loose table used as a desk; a room with loose chairs."
+    },
+    {
+      "propositionId": "lk-1503c4ad-a35c-4e42-a1d5-88ba1ab8cdbe",
+      "inputSha256": "55e97a050020b06d8aecd2224ccdb6b109f1cd556b87da4002eb7cca0fbcf52f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity describes the 'inner area between the inner faces of outer walls ... of the whole construction'. Art. 1, 22° counts only the sum of the publicly accessible areas of the indoor spaces, so staff, technical and most storage rooms and outdoor areas do not count. Read alone, the quantity gives the gross floor area; the title has the same gap for 'indoor'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Write: 'the sum of the publicly accessible areas of the indoor spaces, measured between the inner faces of the outer walls, including the area taken by inner walls, of the whole construction after the works, annexes included'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7c4c50f28a807d814224a87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6db485e37da0a5fae38768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)",
+        "Decree of 12 May 2023, art. 14, which amended art. 1 from 1 January 2024 (not read as a separate text)"
+      ],
+      "attestation": {
+        "propositionSha256": "55e97a050020b06d8aecd2224ccdb6b109f1cd556b87da4002eb7cca0fbcf52f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "These definitions decide whether and how the accessibility norms reach a contractor's permitted works in Flanders (area thresholds, renovation or rebuilding, turning space).",
+        "blind": true
+      },
+      "notes": "Definitions 10°, 13°, 15°, 20°, 22°, 25° and 27° compared word for word. They form one definition article that other records use and set no separate duties, so no split is asked. Negative case: a boiler room is not publicly accessible."
+    },
+    {
+      "propositionId": "lk-177535e9-511c-4845-8301-6906772d0081",
+      "inputSha256": "c790b43f684b5f48db571a1f4d2b8c2746c88075189bf9fb262f7d38f2055900",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Two duties with different triggers are combined. Art. 9 requires a compliant access when the existing one is not compliant and is NOT worked on, during extension or renovation. Art. 10 requires at least one compliant access path from the public domain, and from own parking, also when the existing access IS worked on. Art. 10 thus applies where art. 9 does not, has its own exclusion (1997 pedestrian-way regulation) and can be amended alone. The actor and the first condition fit only art. 9.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Split: (1) art. 9 with e1-e3 and e6 and its deviation; (2) art. 10 §§ 1-2 with e4 and e5, both triggers and the 1997 exclusion, linked to the art. 9 record. Keep this record as the split parent.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2444e9624e1a0c87e4110dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3fdeaa6fc535c96101b8f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90f8705c877880c34acf2e13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c73fd46a998767f32527b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd18d83ac8d215753e56ce20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2044f0c61efd9cf1de57ad8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c923d2bd9794f11c6fff6787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-517bff10f93c16423852002a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b699fd74a56cb3538681a80a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)",
+        "Flemish decree of 29 April 1997 on pedestrian ways (excluded paths; not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "c790b43f684b5f48db571a1f4d2b8c2746c88075189bf9fb262f7d38f2055900",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor extending or renovating a publicly accessible building in Flanders, or altering its entrance, has to realise the compliant access and path.",
+        "blind": true
+      },
+      "notes": "The content of both halves agrees with arts. 9 and 10 and the 2009 report, including the deviation wording. Negative case: works on an entrance that does not comply trigger art. 10, not art. 9."
+    },
+    {
+      "propositionId": "lk-42149d7f-d83b-403c-b737-44f91e0ad9c7",
+      "inputSha256": "77cd17d215f4eae984df80a7249ff50fa3e993be8d5c9a98baa1b4661bc96c28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-993e580853760d429472f999",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3e0fbc118e1d505e72d175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-321419fc5d1224222f694006",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb4534860a7539f4c902a30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07fe64a6637a6adf5c32b65a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ced3cdbb51348764a7e4a83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb054a572a94415f41e95eab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e80ad55e8e5882f8b41f70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9508f0af3289a1784984b243",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932e41df9e6488cd285feb01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bd66f4bffcc67de75d633cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c76b3c25d6654fc2586c7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e946f55b3ff9fb51d4302c9e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "77cd17d215f4eae984df80a7249ff50fa3e993be8d5c9a98baa1b4661bc96c28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors, plumbers and tilers laying out adapted toilets and showers in publicly accessible buildings in Flanders need these clearances.",
+        "blind": true
+      },
+      "notes": "Every item of art. 31, 1°-3° and art. 31/1 compared, plus art. 29/2 and the 2011 change of the tap position (45 to 55 cm). The record explains correctly that art. 31 is a set of deviation conditions which art. 29/2 also applies directly. Art. 31/1 completes the same shower-room norm, so no split is asked. Negative case: an ordinary staff toilet."
+    },
+    {
+      "propositionId": "lk-9e4b67ca-f379-45c0-adfe-97fb8b864aea",
+      "inputSha256": "55e3a9b905b5d0ab2ae7b1dcee060c3adc16ca2a82c4f536e8087f93262cb870",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Two parts of art. 20 are incomplete. The duty to round off a handrail that ends in the open towards the floor or wall (§ 4, last sentence, quoted in e6) appears in no claim, and the title gives 57 to 63 cm without 'or a multiple thereof'. The title also names only multi-family and student buildings for the § 5 exemption, while rooming houses are covered too.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6", "e7"],
+          "proposedCorrection": "Add the rounding-off duty to the action or quantities; add 'or a multiple' and 'rooming' to the title.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57e01124d1daf884e9b36514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7f85be27beaafdecef4ff23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e007ed13630cd6201a5834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a9c7eaa35062c51bf5597aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54842744d8de91a5d7ad57ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daa8aa418e718cb4f2529b84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13acc4fa0b9a3af231293971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0135774c09fffb40faac79c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)",
+        "Royal decree of 7 July 1994 on basic fire standards (stairs; not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "55e3a9b905b5d0ab2ae7b1dcee060c3adc16ca2a82c4f536e8087f93262cb870",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors building stairs in publicly accessible buildings or common parts in Flanders need these widths, step sizes and handrails.",
+        "blind": true
+      },
+      "notes": "§§ 1-5 compared with the consolidation, the 2011 amendment and the 2009 report. The § 5 exemption is correctly limited to the first two subparagraphs of art. 5. Negative case: an apartment block with a lift meeting art. 21."
+    },
+    {
+      "propositionId": "lk-9ef87052-acda-43e7-a6da-e50195bb3a26",
+      "inputSha256": "351b80cb8915fc7512088e9b43e30da7725f8bd53a5c35cb026a8bc4d1e132b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The art. 31 possibility to deviate from the shell dimensions is a real exception to this rule but stands only in a limitation, which points to 'the next proposition', a reference that has no meaning in a separate record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the art. 31 deviation as an exception with a quotation of p-9e3e0fbc118e1d505e72d175, link lk-42149d7f-d83b-403c-b737-44f91e0ad9c7, and remove 'see the next proposition'.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb054a572a94415f41e95eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-993e580853760d429472f999",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3e0fbc118e1d505e72d175",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "351b80cb8915fc7512088e9b43e30da7725f8bd53a5c35cb026a8bc4d1e132b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors building adapted toilets and shower rooms in publicly accessible buildings in Flanders need the shell sizes before finishing.",
+        "blind": true
+      },
+      "notes": "All nine dimension pairs and the door rule compared with art. 30, whose version starts on 1 March 2010 and was not changed by the 2011 decree. Negative case: a smaller shell for which the application shows that art. 31 is met."
+    },
+    {
+      "propositionId": "lk-075e9aba-b73a-4a72-9173-63ff4c25c9a2",
+      "inputSha256": "dac4985dcb4f8cd3ac11283fd9f276bee7ecab9647828e2ea7d8dd7fbc510f56",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Two independent rules are combined. Art. 22 § 2 sets the width of every access and door opening, with a reduced width for the art. 5 unit and room doors. Art. 23 applies only where a revolving door is installed and requires an alternative non-revolving access unless there is a mechanism for persons with a disability. Trigger, consequence and exception differ and each article can be amended alone. Each exception applies to one half only, and the record gives no reason for the combination.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split: (1) art. 22 § 2, widths, with e1 and e2 and the 100/85 cm exception; (2) art. 23, revolving doors, with e3 and e4, its exception and the 'draaideur' reading. Keep this record as the split parent.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e6a34cf6ec23c2011c86144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7a1f926ff3dc7c40f21ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef0e44ff55c68c369ffa050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d217b58a290960f84f697ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ff963a30fc70ab59fab7c1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f0b0050e99b656bfede429",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit and notification rules; not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "dac4985dcb4f8cd3ac11283fd9f276bee7ecab9647828e2ea7d8dd7fbc510f56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and door installers making openings in publicly accessible buildings and common parts in Flanders need these widths.",
+        "blind": true
+      },
+      "notes": "Figures and exceptions of both halves are correct; the 2009 report supports the reading of 'draaideur'. Art. 22 § 1 (height) is in lk-f2b5e5d4. Negative case: a unit door of 100 cm shell width in an art. 5 building."
+    },
+    {
+      "propositionId": "lk-1ed9a4f1-0fbd-4c39-a0ab-0a53c4e5b370",
+      "inputSha256": "7818398bf7952c50fb667f35917e4f861944e2d7968f016784565a1eece75e98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6478303d359629789875e008",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974d6a22932db77a4e270b25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edc49953b2738e6c77ed594b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-819da9767a43ca892f0c21b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Versions of art. 6.4.1/6 of the Energy Decision between 1 July 2022 and 1 July 2025 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7818398bf7952c50fb667f35917e4f861944e2d7968f016784565a1eece75e98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company only indirectly: its invoice date for a ventilation system in Flanders decides whether the investor can still notify it under the voucher.",
+        "blind": true
+      },
+      "notes": "Sentence compared in the 2022 text and versions 1527401 and 1545978; arts. 18, 66 and 69 of the 2026 decree, art. 50 of the 2022 decree and art. 6.4.1/1/3 read. A limitation mentions the reason for splitting the predecessor record; I saw no conclusion on this record or digest. Negative case: an invoice dated 25 months before the notification."
+    },
+    {
+      "propositionId": "lk-35fdcd95-4b56-4ff6-9c0b-b9435b4c5a70",
+      "inputSha256": "d4e38c65303ccc1fa66486a98efdb4817ee49658cb3b7993a59f99708c8fea9c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6478303d359629789875e008",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Versions of art. 6.4.1/6 of the Energy Decision between 1 July 2022 and 1 July 2025 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d4e38c65303ccc1fa66486a98efdb4817ee49658cb3b7993a59f99708c8fea9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company only indirectly: its invoice amount excluding VAT caps the premium its Flemish customer can receive.",
+        "blind": true
+      },
+      "notes": "The list of articles, 'exclusief btw' and both limbs (each premium and the sum) compared in three texts; § 5/1 correctly noted as a separate derogation. A limitation mentions the reason for splitting the predecessor record; I saw no conclusion on this record or digest. Negative case: the art. 6.4.1/1/6 premium, which is not listed."
+    },
+    {
+      "propositionId": "lk-ed07ae54-5fec-46f3-bb9c-8987a4f68d5d",
+      "inputSha256": "90247fa7289f1a3f2a39f4f8591efaa5178a4bb1fd5b6cf2fda5b1d3ce5806d2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The duty is stated without the exclusions that decide whether the regulation applies. Art. 4 excludes acts where the rainwater infiltrates on own land in the unpaved zone (at least a quarter of the draining surface) without a drainage system other than gutters and downpipes. Art. 12 lets the authority grant exceptions on a reasoned request. Art. 21 excludes applications and notifications filed, and exempt works started, before 2 October 2023. Neither the claims nor the limitations mention any of them and there is no relationship to the existing scope record. The parallel record for § 3 (lk-d2a99271) does state arts. 4 and 12 and depends on the scope record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add exceptions quoting arts. 4, first and second paragraphs, 12 and 21; add DEPENDS_ON lk-278071f6-16fb-4e55-9016-5439013ddf0f and a reference to lk-af24bb53-dc42-4d59-bed9-dac3b857de36; add 'not where the water infiltrates on own land (art. 4) or an exception is granted (art. 12)' to the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The bands use the roof area to be counted under art. 7 § 6, not simply the roof of the building: for an extension the new roof area plus at least twice that area, up to the whole existing roof; roofs with a qualifying green roof count for half. The limitation says only that § 6 was read as context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the roof area is counted under art. 7 § 6 and give the extension and green-roof rules, or link a record that holds them.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-641c0b256ecdd9d03acdab91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984a8ea5d8c4c9b46133884a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c8bfc5127ad0734c6b1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80f7293c32cac4ca86e5134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a6d41f43628ca1f7ebce54c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Technical background document to the rainwater regulation (not read)"],
+      "attestation": {
+        "propositionSha256": "90247fa7289f1a3f2a39f4f8591efaa5178a4bb1fd5b6cf2fda5b1d3ce5806d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor building, extending or renovating with drainage works a house or a building with one dwelling in Flanders installs this tank.",
+        "blind": true
+      },
+      "notes": "The four volume bands with their bounds, the existing-tank rule and the reading 'exactly one dwelling' are correct. Negative case: a small extension whose roof water infiltrates in the garden without drainage works."
+    },
+    {
+      "propositionId": "lk-53edb712-3923-438c-8897-21e24a70d8cd",
+      "inputSha256": "f962433944c077c6877819cbfe565f929f20a1e93ff12e62218721ab86b865fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 8 § 1 opens with 'in accordance with any criteria set at European Union level'; this requirement is in no claim. The Government's power to set detailed criteria is entered as an exception although it refines the conditions and exempts nothing, and § 2 (procedures and by-product conditions in environmental permits) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add a condition 'in accordance with any EU-level criteria' with the opening words of § 1; move the § 3 power to the conditions or limitations; mention § 2, 1° to 3°.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20df597c9967c3d0f0efb60d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c869eb75ea46edb00c53c57e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb1cfa08e2c7ed08832096c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EU-level by-product criteria and Government criteria under art. 8 § 3 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f962433944c077c6877819cbfe565f929f20a1e93ff12e62218721ab86b865fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor in Brussels may ask whether a material left over from its work is waste or a by-product; the record rightly leaves open whether building work is a production process.",
+        "blind": true
+      },
+      "notes": "The four conditions are cumulative ('en') and are recorded so. Amendment by the ordinance of 6 May 2021 confirmed in the footnote; the later 2022-2025 ordinances listed in the archive do not amend art. 8. Negative case: material whose further use is only possible, not certain."
+    },
+    {
+      "propositionId": "lk-1f159ee0-f26e-41c4-b7f9-672e60b9570d",
+      "inputSha256": "6360548a292a012e294c6194e753a69536de5e849701539c1a5c9acd89a922ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1509816b02c0e7639468ea47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd7c30be8f72a9d94e4aa726",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08186b5a012c972b2b1c3f04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 6 of the ordinance (the archived consolidation has no text for it: 'Beeld niet opgenomen', Belgian Official Gazette 12 May 2021, p. 47674)"
+      ],
+      "attestation": {
+        "propositionSha256": "6360548a292a012e294c6194e753a69536de5e849701539c1a5c9acd89a922ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The target binds the Brussels-Capital Region, not a contractor; it only gives context for a contractor's construction and demolition waste.",
+        "blind": true
+      },
+      "notes": "Quantity, start year, backfilling and the 17 05 04 exclusion agree with art. 22 § 2; the actor and limitation correctly say it is not an individual quota. Negative case: a single site recovering 60% does not breach this paragraph by that fact."
+    },
+    {
+      "propositionId": "lk-790fda5e-2e52-4ea6-ad45-e82275d56bd9",
+      "inputSha256": "4847a37abc68f5cc0e7dddf4c89740112521c211377f795aafb0653bdf88a7e4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines at least six independently amendable rules of two instruments: the treatment duty (art. 23 § 1), the delivery duty of collectors and transporters (§ 2, another actor), continuing responsibility (§ 3), the proof duty for non-hazardous non-household waste (§ 4, a narrower group), the cost rule (art. 24 § 1), and the Brudalex traceability documents (arts. 1.4, 1.6, 1.7). Duties of other actors are entered as 'conditions' and the cost rule as a 'quantity'. The Brudalex parts already have their own records (lk-2d31bc4a, lk-3b7ce4ab, lk-e4e2a16f).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e8", "e9", "e12", "e13"],
+          "proposedCorrection": "Split into atomic records for art. 23 § 1, § 2, § 3, § 4 (with its three means of proof and the Government power) and art. 24 § 1; drop the Brudalex conditions and link the existing records; keep this record as the split parent.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the producer keeps responsibility 'when handing it over'. Art. 23 § 3 says this of waste handed over for preliminary treatment ('voor voorafgaande behandeling'); the exception text has this condition, the title does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "In the art. 23 § 3 successor write 'when waste is handed over for preliminary treatment' and quote the whole sentence.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd7c30be8f72a9d94e4aa726",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08186b5a012c972b2b1c3f04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-185c4befd873a2d5a14e07e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41f8e43e8ddce22e28f25ef9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7014d11d38f98b9a4337408a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c57958f912cae5e3441d6a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-887e64be3229d9eb1b766b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c52a37bce94901285631853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9855cc938a84708e66073f74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aee311ab360c9ed2c1f83c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cb072e3683f74841c83075",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EC) No 1013/2006 on waste shipments (reservation in art. 23 § 3; not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "4847a37abc68f5cc0e7dddf4c89740112521c211377f795aafb0653bdf88a7e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor working in Brussels is the first producer or holder of its site waste and must have it treated, prove this and bear the cost.",
+        "blind": true
+      },
+      "notes": "Each half was compared with arts. 23 and 24, Brudalex arts. 1.3-1.7 and ordinance art. 45; apart from the title the quoted content is correct. Negative case: household waste is outside the § 4 proof duty."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.2,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.5,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

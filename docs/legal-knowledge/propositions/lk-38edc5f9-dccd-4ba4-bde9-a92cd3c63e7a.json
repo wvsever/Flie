@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-38edc5f9-dccd-4ba4-bde9-a92cd3c63e7a",
   "kind": "obligation",
   "title": "Ministerial decree of 7 May 1999 on signalling works, art. 2 (category 1: motorways and roads above 90 km/h; Gazette 21 May 1999): for strongly hindering works on motorways, advance signalling from A31 at least 150 m before the works with beacons at most 5 m apart, F79-F85 signs, stepped C43 limits of 90 and 70 km/h, an A51 'file possible' sign 3,000-1,500 m ahead and signs on both sides; lateral beacons at most 30 m apart with a 0.50 m safety zone; temporary lane markings when works lasting more than 7 calendar days channel traffic; other roads and hardly hindering works have their own distances",
@@ -270,6 +270,7 @@
     "Distances are approximate and may be adapted to the layout of the place (art. 2.1.1.1 a); the full list of signs and devices per case is longer than summarised here. Passage p-d845e94398cbbba81845289c lies outside the assigned packages and is cited as context.",
     "Category 1 works are mostly motorway and high-speed road works, which a small contractor seldom signals itself.",
     "For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.",
+    "LR5 improvement 2026-12-24: split into lk-818653db-b888-483b-8bad-a54d6345bd48 (art. 2.1.1), lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741 (art. 2.1.2), lk-ab418d53-1a36-4175-a3f1-287e019daa4c (art. 2.2.1) and lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe (art. 2.2.2) (ATOMICITY, MAJOR, claude-w25-rev-a f1 and claude-w25-rev-b f1; COVERAGE, MAJOR, chatgpt-20261220-1723-lr7c-c8e2 f1); this record is kept as SPLIT history.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -280,5 +281,15 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the four independently amendable regimes of art. 2 of the ministerial decree of 7 May 1999 (category 1): strongly hindering works on motorways (2.1.1) and on other public roads (2.1.2), and hardly hindering works on motorways (2.2.1) and on other public roads (2.2.2), each with its own trigger and advance, start, lateral and end signalling. Two blind Opus initial reviews (claude-w25-rev-a f1, claude-w25-rev-b f1, package lp-e8eaa875deaedc266684b88f) asked for a split; a GPT-6.2 review (chatgpt-20261220-1723-lr7c-c8e2 f1) asked for the same separation with omitted alternatives. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-818653db-b888-483b-8bad-a54d6345bd48",
+      "lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741",
+      "lk-ab418d53-1a36-4175-a3f1-287e019daa4c",
+      "lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe"
+    ]
+  }
 }

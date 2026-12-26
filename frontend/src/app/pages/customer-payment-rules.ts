@@ -1,7 +1,8 @@
 /**
  * What is open on an invoice and how late it is, worked out in the browser (BC66, ADR 0133), and
  * the term a first reminder gives a consumer: art. XIX.2 of the Economic Law Code, with working
- * days as art. I.1, 9° counts them. Flie adds no interest and no costs. Pure functions.
+ * days as art. I.1, 9° counts them. Interest and costs are in
+ * `late-claim-rules.ts` and never part of what is open. Pure functions.
  */
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import { shiftDays } from '../shared/today';
@@ -32,6 +33,7 @@ export interface CollectedInvoice {
   readonly dueOn: string | null;
   readonly grossCents: number;
   readonly creditedCents: number;
+  readonly heldCents: number;
   readonly sellerName: string;
   readonly sellerAddress: string;
   readonly sellerVatNumber: string | null;
@@ -57,6 +59,14 @@ export function openCents(invoice: CollectedInvoice): number {
   );
 }
 
+/** What of the open amount the customer holds back until a release (BC68, ADR 0172). */
+export const heldOpenCents = (invoice: CollectedInvoice): number =>
+  Math.max(0, Math.min(invoice.heldCents, openCents(invoice)));
+
+/** What can be asked now: the open amount without what is held back. */
+export const askableCents = (invoice: CollectedInvoice): number =>
+  openCents(invoice) - heldOpenCents(invoice);
+
 /** In the order the page shows them. */
 export const GROUPS = [
   'late-more',
@@ -65,6 +75,7 @@ export const GROUPS = [
   'not-due',
   'no-day',
   'disputed',
+  'held',
   'overpaid',
   'settled',
 ] as const;
@@ -76,6 +87,7 @@ export function groupOf(invoice: CollectedInvoice, today: string): Group {
   if (open < 0) return 'overpaid';
   if (open === 0) return 'settled';
   if (invoice.disputedSince !== null) return 'disputed';
+  if (askableCents(invoice) === 0) return 'held';
   if (invoice.dueOn === null) return 'no-day';
   const late = daysBetween(invoice.dueOn, today);
   if (late <= 0) return 'not-due';
@@ -112,6 +124,23 @@ export function consumerTerm(
 ): { readonly from: string; readonly until: string } {
   const from = channel === 'post' ? thirdWorkingDay(sentOn) : shiftDays(sentOn, 1);
   return { from, until: shiftDays(from, 13) };
+}
+
+/**
+ * The last day the reminder written today and sent through `channel` gives: that of the first reminder, also in a later one
+ * sent while its term still runs. Null when no such term runs: after it ended, and for a customer
+ * who is not a private person.
+ */
+export function letterTerm(
+  invoice: CollectedInvoice,
+  today: string,
+  channel: Channel = 'post',
+): string | null {
+  if (invoice.customerKind !== 'consumer' && invoice.customerKind !== 'unknown') return null;
+  const [first] = remindersOf(invoice);
+  if (first === undefined) return consumerTerm(today, channel).until;
+  const { until } = consumerTerm(first.happenedOn, first.channel ?? 'post');
+  return until < today ? null : until;
 }
 
 /** The reminders of an invoice, oldest first. */

@@ -31,6 +31,32 @@ test('an administrator switches the register on and records an inspection', asyn
     'Tower crane 2',
   );
 
+  // The site's supervisor reads what the report says, with the tools of the site.
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto(`/sites/${HARBOUR}/tools`);
+  const reports = page.getByRole('region', { name: 'What the inspection reports say' });
+  await expect(reports.getByRole('listitem')).toContainText('Remarks to deal with');
+  await expectNoAxeViolations(page);
+  await signInAs(page, /Alex Admin/);
+
+  // From the tools list: the name is filled in, and the next day goes back to the tool.
+  await page.goto('/tools');
+  await page.getByLabel('Name', { exact: true }).fill('Chain hoist (demo)');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('status')).toBeVisible();
+  await page.goto('/equipment-inspections');
+  await page.getByLabel('From the tools list (optional)').selectOption('Chain hoist (demo)');
+  await expect(page.getByLabel('Equipment', { exact: true })).toHaveValue('Chain hoist (demo)');
+  await page.getByLabel('Inspected by').fill('Example Inspections (demo)');
+  await page.locator('#equipment-next').fill('2099-04-01');
+  await page.getByRole('button', { name: 'Record inspection' }).click();
+  await expect(page.getByRole('status')).toContainText('The tools list has');
+  await expectNoAxeViolations(page);
+  await page.goto('/tools');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Chain hoist (demo)' })).toContainText(
+    '2099',
+  );
+
   // Off again: hidden, not deleted.
   await page.goto('/settings/choices');
   await card.getByLabel(/^No:/).check();

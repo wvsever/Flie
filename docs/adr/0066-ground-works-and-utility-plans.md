@@ -54,3 +54,7 @@ So the agent accepts it.
 - The help-text line of [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](../decisions-details.md#d-3387ca1a-0698-488e-9ad2-d585cd0c9594) about suspending a plan requester's KLIP registration, whose wording the fourth reading corrected and which a specialist should read first.
 - The transport-pipeline records of the royal decree of 21 September 1988 (notice day, operators' answers, phone confirmation, signed findings document) and the gas-distribution checklist of the fifth reading: each needs its own ADR. *23 December 2026:* built with [ADR 0090](0090-works-near-pipelines.md), the gas part as text to read.
 - A company choice that hides the link from workers (see *Assumptions*).
+
+## Note, 24 December 2026: the plan requester's KLIP registration
+
+On a Flemish site the ground works page says that starting without plans can also cost a professional plan requester the KLIP registration (Flemish government decree of 20 March 2009, art. 4 § 2, for art. 17, 3° or 4°, of the decree of 14 March 2008). Text only; nothing is recorded or blocked. This builds the help-text line that this ADR deferred. The wording was read from the saved text by an AI; no lawyer checked it. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).

@@ -20,9 +20,12 @@ import { ApplianceForm, type ApplianceFields } from './appliance-form';
 import { maintenanceError, type MaintenanceRegister } from './maintenance';
 import {
   leakAdvice,
+  leakLoss,
+  lossAdvice,
   maintenanceTasks,
   missingOnCopy,
   reportBy,
+  regionNote,
   serviceAdvice,
   type Appliance,
   type ApplianceVisit,
@@ -33,6 +36,8 @@ import { VisitForm, type VisitFields } from './visit-form';
 const COPY_LABELS: Readonly<Record<CopyField, MessageKey>> = {
   refrigerant: 'maintenance.refrigerant',
   quantity: 'maintenance.visit.quantity',
+  charge: 'maintenance.charge',
+  co2e: 'maintenance.co2e',
   reason: 'maintenance.visit.reason',
   technician: 'maintenance.visit.worker',
   workerNumber: 'maintenance.visit.workerNumber',
@@ -64,6 +69,11 @@ interface Fact {
     @media print {
       body.printing-appliance * {
         visibility: hidden;
+      }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-appliance:has(.appliance-copy)
+        :not(:has(.appliance-copy), .appliance-copy, .appliance-copy *) {
+        display: none;
       }
       body.printing-appliance .appliance-copy,
       body.printing-appliance .appliance-copy * {
@@ -114,15 +124,20 @@ interface Fact {
             @for (line of advice(); track line) {
               <p>{{ line }}</p>
             }
-            <p class="muted small">
-              {{
-                i18n.t(
-                  appliance.kind === 'boiler'
-                    ? 'maintenance.service.source'
-                    : 'maintenance.leak.source'
-                )
-              }}
-            </p>
+            @if (appliance.kind !== 'boiler') {
+              <p class="muted small">{{ i18n.t('maintenance.leak.source') }}</p>
+              @for (line of loss(); track line) {
+                <p>{{ line }}</p>
+              }
+              @if (loss().length > 0) {
+                <p class="muted small">{{ i18n.t('maintenance.loss.source') }}</p>
+              }
+            } @else if (region() === 'flanders') {
+              <p class="muted small">{{ i18n.t('maintenance.service.source') }}</p>
+            }
+            @if (addition(); as note) {
+              <p>{{ i18n.t(note) }}</p>
+            }
             <form class="form-row" (submit)="plan($event, appliance)">
               <div class="field">
                 <label class="field-label" for="appliance-plan">{{
@@ -153,7 +168,14 @@ interface Fact {
                   <span class="row-meta">{{ visitDetails(visit) }}</span>
                   @if (due(appliance, visit); as by) {
                     <p class="small">
-                      {{ i18n.t('maintenance.visit.reportBy', { date: day(by) }) }}
+                      {{
+                        i18n.t(
+                          region() === 'brussels'
+                            ? 'maintenance.visit.reportByBrussels'
+                            : 'maintenance.visit.reportBy',
+                          { date: day(by) }
+                        )
+                      }}
                       @if (by < today()) {
                         <span class="badge" data-status="expired">{{
                           i18n.t('maintenance.passed')
@@ -166,7 +188,7 @@ interface Fact {
                       {{ i18n.t('maintenance.visit.reported', { date: day(reportedOn) }) }}
                     </p>
                   }
-                  @if (appliance.kind !== 'boiler' && missing(visit); as missing) {
+                  @if (appliance.kind !== 'boiler' && missing(appliance, visit); as missing) {
                     <p class="small muted">
                       {{ i18n.t('maintenance.visit.copyMissing', { fields: missing }) }}
                     </p>
@@ -287,7 +309,7 @@ export class ApplianceDetail implements OnInit {
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly printed = signal<ApplianceVisit | null>(null);
   protected readonly chosenDay = signal('');
-  private readonly region = computed(
+  protected readonly region = computed(
     () => this.sites().find((site) => site.id === this.appliance()?.worksiteId)?.region ?? null,
   );
   private readonly task = computed(() => {
@@ -306,6 +328,41 @@ export class ApplianceDetail implements OnInit {
   /** Kept until the order is made, for the same reason. */
   private orderId: string = crypto.randomUUID();
 
+  /** The leak loss of the latest calendar years, with the limits it passes, as sentences. */
+  protected readonly loss = computed((): string[] => {
+    const appliance = this.appliance();
+    const region = this.region();
+    const advice = appliance === null ? null : lossAdvice(appliance, region);
+    if (appliance === null || advice === null) return [];
+    return [
+      ...advice.years.map((loss) =>
+        loss.percent === null
+          ? this.i18n.t('maintenance.loss.noCharge', { year: loss.year })
+          : this.i18n.t(loss.partial ? 'maintenance.loss.atLeast' : 'maintenance.loss.year', {
+              year: loss.year,
+              percent: this.percent(loss.percent),
+              added: this.kilos(loss.addedGrams),
+              charge: this.kilos(appliance.chargeGrams ?? 0),
+            }),
+      ),
+      ...advice.warnings.map(({ kind, years }) =>
+        this.i18n.t(
+          region === 'brussels' && (kind === 'over5' || kind === 'twice')
+            ? `maintenance.loss.${kind}Brussels`
+            : `maintenance.loss.${kind}`,
+          { years: years.join(' + ') },
+        ),
+      ),
+    ];
+  });
+
+  /** What the site's region adds, in words only: no day is counted from it. */
+  protected readonly addition = computed(() => {
+    const appliance = this.appliance();
+    const note = appliance === null ? null : regionNote(appliance.kind, this.region());
+    return note === null ? null : (`maintenance.${note}` as const);
+  });
+
   /** What the saved rules say, as sentences. */
   protected readonly advice = computed((): string[] => {
     const appliance = this.appliance();
@@ -317,11 +374,13 @@ export class ApplianceDetail implements OnInit {
       if (advice.kind !== 'due') return [this.i18n.t(`maintenance.service.${advice.kind}`)];
       const { months, due, latest, fromInspection } = advice;
       return [
-        this.i18n.t('maintenance.service.due', {
-          months,
-          due: this.day(due),
-          latest: this.day(latest),
-        }),
+        latest === null
+          ? this.i18n.t('maintenance.service.dueBrussels', { months, due: this.day(due) })
+          : this.i18n.t('maintenance.service.due', {
+              months,
+              due: this.day(due),
+              latest: this.day(latest),
+            }),
         ...(fromInspection ? [this.i18n.t('maintenance.service.fromInspection')] : []),
       ];
     }
@@ -380,6 +439,20 @@ export class ApplianceDetail implements OnInit {
       .join(' · ');
   }
 
+  /** Grams as kilograms or kilograms as tonnes, without the unit its label names. */
+  private thousands(value: number | null): string | null {
+    return value === null ? null : (value / 1000).toLocaleString(this.i18n.locale());
+  }
+
+  private kilos(grams: number): string {
+    return `${(grams / 1000).toLocaleString(this.i18n.locale())} kg`;
+  }
+
+  /** One decimal, rounded up so that a loss just above a limit never reads as the limit. */
+  private percent(value: number): string {
+    return `${(Math.ceil(value * 10 - 1e-9) / 10).toLocaleString(this.i18n.locale())}%`;
+  }
+
   protected visitKey(visit: ApplianceVisit): MessageKey {
     return `maintenance.visit.kind.${visit.kind}`;
   }
@@ -389,9 +462,7 @@ export class ApplianceDetail implements OnInit {
   }
 
   private quantity(visit: ApplianceVisit): string | null {
-    return visit.quantityGrams === null
-      ? null
-      : `${(visit.quantityGrams / 1000).toLocaleString(this.i18n.locale())} kg`;
+    return visit.quantityGrams === null ? null : this.kilos(visit.quantityGrams);
   }
 
   protected visitDetails(visit: ApplianceVisit): string {
@@ -401,6 +472,7 @@ export class ApplianceDetail implements OnInit {
       this.quantity(visit),
       visit.reason,
       visit.findings,
+      visit.parts,
       visit.reference === null
         ? null
         : this.i18n.t('safetyRecords.referenceShown', { reference: visit.reference }),
@@ -413,16 +485,25 @@ export class ApplianceDetail implements OnInit {
     return reportBy(appliance, visit, this.region());
   }
 
-  protected missing(visit: ApplianceVisit): string {
-    return missingOnCopy(visit)
+  protected missing(appliance: Appliance, visit: ApplianceVisit): string {
+    return missingOnCopy(visit, appliance)
       .map((field) => this.i18n.t(COPY_LABELS[field]))
       .join(', ');
   }
 
   /** The owner's copy: what is recorded, and a marked gap for what the rule names and is not. */
   protected copy(appliance: Appliance, visit: ApplianceVisit): Fact[] {
-    const missing = new Set(missingOnCopy(visit).map((field) => COPY_LABELS[field]));
+    const missing = new Set<MessageKey>(
+      missingOnCopy(visit, appliance).map((field) => COPY_LABELS[field]),
+    );
     const origin = visit.gasOrigin;
+    // Worked out after each top-up, for the year so far; left to fill in when a fact is missing.
+    const region = this.region();
+    const loss =
+      visit.kind === 'refrigerant-added' && (region === 'flanders' || region === 'brussels')
+        ? leakLoss(appliance, visit.doneOn.slice(0, 4), visit.doneOn)
+        : null;
+    if (loss !== null) missing.add('maintenance.copy.loss');
     const facts: Fact[] = [
       { label: 'maintenance.copy.company', value: this.company.name() },
       { label: 'maintenance.visit.companyNumber', value: visit.companyNumber },
@@ -432,6 +513,19 @@ export class ApplianceDetail implements OnInit {
       { label: 'maintenance.visit.doneOn', value: this.day(visit.doneOn) },
       { label: 'maintenance.refrigerant', value: visit.refrigerant },
       { label: 'maintenance.visit.quantity', value: this.quantity(visit) },
+      ...(visit.kind === 'installed'
+        ? [
+            { label: 'maintenance.charge' as const, value: this.thousands(appliance.chargeGrams) },
+            { label: 'maintenance.co2e' as const, value: this.thousands(appliance.co2eKg) },
+          ]
+        : []),
+      {
+        label: 'maintenance.copy.loss',
+        value:
+          loss === null || loss.percent === null || loss.partial
+            ? null
+            : this.percent(loss.percent),
+      },
       { label: 'maintenance.visit.reason', value: visit.reason },
       {
         label: 'maintenance.visit.gasOrigin',
@@ -480,6 +574,11 @@ export class ApplianceDetail implements OnInit {
           .slice(0, 120),
         plannedOn,
       });
+      // Noted on the order, so its technician can open the appliance (ADR 0176).
+      await this.api.send(
+        'PUT',
+        `/maintained-appliances/${appliance.id}/work-orders/${this.orderId}`,
+      );
       this.orderId = crypto.randomUUID();
       this.message.set({
         text: this.i18n.t('maintenance.planned', { date: this.day(plannedOn) }),

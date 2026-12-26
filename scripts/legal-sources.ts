@@ -13160,6 +13160,419 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: '2f4e99da00951b847be8e53a348d110cc6fe4fb19a7fd3ba2710b946e57f6983',
   },
+  {
+    id: 'eu-32026r1168-nl-original',
+    title:
+      'Commission Regulation (EU) 2026/1168 of 1 June 2026 amending Annex XVII to Regulation (EC) No 1907/2006 (REACH) as regards synthetic polymer microparticles, Dutch Official Journal text, CELEX 32026R1168',
+    url: 'https://publications.europa.eu/resource/celex/32026R1168?language=nld',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '9b93656d400758cb2b1269b86907fa1bfd70fd91e2a3b2d561819b27d1b791d7',
+  },
+  {
+    id: 'fire-safety-amendment-royal-decree-2003-04-04',
+    title:
+      'Royal decree of 4 April 2003 amending the royal decree of 7 July 1994 on basic fire and explosion prevention standards for new buildings, NUMAC 2003000308, Gazette of 5 May 2003, Justel file 2003-04-04/58',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2003040458&table_name=wet',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '43e502a12f04ce155ff51b84d46a6c6a6066c6320169619e03f13aacb061e048',
+  },
+  {
+    id: 'fire-safety-amendment-royal-decree-2022-05-20',
+    title:
+      'Royal decree of 20 May 2022 amending the royal decree of 7 July 1994 on basic fire and explosion prevention standards for buildings, NUMAC 2022032282, Gazette of 23 June 2022: arts. 1 to 55 without annexes 1 to 3 and without the images',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/05/20/2022032282/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4f6b1702b30aa1943e523de6dd3bd4256fc79bd451e995b4f9975ee1f7cfdc9f',
+  },
+  {
+    id: 'flemish-energy-chp-green-power-amendment-2020-07-10',
+    title:
+      'Flemish Government decree of 10 July 2020 amending the Energiebesluit on support for renewable energy and combined heat and power, Gazette of 21 August 2020, Codex document 1033604, NUMAC 2020042746',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1033604',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '392921d5702483f37763afb3ab7f0c294fd2831e7d909c391d56b1c400154113',
+  },
+  {
+    id: 'flemish-energy-negative-prices-amendment-2026-09-11',
+    title:
+      'Flemish Government decree of 11 September 2026 amending the Energiebesluit on certificates during periods with negative electricity prices, Gazette of 7 October 2026, Codex document 1042400, NUMAC 2026007266',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1042400',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd138d41d37382c74da9674a7e66d67a50f557501c066e88e204ecfa15b903a3f',
+  },
+  {
+    id: 'flemish-energy-performance-ministerial-amendment-2022-07-18',
+    title:
+      'Flemish ministerial decree of 18 July 2022 amending the ministerial decree of 28 December 2018 on energy performance rules, certificates and certification of contractors, for the certificate for non-residential buildings, Codex document 1037289: arts. 1 to 8 and annexes 1 and 2 as shown on 24 December 2026',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037289',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '313ce90afffcdff4c090fa3fd036123c5a3579b36a52a31c463db3e3954ed3c5',
+  },
+  {
+    id: 'flemish-heritage-actor-subsidies-amendment-2026-10-16',
+    title:
+      'Flemish Government decree of 16 October 2026 amending the Onroerenderfgoedbesluit of 16 May 2014 on subsidies to actors, Codex document 1042485: arts. 1 to 7 as shown on 24 December 2026',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1042485',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '90383df1c9fbc47f0ffdd6b7e7918407216ec7a4695b6ee5955f4c79a5b5b735',
+  },
+  {
+    id: 'flemish-heritage-amendment-2024-01-26',
+    title:
+      'Flemish Government decree of 26 January 2024 amending the Onroerenderfgoedbesluit of 16 May 2014 on the recognition sign, the Onroerenderfgoedprijs and the new or secondary use of parish churches, Codex document 1039451: arts. 1 to 11 as shown on 24 December 2026',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1039451',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ee2eff93ea5d820b573a476c6a55bcd7f674567ba2c801d3239013f0d2e2f210',
+  },
+  {
+    id: 'flemish-heritage-permits-premiums-amendment-2020-12-11',
+    title:
+      'Flemish Government decree of 11 December 2020 amending the Onroerenderfgoedbesluit of 16 May 2014 on application procedures for permits, management agreements, heritage premiums, research premiums and multi-year premium agreements, Codex document 1033946: arts. 1 to 77 as shown on 24 December 2026',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1033946',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4ceb39cc68f1059ad69063cc745d572c78a02fa10f853b763cd75108a0cd56b3',
+  },
+  {
+    id: 'flemish-housing-code-decree-amendment-2026-09-04',
+    title:
+      'Flemish Government decree of 4 September 2026 amending the Besluit Vlaamse Codex Wonen van 2021 on energy renovation of social rental housing, infrastructure subsidies and subsidies for caravan sites, Codex document 1042370: arts. 1 to 22 as shown on 24 December 2026',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1042370',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a08a8b8b7695785308da6ed9f17518aa5dae19dcb518f4c6387ff3d1180fc90e',
+  },
+  {
+    id: 'flemish-materials-decree-amendment-2026-11-13',
+    title:
+      'Flemish decree of 13 November 2026 amending the decree of 5 April 1995 on environmental policy and the Materials Decree (EU implementation and asbestos), Gazette of 14 December 2026, Codex document 1042530, NUMAC 2026009091',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1042530',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c13c44004175a40ebbe6f5792a1519c42cf32747e41bb37ef6cf5423e4e0e456',
+  },
+  {
+    id: 'flemish-permit-annexes-ministerial-amendment-2025-11-21',
+    title:
+      'Flemish ministerial decree of 21 November 2025 amending annexes 1, 2, 3, 6, 7, 19 and 20 of the Omgevingsvergunningsbesluit of 27 November 2015 after the modernisation of environmental impact assessment, Codex document 1041517: arts. 1 to 9 and annexes 1 to 6 as shown on 24 December 2026; tick boxes mostly missing in the forms',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1041517',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b70ae8cbce8a9665782c21276e0c2457d643f2a2e1f34d8e028adac8bbba80c8',
+  },
+  {
+    id: 'flemish-vlarem-amendment-2022-06-24',
+    title:
+      'Flemish Government decree of 24 June 2022 amending VLAREM II, VLAREL and other environmental decrees, Codex document 1037597: report and arts. 1 to 91 as shown on 24 December 2026; annex 1 missing',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037597',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7588e0ba5fa2ff5d5a58365e645e3c4189c7a8c1e9f0c24ced8da2aac86b1877',
+  },
+  {
+    id: 'flemish-vlarema-amendment-2021-07-02',
+    title:
+      'Flemish Government decree of 2 July 2021 amending the environmental enforcement decree of 12 December 2008 and VLAREMA of 17 February 2012, Codex document 1035970: report and arts. 1 to 88 as shown on 24 December 2026; text of annexes 1 to 6 missing',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1035970',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ce3389dbd8e02aab4fdab614be1ea4431e5069b7d5f12535caf787e3c63e67ff',
+  },
+  {
+    id: 'procurement-accessibility-amendment-royal-decree-2026-12-09',
+    title:
+      'Royal decree of 9 December 2026 amending the royal decrees of 18 April 2017 and 18 June 2017 on the award of public contracts in the classic and special sectors, as regards accessibility requirements, NUMAC 2026009496, Gazette of 18 December 2026, Codex document 1042601',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1042601',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '907ba580dff30d6228b6fd9369648f6e58a7a54baa384989f480d8ebbd7d6f09',
+  },
+  {
+    id: 'procurement-execution-amendment-royal-decree-2023-09-04',
+    title:
+      'Royal decree of 4 September 2023 amending the royal decree of 14 January 2013 on the general execution rules of public contracts (performance bond) and the royal decree of 9 March 2022 on electronic invoicing, NUMAC 2023045155, Gazette of 21 September 2023, Codex document 1038848',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1038848',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '426cab8c36909c17cb216d0cbe50164e0e2dc44e3b35fc16b2078167e6688479',
+  },
+  {
+    id: 'wage-seizure-amounts-royal-decree-2026-12-09',
+    title:
+      'Royal decree of 9 December 2026 implementing art. 1409, section 2, of the Judicial Code (amounts protected from seizure), NUMAC 2026009383, Gazette of 17 December 2026, with the notice on the amounts for dependent children',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-12-17&numac=2026009383',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b0e537671bb055de98c4cf007182ebb08da295a1ffabffe5899d0fb228c55cf4',
+  },
+  {
+    id: 'flemish-energy-climate-various-provisions-2025-12-12',
+    title:
+      'Flemish Government decree of 12 December 2025 on various provisions on energy and climate, Gazette of 29 December 2025, Codex document 1041615, NUMAC 2025009778',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1041615',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a',
+  },
+  {
+    id: 'flemish-energy-decree-2010-codex-2027-01-07',
+    title:
+      'Flemish Government decree of 19 November 2010 on energy policy (Energiebesluit), version valid on 7 January 2027 as shown on 24 December 2026, Codex document 1019755, NUMAC 2010035890; several technical annexes and all formula images missing',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1019755&datum=2027-01-07',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7',
+  },
+  {
+    id: 'flemish-environment-various-provisions-decree-2026-06-26',
+    title:
+      'Flemish decree of 26 June 2026 on various provisions on environment, nature, spatial planning and agriculture, Gazette of 10 August 2026, Codex document 1042268, NUMAC 2026005973',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1042268',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'aa47692cf15a5d56f9a7ed9264d587ab70babc6446f7231d632a47d5b49b0b24',
+  },
+  {
+    id: 'flemish-materials-decree-2011-codex-2026-12-24',
+    title:
+      'Flemish decree of 23 December 2011 on sustainable management of material cycles and waste (Materials Decree), version valid on 24 December 2026, Codex document 1021295, NUMAC 2012035118',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1021295&datum=2026-12-24',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7a434fcc4d3b783d0548d8f72646bc6c9de4c78d1bdad568dcef939bbba3a752',
+  },
+  {
+    id: 'flemish-soil-decree-2006-codex-2027-01-01',
+    title:
+      'Flemish decree of 27 October 2006 on soil remediation and soil protection (Soil Decree), version valid on 1 January 2027 as shown on 24 December 2026, Codex document 1015384, NUMAC 2006037062',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1015384&datum=2027-01-01',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ef96b332e6d973e920156cb388a95cef9809289ae65fea1f40c0305f94869fe2',
+  },
+  {
+    id: 'recovery-act-social-provisions-1985-01-22',
+    title:
+      'Recovery Act of 22 January 1985 on social provisions (Herstelwet houdende sociale bepalingen), Gazette of 24 January 1985, consolidated Codex version of 24 December 2026, Codex document 1012108, NUMAC 1985021271',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1012108',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '23a7c9fdc26d3f9132b4077659c66bb58b3d1051ec4b0bceed1ab7c59b693da7',
+  },
+  {
+    id: 'royal-decree-1974-04-18-recopy-2026-12',
+    title:
+      'Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1974/04/18/1974041801/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2558cf8476e0f90a74a0e55433a0134021b7842e9a88e16061d3e3f51a3971b6',
+    recopyOf: 'royal-decree-1974-04-18',
+  },
+  {
+    id: 'royal-decree-2025-01-07-recopy-2026-12',
+    title:
+      'Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/01/07/2024206073/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '96dfd42772e413ab73462fd61bafec87420215df829d5719601f78e288dc6a33',
+    recopyOf: 'royal-decree-2025-01-07',
+  },
+  {
+    id: 'subsistence-funds-act-1958-01-07',
+    title:
+      'Act of 7 January 1958 on subsistence funds, NUMAC 1958010703, Dutch Justel consolidated text: arts. 1 to 25, updated to 10 November 2022',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1958/01/07/1958010703/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '789308e62ddcc8e464c4f56cad7f618a6c7e02d5983e9e07888216f1303ef536',
+  },
+  {
+    id: 'flemish-language-decree-1973-07-19',
+    title:
+      'Flemish decree of 19 July 1973 on the use of languages between employers and employees and in company documents required by law, Codex document 1000236, annotated: arts. 1 to 16',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?id=1000236&geannoteerd=true&print=false',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1ab038afe28f51967d3880bb4f9d60a347e0f0c40e0f358f15cc9d083718ac21',
+  },
+  {
+    id: 'ovam-vlarem-i-annex1-2015-05-31',
+    title:
+      'VLAREM I, annex 1: list of installations considered a nuisance, unofficial EMIS consolidation of 31 May 2015 published by OVAM, historical',
+    url: 'https://ovam.vlaanderen.be/documents/177281/310282/Bijlage%2B1%2Bvan%2BVLAREM_versie%2B31mei2015.pdf/006cc23d-b3a3-a794-c0aa-a41b4b3b3a5c?download=true',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8',
+  },
+  {
+    id: 'flemish-expropriation-decree-2017-codex',
+    title:
+      'Flemish Expropriation Decree of 24 February 2017, NUMAC 2017040219, Codex document 1028180, not annotated: arts. 1 to 125',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1028180',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '758ece2ed276adaf253b754fe592577fc395ff56fd5cfda5d26f7ba1dbccb456',
+  },
+  {
+    id: 'be-2025004846-gazette-article',
+    title:
+      'Brussels ministerial decree of 18 June 2025 delegating powers and signatures under arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, NUMAC 2025004846, Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-07-01&numac=2025004846',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075',
+  },
+  {
+    id: 'be-2024011752-gazette-article',
+    title:
+      'Flemish Government decree of 6 December 2024 amending VLAREBO, the decree of 12 December 2008 on title XVI of the decree of 5 April 1995, and VLAREL, NUMAC 2024011752, Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-01-13&numac=2024011752',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'f58c4c90c0d2662f10b8e5e69de02fb0504d0504f9ca942b59150fab2ccc1aa8',
+  },
+  {
+    id: 'brussels-planning-code-cobat-2004-recopy-2026-12',
+    title:
+      'Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2004/04/09/2004A31182/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d',
+    recopyOf: 'brussels-planning-code-cobat-2004',
+  },
+  {
+    id: 'breyne-act-1971-recopy-2026-12',
+    title:
+      'Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1971/07/09/1971070904/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4ef78c9ae5dfc66e6e98cf50336c49ec829e285962455d012be1996bbc1dfa9d',
+    recopyOf: 'breyne-act-1971',
+  },
+  {
+    id: 'economic-law-code-2013-recopy-2026-12',
+    title:
+      'Code of Economic Law of 28 February 2013, Justel consolidated text, new copy with readable characters, without the annex to book XIV and four images',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6844be59ba3f345f350f409604ddee0bd827b25046963be128ccca1990f21cc1',
+    recopyOf: 'economic-law-code-2013',
+  },
+  {
+    id: 'royal-decree-2023-04-07-recopy-2026-12',
+    title:
+      'Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel text, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2023/04/07/2023201732/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2f4e2c7f1a12624803609a5849b369b0f793da084910afe389d6ce9e25d67a72',
+    recopyOf: 'royal-decree-2023-04-07',
+  },
+  {
+    id: 'be-2011035991-gazette-article',
+    title:
+      'Flemish decree of 18 November 2011 amending the Energy Decree of 8 May 2009 (energy performance of buildings), NUMAC 2011035991, original Dutch Gazette page: arts. 1 to 30, without the formula image in point 2.1.3 of the annex',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2011-12-15&numac=2011035991',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '733504de11f98c1203e66325cd2b83ced6c3f32b848bfa2796ef0542c270d218',
+  },
+  {
+    id: 'be-2025203331-gazette-article',
+    title:
+      'Notice adapting on 1 January 2026 the wage amounts of the Employment Contracts Act of 3 July 1978 (art. 131), NUMAC 2025203331, original Dutch Gazette page',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-11-13&numac=2025203331',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
@@ -15741,6 +16154,28 @@ const SOURCES: readonly LegalSource[] = [
       pages: '239-266',
     },
   },
+  {
+    id: 'brussels-renolution-premiums-guidance-2026-12-nl',
+    title:
+      'Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, Dutch), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)',
+    url: 'https://be.brussels/nl/huisvesting/bouwen-en-verbouwen/premies-belastingen-en-financiering-van-renovaties',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e8116783ece43dd780794b13dc16b848871255d37a342352d812e544fbb23679',
+  },
+  {
+    id: 'brussels-renolution-premiums-guidance-2026-12-fr',
+    title:
+      'Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, French), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)',
+    url: 'https://be.brussels/fr/logement/construction-et-renovation/primes-fiscalite-et-financement-la-renovation',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4c9d0f3a3275448799c3d07d43680b2207123c260dbc85371ea60e627ee94b44',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
@@ -16110,9 +16545,22 @@ function isChallenge(headers: Headers, bytes: Uint8Array, type: string): boolean
 /**
  * A CAPTCHA page holds the word and no article. The site key a page carries in its script
  * settings for a form further down (vlaanderen.be's `MTCAPTCHA_SITE_KEY`) is not a check.
+ * Nor is a reCAPTCHA script that the page keeps switched off (`type="text/plain"`) until the
+ * visitor accepts cookies, as be.brussels does for its contact form, with the same settings and
+ * the form's error label repeated in the page data. Any other mention still counts.
  */
 function looksLikeCaptcha(text: string): boolean {
-  const rest = text.replace(/\b\w*CAPTCHA_SITE_KEY\b/gi, '');
+  let rest = text.replace(/\b\w*CAPTCHA_SITE_KEY\b/gi, '');
+  const switchedOff = /<script id="recaptcha"(?=[^>]*\stype="text\/plain")[^>]*>/gi;
+  if (switchedOff.test(rest)) {
+    rest = rest
+      .replace(switchedOff, '')
+      .replace(
+        /\\"id\\":\\"recaptcha\\",\\"data-src\\":\\"https:\/\/www\.google\.com\/recaptcha\/api\.js\?render=[\w-]+\\"/g,
+        '',
+      )
+      .replace(/\\"recaptcha\\":\{\\"message\\"/g, '');
+  }
   return /captcha/i.test(rest) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(rest);
 }
 

@@ -1,0 +1,640 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fabdf23882487482a10651a6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:57:36Z",
+  "completedAt": "2026-12-25T00:04:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    }
+  ],
+  "assigned": [
+    "lk-0b160003-a110-4e16-8016-00000000d420",
+    "lk-0b160003-a110-4e16-8016-00000000d481",
+    "lk-0b160003-a110-4e16-8016-00000000d7a1",
+    "lk-0b160003-a110-4e16-8016-00000000dacd",
+    "lk-0b160003-a110-4e16-8016-00000000dbfb",
+    "lk-0b160003-a110-4e16-8016-00000000dccf",
+    "lk-0b160003-a110-4e16-8016-00000000dcd0",
+    "lk-0b160003-a110-4e16-8016-00000000df0d",
+    "lk-0c201a87-3068-484f-9f62-e711e2b57bc3",
+    "lk-220870bc-dd98-4463-8418-340da28c6e86"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d420",
+      "inputSha256": "a804e711e33ba64ecac9c314fde178361d6da57c0852c60efab4881a218780b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 12.6.4, § 3, second paragraph, allows earlier disposal only when storage costs plus the estimated disposal costs become disproportionately high in relation to the value of the item; the record omits 'in relation to the value of the item'. The reasonable efforts to identify and inform the rightholder concern the intended free transfer or destruction, not a sale; the record attaches them to all earlier action.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the value comparison and limit the identification and notice efforts to an intended free transfer or destruction; put the early-disposal rule in exceptions.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The 14-day bar runs from delivery of the copy of the storage report of § 1 (to the person who had the goods under control and the known rightholder), and the whole regime applies to goods removed and stored under article 71, § 1, second paragraph, of the Flemish Enforcement Framework Decree during ex officio execution. The record says only 'copy delivery' and does not state this scope.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the storage report copy of § 1 and the article 71, § 1, second paragraph, scope; put the 14-day bar in timing with the dangerous or perishable exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69c9bbbed96f5ceb486df204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-888c584b8aa8c1db66b30021",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a8380afe148dd87f508d443",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e25b2617549f239ff6b21ecf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-651b21429096b56b45b8d572",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Earlier heritage rules on goods removed during ex officio execution (before article 12.6.4 was inserted by the decree of 12 December 2025, in force 6 February 2026 per the publisher): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "a804e711e33ba64ecac9c314fde178361d6da57c0852c60efab4881a218780b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's equipment or materials on a protected heritage site in Flanders can be removed and stored during ex officio execution of a restoration or security measure.",
+        "blind": true
+      },
+      "notes": "Checked article 12.6.4 in full (Codex version 1538258), article 71 of the framework decree and the inserting decree of 12 December 2025. Rule correct; no other active record states it."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d481",
+      "inputSha256": "e862cf4bd56da2fba8609f7dc4841da75e5d6dd7bc440ed6f585b989a74fedba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-02c51cb94b8fc2381a0d77b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee2ae6b22200c6ad057c0c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e862cf4bd56da2fba8609f7dc4841da75e5d6dd7bc440ed6f585b989a74fedba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Allocation of enforcement proceeds between the Flemish government and municipalities creates no duty or right for a construction company.",
+        "blind": true
+      },
+      "notes": "Article 12.7.1 read in full (version 1538259); 60%, the drafting condition and the net-proceeds definition match."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d7a1",
+      "inputSha256": "3bd8bf8c121243dd906557b21b1fbda678be42b1135fc82c9b17639a338dcce0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 10.3.6, second paragraph, requires the call to fix ten elements (theme, objectives and target group; subsidy rate; maximum amount; eligible costs; duration and latest start; total budget; participation conditions; assessment criteria; application and selection procedure; optional rules on execution, reporting, supervision and payment). The record quotes only 1° and 2°; 'among required elements' signals but does not give the full list.",
+          "resolution": "OPEN",
+          "proposedCorrection": "List all ten elements or narrow the title to publication plus the first two elements.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 30 of the amending decree of 3 April 2026 keeps the earlier rules for project calls launched before its entry into force on 15 April 2026 (its article 32); the record gives only the publisher start date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the rule applies to calls launched from 15 April 2026 and that earlier calls follow the earlier rules.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f711f36dd8a991feffb13f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6494cb0507b74b5a1c9b1320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44b62fc537ca20622ba62e10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Version of article 10.3.6 applicable to calls launched before 15 April 2026: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "3bd8bf8c121243dd906557b21b1fbda678be42b1135fc82c9b17639a338dcce0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A ministerial duty on how heritage project calls are published and composed; it creates no obligation for a construction company.",
+        "blind": true
+      },
+      "notes": "Article 10.3.6 read in full (version 1542446) with articles 10.3.1, 10.3.2 and the amending decree of 3 April 2026."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dacd",
+      "inputSha256": "08bf4e439e688fd9b9daa5a2a8f77e0ee784a178ee2f91e99809fa386c26b194",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 10.3.13 has its present wording from the decree of 3 April 2026 (in force 15 April 2026, article 32); under its article 30 calls launched before that date keep the earlier rules. The record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the transitional rule of article 30 of the decree of 3 April 2026.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4316a6e3300c809ae3e128b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca54d8aa75914a4a9fd26891",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b372020f58867e622e9a5aab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16daf121e88784c9277c1ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03782631fcdef38084e23b09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Version of article 10.3.13 applicable to calls launched before 15 April 2026: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "08bf4e439e688fd9b9daa5a2a8f77e0ee784a178ee2f91e99809fa386c26b194",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A ministerial power to set payment and reporting details in heritage project calls; no direct duty for a construction company.",
+        "blind": true
+      },
+      "notes": "Article 10.3.13 read in full (version 1542459); § 4 is a discretionary power and the record states it correctly."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dbfb",
+      "inputSha256": "5627b31e514a4eb749fdd64ecf410d63dc8b5e5c7a32993f53fd32bab2a0473d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Article 10.3.19 concerns project subsidies the minister grants on his own initiative for exceptional, unforeseen or urgent projects (§ 1). The title 'Specific heritage project subsidy' and the action do not name that scope, and the similar EUR 500,000 advice rule for call subsidies is a different provision (article 10.3.10/1, 2°).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the article 10.3.19, § 1, subsidy (exceptional, unforeseen or urgent projects on the minister's initiative) in title and conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a60d94269add89c9e541fa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f9810c74fc1742a3ef2d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5627b31e514a4eb749fdd64ecf410d63dc8b5e5c7a32993f53fd32bab2a0473d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An internal budgetary-control step for ministerial heritage subsidies; it creates no duty for a construction company.",
+        "blind": true
+      },
+      "notes": "Article 10.3.19 read in full (version 1542462). Not a duplicate of the article 10.3.10/1 records, which concern call subsidies."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dccf",
+      "inputSha256": "4bc9dfe67f95b3f09e1941dcf61d7c9b4f79eddbf522849f61f8f37fdb68af91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "lk-2378e5c4-7746-4bef-8c61-ef82401d3720 lists the same § 11 derogation as one exception to the § 9 start rule. It is not a true duplicate (different main rule), but the records should be linked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an EXCEPTION_TO or related link between the two records.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-176f37940c6bc8c09f702a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8b6f8a68e5627f32f44734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cbe1d587dac6ab61569ad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bfb23d3c2d746b86d67265e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The amending act behind Codex version 1549970 of article 12.4.1 (start 8 September 2026) was not identified; the consolidated Codex text was read."
+      ],
+      "attestation": {
+        "propositionSha256": "4bc9dfe67f95b3f09e1941dcf61d7c9b4f79eddbf522849f61f8f37fdb68af91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns the appointment of public heritage enforcement personnel, not a construction company.",
+        "blind": true
+      },
+      "notes": "Article 12.4.1 read in full (version 1549970) with article 12.3.1."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dcd0",
+      "inputSha256": "f1484abb62bc410cd3c9e239ab459f50750e0322bae0cc951e3c768e33882cd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4bfb23d3c2d746b86d67265e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8b6f8a68e5627f32f44734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-176f37940c6bc8c09f702a42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The amending act behind Codex version 1549970 of article 12.4.1 (start 8 September 2026) was not identified; the consolidated Codex text was read."
+      ],
+      "attestation": {
+        "propositionSha256": "f1484abb62bc410cd3c9e239ab459f50750e0322bae0cc951e3c768e33882cd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Continuing-training duty of public heritage supervisors; no duty for a construction company.",
+        "blind": true
+      },
+      "notes": "Article 12.4.1 read in full; § 12 and its police exception match."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000df0d",
+      "inputSha256": "73f779dfaed7865078ce504255a44cc43c963ad698dfeadd702cf758b39261d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 10.1.48, first paragraph, lists nine minimum elements of the award decision; the record states only 1° to 3° and omits period, amount and indexation, eligible costs, reporting, payment and conditions of use.",
+          "resolution": "OPEN",
+          "proposedCorrection": "List all nine elements or narrow the title.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The award decision is taken by the minister (article 10.1.44, first paragraph); 'Awarding authority' is vague. The rule exists only from the decree of 16 October 2026 (Codex start 3 December 2026).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the minister as actor and the operating subsidy of article 10.1.44 for foundations and associations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47d40336cadd2450c2e15833",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20c4ef40ed914b607787d283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e530d66130fbff37ba374e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Journal publication of the decree of 16 October 2026: only the Codex text was archived and read; the entry-into-force date (3 December 2026) is publisher metadata."
+      ],
+      "attestation": {
+        "propositionSha256": "73f779dfaed7865078ce504255a44cc43c963ad698dfeadd702cf758b39261d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns the content of ministerial operating-subsidy decisions for heritage foundations and associations, not a construction company.",
+        "blind": true
+      },
+      "notes": "Articles 10.1.44 to 10.1.49 and the inserting decree of 16 October 2026 read."
+    },
+    {
+      "propositionId": "lk-0c201a87-3068-484f-9f62-e711e2b57bc3",
+      "inputSha256": "11adc54ce0703130e548d9af493fa3d81a19835b8234b931f2b0e50baf29b3bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-798e391529c6e653609bad7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-651b21429096b56b45b8d572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d077540184f88d01393560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d59917c630ae697df22b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1def98a78511cd55141e476d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b600f49655607d78cdae140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba319dad494228b7a3cbef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da898db09cdc81e9979bea8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7a13fbea9f4d273a499f72c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3af1a08e60bcb42641274e22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e17dab92953b3ee5ac99154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58ea3c205f885b4950db4dc7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Heritage appeal rules applicable to restoration procedures formally started before the framework decree applied: not archived (the record keeps them UNKNOWN)."
+      ],
+      "attestation": {
+        "propositionSha256": "11adc54ce0703130e548d9af493fa3d81a19835b8234b931f2b0e50baf29b3bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is the offender in a heritage restoration decision in Flanders can use this appeal.",
+        "blind": false
+      },
+      "notes": "Article 12.6.2 read in full, with articles 7, 98 and 105 of the framework decree and article 11.1.1 of the Immovable Heritage Decree. Attested non-blind because the record text names earlier reviews; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-220870bc-dd98-4463-8418-340da28c6e86",
+      "inputSha256": "4d662dcb3f60b69989a8e83b2d47d1a373cfdc875f2eb4165e4259b9fa4e4e6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a22c9fe35168d6061fd595d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d4e1708303a07c48419d413",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292410884955fab14f0c7f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78bc76eedd9c834497c1448d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96a7a86c085652d1ffc5e498",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8de9272c119e2af27b3cfbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4d662dcb3f60b69989a8e83b2d47d1a373cfdc875f2eb4165e4259b9fa4e4e6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A reporting duty of recognised heritage municipalities, not of a construction company.",
+        "blind": false
+      },
+      "notes": "Articles 10.1.34 to 10.1.42 read (version 2023-01-01, no later version archived). Attested non-blind because the record text names an earlier review; the law was verified independently."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.9,
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  },
+  "notes": "Blind INITIAL_REVIEW against the archived Codex consolidation of the Onroerenderfgoedbesluit and the amending decrees of 12 December 2025, 3 April 2026 and 16 October 2026. All ten records pass; only MINOR and INFO findings. Two records attested non-blind (prior review mentions in record text)."
+}

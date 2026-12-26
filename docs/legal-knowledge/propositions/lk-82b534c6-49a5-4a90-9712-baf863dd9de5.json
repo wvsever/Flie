@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-82b534c6-49a5-4a90-9712-baf863dd9de5",
   "kind": "obligation",
-  "title": "Labour Act art. 39: maternity leave: prenatal leave from six weeks before the expected birth (eight for multiples), compulsory rest from seven days before to nine weeks after birth, extensions and conversion into postnatal rest days",
+  "title": "Labour Act art. 39: maternity leave: prenatal leave from six weeks before the expected birth (eight for multiples; seven in the night-work case of art. 43), compulsory rest from seven days before to nine weeks after birth, extensions and conversion into postnatal rest days",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -125,6 +125,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze periode wordt, bij vroeggeboorte, verminderd met de dagen waarop arbeid verricht werd tijdens de periode van zeven dagen die de bevalling voorafgaat."
+    },
+    {
+      "id": "e13",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-f5afdba6443e432595376d7d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan de periodes bepalen die met periodes van arbeid kunnen worden gelijkgesteld met het oog op de verlenging van de arbeidsonderbreking."
+    },
+    {
+      "id": "e14",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-9bdf5f20376c001a03a4afce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt de uitvoering van de arbeidsovereenkomst van de betrokken werkneemster geschorst"
+    },
+    {
+      "id": "e15",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-9bdf5f20376c001a03a4afce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt aan de werkneemster evenwel het verlof bedoeld in artikel 39, eerste lid, toegekend vanaf de zevende week,"
+    },
+    {
+      "id": "e16",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-9bdf5f20376c001a03a4afce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkneemsters mogen niet verplicht worden nachtarbeid te verrichten :"
+    },
+    {
+      "id": "e17",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-556855eba5bccfe33a59db75",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zijn van toepassing op de zwangere werkneemsters, van zodra zij hun werkgever op de hoogte hebben gebracht van hun toestand."
     }
   ],
   "actor": {
@@ -132,8 +182,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "On the employee's request the employer grants prenatal leave from at the earliest the sixth week before the expected birth (eighth week for a multiple birth); the employee may not work from the seventh day before the expected birth until the end of a period of nine weeks that starts on the day of the birth, or on the day after it if she had still started work on the day of the birth.",
-    "evidenceIds": ["e1", "e2", "e10"]
+    "text": "On the employee's request the employer grants prenatal leave from at the earliest the sixth week before the expected birth (eighth week for a multiple birth; seventh week in the night-work case of art. 43, see the exceptions); the employee may not work from the seventh day before the expected birth until the end of a period of nine weeks that starts on the day of the birth, or on the day after it if she had still started work on the day of the birth.",
+    "evidenceIds": ["e1", "e2", "e10", "e15"]
   },
   "conditions": [
     {
@@ -147,8 +197,12 @@
   ],
   "exceptions": [
     {
-      "text": "On request: extension after the ninth week by the prenatal weeks worked, reduced for a premature birth by the days worked in the seven days before the birth; up to two more weeks for multiples; extension for a newborn hospitalised after its first seven days, at most 24 weeks; where she can extend the break after the ninth week by at least two weeks, conversion of the last two weeks into postnatal rest days taken within eight weeks.",
-      "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e12"]
+      "text": "On request: extension after the ninth week by the prenatal weeks worked (periods that the King treats as periods of work also count), reduced for a premature birth by the days worked in the seven days before the birth; up to two more weeks for multiples; extension for a newborn hospitalised after its first seven days, at most 24 weeks; where she can extend the break after the ninth week by at least two weeks, conversion of the last two weeks into postnatal rest days taken within eight weeks.",
+      "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e12", "e13"]
+    },
+    {
+      "text": "Night work (art. 43, § 1, third paragraph; see lk-bc90678a-e18c-43b6-a186-198a98bc976c): an employee who has informed the employer of her pregnancy, may not be required to do night work and cannot be moved to day work is granted this prenatal leave from the seventh week before the expected birth. From then on her absence is that leave and no longer a suspension of the contract. For a multiple birth the eighth week of art. 39 remains the earliest start.",
+      "evidenceIds": ["e14", "e15", "e16", "e17", "e1"]
     }
   ],
   "timing": [
@@ -159,14 +213,15 @@
   ],
   "quantities": [
     {
-      "text": "6 (8) weeks prenatal; 7 days before and 9 weeks after compulsory; +2 weeks multiples; max 24 weeks hospitalisation extension; lifeless child: pregnancy of at least 180 days.",
-      "evidenceIds": ["e1", "e2", "e6", "e7", "e11"]
+      "text": "6 (8) weeks prenatal, 7 weeks in the night-work case of art. 43; 7 days before and 9 weeks after compulsory; +2 weeks multiples; max 24 weeks hospitalisation extension; lifeless child: pregnancy of at least 180 days.",
+      "evidenceIds": ["e1", "e2", "e6", "e7", "e11", "e15"]
     }
   ],
   "limitations": [
     "Research package rq-6c131cd231e8e49d1aa64435be367f3c. Reading of the archived Justel consolidated Labour Act of 16 March 1971 (text updated to 1 June 2026); generally binding federal legislation. Effective period and current wording of this provision are not independently verified; check Justel and later amendments before relying on it.",
     "The archived HTML contains legacy-encoded characters rendered as U+FFFD (for §, °, é and similar); quotes were chosen or cut so that they are exact extracted text.",
     "Benefits during leave are paid under health-insurance law, not this Act. Absence types in Flie (E2) should record leave without deciding entitlement. Conversion to leave for the father or co-parent is in a separate proposition. REG-f8914123 is used as the employment register entry; no dedicated leave entry exists.",
+    "The royal decree that lists the periods treated as periods of work for the extension after the ninth week is not in the archive and was not read. Check it before refusing an extension for days in the prenatal weeks on which the employee did not actually work.",
     "No executable rule; empty collections do not imply absence. Not legal advice."
   ],
   "review": null,

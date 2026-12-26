@@ -33,7 +33,7 @@ export interface HandoverReminders {
   readonly afterSales: readonly Pick<AfterSalesFile, 'id' | 'state' | 'reportedOn' | 'nextBy'>[];
   /** Amounts that are not wholly released. */
   readonly held: readonly HeldView[];
-  /** Contracts that renew by themselves; empty while the register is off. */
+  /** Contracts that renew by themselves or promise visits; empty while the register is off. */
   readonly contracts: readonly ContractView[];
 }
 
@@ -61,7 +61,8 @@ export async function handoverReminders(
       return free.reduce((sum, release) => sum + release.amountCents, 0) < amountCents;
     }),
     contracts: contracts.filter(
-      ({ endedOn, renewalMonths }) => endedOn === null && renewalMonths !== null,
+      ({ endedOn, renewalMonths, visitMonths }) =>
+        endedOn === null && (renewalMonths !== null || visitMonths !== null),
     ),
   });
 }

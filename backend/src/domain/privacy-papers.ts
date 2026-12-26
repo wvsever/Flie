@@ -14,6 +14,7 @@ export const PRIVACY_KINDS = [
   'work-orders',
   'photos',
   'signatures',
+  'acceptances',
   'receipts',
   'purchases',
   'mileage',
@@ -22,12 +23,19 @@ export const PRIVACY_KINDS = [
   'safety',
   'accidents',
   'sick-pay',
+  'signs',
   'dossier',
   'attendance',
   'customers',
   'customer-payments',
+  'letter-mails',
+  'invoices',
+  'installed-devices',
   'counterparties',
   'bankruptcies',
+  'renovation-loans',
+  'payment-holds',
+  'inspection-visits',
   'messages',
   'agents',
   'privacy-log',
@@ -71,15 +79,20 @@ export const PRIVACY_CHOICES = {
   limosaSeen: true,
   weatherAbsences: true,
   asbestosCheck: false,
+  asbestosRemoval: false,
   neighbourPhotos: true,
   neighbourPhotoYears: true,
   neighbourInteriors: true,
   vehicleLetters: true,
   vehicleLetterDays: true,
   vehicleLetterYears: true,
-  installerNotices: false,
-  installerNoticeYears: false,
+  installerNotices: true,
+  installerNoticeYears: true,
   workerProductSheets: false,
+  workerServiceJobs: false,
+  workerOwnItems: false,
+  workerOwnTravel: false,
+  workerSignRounds: false,
   wasteRegister: false,
   sickPaySize: false,
   sickPaySizeOn: false,
@@ -97,8 +110,11 @@ export const PRIVACY_CHOICES = {
   energyEvidence: false,
   customerPayments: true,
   bankruptcyFiles: true,
+  renovationLoans: true,
   workerItems: true,
   officeMail: false,
+  letterMails: true,
+  customerDefects: true,
   workerEnergyPhoto: true,
   paySpecialWork: true,
   payShiftHours: true,
@@ -116,6 +132,10 @@ export const PRIVACY_CHOICES = {
   regionalFlemishWaste: false,
   regionalWalloonWaste: false,
   regionalFinds: false,
+  regionalFlemishAsbestos: false,
+  regionalFlemishDischarge: false,
+  regionalBrusselsHours: false,
+  regionalBrusselsDewatering: false,
   regionalEnergyPapers: false,
   chainCheck: false,
   sickPayList: true,
@@ -123,6 +143,25 @@ export const PRIVACY_CHOICES = {
   leaveBalance: true,
   trainingRecords: true,
   apprentices: true,
+  flexiJobs: true,
+  studentContracts: true,
+  workerRequests: true,
+  companySize: false,
+  paymentHolds: true,
+  paymentHoldYears: true,
+  inspectionVisits: true,
+  inspectionVisitYears: true,
+  pollutionLog: false,
+  signRounds: true,
+  signRoundYears: true,
+  pumpingLog: false,
+  signalChecklist: false,
+  signedPaperPhotos: true,
+  publicSiteEvents: false,
+  workerCatchUp: false,
+  weatherReturn: false,
+  apprenticeSiteNotes: true,
+  recoveryYearJuly: false,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 
 export type SettingValue = boolean | number | string | null;
@@ -140,6 +179,8 @@ export interface PrivacyAnswers {
   readonly transfers: string;
   /** What people must give, and what happens if they do not (art. 13(2)(e)). */
   readonly duty: string;
+  /** The same for customers, whose reasons to give data are others. */
+  readonly customerDuty: string;
   readonly measures: string;
   /** Per kind of record; a kind left out is still to complete. */
   readonly bases: Readonly<Partial<Record<PrivacyKind, string>>>;
@@ -150,9 +191,18 @@ export const EMPTY_ANSWERS: PrivacyAnswers = {
   officer: '',
   transfers: '',
   duty: '',
+  customerDuty: '',
   measures: '',
   bases: {},
 };
+const ANSWER_FIELDS = [
+  'contact',
+  'officer',
+  'transfers',
+  'duty',
+  'customerDuty',
+  'measures',
+] as const;
 export const ANSWER_MAX = 1000;
 export const BASIS_MAX = 300;
 
@@ -168,14 +218,15 @@ export function readPrivacyAnswers(
   | { readonly ok: true; readonly answers: PrivacyAnswers }
   | { readonly ok: false; readonly field: string } {
   const body = record(input);
-  const read: Record<'contact' | 'officer' | 'transfers' | 'duty' | 'measures', string> = {
+  const read: Record<(typeof ANSWER_FIELDS)[number], string> = {
     contact: '',
     officer: '',
     transfers: '',
     duty: '',
+    customerDuty: '',
     measures: '',
   };
-  for (const field of ['contact', 'officer', 'transfers', 'duty', 'measures'] as const) {
+  for (const field of ANSWER_FIELDS) {
     const value = body[field] ?? '';
     if (typeof value !== 'string' || value.trim().length > ANSWER_MAX) return { ok: false, field };
     read[field] = value.trim();
@@ -189,6 +240,15 @@ export function readPrivacyAnswers(
   }
   return { ok: true, answers: { ...read, bases } };
 }
+
+/**
+ * Whether the page lists a change since the draft: a setting that is not in one of the two counts
+ * as empty, as `changesSince` in the browser reads it.
+ */
+export const settingsChanged = (draft: PrivacySettings, now: PrivacySettings): boolean =>
+  [...Object.keys(draft), ...Object.keys(now)].some(
+    (key) => (draft[key] ?? null) !== (now[key] ?? null),
+  );
 
 export function sameSettings(a: PrivacySettings, b: unknown): boolean {
   const other = record(b);

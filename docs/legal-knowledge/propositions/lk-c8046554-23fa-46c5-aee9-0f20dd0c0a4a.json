@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a",
   "kind": "financial",
-  "title": "Flemish general energy regulatory fine and coercive payment bounds",
+  "title": "Flemish Utilities Regulator general administrative fine and coercive payment bounds (Energy Decree art. 13.3.2), imposed after a written default notice and a hearing under art. 13.3.1",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -35,24 +35,108 @@
       "versionStart": "2026-03-21",
       "versionEnd": "",
       "quote": "bedragen, noch meer dan 250.000 euro per dag, noch mag de dwangsom in totaal hoger zijn dan 5.000.000 euro of 3% van de omzet die de betrokken overtreder heeft gerealiseerd op de Vlaamse energiemarkt tijdens het laatste afgelopen boekjaar, als dat laatste bedrag lager is."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3084e3419ea2cb18623c37c2",
+      "versionId": "1540867",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 1. Tenzij dit decreet in een specifieke procedure voorziet, kan de Vlaamse Nutsregulator elke natuurlijke persoon of rechtspersoon schriftelijk in gebreke stellen bij niet-naleving van de bepalingen van titel IV, IV/1, V, VI hoofdstuk I tot en met IV van titel VII en artikel 13.1.2, van dit decreet en de bijbehorende uitvoeringsbesluiten, met inbegrip van de tariefmethodologie, vermeld in artikel 4.1.30, de technische reglementen en het technisch reglement warmte- of koudenetten."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-9d3fc8f968acf69ff3990a5d",
+      "versionId": "1540867",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 2. De Vlaamse Nutsregulator kan de persoon die in gebreke werd gesteld overeenkomstig § 1 en werd gehoord of daartoe naar behoren werd opgeroepen, een van de administratieve geldboetes, vermeld in artikel 13.3.2, 13.3.3, 13.3.4 of 13.3.6, opleggen. De Vlaamse Nutsregulator zorgt ervoor dat er in deze gevallen geen kennelijke wanverhouding bestaat tussen de feiten die aan de administratieve boete ten grondslag ligt en de administratieve boete die op grond van die feiten wordt opgelegd."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-0c8acf75d03b48670a47760c",
+      "versionId": "1540867",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 3. Het opleggen van de administratieve boete wordt aan de betrokkene meegedeeld in een met redenen omklede aangetekende brief, met verwijzing naar de bepalingen die van toepassing zijn, de hoogte van de administratieve boete en in voorkomend geval de berekening ervan, en de beroepsmogelijkheid."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-eb590e63e26543e5a031a654",
+      "versionId": "1540867",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 5. Na de ontvangst van de kennisgeving, vermeld in § 3, moet de administratieve geldboete binnen zestig dagen betaald worden."
     }
   ],
   "actor": {
-    "text": "Flemish Utilities Regulator and infringer in scope of article 13.3.2.",
-    "evidenceIds": ["e1"]
+    "text": "The Flemish Utilities Regulator, which imposes; the natural or legal person it has put in default in writing under art. 13.3.1, § 1 for non-compliance with the listed titles, chapters or art. 13.1.2 (the 'betrokken overtreder').",
+    "evidenceIds": ["e1", "e4", "e5"]
   },
   "action": {
     "text": "Unless a specific administrative sanction exists, article 13.3.2 permits an administrative fine, daily or otherwise; daily fine is EUR 250–250,000, total capped at the lower of EUR 5 million or 3% of the infringer's Flemish energy-market turnover in the last completed financial year. A coercive payment for continued default after the regulator-set deadline has the same daily bounds and total cap.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Only where the decree provides no specific administrative sanction.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "The regulator has put the person in default in writing for non-compliance with titles IV, IV/1, V, VI or chapters I to IV of title VII, or art. 13.1.2, of the decree and their implementing decisions, including the tariff methodology of art. 4.1.30, the technical regulations and the technical regulation for heat or cold networks, unless the decree provides a specific procedure (art. 13.3.1, § 1).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "The person was heard or duly summoned, and the regulator ensures there is no manifest disproportion between the facts and the fine (art. 13.3.1, § 2, for the fines of art. 13.3.2, 13.3.3, 13.3.4 or 13.3.6).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "For the coercive payment: without prejudice to the fine, the infringer is still in default when the term the regulator sets expires.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The imposition is notified to the person by a reasoned registered letter referring to the applicable provisions, the amount and, where relevant, its calculation, and the means of appeal (art. 13.3.1, § 3); the fine must be paid within sixty days of receipt of that notice (art. 13.3.1, § 5).",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "P1-011 package rq-488c35400f00d975c1a4601850509aad. Archived Codex version identifiers preserved; verify authentic current text and commencement, including 1 September 2026 for article 11.2/2.1.",
     "These are statutory bounds, not predicted fines or a general construction penalty. Verify specific sanctions, proportionality, procedure, turnover basis and authority.",
-    "Independent review required. No executable rule; empty collections do not imply absence."
+    "Independent review required. No executable rule; empty collections do not imply absence.",
+    "LR5 improvement 2026-12-24: added the art. 13.3.1 conditions (written default notice for the listed titles, chapters and art. 13.1.2; hearing or due summons; no manifest disproportion), the § 3 notice and the § 5 payment term, restated the actor and linked record lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f, after initial reviews (Opus claude-w25-rev-a and -b, package lp-2d6fc2a47f9f5e51d5002a83; GPT-6.2 chatgpt-p1-011-20261214-review). Art. 13.3.1, § 2 names the 'administratieve geldboetes, vermeld in artikel 13.3.2'; whether its hearing condition also governs the coercive payment of art. 13.3.2, second paragraph, is not stated in the text. Art. 13.3.1 version 1540867 (from 21 March 2026). Administrative fines: Criminal Code art. 78 does not apply."
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f",
+      "evidenceIds": ["e4", "e5"],
+      "note": "The art. 13.3.2 fines are imposed on a person put in default under art. 13.3.1, § 1 and heard under § 2; that record holds the art. 13.3.1 default notice and payment rules."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+      "note": "Start of the archived Codex Vlaanderen versions of arts. 13.3.1 and 13.3.2 of the Energy Decree. The date is the one the Codex shows; the act that made this version is not archived. Fines of the energy regulator existed before, but the archive does not show whether the same amounts, the 3% ceiling and the same list of titles applied."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

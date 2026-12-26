@@ -1,0 +1,1428 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9b40ff1a552fc851754c0591",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-fv1739"
+  },
+  "baseCommit": "9de208526f0dba115128471d08f089577621b602",
+  "startedAt": "2026-12-25T09:50:00Z",
+  "completedAt": "2026-12-25T09:56:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2024011752-gazette-article",
+      "sourceSha256": "f58c4c90c0d2662f10b8e5e69de02fb0504d0504f9ca942b59150fab2ccc1aa8"
+    },
+    {
+      "sourceId": "be-2025004846-gazette-article",
+      "sourceSha256": "d7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "sourceSha256": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa"
+    },
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ],
+  "assigned": [
+    "lk-683f8345-7219-4faf-9907-2b8b9d22f592",
+    "lk-657fc575-791b-4d14-9267-03a23e128dfa",
+    "lk-10c88563-4a14-41fc-a328-04c11ca6f543",
+    "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+    "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+    "lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a",
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-683f8345-7219-4faf-9907-2b8b9d22f592",
+      "inputSha256": "a1d868cfc0b05297427878214101ce1f5beb6212b1ffca9890221e41925f0a75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The record says only for the 2025 decree (art. 5) that a replacement signs with words saying that the Director-General is absent. Art. 8, second paragraph, of the 2019 decree requires the same (\"pour le Directeur général, absent\"). Nothing stated is wrong, but a reader may think the 2019 decree has no such rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that a replacement signs with words saying that the Director-General is absent under both decrees (2019 decree, art. 8; 2025 decree, art. 5).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The description of who can get the aid leaves out the third paragraph of art. 84, § 1: public undertakings and undertakings with a task of general interest, those with a non-commercial social purpose, and those publicly funded above the stated share are excluded, and the Government may exclude sectors. It bears on the aid, not on the delegated power that this record states; the limitation that arts. 84 to 86 set the conditions of the aid bounds it.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that art. 84, § 1, third paragraph, excludes some undertakings and lets the Government exclude sectors.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The decree of 14 February 2019 and the act of 25 March 2025 are not archived. The record says so and keeps the point UNKNOWN. The remark that a contractor can only refer a shopkeeper to the administration has no quoted source.",
+          "resolution": "BOUNDED",
+          "missingSource": "Brussels Government decree of 14 February 2019 on the flat-rate compensation (not archived); Act of the Director-General of 25 March 2025, NUMAC 2025002689 (not archived; only seen in an archived list)"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The 2019 decree's lack of an amount limit for refusals concerns the refusals of its art. 5 (inadmissible or unfounded applications). The record cites art. 5, so the scope can be found.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-470e225771e99474dc5ffa15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-757c592bf15353b75c1f9f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d1b5280e369e0b2e0b13704",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751ae05edb8f84ad187c0db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f1d06b6d9570c3fbbf0afa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a99fa788cb4d2418dfb6fcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d9347c7312f7f1af1b54b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d762a05e2b1854400262cb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2e72f3654888c3226df1cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad281109c8b0f5e9f503074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1205f5616da05ab6e96af28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55f5f3e5999a7dc9452e9c67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e37c92bc722c863bc8fbd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be477f84e6dfd3c3f42e51f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74425156ccc1559a29679c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec4b87f3b5b69f56b0b19905",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a1d868cfc0b05297427878214101ce1f5beb6212b1ffca9890221e41925f0a75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The Brussels ministerial decree of 18 June 2025 (arts. 3 and 9) gives this power to the Director-General in the Brussels-Capital Region from 2 July 2025. Whether the 2019 decree still applies beside it stays UNKNOWN."
+      }
+    },
+    {
+      "propositionId": "lk-657fc575-791b-4d14-9267-03a23e128dfa",
+      "inputSha256": "d2b2336ad19a096aefc6c7a563184cbc1fc80d1eadd2293fc7cbe5e940101e85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The record says only for the 2025 decree (art. 5) that a replacement signs with words saying that the Director-General is absent. Art. 8, second paragraph, of the 2019 decree requires the same (\"pour le Directeur général, absent\"). Nothing stated is wrong, but a reader may think the 2019 decree has no such rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that a replacement signs with words saying that the Director-General is absent under both decrees (2019 decree, art. 8; 2025 decree, art. 5).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The description of who can get the aid leaves out the third paragraph of art. 84, § 1: public undertakings and undertakings with a task of general interest, those with a non-commercial social purpose, and those publicly funded above the stated share are excluded, and the Government may exclude sectors. It bears on the aid, not on the delegated power that this record states; the limitation that arts. 84 to 86 set the conditions of the aid bounds it.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that art. 84, § 1, third paragraph, excludes some undertakings and lets the Government exclude sectors.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The decree of 14 February 2019 and the act of 25 March 2025 are not archived. The record says so and keeps the point UNKNOWN. The remark that a contractor can only refer a shopkeeper to the administration has no quoted source.",
+          "resolution": "BOUNDED",
+          "missingSource": "Brussels Government decree of 14 February 2019 on the flat-rate compensation (not archived); Act of the Director-General of 25 March 2025, NUMAC 2025002689 (not archived; only seen in an archived list)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-470e225771e99474dc5ffa15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-757c592bf15353b75c1f9f09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751ae05edb8f84ad187c0db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f1d06b6d9570c3fbbf0afa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a99fa788cb4d2418dfb6fcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d9347c7312f7f1af1b54b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d762a05e2b1854400262cb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2e72f3654888c3226df1cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad281109c8b0f5e9f503074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1205f5616da05ab6e96af28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55f5f3e5999a7dc9452e9c67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e37c92bc722c863bc8fbd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be477f84e6dfd3c3f42e51f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74425156ccc1559a29679c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec4b87f3b5b69f56b0b19905",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d2b2336ad19a096aefc6c7a563184cbc1fc80d1eadd2293fc7cbe5e940101e85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The Brussels ministerial decree of 18 June 2025 (arts. 3 and 9) gives this power to the Director-General in the Brussels-Capital Region from 2 July 2025. Whether the 2019 decree still applies beside it stays UNKNOWN."
+      }
+    },
+    {
+      "propositionId": "lk-10c88563-4a14-41fc-a328-04c11ca6f543",
+      "inputSha256": "75e6e40db8b0a7ce9c672ab6607ce3cab7634cda8ff4c5fa75677d5d7416f758",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The record says only for the 2025 decree (art. 5) that a replacement signs with words saying that the Director-General is absent. Art. 8, second paragraph, of the 2019 decree requires the same (\"pour le Directeur général, absent\"). Nothing stated is wrong, but a reader may think the 2019 decree has no such rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that a replacement signs with words saying that the Director-General is absent under both decrees (2019 decree, art. 8; 2025 decree, art. 5).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The description of who can get the aid leaves out the third paragraph of art. 84, § 1: public undertakings and undertakings with a task of general interest, those with a non-commercial social purpose, and those publicly funded above the stated share are excluded, and the Government may exclude sectors. It bears on the aid, not on the delegated power that this record states; the limitation that arts. 84 to 86 set the conditions of the aid bounds it.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that art. 84, § 1, third paragraph, excludes some undertakings and lets the Government exclude sectors.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The decree of 14 February 2019 and the act of 25 March 2025 are not archived. The record says so and keeps the point UNKNOWN. The remark that a contractor can only refer a shopkeeper to the administration has no quoted source.",
+          "resolution": "BOUNDED",
+          "missingSource": "Brussels Government decree of 14 February 2019 on the flat-rate compensation (not archived); Act of the Director-General of 25 March 2025, NUMAC 2025002689 (not archived; only seen in an archived list)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-470e225771e99474dc5ffa15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d1b5280e369e0b2e0b13704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751ae05edb8f84ad187c0db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f1d06b6d9570c3fbbf0afa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a99fa788cb4d2418dfb6fcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d9347c7312f7f1af1b54b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d762a05e2b1854400262cb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2e72f3654888c3226df1cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad281109c8b0f5e9f503074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1205f5616da05ab6e96af28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55f5f3e5999a7dc9452e9c67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e37c92bc722c863bc8fbd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be477f84e6dfd3c3f42e51f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74425156ccc1559a29679c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec4b87f3b5b69f56b0b19905",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "75e6e40db8b0a7ce9c672ab6607ce3cab7634cda8ff4c5fa75677d5d7416f758",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The Brussels ministerial decree of 18 June 2025 (arts. 3 and 9) gives this power to the Director-General in the Brussels-Capital Region from 2 July 2025. Whether the 2019 decree still applies beside it stays UNKNOWN."
+      }
+    },
+    {
+      "propositionId": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+      "inputSha256": "d3afe3c3f8320d3c34d7480d3793e074370005ad920a8970d9b665fd30c46512",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The record says only for the 2025 decree (art. 5) that a replacement signs with words saying that the Director-General is absent. Art. 8, second paragraph, of the 2019 decree requires the same (\"pour le Directeur général, absent\"). Nothing stated is wrong, but a reader may think the 2019 decree has no such rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that a replacement signs with words saying that the Director-General is absent under both decrees (2019 decree, art. 8; 2025 decree, art. 5).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The description of who can get the aid leaves out the third paragraph of art. 84, § 1: public undertakings and undertakings with a task of general interest, those with a non-commercial social purpose, and those publicly funded above the stated share are excluded, and the Government may exclude sectors. It bears on the aid, not on the delegated power that this record states; the limitation that arts. 84 to 86 set the conditions of the aid bounds it.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that art. 84, § 1, third paragraph, excludes some undertakings and lets the Government exclude sectors.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The decree of 14 February 2019 and the act of 25 March 2025 are not archived. The record says so and keeps the point UNKNOWN. The remark that a contractor can only refer a shopkeeper to the administration has no quoted source.",
+          "resolution": "BOUNDED",
+          "missingSource": "Brussels Government decree of 14 February 2019 on the flat-rate compensation (not archived); Act of the Director-General of 25 March 2025, NUMAC 2025002689 (not archived; only seen in an archived list)"
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The rules of the 2025 decree on replacement, superiors, sub-delegation, signature and the minister's right to take over a file are attached to \"the same powers\", while the record itself says that the 2025 decree does not name carrying out the recovery. The last condition and the first limitation (UNKNOWN since 2 July 2025) prevent a wrong conclusion.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e12", "e17", "e20"],
+          "proposedCorrection": "Say that the 2025 rules apply to this power only if it still exists under that decree, which is UNKNOWN.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The ordinance of 8 October 2015 on withholding and recovering subsidies governs the recovery and was not available. The record says so.",
+          "resolution": "BOUNDED",
+          "missingSource": "Brussels ordinance of 8 October 2015 on withholding and recovering subsidies (not archived)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-470e225771e99474dc5ffa15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d1b5280e369e0b2e0b13704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751ae05edb8f84ad187c0db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f1d06b6d9570c3fbbf0afa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a99fa788cb4d2418dfb6fcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d9347c7312f7f1af1b54b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d762a05e2b1854400262cb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2e72f3654888c3226df1cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad281109c8b0f5e9f503074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1205f5616da05ab6e96af28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55f5f3e5999a7dc9452e9c67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e37c92bc722c863bc8fbd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be477f84e6dfd3c3f42e51f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74425156ccc1559a29679c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec4b87f3b5b69f56b0b19905",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Brussels ordinance of 8 October 2015 on withholding and recovering subsidies: not archived",
+        "Act of the Director-General of 25 March 2025, NUMAC 2025002689 (not archived; only seen in an archived list)"
+      ],
+      "attestation": {
+        "propositionSha256": "d3afe3c3f8320d3c34d7480d3793e074370005ad920a8970d9b665fd30c46512",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+      "inputSha256": "2b6c69b859087a8cae9f97dbde4033784870abb4afe2d1b50879ef2e9566f9b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "That two conditions can be met shortly after recognition is inferred from the undertakings that art. 205 allows in the application. Art. 202 itself does not say it. The inference is sound.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e24", "e25"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4d207450cb8abac0a457b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cee1ee24391133d50df32770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cdc4d9b8c3dd0ff4abba97f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bb82f807dc8a41ac4a0ea77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18301da070935ccab377765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbc2b5719b0b54d2419da96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9085dc1a0384019ddddb983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eee269ebc6eea478568d15c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d8f07ea7afab39e16e95b8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6d709db22fc586d237a17aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6ee01ba2629ecd67edd4db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2f8bcc6679ec37218cf662c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4fb1974089cfbac02a41be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c628374541e3c11e869dcf04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2553059addb079629332663d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2b6c69b859087a8cae9f97dbde4033784870abb4afe2d1b50879ef2e9566f9b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "VLAREBO art. 202 applies in the Flemish Region to organisations that ask for or hold recognition as a soil management organisation; wording from 23 January 2025."
+      }
+    },
+    {
+      "propositionId": "lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a",
+      "inputSha256": "4e1d2aa7ab34c4f989ba92756c056e028184173c488347451033d79ce522b12e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked, while the limitations correctly state that the decree of 16 October 2026 changes only the first and second paragraphs of art. 135. The two should agree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Let the note refer to the check of the decree of 16 October 2026.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. 139 on the decision and the available budget is not stated. The record only says that it does not promise a grant.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e41b3aeca2665c86f0063618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fb52cadf9f17ec4a723efb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81d62e577ed243d5f0959153",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a65c9fa6445f9a26a5102a5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3cd5f72d03d7763127461e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dd6306a9be1b43c9eacbe72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d5007ffcf7be6d8304afeb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad89eba2d03a7010ff8a26e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d8f07ea7afab39e16e95b8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6d709db22fc586d237a17aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6ee01ba2629ecd67edd4db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2f8bcc6679ec37218cf662c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4fb1974089cfbac02a41be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c628374541e3c11e869dcf04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2553059addb079629332663d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4e1d2aa7ab34c4f989ba92756c056e028184173c488347451033d79ce522b12e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "VLAREBO art. 135, third paragraph, applies in the Flemish Region to a soil remediation organisation in the year of its recognition application; wording from 23 January 2025."
+      },
+      "dependencyDigests": {
+        "lk-d178f918-fccf-41f8-b810-e4eb10b6af38": "c66961aa4c59daf6585849b312cb4c200ce7186d28b83c52201c12c843dfe89c"
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "c789c4bc5ad483962d760e5b6639df2c9e1d5664a4d5b15de5b519100cb8627b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The general rules at the front of the archived VLAREM I list are not mentioned. The capacities of several activities of the same rubric in one establishment or place are added together, and research, development and the testing of new products are deemed not classified under a rubric marked X or Y. The first rule can decide whether the 200 kW threshold is passed. Footnote 4 of Annex I takes over only the remarks in the description of the rubrics, so whether these general rules also count for the soil investigation category is UNKNOWN.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "Add a limitation that names these general rules and says that their effect on the soil investigation category is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 31 of the Soil Decree puts a separate duty, with its own final dates for categories A and B, on owners of risk land without an exploratory investigation. The limitations name the transfer, closure and bankruptcy rules but not this one. The record does not claim to list every duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Name art. 31 of the Soil Decree among the rules that are not restated here.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The content of the rubric heading and points was read in an unofficial consolidation published by OVAM. The record says so, and the category itself comes from VLAREBO.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e17"],
+          "missingSource": "Official text of the VLAREM I list as it stood on 31 May 2015 (not archived)"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The value 2026-12-06 is the start of the newest version of art. 62. As the note itself says, that change concerns only the other classification list and the words on Annex I stayed the same, so nothing in this rule began on that day. The note discloses this, but the bare date can mislead. The sister record on points b) to d) uses 2024-02-12, the start of the archived version of art. 21.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3", "e12"],
+          "proposedCorrection": "Use 2024-02-12 with e3 (art. 21), as in the sister record on points b) to d), and keep the note that an earlier version may have applied.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a693cadb98dce66e578bebec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bce739d5710eaf5a8053cb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7173ed1d6489edd21ff4997",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b87cdec89e56e0a08bd82462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f68074c5652d1ca3cea9755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fdadd023277946bea214c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-588b4b5b6e80eff19d825e68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf364c815944e0491f4cc2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4966a958eee4a00e58a0adf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0298685057ec030ad75702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d240da14eceee4bc5c2df5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32e8e269fcec1c46d814ef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8733665d77f00650eaae5ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1612002cee4a8046ecec32ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of the VLAREM I list as it stood on 31 May 2015: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c789c4bc5ad483962d760e5b6639df2c9e1d5664a4d5b15de5b519100cb8627b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to operators of these installations when operation began before 1 June 2015, apart from the exclusions of art. 21."
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "inputSha256": "afa6f86c097dfb4771edc1763858378370c09125dfff2552be39806c09620cd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The general rules at the front of the archived VLAREM I list are not mentioned. The capacities of several activities of the same rubric in one establishment or place are added together, and research, development and the testing of new products are deemed not classified under a rubric marked X or Y. Point d) carries the mark X. Footnote 4 of Annex I takes over only the remarks in the description of the rubrics, so whether these general rules also count for the soil investigation category is UNKNOWN.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "Add a limitation that names these general rules and says that their effect on the soil investigation category is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 31 of the Soil Decree puts a separate duty, with its own final dates for categories A and B, on owners of risk land without an exploratory investigation. The limitations name the transfer, closure and bankruptcy rules but not this one. The record does not claim to list every duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Name art. 31 of the Soil Decree among the rules that are not restated here.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The content of the rubric heading and points was read in an unofficial consolidation published by OVAM. The record says so, and the category itself comes from VLAREBO.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e17"],
+          "missingSource": "Official text of the VLAREM I list as it stood on 31 May 2015 (not archived)"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2024-02-12 is the start of a version at the publisher, not a date read in an amending act. The note says so.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a693cadb98dce66e578bebec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bce739d5710eaf5a8053cb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7173ed1d6489edd21ff4997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e78024e88973c006c6f50e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b87cdec89e56e0a08bd82462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f68074c5652d1ca3cea9755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fdadd023277946bea214c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-588b4b5b6e80eff19d825e68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf364c815944e0491f4cc2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4966a958eee4a00e58a0adf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0298685057ec030ad75702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d240da14eceee4bc5c2df5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32e8e269fcec1c46d814ef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8733665d77f00650eaae5ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official text of the VLAREM I list as it stood on 31 May 2015: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "afa6f86c097dfb4771edc1763858378370c09125dfff2552be39806c09620cd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to operators of these installations when operation began before 1 June 2015, apart from the exclusions of art. 21."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.5,
+      "detail": "run by the remote factory executor at 9de208526f0dba115128471d08f089577621b602"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.1,
+      "detail": "run by the remote factory executor at 9de208526f0dba115128471d08f089577621b602"
+    }
+  ]
+}

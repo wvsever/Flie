@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-970173de-ea33-4718-b95c-5d23cc163107",
   "kind": "financial",
-  "title": "Indemnity in lieu of notice equals current pay and benefits for the notice period, with variable pay averaged over twelve months",
+  "title": "Indemnity in lieu of notice equals current pay and benefits for the notice period, with variable pay averaged over the last twelve months or, if shorter, the part of them in service",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -225,6 +225,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(2)<W 2018-01-15/02, art. 52, 020; Inwerkingtreding : 15-02-2018>"
+    },
+    {
+      "id": "e23",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-db703b76cc69f2200175d284",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het gemiddelde genomen van de twaalf voorafgaande maanden of, in voorkomend, geval het gedeelte van die twaalf maanden tijdens hetwelk de werknemer in dienst was."
+    },
+    {
+      "id": "e24",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-db703b76cc69f2200175d284",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in het kader van hoofdstuk IV, afdeling 5, van de herstelwet van 22 januari 1985 houdende sociale bepalingen en voor zover deze wijziging van de arbeidsvoorwaarden niet voor onbepaalde tijd werd gesloten"
+    },
+    {
+      "id": "e25",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-db703b76cc69f2200175d284",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(4)<W 2022-10-07/08, art. 10, 104; Inwerkingtreding : 10-11-2022>"
     }
   ],
   "actor": {
@@ -232,13 +262,13 @@
     "evidenceIds": ["e1", "e8"]
   },
   "action": {
-    "text": "Must pay the other party an indemnity equal to current pay for the notice period (or its remainder), including contractual benefits; variable parts averaged over the previous twelve months.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Must pay the other party an indemnity equal to current pay for the notice period (or its remainder), including contractual benefits; variable parts averaged over the previous twelve months or, where the worker was not in service for all of them, over the part of those twelve months in which the worker was in service.",
+    "evidenceIds": ["e1", "e2", "e3", "e23"]
   },
   "conditions": [
     {
-      "text": "During adapted work (art. 31/1) or certain reduced-work periods, current pay is the pay without the reduction.",
-      "evidenceIds": ["e4", "e7"]
+      "text": "During adapted work (art. 31/1), or during a reduction of working time under chapter IV, section 5, of the Recovery Act of 22 January 1985 that was not agreed for an indefinite period, current pay is the pay without the adaptation or reduction (art. 39, §§ 2 and 2/1).",
+      "evidenceIds": ["e4", "e7", "e24"]
     },
     {
       "text": "When the employer gives notice in breach of art. 40 of the Labour Act of 16 March 1971 (pregnancy protection), the indemnity always equals current pay for the full notice period, never only the remainder; the art. 40 protection indemnity is due on top (art. 39, § 3).",
@@ -277,5 +307,18 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-employment-contracts-act-1978-financial-deadline-threshold-and-obligation-propositions"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-11-10",
+      "evidenceIds": ["e22", "e25"],
+      "note": "Latest start among the parts the record uses: the change to art. 39 of the Employment Contracts Act by the Act of 7 October 2022 (art. 10), in force 10 November 2022. The outplacement part is from 15 February 2018. The marker for art. 39bis (Act of 22 January 1985) has no date, but it is older. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

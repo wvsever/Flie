@@ -71,6 +71,7 @@ From the Mijn VerbouwPremie contractor certificates read in [legal research P1-1
 ## Road signalling
 
 - [ ] **PTV 662** (COPRO technical prescriptions for fluorescent yellow retroreflective foil), COPRO. Named in [legal research P1-126](legal-knowledge/research-results/p1-126.md): [lk-f3397c4e](legal-knowledge/propositions/lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22.json). COPRO's document search did not show it to a script on 10 December 2026, so whether it is free is not known; check copro.eu in a browser before buying.
+- [ ] **NBN EN 12899-1** (fixed traffic signs), **NBN EN 1436** (road markings), **NBN EN 12352** (warning lights), **NBN EN 13422** (portable cones and cylinders), **NBN EN 1317-2** and **NBN ENV 1317-4** (road restraint systems) and **CEN/TS 16786** (truck-mounted attenuators), NBN. Named in the Walloon signalling decree of 16 December 2020 (added 25 December 2026): [lk-1738a439](legal-knowledge/propositions/lk-1738a439-4136-43c3-a39e-223c34ad3555.json), [lk-90f6d82c](legal-knowledge/propositions/lk-90f6d82c-d6ca-484a-b53e-422e22e666e8.json), [lk-ca58f767](legal-knowledge/propositions/lk-ca58f767-2676-458f-b810-f75779d38818.json), [lk-e846dce8](legal-knowledge/propositions/lk-e846dce8-7f32-4eb4-aa9d-178a8c003656.json), [lk-f9bbf3c5](legal-knowledge/propositions/lk-f9bbf3c5-dde9-487a-99ee-8a45746c831a.json).
 
 ## Invoicing
 

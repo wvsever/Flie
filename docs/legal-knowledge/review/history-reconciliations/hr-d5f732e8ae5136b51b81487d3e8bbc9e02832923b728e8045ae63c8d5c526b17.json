@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+        "assessmentSha256": "60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json"
+      },
+      {
+        "assessmentId": "qa-aee4dd7cb06075c33c23d474ddeee535c5a2986af9687c2366e08d96b03a6530",
+        "assessmentSha256": "aee4dd7cb06075c33c23d474ddeee535c5a2986af9687c2366e08d96b03a6530",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "79c054d81983c8020d8a81d41d8d80571381b23ffd4c681f7d49de9dbd74336d",
+    "propositionId": "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad",
+    "results": [
+      {
+        "completedAt": "2026-12-24T21:47:17Z",
+        "disposition": "SPLIT",
+        "itemSha256": "9267f97486e6d5c2db67e3e3f2a850083d285810d9cf00907fc0ab83e40faa0e",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+        "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+        "reviewerSession": "claude-20261224-rv365b"
+      },
+      {
+        "completedAt": "2026-12-17T16:33:25Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "85736790f7878d75db9f18463b21167b3adaa3717cd5818589980b57ccbb65e4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json",
+        "resultSha256": "206935a97c6d3374a0dfdc534e30cf69d0d07bb10a7395e6506ecd0981214b4e",
+        "reviewerSession": "gpt-lr7-energy-13-20261217"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-single-desk-premiums-decree-2022-02-04": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    }
+  },
+  "packageId": "lp-c77729b1cabbd1b7a75d1109",
+  "fence": 2496,
+  "reviewerSession": "claude-20261224-rc832d",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["EVIDENCE_AVAILABILITY", "REMEDIATION_STRATEGY", "MATERIALITY"],
+  "scope": "Compared articles 46, 47 and 50 of the Flemish Government decree of 4 February 2022 on the single desk (archived consolidated text updated to 20 June 2025, VERIFIED) with articles 1 and 7 of the ministerial decree of 29 June 2022. Not assessed: the content of the older premium rules that stay in force for earlier applications, and later changes to the Energy Decision and the Housing Code decision.",
+  "conclusion": "Both reviews say that the record joins several rules, and the text agrees. Article 50 sets the start date, article 46 keeps the old rules for earlier premium applications and bars a second premium for the same investment, and article 47 keeps the old rules for earlier renovation allowances. The labels differ because of one source. The first review could not find the date of articles 11 and 21 and therefore chose INCOMPLETE. The second read the ministerial decree of 29 June 2022: article 1 puts articles 11 and 21 into force and article 7 sets 1 July 2022. That answers the open point, so only a split remained. The text also confirms that the record is out of date where it says that this date was not found, and that it leaves out part of article 46: the same investments are also excluded from the renovation allowance. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-ddc25cb9e18412016ddcad73-INITIAL_REVIEW-gpt-lr7-energy-13-20261217.json": "It confirmed the start date, the rules for earlier applications and the bar on a second premium, and objected that the record joins them. The text supports that. Its other objection, the unknown date of articles 11 and 21, is answered by the ministerial decree of 29 June 2022. It had listed that decision as unread, hence INCOMPLETE.",
+    "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json": "It counted four rules and chose SPLIT, which matches articles 46, 47 and 50. It found the missing date and the shortened quotation of article 46; the texts confirm both. It could go further than the first review because it had the ministerial decree."
+  },
+  "evidence": [
+    {
+      "passageId": "p-e8e046a2d64c8cee7989f67d",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "versionId": "",
+      "provision": "Article 50 of the decree of 4 February 2022: entry into force",
+      "passageSha256": "a1190796e33e15ab935c529b614483f9bd51befdda541b5a310e2ec8ca0c3e0f"
+    },
+    {
+      "passageId": "p-1697e59ffd9b2af88223e8f9",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "versionId": "",
+      "provision": "Article 46: earlier premium applications and no second premium",
+      "passageSha256": "7f8a6831084383575e2218da2c1a87efd9812352c4880f4f468fadef318c874f"
+    },
+    {
+      "passageId": "p-e0426e206c5b8e46200ec9d7",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "versionId": "",
+      "provision": "Article 47: earlier renovation allowance applications",
+      "passageSha256": "996021f75d7568f1ccff5705732e3b6d9c54ad78bd44866120c1f15bf2f3c5a4"
+    },
+    {
+      "passageId": "p-cdda53bcce9fe3086e8230d2",
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+      "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5",
+      "versionId": "",
+      "provision": "Article 1 of the ministerial decree of 29 June 2022: articles 11 and 21 enter into force",
+      "passageSha256": "ec7d5760d34b66f4f0987122dcf29c69152dd6718576b8e19f4408cddf0d9b93"
+    },
+    {
+      "passageId": "p-953f616ce88b177c22846374",
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+      "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5",
+      "versionId": "",
+      "provision": "Article 7 of the ministerial decree of 29 June 2022: 1 July 2022",
+      "passageSha256": "f656afa1f5e6f918608d8af8f5cd2701d2ede2a51883a881e6fffb3a5c69b5b1"
+    }
+  ],
+  "blockers": []
+}

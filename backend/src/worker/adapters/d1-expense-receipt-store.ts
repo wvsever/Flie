@@ -4,6 +4,7 @@ import type {
   ExpenseReceiptRow,
   ExpenseReceiptStore,
   InvoiceCursor,
+  Repayment,
   InvoiceFieldCorrection,
   InvoiceFile,
   ReceiptRejection,
@@ -47,6 +48,7 @@ interface JoinedRow extends Row {
   decided_by_name: string | null;
   rejections: string | null;
   repaid_on: string | null;
+  repayment_not_needed: number;
 }
 
 const toReceipt = (r: Row): ExpenseReceipt => ({
@@ -83,6 +85,7 @@ const toRow = (r: JoinedRow): ExpenseReceiptRow => ({
   workOrderTitle: r.work_order_title,
   decidedByName: r.decided_by_name,
   repaidOn: r.repaid_on,
+  repaymentNotNeeded: r.repayment_not_needed === 1,
   rejections: (JSON.parse(r.rejections ?? '[]') as ReceiptRejection[]).sort(
     (a, b) => a.round - b.round,
   ),
@@ -400,33 +403,46 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
     return rows.results.map((r) => ({ id: r.id, state: r.state, spentOn: r.spent_on }));
   }
 
+  async listToRepay(limit: number): Promise<ExpenseReceiptRow[]> {
+    const rows = await this.db
+      .prepare(
+        `${JOINED} WHERE e.state = 'approved' AND e.repaid_on IS NULL
+           AND e.repayment_not_needed = 0 ORDER BY e.spent_on, e.id LIMIT ?`,
+      )
+      .bind(limit)
+      .all<JoinedRow>();
+    return rows.results.map(toRow);
+  }
+
   async setRepaid(
     ids: readonly string[],
-    repaidOn: LocalDate | null,
+    { repaidOn, repaymentNotNeeded }: Repayment,
     actorId: string,
     at: string,
   ): Promise<void> {
     const list = JSON.stringify(ids);
     const events = JSON.stringify(ids.map((id) => ({ id, event: this.newId() })));
-    const changes = "state = 'approved' AND repaid_on IS NOT ?1";
+    const notNeeded = repaymentNotNeeded ? 1 : 0;
+    const changes = "state = 'approved' AND (repaid_on IS NOT ?1 OR repayment_not_needed <> ?5)";
     await this.db.batch([
       this.db
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT json_extract(j.value, '$.event'), ?2, 'expense-receipt.repaid', 'expense-receipt',
-             e.id, ?3, json_object('repaidOn', ?1, 'before', e.repaid_on)
+             e.id, ?3, json_object('repaidOn', ?1, 'before', e.repaid_on, 'notNeeded', ?5,
+               'notNeededBefore', e.repayment_not_needed)
            FROM json_each(?4) j JOIN expense_receipts e ON e.id = json_extract(j.value, '$.id')
            WHERE ${changes}`,
         )
-        .bind(repaidOn, actorId, at, events),
+        .bind(repaidOn, actorId, at, events, notNeeded),
       this.db
         .prepare(
-          `UPDATE expense_receipts SET repaid_on = ?1,
-             repaid_by = CASE WHEN ?1 IS NULL THEN NULL ELSE ?2 END,
-             repaid_at = CASE WHEN ?1 IS NULL THEN NULL ELSE ?3 END
+          `UPDATE expense_receipts SET repaid_on = ?1, repayment_not_needed = ?5,
+             repaid_by = CASE WHEN ?1 IS NULL AND ?5 = 0 THEN NULL ELSE ?2 END,
+             repaid_at = CASE WHEN ?1 IS NULL AND ?5 = 0 THEN NULL ELSE ?3 END
            WHERE ${changes} AND id IN (SELECT value FROM json_each(?4))`,
         )
-        .bind(repaidOn, actorId, at, list),
+        .bind(repaidOn, actorId, at, list, notNeeded),
     ]);
   }
 
@@ -513,6 +529,27 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
       if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return false;
       throw error;
     }
+  }
+
+  async withdraw(id: string, expectedVersion: number): Promise<boolean> {
+    const waiting = `id = ?1 AND state = 'submitted' AND version = ?2
+      AND NOT EXISTS (SELECT 1 FROM expense_receipt_rejections WHERE receipt_id = ?1)`;
+    const [, updated] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'expense-receipt'
+             AND resource_id IN (SELECT id FROM expense_receipts WHERE ${waiting})`,
+        )
+        .bind(id, expectedVersion),
+      // Older than any reservation still in use, so the next sweep finishes an interrupted one.
+      this.db
+        .prepare(
+          `UPDATE expense_receipts SET state = 'reserved', submitted_at = NULL,
+             created_at = '2000-01-01T00:00:00.000Z' WHERE ${waiting}`,
+        )
+        .bind(id, expectedVersion),
+    ]);
+    return (updated?.meta.changes ?? 0) === 1;
   }
 
   async staleReservations(before: string, limit: number): Promise<ExpenseReceipt[]> {

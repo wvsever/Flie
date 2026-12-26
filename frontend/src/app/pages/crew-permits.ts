@@ -8,13 +8,15 @@ import {
   type OnInit,
 } from '@angular/core';
 import { Api } from '../api/api';
-import type { MyDay } from '../api/models';
+import type { MyDay, SiteRegion } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { AccountCache } from '../offline/account-cache';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { localToday } from '../shared/today';
+import { GuidingTraffic } from './guiding-traffic';
+import { onTheStreet } from './guiding-traffic-rules';
 import { crewSignNotes, type CrewSignNote, type CrewSitePermit } from './site-permit-rules';
 import { permitName } from './site-permits';
 
@@ -30,6 +32,7 @@ const KEY_CONDITION_MAX = 80;
  */
 @Component({
   selector: 'flie-crew-permits',
+  imports: [GuidingTraffic],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     CARD_HEAD_STYLES,
@@ -103,6 +106,12 @@ const KEY_CONDITION_MAX = 80;
               </li>
             }
           </ul>
+          @if (group.guiding) {
+            <details data-guiding>
+              <summary>{{ i18n.t('guiding.open') }}</summary>
+              <flie-guiding-traffic [region]="group.region" />
+            </details>
+          }
         }
         <p class="small muted">{{ i18n.t('crewPermits.notThePermit') }}</p>
         @if (planning()) {
@@ -119,18 +128,33 @@ export class CrewPermits implements OnInit {
   private readonly company = inject(CompanyProfile);
   readonly day = input<MyDay | null>(null);
   private readonly permits = signal<readonly CrewSitePermit[]>([]);
+  /** The company's choice to show the signal person's checklist (ADR 0167). */
+  private readonly signalChecklist = signal(false);
 
   /** Permits by site, in the order of today's sites; a copy from another day drops ended ones. */
   protected readonly groups = computed(() => {
     const today = localToday(this.company.timeZone());
-    const groups: { id: string; label: string; permits: CrewSitePermit[] }[] = [];
+    const groups: {
+      id: string;
+      label: string;
+      permits: CrewSitePermit[];
+      region: SiteRegion | null;
+      guiding: boolean;
+    }[] = [];
     for (const assignment of this.day()?.assignments ?? []) {
       const site = assignment.worksite;
       if (groups.some((group) => group.id === site.id)) continue;
       const permits = this.permits().filter(
         (permit) => permit.worksiteId === site.id && permit.validUntil >= today,
       );
-      if (permits.length > 0) groups.push({ id: site.id, label: site.label, permits });
+      if (permits.length > 0)
+        groups.push({
+          id: site.id,
+          label: site.label,
+          permits,
+          region: permits[0]?.region ?? null,
+          guiding: this.signalChecklist() && permits.some(onTheStreet),
+        });
     }
     return groups;
   });
@@ -175,10 +199,16 @@ export class CrewPermits implements OnInit {
 
   private async load(): Promise<void> {
     try {
-      const answer = await this.api.get<{ permits: CrewSitePermit[] }>('/me/site-permits');
+      const answer = await this.api.get<{
+        permits: CrewSitePermit[];
+        signalChecklist?: boolean;
+      }>('/me/site-permits');
+      this.signalChecklist.set(answer.signalChecklist ?? false);
       this.permits.set(answer.permits);
       await this.cache.put('sitePermits', answer.permits);
+      await this.cache.put('signalChecklist', this.signalChecklist());
     } catch {
+      this.signalChecklist.set((await this.cache.get<boolean>('signalChecklist')) ?? false);
       this.permits.set((await this.cache.get<CrewSitePermit[]>('sitePermits')) ?? []);
     }
   }

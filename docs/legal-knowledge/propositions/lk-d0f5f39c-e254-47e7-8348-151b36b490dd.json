@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-d0f5f39c-e254-47e7-8348-151b36b490dd",
+  "kind": "definition",
+  "title": "Energiebesluit art. 1.1.1, § 2, 47°/2/1 (version from 20 July 2026 to 31 December 2026 and version from 1 January 2027, same wording): the main purpose (hoofdbestemming) of a building unit made up of parts with different purposes is set by the total usable floor area of each purpose: industry if industrial parts take more than 70% of the usable floor area, otherwise the non-industrial purpose with the largest usable floor area, and non-residential if no largest area can be determined",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-13a618f326bae84e2b8c23e0",
+      "versionId": "1545945",
+      "versionStart": "2026-07-20",
+      "versionEnd": "2026-12-31",
+      "quote": "47° /2/1 hoofdbestemming: voor een gebouweenheid die bestaat uit verschillende gebouwdelen met een verschillende bestemming, wordt de hoofdbestemming van de gebouweenheid bepaald op basis van de totale bruikbare vloeroppervlakte die ingenomen is door elke bestemming in de gebouweenheid. Als gebouwdelen met de bestemming industrie meer dan 70% van de bruikbare vloeroppervlakte innemen, is de hoofdbestemming industrie. In alle andere gevallen wordt de hoofdbestemming gelijkgesteld aan de bestemming van de gebouwdelen met een andere bestemming dan industrie die de grootste bruikbare vloeroppervlakte beslaan. Als er geen grootste bruikbare vloeroppervlakte bepaald kan worden, is de hoofdbestemming niet residentieel;"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-468516ec0598161f706a8331",
+      "versionId": "1552302",
+      "versionStart": "2027-01-01",
+      "versionEnd": "",
+      "quote": "47° /2/1 hoofdbestemming: voor een gebouweenheid die bestaat uit verschillende gebouwdelen met een verschillende bestemming, wordt de hoofdbestemming van de gebouweenheid bepaald op basis van de totale bruikbare vloeroppervlakte die ingenomen is door elke bestemming in de gebouweenheid. Als gebouwdelen met de bestemming industrie meer dan 70% van de bruikbare vloeroppervlakte innemen, is de hoofdbestemming industrie. In alle andere gevallen wordt de hoofdbestemming gelijkgesteld aan de bestemming van de gebouwdelen met een andere bestemming dan industrie die de grootste bruikbare vloeroppervlakte beslaan. Als er geen grootste bruikbare vloeroppervlakte bepaald kan worden, is de hoofdbestemming niet residentieel;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b",
+      "passageId": "p-b134a154a60949b85135934a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Om te weten of een gebouweenheid onder de residentiële of onder de niet-residentiële renovatieverplichting valt, wordt er gekeken naar de hoofdbestemming. Dit is de bestemming die de grootste bruikbare vloeroppervlakte inneemt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b",
+      "passageId": "p-b134a154a60949b85135934a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als de delen van de eenheid waar een industriële activiteit plaatsvindt meer dan 70% van de bruikbare vloeroppervlakte van de gebouweenheid innemen, is de hoofdbestemming van de gebouweenheid industrie en valt de gebouweenheid sowieso niet onder het toepassingsgebied van de renovatieverplichting."
+    }
+  ],
+  "actor": {
+    "text": "Whoever must classify a mixed-use building unit for the Energiebesluit, such as the owner of a unit subject to a renovation obligation.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Determine the main purpose of a unit with parts of different purposes from the total usable floor area per purpose, applying the 70% industry rule first.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "More than 70% of the usable floor area in parts with the purpose industry: the main purpose is industry.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "In all other cases: the purpose of the non-industrial parts with the largest usable floor area; if no largest usable floor area can be determined, the main purpose is non-residential.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "The guidance page uses the main purpose to decide whether the residential or the non-residential renovation obligation applies, and says that a unit whose industrial parts exceed 70% is outside the renovation obligation in any case (guidance).",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 1.1.1 in version 1545945 (20 July 2026 to 31 December 2026) and version 1552302 (from 1 January 2027), same wording. flemish-residential-renovation-obligation is a text-only snapshot of the Vlaanderen.be page 'Renovatieverplichting voor residentiële gebouwen' (authority INSTRUCTION): the administration's explanation, not law; it cannot change what the instruments require, and its snapshot date was not verified.",
+    "The page's statement that a unit more than 70% industrial is outside the renovation obligation is consistent with, but not stated in, the instrument: industrial building units are excluded from the definition of a non-residential unit (72°/0/1, d), lk-9d89f00d-ec0b-467a-8b86-fcef4c3470f1) and a residential building is a building intended for individual or collective habitation (87°). 'Usable floor area' (bruikbare vloeroppervlakte) and 'industrie' as a purpose were not looked up.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found separate rules of different authority in one record; this record states the main-purpose classification. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714",
+      "evidenceIds": ["e3", "e4"],
+      "note": "Atomic successor: the main-purpose classification of art. 1.1.1, § 2, 47°/2/1"
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-07-20",
+      "evidenceIds": ["e1"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 1.1.1 of the Energiebesluit, whose § 2, 47°/2/1 sets the 70% industry test and the largest-area test. The version from 1 January 2027 has the same words. The definition may be older: earlier versions are not archived. The Vlaanderen.be page that applies the test to the renovation obligation is guidance and its snapshot has no verified date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived version of art. 1.1.1 of the Energiebesluit ends on 31 December 2026, but the version from 1 January 2027 repeats the quoted words; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

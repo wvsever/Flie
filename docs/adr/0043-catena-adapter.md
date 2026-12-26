@@ -63,3 +63,7 @@ Built locally as the second part of [BC33](../belgian-construction-plan.md#ticke
 - **Settings.** `CATENA_ADAPTER`, `CATENA_ENVIRONMENT`, `CATENA_CLIENT_ID`, `CATENA_KEY_ALGORITHM` and the secret `CATENA_PRIVATE_KEY`. Without all five the page shows nothing new. The local mock of the other RSZ services also answers for Catena, with invented data marked as such.
 
 Not built: remarks, declaring in Catena and its unknown-answer lookup, storing Catena's ids, and the qualification script.
+
+## Amendment, 24 December 2026: declaring a subcontractor, against a mock
+
+[ADR 0187](0187-declaring-subcontractors-in-catena.md) builds the declaration of a subcontractor, its lookup after a lost answer and the qualification script. It declares only against the local mock. What was sent, Catena's id and the state are kept as that decision describes, not as *What is stored* above foresaw. Remarks and declaring the works themselves are still not built.

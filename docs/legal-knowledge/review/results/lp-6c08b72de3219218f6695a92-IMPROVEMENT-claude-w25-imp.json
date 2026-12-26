@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6c08b72de3219218f6695a92",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:48Z",
+  "completedAt": "2026-12-26T04:11:50Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+    }
+  ],
+  "assigned": ["lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002"],
+  "items": [
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002",
+      "inputSha256": "32ebde1fea426887bfbecc6daa555573fb24fb5f2c3c2386d41c35ab49d40e85",
+      "outputSha256": "d9febf805f2de0b83b0663719e2cef3776a2a69328c3d192e36717619962908d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: Art. 45 applied from 2 March 2015 (Reg. 165/2014 Art. 48); state that point a bis as inserted was later replaced by Regulation (EU) 2020/1054 (end date of the 2014 wording not established from archived sources, Reg. 2020/1054 itself not archived) and link the current exemption record lk-f5c2a876-a39d-4c72-9b56-8e21d4f9a008.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record asserts no effective period although the archived act sets it: Art. 48 third paragraph makes Art. 45 apply from 2 March 2015 (earlier than the rest of the Regulation, 2 March 2016). The archived 561/2006 consolidation (31.12.2024) shows the inserted point a bis has since been replaced by Regulation 2020/1054 (M3), which adds delivery of craft-made goods and the 'not for hire or reward' condition. An amendment record without its application date and without stating that its text is superseded is temporally incomplete for this construction-relevant exemption.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 48, second paragraph, of Regulation 165/2014 reads 'De artikelen 24, 34 en 45 zijn van toepassing met ingang van 2 maart 2015.' (rest of the Regulation from 2 March 2016). Added as evidence e2 and timing claim 1. The archived 561/2006 consolidation of 31 December 2024 marks point (a bis) as replaced by Regulation (EU) 2020/1054 (M3) and its current wording adds the craft-goods limb ('voor het leveren van goederen die op ambachtelijke wijze zijn vervaardigd') and the not-for-hire-or-reward condition; added as evidence e3 and timing claim 2. Regulation 2020/1054 is not archived, so the end date of the 2014 wording stays UNKNOWN (limitation 2). Limitation 1 cross-references the current-rule record lk-f5c2a876-a39d-4c72-9b56-8e21d4f9a008; no typed edge added, as none of the allowed relationship types fits a historical amending text and a later replacement.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-667c3011a2b3a46e4605904e",
+            "p-6569e28506651d81ff2aa429"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: inserted wording applicable from 2 March 2015 (Art. 48 Reg. 165/2014) until replaced by Regulation (EU) 2020/1054.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 48 third paragraph makes Art. 45 applicable from 2 March 2015, and the inserted wording was later replaced by Regulation 2020/1054; the record says no effective period was established although the historical start date is in the archived text.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 48, second paragraph, of Regulation 165/2014 reads 'De artikelen 24, 34 en 45 zijn van toepassing met ingang van 2 maart 2015.' (rest of the Regulation from 2 March 2016). Added as evidence e2 and timing claim 1. The archived 561/2006 consolidation of 31 December 2024 marks point (a bis) as replaced by Regulation (EU) 2020/1054 (M3) and its current wording adds the craft-goods limb ('voor het leveren van goederen die op ambachtelijke wijze zijn vervaardigd') and the not-for-hire-or-reward condition; added as evidence e3 and timing claim 2. Regulation 2020/1054 is not archived, so the end date of the 2014 wording stays UNKNOWN (limitation 2). Limitation 1 cross-references the current-rule record lk-f5c2a876-a39d-4c72-9b56-8e21d4f9a008; no typed edge added, as none of the allowed relationship types fits a historical amending text and a later replacement.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle to 'Historical insertion of tools-of-trade exemption (Art. 3(a bis)) in Regulation 561/2006 by Regulation 165/2014'.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-a f2] The title calls the 2014 insertion a 'craft transport exemption', but the inserted 2014 wording covered only material, equipment or machinery the driver needs for work; the craft-produced goods limb was added only by Regulation 2020/1054.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The quoted Article 45(1) text inserts only 'het vervoer van materiaal, uitrusting of machines die de bestuurder nodig heeft voor de uitoefening van zijn beroep'; the craft-goods limb appears only in the M3 (Regulation 2020/1054) wording of the archived 561/2006 consolidation. Retitled 'Historical insertion (2014) of the tools-of-trade exemption, Article 3(a bis) of Regulation 561/2006, by Regulation 165/2014'.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Retitle 'Historical insertion (2014) of tools-of-trade exemption, Art. 3(a bis) Regulation 561/2006'.",
+          "rootCause": "OTHER",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-b f2] Title calls it a 'craft transport exemption'; the 2014 wording covered only materials, equipment or machinery the driver needs for work; the craft-goods limb was added only in 2020.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The quoted Article 45(1) text inserts only 'het vervoer van materiaal, uitrusting of machines die de bestuurder nodig heeft voor de uitoefening van zijn beroep'; the craft-goods limb appears only in the M3 (Regulation 2020/1054) wording of the archived 561/2006 consolidation. Retitled 'Historical insertion (2014) of the tools-of-trade exemption, Article 3(a bis) of Regulation 561/2006, by Regulation 165/2014'.",
+          "resolutionEvidence": ["e1", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da71c7dfde916c5deccfc776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 48 application dates"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "561/2006 Art. 3 current point (a bis), M3"
+        },
+        {
+          "passageId": "p-a6c4230d14cc18760e6902c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2020/1054 and the authentic Official Journal texts of Regulations 165/2014 and 561/2006: not archived; date the 2014 wording ceased to apply and currency after 31 December 2024 UNKNOWN"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "exit 0, no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10330 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-034c7d90-7ba3-44bb-ac37-8397fb4a78a2 and validate.history fr-e0d1bcae-f310-482c-a121-a914d55a7a5b",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid; output digest d9febf805f2d"
+    }
+  ],
+  "notes": "Adds the archived application date of Article 45 of Regulation 165/2014 and the later replacement of Article 3(a bis) by Regulation 2020/1054, and corrects the title to the wording inserted in 2014. The end date of the 2014 wording stays unknown."
+}

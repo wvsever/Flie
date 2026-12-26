@@ -1,0 +1,918 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e37ee19f815d34211b630c2c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-1"
+  },
+  "baseCommit": "e77274e2426cf29f49879b9ecd2681e7b545ecfb",
+  "startedAt": "2026-12-24T00:18:03Z",
+  "completedAt": "2026-12-24T00:25:31Z",
+  "assigned": [
+    "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+    "lk-2447650c-4d22-497f-a726-a7fe880576ff",
+    "lk-3f6511ca-9903-4a0f-bfef-b31444533253",
+    "lk-4c0e63fd-3e1b-4f3c-bc73-d31cd0f273f4",
+    "lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5",
+    "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+    "lk-92944cfc-e776-4ed7-be45-9fa888a27c35",
+    "lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2",
+    "lk-96341ae9-bc33-407f-9f6e-d04b1cca2ac0",
+    "lk-9a89874f-aa27-4171-a24e-8f5a687d0e5a",
+    "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+    "lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f",
+    "lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf",
+    "lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c",
+    "lk-d771d88f-8d08-40a7-8545-c030ef35749d",
+    "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728",
+    "lk-e890b0f8-e0f2-4e19-b9e2-eee79e67dd11",
+    "lk-ea87c840-c361-49fd-ae1a-709eaf4a720a",
+    "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+    "lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+      "inputSha256": "15d99d767da8acf3b238cb65c3df8db062c9cf59fcf5755143986c46e914984e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Date too early. The first paragraph of art. 2, quoted as e1 and carried into the actor (full-time or part-time work) and action (holiday in proportion to service), was replaced by royal decree no. 4 of 15 February 1982, art. 1. The Justel note in the same article quotes its art. 3: it applies to holidays to be taken from 1983. The date 1971-10-10 is the start of the coordinated laws, and the note that Justel shows no later amendment for the quoted parts is wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Set applicationFrom to 1983-01-01, cite the amendment note in p-0d221035e1c5fdc54647b372, and rewrite the note.",
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c283cdc0063b1fcf42f9577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d221035e1c5fdc54647b372",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79149387101701d4544feb11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2a18f53c227ae7cda93371",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71d1ba5f28630db8cc28db96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-355a812e319e1d504c4a2ae7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 1971-10-10 checked against the archived article, its markers and the entry-into-force data; the date is too early. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "15d99d767da8acf3b238cb65c3df8db062c9cf59fcf5755143986c46e914984e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2447650c-4d22-497f-a726-a7fe880576ff",
+      "inputSha256": "1995a7634997a4202cd995bdfe2727a44a70ae841a905a88d6a5cf1fe8e727e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4bd5da83b59c5bc7ada16e0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8496323eb440686e43ed2ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56933653d35ea96a5dac30b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2007-06-22 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable. Not blind: the record's own limitations mention earlier reviewer remarks.",
+      "attestation": {
+        "propositionSha256": "1995a7634997a4202cd995bdfe2727a44a70ae841a905a88d6a5cf1fe8e727e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act covers employees of a Belgian construction company, or their insurer, for work and commuting accidents.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3f6511ca-9903-4a0f-bfef-b31444533253",
+      "inputSha256": "a7be79b6c73bcbf061d14104d9294f323c86d12fab89f4082fd13e9a7f0dd447",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b1c7894082b53cdb63c9edbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1667f3c115106c9eb61dc4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c896042ce189fc3f784bbadd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2020-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "a7be79b6c73bcbf061d14104d9294f323c86d12fab89f4082fd13e9a7f0dd447",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4c0e63fd-3e1b-4f3c-bc73-d31cd0f273f4",
+      "inputSha256": "9276d90bfed749fe687ba9c3b0eb33c5d0000c1e17ab42213863d8b8e1a9ed74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a828203a57dc251368efad8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580946cf9499e940a5342ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e308a8a51e3b2deb8574939d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 1972-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable. Not blind: the record's own limitations mention earlier reviewer remarks.",
+      "attestation": {
+        "propositionSha256": "9276d90bfed749fe687ba9c3b0eb33c5d0000c1e17ab42213863d8b8e1a9ed74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act covers employees of a Belgian construction company, or their insurer, for work and commuting accidents.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5",
+      "inputSha256": "77438cb098f9ada3c392f5168c0af1b47b1487ebe8fae2c000e2dce1579737a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f74582756d59661f5b26cf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d156190044495989f6b7546f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cdeada9c0b69d8bc7c95f07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2003-07-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "77438cb098f9ada3c392f5168c0af1b47b1487ebe8fae2c000e2dce1579737a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+      "inputSha256": "507b2b89d03178fa9afae8cc0fdff96bb105ca9146dc81c05c34c3b9d7c33d25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-71f15286f7d35ade17e9733c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e8dcc4b436c41b1f6d5b001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f054f14e2668d904a6111ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2008-08-17 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable. Not blind: the record's own limitations mention earlier reviewer remarks.",
+      "attestation": {
+        "propositionSha256": "507b2b89d03178fa9afae8cc0fdff96bb105ca9146dc81c05c34c3b9d7c33d25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act covers employees of a Belgian construction company, or their insurer, for work and commuting accidents.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-92944cfc-e776-4ed7-be45-9fa888a27c35",
+      "inputSha256": "7276abd10c0d16e41f5ee825469c464599418ce3aa7f213c71a50a66b7e34288",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b563d7be23efc5f483a5a830",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72a9447833bca47e7aa0279",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c38cbd5dfab7430dd23601f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2020-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "7276abd10c0d16e41f5ee825469c464599418ce3aa7f213c71a50a66b7e34288",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2",
+      "inputSha256": "0237a411ccc2e330b168aaae01b5fad5c0b408fa3dad3929a44c15e5b28adf10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f8ecbcefe86d33fed61fba10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5ba60d7d03478dd87bfd251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2010-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "0237a411ccc2e330b168aaae01b5fad5c0b408fa3dad3929a44c15e5b28adf10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-96341ae9-bc33-407f-9f6e-d04b1cca2ac0",
+      "inputSha256": "6988852cd438c1e5f2c527291b62c5f4097bea92e0b8f45c91b1eeaafee0bb85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The date is that of a renaming of the occupational physician in para. 1, 4° only. The commuting rule and the detour rules are much older (the record's timing gives 1972 and 1991), so the date is later than the core rule needs; it does not hide the rule today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e15"],
+          "proposedCorrection": "State in the note that the 2021 change only renamed the occupational physician.",
+          "rootCause": "OTHER",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73b058cbe9f191d69c3845b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1fbed08a351178779ef9ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a828203a57dc251368efad8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580946cf9499e940a5342ec2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2021-12-12 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable. Not blind: the record's own limitations mention earlier reviewer remarks.",
+      "attestation": {
+        "propositionSha256": "6988852cd438c1e5f2c527291b62c5f4097bea92e0b8f45c91b1eeaafee0bb85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act covers employees of a Belgian construction company, or their insurer, for work and commuting accidents.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9a89874f-aa27-4171-a24e-8f5a687d0e5a",
+      "inputSha256": "fc2b999dc92bb3647e6c23815bb4e5f0006999f46d5695b1c7ae3667ad56ed47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e9a709e494e9fef14afc885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4001b1c613d01c71646293f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eba856fa8160e154d0de8ee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7744cbff5037a04a46fdcf6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82a74463b703cbd51669b7ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2020-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "fc2b999dc92bb3647e6c23815bb4e5f0006999f46d5695b1c7ae3667ad56ed47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+      "inputSha256": "13faad597661daa0383012bd2dae75958bcd53780132a7ff2b7208920f9c54d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d254e55053d7f9ac289109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2019-01-27 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable. Not blind: the record's own limitations mention earlier reviewer remarks.",
+      "attestation": {
+        "propositionSha256": "13faad597661daa0383012bd2dae75958bcd53780132a7ff2b7208920f9c54d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act covers employees of a Belgian construction company, or their insurer, for work and commuting accidents.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f",
+      "inputSha256": "f494d9f3165b153272acdd65f8c4290aad3415e424f6c67f67a92108b15fa7c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91f1a86835650338c6caeba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03cfc7f53187f9f1dea30a03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2009-07-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "f494d9f3165b153272acdd65f8c4290aad3415e424f6c67f67a92108b15fa7c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf",
+      "inputSha256": "50470cc6bb926b8e6f840baf7853d6f306e521773d6362338598e032a48f6f85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The carry-over sentence added to art. 3 has effect from 1 January 2023 but, under art. 9 of the royal decree of 8 February 2023, first applies to holiday year 2024, service year 2023. The pro rata rule is older and service year 2023 begins on the recorded date, so the date does not mislead about entitlement; the note should state the first application.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Add to the note: first applies to holiday year 2024, holiday service year 2023.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cd4e6139391e95c7e14a58e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3947e53321173d3d4dc5a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dea5fa6fff1957683c97cf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2023-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "50470cc6bb926b8e6f840baf7853d6f306e521773d6362338598e032a48f6f85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c",
+      "inputSha256": "db018001f67dee3c1f4c4500232d57a302d14bdd08dfb5b056426cf6ef66ee1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4600dedc07860508b9071ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7931a8303aa0c13ee5d5d658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d73ac4397e4e0c80ead390c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2003-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "db018001f67dee3c1f4c4500232d57a302d14bdd08dfb5b056426cf6ef66ee1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d771d88f-8d08-40a7-8545-c030ef35749d",
+      "inputSha256": "928bd5631350b1b990af7db7b8c9543bf0fbbf092f977f6e97a6032319bfb1d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2019-01-27 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable. Not blind: the record's own limitations mention earlier reviewer remarks.",
+      "attestation": {
+        "propositionSha256": "928bd5631350b1b990af7db7b8c9543bf0fbbf092f977f6e97a6032319bfb1d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act covers employees of a Belgian construction company, or their insurer, for work and commuting accidents.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728",
+      "inputSha256": "4eddb6516ff4a88461fff3a7676cb61586bf81b95b282b4b65cddf437d491db4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Date too early for the exception the record states. The exception summarises the para. 1 list, names Fedris as sender and covers the other listed causes. Fedris was substituted with effect from 1 January 2017 (marker 4, royal decree of 6 September 2018 art. 40); further causes were added in 2004, 2009 and 2013 and the last, foster-parent leave, from 1 January 2020 (marker 5, royal decree of 20 December 2019 art. 4). The para. 2 retention duty itself does carry 1 January 2003, but the record as worded does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Set applicationFrom to 2020-01-01, citing marker 5 in p-e97480c933a72d5f696f1967; or drop the para. 1 detail from the exception and keep 2003-01-01.",
+          "rootCause": "STALE_VERSION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e72a9447833bca47e7aa0279",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c38cbd5dfab7430dd23601f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e97480c933a72d5f696f1967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70a7ce9f545d6f1cfdfd9b95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2003-01-01 checked against the archived article, its markers and the entry-into-force data; the date is too early. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "4eddb6516ff4a88461fff3a7676cb61586bf81b95b282b4b65cddf437d491db4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e890b0f8-e0f2-4e19-b9e2-eee79e67dd11",
+      "inputSha256": "892f70141212c772304da2c8133fe18f8176745844294ef892f3541d1d7ecbaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c896042ce189fc3f784bbadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60178956327fef8678741b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f62625578fea8ae7a1b4e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b563d7be23efc5f483a5a830",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2018-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "892f70141212c772304da2c8133fe18f8176745844294ef892f3541d1d7ecbaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ea87c840-c361-49fd-ae1a-709eaf4a720a",
+      "inputSha256": "0486eec856e14828f0a5fc45ca0cc90d5e1ad14dada9e3d627d2919011aaedaa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4600dedc07860508b9071ada",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9931ca088087dbd3792716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c29d8b7ca7f840b0151338a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75249462be063d36f05ae14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2004-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "0486eec856e14828f0a5fc45ca0cc90d5e1ad14dada9e3d627d2919011aaedaa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+      "inputSha256": "6ae9afe15f5914bfbc0578054099bae56224a26cd1263ad91710c3fb1697149f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The royal decree of 28 September 2023, art. 4 (archived holiday-royal-decree-2023-09-28, p-bfcf92a98e2e2a957f464807), has effect from 1 January 2023 but applies for the first time to holiday year 2024, holiday service year 2023. The flat 90% deduction and December correction therefore did not govern holiday taken in 2023. applicationFrom 2023-01-01 shows the rule as applying a year too early, and nothing in the record states the first application.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Set applicationFrom to 2024-01-01 and cite art. 4 of the royal decree of 28 September 2023; mention holiday year 2024, service year 2023 in timing.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4eb1c4824bccd0468c942afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2023-01-01 checked against the archived article, its markers and the entry-into-force data; the date is too early. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable. Not blind: the record's own limitations mention earlier reviewer remarks.",
+      "attestation": {
+        "propositionSha256": "6ae9afe15f5914bfbc0578054099bae56224a26cd1263ad91710c3fb1697149f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1",
+      "inputSha256": "5d606a453bdfda555bd1844d032861589808e6bb123937c82abf2c82616b82a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f8ecbcefe86d33fed61fba10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5ba60d7d03478dd87bfd251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel consolidation after the archived version (site served a bot check)"
+      ],
+      "notes": "Start date 2010-01-01 checked against the archived article, its markers and the entry-into-force data; the date fits every wording stated. OPEN_ENDED is fair for the archived text; the live Justel text was not reachable.",
+      "attestation": {
+        "propositionSha256": "5d606a453bdfda555bd1844d032861589808e6bb123937c82abf2c82616b82a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday law covers the manual and white-collar workers a Belgian construction company employs, or the funds paying them.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.6,
+      "detail": "run by the remote factory executor at e77274e2426cf29f49879b9ecd2681e7b545ecfb"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run by the remote factory executor at e77274e2426cf29f49879b9ecd2681e7b545ecfb"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd"
+    },
+    {
+      "sourceId": "annual-holidays-laws-1971",
+      "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+    },
+    {
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c"
+    },
+    {
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "sourceSha256": "6a5c058041acb3b54ebd2c1201e4b84b74983e0466cc6590486a0327b3a8ac08"
+    },
+    {
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "sourceSha256": "512e2bae84d11c46ca448cab94d42b34c5c2f4f99ddbd8ec6d8cba3e374c6faf"
+    }
+  ]
+}

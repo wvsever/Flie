@@ -1,0 +1,446 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-23a26cd27e55c1884bf26240",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "402baf6cb1618b4cbc48c44c93df2c6158e8b4ce",
+  "startedAt": "2026-12-24T16:47:53Z",
+  "completedAt": "2026-12-24T16:52:21Z",
+  "assigned": [
+    "lk-1bbd114d-34d7-42f2-b5da-c5186abf2a1e",
+    "lk-1de6a659-0dad-43f1-853c-ab6890f0535a",
+    "lk-1fa09e80-8fa8-4619-801d-4812c6606b43",
+    "lk-29f42de1-05ae-4e1f-86df-3cb7d61b2812",
+    "lk-a322feac-95d1-4081-8cbe-ca0721aef401",
+    "lk-b69d6621-c605-459e-8fb6-39a1dccbd3d2",
+    "lk-cd77f9d6-e34c-4804-a65d-743b6b35bbb3",
+    "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+    "lk-db736c56-3905-4760-ae71-413eda225edd",
+    "lk-e70f8c51-92f3-4755-88a1-2699ab3b27af"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1bbd114d-34d7-42f2-b5da-c5186abf2a1e",
+      "inputSha256": "9098be18c3be7084426020496b454335cc055175a613ca693c98f80a5a3f7bcf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9098be18c3be7084426020496b454335cc055175a613ca693c98f80a5a3f7bcf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding a Ghent public-space occupation permit is bound by these conditions through its permit.",
+        "blind": true
+      },
+      "notes": "Archived Ghent general conditions PDF read in full (sections 1-3); quotation matches 2.4, first indent, first two sentences; power (kunnen opleggen) correctly stated, source correctly labelled as permit conditions (INSTRUCTION), not law; atomic after the split; no other ACTIVE record states this sentence."
+    },
+    {
+      "propositionId": "lk-1de6a659-0dad-43f1-853c-ab6890f0535a",
+      "inputSha256": "e8a9f7f49eb07549b268321bb58c108696c2eeeb151f1c6126015edb28449ebf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 5, § 1, first paragraph contains two separately amendable rules with different triggers and legal effects: sentence 1 restricts use of the annual authorisation to the holder's own business activities (every use); sentence 2 makes the holder that uses subcontractors directly liable towards the City for compliance with the regulation (only where subcontractors are used). The record joins them in one action. The corpus treats the identical structure of the NINF regulation, art. 66, § 1, first paragraph, as two records (lk-3a859c30-447f-41b4-bc85-cb7560b1c07f and lk-6f17797d-58d0-4de1-b5e9-549d63554e4f).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Split into (a) art. 5, § 1, first paragraph, first sentence: the annual authorisation may be used only for the own business activities of the holder company; and (b) second sentence: a holder that uses subcontractors remains directly liable towards the City of Ghent for compliance with the regulation (kind reference/liability, condition: use of subcontractors), each quoting only its own sentence; keep the art. 5, § 6 sticker cross-reference with (b)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed354665db872aa68bd3505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a301c20102e6ea7068ee8858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e8a9f7f49eb07549b268321bb58c108696c2eeeb151f1c6126015edb28449ebf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that regularly need temporary parking places in Ghent are the target group of the regulation (art. 1, art. 3, § 1).",
+        "blind": true
+      },
+      "notes": "Archived 2018 parking annual-authorisation regulation PDF read in full (arts. 1-9); quotation verbatim; the art. 3, § 2 scope exclusions (Groep Gent; utility and infrastructure works) are not mentioned but do not affect a construction or removal company holder."
+    },
+    {
+      "propositionId": "lk-1fa09e80-8fa8-4619-801d-4812c6606b43",
+      "inputSha256": "552af8e95c3bf8d6ba643352e1b8c84e59641f38a66df8ede1ef7751aca60e86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0d7ccd56f66e0517b189624",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f51b6c262851184bc1201a51",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "552af8e95c3bf8d6ba643352e1b8c84e59641f38a66df8ede1ef7751aca60e86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors occupying the Ghent public road for works must end the occupation by the permit expiry date.",
+        "blind": true
+      },
+      "notes": "Archived Ghent works-execution police regulation PDF read in full (arts. 1-13); quotation verbatim (art. 11, § 2, third sentence); the mayor's exception of the second sentence refers only to the start limit; § 5 extension referenced; art. 13 port-area exclusion stated."
+    },
+    {
+      "propositionId": "lk-29f42de1-05ae-4e1f-86df-3cb7d61b2812",
+      "inputSha256": "d8e596ebc0de3010e40ee81442d03a3c977471006386d17ad2ab57167bc26050",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0d7ccd56f66e0517b189624",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f51b6c262851184bc1201a51",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d8e596ebc0de3010e40ee81442d03a3c977471006386d17ad2ab57167bc26050",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors occupying the Ghent public road for works are bound by the start limit.",
+        "blind": true
+      },
+      "notes": "Archived Ghent works-execution police regulation PDF read in full (arts. 1-13); quotations verbatim (art. 11, § 2, first and second sentences); prohibition with its own exception forms one rule; art. 13 port-area exclusion stated; art. 12 sanction not needed for this record."
+    },
+    {
+      "propositionId": "lk-a322feac-95d1-4081-8cbe-ca0721aef401",
+      "inputSha256": "d3f81dcff23e661e0e42903e47d218166507f3af271dc149842845d819b4d375",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a301c20102e6ea7068ee8858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bfbfff4557861f8d6d586f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8a02fb793e424093205045d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48d13cf751c2d0f982799bad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d3f81dcff23e661e0e42903e47d218166507f3af271dc149842845d819b4d375",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The regulation is aimed at companies delivering goods or services for building works in Ghent (art. 1, art. 3, § 1).",
+        "blind": true
+      },
+      "notes": "Archived 2018 parking annual-authorisation regulation PDF read in full (arts. 1-9); quotations e1-e4 verbatim (art. 5, § 2 and art. 2 definition); cumulative criteria, per-job application and the regular-permit route correctly stated; the final sentence mainly refers back to the existing prior-permit duty of the police regulation, so keeping it as a condition is acceptable; art. 3, § 1 overlap is referenced, not duplicated; no amendment or repeal in the archived copy (NINF art. 68 repeals only the 2003 utility-works regulation)."
+    },
+    {
+      "propositionId": "lk-b69d6621-c605-459e-8fb6-39a1dccbd3d2",
+      "inputSha256": "685b29b404013dcc81d5c358701933eed549fc52c18c60ebfc5f9a063e65c725",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ed354665db872aa68bd3505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a301c20102e6ea7068ee8858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "685b29b404013dcc81d5c358701933eed549fc52c18c60ebfc5f9a063e65c725",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company using the Ghent parking annual authorisation must be able to show it and the notification proof on site.",
+        "blind": true
+      },
+      "notes": "Archived 2018 parking annual-authorisation regulation PDF read in full (arts. 1-9); quotation verbatim (art. 5, § 1, second paragraph); passive addressee stated correctly; one rule; the NINF art. 66, § 1 record lk-148fdf4b-7510-4720-b31f-e4df6862da01 has similar wording but is a different instrument and scope (utility works), so not a duplicate."
+    },
+    {
+      "propositionId": "lk-cd77f9d6-e34c-4804-a65d-743b6b35bbb3",
+      "inputSha256": "ce52ee9e28a0d5abeed65194a6a9b66620d5dcdd2baa37dad05659e47d853224",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ce52ee9e28a0d5abeed65194a6a9b66620d5dcdd2baa37dad05659e47d853224",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The permit holder bearing intervention costs is typically the contractor that holds the Ghent occupation permit.",
+        "blind": true
+      },
+      "notes": "Archived Ghent general conditions PDF read in full (sections 1-3); quotation matches 2.4, first indent, third sentence; 2.7 ex officio costs correctly kept separate; no amount or procedure stated, as the text gives none; no other ACTIVE record states this sentence."
+    },
+    {
+      "propositionId": "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+      "inputSha256": "a60daa9d4e64d09af685d538e74f56c29733293620960abb6505586e2cb4613b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bffe24dce684bc21b33769d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78d7b7494c6d3380331c8693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-187f29a3b8ad3a108e64514a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60272f386187ece97cbba5d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5a9580fdd441b95fc96f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af6eb5cdb8ee82af408bb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa5c6e125742df4b1a68103a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6b3de1aea68a81ae666bc24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8add31f4fbbfb38d57eba10e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a60daa9d4e64d09af685d538e74f56c29733293620960abb6505586e2cb4613b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company as bouwheer or contractor on a Ghent social housing project may fall under exemption (c) for 2026 assessment.",
+        "blind": true
+      },
+      "notes": "Archived 2026 tax regulation PDF read in full (arts. 1-8), the 2027-2031 regulation art. 1, 6 and 9 and the Codex Wonen art. 1.3, 70° (version 1544698 from 2026-09-08, the only version archived). All quotations verbatim; the 2026-only validity, the UNKNOWN on the Codex sense of social housing project and on the pro rata sentence are stated with appropriate limits. The three exemptions share one provision and one three-year limit, acceptable as one enumerated exemption rule. lk-ac067d93-17df-40b3-b00c-cb7f83a47ab8 states the different 2027-2031 art. 6, not a duplicate.",
+      "unreadSources": [
+        "Decree on the material organisation and functioning of recognised worship (not archived; only relevant to exemption b).",
+        "Vlaamse Codex Wonen art. 1.3 versions in force before 8 September 2026 (not archived)."
+      ]
+    },
+    {
+      "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+      "inputSha256": "c2f3d72e2b34f78565b20400762e7e6bd54deb23a0f9b359eabca8661fd7f78e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6e5be734238273df198db7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022a43be5b3b959dfcef0457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c09f0add4ebabaaf3d0438d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aade5b0955b018c8a23af991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-200fc8e16e24fda813b5f2de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15128e1911ae8518f0c7f65f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c2f3d72e2b34f78565b20400762e7e6bd54deb23a0f9b359eabca8661fd7f78e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site dewatering by construction companies onto a public sewage treatment plant can require a chapter 3 sanitation contract.",
+        "blind": true
+      },
+      "notes": "Archived Codex consolidation of the decree of 21 February 2014 read: table of contents (chapters 1-8), arts. 1, 2, 5-14, 18, 19, 35. Quotations verbatim; chapter 3 scope and chapter 4 exclusion correct; no future versions shown; art. 7, 5° termination-fee context and art. 35 transitional rule correctly limited; legalValidity start equals the decree start.",
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 21 February 2014 (only the Codex consolidation is archived)."
+      ]
+    },
+    {
+      "propositionId": "lk-e70f8c51-92f3-4755-88a1-2699ab3b27af",
+      "inputSha256": "920bb4413f9b3b5a5cdeda1c6923a643b5da522d0eae3e2f9fb94f8a7d20bd71",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12efa0a57e1be1d0aa94dcab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4e58a1ec9e4c885bd802b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d5f8b683a96fb93e7be36d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "920bb4413f9b3b5a5cdeda1c6923a643b5da522d0eae3e2f9fb94f8a7d20bd71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Soil remediation works on construction sites are executed under conformity-declared remediation projects to which art. 64 applies.",
+        "blind": true
+      },
+      "notes": "Archived Codex JSON of the Soil Decree read for arts. 62-66 (art. 64 version 1083043 from 2008-06-01, no end date) and the archived Codex version valid on 1 January 2027 (flemish-soil-decree-2006-codex-2027-01-01), which shows art. 64 unchanged. Quotations verbatim; discretionary OVAM power, unnamed addressee (UNKNOWN), conditions and OVAM-set term correctly stated; art. 65 appeal kept separate. lk-42f60bb4-2a9f-426b-a63b-c32ffcde7c90 states a different VLAREBO rule, not a duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.4,
+      "detail": "run by the remote factory executor at 402baf6cb1618b4cbc48c44c93df2c6158e8b4ce"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.4,
+      "detail": "run by the remote factory executor at 402baf6cb1618b4cbc48c44c93df2c6158e8b4ce"
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW of 10 changed or successor records against the archived binding texts at the prepared base commit; no other review results read."
+}

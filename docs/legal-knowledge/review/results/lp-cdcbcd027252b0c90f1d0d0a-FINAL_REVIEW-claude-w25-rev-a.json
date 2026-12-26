@@ -1,0 +1,1346 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cdcbcd027252b0c90f1d0d0a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "6d63c3eccc6d30149038df8392942eb2afeee7da",
+  "startedAt": "2026-12-24T20:59:37Z",
+  "completedAt": "2026-12-24T21:05:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    },
+    {
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-2106ad91-8f4f-4b6e-8dc9-3c9d27f41c09",
+    "lk-22ddbc40-4f2d-419d-809f-a4e0c8085988",
+    "lk-25d75bdd-73b2-418a-8874-401c155b92a2",
+    "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+    "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+    "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd",
+    "lk-8b36219b-0696-46f0-9767-ee3e9c66b17b",
+    "lk-a9f72c59-4474-41b8-b682-dc5b8f922080",
+    "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+    "lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659",
+    "lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad",
+    "lk-fad4db37-a539-403d-b13a-65f742923bd3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2106ad91-8f4f-4b6e-8dc9-3c9d27f41c09",
+      "inputSha256": "394d1665ce134e542bed63f2dc86ce551623f5ca63293562ae354ab82cf6097e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 55, second paragraph, of the 2020 decree requires category 4 works that leave users on the pavement or cycle path but give them a corridor of less than 1.00 m to be signalled under chapter X; this rule then applies to them as well. The record does not mention that extension. Art. 61 (daytime category 5 works off the carriageway at 50 km/h or less) also applies chapter X and is not mentioned here either.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that art. 55, second paragraph, applies chapter X (this article) to chapter XI works where the corridor is under 1.00 m wide. Also point to art. 61 (daytime category 5 works at 50 km/h or less, recorded in lk-6cac5643-9e2c-45fd-a070-022b27ad31f1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0369eace5c5d6223d7b7cccd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be8dd1174233b80ad0bd0a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0872781f185ddbad4e2107b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a812a70fd0faa8079d4e9214",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 55, second paragraph: chapter XI works without a 1.00 m corridor are signalled under chapter X"
+        },
+        {
+          "passageId": "p-2cb2801a44ab8afd1a4b68f3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 61 applies chapters X and XII to daytime category 5 works at 50 km/h or less, without lighting"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French (authentic) text: not archived; only the Dutch Justel consolidation (updated to 18 November 2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree: not archived; only the Justel amendment notes were read",
+        "Annex drawings of the 2020 decree (Belgian Official Gazette 11 February 2021): not in the archived copy",
+        "Amendments to the 2020 decree after 18 November 2024: no later consolidation archived"
+      ],
+      "attestation": {
+        "propositionSha256": "394d1665ce134e542bed63f2dc86ce551623f5ca63293562ae354ab82cf6097e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in the Walloon Region has to signal the worksite itself under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Art. 51 checked against the Dutch consolidated text, the chapter X heading, art. 18, 4° and art. 10, § 2, of the 2007 decree; A31 with distance plate at 50 m is correct. No other ACTIVE record states the same rule; the split originals are in state SPLIT."
+    },
+    {
+      "propositionId": "lk-22ddbc40-4f2d-419d-809f-a4e0c8085988",
+      "inputSha256": "454b275092b5764993d892564d3421a6a88ab2867aecff3562a021b3380dda29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.6.1.1.1, § 2, excludes short-term storage linked with transport by road, rail, inland or sea waterways or air (including loading, unloading and transfer in ports, quays or rail yards) from the rules, except stores in ports, along quays or in rail yards that are meant for regular short-term storage. The scope condition quotes § 1 only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 2 transport exclusion and its counter-exception to the scope condition or the exceptions, citing p-deeabd71f8da32adc8be24fc.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead"
+      ],
+      "attestation": {
+        "propositionSha256": "454b275092b5764993d892564d3421a6a88ab2867aecff3562a021b3380dda29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates or builds a store of flammable liquids classified under rubric 6.4 in the Flemish Region is covered; whether a given site store is classified is a separate question.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.3.6, § 4, checked: 4/4 slopes, at least 50 cm at the top, grass, retaining walls of at most 1 m. The transitional rules of arts. 5.6.1.3.17 and 5.6.1.3.18 match the text. The 13 December 2026 Codex consolidation still shows art. 5.6.1.3.6 as '01/06/2015 - ...' with the same wording. The 2024 fuels-storage amending decree does not amend arts. 5.6.1.3.6, 5.6.1.3.17 or 5.6.1.3.18. No other ACTIVE record states this paragraph."
+    },
+    {
+      "propositionId": "lk-25d75bdd-73b2-418a-8874-401c155b92a2",
+      "inputSha256": "6183697afd3a291da82d5f32203d1a03af1110b7a7fccc3a6d6fca95da3dc9d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 55, second paragraph, of the 2020 decree requires category 4 works that leave users on the pavement or cycle path but give them a corridor of less than 1.00 m to be signalled under chapter X; this rule then applies to them as well. The record does not mention that extension.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that art. 55, second paragraph, applies chapter X (this article) to chapter XI works where the corridor is under 1.00 m wide.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be8dd1174233b80ad0bd0a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0872781f185ddbad4e2107b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea844d37269a374b97995ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a812a70fd0faa8079d4e9214",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 55, second paragraph: chapter XI works without a 1.00 m corridor are signalled under chapter X"
+        },
+        {
+          "passageId": "p-2cb2801a44ab8afd1a4b68f3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 61 applies chapters X and XII to daytime category 5 works at 50 km/h or less, without lighting"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French (authentic) text: not archived; only the Dutch Justel consolidation (updated to 18 November 2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree: not archived; only the Justel amendment notes were read",
+        "Annex drawings of the 2020 decree (Belgian Official Gazette 11 February 2021): not in the archived copy",
+        "Amendments to the 2020 decree after 18 November 2024: no later consolidation archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6183697afd3a291da82d5f32203d1a03af1110b7a7fccc3a6d6fca95da3dc9d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in the Walloon Region has to signal the worksite itself under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Art. 52 checked: annex 4 device over the full width with at least one lamp; art. 61 pointer present. No other ACTIVE record states the same rule; the split originals are in state SPLIT."
+    },
+    {
+      "propositionId": "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+      "inputSha256": "e34c658d3334e09346fb76ab69234c4f6d04dfed7d821c36f46e8f24633f930f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.6.1.1.1, § 2, excludes short-term storage linked with transport by road, rail, inland or sea waterways or air (including loading, unloading and transfer in ports, quays or rail yards) from the rules, except stores in ports, along quays or in rail yards that are meant for regular short-term storage. The scope condition quotes § 1 only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 2 transport exclusion and its counter-exception to the scope condition or the exceptions, citing p-deeabd71f8da32adc8be24fc.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead"
+      ],
+      "attestation": {
+        "propositionSha256": "e34c658d3334e09346fb76ab69234c4f6d04dfed7d821c36f46e8f24633f930f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates or builds a store of flammable liquids classified under rubric 6.4 in the Flemish Region is covered; whether a given site store is classified is a separate question.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.3.6, § 3, both sentences, checked. The transitional rules of arts. 5.6.1.3.17 and 5.6.1.3.18 match the text. The 13 December 2026 Codex consolidation still shows art. 5.6.1.3.6 as '01/06/2015 - ...' with the same wording. The 2024 fuels-storage amending decree does not amend arts. 5.6.1.3.6, 5.6.1.3.17 or 5.6.1.3.18. No other ACTIVE record states this paragraph."
+    },
+    {
+      "propositionId": "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+      "inputSha256": "50d7e3ee2c3d7579b0e53eca0ba7058ae8dd3d0f09f60ad46d645a9119bcb20f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e14"],
+          "explanation": "Art. 68, § 1, first and third sentences, require stripes on 'het voertuig gebruikt bij de werken'. Art. 64, 1° (inserted by the decree of 6 June 2024, in force 28 November 2024, the same wording date the record uses) defines 'voertuig' for the whole chapter XVIII as the signalling, advance-signalling or works vehicle, and keeps 'werkvoertuig' (4°) as a separate term. The title, action and quantities limit the stripes, and the striped board, to 'the works vehicle'. That narrows the duty: on the current wording a signalling vehicle used at the works also has to carry the stripes.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the vehicle used for the works, in the sense of art. 64, 1° (signalling, advance-signalling or works vehicle), carries the stripes or the striped board, and cite art. 64, 1° (p-daccf0cb7e2657db9916762f). If you keep a narrower reading, record it as unresolved until the French text has been compared.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-948ba31ead883ce38531bb42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825b96195398292e33b87c4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061b8a5dd8cc7c107e90a36c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daccf0cb7e2657db9916762f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 64, 1°: in chapter XVIII \"voertuig\" means the signalling, advance-signalling or works vehicle"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French (authentic) text: not archived; only the Dutch Justel consolidation (updated to 18 November 2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree: not archived; only the Justel amendment notes were read",
+        "Annex drawings of the 2020 decree (Belgian Official Gazette 11 February 2021): not in the archived copy",
+        "Amendments to the 2020 decree after 18 November 2024: no later consolidation archived"
+      ],
+      "attestation": {
+        "propositionSha256": "50d7e3ee2c3d7579b0e53eca0ba7058ae8dd3d0f09f60ad46d645a9119bcb20f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in the Walloon Region has to signal the worksite itself under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Rest of § 1 (RA1, striped board, A31 0.70 m and 1.50 m, type III or IV device, D1 and annex 4 alternatives at 50 km/h or less, LED screen) matches the text; the § 2 scope slip is properly left open."
+    },
+    {
+      "propositionId": "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd",
+      "inputSha256": "f6b932261e77eaed195725e1e48dd99d4d0ac7db9d0b103d27ac25c5478b9db6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f0564062b04625a8c7e15c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64908e6d6c793104815fdcca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28a2799318ac3073d4b6a988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd": "202dbc74e5b9aaac63cc01a34a2bf031ce156ebb17ae8d387edeab4ff49bc829",
+        "lk-ad1b4ac6-c5e6-4481-94ce-0dfa0057dc64": "7bc0b9a222a05f2dbd8612447ca9e9d7510701f58ac96a4c127c33c7bf520634",
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French (authentic) text: not archived; only the Dutch Justel consolidation (updated to 18 November 2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree: not archived; only the Justel amendment notes were read",
+        "Annex drawings of the 2020 decree (Belgian Official Gazette 11 February 2021): not in the archived copy",
+        "Amendments to the 2020 decree after 18 November 2024: no later consolidation archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f6b932261e77eaed195725e1e48dd99d4d0ac7db9d0b103d27ac25c5478b9db6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in the Walloon Region has to signal the worksite itself under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Art. 27, §§ 1-3, checked item by item against the 28 November 2024 wording; art. 31 variant (350 m, 700 m) and the art. 58 pointer verified; the ambiguities stated as limitations are genuine. No other ACTIVE record states the same rule; the split originals are in state SPLIT."
+    },
+    {
+      "propositionId": "lk-8b36219b-0696-46f0-9767-ee3e9c66b17b",
+      "inputSha256": "c6b33485d06e45fd2d834f53d1f18ee6881f08a5b9fbaa10179510b4173e6375",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b03eb1351327424a04d44b0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ef99be37047537ec613503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8da5281d96a95417861c90b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de18d24c3ebfed499b75aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9b94ad34ddb4c3a52767d5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0369eace5c5d6223d7b7cccd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad": "0b3fce57c7c4109213358d2b836d1bb2c7e174b5192b59cd3e4f9a395ddb2097",
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French (authentic) text: not archived; only the Dutch Justel consolidation (updated to 18 November 2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree: not archived; only the Justel amendment notes were read",
+        "Annex drawings of the 2020 decree (Belgian Official Gazette 11 February 2021): not in the archived copy",
+        "Amendments to the 2020 decree after 18 November 2024: no later consolidation archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c6b33485d06e45fd2d834f53d1f18ee6881f08a5b9fbaa10179510b4173e6375",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in the Walloon Region has to signal the worksite itself under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Art. 45, third to fifth paragraphs, and art. 49 checked; the widths (1.50 m, 2 m, 1 m) and the two delineations are correct, and the open 'in dit geval' scope is properly kept. No other ACTIVE record states the same rule; the split originals are in state SPLIT."
+    },
+    {
+      "propositionId": "lk-a9f72c59-4474-41b8-b682-dc5b8f922080",
+      "inputSha256": "3100036a97b950ea8c347d285be132140fff8fc32011fdef12f4f70450973753",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.6.1.1.1, § 2, excludes short-term storage linked with transport by road, rail, inland or sea waterways or air (including loading, unloading and transfer in ports, quays or rail yards) from the rules, except stores in ports, along quays or in rail yards that are meant for regular short-term storage. The scope condition quotes § 1 only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 2 transport exclusion and its counter-exception to the scope condition or the exceptions, citing p-deeabd71f8da32adc8be24fc.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4b858bd3d792b75befebdbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e61a5bce0b1ccc30e76113a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead"
+      ],
+      "attestation": {
+        "propositionSha256": "3100036a97b950ea8c347d285be132140fff8fc32011fdef12f4f70450973753",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates or builds a store of flammable liquids classified under rubric 6.4 in the Flemish Region is covered; whether a given site store is classified is a separate question.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.3.6, § 6, checked: width above 30 m, half the width plus 15 m. The transitional rules of arts. 5.6.1.3.17 and 5.6.1.3.18 match the text. The 13 December 2026 Codex consolidation still shows art. 5.6.1.3.6 as '01/06/2015 - ...' with the same wording. The 2024 fuels-storage amending decree does not amend arts. 5.6.1.3.6, 5.6.1.3.17 or 5.6.1.3.18. No other ACTIVE record states this paragraph."
+    },
+    {
+      "propositionId": "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+      "inputSha256": "6451a9e39e7034c716c0eeadeef4dccb3437b51de0917fe90bd42556982f8986",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.6.1.1.1, § 2, excludes short-term storage linked with transport by road, rail, inland or sea waterways or air (including loading, unloading and transfer in ports, quays or rail yards) from the rules, except stores in ports, along quays or in rail yards that are meant for regular short-term storage. The scope condition quotes § 1 only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 2 transport exclusion and its counter-exception to the scope condition or the exceptions, citing p-deeabd71f8da32adc8be24fc.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b858bd3d792b75befebdbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f687385a66d5083f9ebc7eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead"
+      ],
+      "attestation": {
+        "propositionSha256": "6451a9e39e7034c716c0eeadeef4dccb3437b51de0917fe90bd42556982f8986",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates or builds a store of flammable liquids classified under rubric 6.4 in the Flemish Region is covered; whether a given site store is classified is a separate question.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.3.6, § 5, checked. The transitional rules of arts. 5.6.1.3.17 and 5.6.1.3.18 match the text. The 13 December 2026 Codex consolidation still shows art. 5.6.1.3.6 as '01/06/2015 - ...' with the same wording. The 2024 fuels-storage amending decree does not amend arts. 5.6.1.3.6, 5.6.1.3.17 or 5.6.1.3.18. No other ACTIVE record states this paragraph."
+    },
+    {
+      "propositionId": "lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659",
+      "inputSha256": "8966decc946a3ef7a0f7a489c37aa3abd5fa5ab855c70ce8df56a54455337ab6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 55, second paragraph, of the 2020 decree requires category 4 works that leave users on the pavement or cycle path but give them a corridor of less than 1.00 m to be signalled under chapter X; this rule then applies to them as well. The record does not mention that extension.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that art. 55, second paragraph, applies chapter X (this article) to chapter XI works where the corridor is under 1.00 m wide.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0872781f185ddbad4e2107b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ea844d37269a374b97995ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27fe2d53e57eb810eafce51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a812a70fd0faa8079d4e9214",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 55, second paragraph: chapter XI works without a 1.00 m corridor are signalled under chapter X"
+        },
+        {
+          "passageId": "p-2cb2801a44ab8afd1a4b68f3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 61 applies chapters X and XII to daytime category 5 works at 50 km/h or less, without lighting"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French (authentic) text: not archived; only the Dutch Justel consolidation (updated to 18 November 2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree: not archived; only the Justel amendment notes were read",
+        "Annex drawings of the 2020 decree (Belgian Official Gazette 11 February 2021): not in the archived copy",
+        "Amendments to the 2020 decree after 18 November 2024: no later consolidation archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8966decc946a3ef7a0f7a489c37aa3abd5fa5ab855c70ce8df56a54455337ab6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in the Walloon Region has to signal the worksite itself under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Art. 53, all six paragraphs, checked; the type II separation, 0.20 m level-difference rules, cones at most 5 m apart and lighting are all stated. No other ACTIVE record states the same rule; the split originals are in state SPLIT."
+    },
+    {
+      "propositionId": "lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad",
+      "inputSha256": "0b3fce57c7c4109213358d2b836d1bb2c7e174b5192b59cd3e4f9a395ddb2097",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b03eb1351327424a04d44b0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ef99be37047537ec613503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8da5281d96a95417861c90b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de18d24c3ebfed499b75aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9b94ad34ddb4c3a52767d5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0369eace5c5d6223d7b7cccd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French (authentic) text: not archived; only the Dutch Justel consolidation (updated to 18 November 2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree: not archived; only the Justel amendment notes were read",
+        "Annex drawings of the 2020 decree (Belgian Official Gazette 11 February 2021): not in the archived copy",
+        "Amendments to the 2020 decree after 18 November 2024: no later consolidation archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0b3fce57c7c4109213358d2b836d1bb2c7e174b5192b59cd3e4f9a395ddb2097",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in the Walloon Region has to signal the worksite itself under art. 10, § 2, of the decree of 19 December 2007.",
+        "blind": true
+      },
+      "notes": "Art. 45, first and second paragraphs, and art. 49 checked: type IIc devices at most 5 m apart; art. 60 pointer present. No other ACTIVE record states the same rule; the split originals are in state SPLIT."
+    },
+    {
+      "propositionId": "lk-fad4db37-a539-403d-b13a-65f742923bd3",
+      "inputSha256": "468809a29f7b1ecf93fa4bb9c273f23916ad39eaa175ba05a702ded90bc33f2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.6.1.1.1, § 2, excludes short-term storage linked with transport by road, rail, inland or sea waterways or air (including loading, unloading and transfer in ports, quays or rail yards) from the rules, except stores in ports, along quays or in rail yards that are meant for regular short-term storage. The scope condition quotes § 1 only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 2 transport exclusion and its counter-exception to the scope condition or the exceptions, citing p-deeabd71f8da32adc8be24fc.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c010b21e46f8964f1d336461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bb781225c6837ce1709d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751baa7d49015bbe83d08cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f953bc9c6a25f629f47bff2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b329b7f66f0dbfae1c07d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead"
+      ],
+      "attestation": {
+        "propositionSha256": "468809a29f7b1ecf93fa4bb9c273f23916ad39eaa175ba05a702ded90bc33f2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates or builds a store of flammable liquids classified under rubric 6.4 in the Flemish Region is covered; whether a given site store is classified is a separate question.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.3.6, § 2, checked: support block or surface, stability study from 50,000 l by the § 1 expert; art. 3.2.3.3 correctly not applied to § 2. The transitional rules of arts. 5.6.1.3.17 and 5.6.1.3.18 match the text. The 13 December 2026 Codex consolidation still shows art. 5.6.1.3.6 as '01/06/2015 - ...' with the same wording. The 2024 fuels-storage amending decree does not amend arts. 5.6.1.3.6, 5.6.1.3.17 or 5.6.1.3.18. No other ACTIVE record states this paragraph."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 6d63c3eccc6d30149038df8392942eb2afeee7da",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 6d63c3eccc6d30149038df8392942eb2afeee7da",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "notes": "Blind final review of changed revisions. The member digests and the dependency digests were recomputed with scripts/legal-review.py proposition_digest at the base commit and match the prepared response. The CONTEXT_INCOMPLETE state was resolved by reading the full archived articles locally."
+}

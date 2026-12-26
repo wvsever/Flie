@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5b2ac537-dbe0-4192-a802-db0b21fcd8be",
   "kind": "deadline",
   "title": "VLAREM II arts. 5.6.1.2.8 §§ 1-2 and 5.17.4.2.8 §§ 1-2 (underground tanks for flammable and dangerous liquids, versions from 1 January 2025): the installation undergoes a limited inspection at least every year inside water-catchment areas and protection zones and every two years elsewhere, and, except for reinforced thermosetting plastic tanks, a general inspection at least every ten years inside those zones and every fifteen years elsewhere; for tanks built from 1 January 2025 also at least every 50% of the calculated or expected service life under annex 5.17.2, whichever is shortest",
@@ -180,6 +180,7 @@
     "Not settled by the text: the second subparagraph of § 2 applies 'in derogation from the first subparagraph' to 'all tanks' built from 1 January 2025 and does not repeat the exclusion of reinforced thermosetting plastic tanks, so whether plastic tanks built from that date need a general inspection is open and needs a human reading. In art. 5.17.4.2.8 the 'shortest period' wording of art. 5.6.1.2.8 is missing; reading the three periods there as cumulative minimum frequencies gives the same result, but that is an interpretation.",
     "Paragraph 4 of both articles (inspections by an environmental expert, a competent expert or, for heating storage, a recognised fuel-oil technician; corrosion checks with a soil-corrosion expert; p-3b4c56c273ebedf1806dface, p-d015b3353cb10402ca09004f) was read as context and not quoted. Paragraph 3 (deviation and end of service life) is a separate proposition.",
     "For Flie: an asset record could hold the last inspection date and the zone status entered by the office and show when the next inspection falls; it must not determine the zone or certify the tank.",
+    "LR5 improvement 2026-12-24: split into lk-f27039f0-5b21-4326-aae1-00713850c28e (§ 1, limited inspection) and lk-aca556d1-07ca-47a9-8593-559e4cec323b (§ 2, general inspection) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-0578d454f81f696a39e38664) found the record compound; both successors name the § 3 departure outside water-catchment areas and protection zones. The original text is kept for history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -190,14 +191,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "5e53a6bce82af96907e7acd519345202a6e8003644c82d38a2261cbb4ba8e55f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's timing notes that art. 5.17.4.2.8 lacks the word 'kortste' and its limitation leaves open whether plastic tanks built from 2025 need a general inspection; both match the quotes."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two independently amendable periodic duties of VLAREM II arts. 5.6.1.2.8 and 5.17.4.2.8: the limited inspection of § 1 and the general inspection of § 2, with different intervals, contents and exceptions; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-0578d454f81f696a39e38664) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-f27039f0-5b21-4326-aae1-00713850c28e",
+      "lk-aca556d1-07ca-47a9-8593-559e4cec323b"
+    ]
   }
 }

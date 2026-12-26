@@ -1,0 +1,927 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-154f076d2b12ff2a4254f6a7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "6d63c3eccc6d30149038df8392942eb2afeee7da",
+  "startedAt": "2026-12-24T20:59:36Z",
+  "completedAt": "2026-12-24T21:05:29Z",
+  "assigned": [
+    "lk-3318ae87-402d-45a8-85e4-53fcb32784c7",
+    "lk-3c3483c4-5e90-427f-a9fa-965e8ccb8a75",
+    "lk-7016b71a-2f4a-42a2-af92-000000000118",
+    "lk-7016b71a-2f4a-42a2-af92-000000000120",
+    "lk-7016b71a-2f4a-42a2-af92-000000000121",
+    "lk-70250e2e-d116-41ba-9937-d0474ad0a981",
+    "lk-77eb0ecc-f4ea-45dd-a5d6-a6005853236b",
+    "lk-c4efcc90-a5b4-4629-b5aa-31cb8244a5cb",
+    "lk-c5fda31b-2719-4cd2-a402-5d1e183d9747",
+    "lk-dafb1fd5-7eda-4f91-abaa-4e54a2069538",
+    "lk-ef73a81a-4fe0-4177-b90f-fc4c29c10871"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3318ae87-402d-45a8-85e4-53fcb32784c7",
+      "inputSha256": "00b9b3b4a6fb5f90d3f978bae4aa9288e1d2da73b81ddc253b10fcdfa280c2e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b5add49cf7bc46a71e797bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea5c47c8dd002e6772deb4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-696b5e99c71a70edc6f60d37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French text (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (not archived; only the Justel amendment notes were read)",
+        "Walloon decree of 17 July 2025 repealing the 1975 Road Code from 1 June 2027 for the Region (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "00b9b3b4a6fb5f90d3f978bae4aa9288e1d2da73b81ddc253b10fcdfa280c2e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds whoever carries out works on, or places containers or obstacles on, the public road in the Walloon Region, which includes a Belgian construction company working there (2007 decree, art. 10).",
+        "blind": true
+      },
+      "notes": "Art. 5, § 1 checked in the archived Dutch consolidation; definition correct and atomic (the § 2 permission is a separate record). Actor from 2007 decree art. 10, § 2; in force 1 March 2021 (art. 73). No active duplicate found. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-3c3483c4-5e90-427f-a9fa-965e8ccb8a75",
+      "inputSha256": "c22431317a5f13243aa15a2ebe10335d4250e62eb272d146798fd299f23edc13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The record takes its 7-calendar-day term from the Ghent supplementary provision of art. 26, which is stated in lk-9c5129b6-66ae-407b-b992-a2c3e7bfaf15 and cited by ID in the conditions and limitations, but no DEPENDS_ON relationship binds that record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add a DEPENDS_ON relationship to lk-9c5129b6-66ae-407b-b992-a2c3e7bfaf15 (Ghent supplementary provision, 7-day residents letter) with evidence e8 and e9."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2d1093284d0b9608052853a5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later version of the Ghent NINF regulation after the archived 2021 PDF, and the college decision setting the commencement of chapter III (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c22431317a5f13243aa15a2ebe10335d4250e62eb272d146798fd299f23edc13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the utility company or client (opdrachtgever) of category 1, 2 and specific works on Ghent public domain; a construction company is bound when it is the client, and its works orders carry the term.",
+        "blind": true
+      },
+      "notes": "Art. 26, 26.2 and 26.4 read on PDF pages 26-28 and art. 69 on page 52: 48-hour written information, its content list, the art. 26.2 sentence applying the supplementary-provision terms (7 calendar days where mobility or accessibility is affected) with the permit or agreement proviso, and the refusal, postponement and stop powers are accurately stated. Other art. 26 duties are in separate active records; no true duplicate. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000118",
+      "inputSha256": "887260bb8ad185973f1ce334d6f95952f2e327144f7c7472cf7c8d4180727e17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d6f426300e5d99da503f20f1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b269763a12d276b4dec9e91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (establishments begun after 31 May 2015; not read)",
+        "VLAREM I annex 1 classification list as in force on 31 May 2015, whose remarks and exceptions annex I footnote (4) applies (not archived)",
+        "Flemish Government designation lists of temporary and mobile or transportable establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "887260bb8ad185973f1ce334d6f95952f2e327144f7c7472cf7c8d4180727e17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the operator or transferor of land with such a pre-1 June 2015 risk establishment in the Flemish Region, which can include a construction company operating or transferring such a site; relevance to ordinary site work is limited.",
+        "blind": true
+      },
+      "notes": "Rubric 3.6.4 of annex I item version 1540291 (current, no end date) read: 500 tot 100.000 IE O, 100.000 IE of meer A, no lower sub-rubrics. Art. 21 (version 1494946, current; its first paragraph 3° PFAS fire-fighting exercises is not relevant to this rubric), art. 62 (old version 1310286 ended 5 December 2026, future version 1553778 from 6 December 2026, same schedule), Soil Decree art. 31 (version 1329949 and future version 1429116, also the Codex text valid on 1 January 2027: same §§ 1-4) and DABM art. 5.1.1, 10° and 11° (version from 3 November 2026; the decree of 10 July 2026 changes only 13°) checked. The art. 31 timing and owner exemption are consequences attached to the classification and are labelled as such; not a separate-rule defect. No active duplicate of this rubric found. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000120",
+      "inputSha256": "a87017f937064687841dfc0c611a114d4ec1b3e8f3247edcf58a3e2a5cca9b7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1174c405435ddec8c976fdad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d6f426300e5d99da503f20f1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b269763a12d276b4dec9e91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (establishments begun after 31 May 2015; not read)",
+        "VLAREM I annex 1 classification list as in force on 31 May 2015, whose remarks and exceptions annex I footnote (4) applies (not archived)",
+        "Flemish Government designation lists of temporary and mobile or transportable establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a87017f937064687841dfc0c611a114d4ec1b3e8f3247edcf58a3e2a5cca9b7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the operator or transferor of land with such a pre-1 June 2015 risk establishment in the Flemish Region, which can include a construction company operating or transferring such a site; relevance to ordinary site work is limited.",
+        "blind": true
+      },
+      "notes": "Rubric 6.1 of annex I item version 1540296 (current) read: O and A bands by installed motive power and industrial or other area correctly stated, tot en met inclusive. Art. 21 (version 1494946, current; its first paragraph 3° PFAS fire-fighting exercises is not relevant to this rubric), art. 62 (old version 1310286 ended 5 December 2026, future version 1553778 from 6 December 2026, same schedule), Soil Decree art. 31 (version 1329949 and future version 1429116, also the Codex text valid on 1 January 2027: same §§ 1-4) and DABM art. 5.1.1, 10° and 11° (version from 3 November 2026; the decree of 10 July 2026 changes only 13°) checked. The art. 31 timing and owner exemption are consequences attached to the classification and are labelled as such; not a separate-rule defect. No active duplicate of this rubric found. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000121",
+      "inputSha256": "eb108008981c8d4d6db5b11563a538dc75a39962aabecd3182dd9b7db4793331",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1174c405435ddec8c976fdad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d6f426300e5d99da503f20f1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b269763a12d276b4dec9e91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (establishments begun after 31 May 2015; not read)",
+        "VLAREM I annex 1 classification list as in force on 31 May 2015, whose remarks and exceptions annex I footnote (4) applies (not archived)",
+        "Flemish Government designation lists of temporary and mobile or transportable establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "eb108008981c8d4d6db5b11563a538dc75a39962aabecd3182dd9b7db4793331",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the operator or transferor of land with such a pre-1 June 2015 risk establishment in the Flemish Region, which can include a construction company operating or transferring such a site; relevance to ordinary site work is limited.",
+        "blind": true
+      },
+      "notes": "Rubric 6.2 of annex I item version 1540296 (current) read: storage bands by area and capacity, and the 6.3 category B overlap point, correctly stated. Art. 21 (version 1494946, current; its first paragraph 3° PFAS fire-fighting exercises is not relevant to this rubric), art. 62 (old version 1310286 ended 5 December 2026, future version 1553778 from 6 December 2026, same schedule), Soil Decree art. 31 (version 1329949 and future version 1429116, also the Codex text valid on 1 January 2027: same §§ 1-4) and DABM art. 5.1.1, 10° and 11° (version from 3 November 2026; the decree of 10 July 2026 changes only 13°) checked. The art. 31 timing and owner exemption are consequences attached to the classification and are labelled as such; not a separate-rule defect. No active duplicate of this rubric found. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-70250e2e-d116-41ba-9937-d0474ad0a981",
+      "inputSha256": "928a3aa41d3347fa3dbbd541c98a9f16b2a59d001a6f45a2516cf2b37ce452a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/1",
+          "explanation": "The DEPENDS_ON target lk-f5e44a5c-f7fa-4e50-86f3-a7e270584295 is a SPLIT historical record; its active successors are lk-8b36219b-0696-46f0-9767-ee3e9c66b17b (art. 45, third to fifth paragraphs, the corridor) and lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad (art. 45, first and second paragraphs). Art. 71, sixth paragraph, applies art. 45 as a whole, while the action names only the corridor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Point the DEPENDS_ON relationship to lk-8b36219b-0696-46f0-9767-ee3e9c66b17b (and, if art. 45 is applied as a whole, also lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad), and word the action as applying art. 45, in particular the corridor along the container."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c696257c0b650bf5f79dc836",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f5e44a5c-f7fa-4e50-86f3-a7e270584295": "bd5df238c65978091043faf24e10c72cb5356be53d065c343d8894f15f22e812"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French text (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (not archived; only the Justel amendment notes were read)",
+        "Walloon decree of 17 July 2025 repealing the 1975 Road Code from 1 June 2027 for the Region (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "928a3aa41d3347fa3dbbd541c98a9f16b2a59d001a6f45a2516cf2b37ce452a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds whoever carries out works on, or places containers or obstacles on, the public road in the Walloon Region, which includes a Belgian construction company working there (2007 decree, art. 10).",
+        "blind": true
+      },
+      "notes": "Art. 71, sixth paragraph, read in full with arts. 45 and 70; paragraph count verified (nine paragraphs; the eighth exempts parking containers from paragraphs 1 to 3 only). Actor from 2007 decree art. 10, § 1. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-77eb0ecc-f4ea-45dd-a5d6-a6005853236b",
+      "inputSha256": "850b9e1bd1fa53cf79f136190110fa21d7cd04673d026da81909bb34c8852ee9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c696257c0b650bf5f79dc836",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French text (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (not archived; only the Justel amendment notes were read)",
+        "Walloon decree of 17 July 2025 repealing the 1975 Road Code from 1 June 2027 for the Region (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "850b9e1bd1fa53cf79f136190110fa21d7cd04673d026da81909bb34c8852ee9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds whoever carries out works on, or places containers or obstacles on, the public road in the Walloon Region, which includes a Belgian construction company working there (2007 decree, art. 10).",
+        "blind": true
+      },
+      "notes": "Art. 71, ninth paragraph, read; lamp duty, visibility condition and actor (2007 decree art. 10, § 1) correct; atomic. Art. 9 (lamps generally) is a different rule in lk-e846dce8, not a duplicate. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-c4efcc90-a5b4-4629-b5aa-31cb8244a5cb",
+      "inputSha256": "b8cf24f533bf7f64fc66bad84df2583b397698f95e608ad4789955e2441c36cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2cb2801a44ab8afd1a4b68f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022497280784214a7ce887e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99009c30182b2f351087203d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-066ca7623262c3f43c8e4ce6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a91e73c25f345f8a420354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French text (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (not archived; only the Justel amendment notes were read)",
+        "Walloon decree of 17 July 2025 repealing the 1975 Road Code from 1 June 2027 for the Region (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b8cf24f533bf7f64fc66bad84df2583b397698f95e608ad4789955e2441c36cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds whoever carries out works on, or places containers or obstacles on, the public road in the Walloon Region, which includes a Belgian construction company working there (2007 decree, art. 10).",
+        "blind": true
+      },
+      "notes": "Art. 62 sits in chapter XVI (arts. 60-62) before chapter XVII (art. 63); first and second paragraphs correctly stated and the scope of the first paragraph is rightly left open; the third paragraph is the separate record lk-f5550479. Art. 18, 5°, a, read. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-c5fda31b-2719-4cd2-a402-5d1e183d9747",
+      "inputSha256": "e149891517ee3f8b8b4a57036f2d8a1ea18ebcaa21dda6e57b3208a0fea2d191",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/1",
+          "explanation": "The DEPENDS_ON target lk-33d30d1c-1af4-4f11-8643-afda8253d24f (arts. 51 to 53) is a SPLIT historical record; chapter X is now stated by the active records lk-2106ad91-8f4f-4b6e-8dc9-3c9d27f41c09 (art. 51), lk-25d75bdd-73b2-418a-8874-401c155b92a2 (art. 52), lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659 (art. 53) and lk-6ba45adc-d2ba-4d47-8bb9-443977e04b71 (art. 54).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace the DEPENDS_ON relationship to lk-33d30d1c-1af4-4f11-8643-afda8253d24f by DEPENDS_ON relationships to the active chapter X records lk-2106ad91-8f4f-4b6e-8dc9-3c9d27f41c09, lk-25d75bdd-73b2-418a-8874-401c155b92a2, lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659 and lk-6ba45adc-d2ba-4d47-8bb9-443977e04b71."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d27fe2d53e57eb810eafce51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a812a70fd0faa8079d4e9214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdb27db8cec0f6878d3eefdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247",
+        "lk-33d30d1c-1af4-4f11-8643-afda8253d24f": "9348ae0885c313aed7948b3be983cdff810571865e016022fa95b37ba5232f69"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French text (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (not archived; only the Justel amendment notes were read)",
+        "Walloon decree of 17 July 2025 repealing the 1975 Road Code from 1 June 2027 for the Region (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "e149891517ee3f8b8b4a57036f2d8a1ea18ebcaa21dda6e57b3208a0fea2d191",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds whoever carries out works on, or places containers or obstacles on, the public road in the Walloon Region, which includes a Belgian construction company working there (2007 decree, art. 10).",
+        "blind": true
+      },
+      "notes": "Art. 55 read in full (chapter XI); all elements, including the suitably lit side signalling (3°, b), the 1.00 m corridor condition, the chapter X fallback (arts. 51-54) and the 20 m boundary, are correctly stated. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-dafb1fd5-7eda-4f91-abaa-4e54a2069538",
+      "inputSha256": "be5c768237d02687ec7b1cb5100287c3dbc73589f086e1d6c8b1c04ac032e8ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-99009c30182b2f351087203d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daccf0cb7e2657db9916762f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b52cb08bcdf0820be2ab5fc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-948ba31ead883ce38531bb42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825b96195398292e33b87c4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061b8a5dd8cc7c107e90a36c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb559d5a094a2c6e4a2ae9eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French text (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (not archived; only the Justel amendment notes were read)",
+        "Walloon decree of 17 July 2025 repealing the 1975 Road Code from 1 June 2027 for the Region (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "be5c768237d02687ec7b1cb5100287c3dbc73589f086e1d6c8b1c04ac032e8ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds whoever carries out works on, or places containers or obstacles on, the public road in the Walloon Region, which includes a Belgian construction company working there (2007 decree, art. 10).",
+        "blind": true
+      },
+      "notes": "Art. 64 (2024 wording) and arts. 68-69 read: two amber lights visible over 360°, the art. 68, § 1, relief where an FLR device or LED screen is used, its absence in § 2 and the art. 69 reference are correctly stated; the duplicated Dutch scope sentence of § 2 is rightly flagged. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    },
+    {
+      "propositionId": "lk-ef73a81a-4fe0-4177-b90f-fc4c29c10871",
+      "inputSha256": "12a70d7c977d7a8a143000118731f7ad2853f130bdaa592d13b3784c90dd68df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b5add49cf7bc46a71e797bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea5c47c8dd002e6772deb4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-696b5e99c71a70edc6f60d37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87fc31bd42327643e7953d71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af6dc1d5055a69b1f4426d3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6718a86025728ed7b9420c49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692520c4551940610f8f79b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f770d9ad156f3b4409033270",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdb27db8cec0f6878d3eefdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feda4880729267aacbd013f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-066ca7623262c3f43c8e4ce6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a91e73c25f345f8a420354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6a9298e1-6304-4f2a-b2ed-74073663fd07": "107355e6d790f5fc28605251dc42d32b5c6a5444f44265884d2cf66b03658d95"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French text (not archived; only the Dutch Justel consolidation updated to 18 November 2024 was read)",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree (not archived; only the Justel amendment notes were read)",
+        "Walloon decree of 17 July 2025 repealing the 1975 Road Code from 1 June 2027 for the Region (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "12a70d7c977d7a8a143000118731f7ad2853f130bdaa592d13b3784c90dd68df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds whoever carries out works on, or places containers or obstacles on, the public road in the Walloon Region, which includes a Belgian construction company working there (2007 decree, art. 10).",
+        "blind": true
+      },
+      "notes": "Art. 5, § 2, with arts. 19, § 1, 24, 57 and 59, 3°, read; a search of the decree for left-side rules found no other limit. Permission and its limits form one rule; the night case of art. 63 is rightly left open. Digest-bearing limitations describe findings of earlier reviews on predecessor or earlier revisions; no review conclusion on this exact digest was seen."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 6d63c3eccc6d30149038df8392942eb2afeee7da",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 6d63c3eccc6d30149038df8392942eb2afeee7da",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.9
+    }
+  ],
+  "notes": "Blind final review of changed revisions. All passages are from the prepared bundle; additional reading was in the archived originals of the same bundle sources (walloon-worksite-signalling-decree-2020, walloon-road-supervision-signalling-decree-2007-12-19-fr, ghent-infrastructure-works-regulation-2021, flemish-vlarebo-2007, flemish-soil-decree-2006, flemish-dabm-decree-1995) plus flemish-soil-decree-2006-codex-2027-01-01 (art. 31) and flemish-dabm-amendment-decree-2026-07-10 for currency, cited in notes only."
+}

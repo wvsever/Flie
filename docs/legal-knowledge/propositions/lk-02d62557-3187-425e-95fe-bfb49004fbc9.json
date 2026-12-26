@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-02d62557-3187-425e-95fe-bfb49004fbc9",
   "kind": "financial",
   "title": "Antwerp LEZ regulation arts. 7.1-7.2: entering the LEZ with a non-admitted motor vehicle is sanctioned with an administrative fine or immediate collection under art. 10 of the Flemish LEZ decree; for offences from 1 January 2018 the fine is EUR 150 for the first offence, EUR 250 for a second within 12 months after the first and EUR 350 for the third and following within 12 months after the previous one (EUR 125 per offence in 2017), imposed by the fining officer appointed by the council",
@@ -45,6 +45,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§2. De administratieve geldboete wordt opgelegd door de beboetingsambtenaar, die hiertoe specifiek door de gemeenteraad wordt aangesteld."
+    },
+    {
+      "id": "e5",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "sourceSha256": "42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f",
+      "passageId": "p-556edeecefc82a40fa114d26",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De wijzigingen, zoals vastgesteld door de gemeenteraad in december 2023, treden in werking op 1 januari 2024."
     }
   ],
   "actor": {
@@ -87,16 +97,31 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-24",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md#run-opus-round5-20261224-c",
+      "propositionSha256": "53432535deef841868c402271092268c4ccc4b704a2aa9079162a6e65354295f",
+      "digestVersion": "2",
+      "sessionId": "run-opus-round5-20261224-c",
+      "reviewedAt": "2026-12-24T19:15:52Z",
+      "result": "docs/legal-knowledge/review/results/lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "53432535deef841868c402271092268c4ccc4b704a2aa9079162a6e65354295f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): arts. 7.1-7.2 of the Antwerp LEZ regulation still give the 150, 250 and 350 euro fines and the fining officer; main's limitations on art. 10 of the Flemish LEZ decree (15 to 60 euro plus surcharges, fine for the offender) were checked against that decree's saved art. 10."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-01-01",
+      "evidenceIds": ["e5", "e3"],
+      "note": "Chapter 8 of the Antwerp LEZ regulation: the changes decided in December 2023 take effect on 1 January 2024, and that is the start of the archived coordinated text. Arts. 7.1 and 7.2 are older: chapter 7 is in force from 1 February 2017, and the amounts of 150, 250 and 350 euro are set for offences from 1 January 2018. Which of these words changed in 2024 is not shown. The amount of 125 euro is history."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text. Whether the city council changed the regulation after December 2023 was not checked. The Flemish limits on the fine changed later (archived version from 20 July 2024), as the record says."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

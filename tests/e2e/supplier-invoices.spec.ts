@@ -75,6 +75,34 @@ test('the office records a received invoice once and starts its payment', async 
   await expect(page.getByRole('status')).toContainText(`${number} removed.`);
 });
 
+// BC38, ADR 0185: the tests' server has a mock provider with three invented documents, the first
+// two the same invoice.
+test('the office records an invoice from the Peppol provider and sets the double one aside', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/withholding-checks/supplier-invoices');
+  const inbox = page.getByRole('region', { name: 'From your Peppol provider' });
+  await inbox.getByRole('button', { name: 'Look for new invoices' }).click();
+  const waiting = inbox.getByRole('listitem');
+  await expect(waiting).toHaveCount(3);
+  await expectNoAxeViolations(page);
+  await inbox.getByRole('button', { name: 'Open mock-in-1' }).click();
+  await expect(page.getByLabel('Amount without VAT (€)')).toHaveValue('400.00');
+  await expect(page.locator('[data-missing]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('MOCK-2026-1 saved.');
+  await expect(waiting).toHaveCount(2);
+
+  await inbox.getByRole('button', { name: 'Open mock-in-2' }).click();
+  await expect(page.getByLabel('Amount without VAT (€)')).toHaveValue('400.00');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('This document is already recorded');
+  page.once('dialog', (dialog) => void dialog.accept());
+  await inbox.getByRole('button', { name: 'Set mock-in-2 aside' }).click();
+  await expect(waiting).toHaveCount(1);
+});
+
 test('a supervisor cannot open supplier invoices', async ({ page }) => {
   await signInAs(page, /Sam Supervisor/);
   await page.goto('/withholding-checks/supplier-invoices');

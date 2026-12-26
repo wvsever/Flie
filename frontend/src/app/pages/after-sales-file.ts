@@ -26,6 +26,7 @@ import {
   type AfterSalesFields,
   type AfterSalesFile,
   type AfterSalesList,
+  type AfterSalesRepair,
 } from './after-sales-rules';
 
 const MOST_PHOTOS = 10;
@@ -169,6 +170,31 @@ const LINKS = { visit: 'visitId', order: 'workOrderId', snag: 'snagId' } as cons
                 @for (work of made(); track work) {
                   <li>
                     <a [routerLink]="['/sites', file.worksiteId]">{{ i18n.t(madeKey(work)) }}</a>
+                  </li>
+                }
+              </ul>
+            }
+            @if (file.repairs?.length) {
+              <h3>{{ i18n.t('serviceJob.repairs') }}</h3>
+              <ul class="rows">
+                @for (repair of file.repairs; track repair.id) {
+                  <li class="row" data-repair>
+                    <div class="row-main">
+                      <span class="row-title">{{ repairTitle(repair) }}</span>
+                      <span class="row-meta">{{ repair.recordedByName }}</span>
+                      <span class="paper-lines">{{ repair.note }}</span>
+                    </div>
+                    <div class="row-actions">
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        [disabled]="run.busy()"
+                        [attr.aria-label]="i18n.t('records.remove') + ': ' + repairTitle(repair)"
+                        (click)="removeRepair(repair)"
+                      >
+                        {{ i18n.t('records.remove') }}
+                      </button>
+                    </div>
                   </li>
                 }
               </ul>
@@ -347,6 +373,17 @@ export class AfterSalesFilePage implements OnInit {
   protected removePhoto(file: AfterSalesFile, photoId: string): void {
     if (!window.confirm(this.i18n.t('afterSales.confirmPhoto'))) return;
     void this.run.do(() => this.api.send('DELETE', `/after-sales/${file.id}/photos/${photoId}`));
+  }
+
+  protected repairTitle(repair: AfterSalesRepair): string {
+    const outcome = this.i18n.t(`serviceJob.outcome.${repair.outcome}`);
+    return `${outcome} · ${this.i18n.formatLocalDate(repair.doneOn)}`;
+  }
+
+  /** What a technician recorded by mistake. */
+  protected removeRepair(repair: AfterSalesRepair): void {
+    if (!window.confirm(this.i18n.t('siteLog.confirmRemove'))) return;
+    void this.run.do(() => this.api.send('DELETE', `/after-sales-repairs/${repair.id}`));
   }
 
   /** Makes the work where Flie already keeps it, then notes it on the file. */

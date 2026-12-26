@@ -21,6 +21,11 @@ import { CrewPermits } from './crew-permits';
 import { FirstAidCard } from './first-aid-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
+import { MyCatchUpRest } from './my-catch-up-rest';
+import { MySignRounds } from './my-sign-rounds';
+import { MyTravel } from './my-travel';
+import { MyWorkerItems } from './my-worker-items';
+import { MyWeatherReturn } from './my-weather-return';
 import { MyProductSheets } from './my-product-sheets';
 import { MySafety } from './my-safety';
 import { MySchedule } from './my-schedule';
@@ -54,6 +59,11 @@ import { MyWorkOrders } from './work-orders';
     MySafety,
     MyDuties,
     MySchedule,
+    MyCatchUpRest,
+    MyWeatherReturn,
+    MyWorkerItems,
+    MyTravel,
+    MySignRounds,
     MyWorkOrders,
     OfficialRegistration,
     Overview,
@@ -287,8 +297,13 @@ import { MyWorkOrders } from './work-orders';
             <div class="col today-plan">
               <flie-my-schedule [compact]="!reviewer()" />
               <flie-my-absences [canAsk]="reviewer() || screens().timeOff" />
+              <flie-my-weather-return />
+              <flie-my-catch-up-rest />
               <flie-my-safety />
+              <flie-my-sign-rounds />
               <flie-my-product-sheets />
+              <flie-my-worker-items />
+              <flie-my-travel />
               @if (reviewer()) {
                 <flie-trip-card [day]="day()" />
               }

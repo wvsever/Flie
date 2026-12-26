@@ -19,10 +19,16 @@ import {
   type PayrollChoices,
 } from './company-choices-payroll';
 import {
+  CompanyChoicesLetters,
+  type LetterChoiceCard,
+  type LetterChoices,
+} from './company-choices-letters';
+import {
   CompanyChoicesPeople,
   type PeopleChoiceCard,
   type PeopleChoices,
 } from './company-choices-people';
+import { CompanyChoicesSite, type SiteChoiceCard, type SiteChoices } from './company-choices-site';
 
 export type SubcontractorCounting = 'every-level' | 'direct-only';
 export type AgencyAttendance = 'rsz-service' | 'flie';
@@ -62,11 +68,16 @@ export type ChoiceCard =
   | 'energyEvidence'
   | 'customerPayments'
   | 'bankruptcyFiles'
+  | 'renovationLoans'
   | 'afterSales'
   | 'workerItems'
   | 'officeMail'
+  | 'letterMails'
+  | 'customerDefects'
   | PayrollChoiceCard
   | PeopleChoiceCard
+  | LetterChoiceCard
+  | SiteChoiceCard
   | 'wasteRegister';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
@@ -90,6 +101,10 @@ export const WORKER_SCREEN_FIELDS = [
   'workerVehiclePapers',
   'workerEnergyPhoto',
   'workerProductSheets',
+  'workerServiceJobs',
+  'workerOwnItems',
+  'workerOwnTravel',
+  'workerSignRounds',
 ] as const;
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 type WorkerScreenValues = Readonly<Record<WorkerScreenField, boolean>>;
@@ -105,6 +120,10 @@ const SCREEN_LABELS: Readonly<Record<WorkerScreenField, MessageKey>> = {
   workerVehiclePapers: 'choices.workerScreens.vehiclePapers',
   workerEnergyPhoto: 'choices.workerScreens.energyPhoto',
   workerProductSheets: 'choices.workerScreens.productSheets',
+  workerServiceJobs: 'choices.workerScreens.serviceJobs',
+  workerOwnItems: 'choices.workerScreens.ownItems',
+  workerOwnTravel: 'choices.workerScreens.ownTravel',
+  workerSignRounds: 'choices.workerScreens.signRounds',
 };
 const NO_SCREENS: WorkerScreenValues = {
   workerExpenseReceipts: false,
@@ -118,6 +137,10 @@ const NO_SCREENS: WorkerScreenValues = {
   workerVehiclePapers: false,
   workerEnergyPhoto: false,
   workerProductSheets: false,
+  workerServiceJobs: false,
+  workerOwnItems: false,
+  workerOwnTravel: false,
+  workerSignRounds: false,
 };
 
 export interface ChoiceChange {
@@ -126,7 +149,12 @@ export interface ChoiceChange {
 }
 
 /** The company's choices as the server stores them (ADR 0045). */
-export interface CompanyChoices extends Partial<PayrollChoices>, Partial<PeopleChoices> {
+export interface CompanyChoices
+  extends
+    Partial<PayrollChoices>,
+    Partial<PeopleChoices>,
+    Partial<LetterChoices>,
+    Partial<SiteChoices> {
   readonly subcontractorCounting: SubcontractorCounting;
   readonly agencyAttendance: AgencyAttendance;
   readonly withholdingYears: number;
@@ -148,6 +176,10 @@ export interface CompanyChoices extends Partial<PayrollChoices>, Partial<PeopleC
   readonly workerVehiclePapers?: boolean;
   readonly workerEnergyPhoto?: boolean;
   readonly workerProductSheets?: boolean;
+  readonly workerServiceJobs?: boolean;
+  readonly workerOwnItems?: boolean;
+  readonly workerOwnTravel?: boolean;
+  readonly workerSignRounds?: boolean;
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;
@@ -201,6 +233,10 @@ export interface CompanyChoices extends Partial<PayrollChoices>, Partial<PeopleC
   readonly regionalFlemishWaste?: boolean;
   readonly regionalWalloonWaste?: boolean;
   readonly regionalFinds?: boolean;
+  readonly regionalFlemishAsbestos?: boolean;
+  readonly regionalFlemishDischarge?: boolean;
+  readonly regionalBrusselsHours?: boolean;
+  readonly regionalBrusselsDewatering?: boolean;
   readonly regionalEnergyPapers?: boolean;
   /** Whether the ready-to-start check names the Flemish chain check; off by default. */
   readonly chainCheck?: boolean;
@@ -210,11 +246,14 @@ export interface CompanyChoices extends Partial<PayrollChoices>, Partial<PeopleC
   /** Customers' payments and reminders (BC66), and bankruptcy files (BC77); both off by default. */
   readonly customerPayments?: boolean;
   readonly bankruptcyFiles?: boolean;
+  readonly renovationLoans?: boolean;
   /** Complaints and repairs after handover (BC64), and the years a closed file is kept. */
   readonly afterSales?: boolean;
   readonly afterSalesYears?: number;
   readonly workerItems?: boolean;
   readonly officeMail?: boolean;
+  readonly letterMails?: boolean;
+  readonly customerDefects?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -299,9 +338,12 @@ const REGISTERS = [
   { field: 'energyEvidence', key: 'energy', link: '/sites' },
   { field: 'customerPayments', key: 'customerPayments', link: '/invoices/payments' },
   { field: 'bankruptcyFiles', key: 'bankruptcy', link: '/invoices/bankruptcies' },
+  { field: 'renovationLoans', key: 'renovationLoans', link: '/quotations' },
   { field: 'afterSales', key: 'afterSales', link: '/after-sales' },
   { field: 'workerItems', key: 'workerItems', link: '/worker-items' },
   { field: 'officeMail', key: 'officeMail', link: '/company-papers' },
+  { field: 'letterMails', key: 'letterMails', link: '/quotations/follow-up' },
+  { field: 'customerDefects', key: 'customerDefects', link: '/after-sales' },
 ] as const;
 type RegisterField = (typeof REGISTERS)[number]['field'];
 const WASTE_REGISTER: readonly Option<boolean>[] = [
@@ -322,7 +364,13 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
  */
 @Component({
   selector: 'flie-company-choices',
-  imports: [RouterLink, CompanyChoicesPayroll, CompanyChoicesPeople],
+  imports: [
+    RouterLink,
+    CompanyChoicesLetters,
+    CompanyChoicesPayroll,
+    CompanyChoicesPeople,
+    CompanyChoicesSite,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .cards {
@@ -774,6 +822,42 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
                   (change)="draftFinds.set($any($event.target).checked)"
                 />
                 <span>{{ i18n.t('choices.regional.finds') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalFlemishAsbestos"
+                  [checked]="draftFlemishAsbestos()"
+                  (change)="draftFlemishAsbestos.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.flemishAsbestos') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalFlemishDischarge"
+                  [checked]="draftFlemishDischarge()"
+                  (change)="draftFlemishDischarge.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.flemishDischarge') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalBrusselsHours"
+                  [checked]="draftBrusselsHours()"
+                  (change)="draftBrusselsHours.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.brusselsHours') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalBrusselsDewatering"
+                  [checked]="draftBrusselsDewatering()"
+                  (change)="draftBrusselsDewatering.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.brusselsDewatering') }}</span>
               </label>
               <label class="choice">
                 <input
@@ -1478,6 +1562,8 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
 
           <flie-company-choices-payroll [stored]="stored" [changed]="changedOf" />
           <flie-company-choices-people [stored]="stored" [changed]="changedOf" />
+          <flie-company-choices-letters [stored]="stored" [changed]="changedOf" />
+          <flie-company-choices-site [stored]="stored" [changed]="changedOf" />
 
           <section class="card" aria-labelledby="choice-waste-register">
             <h2 id="choice-waste-register">{{ i18n.t('choices.wasteRegister.title') }}</h2>
@@ -1614,6 +1700,10 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftFlemishWaste = signal(false);
   protected readonly draftWalloonWaste = signal(false);
   protected readonly draftFinds = signal(false);
+  protected readonly draftFlemishAsbestos = signal(false);
+  protected readonly draftFlemishDischarge = signal(false);
+  protected readonly draftBrusselsHours = signal(false);
+  protected readonly draftBrusselsDewatering = signal(false);
   protected readonly draftEnergyPapers = signal(false);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
@@ -1645,9 +1735,12 @@ export class CompanyChoicesPage implements OnInit {
     energyEvidence: false,
     customerPayments: false,
     bankruptcyFiles: false,
+    renovationLoans: false,
     afterSales: false,
     workerItems: false,
     officeMail: false,
+    letterMails: false,
+    customerDefects: false,
   });
   protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
@@ -1681,6 +1774,8 @@ export class CompanyChoicesPage implements OnInit {
   });
   private readonly payrollCards = viewChild(CompanyChoicesPayroll);
   private readonly peopleCards = viewChild(CompanyChoicesPeople);
+  private readonly letterCards = viewChild(CompanyChoicesLetters);
+  private readonly siteCards = viewChild(CompanyChoicesSite);
   protected readonly changedOf = (card: ChoiceCard): string => this.changed(card);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -1694,6 +1789,8 @@ export class CompanyChoicesPage implements OnInit {
       this.within(this.draftAfterSalesYears(), 1, 11) &&
       (this.payrollCards()?.valid() ?? true) &&
       (this.peopleCards()?.valid() ?? true) &&
+      (this.letterCards()?.valid() ?? true) &&
+      (this.siteCards()?.valid() ?? true) &&
       this.validYears(this.draftInstallerYears()) &&
       this.within(this.draftVehicleLetterDays(), 30, 365) &&
       this.within(this.draftVehicleLetterYears(), 1, 3) &&
@@ -1812,6 +1909,10 @@ export class CompanyChoicesPage implements OnInit {
     this.draftFlemishWaste.set(choices.regionalFlemishWaste === true);
     this.draftWalloonWaste.set(choices.regionalWalloonWaste === true);
     this.draftFinds.set(choices.regionalFinds === true);
+    this.draftFlemishAsbestos.set(choices.regionalFlemishAsbestos === true);
+    this.draftFlemishDischarge.set(choices.regionalFlemishDischarge === true);
+    this.draftBrusselsHours.set(choices.regionalBrusselsHours === true);
+    this.draftBrusselsDewatering.set(choices.regionalBrusselsDewatering === true);
     this.draftEnergyPapers.set(choices.regionalEnergyPapers === true);
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
@@ -1842,9 +1943,12 @@ export class CompanyChoicesPage implements OnInit {
       energyEvidence: choices.energyEvidence ?? false,
       customerPayments: choices.customerPayments ?? false,
       bankruptcyFiles: choices.bankruptcyFiles ?? false,
+      renovationLoans: choices.renovationLoans ?? false,
       afterSales: choices.afterSales ?? false,
       workerItems: choices.workerItems ?? false,
       officeMail: choices.officeMail ?? false,
+      letterMails: choices.letterMails ?? false,
+      customerDefects: choices.customerDefects ?? false,
     });
     this.draftAfterSalesYears.set(choices.afterSalesYears ?? 10);
     this.draftWasteRegister.set(choices.wasteRegister ?? false);
@@ -1917,12 +2021,18 @@ export class CompanyChoicesPage implements OnInit {
           regionalFlemishWaste: this.draftFlemishWaste(),
           regionalWalloonWaste: this.draftWalloonWaste(),
           regionalFinds: this.draftFinds(),
+          regionalFlemishAsbestos: this.draftFlemishAsbestos(),
+          regionalFlemishDischarge: this.draftFlemishDischarge(),
+          regionalBrusselsHours: this.draftBrusselsHours(),
+          regionalBrusselsDewatering: this.draftBrusselsDewatering(),
           regionalEnergyPapers: this.draftEnergyPapers(),
           chainCheck: this.draftChainCheck(),
           ...this.draftRegisters(),
           afterSalesYears: this.draftAfterSalesYears(),
           ...this.payrollCards()?.values(),
           ...this.peopleCards()?.values(),
+          ...this.letterCards()?.values(),
+          ...this.siteCards()?.values(),
           version: current.version,
         }),
       );

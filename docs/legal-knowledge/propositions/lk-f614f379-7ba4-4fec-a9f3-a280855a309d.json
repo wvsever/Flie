@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
   "kind": "obligation",
   "title": "VLAREM II art. 4.1.7.2 (general conditions for classified installations, hazardous liquids): unless the regulation or permit provides otherwise, above-ground tanks or drums containing annex 2B liquids or CLP-hazardous liquids stand in a resistant containment bund; for tanks over 220 litres a clearance of half the tank height to the bund walls and a 1 m passage are kept; the bund capacity is equal to or greater than the values listed in § 2 (half the total capacity; the largest tank plus 25% of the others; for drums and cans under 220 litres it may be limited to 10%), the text not saying whether these apply together or as alternatives; a tank under repair is surrounded by a liquid-tight wall",
@@ -122,18 +122,10 @@
   "limitations": [
     "Whether 'equal to or greater than' applies to the highest or any of the three listed capacities is ambiguous in the extracted text; read the original. Sectoral chapters (for example 5.6 for fuels and 5.17 for hazardous products) may set other rules that take precedence; diesel tanks on a contractor's yard fall under whatever rubric classifies them, not checked here. The source shows this version from 23 February 2017. Rubric 6.4 of the classification list in the same copy classes storage of flammable liquids from 200 litres (class 3), which is how a contractor's depot can become a classified installation; the rubrics for other hazardous liquids were not read.",
     "Archived VLAREM II text from Codex Vlaanderen open data (versions in force on 6 December 2026 according to the source register); the passage has no version ID. Later amendments, the authentic Belgian Official Gazette publication and the exact effective period were not verified.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-25: split into lk-a89dab3c-4541-4595-8624-7d51518c6f44, lk-594059e4-3e46-4f47-a442-169ed56ec68f, lk-c31d4114-cce0-466c-b7dd-a759c315cf58, lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1 (§ 1 bund placement and construction, § 2 capacity, § 3 wall during repair and § 4 (omitted before) liquids allowed in one bund) after the initial reviews of package lp-5fed78d81b16cb4a460c9bd2. The original text is kept for history."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "b432820897180e889441c02bd8610355ef48bd55823dbbbd6ef89b1ca65ecdaa",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 4.1.7.2 §§ 1 to 3 with arts. 4.1.7.1, 4.1.7.3 and 4.1.0.1 and rubric 6.4 of the classification list. The bund conditions and capacities match; points 2° and 3° of § 1 (pipe seals, escape ladders every 50 m) were missing and were added with a quote. It applies to a construction company whose depot is a classified installation storing hazardous liquids above ground in Flanders. On the merge with the concurrent Opus review the title was corrected as Opus had done: it no longer reads the § 2 capacities as cumulative, which the text does not say."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -153,5 +145,15 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining separately applicable paragraphs of art. 4.1.7.2 (bund placement and construction, capacity, wall during repair) and omitting § 4; blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (SPLIT) asked for separate records and a GPT-6.2 review asked for § 4. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-a89dab3c-4541-4595-8624-7d51518c6f44",
+      "lk-594059e4-3e46-4f47-a442-169ed56ec68f",
+      "lk-c31d4114-cce0-466c-b7dd-a759c315cf58",
+      "lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1"
+    ]
+  }
 }

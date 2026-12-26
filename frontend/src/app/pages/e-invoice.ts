@@ -14,7 +14,7 @@ import { I18n } from '../i18n/i18n.service';
 import {
   eInvoiceProblems,
   eInvoiceXml,
-  isZeroRated,
+  needsZeroReason,
   KNOWN_UNITS,
   readIban,
   sellerOf,
@@ -25,17 +25,19 @@ import {
   type EInvoiceSeller,
   type ZeroReason,
 } from './e-invoice-rules';
+import { EInvoiceSend } from './e-invoice-send';
 import { unitKey } from './invoice-rules';
 import type { PublicContract } from './public-contract-rules';
 
 /**
  * The structured invoice file for the company's own access point or invoicing tool (BC38,
  * ADR 0092). On a draft it shows what the file would still need while that can be changed; on an
- * issued document it hands the file over as a download. Flie sends nothing and keeps none of the
- * answers given here.
+ * issued document it hands the file over as a download, or to the provider the installation
+ * configured (ADR 0184). Flie keeps none of the answers given here.
  */
 @Component({
   selector: 'flie-e-invoice',
+  imports: [EInvoiceSend],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="card" aria-labelledby="e-invoice-heading">
@@ -43,7 +45,9 @@ import type { PublicContract } from './public-contract-rules';
       @if (!business()) {
         <p class="small" data-e-invoice="no-vat-number">{{ i18n.t('eInvoice.noVatNumber') }}</p>
       } @else {
-        <p class="small">{{ i18n.t('eInvoice.intro') }}</p>
+        <p class="small">
+          {{ i18n.t(connected() ? 'eInvoice.introSend' : 'eInvoice.intro') }}
+        </p>
         @if (needsReference()) {
           <div class="field">
             <label class="field-label" for="e-invoice-reference">{{
@@ -138,6 +142,13 @@ import type { PublicContract } from './public-contract-rules';
               {{ i18n.t('eInvoice.download') }}
             </button>
           </p>
+          <flie-e-invoice-send
+            [invoiceId]="detail().invoice.id"
+            [number]="detail().invoice.number ?? ''"
+            [customer]="detail().invoice.billToName"
+            [xml]="file()"
+            (connected)="connected.set($event)"
+          />
         }
         <details>
           <summary>{{ i18n.t('eInvoice.about') }}</summary>
@@ -177,7 +188,7 @@ export class EInvoice {
   protected readonly ownUnits = computed(() => typedUnits(this.detail().lines));
   protected readonly zeroLines = computed(() => {
     const found = new Map<string, string>();
-    for (const line of this.detail().lines.filter(isZeroRated))
+    for (const line of this.detail().lines.filter(needsZeroReason))
       found.set(zeroKey(line), line.taxLabel);
     return [...found].map(([key, label]) => ({ key, label }));
   });
@@ -189,6 +200,11 @@ export class EInvoice {
   }));
   protected readonly problems = computed(() =>
     eInvoiceProblems(this.detail(), this.settings(), this.choices()),
+  );
+  /** Whether this installation can hand the file to a provider itself. */
+  protected readonly connected = signal(false);
+  protected readonly file = computed(() =>
+    this.checking() ? null : eInvoiceXml(this.detail(), this.choices(), this.i18n.language()),
   );
   protected readonly bankLeftOut = computed(
     () =>
@@ -253,7 +269,7 @@ export class EInvoice {
 
   /** Builds the file on the device and hands it to the browser as a download. */
   protected download(): void {
-    const xml = eInvoiceXml(this.detail(), this.choices(), this.i18n.language());
+    const xml = this.file();
     if (xml === null) return;
     const url = URL.createObjectURL(new Blob([xml], { type: 'application/xml' }));
     const link = document.createElement('a');

@@ -9,6 +9,7 @@ import {
   sameSupplierInvoice,
   type SupplierInvoice,
 } from '../domain/supplier-invoices';
+import { isInboxReference } from './e-invoice-inbox';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
@@ -16,11 +17,20 @@ import type { SiteStore } from './site-ports';
 /** At most this many are returned, latest invoice day first. */
 export const SUPPLIER_INVOICES_LIMIT = 1000;
 
+/** The document in the provider's inbox that an invoice was recorded from (ADR 0185). */
+export interface ReceivedFrom {
+  readonly provider: string;
+  readonly reference: string;
+}
+
 export interface SupplierInvoiceStore {
   list(limit: number): Promise<SupplierInvoice[]>;
   get(id: string): Promise<SupplierInvoice | null>;
   /** 'duplicate' when the id exists, 'already-recorded' when the same document does. */
-  add(value: SupplierInvoice): Promise<'added' | 'duplicate' | 'already-recorded'>;
+  add(
+    value: SupplierInvoice,
+    received: ReceivedFrom | null,
+  ): Promise<'added' | 'duplicate' | 'already-recorded'>;
   /** Links it to a project, or to none; false when it is gone. */
   setProject(id: string, projectId: string | null, actorId: string, at: string): Promise<boolean>;
   /** False when there was nothing to remove. */
@@ -32,6 +42,8 @@ export interface SupplierInvoiceDeps {
   readonly store: Pick<SiteStore, 'getProject'>;
   readonly clock: { now(): string };
   readonly years: { counterpartyPaymentYears(): Promise<number> };
+  /** The name of the configured Peppol provider, or null. */
+  readonly provider: string | null;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -50,6 +62,8 @@ export interface SupplierInvoiceListing {
   readonly truncated: boolean;
   /** How many years they are kept, as payments are. */
   readonly years: number;
+  /** The Peppol provider whose inbox can be read, or null. */
+  readonly provider: string | null;
 }
 
 export async function listSupplierInvoices(
@@ -66,6 +80,7 @@ export async function listSupplierInvoices(
     invoices: invoices.slice(0, SUPPLIER_INVOICES_LIMIT),
     truncated: invoices.length > SUPPLIER_INVOICES_LIMIT,
     years,
+    provider: deps.provider,
   });
 }
 
@@ -105,6 +120,11 @@ export async function recordSupplierInvoice(
   const projectId = await readProject(deps, body['projectId']);
   if (projectId === undefined)
     return fail({ kind: 'invalid', field: 'projectId', reason: 'unknown' });
+  const reference = body['receivedReference'] ?? null;
+  if (reference !== null && !isInboxReference(reference))
+    return fail({ kind: 'invalid', field: 'receivedReference', reason: 'format' });
+  if (reference !== null && deps.provider === null)
+    return fail({ kind: 'conflict', reason: 'switched-off' });
   const invoice: SupplierInvoice = {
     id,
     ...read.fields,
@@ -112,7 +132,10 @@ export async function recordSupplierInvoice(
     recordedBy: allowed.value.userId,
     recordedAt: new Date(deps.clock.now()).toISOString(),
   };
-  const added = await deps.supplierInvoices.add(invoice);
+  const added = await deps.supplierInvoices.add(
+    invoice,
+    reference === null || deps.provider === null ? null : { provider: deps.provider, reference },
+  );
   if (added === 'already-recorded') return fail({ kind: 'conflict', reason: 'already-recorded' });
   if (added === 'duplicate') return fail({ kind: 'conflict', reason: 'mutation-reused' });
   return ok({ invoice, replayed: false });

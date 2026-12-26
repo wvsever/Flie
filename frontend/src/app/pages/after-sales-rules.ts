@@ -10,6 +10,17 @@ export type Basis = (typeof BASES)[number];
 export const STATES = ['new', 'planned', 'waiting', 'done', 'refused'] as const;
 export type State = (typeof STATES)[number];
 
+/** How a technician left a repair (ADR 0176); the office decides about the file. */
+export const REPAIR_OUTCOMES = ['repaired', 'come-back', 'not-done'] as const;
+export type RepairOutcome = (typeof REPAIR_OUTCOMES)[number];
+export interface AfterSalesRepair {
+  readonly id: string;
+  readonly doneOn: string;
+  readonly outcome: RepairOutcome;
+  readonly note: string;
+  readonly recordedByName: string;
+}
+
 export interface AfterSalesFields {
   readonly worksiteId: string | null;
   readonly place: string | null;
@@ -33,6 +44,8 @@ export interface AfterSalesFields {
 export interface AfterSalesFile extends AfterSalesFields {
   readonly id: string;
   readonly version: number;
+  /** The customer who reported it from their own area (ADR 0193); absent from an older server. */
+  readonly customerName?: string | null;
   readonly siteLabel: string | null;
   readonly siteAddress: string | null;
   readonly siteArchived: boolean;
@@ -43,6 +56,8 @@ export interface AfterSalesFile extends AfterSalesFields {
   readonly guaranteeEndsOn: string | null;
   readonly employerName: string | null;
   readonly photos: readonly { readonly id: string; readonly receivedAt: string }[];
+  /** Latest first; absent from an older server. */
+  readonly repairs?: readonly AfterSalesRepair[];
 }
 export interface AfterSalesList {
   readonly enabled: boolean;

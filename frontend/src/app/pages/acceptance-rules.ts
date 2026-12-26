@@ -60,12 +60,23 @@ export type Liability =
   | { readonly kind: 'contract-unknown' }
   /** The old articles, 1792 and 2270, do not say from which acceptance the ten years run. */
   | { readonly kind: 'old'; readonly periods: readonly TenYears[] }
+  /**
+   * A public works contract: the royal decree of 14 January 2013, art. 84, § 2, counts from the
+   * provisional acceptance. Under the new law `other` is what the Civil Code gives, which differs.
+   */
+  | {
+      readonly kind: 'public';
+      readonly period: TenYears;
+      readonly newLaw: boolean;
+      readonly other: TenYears | null;
+    }
   /** Art. 7.4.56 and 7.4.57: from the final acceptance, or the only one. */
   | { readonly kind: 'new'; readonly period: TenYears | null };
 
 /** The ten years for defects that threaten the stability of the building. */
 export function liability(
   fields: Pick<AcceptanceFields, 'contractOn' | 'singleAcceptance'> & Days,
+  publicWorks = false,
 ): Liability {
   const { contractOn, singleAcceptance, provisionalOn, finalOn } = fields;
   const first = provisionalOn ?? finalOn;
@@ -78,6 +89,13 @@ export function liability(
     return { from, start, until, claimUntil: old ? null : addMonths(until, 3) };
   };
   const last = singleAcceptance === true ? 'single' : 'final';
+  if (publicWorks && provisionalOn !== null)
+    return {
+      kind: 'public',
+      period: { ...period('provisional', provisionalOn), claimUntil: null },
+      newLaw: !old,
+      other: old || finalOn === null ? null : period(last, finalOn),
+    };
   if (!old) return { kind: 'new', period: finalOn === null ? null : period(last, finalOn) };
   return {
     kind: 'old',
@@ -98,3 +116,60 @@ export function endState(endsOn: string, today: string): EndState {
   if (endsOn < today) return 'ended';
   return endsOn <= shiftDays(today, 60) ? 'soon' : 'running';
 }
+
+/** An acceptance record of the whole works or one phase (ADR 0194). */
+export interface AcceptanceRecordFields {
+  /** The phase or building; null is the whole works. */
+  readonly part: string | null;
+  readonly kind: 'provisional' | 'final' | 'single';
+  readonly acceptedOn: string;
+  readonly outcome: 'without' | 'with' | 'refused';
+  readonly remarks: string | null;
+}
+export interface Signer {
+  readonly name: string;
+  readonly strokes: string;
+}
+export interface AcceptanceRecord extends AcceptanceRecordFields {
+  readonly id: string;
+  readonly snags: readonly string[];
+  readonly createdAt: string;
+  readonly signed: {
+    readonly client: Signer;
+    readonly contractor: Signer;
+    readonly digest: string;
+  } | null;
+  /** Signed, but the installation's key does not open it. */
+  readonly locked: boolean;
+}
+export interface ShownAcceptance extends AcceptanceRecordFields {
+  readonly project: string;
+  readonly contractor: string;
+  readonly snags: readonly string[];
+}
+
+/** The chosen snags as the record names them; the same order as the server's. */
+export const snagLines = (
+  snags: readonly {
+    readonly id: string;
+    readonly siteLabel: string;
+    readonly location: string;
+    readonly description: string;
+  }[],
+): string[] =>
+  [...snags]
+    .sort((a, b) => (a.id < b.id ? -1 : 1))
+    .map((snag) => `${snag.siteLabel}, ${snag.location}: ${snag.description}`);
+
+/** What both parties sign, as text; the server refuses a signature for any other. */
+export const canonicalAcceptance = (shown: ShownAcceptance): string =>
+  JSON.stringify({
+    project: shown.project,
+    contractor: shown.contractor,
+    part: shown.part,
+    kind: shown.kind,
+    acceptedOn: shown.acceptedOn,
+    outcome: shown.outcome,
+    remarks: shown.remarks,
+    snags: shown.snags,
+  });

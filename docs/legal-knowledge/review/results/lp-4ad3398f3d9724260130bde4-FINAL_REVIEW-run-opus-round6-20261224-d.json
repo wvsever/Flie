@@ -1,0 +1,340 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4ad3398f3d9724260130bde4",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round6-20261224-d",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bf30f74f450cd68fe2facccf62a34a6089933618",
+  "startedAt": "2026-12-24T19:47:11Z",
+  "completedAt": "2026-12-24T19:49:43Z",
+  "assigned": [
+    "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+    "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+    "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+      "inputSha256": "f38e3fbeb4445598c5594544fb4a036076f3f02a54c2ccacad05ea51f34a1bf1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record lists the conditions for the art. 5.51 § 1 premium but leaves out eligibility conditions for exactly the works it covers, and says nowhere that they are missing. (1) Art. 5.52, first paragraph (p-0f3a6052d2fa7de8b3f4ac99): for permit-requiring renovation, dismantling and rebuilding the company qualifies for the art. 5.51 amounts only if the urban-planning rules, the EPB requirements and conditions 7° to 14° are met. Condition 7° also governs the heat pumps for which the record states increases of EUR 3,000 to 6,400; the record asks only that they be newly installed by a contractor. (2) Art. 5.49, fourth paragraph (p-429e2602aec6ba7f0bd51c67): a rebuilding qualifies only with a demolition follow-up plan (for single-family dwellings the VMSW template, fifth paragraph), a location outside flood-prone area or proof of flood-safe building, and proof that at least 70% of the non-hazardous waste is prepared for reuse or recycled. The title reduces art. 5.49 to '(label C or A after the works, budget)'. A reader would take works to be eligible that are not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e15", "e16"],
+          "proposedCorrection": "Add two conditions with quotes: 'For permit-requiring renovation, dismantling and rebuilding, the urban-planning rules, the EPB requirements of the Energiebesluit and the technical conditions of art. 5.52, second paragraph, 7° to 14° are met (for a heat pump, art. 3, 2° of the ministerial decree of 20 May 2022)' and 'For a rebuilding, the demolition follow-up plan or VMSW template, the flood condition and the 70% reuse or recycling proof of art. 5.49, fourth and fifth paragraphs also apply'. Name both in the title and link lk-4eee22a4-ec53-4c68-9161-a2cb0b29f035 (art. 5.52), lk-3ec3fcd7-e74e-488d-90dd-382ad30c7b79, lk-11bfd28a-e9e7-4a29-8c69-4a80c2e9a1cb and lk-79006e0b-a530-4655-89db-580291d939a6 (art. 5.49). Mention art. 5.53 § 1 (application before the works are ordered; lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3) in a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/0",
+          "explanation": "The DEPENDS_ON target lk-6a42d6e9-2f06-4aa0-a2ec-3ab98b960d82 has lifecycle state SPLIT, and the note says it 'holds the general conditions of art. 5.49'. It covers the first to third paragraphs, the fourth paragraph, 2° and the sixth paragraph, not the fourth paragraph, 1° and 3° or the fifth paragraph; the sixth paragraph concerns § 2 premiums only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Point the dependency at the successors lk-68851958-996d-434d-a657-c9145198df51 (EPC label and budget) and lk-11bfd28a-e9e7-4a29-8c69-4a80c2e9a1cb (flood condition), and correct the note.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 5.51 § 1 gives the single-family amounts also per non-stacked room or basiskot dwelling, and the apartment amounts also per stacked room or basiskot dwelling; the same holds for the project-size and label A increases and the starting label. The title, conditions and quantities name only single-family dwellings and apartments.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7", "e9", "e10"],
+          "proposedCorrection": "Say once in a condition: 'Non-stacked room or basiskot dwellings follow the single-family amounts and stacked ones the apartment amounts', and shorten the title accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b7cfe5ded7e21ecb20b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e48381fb3cc0cea60774ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f10d5be94d5da96c7657f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-823ddf49734d75f2c08a4e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3262eaeeba0bd192449702e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d5a84e15f9e4cf7077ac81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1812a8e4c031653ae769f61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6a42d6e9-2f06-4aa0-a2ec-3ab98b960d82": "179a05ab3c102834967a933c66f475ac95d1fed450966867a58b5d7f99d736dc"
+      },
+      "unreadSources": [
+        "Annex 6 to the ministerial decree of 28 December 2018 (airtightness framework)",
+        "Ministerial decree of 23 May 2022 (ventilation and control criteria referred to in art. 5.52)",
+        "Authentic Belgian Gazette text of the decrees (only the Codex Vlaanderen texts were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f38e3fbeb4445598c5594544fb4a036076f3f02a54c2ccacad05ea51f34a1bf1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the VMSW and social housing companies for premiums applied for from 10 October 2026; relevant to contractors as the party that carries out, invoices and documents such works.",
+        "blind": true
+      },
+      "notes": "Every amount, project-size band, the 75% rule, art. 5.50, art. 5.51 § 4, art. 5.48, 7° and 11° and art. 20 of the decree of 4 September 2026 match the archived text; the amending articles are shown from 10/10/2026. In art. 5.49 'renovatie' is the defined term of art. 5.48, 13°, which excludes deep renovation and dismantling, so its fourth paragraph matters here for rebuilding. Not triggered: the label A increase for a single-family dwelling that started at label D."
+    },
+    {
+      "propositionId": "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+      "inputSha256": "7a5c02793b4b36e8df38ba631991ed733f60d715c63dba562c4fe67e4394fc56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1274791b7c161803bf19aab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d1089a366c1b0afc842a037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-748434190879ada7fbeb3389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9949d349e59fe04799a2a6ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953f616ce88b177c22846374",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-308926deec9f2c2b40dc6607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-602479ef2efd8666a21bcc5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c14017dfad418b0fa86ae148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fcb11d03e76e14679ede163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84b6c25ce6ec732945340123",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f359b24198a90836dcdd65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68544565f8d8ff6c0aba4f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51d83118986700a1b6a16f0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c2c4c59c729a351b60e8e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8143d958a0c25d1bef9ef0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0c198f84288a15582527614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f25ad6805be39b5d97ae7f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Delegated Regulations (EU) 811/2013, 813/2013, 626/2011 and 2016/2281 and Regulation (EU) 206/2012 referred to in the annexes",
+        "Energiebesluit art. 8.5.1 (certificates of competence)"
+      ],
+      "attestation": {
+        "propositionSha256": "7a5c02793b4b36e8df38ba631991ed733f60d715c63dba562c4fe67e4394fc56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical: still governs Flemish premium applications filed before 1 July 2025 (art. 7 of the ministerial decree of 26 June 2025); relevant to heat-pump installers for older files only.",
+        "blind": true
+      },
+      "notes": "Compared points a) to h), both annex 1 tables, annex 2, the no-label derogation and the dates with the decrees of 29 June 2022 and 15 April 2024, the original and last consolidated text of 20 May 2022 and the decree of 26 June 2025. Verified: both 2022 decrees took effect on 1 July 2022; arts. 3 to 5 of the 2024 decree change no heat-pump requirement stated here (art. 4 only adds the product fiche to the file data of point i), 8)); arts. 6 and 7 of the 2025 decree repeal and keep the old rules for applications before 1 July 2025; the 2025 cooling exception no longer mentions a PV installation or Fluvius. The start of the 2024 table is rightly left unknown: art. 8 does not cover art. 7, while the Justel consolidation notes 1 January 2025. Not triggered: an application filed on or after 1 July 2025, or a heat pump in an office building (annex 2)."
+    },
+    {
+      "propositionId": "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
+      "inputSha256": "b6213c512f8f6af99d80ebd12a5f9cc295fe02790154f2cbdebd90f3b7bd5b96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The title and action say that an extension does not need drainage works to fall under the regulation. The report says that 'uitbreiden' means horizontal extensions (p-0e2b826da31c506156d875fb), and the archived technical background document v1.3, section 2.1.3, treats an added storey as a conversion, covered only with works on both discharges. The record does not say so, and a renovator could take a storey addition for a covered extension.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Write 'a horizontal extension' and add: 'Per the report, extension means horizontal extension; the non-binding technical background document treats an added storey as a conversion.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f66fb89900e310db76464ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74c699d55b97d636f784c199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85c7c8de13fcf7dbe9bfb1d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56e2e3be5445b3e86ee7e848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c217994722083135499f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e2b826da31c506156d875fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17d2b85b00990a34e6b78f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a47cc8e4e4852933e7840c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23e3f63568f9f8939ad78680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51"
+      },
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b6213c512f8f6af99d80ebd12a5f9cc295fe02790154f2cbdebd90f3b7bd5b96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to conversions and extensions of existing buildings and covered constructions in Flanders, which is ordinary renovation work.",
+        "blind": true
+      },
+      "notes": "Read arts. 2 and 4 with the report and Council of State advice in the bundle, and sections 2.1.1 to 2.1.4 of the archived technical background document. The definition, both examples, the factors and the art. 4 exclusion match. Not triggered: a bathroom refit that changes only internal waste pipes."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.8,
+      "detail": "run once by the orchestrator at fd15187b089fee7601c46f24c0a596ecd4188271 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.3,
+      "detail": "run once by the orchestrator at fd15187b089fee7601c46f24c0a596ecd4188271 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

@@ -98,6 +98,11 @@ export interface PayrollWorker {
    * ADR 0077); absent from older answers, which then read as none recorded.
    */
   readonly wageCategories?: readonly DatedWageCategory[];
+  /** Night work per day, Monday first (BC5); null or absent where the approved week has none kept. */
+  readonly night?: {
+    readonly from20Ms: readonly number[];
+    readonly from22Ms: readonly number[];
+  } | null;
 }
 
 /**
@@ -161,6 +166,11 @@ export interface TimeFacts {
   readonly over40: number;
   /** Saturday, Sunday and a public holiday of the company calendar, where the day is one. */
   readonly day: readonly ('saturday' | 'sunday' | 'public-holiday')[];
+  /**
+   * Minutes worked between 20:00 and 22:00, and between 22:00 and 06:00; null for a week approved
+   * before Flie kept them. Work past midnight counts on the day it started, as in the total.
+   */
+  readonly night: { readonly from20: number; readonly from22: number } | null;
 }
 
 export interface PayrollTotal {
@@ -352,8 +362,22 @@ interface DayEntry {
   time: TimeFacts | null;
 }
 
+/** A day's night minutes, rounded, and never more together than the line's minutes. */
+function nightMinutes(worker: PayrollWorker, day: number, minutes: number): TimeFacts['night'] {
+  if (worker.night === null || worker.night === undefined) return null;
+  const rounded = (ms: number | undefined): number => Math.round((ms ?? 0) / 60_000);
+  const from22 = Math.min(minutes, rounded(worker.night.from22Ms[day]));
+  return { from22, from20: Math.min(minutes - from22, rounded(worker.night.from20Ms[day])) };
+}
+
 /** The facts of one day's worked minutes; `before` is what the week already counted. */
-function timeFacts(week: PayrollWeek, day: number, minutes: number, before: number): TimeFacts {
+function timeFacts(
+  week: PayrollWeek,
+  worker: PayrollWorker,
+  day: number,
+  minutes: number,
+  before: number,
+): TimeFacts {
   const over = (limit: number, worked: number): number => Math.max(0, worked - limit);
   const holiday = notHolidayDayOn(week.daysOff ?? [], plusDays(week.week, day));
   return {
@@ -364,6 +388,7 @@ function timeFacts(week: PayrollWeek, day: number, minutes: number, before: numb
       ...(day === 5 ? (['saturday'] as const) : day === 6 ? (['sunday'] as const) : []),
       ...(holiday?.kind === 'public-holiday' ? (['public-holiday'] as const) : []),
     ],
+    night: nightMinutes(worker, day, minutes),
   };
 }
 
@@ -378,7 +403,7 @@ function minutesByDay(week: PayrollWeek): DayEntry[] {
     if (worker.dailyMs !== null && worker.totalMs !== null) {
       let before = 0;
       allocateMinutes(worker.dailyMs, worker.totalMs).forEach((minutes, day) => {
-        const time = timeFacts(week, day, minutes, before);
+        const time = timeFacts(week, worker, day, minutes, before);
         before += minutes;
         const date = plusDays(week.week, day);
         if (minutes > 0)
@@ -645,6 +670,8 @@ export const PAYROLL_TIME_HEADER = [
   'minutes_over_9h_day',
   'minutes_over_40h_week',
   'day_type',
+  'minutes_20h_22h',
+  'minutes_22h_06h',
 ] as const;
 
 /**
@@ -690,6 +717,8 @@ export function payrollCsv(
         line.time?.over9 ?? '',
         line.time?.over40 ?? '',
         line.time?.day.join(' ') ?? '',
+        line.time?.night?.from20 ?? '',
+        line.time?.night?.from22 ?? '',
       ]
         .map(csvField)
         .join(','),

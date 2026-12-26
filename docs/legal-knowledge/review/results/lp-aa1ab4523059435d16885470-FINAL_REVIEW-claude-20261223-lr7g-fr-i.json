@@ -1,0 +1,1246 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aa1ab4523059435d16885470",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-fr-i"
+  },
+  "baseCommit": "e89ac8b43572e521f22434ac7658e7ec19df8146",
+  "startedAt": "2026-12-23T20:18:38Z",
+  "completedAt": "2026-12-23T20:27:25Z",
+  "assigned": [
+    "lk-06319986-d9d2-478e-9801-56031a7073cc",
+    "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+    "lk-0bff06c6-9cdf-44dd-8f9b-eeaa3700451a",
+    "lk-2b49305b-14a3-4b88-ac5b-1e5522c30475",
+    "lk-47371b15-8c5c-471f-9bbb-6e3bedd9fb17",
+    "lk-478cb13e-325a-4d0c-8934-898d5b272530",
+    "lk-548d6bf0-d7a2-4387-b677-1254587288a7",
+    "lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7",
+    "lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6",
+    "lk-846e5e0e-67fc-4a53-9eba-8320ae359c37",
+    "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+    "lk-aa7b0e32-5622-4c61-a901-a426bfdec103",
+    "lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75",
+    "lk-c9a2b9dc-5a00-4aac-96f6-ca67f22cc222",
+    "lk-cc43b985-4ed8-4f02-b8c7-d4ff3bfe4fa7",
+    "lk-dd477420-44e1-4085-8ac1-1c6a67433987",
+    "lk-edbc0e91-3f53-4d19-ad8a-40b65890a5d9",
+    "lk-f38892ba-f78b-4ede-9c7c-35de470f567c",
+    "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+    "lk-fe0bb588-3d85-4855-8405-cecc7ad414fc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06319986-d9d2-478e-9801-56031a7073cc",
+      "inputSha256": "8990891a3a176e88cbe18bffdfe08e3fbf257361a2877b05ff902ea08391436b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-874708e72f4ec2427d98fd3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current live Justel page of the decree of 31 March 2017 (bot check), so later amendments were not checked"
+      ],
+      "notes": "Art. 3 read in full in Dutch, and in French in the Gazette. Organisation, frequency and the two admission routes match.",
+      "attestation": {
+        "propositionSha256": "8990891a3a176e88cbe18bffdfe08e3fbf257361a2877b05ff902ea08391436b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the Institute; a construction worker who needs a phytolicence may be a candidate for the examination.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+      "inputSha256": "73027347b33bd99eeab8b44530703ca5e5156d96f650d1b554b06a74133e2caa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "The title, action and timing say the new permit can be issued when the running permit expires. That is the Dutch text only. The equally authentic French text of art. 13ter, § 3 says \"à l'expiration du permis et de sa prolongation\": after the permit and its extension have expired. The limitation says the French text is not archived and leaves the difference vague; that is wrong, because it is archived as brussels-air-climate-energy-code-2013-fr, passage p-b9624af50e97b094757a5d41. A reader is told that a new permit is available at first expiry, which the French text does not support.",
+          "proposedCorrection": "Add the French passage as evidence, state both wordings (Dutch: on expiry of the permit; French: on expiry of the permit and its extension) in the title, action and timing without choosing one, and replace the limitation that says the French text is not archived."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/4/text",
+          "evidenceIds": ["e15", "e16", "e17"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "The record requires an environmental assessment for the derogation only above ten additional spaces (also in /quantities/0). For the extension route it describes, the passage it cites for e17 also adds art. 62, § 3, 4°: where applicable the extension application contains an evaluation by a registered or recognised person of the reasons for the derogation, its effects on environment and mobility and the measures against them. Art. 48, § 1 has a like rule for applications covered by that article. Neither first sentence has a threshold of ten. An applicant with ten or fewer spaces would wrongly conclude that no evaluation is needed.",
+          "proposedCorrection": "Add the evaluation of art. 62, § 3, 4° (and art. 48, § 1 for the applications it covers) for any derogation, keep the independent assessment for more than ten spaces, and note that the text repeats the registered or recognised person only for more than ten, so who may draw up the smaller evaluation is not clear. State that the current consolidated art. 62 was not verified."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c25bc039f1a61bd5adcbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5312be34b6f182cdafe1106a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2064ac05f420f5837e3ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4e081732cb1019a5445fade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5369be22c8aada4a914f7689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec4ac65c5f1e8d077a3f5cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97c4c86e8bb8712b1f6f278e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0d15aa179e2104c5b1ce900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6b368c2336eddcb6e1385f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9624af50e97b094757a5d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-440a7abdd1dc5ac721240cee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e39c466912deac7697c2001d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated ordinance of 5 June 1997, arts. 7bis, 13ter, 48 and 62 as they stand today; not archived, live Justel page blocked"
+      ],
+      "notes": "Dutch text matches the quotes. The archived French Justel text of the same Code was read; it differs on the moment of the new permit and shows that the record is wrong to call it not archived. The Brussels environment administration page (web, guidance) also distinguishes a simplified assessment by the applicant (3 to 10 spaces) from an independent one (more than 10).",
+      "attestation": {
+        "propositionSha256": "73027347b33bd99eeab8b44530703ca5e5156d96f650d1b554b06a74133e2caa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Only for a company that holds an environmental permit for an office car park in Brussels; workshop, storage and industrial spaces are outside the chapter.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0bff06c6-9cdf-44dd-8f9b-eeaa3700451a",
+      "inputSha256": "20834b0f753f96be29c8c03411c0bf2bc6b8d2d5d41d3c5c5208193781dea89f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e6ba0f57b52d11631920c9c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935153af3461d9e9d7bda7d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d76d07c7466737d8f38e671d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4354cc07d9f506ab2132af49",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Amending decree behind the 2019 version of VLAREBO art. 147"],
+      "notes": "Art. 147 second paragraph and Soil Decree art. 115 (whole article, version from 22 June 2024) read; the condition and the limit to the security are correct.",
+      "attestation": {
+        "propositionSha256": "20834b0f753f96be29c8c03411c0bf2bc6b8d2d5d41d3c5c5208193781dea89f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be transferor, acquirer or third party in a transfer of contaminated risk land.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2b49305b-14a3-4b88-ac5b-1e5522c30475",
+      "inputSha256": "26f02d6cecdee916f3d552ffbafdde7b2ac493300356aaf4faddd6740a62822f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f27dd164c2fa87bfd0bcd634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4224420f6ce9f66bd090de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f7c5027fe3de318d2941c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b50121dafc3ed5ad913f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd0e6f24dc1ff558896b13ed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["REACH amendments after 22 June 2026"],
+      "notes": "Entry 70, points 1 to 7, read in full; limit is per substance and the start date follows from \"na 6 juni 2026\". The corrigendum of 20 September 2024 concerns point 4(a) in German only.",
+      "attestation": {
+        "propositionSha256": "26f02d6cecdee916f3d552ffbafdde7b2ac493300356aaf4faddd6740a62822f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Matters if the company itself places sealants, adhesives or casting mixtures on the market; applying them on site is separately distinguished.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-47371b15-8c5c-471f-9bbb-6e3bedd9fb17",
+      "inputSha256": "2a5865b6e5aff1d610a2bc32af679d8805dcf5a4506190f4bd4e143957f300e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed7438cc9a2dff968acef61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current live Justel page of the decree of 31 March 2017 (bot check), so later amendments were not checked"
+      ],
+      "notes": "Art. 4 read in Dutch and French; both say 20 working days and 70 %.",
+      "attestation": {
+        "propositionSha256": "2a5865b6e5aff1d610a2bc32af679d8805dcf5a4506190f4bd4e143957f300e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the Institute; a construction worker can be the candidate.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-478cb13e-325a-4d0c-8934-898d5b272530",
+      "inputSha256": "6ab1f3106354be0107ae603f813d7e1ed0e9374ee4da8e92649fc36f8e824f39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c25bc039f1a61bd5adcbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5312be34b6f182cdafe1106a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97c4c86e8bb8712b1f6f278e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f38ddc269d0f31c37a106d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0adc82dcd5a69454e34f92e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec4ac65c5f1e8d077a3f5cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2959f57087e412cacb45f3bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7815f896f8bb96b4612a6ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae5c5c91d5582b8be0be9b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6b368c2336eddcb6e1385f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e39c466912deac7697c2001d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Live Justel version of the Code after 28 March 2025"],
+      "notes": "Arts. 2.3.51 to 2.3.61 read in Dutch, arts. 2.3.54 to 2.3.56 and 2.3.59 also in archived French; amounts, dates and the doubling and tripling agree.",
+      "attestation": {
+        "propositionSha256": "6ab1f3106354be0107ae603f813d7e1ed0e9374ee4da8e92649fc36f8e824f39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Only for a company with excess office parking spaces in Brussels under an environmental permit, or without one.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-548d6bf0-d7a2-4387-b677-1254587288a7",
+      "inputSha256": "20bb14de5ca36fda107a3eac946c20fdcf1700a2bdeb56effaae285dac97b542",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-874708e72f4ec2427d98fd3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cdc3ef80e723c1b20dc955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac447c49f46d5cd9ecf1655d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current live Justel page of the decree of 31 March 2017 (bot check), so later amendments were not checked"
+      ],
+      "notes": "Art. 3, § 2 read in Dutch and French; both say 10 working days after receipt.",
+      "attestation": {
+        "propositionSha256": "20bb14de5ca36fda107a3eac946c20fdcf1700a2bdeb56effaae285dac97b542",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the Institute; a construction worker can be the applicant.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7",
+      "inputSha256": "ba9047bf5dc54f1a38d2a61b479625a896546d81f09bd84c65a2d5918b9e0329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e340f117f31188450091c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01e5c7df24997a8d99795fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399ff3d2e901e953c78d07f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd84332dfad42fd30e11b317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f808d90113ec6067d56a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224d83d3a509d91fbc955463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a7f7a2563a5a89ec905d164",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Amendments to royal decree no. 1 after 31 December 2025"],
+      "notes": "Art. 15, § 4, art. 14 and arts. 2 and 33 of the amending decree read. Gazette publication on 31 December 2025 without a commencement rule for art. 2 fits 10 January 2026.",
+      "attestation": {
+        "propositionSha256": "ba9047bf5dc54f1a38d2a61b479625a896546d81f09bd84c65a2d5918b9e0329",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company with sales or services for which no invoice is required and none is issued.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6e6bba0c-c7b6-4e82-baac-59dde68d66f6",
+      "inputSha256": "1634db7bd43d318cca83571db5c9eb030c7ce1f2e5bc09fbc5585190441131d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c25bc039f1a61bd5adcbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5312be34b6f182cdafe1106a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2064ac05f420f5837e3ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4e081732cb1019a5445fade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5369be22c8aada4a914f7689",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adc82dcd5a69454e34f92e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2959f57087e412cacb45f3bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7815f896f8bb96b4612a6ecf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6b368c2336eddcb6e1385f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9624af50e97b094757a5d41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated ordinance of 5 June 1997, arts. 7bis and 13ter as they stand today"
+      ],
+      "notes": "Art. 13ter, § 1 and art. 2.3.58 read in Dutch, art. 13ter also in archived French; no difference on this point.",
+      "attestation": {
+        "propositionSha256": "1634db7bd43d318cca83571db5c9eb030c7ce1f2e5bc09fbc5585190441131d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Only for a company that held a permit with excess office parking spaces in Brussels on 5 February 2014.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-846e5e0e-67fc-4a53-9eba-8320ae359c37",
+      "inputSha256": "b90e5660e211cc98c9d0faaeca7d878e05d322fbd50722e80be68598f2f35277",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75afc7f5ea0733a8392447ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b942d8ef2f499bf175b2c02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d66bb05626f50432bce7a6c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a557871ab94d662b4160d69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current live Justel page of the decree of 31 March 2017 (bot check), so later amendments were not checked"
+      ],
+      "notes": "Arts. 8, 9, 10 and 19 read. The historical route in art. 19, § 1 also required proof that art. 8, § 1, 1° to 6° was met; that detail is omitted but the route has ended.",
+      "attestation": {
+        "propositionSha256": "b90e5660e211cc98c9d0faaeca7d878e05d322fbd50722e80be68598f2f35277",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the training body; construction workers may attend and need the certificate for renewal.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+      "inputSha256": "06df2b28d08cde9b40c9c47d9fd5b30c345bf1cdf7c7f733ce1c4d37962d7f6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Brussels government decree of 14 December 2023 on the energy audit of large enterprises and of the environmental permit",
+          "explanation": "The record does not say that a Brussels government decree implements art. 2.5.7. The Brussels environment administration refers to a decree of 14 December 2023, and describes counting per site and in full-time equivalents and filing of the audit report. These bear on who is covered and what must be done.",
+          "proposedCorrection": "Name the implementing decree in the limitations as not read, and send the reader to it for the way of counting, the filing and the validity of an audit."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-008d2d314f2a415b4a60c865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18c42f0ca0528422d5005130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a5648e6224b6649a9b92e94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de86add3eae973e51450ca2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d6ae1fdcf9f148cff21d883",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e780a9d4d86a4b540b15b7c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23d30ae2ca6dc6084c8739d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Live Justel version of the Code after 28 March 2025",
+        "Brussels government decree of 14 December 2023 on the audit of large enterprises (known only from a web summary)"
+      ],
+      "notes": "Art. 2.5.7 and annex 2.3 read in Dutch, art. 2.5.7 also in archived French; same thresholds, period and exemptions.",
+      "attestation": {
+        "propositionSha256": "06df2b28d08cde9b40c9c47d9fd5b30c345bf1cdf7c7f733ce1c4d37962d7f6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that meets one of the size criteria and is active in the Brussels-Capital Region.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-aa7b0e32-5622-4c61-a901-a426bfdec103",
+      "inputSha256": "2258773506ef732256c63133cd089181fd9e39a2cb2fe96b61ac1a4a706cf49f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "explanation": "Point 2(b) of Appendix 7, in the cited passage p-dfc4fce08dfd655b32bbd7ee, is not mentioned: if an article contains asbestos-based parts, a label on those parts is enough, and no label is needed where small size or unsuitable packaging makes it impossible to label the part.",
+          "proposedCorrection": "Add point 2(b) as an exception, or name it in the limitations with points 1, 5 and 6."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfc4fce08dfd655b32bbd7ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-539a17e2a2a472051f5a97a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11d6848d4380a24be99c45ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0bbf8f74fd1c0b2606ad83a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d42c3879418cbfc643f090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72b6beb7119c954917e072f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad8ba1eba00e2390191ca54a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "REACH amendments after 22 June 2026; Belgian measures under entry 6, point 2"
+      ],
+      "notes": "Entry 6 and Appendix 7 read in full. The methods, the notice and the language rule match.",
+      "attestation": {
+        "propositionSha256": "2258773506ef732256c63133cd089181fd9e39a2cb2fe96b61ac1a4a706cf49f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Only in the rare case where an asbestos-containing article may lawfully be supplied, which can concern reused building parts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75",
+      "inputSha256": "7b6b623e42b0d0f4f0b5c7647073f6f0ed5c699a33a879f3d29c47c59193bbe1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a8f039c69a392a7051b3ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Amending decree behind the 2023 version of art. 9.2.10/2"],
+      "notes": "Art. 9.2.10/2, 12.3.23 and the definition read. \"Publieke organisatie\" is defined in the archived Energy Decree of 8 May 2009, art. 1.1.3, 104°/1, which was read as context.",
+      "attestation": {
+        "propositionSha256": "7b6b623e42b0d0f4f0b5c7647073f6f0ed5c699a33a879f3d29c47c59193bbe1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds the user of a building with a public organisation in it; an ordinary construction company is not that user.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c9a2b9dc-5a00-4aac-96f6-ca67f22cc222",
+      "inputSha256": "886869581c7c47cf5a64065cc48817980c954c2d8acc61e8d270fd3e5e591981",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afc7f5ea0733a8392447ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b942d8ef2f499bf175b2c02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c09771de859b43a1d18bf4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-905cd498eaf74c25dfce5462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current live Justel page of the decree of 31 March 2017 (bot check), so later amendments were not checked"
+      ],
+      "notes": "Art. 8 read in Dutch and French; the missing unit in the Dutch text is correctly resolved by the French \"3 heures\" and disclosed.",
+      "attestation": {
+        "propositionSha256": "886869581c7c47cf5a64065cc48817980c954c2d8acc61e8d270fd3e5e591981",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: sets whether a course followed by construction workers can be recognised as continuing training.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cc43b985-4ed8-4f02-b8c7-d4ff3bfe4fa7",
+      "inputSha256": "b3fc7088031601d76fc9e86c4508769e584c87317a2466888c09f2c153f4821d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e340f117f31188450091c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01e5c7df24997a8d99795fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399ff3d2e901e953c78d07f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a7f7a2563a5a89ec905d164",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Amendments to royal decree no. 1 after 31 December 2025"],
+      "notes": "Art. 15, § 3 and art. 14, §§ 2 to 6 read in full. The exemption wording of art. 14, § 4 dates from 1 January 2025 (Justel footnote 6); the record dates only art. 15, § 3.",
+      "attestation": {
+        "propositionSha256": "b3fc7088031601d76fc9e86c4508769e584c87317a2466888c09f2c153f4821d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company liable to VAT keeps books of incoming and outgoing invoices.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-dd477420-44e1-4085-8ac1-1c6a67433987",
+      "inputSha256": "81d9baae3d93c87f54bd68aabe2f842d4e8ad5b2d273085d738472a672c502e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e6ba0f57b52d11631920c9c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65e8bf9e35721e3e66d14632",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-101096c59b3923db0f05d1e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Amending decree behind the 2019 version of VLAREBO art. 147"],
+      "notes": "Arts. 147 and 148 read in full. The three routes, their notices and the 45-day public-sale rule match.",
+      "attestation": {
+        "propositionSha256": "81d9baae3d93c87f54bd68aabe2f842d4e8ad5b2d273085d738472a672c502e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be acquirer, title holder or third party in a transfer of risk land.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-edbc0e91-3f53-4d19-ad8a-40b65890a5d9",
+      "inputSha256": "919df0a2a769d95e155857c7f0ebee40da3503adbaab1376fdcebf625df9cc4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4cac420ae39a5a34e8d4111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b1124ad98d59d291e7a6e33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["REACH amendments after 22 June 2026"],
+      "notes": "Entry 20 read in full; limit, date, ended derogation and the food-contact exception match.",
+      "attestation": {
+        "propositionSha256": "919df0a2a769d95e155857c7f0ebee40da3503adbaab1376fdcebf625df9cc4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Only if the company uses DBT compounds in mixtures or articles for the general public; ordinary use of finished products is distinguished.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f38892ba-f78b-4ede-9c7c-35de470f567c",
+      "inputSha256": "811ea6e6f5f40011709061b1ad583a2ce300122e563b2bd53cd19e432649e90f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Amending decree behind the 2023 version of art. 9.2.10/2"],
+      "notes": "Art. 9.2.10/2 read in full; actor alternatives and the certificate from construction match.",
+      "attestation": {
+        "propositionSha256": "811ea6e6f5f40011709061b1ad583a2ce300122e563b2bd53cd19e432649e90f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Can concern a construction company that owns or holds rights in a building used by a public organisation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+      "inputSha256": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-31293cb56a0fcef6f956d237",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current live Justel page of the decree of 31 March 2017 (bot check), so later amendments were not checked"
+      ],
+      "notes": "Art. 7 read in Dutch and French. The language difference (20 days, 20 working days) is real and left open. A limitation mentions why the predecessor was split; it gives no conclusion on this revision.",
+      "attestation": {
+        "propositionSha256": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the training body; construction workers can be the participants.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fe0bb588-3d85-4855-8405-cecc7ad414fc",
+      "inputSha256": "b0b7cfd68d1470b5b36caca8fc6f8a873c6b92b86df5fc04550425fe6006f01c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e340f117f31188450091c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01e5c7df24997a8d99795fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399ff3d2e901e953c78d07f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a7f7a2563a5a89ec905d164",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Amendments to royal decree no. 1 after 31 December 2025"],
+      "notes": "Art. 15, § 2 and art. 14, § 1 read; the limit of the form rules to paper books is right.",
+      "attestation": {
+        "propositionSha256": "b0b7cfd68d1470b5b36caca8fc6f8a873c6b92b86df5fc04550425fe6006f01c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every construction company liable to VAT.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run by the remote factory executor at e89ac8b43572e521f22434ac7658e7ec19df8146"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.3,
+      "detail": "run by the remote factory executor at e89ac8b43572e521f22434ac7658e7ec19df8146"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+    },
+    {
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+    },
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474"
+    },
+    {
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32"
+    }
+  ]
+}

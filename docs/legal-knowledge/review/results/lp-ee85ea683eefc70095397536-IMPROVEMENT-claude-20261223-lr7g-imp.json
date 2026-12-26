@@ -1,0 +1,520 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ee85ea683eefc70095397536",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "12983018bcb27b2c47483a0565e4e9e53ec7169e",
+  "startedAt": "2026-12-25T18:35:03Z",
+  "completedAt": "2026-12-25T18:35:03Z",
+  "assigned": [
+    "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+    "lk-d5af63bf-0091-4659-aa09-bda8925bdead",
+    "lk-dc72be72-8b17-4b38-a5d2-b9d9a7c49b1d",
+    "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+    "lk-e8b14ca5-8aef-462d-a002-d201a7c49b18"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+      "inputSha256": "79d9ba5d6f6b793e5bc8ea67cea59d356c88f4c825bf0cc0762b02db932cccd2",
+      "outputSha256": "28371d6f223b21cdf9c0a8bb5f27ddffb701974d0fa203e577a93b2449ae773f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The introduction to rubric 53 leaves drainage at private dwellings, to comply with legal obligations for operating installations, or for operating public roads or public transport infrastructure unclassified. Art. 5.53.6.1/2.1 limits the rule to subrubric 53.3, so it does not reach them. The record named only the permit as an exception and so suggested a duty that does not exist.",
+          "resolutionNote": "Exception added, quoted from rubric 53, with the reading of the explanatory report.",
+          "resolutionEvidence": [
+            "p-e81a5ebb6b77c37ef6410193",
+            "p-4026e9f42b4fc21cec648144",
+            "p-d83190e145aa5bb85c4c22a0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title stated the duty for all drainage in designated areas without the exempt cases.",
+          "resolutionNote": "The title now names the exempt drainage.",
+          "resolutionEvidence": ["p-e81a5ebb6b77c37ef6410193"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The scope note described subrubric 53.3 as all gravity drainage that makes the use of land possible.",
+          "resolutionNote": "The exemption is repeated there, with the open points: the reading for public roads and public transport, and the undefined term private dwelling.",
+          "resolutionEvidence": ["p-e81a5ebb6b77c37ef6410193", "p-d83190e145aa5bb85c4c22a0"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The note said that the archived text leaves out the map. The map annex is now archived from the Belgian Official Gazette.",
+          "resolutionNote": "The note names the archived map (viewed on PDF page 2) and says that its scale does not allow a decision for one parcel.",
+          "resolutionEvidence": ["p-d6ce3226f9fa938ac4d45fbe"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The text says that the map in the annex designates the areas, but the quotation started after the words on the map.",
+          "resolutionNote": "Quotation of the single article added from the Gazette excerpt.",
+          "resolutionEvidence": ["p-d6ce3226f9fa938ac4d45fbe"],
+          "evidenceIds": ["e12"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "The note said that the amending decrees were not read in the Gazette, but not that one is archived and was used.",
+          "resolutionNote": "It now says that the decree of 21 June 2024 was read in its archived Codex text.",
+          "resolutionEvidence": ["p-29bbad36c11baa6c20d044f3"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "No quotation supported the exemption, its start or the map.",
+          "resolutionNote": "Five quotations added (e8 to e12); the existing ones are unchanged.",
+          "resolutionEvidence": [
+            "p-e81a5ebb6b77c37ef6410193",
+            "p-29bbad36c11baa6c20d044f3",
+            "p-ad42f094a977d869041f4ce8",
+            "p-d83190e145aa5bb85c4c22a0",
+            "p-d6ce3226f9fa938ac4d45fbe"
+          ],
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start date had to be checked for the added exemption, and the end note did not mention that the quoted annex version ends on 25 September 2027.",
+          "resolutionNote": "Start date 1 July 2025 kept: the exemption has been in force since 8 April 2025. Both notes extended.",
+          "resolutionEvidence": ["p-29bbad36c11baa6c20d044f3", "p-ad42f094a977d869041f4ce8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d83190e145aa5bb85c4c22a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6ce3226f9fa938ac4d45fbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29bbad36c11baa6c20d044f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d5af63bf-0091-4659-aa09-bda8925bdead",
+      "inputSha256": "a0977ec0cf71f98df178acede1ef9a7878fdbdca55c66bf70f6f42d60097ed20",
+      "outputSha256": "87068f7bceb4201000c69ac10dc38bd7b62efdf695448290d67a43d0c5be445d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title states the duty for every groundwater extraction, while the chapter covers only classified extractions of rubric 53.",
+          "resolutionNote": "The title now names the classified extractions of rubric 53.",
+          "resolutionEvidence": ["p-c72543cbe603ddb9a990141e"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The scope of chapter 5.53 is not among the conditions.",
+          "resolutionNote": "Condition added from art. 5.53.1.1, § 1 and rubric 53.",
+          "resolutionEvidence": ["p-c72543cbe603ddb9a990141e", "p-616080d736b9a0de54f47319"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The extractions that rubric 53 leaves unclassified outside protection zone type III are missing, among them small short dewatering for works.",
+          "resolutionNote": "Exception added from the introduction of rubric 53.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319", "p-c71c1ef07d662b2559e980e2"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3",
+          "resolution": "RESOLVED",
+          "explanation": "Drainage that is unclassified in any zone is missing.",
+          "resolutionNote": "Exception added from the introduction of rubric 53.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contain an outdated currency remark and a remark on an earlier reviewer, and do not say what holds for extractions that are not classified.",
+          "resolutionNote": "Rewritten; the open question on construction dewatering is kept.",
+          "resolutionEvidence": ["p-8b0742966925110d35627a22", "p-c72543cbe603ddb9a990141e"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-11-03, the archived version of rubric 53 with the exclusions; the duty itself is older.",
+          "resolutionEvidence": [
+            "p-8b0742966925110d35627a22",
+            "p-616080d736b9a0de54f47319",
+            "p-c71c1ef07d662b2559e980e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b0742966925110d35627a22",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dc72be72-8b17-4b38-a5d2-b9d9a7c49b1d",
+      "inputSha256": "127f03621adabbb9ff333e233071911a80b17779f0559259226701631b3ee7dd",
+      "outputSha256": "ccb2eb07962da0d07cd64bceb658c0c24d36db24d9d4c61a2955b1aad3f14686",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the rule covers only monolandfills for dredging spoil. Operators of other landfills could think that it applies to them.",
+          "resolutionNote": "Condition added from the section heading and art. 5.2.5.1.1.",
+          "resolutionEvidence": ["p-a0b74376fdcf3c78108c966e", "p-a141c62ce520c22f5603ea60"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is any landfill operator conducting aftercare.",
+          "resolutionNote": "Limited to the operator of a monolandfill for dredging spoil.",
+          "resolutionEvidence": ["p-dc72be728b176b3805d2b9d9", "p-a0b74376fdcf3c78108c966e"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not name the type of landfill or the article.",
+          "resolutionNote": "The title now names both.",
+          "resolutionEvidence": ["p-dc72be728b176b3805d2b9d9", "p-a0b74376fdcf3c78108c966e"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The power to derogate in the permit is missing.",
+          "resolutionNote": "Exception added from art. 5.2.5.1.1.",
+          "resolutionEvidence": ["p-a141c62ce520c22f5603ea60"]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action does not say who approves what, nor that OVAM can act at the operator's expense.",
+          "resolutionNote": "Both added from the paragraph already quoted.",
+          "resolutionEvidence": ["p-dc72be728b176b3805d2b9d9"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations leave the scope open and do not say where other landfills are covered.",
+          "resolutionNote": "Rewritten: scope settled, other landfills referred to section 5.2.4.",
+          "resolutionEvidence": ["p-a0b74376fdcf3c78108c966e", "p-a141c62ce520c22f5603ea60"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2017-02-23, the archived version of art. 5.2.5.1.1; the duty itself is older.",
+          "resolutionEvidence": [
+            "p-dc72be728b176b3805d2b9d9",
+            "p-a141c62ce520c22f5603ea60",
+            "p-2e50cef0a6e66de6549382e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b74376fdcf3c78108c966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a141c62ce520c22f5603ea60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc72be728b176b3805d2b9d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e50cef0a6e66de6549382e1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+      "inputSha256": "e450f6bd210baa2b24563d91a59e80bbe4a271640debf3ee95d31b28614d5a2e",
+      "outputSha256": "15552df71f279453ad559cfcdffa53a8c120659b72960b2bcd85f9c75f4cfeb8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no period of application, so a deadline that passed in 2015 can appear as current.",
+          "resolutionNote": "Start 2008-05-15 and exclusive end 2016-01-01 added; the end is calculated from the calendar year of the season.",
+          "resolutionEvidence": ["p-e5f6f53b998938b8706f8122", "p-bc0c5469cbe9103666b05df8"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say when the deadline passed.",
+          "resolutionNote": "The title now says that it passed and when.",
+          "resolutionEvidence": ["p-e5f6f53b998938b8706f8122"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action is worded as a present duty.",
+          "resolutionNote": "Put in the past tense.",
+          "resolutionEvidence": ["p-e5f6f53b998938b8706f8122"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not say that the deadline has passed.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-e5f6f53b998938b8706f8122"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is only \"the party responsible\".",
+          "resolutionNote": "The Flemish Environment Agency is named, from art. 2.3.7.3.1.",
+          "resolutionEvidence": ["p-e5f6f53b998938b8706f8122", "p-9f25b060a2ff10d0a28390bc"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations do not say which rule applies now.",
+          "resolutionNote": "They now point to art. 2.3.7.3.1 and state that the exact end of the season is not archived.",
+          "resolutionEvidence": ["p-e5f6f53b998938b8706f8122", "p-9f25b060a2ff10d0a28390bc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5f6f53b998938b8706f8122",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0c5469cbe9103666b05df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f25b060a2ff10d0a28390bc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8b14ca5-8aef-462d-a002-d201a7c49b18",
+      "inputSha256": "e72841703829df4723fc4578dbae0e1b8778442197e1031adbbd7b854a0bac35",
+      "outputSha256": "4d3be4af710293c6306dcd134066b6d7837457921be56d1c4f5ac477eed69030",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The introduction of rubric 2.2.3 says that plant material composted at home or on a farm for use on own plots is not waste. Without it, a farmer or private person could think that the restriction applies.",
+          "resolutionNote": "Exception added from the introduction of rubric 2.2.3.",
+          "resolutionEvidence": ["p-c9e0fb7c6da089eb59498de1"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say which facilities rubric 2.2.3, a) covers.",
+          "resolutionNote": "Condition added: composting of green waste only.",
+          "resolutionEvidence": ["p-c9e0fb7c6da089eb59498de1"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor is only a rubric number.",
+          "resolutionNote": "The type of facility is now named.",
+          "resolutionEvidence": ["p-e8b14ca58aef362d6002d201", "p-c9e0fb7c6da089eb59498de1"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not name the article or the type of facility.",
+          "resolutionNote": "Both added.",
+          "resolutionEvidence": ["p-e8b14ca58aef362d6002d201", "p-c9e0fb7c6da089eb59498de1"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations leave the scope and the actor open.",
+          "resolutionNote": "Rewritten; what remains to be checked is the classification and the permit.",
+          "resolutionEvidence": ["p-e8b14ca58aef362d6002d201", "p-c9e0fb7c6da089eb59498de1"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start 2026-11-03, the archived version of the rubric; the article itself is older.",
+          "resolutionEvidence": ["p-e8b14ca58aef362d6002d201", "p-c9e0fb7c6da089eb59498de1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9e0fb7c6da089eb59498de1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-805a4d42-1c6a-403b-b9a9-85016f064d00 and validate.history fr-4d8a6354-335b-4afc-a885-3dfc4cbace13",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

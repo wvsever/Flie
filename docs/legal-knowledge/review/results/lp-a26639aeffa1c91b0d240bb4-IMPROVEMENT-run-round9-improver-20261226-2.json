@@ -1,0 +1,822 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a26639aeffa1c91b0d240bb4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-2",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d5a7b9b709507dd880ca95201b3986cfb26d00c9",
+  "startedAt": "2026-12-26T05:37:30Z",
+  "completedAt": "2026-12-26T05:39:37Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b"
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    }
+  ],
+  "assigned": [
+    "lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100",
+    "lk-f7ac6c02-8d95-4ea7-aaf6-3ae074f06101",
+    "lk-f7ac6c03-8d95-4ea7-aaf6-3ae074f06102",
+    "lk-f7ac6c04-8d95-4ea7-aaf6-3ae074f06103",
+    "lk-f7ac6c05-8d95-4ea7-aaf6-3ae074f06104",
+    "lk-f7ac6c07-8d95-4ea7-aaf6-3ae074f06106",
+    "lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105",
+    "lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108",
+    "lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109",
+    "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a",
+    "lk-f7ac6c0c-8d95-4ea7-aaf6-3ae074f0610b",
+    "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+    "lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d",
+    "lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a",
+    "lk-a76e0e73-a69d-4506-b867-cdd7498e3539",
+    "lk-8321a951-93a7-4126-ab1c-725b165cc573"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100",
+      "inputSha256": "b3710a0c31f76893e6fa8a7223fbcc171fe3fa59bb7b97f1c6e3de5fe0ac22ad",
+      "outputSha256": "1e2549ec4c2155ed59d9af9ae666044cc95394184c3e29c4aba0e5fd576521d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The material trigger is missing: Annex IV applies through art. 11(1), which requires technical documentation only for a HIGH-RISK AI system, drawn up before it is placed on the market or put into service and kept up to date. The record names only a provider \"subject to Annex IV\"; nowhere does it say high-risk, so title and actor suggest a wider group.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Actor: provider of a high-risk AI system (art. 6). Condition: documentation drawn up before placing on the market or putting into service and kept up to date (art. 11(1)); cite art. 11 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-c f2] The record states a present obligation and says only that the effective period was not reviewed, although the archived consolidation of 27 July 2026 fixes it: art. 113, third paragraph, (c), as amended by Regulation (EU) 2026/1744, applies chapter III sections 1 to 3 (art. 11 included) only from 2 December 2027 for high-risk systems under art. 6(2) and Annex III, and from 2 August 2028 for those under art. 6(1) and Annex I. Neither date has been reached. Art. 111(2) further limits the application to systems already on the market before those dates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing with evidence from art. 113(c): applies from 2 December 2027 (Annex III systems) or 2 August 2028 (Annex I systems); mention the art. 111(2) transition; drop the statement that the period was not reviewed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-c f3] Art. 11(1) as amended by Regulation (EU) 2026/1744 lets SMEs, start-ups included, and small mid-caps give the Annex IV elements in simplified form, using the Commission form. This is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the simplified form for SMEs and small mid-caps (art. 11(1), second subparagraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c95c6f70291caf1e55973c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7ac6c02-8d95-4ea7-aaf6-3ae074f06101",
+      "inputSha256": "15d1544152d91da1ff9e88f6c61dc2c8ef8d1b9e4242c34de305d399c8a75862",
+      "outputSha256": "85f19e75c0e94545f63bc8e9afd3e38ce5ddab8e8944be3ad087435104eea942",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The material trigger is missing: Annex IV applies through art. 11(1), which requires technical documentation only for a HIGH-RISK AI system, drawn up before it is placed on the market or put into service and kept up to date. The record names only a provider \"subject to Annex IV\"; nowhere does it say high-risk, so title and actor suggest a wider group.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: provider of a high-risk AI system (art. 6). Condition: documentation drawn up before placing on the market or putting into service and kept up to date (art. 11(1)); cite art. 11 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-c f2] The record states a present obligation and says only that the effective period was not reviewed, although the archived consolidation of 27 July 2026 fixes it: art. 113, third paragraph, (c), as amended by Regulation (EU) 2026/1744, applies chapter III sections 1 to 3 (art. 11 included) only from 2 December 2027 for high-risk systems under art. 6(2) and Annex III, and from 2 August 2028 for those under art. 6(1) and Annex I. Neither date has been reached. Art. 111(2) further limits the application to systems already on the market before those dates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing with evidence from art. 113(c): applies from 2 December 2027 (Annex III systems) or 2 August 2028 (Annex I systems); mention the art. 111(2) transition; drop the statement that the period was not reviewed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-c f3] Art. 11(1) as amended by Regulation (EU) 2026/1744 lets SMEs, start-ups included, and small mid-caps give the Annex IV elements in simplified form, using the Commission form. This is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the simplified form for SMEs and small mid-caps (art. 11(1), second subparagraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c95c6f70291caf1e55973c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7ac6c03-8d95-4ea7-aaf6-3ae074f06102",
+      "inputSha256": "06b907c385a902bbad9cab66b1bb02b00be52c123dac98fb495089cef50b8f79",
+      "outputSha256": "77156d0c269a3081555f331f4c2512a7d7d45c211977a64b35e4a7573d53cae2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The material trigger is missing: Annex IV applies through art. 11(1), which requires technical documentation only for a HIGH-RISK AI system, drawn up before it is placed on the market or put into service and kept up to date. The record names only a provider \"subject to Annex IV\"; nowhere does it say high-risk, so title and actor suggest a wider group.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: provider of a high-risk AI system (art. 6). Condition: documentation drawn up before placing on the market or putting into service and kept up to date (art. 11(1)); cite art. 11 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-c f2] The record states a present obligation and says only that the effective period was not reviewed, although the archived consolidation of 27 July 2026 fixes it: art. 113, third paragraph, (c), as amended by Regulation (EU) 2026/1744, applies chapter III sections 1 to 3 (art. 11 included) only from 2 December 2027 for high-risk systems under art. 6(2) and Annex III, and from 2 August 2028 for those under art. 6(1) and Annex I. Neither date has been reached. Art. 111(2) further limits the application to systems already on the market before those dates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing with evidence from art. 113(c): applies from 2 December 2027 (Annex III systems) or 2 August 2028 (Annex I systems); mention the art. 111(2) transition; drop the statement that the period was not reviewed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-c f3] Art. 11(1) as amended by Regulation (EU) 2026/1744 lets SMEs, start-ups included, and small mid-caps give the Annex IV elements in simplified form, using the Commission form. This is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the simplified form for SMEs and small mid-caps (art. 11(1), second subparagraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c95c6f70291caf1e55973c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7ac6c04-8d95-4ea7-aaf6-3ae074f06103",
+      "inputSha256": "087eb989e035573f1ba1cfce2239c26292a7d17320329d3481e6535d38b9e739",
+      "outputSha256": "69100d2146c4b69a251df87c881474f916663f6afca7f1c207dfb7aa67f88688",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] Art. 53(2) exempts providers of models released under a free and open-source licence whose parameters, architecture information and usage information are public from art. 53(1)(b), hence from Annex XII, unless the model has systemic risk. The record tells the reader to look at the art. 53 exceptions without stating this one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add the open-source exception of art. 53(2) and its limit for models with systemic risk, with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The open-source exception, the recipients and the application dates added.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-c f2] The archived text settles the period left open: chapter V applies from 2 August 2025 (art. 113(b)), and providers of models placed on the market before that date must comply by 2 August 2027 (art. 111(3)).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both dates with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The open-source exception, the recipients and the application dates added.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-c f3] The recipient is left vague (\"downstream documentation\"): art. 53(1)(b) makes it available to providers of AI systems who intend to integrate the model, and without prejudice to intellectual property and trade secrets.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the recipient and the reservation for intellectual property and trade secrets.",
+          "resolutionNote": "Accepted after reading the archived text. The open-source exception, the recipients and the application dates added.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74199e71b2caadf1a501b3ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7ac6c05-8d95-4ea7-aaf6-3ae074f06104",
+      "inputSha256": "01485bc4ae150c3cd9b3d2101325ddb75ecffbe9acec5c58e6bcf3fa225a2a42",
+      "outputSha256": "3f7a183696e0c4c35837dc403d62414ad4281fad5c0caffff8690d7a065b8130",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The dates appear only in the action text and the timing array is empty. The actor \"supplier\" is also wider than art. 4(1), which has manufacturers, importers and downstream users classify; a distributor may use the classification already made (art. 4(5)).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Move 1 May 2025 and 1 November 2026 to timing and name manufacturer, importer or downstream user as the actor.",
+          "resolutionNote": "Accepted after reading the archived text. The dates moved to the timing and the actor named after art. 4(1).",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6897d85eed5ceb3f05afce46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7ac6c07-8d95-4ea7-aaf6-3ae074f06106",
+      "inputSha256": "016040418ecc676534ad40ce030a3d9eee5cfb38427985fb674fabe2ea473ac4",
+      "outputSha256": "671037bfb7f0618fadeb0b5115ea09b24dec9d53b0dfdff4de6303a523c78baa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The trigger is left as \"the stated concentration\": the record never gives it. Note 1 to table 3.6.2 sets at least 0.1 %, by weight for solids and liquids and by volume for gases. The generic limit at which the mixture itself is classified is 1.0 %. Without these figures the duty cannot be understood from the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State: category 2 carcinogen present at ≥ 0.1 % (weight, or volume for gases); add as context that classification of the mixture as category 2 starts at ≥ 1.0 %.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The 0.1 % trigger, its unit, the classification limit and the link with REACH art. 31(3) stated.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-c f2] The operative duty is REACH art. 31(3)(b): on request of the recipient (a downstream user or distributor, art. 3(34)), for a mixture that is NOT classified as hazardous but contains the substance at ≥ 0.1 % by weight (non-gaseous mixtures). For a classified mixture the sheet is due without request (art. 31(1)).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the recipient, the non-classified condition and a link to the REACH art. 31(3) proposition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The 0.1 % trigger, its unit, the classification limit and the link with REACH art. 31(3) stated.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-04ec103901acc37c9a57af63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105",
+      "inputSha256": "ed6802c633bbd53abe9afef4cf0239c8d6fb7f4a9338224ddce82c2755546311",
+      "outputSha256": "377b4c3d119a273bb03a64d67d841f60ed398c58cfb6b5492b12df110b6777ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The trigger is left as \"the stated concentration\": the record never gives it. Note 1 to table 4.2.2 sets ≥ 0.1 % (weight, or volume for gases); classification of the mixture as category 2 starts at ≥ 1 %.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the ≥ 0.1 % trigger and, as context, the ≥ 1 % classification limit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The 0.1 % trigger, the classification limit and the transition dates of points 4.2.2.4 and 4.2.3.4 stated.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-c f2] The transition in the same section is omitted. The mixture criteria of 4.2.3.1, to which note 1 belongs, apply from 1 May 2026 at the latest, and mixtures placed on the market before that date need not be classified under them until 1 May 2028 (4.2.3.4). For substances the dates are 1 May 2025 and 1 November 2026 (4.2.2.4). The record only says that transition dates should be verified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the dates of 4.2.2.4 and 4.2.3.4 as timing, with evidence from p-38ebcd20 and p-9c950b06.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The 0.1 % trigger, the classification limit and the transition dates of points 4.2.2.4 and 4.2.3.4 stated.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38ebcd2024b08b45db52df28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c950b060ede42e4f8eccea9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108",
+      "inputSha256": "560ccd92ff626f60b72d969e7af79630b7831a6fccf0e54b6aed435b1bda9aab",
+      "outputSha256": "969e2f8ada264bbc23e9ba97f9546b5d1f9cf7eb1ad705fede9fe470ef536cb7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The two things a reader needs are missing: the trigger (epoxy compounds with an average molecular weight of 700 or lower) is replaced by \"qualifying epoxy compounds\", and the statement itself (EUH205) is not given but left to another record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the ≤ 700 average molecular weight condition, the label of the packaging, the EUH205 wording (evidence in p-899ba0dd) and the exception where the information is already on the label; absorb lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The molecular-weight condition and the EUH205 wording stated; lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109 merged into this record.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109",
+      "inputSha256": "adf66db863f810c0df8452128f69ee44d1bf6da68f8595558fca64938f6e1f1f",
+      "outputSha256": "04493f9f15b6233879df497bb41d802dad9d8a422e48b2d8e92e7aca986b7bcb",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The passage addresses nobody but the label: under Annex II 2.5 the SUPPLIER puts EUH205 on the packaging. The \"safety professional recording supplier label warnings\" and the advice to \"preserve official wording\" have no support in the cited text. The record holds only the second half of the sentence whose first half is lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108; neither is complete alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108: supplier, mixture with epoxy compounds of average molecular weight ≤ 700, statement EUH205, unless already on the label. Retire this record as merged.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. Merged into lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108. Merged into lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108.",
+          "resolutionEvidence": ["p-899ba0dd3f34f17e0d10ad56"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": ["lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108"]
+    },
+    {
+      "propositionId": "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a",
+      "inputSha256": "c2a51d945c6ec2e72c491258706e36d9b72f771b749b95814f9abc438d0992e6",
+      "outputSha256": "789ea6c4e950a11b7a60b01c2c12250873eedbe02ca0dc2343eec79f509796f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] Point 2.8 ends with an exception (M12): where the mixture is labelled under point 2.4 (isocyanates) or 2.5 (epoxy), EUH208 may be left off for the substance concerned. The record only advises to \"read point 2.8 omission\". This matters for construction resins, foams and sealants.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception with its evidence from p-899ba0dd.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception for points 2.4 and 2.5 and the limits of table 3.4.6 added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-c f2] \"Non-sensitising classified mixtures\" can be read as mixtures classified as something else. The text covers every mixture NOT classified as sensitising, also one that is not classified at all.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"supplier of a mixture that is not classified as sensitising but contains at least one sensitising substance at or above the table 3.4.6 limit\" (0.1 %, or 0.01 % for subcategory 1A; one tenth of a specific limit where one exists).",
+          "resolutionNote": "Accepted after reading the archived text. The exception for points 2.4 and 2.5 and the limits of table 3.4.6 added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc96a644bddd313f33e53f9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7ac6c0c-8d95-4ea7-aaf6-3ae074f0610b",
+      "inputSha256": "6d4ff9ca765703d890f56fe3b11be7534c0668050aa238c9cb140554245469e6",
+      "outputSha256": "5da94081e93ed612e39386b510ebec6907cb4c316ac98cf100b795b374ca9320",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The conditions are not stated: the names must be put on the packaging LABEL; the rule concerns sensitising substances OTHER than the one because of which the mixture is classified; and the trigger is a concentration equal to or above table 3.4.6 of Annex I (0.1 %, or 0.01 % for subcategory 1A, or one tenth of a specific limit). The record says only \"qualifying\" and \"the specified concentration criteria\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the label, the \"other than\" condition and the table 3.4.6 threshold.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The label, the condition on other substances and the limits of table 3.4.6 stated.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc96a644bddd313f33e53f9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+      "inputSha256": "efc75be226137b899e15da6aa57d4a80266e9e787798690a793be3320c5fff03",
+      "outputSha256": "35ea71a7575488037a83e60ffa92c659afa174394a7ff8d8b773c1a8beb71b97",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] Part 5 of Annex II works only through art. 29(3), which covers a hazardous substance or mixture of Part 5 offered to the PUBLIC WITHOUT PACKAGING. The record hides this behind \"within Article 29(3)\" and \"qualifying\". A construction reader would conclude that every ready-mix delivery needs a copy of the label under this rule; whether a delivery to a professional site falls under it is not settled by the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the conditions: hazardous mixture, offered to the public, without packaging (art. 29(3)), cite art. 29(3), and record that application to business-to-business deliveries is not settled here (there the safety data sheet duty of REACH art. 31 applies).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The conditions of art. 29(3) and the start date of the quoted wording added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-c f2] The quoted wording is the Part 5 text replaced by Regulation (EU) 2024/2865 (marked M37), Annex II, point 2. Under art. 2(3a) of that regulation, inserted by Regulation (EU) 2025/2439, that point applies only from 1 January 2028; until 31 December 2027 it may be applied voluntarily (art. 2(6)). The consolidated text shows it without that date. Until then the former Part 5 applies, and its wording is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record that this version applies from 1 January 2028 (voluntarily before), citing eu-clp-application-dates-regulation-2025-2439 and eu-clp-amending-regulation-2024-2865; archive the former Part 5 and check whether its sentence on ready-mixed concrete is the same before stating a present duty.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted after reading the archived text. The conditions of art. 29(3) and the start date of the quoted wording added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-405745b0e3832d4c8d0ce39b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d029ceb961b5521cfe079d26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d",
+      "inputSha256": "65c9ef361de5142471cf5f08b7c2ae24fb6cc7501db4675c8e715daef63d60d9",
+      "outputSha256": "ae76ff634f27e8a5b1c24500f55d6a15cae3db777f16f7c53844fb11852fc390",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The starting date is missing. Art. 39(1): downstream users must comply with art. 37 within twelve months after receiving a registration number that their supplier communicates in a safety data sheet. The timing array is empty and the duty reads as immediate and unlimited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing from art. 39(1) with evidence (p-f4a2eef3), and note that workplace chemical-agents law can require measures earlier.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The starting period of art. 39(1) added.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a",
+      "inputSha256": "67b4be26c5d91324c667cf37009cb548c17f75c157c05e89eff955084a6741fe",
+      "outputSha256": "8b087d19686b7b0e3cb0f83b56e2b2d3aaf0d96b547d4a9d9e66f508a491cffa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] Art. 39(1) gives downstream users twelve months to comply with art. 37 after receiving a registration number in a safety data sheet. This is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 39(1) start date as timing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The starting period of art. 39(1) added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a76e0e73-a69d-4506-b867-cdd7498e3539",
+      "inputSha256": "9dce9c25a2bfb96f3f1f2269af5a0412a767dfdf800f10bfbf8c49efefb2df98",
+      "outputSha256": "5fca32a9c253f68aaaf0971670e2c8a62d37150ae7c9aef4b90d473371cd97f9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The title promises the scope exclusions but the record lists none, so it is of little use for retrieval. The text continues in the same article: radioactive substances under Directive 96/29/Euratom, substances under customs supervision, non-isolated intermediates and the transport of dangerous substances; art. 2(2) adds that waste is not a substance, mixture or article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the exclusions of art. 2(1)(a) to (d) and the waste rule of art. 2(2), with evidence.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The exclusions themselves stated instead of the opening words only.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8321a951-93a7-4126-ab1c-725b165cc573",
+      "inputSha256": "90a8b6f4c67ebb2494ef77941d4f3d864239e370628f913d7bb54ae5efe27035",
+      "outputSha256": "d6b30ccc9d86938761879d4613b9ba58372806ff8ac291804365c2a41748e0de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-c f1] The R.T. Gaz, which prevails, puts the duty to give the operator the attestation on the INSTALLER (art. 98, § 3: \"l'installateur est tenu de fournir au GRD\"), while III.c.3 puts it on the grid user. The record quotes both but calls it \"the same duty\" and does not point out the different duty holder. For a construction company doing gas work this is the binding point.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e9"],
+          "proposedCorrection": "State in the condition and in the limitations that under art. 98, § 3 the installer itself owes the attestation to the operator, unlike III.c.3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The installer named as the person who owes the attestation under R.T. Gaz art. 98, § 3.",
+          "resolutionEvidence": [
+            "p-9d3412753a50f8c3b217fe01",
+            "p-14a2e9fe0351275133244257",
+            "p-b7ed3ce01ac3f2d3b716bff6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d3412753a50f8c3b217fe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a2e9fe0351275133244257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7ed3ce01ac3f2d3b716bff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b53e00a61c8c161cf5aae5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

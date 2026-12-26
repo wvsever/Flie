@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5d5eb9445e60a973765b2a25",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "startedAt": "2026-12-25T08:52:10Z",
+  "completedAt": "2026-12-25T08:58:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+    "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+    "lk-3ddbbc43-882d-403f-af80-dec29ca41aa3",
+    "lk-7016b71a-2f4a-42a2-af92-000000000123",
+    "lk-7016b71a-2f4a-42a2-af92-000000000125",
+    "lk-7016b71a-2f4a-42a2-af92-000000000151",
+    "lk-7016b71a-2f4a-42a2-af92-000000000155"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 109,
+      "detail": "exit 0; 10071 propositions (worktree at main b52a12575c4c with the corrections); no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8,
+      "detail": "10071 records, 4410 edges, 0 errors, 0 dependency cycles, 66 warnings, none naming a changed record"
+    },
+    {
+      "command": "validate.proposition fr-c2fc0cae-493c-4336-a7ef-8d86ea2e6d13 and validate.history fr-4f88c924-8c17-41f2-a695-f09284e38408",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 7 records at main b52a12575c4c (expectedDigests matched); history requires an IMPROVEMENT chain from the seven starting digests"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+      "inputSha256": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+      "outputSha256": "932e6147a5620fd8c5879da4517a8b32f05680061b9502163e0f91d21bbacfa6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "notes": "Merge survivor for lk-7016b71a-2f4a-42a2-af92-000000000125; content of the 31 May 2015 VLAREM I list stays unknown.",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate pair: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 states the same Annex I rubric 15.5 category A row (same row text in Codex per-rubric item and in table version 1356683, both without end date). This record is the one to keep: its row, category, Art. 21 scope and exclusions and Annex I footnotes verify against the archived text. The merge needs a MERGED_FROM edge here, which is missing.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep this record. Add MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000125 and retire lk-7016b71a-2f4a-42a2-af92-000000000125 as MERGED with this record as successor; optionally add lk-7016b71a-2f4a-42a2-af92-000000000125's per-rubric Codex quotation as supplementary evidence. No change to the stated rule.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540305 (from 2014-10-04, no end date) give the same rubric 15.5 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000125 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000125 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/id",
+          "explanation": "[Opus claude-w25-rev-b f1] Survivor of the duplicate pair for Annex I rubric 15.5: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 states the same category A row; that record should be merged into this one, which then needs a MERGED_FROM edge (handled on lk-7016b71a-2f4a-42a2-af92-000000000125).",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540305 (from 2014-10-04, no end date) give the same rubric 15.5 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000125 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000125 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-154 f1] The date 2024-02-12 is the start of the archived version of Art. 21 of VLAREBO, while the Annex I row is archived from 1 April 2019. The date is therefore later than necessary for the rule itself. It is not too early, it lies in the past, so it does not hide the rule today, and the note says which article sets it.",
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12", "e13", "e14"],
+          "id": "f3",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Unchanged: the applicationFrom date stays the start of the archived art. 21 version (2024-02-12); this improvement does not change it.",
+          "resolutionEvidence": ["e8"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 states the same VLAREBO Annex I row (rubric 15.5, STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN, category A) from Codex fragment version 1540305, whose row text and category are identical to consolidated version 1356683 cited here. Two ACTIVE records state one rule.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe (it states the art. 21 scope, exclusions and footnotes); mark lk-7016b71a-2f4a-42a2-af92-000000000125 MERGED with this record as successor and add a MERGED_FROM relationship here, as done for rubric 30.4.",
+          "rootCause": "OTHER",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540305 (from 2014-10-04, no end date) give the same rubric 15.5 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000125 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000125 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Lifecycle-ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 states the same rule: VLAREBO Annex I rubric 15.5 STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN, category A (quoted from per-rubric Codex version 1540305, wording and letter identical to version 1356683 row 15.5). Two active records for one rule would be counted twice. This record is the more complete one (art. 21 scope, exclusions and legend).",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe. Mark lk-7016b71a-2f4a-42a2-af92-000000000125 MERGED with this record as successor and add a MERGED_FROM relationship on this record to lk-7016b71a-2f4a-42a2-af92-000000000125.",
+          "rootCause": "OTHER",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540305 (from 2014-10-04, no end date) give the same rubric 15.5 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000125 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000125 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ]
+    },
+    {
+      "propositionId": "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+      "inputSha256": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+      "outputSha256": "946af8cc6904d31778ba78d46ddce85550665066e6475d7945832c6aa090dc1a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "notes": "Merge survivor for lk-7016b71a-2f4a-42a2-af92-000000000151; content of the 31 May 2015 VLAREM I list stays unknown.",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate pair: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 states the same Annex I rubric 4.5 category A row (same row text in Codex per-rubric item and in table version 1356683, both without end date). This record is the one to keep: its row, category, Art. 21 scope and exclusions and Annex I footnotes verify against the archived text. The merge needs a MERGED_FROM edge here, which is missing.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep this record. Add MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000151 and retire lk-7016b71a-2f4a-42a2-af92-000000000151 as MERGED with this record as successor; optionally add lk-7016b71a-2f4a-42a2-af92-000000000151's per-rubric Codex quotation as supplementary evidence and its quantity (more than 10 t). No change to the stated rule.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540435 (from 2016-02-01, no end date) give the same rubric 4.5 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000151 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000151 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15 and its quantity (more than 10 t) is now stated under quantities; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/id",
+          "explanation": "[Opus claude-w25-rev-b f1] Survivor of the duplicate pair for Annex I rubric 4.5: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 states the same category A row; that record should be merged into this one, which then needs a MERGED_FROM edge (handled on lk-7016b71a-2f4a-42a2-af92-000000000151).",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540435 (from 2016-02-01, no end date) give the same rubric 4.5 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000151 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000151 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15 and its quantity (more than 10 t) is now stated under quantities; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 states the same VLAREBO Annex I row (rubric 4.5, storage of more than 10 t of coating products excluding rubrics 17 and 48, category A) from Codex fragment version 1540435, whose row text and category are identical to consolidated version 1356683 cited here. Two ACTIVE records state one rule.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-22b74778-e2a3-425f-87ce-714a2eecdfad (it states the art. 21 scope, exclusions and footnotes); mark lk-7016b71a-2f4a-42a2-af92-000000000151 MERGED with this record as successor and add a MERGED_FROM relationship here.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540435 (from 2016-02-01, no end date) give the same rubric 4.5 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000151 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000151 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15 and its quantity (more than 10 t) is now stated under quantities; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Lifecycle-ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 states the same rule: VLAREBO Annex I rubric 4.5 (storage of more than 10 tonnes of coating products, except those under rubrics 17 and 48), category A, quoted from per-rubric Codex version 1540435 with wording and letter identical to version 1356683 row 4.5. Two active records for one rule would be counted twice. This record is the more complete one (art. 21 scope, exclusions and legend).",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-22b74778-e2a3-425f-87ce-714a2eecdfad. Mark lk-7016b71a-2f4a-42a2-af92-000000000151 MERGED with this record as successor and add a MERGED_FROM relationship on this record to lk-7016b71a-2f4a-42a2-af92-000000000151.",
+          "rootCause": "OTHER",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540435 (from 2016-02-01, no end date) give the same rubric 4.5 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000151 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000151 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15 and its quantity (more than 10 t) is now stated under quantities; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ]
+    },
+    {
+      "propositionId": "lk-3ddbbc43-882d-403f-af80-dec29ca41aa3",
+      "inputSha256": "f9611e7d7309a45e99cea3c07bff5aa89acfd26c5283581b0912f483d716d884",
+      "outputSha256": "26429df790b82d166f8064cd8e3f00be6e8bbad88855ae5ddc945500346c463a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "notes": "Merge survivor for lk-7016b71a-2f4a-42a2-af92-000000000123; content of the 31 May 2015 VLAREM I list stays unknown.",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate pair: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000123 states the same Annex I rubric 15.2 category A row (same row text in Codex per-rubric item and in table version 1356683, both without end date). This record is the one to keep: its row, category, Art. 21 scope and exclusions and Annex I footnotes verify against the archived text. The merge needs a MERGED_FROM edge here, which is missing.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep this record. Add MERGED_FROM lk-7016b71a-2f4a-42a2-af92-000000000123 and retire lk-7016b71a-2f4a-42a2-af92-000000000123 as MERGED with this record as successor; optionally add lk-7016b71a-2f4a-42a2-af92-000000000123's per-rubric Codex quotation as supplementary evidence. No change to the stated rule.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540305 (from 2014-10-04, no end date) give the same rubric 15.2 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000123 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000123 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/id",
+          "explanation": "[Opus claude-w25-rev-b f1] Survivor of the duplicate pair for Annex I rubric 15.2: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000123 states the same category A row; that record should be merged into this one, which then needs a MERGED_FROM edge (handled on lk-7016b71a-2f4a-42a2-af92-000000000123).",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540305 (from 2014-10-04, no end date) give the same rubric 15.2 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000123 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000123 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000123 ('VLAREBO Annex I (pre-June 2015) 15.2 motor vehicle workshop') states the same rule, the same Annex I row (rubric 15.2, category A) with the same wording, cited from Annex I fragment version 1540305 (p-8321c7c4196dfeb5727f7fc3), which in the archived JSON shows the identical row and category as consolidated version 1356683 cited here.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (it already states the art. 21 scope, exclusions and the category legend that the other record lacks); mark lk-7016b71a-2f4a-42a2-af92-000000000123 as merged into it with a MERGED_FROM edge here and successorIds on the merged record, carrying nothing over unless it adds evidence.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540305 (from 2014-10-04, no end date) give the same rubric 15.2 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000123 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000123 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f1] ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000123 states the same VLAREBO Annex I rule (rubric 15.2, motor vehicle workshops other than 15.3 and 15.5, category A) from fragment version 1540305 with identical wording, so the corpus counts one rule twice; this record has no MERGED_FROM edge to it.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (it carries the consolidated version 1356683 citation, the art. 21 scope and exclusions). Add a MERGED_FROM relationship to lk-7016b71a-2f4a-42a2-af92-000000000123 and set that record to MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3].",
+          "rootCause": "OTHER",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the Annex I table version 1356683 (from 2019-04-01, no end date) and the per-rubric Codex item version 1540305 (from 2014-10-04, no end date) give the same rubric 15.2 row text and category A, so lk-7016b71a-2f4a-42a2-af92-000000000123 states the same rule. This record is kept (it states the art. 21 scope, the five art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4)); lk-7016b71a-2f4a-42a2-af92-000000000123 is now MERGED with this record as successor and a MERGED_FROM edge to it was added here. Its per-rubric quotation is carried over as e15; the stated rule and its dates are unchanged.",
+          "resolutionEvidence": ["e2", "e3", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000123",
+      "inputSha256": "67fd9dc7b12c25037a96ae5a0c8cff5b74c207017f0e6833205a998b87178cb0",
+      "outputSha256": "4c50a4fe0c067742470456606adf978b089fc4e68b37d51ef3ca750c858bd603",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "MERGE",
+      "successorIds": ["lk-3ddbbc43-882d-403f-af80-dec29ca41aa3"],
+      "notes": "Merged into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3; only a dated limitation was added to the stated content.",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same VLAREBO Annex I row (rubric 15.2, category A) for the same actor and scope. The archived Codex per-rubric item version 1540305 (from 2014-10-04) quoted here and the full Annex I table version 1356683 (from 2019-04-01, no end date) both give the identical row text and category A, so the two records are one rule counted twice. lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 also carries the Art. 21 scope (operation begun before 1 June 2015; after 31 May 2015 the column-8 list applies), the Art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4); this record holds them only as limitation text.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "MERGE: keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3. Retire this record as MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3] and add the matching MERGED_FROM edge on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3; carry this record's quotation from Codex version 1540305 (from 2014-10-04) into the survivor as supplementary evidence. Keep this record as history.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540305 quoted here (e1) and the Annex I table version 1356683 quoted in lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 give the same rubric 15.2 row text and category A. Lifecycle set to MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3]; the MERGED_FROM back-edge was added on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3, which also received this record's quotation (as e15). This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same rule, Annex I rubric 15.2 of VLAREBO assigning category A to the installation for operations begun before 1 June 2015, with the same row text (identical in Codex item version 1356683 and in the per-rubric Annex I item cited here) and a fuller statement of the art. 21 conditions and exclusions. Two ACTIVE records for one rule double-count it.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3); add a MERGED_FROM edge on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3, retain this record as history with its per-rubric version evidence carried over if useful, and remove it from the active set.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540305 quoted here (e1) and the Annex I table version 1356683 quoted in lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 give the same rubric 15.2 row text and category A. Lifecycle set to MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3]; the MERGED_FROM back-edge was added on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3, which also received this record's quotation (as e15). This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same VLAREBO Annex I rubric 15.2 category A row (archived Codex item version 1356683, which reads word for word as version 1540305 quoted here), with the art. 21 scope and the category A meaning; both records are ACTIVE and no merge edge exists, so the rule is counted twice.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3, which carries the fuller evidence): mark this record MERGED with a MERGED_INTO edge and add the MERGED_FROM back-edge on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540305 quoted here (e1) and the Annex I table version 1356683 quoted in lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 give the same rubric 15.2 row text and category A. Lifecycle set to MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3]; the MERGED_FROM back-edge was added on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3, which also received this record's quotation (as e15). This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: active record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same VLAREBO Annex I rubric 15.2 category A row (same archived Codex table, quoted word for word in both), with the art. 21 applicability conditions and exclusions as structured fields; this record repeats the rule with only a limitation-level guard and no merge edge, so the rule is counted twice.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3): record MERGED_FROM on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and a merged/superseded lifecycle on this record, keeping its text and history.",
+          "rootCause": "OTHER",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540305 quoted here (e1) and the Annex I table version 1356683 quoted in lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 give the same rubric 15.2 row text and category A. Lifecycle set to MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3]; the MERGED_FROM back-edge was added on lk-3ddbbc43-882d-403f-af80-dec29ca41aa3, which also received this record's quotation (as e15). This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000125",
+      "inputSha256": "8e7db8be9f7e9337f5016e77d74c273a34b49a1e86fbad6f7468dd92283fba95",
+      "outputSha256": "49a7bc005208fafd44da52cbea17399fe768536ff4e1b8089a27f55caabcc591",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "MERGE",
+      "successorIds": ["lk-1241ac74-12bd-45b8-9241-925e1d39cefe"],
+      "notes": "Merged into lk-1241ac74-12bd-45b8-9241-925e1d39cefe; only a dated limitation was added to the stated content.",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same VLAREBO Annex I row (rubric 15.5, category A) for the same actor and scope. The archived Codex per-rubric item version 1540305 (from 2014-10-04) quoted here and the full Annex I table version 1356683 (from 2019-04-01, no end date) both give the identical row text and category A, so the two records are one rule counted twice. lk-1241ac74-12bd-45b8-9241-925e1d39cefe also carries the Art. 21 scope (operation begun before 1 June 2015; after 31 May 2015 the column-8 list applies), the Art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4); this record holds them only as limitation text.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "MERGE: keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe. Retire this record as MERGED with successorIds [lk-1241ac74-12bd-45b8-9241-925e1d39cefe] and add the matching MERGED_FROM edge on lk-1241ac74-12bd-45b8-9241-925e1d39cefe; carry this record's quotation from Codex version 1540305 (from 2014-10-04) into the survivor as supplementary evidence. Keep this record as history.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540305 quoted here (e1) and the Annex I table version 1356683 quoted in lk-1241ac74-12bd-45b8-9241-925e1d39cefe give the same rubric 15.5 row text and category A. Lifecycle set to MERGED with successorIds [lk-1241ac74-12bd-45b8-9241-925e1d39cefe]; the MERGED_FROM back-edge was added on lk-1241ac74-12bd-45b8-9241-925e1d39cefe, which also received this record's quotation (as e15). This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same rule, Annex I rubric 15.5 of VLAREBO assigning category A to the installation for operations begun before 1 June 2015, with the same row text (identical in Codex item version 1356683 and in the per-rubric Annex I item cited here) and a fuller statement of the art. 21 conditions and exclusions. Two ACTIVE records for one rule double-count it.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe); add a MERGED_FROM edge on lk-1241ac74-12bd-45b8-9241-925e1d39cefe, retain this record as history with its per-rubric version evidence carried over if useful, and remove it from the active set.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540305 quoted here (e1) and the Annex I table version 1356683 quoted in lk-1241ac74-12bd-45b8-9241-925e1d39cefe give the same rubric 15.5 row text and category A. Lifecycle set to MERGED with successorIds [lk-1241ac74-12bd-45b8-9241-925e1d39cefe]; the MERGED_FROM back-edge was added on lk-1241ac74-12bd-45b8-9241-925e1d39cefe, which also received this record's quotation (as e15). This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same VLAREBO Annex I rubric 15.5 category A row (archived Codex item version 1356683, which reads word for word as version 1540305 quoted here), with the art. 21 scope and the category A meaning; both records are ACTIVE and no merge edge exists, so the rule is counted twice.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe, which carries the fuller evidence): mark this record MERGED with a MERGED_INTO edge and add the MERGED_FROM back-edge on lk-1241ac74-12bd-45b8-9241-925e1d39cefe.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540305 quoted here (e1) and the Annex I table version 1356683 quoted in lk-1241ac74-12bd-45b8-9241-925e1d39cefe give the same rubric 15.5 row text and category A. Lifecycle set to MERGED with successorIds [lk-1241ac74-12bd-45b8-9241-925e1d39cefe]; the MERGED_FROM back-edge was added on lk-1241ac74-12bd-45b8-9241-925e1d39cefe, which also received this record's quotation (as e15). This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: active record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same VLAREBO Annex I rubric 15.5 category A row (same archived Codex table, quoted word for word in both), with the art. 21 applicability conditions and exclusions as structured fields; this record repeats the rule with only a limitation-level guard and no merge edge, so the rule is counted twice.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe): record MERGED_FROM on lk-1241ac74-12bd-45b8-9241-925e1d39cefe and a merged/superseded lifecycle on this record, keeping its text and history.",
+          "rootCause": "OTHER",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540305 quoted here (e1) and the Annex I table version 1356683 quoted in lk-1241ac74-12bd-45b8-9241-925e1d39cefe give the same rubric 15.5 row text and category A. Lifecycle set to MERGED with successorIds [lk-1241ac74-12bd-45b8-9241-925e1d39cefe]; the MERGED_FROM back-edge was added on lk-1241ac74-12bd-45b8-9241-925e1d39cefe, which also received this record's quotation (as e15). This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000151",
+      "inputSha256": "6d423343a17ea96c483bc01c7ee0235b2fe536410a619f141f1dfd479fd5876c",
+      "outputSha256": "c6aa751e00952c6a525409563e0b04d12802ede7fed3cdeb8fea89d442a2fd1a",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "MERGE",
+      "successorIds": ["lk-22b74778-e2a3-425f-87ce-714a2eecdfad"],
+      "notes": "Merged into lk-22b74778-e2a3-425f-87ce-714a2eecdfad; only a dated limitation was added to the stated content.",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-22b74778-e2a3-425f-87ce-714a2eecdfad states the same VLAREBO Annex I row (rubric 4.5, category A) for the same actor and scope. The archived Codex per-rubric item version 1540435 (from 2016-02-01) quoted here and the full Annex I table version 1356683 (from 2019-04-01, no end date) both give the identical row text and category A, so the two records are one rule counted twice. lk-22b74778-e2a3-425f-87ce-714a2eecdfad also carries the Art. 21 scope (operation begun before 1 June 2015; after 31 May 2015 the column-8 list applies), the Art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4); this record holds them only as limitation text.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "MERGE: keep lk-22b74778-e2a3-425f-87ce-714a2eecdfad. Retire this record as MERGED with successorIds [lk-22b74778-e2a3-425f-87ce-714a2eecdfad] and add the matching MERGED_FROM edge on lk-22b74778-e2a3-425f-87ce-714a2eecdfad; carry this record's quotation from Codex version 1540435 (from 2016-02-01) and its quantity (more than 10 t) into the survivor as supplementary evidence. Keep this record as history.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540435 quoted here (e1) and the Annex I table version 1356683 quoted in lk-22b74778-e2a3-425f-87ce-714a2eecdfad give the same rubric 4.5 row text and category A. Lifecycle set to MERGED with successorIds [lk-22b74778-e2a3-425f-87ce-714a2eecdfad]; the MERGED_FROM back-edge was added on lk-22b74778-e2a3-425f-87ce-714a2eecdfad, which also received this record's quotation (as e15) and its quantity. This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-22b74778-e2a3-425f-87ce-714a2eecdfad states the same rule, Annex I rubric 4.5 of VLAREBO assigning category A to the installation for operations begun before 1 June 2015, with the same row text (identical in Codex item version 1356683 and in the per-rubric Annex I item cited here) and a fuller statement of the art. 21 conditions and exclusions. Two ACTIVE records for one rule double-count it.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-22b74778-e2a3-425f-87ce-714a2eecdfad (keep lk-22b74778-e2a3-425f-87ce-714a2eecdfad); add a MERGED_FROM edge on lk-22b74778-e2a3-425f-87ce-714a2eecdfad, retain this record as history with its per-rubric version evidence carried over if useful, and remove it from the active set.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived VLAREBO text: the per-rubric Codex item version 1540435 quoted here (e1) and the Annex I table version 1356683 quoted in lk-22b74778-e2a3-425f-87ce-714a2eecdfad give the same rubric 4.5 row text and category A. Lifecycle set to MERGED with successorIds [lk-22b74778-e2a3-425f-87ce-714a2eecdfad]; the MERGED_FROM back-edge was added on lk-22b74778-e2a3-425f-87ce-714a2eecdfad, which also received this record's quotation (as e15) and its quantity. This record keeps its text, evidence and history.",
+          "resolutionEvidence": ["e1", "p-cb728d0ab4e198c709a5925f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "579c24c77e09b194e0b6c42b65a7117023328661afa7dc7fff93467067b75aa9",
+      "outputSha256": "b7ed1140531ddefa41b77f3e7c8a67208de803bf5b7841c5b316c9b89d83f03d",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "INCOMPLETE",
+      "notes": "True duplicate of lk-889cc951-4068-4c77-9e38-0c8090998d9d (EXCLUDED, outside this package); merge and the art. 21 additions to lk-889cc951-4068-4c77-9e38-0c8090998d9d are reported to the orchestrator. Only a dated cross-reference limitation was added.",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same VLAREBO Annex I row (rubric 20.3.8, category A) for the same actor and scope. The archived Codex per-rubric item version 1540441 (from 2016-02-01) quoted here and the full Annex I table version 1356683 (from 2019-04-01, no end date) both give the identical row text and category A, so the two records are one rule counted twice. lk-889cc951-4068-4c77-9e38-0c8090998d9d also carries the Art. 21 scope (operation begun before 1 June 2015; after 31 May 2015 the column-8 list applies), the Art. 21 second-paragraph exclusions and Annex I footnotes (1) and (4); this record holds them only as limitation text.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "MERGE: keep lk-889cc951-4068-4c77-9e38-0c8090998d9d. Retire this record as MERGED with successorIds [lk-889cc951-4068-4c77-9e38-0c8090998d9d] and add the matching MERGED_FROM edge on lk-889cc951-4068-4c77-9e38-0c8090998d9d; carry this record's quotation from Codex version 1540441 (from 2016-02-01), its quantity (more than 20 MW total nominal thermal input) and its legalValidity analysis into the survivor as supplementary evidence. Keep this record as history.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN",
+          "resolutionNote": "Verified duplicate: the per-rubric Codex item version 1540441 (e1) and the Annex I table version 1356683 give the same rubric 20.3.8 row text and category A as lk-889cc951-4068-4c77-9e38-0c8090998d9d. Not merged: a MERGED lifecycle needs a MERGED_FROM back-edge on lk-889cc951-4068-4c77-9e38-0c8090998d9d, which is not a member of this package (EXCLUDED in the plan), and the graph would fail. Narrowing is not possible because this record states the single row only; a dated limitation now names the duplicate and says not to count both. Reported to the orchestrator.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same rule, Annex I rubric 20.3.8 of VLAREBO assigning category A to the installation for operations begun before 1 June 2015, with the same row text (identical in Codex item version 1356683 and in the per-rubric Annex I item cited here) and a fuller statement of the art. 21 conditions and exclusions. Two ACTIVE records for one rule double-count it. Keep the lk-889cc951 record (same series as the other survivors, quotes the full row and legend) but see its open EXCEPTIONS finding; carry this record's legalValidity and applicability guard into it.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-889cc951-4068-4c77-9e38-0c8090998d9d (keep lk-889cc951-4068-4c77-9e38-0c8090998d9d); add a MERGED_FROM edge on lk-889cc951-4068-4c77-9e38-0c8090998d9d, retain this record as history with its per-rubric version evidence carried over if useful, and remove it from the active set.",
+          "id": "f2",
+          "resolution": "OPEN",
+          "resolutionNote": "Verified duplicate: the per-rubric Codex item version 1540441 (e1) and the Annex I table version 1356683 give the same rubric 20.3.8 row text and category A as lk-889cc951-4068-4c77-9e38-0c8090998d9d. Not merged: a MERGED lifecycle needs a MERGED_FROM back-edge on lk-889cc951-4068-4c77-9e38-0c8090998d9d, which is not a member of this package (EXCLUDED in the plan), and the graph would fail. Narrowing is not possible because this record states the single row only; a dated limitation now names the duplicate and says not to count both. Reported to the orchestrator.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (rubric descriptions, notes and exceptions incorporated by Annex I footnote (4)): not archived",
+        "Authentic Belgian Official Gazette publications of the VLAREBO amending decrees behind Annex I versions 1356683 and 1540305/1540435/1540441: not archived; Codex consolidation used"
+      ]
+    }
+  ],
+  "notes": "Three duplicate pairs merged (15.2, 15.5, 4.5). The 20.3.8 pair (lk-7016b71a-2f4a-42a2-af92-000000000155 / lk-889cc951-4068-4c77-9e38-0c8090998d9d) is left OPEN: lk-889cc951-4068-4c77-9e38-0c8090998d9d is EXCLUDED from this package, so its MERGED_FROM back-edge and the art. 21 scope, exclusions, footnotes and legalValidity it lacks cannot be added here."
+}

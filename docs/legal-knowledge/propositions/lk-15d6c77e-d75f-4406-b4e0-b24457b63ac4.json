@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
   "kind": "threshold",
   "title": "Art. 30quinquies § 4: when an employer is not a social-debt debtor (removals)",
@@ -115,6 +115,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De inhoudingsplicht op facturen voor sociale schulden, alsook de hoofdelijke aansprakelijkheid voor sociale schulden."
+    },
+    {
+      "id": "e12",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+      "passageId": "p-995d9c210ad6d865ec04df83",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "opdrachtgever: eenieder die de opdracht geeft om tegen een prijs werken uit te voeren of te laten uitvoeren;"
+    },
+    {
+      "id": "e13",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+      "passageId": "p-995d9c210ad6d865ec04df83",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De opdrachtgever die voor de in § 1, 1°, vermelde activiteiten een beroep doet op een aannemer die sociale schulden heeft op het ogenblik van het afsluiten van de overeenkomst, is hoofdelijk aansprakelijk voor de betaling van de sociale schulden van zijn medecontractant."
     }
   ],
   "actor": {
@@ -125,7 +145,12 @@
     "text": "Is not considered a debtor towards RSZ if it has sent all required declarations up to the penultimate expired quarter and owes no more than EUR 2,500.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The test matters to whoever engages the employer for removals activities: a principal that engages a contractor with social debts at the time the contract is concluded is jointly liable for those debts (§ 2). A principal is anyone who orders works to be carried out for a price (§ 1, 2°), so a construction company that orders removals activities is itself a principal (see lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1).",
+      "evidenceIds": ["e12", "e13"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -149,10 +174,10 @@
   ],
   "limitations": [
     "Mirrors art. 30bis, § 3/1 for construction (where PC 124 fund conditions differ per register notes). Debtor status must come from RSZ, not be computed by Flie.",
-    "Art. 30quinquies concerns removals activities (by reference to art. 4/2 of the royal decree of 22 January 2010), not construction; it mirrors art. 30bis for construction. Relevant to Flie by analogy or for companies that also perform removals.",
+    "Art. 30quinquies concerns removals activities (by reference to art. 4/2 of the royal decree of 22 January 2010), not construction; it mirrors art. 30bis for construction. It applies directly where a construction company orders such removals activities for a price, because the test decides whether its contractor is a debtor for the joint liability of § 2, and it matters to companies that also perform removals; check that the ordered work falls within the removals activities defined there.",
     "Art. 201 sits in chapter 12, which enters into force on a date set by royal decree deliberated in the Council of Ministers, at the latest 1 January 2027 (art. 204, passage p-2d116f1cb6561a70e0193a9f). No such decree is listed among the Act's implementing decrees on Justel as archived in December 2026 (source social-penal-code-act-2024-05-15-implementing-decrees-list, secondary); a listing cannot exclude a decree published after it was saved, so re-check before relying on 1 January 2027.",
-    "Archived Justel text of the Act of 15 May 2024 as saved; current consolidated wording, amendments and royal decrees made under art. 30quinquies itself were not verified; the entry-into-force date is settled as far as the archived texts go (see the follow-up of 10 December 2026). Research proposition read against the saved texts, not validated, not legal advice; empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
-    "Follow-up 2026-12-10: the Justel list of implementing decrees of the Act of 15 May 2024 (social-penal-code-act-2024-05-15-implementing-decrees-list, secondary listing, not law) and the French Justel text of the Act of 27 June 1969 (social-security-act-1969-fr, legislation) were read. The list names only the royal decree of 7 January 2025 (chapter 11, sections 2 to 4, and art. 178) and the royal decree of 27 November 2024 (SIOD scientific committee); no decree sets the date of chapter 12, so the statutory latest date of 1 January 2027 applies, which the French consolidation's footnote ('En vigueur : 01-01-2027') matches. 'Start decree not read' is corrected to 'no start decree listed'; the timing claim now cites these texts. Still open: whether any royal decree implementing art. 30quinquies itself exists. Such decrees would be made under the Act of 27 June 1969, not under the Act of 15 May 2024, so this list does not show them; Justel counts 287 implementing decrees for the 1969 Act, and they are not archived. Other claims unchanged."
+    "Archived Justel text of the Act of 15 May 2024 as saved; current consolidated wording, amendments and royal decrees made under art. 30quinquies itself were not verified; the entry-into-force date is settled as far as the archived texts go. Research proposition not validated, not legal advice; empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
+    "The Justel list of implementing decrees of the Act of 15 May 2024 (social-penal-code-act-2024-05-15-implementing-decrees-list, secondary listing, not law) and the French Justel text of the Act of 27 June 1969 (social-security-act-1969-fr, legislation) are archived. The list names only the royal decree of 7 January 2025 (chapter 11, sections 2 to 4, and art. 178) and the royal decree of 27 November 2024 (SIOD scientific committee); no decree sets the date of chapter 12, so the statutory latest date of 1 January 2027 applies, which the French consolidation's footnote ('En vigueur : 01-01-2027') matches. Still open: whether any royal decree implementing art. 30quinquies itself exists. Such decrees would be made under the Act of 27 June 1969, not under the Act of 15 May 2024, so this list does not show them; Justel counts 287 implementing decrees for the 1969 Act, and they are not archived."
   ],
   "secondOpinions": [
     {
@@ -162,5 +187,18 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-subcontracting-act-2024-and-the-overtime-exemption"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e4", "e8"],
+      "note": "Start under art. 204 of the Act of 15 May 2024: chapter 12 starts on a date set by royal decree and at the latest on 1 January 2027. It inserts art. 30quinquies in the Act of 27 June 1969 (art. 201), and the French Justel text shows 1 January 2027 for that article. No archived decree sets an earlier date. This is a future rule until that day. An RSZ notice of 23 October 2026 (guidance, not law) says that some duties for removals are temporarily suspended; no archived legal text postpones the start."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

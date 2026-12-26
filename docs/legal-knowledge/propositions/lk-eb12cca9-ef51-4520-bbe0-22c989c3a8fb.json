@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-eb12cca9-ef51-4520-bbe0-22c989c3a8fb",
+  "kind": "exception",
+  "title": "Energiedecreet art. 12.5.1, § 2, second paragraph (version from 21 March 2026): by derogation from the first paragraph, data processed in the database for purpose 8°/1 (following and enforcing obligations imposed by or under art. 7.7.3 on customers, building owners, long leaseholders or building-right holders) are accessible only to VEKA, the Vlaamse Belastingdienst, the building owner and the holder of a real right concerned",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-915fff20ce85f1ea509c6954",
+      "versionId": "1540864",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste lid, zijn de gegevens die in de databank worden verwerkt voor de doelstelling, vermeld in paragraaf 1, tweede lid, 8°/1, alleen toegankelijk voor het VEKA, de Vlaamse Belastingdienst, de gebouweigenaar en de betrokken houder van een zakelijk recht."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-7cf65eddd6ef23384d538859",
+      "versionId": "1540864",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "8°/1 het volgen en handhaven van verplichtingen die aan afnemers, gebouweigenaars, erfpachters of opstalhouders worden opgelegd door of krachtens artikel 7.7.3;"
+    }
+  ],
+  "actor": {
+    "text": "VEKA, the Vlaamse Belastingdienst, the building owner and the holder of a real right (houder van een zakelijk recht) concerned: the persons and bodies with access to these data.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Only these persons and bodies have access to the data processed in the database for purpose 8°/1.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The data are processed for the purpose of § 1, second paragraph, 8°/1: following and enforcing obligations imposed by or under art. 7.7.3 on customers (afnemers), building owners, long leaseholders (erfpachters) or building-right holders (opstalhouders).",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Energiedecreet (flemish-energy-decree-2009), art. 12.5.1, Codex Vlaanderen version 1540864 from 21 March 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+    "Compared with the first paragraph, this list names VEKA and the Vlaamse Belastingdienst and does not name the municipality concerned or the services of the Flemish government in general. The content of the art. 7.7.3 obligations was not read for this record. The real-right holder's authorisation of a third party also applies to these data (lk-dc6db03b-fc46-4ffe-8fb3-3cc5788dde43). Flie has no access right of its own under this article.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-3d7e5b10-34c7-4af0-9d8b-479ece923758, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 12.5.1 with different actors and consequences; this record states the different access list for data processed for purpose 8°/1 (§ 2, second paragraph, first sentence). Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the different access list for data processed for purpose 8°/1 (§ 2, second paragraph, first sentence)"
+    },
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-29509f3e-b1ae-4902-b79d-996a23c66c11",
+      "evidenceIds": ["e1"],
+      "note": "'In afwijking van het eerste lid': a different access list for data processed for purpose 8°/1."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 12.5.1 of the Energy Decree, which holds both purpose 8°/1 and the separate access list for it. Whether purpose 8°/1 and this list were new on this date or stood in an earlier version is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

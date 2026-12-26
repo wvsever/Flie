@@ -436,6 +436,25 @@ def _dependency_problems(item, needed, digests, version, undated=None):
     return out
 
 
+def is_objection(item):
+    """Whether a completed review item keeps its digest from being accepted."""
+    return (item["disposition"] != "PASS"
+            or any(f["severity"] in BLOCKING and f["resolution"] == "OPEN" for f in item["findings"]))
+
+
+def current_items(result, digests):
+    """Propositions of a review that still say something about the current records.
+
+    A PASS counts while its record and every dependency it bound are unchanged. An objection counts while its record is
+    unchanged, because `_evaluate` keeps it whatever happens to a dependency. Protocol 1.0.0 bound no dependencies.
+    """
+    binds = result.get("protocolVersion") != "1.0.0"
+    return {item["propositionId"] for item in result["items"]
+            if item["inputSha256"] == digests.get(item["propositionId"])
+            and (not binds or is_objection(item)
+                 or all(digests.get(target) == digest for target, digest in item.get("dependencyDigests", {}).items()))}
+
+
 def _evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, evidence_ok=None, authors=(),
              policies=None, relationships=(), digests=None, undated=None):
     """The gate on exactly one digest; `evaluate` documents the arguments and the result."""

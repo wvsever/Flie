@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-dc6db03b-fc46-4ffe-8fb3-3cc5788dde43",
+  "kind": "reference",
+  "title": "Energiedecreet art. 12.5.1, § 2, first and second paragraphs (version from 21 March 2026): every holder of a real right may authorise a third party to consult and supplement the data in the database for energy use and energy production",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-915fff20ce85f1ea509c6954",
+      "versionId": "1540864",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "Elke houder van een zakelijk recht kan een derde machtigen om de gegevens in de databank te raadplegen en aan te vullen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-915fff20ce85f1ea509c6954",
+      "versionId": "1540864",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 2. De gegevens in de databank voor energiegebruik en energieproductie zijn alleen toegankelijk voor de diensten van de Vlaamse overheid, de betrokken gemeente, de gebouweigenaar en de betrokken houder van een zakelijk recht."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-915fff20ce85f1ea509c6954",
+      "versionId": "1540864",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste lid, zijn de gegevens die in de databank worden verwerkt voor de doelstelling, vermeld in paragraaf 1, tweede lid, 8°/1, alleen toegankelijk voor het VEKA, de Vlaamse Belastingdienst, de gebouweigenaar en de betrokken houder van een zakelijk recht."
+    }
+  ],
+  "actor": {
+    "text": "Every holder of a real right (houder van een zakelijk recht).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May authorise a third party to consult and supplement the data in the database for energy use and energy production. The same sentence follows both the general access list and the list for data processed for purpose 8°/1.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Energiedecreet (flemish-energy-decree-2009), art. 12.5.1, Codex Vlaanderen version 1540864 from 21 March 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+    "The text grants this to 'elke houder van een zakelijk recht'; whether the building owner, named separately from the real-right holder in both access lists, may also authorise a third party is not stated and stays UNKNOWN. The Government sets the conditions for access to, obtaining and use of the data (lk-f5e4498b-7b72-44ae-af21-8c5942dd5dd2); whether it has set rules on such authorisations was not checked. A third party, such as a contractor or software provider, has access only if so authorised and within those conditions. Flie has no access right of its own under this article.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-3d7e5b10-34c7-4af0-9d8b-479ece923758, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 12.5.1 with different actors and consequences; this record states the real-right holder's entitlement to authorise a third party (§ 2, first and second paragraphs, second sentence). Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the real-right holder's entitlement to authorise a third party (§ 2, first and second paragraphs, second sentence)"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-29509f3e-b1ae-4902-b79d-996a23c66c11",
+      "evidenceIds": ["e1", "e2"],
+      "note": "The authorisation is given by a real-right holder named in the access list stated in the target."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 12.5.1 of the Energy Decree, the only archived version. The authorisation sentence follows two access lists, and all three quotes come from this version. Earlier wording of § 2 and the amending decree are not archived, so holders of a real right may already have had this right before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

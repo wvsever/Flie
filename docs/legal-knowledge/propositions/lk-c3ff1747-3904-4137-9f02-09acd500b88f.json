@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
   "kind": "deadline",
   "title": "Flemish Energiebesluit: Specified energy premiums invoice lookback (version from 1 January 2027)",
@@ -38,6 +38,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 66. Artikel 6.4.1/5/2 en artikel 6.4.1/6 van het Energiebesluit van 19 november 2010, zoals van kracht op 31 december 2026, blijven van toepassing op de aanvragen op grond van artikel 6.4.1/5/2, § 1, § 2 en § 4 die zijn aangevraagd vóór 1 januari 2027."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+      "versionId": "1536097",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De premies, vermeld in dit artikel, kunnen uiterlijk tot 28 februari 2026 worden aangevraagd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-3519dac65fe6aacaac2e171b",
+      "versionId": "1536098",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De premies, vermeld in dit artikel, kunnen uiterlijk tot 28 februari 2026 worden aangevraagd."
     }
   ],
   "actor": {
@@ -49,12 +69,7 @@
     "evidenceIds": ["e1"]
   },
   "conditions": [],
-  "exceptions": [
-    {
-      "text": "For applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027, arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 keep applying (art. 66 of the decree of 29 May 2026).",
-      "evidenceIds": ["e3"]
-    }
-  ],
+  "exceptions": [],
   "timing": [
     {
       "text": "24 months before application date",
@@ -63,6 +78,10 @@
     {
       "text": "This version applies from 1 January 2027 (art. 69 of the decree of 29 May 2026, which brings its arts. 17, 18 and 26 into force on that date).",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The premiums of arts. 6.4.1/5 and 6.4.1/5/1 (versions from 1 January 2026) can each be applied for at the latest up to 28 February 2026, so from 1 January 2027 the rule has no effect for new applications for those two premiums.",
+      "evidenceIds": ["e4", "e5"]
     }
   ],
   "quantities": [],
@@ -70,7 +89,11 @@
     "Successor of lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 for publisher version 1545978 (from 2027-01-01), the version that replaces the one the earlier proposition quotes. Comparison with the current version: the quoted wording is unchanged. Re-check of 9 December 2026: docs/legal-knowledge/research-results/version-recheck-2026-12-09.md. Amending act: Flemish government decree of 29 May 2026 on various energy and climate provisions (Gazette 10 July 2026, numac 2026005059), read on 9 December 2026.",
     "Version dates are publisher metadata, not verified legal applicability. Verify the authentic amending act and its commencement before relying on this; empty arrays do not establish absence of conditions or exceptions.",
     "No executable rule, eligibility determination or government submission.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-energy-climate-amending-decree-2026-05-29 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-energy-climate-amending-decree-2026-05-29 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "LR5 improvement 2026-12-25: art. 66 of the decree of 29 May 2026 is no longer listed as an exception. It keeps arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 applicable to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027 (e3). The 24-month sentence does not name the premiums of art. 6.4.1/5/2, and art. 18 of that decree changes only the phrase \"6.4.1/5/2, § 1,\" in the final-invoice sentence, so art. 66 does not change this rule.",
+    "LR5 improvement 2026-12-25: this record does not say that any listed premium can still be applied for. The premiums of arts. 6.4.1/5 and 6.4.1/5/1 closed to applications after 28 February 2026 (e4, e5); which premiums of arts. 6.4.1/1 and 6.4.1/1/1 remain open is recorded in lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e. § 4 of art. 6.4.1/6 has the electricity distribution system operators grant some of these premiums to investors in buildings connected to closed or private distribution networks and applies the substantive premium conditions correspondingly; this record does not decide whether that carries the 24-month rule over to those premiums.",
+    "LR5 improvement 2026-12-25: open overlap. lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 (version 1527401, applicationUntil OPEN_ENDED) and lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37 (§ 5 as a whole, OPEN_ENDED) state the same 24-month sentence, so from 1 January 2027 more than one active record states this rule. The sentence is word for word the same in versions 1527401 and 1545978. The overlap is not resolved here because those records are outside this improvement.",
+    "Merged on 25 December 2026 into lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64, which resolves the overlap recorded above. This record keeps its original text, evidence and history and is no longer the current statement; use lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64."
   ],
   "review": null,
   "secondOpinions": [
@@ -80,5 +103,23 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Start of art. 6.4.1/6 of the Energiebesluit as changed by art. 18 of the decree of 29 May 2026, which enters into force on 1 January 2027 (art. 69 of that decree). An earlier version applies until 31 December 2026 and stays applicable to some older applications (art. 66)."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "lifecycle": {
+    "state": "MERGED",
+    "reason": "Duplicate: lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 states the same 24-month invoice window of art. 6.4.1/6, § 5, second paragraph, whose wording is the same in versions 1527401 and 1545978; it now carries the version 1545978 evidence, the closing dates and the § 4 limitation. This record is kept as history.",
+    "successorIds": ["lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64"]
+  }
 }

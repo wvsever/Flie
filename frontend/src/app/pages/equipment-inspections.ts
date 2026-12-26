@@ -12,6 +12,7 @@ import type { Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { scrollToHash } from '../shared/scroll-to-hash';
 import { localToday } from '../shared/today';
 import {
   EQUIPMENT_KINDS,
@@ -21,6 +22,8 @@ import {
   type EquipmentKind,
   type InspectionResult,
 } from './inspection-rules';
+import type { Tool } from './office-rules';
+import type { Register } from './register-page';
 
 interface Draft {
   kind: EquipmentKind;
@@ -75,6 +78,32 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
         <section class="card" aria-labelledby="equipment-add">
           <h2 id="equipment-add">{{ i18n.t('equipment.add') }}</h2>
           <form class="form" (submit)="add($event)">
+            @if (tools().length > 0) {
+              <div class="field">
+                <label class="field-label" for="equipment-tool">{{
+                  i18n.t('equipment.tool')
+                }}</label>
+                <select
+                  id="equipment-tool"
+                  aria-describedby="equipment-tool-hint"
+                  (change)="pick($any($event.target).value)"
+                >
+                  <option value="" [selected]="tool() === null">
+                    {{ i18n.t('equipment.noTool') }}
+                  </option>
+                  @for (one of tools(); track one.id) {
+                    <option [value]="one.id" [selected]="one.id === tool()?.id">
+                      {{
+                        one.identifier === null ? one.name : one.name + ' (' + one.identifier + ')'
+                      }}
+                    </option>
+                  }
+                </select>
+                <span id="equipment-tool-hint" class="muted small">{{
+                  i18n.t('equipment.toolHint')
+                }}</span>
+              </div>
+            }
             <div class="form-row">
               <div class="field grow">
                 <label class="field-label" for="equipment-kind">{{
@@ -141,6 +170,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                 <span id="equipment-next-hint" class="muted small">{{
                   i18n.t('equipment.nextHint')
                 }}</span>
+                @if (draft().kind === 'lifting') {
+                  <p class="muted small" data-lifting>{{ i18n.t('equipment.liftingHint') }}</p>
+                }
               </div>
             </div>
             <div class="form-row">
@@ -212,7 +244,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
           <h2 id="equipment-list">{{ i18n.t('equipment.list') }}</h2>
           <ul class="rows">
             @for (line of lines(); track line.inspection.id) {
-              <li class="row">
+              <li class="row" [id]="'inspection-' + line.inspection.id">
                 <div class="row-main">
                   <span class="row-title">
                     {{ name(line.inspection) }}
@@ -269,6 +301,9 @@ export class EquipmentInspections implements OnInit {
   protected readonly activeSites = computed(() =>
     this.sites().filter((site) => site.state === 'active'),
   );
+  /** The company's tools it still has, to start a line from (BC72, ADR 0138). */
+  protected readonly tools = signal<readonly Tool[]>([]);
+  protected readonly tool = signal<Tool | null>(null);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
@@ -295,7 +330,51 @@ export class EquipmentInspections implements OnInit {
   ngOnInit(): void {
     void this.run(async () => {
       this.sites.set((await this.api.get<{ worksites: Worksite[] }>('/worksites')).worksites);
+      await this.loadTools();
+    }).then(() => {
+      scrollToHash('inspection-');
     });
+  }
+
+  private async loadTools(): Promise<void> {
+    const { records } = await this.api.get<Register<Tool>>('/tools');
+    this.tools.set(records.filter(({ goneOn }) => goneOn === null));
+  }
+
+  /** Fills in what the tools list already says; everything can still be changed. */
+  protected pick(id: string): void {
+    const tool = this.tools().find((one) => one.id === id) ?? null;
+    this.tool.set(tool);
+    if (tool === null) return;
+    this.sendId = crypto.randomUUID();
+    const here = this.activeSites().some((site) => site.id === tool.worksiteId);
+    this.draft.update((draft) => ({
+      ...draft,
+      kind: tool.kind === 'scaffold' ? 'scaffold' : draft.kind,
+      equipment: tool.name,
+      identifier: tool.identifier ?? '',
+      worksiteId: here ? (tool.worksiteId ?? '') : '',
+    }));
+  }
+
+  /**
+   * Puts the report's next day on the tool, so nobody types it twice. An older report than the
+   * latest one changes nothing. False when the tool could not be changed; the inspection stands.
+   */
+  private async passOn(tool: Tool, inspectedOn: string, nextOn: string | null): Promise<boolean> {
+    const newer = this.inspections().some(
+      (one) =>
+        one.inspectedOn > inspectedOn &&
+        one.equipment.toLowerCase() === tool.name.toLowerCase() &&
+        (one.identifier ?? '').toLowerCase() === (tool.identifier ?? '').toLowerCase(),
+    );
+    if (newer || tool.nextInspectionOn === nextOn) return true;
+    try {
+      await this.api.send('PUT', `/tools/${tool.id}`, { ...tool, nextInspectionOn: nextOn });
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   private empty(): Draft {
@@ -371,7 +450,21 @@ export class EquipmentInspections implements OnInit {
       });
       this.sendId = crypto.randomUUID();
       this.draft.set(this.empty());
-      this.message.set({ text: this.i18n.t('equipment.saved'), error: false });
+      const tool = this.tool();
+      this.tool.set(null);
+      const passed =
+        tool === null || (await this.passOn(tool, draft.inspectedOn, optional(draft.nextOn)));
+      this.message.set({
+        text: this.i18n.t(
+          tool === null
+            ? 'equipment.saved'
+            : passed
+              ? 'equipment.savedTool'
+              : 'equipment.savedToolFailed',
+        ),
+        error: !passed,
+      });
+      if (tool !== null) await this.loadTools();
     });
   }
 

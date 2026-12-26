@@ -7,7 +7,13 @@ import type {
   VehicleStore,
 } from '../../application/vehicles';
 import type { LocalDate } from '../../domain/dates';
-import type { EuroStandard, Fuel, N1Class, VehicleCategory } from '../../domain/low-emission-zones';
+import type {
+  EuroStandard,
+  Fuel,
+  N1Class,
+  N2Mass,
+  VehicleCategory,
+} from '../../domain/low-emission-zones';
 import type {
   OdometerUnit,
   Readings,
@@ -28,6 +34,10 @@ interface VehicleRow {
   vehicle_category: VehicleCategory | null;
   euro_standard: EuroStandard | null;
   n1_class: N1Class | null;
+  n2_mass: N2Mass | null;
+  mobile_crane: number;
+  hybrid_co2: number | null;
+  euro_vi_stage: 'd' | 'e' | null;
   first_registered_on: string | null;
 }
 
@@ -75,6 +85,14 @@ interface CorrectionRow {
   corrected_by_name?: string | null;
 }
 
+/** The two columns of a standard: a heavy vehicle's Euro VI keeps its letter apart. */
+const euroColumns = (standard: EuroStandard | null): readonly [string | null, string | null] =>
+  standard === 'euro-vi-d'
+    ? ['euro-6', 'd']
+    : standard === 'euro-vi-e'
+      ? ['euro-6', 'e']
+      : [standard, null];
+
 const toVehicle = (r: VehicleRow): Vehicle => ({
   id: r.id,
   label: r.label,
@@ -84,8 +102,11 @@ const toVehicle = (r: VehicleRow): Vehicle => ({
   version: r.version,
   fuel: r.fuel,
   category: r.vehicle_category,
-  euroStandard: r.euro_standard,
+  euroStandard: r.euro_vi_stage === null ? r.euro_standard : `euro-vi-${r.euro_vi_stage}`,
   n1Class: r.n1_class,
+  n2Mass: r.n2_mass,
+  mobileCrane: r.mobile_crane === 1,
+  hybridCo2: r.hybrid_co2,
   firstRegisteredOn: r.first_registered_on,
 });
 
@@ -196,8 +217,9 @@ export class D1VehicleStore implements VehicleStore {
       this.db
         .prepare(
           `INSERT INTO vehicles (id, label, plate, odometer_unit, state, version, created_at, updated_at,
-             fuel, vehicle_category, euro_standard, n1_class, first_registered_on)
-           VALUES (?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?, ?, ?)`,
+             fuel, vehicle_category, euro_standard, euro_vi_stage, n1_class, first_registered_on,
+             n2_mass, mobile_crane, hybrid_co2)
+           VALUES (?, ?, ?, ?, 'active', 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
           vehicle.id,
@@ -208,9 +230,12 @@ export class D1VehicleStore implements VehicleStore {
           now,
           vehicle.fuel,
           vehicle.category,
-          vehicle.euroStandard,
+          ...euroColumns(vehicle.euroStandard),
           vehicle.n1Class,
           vehicle.firstRegisteredOn,
+          vehicle.n2Mass,
+          vehicle.mobileCrane ? 1 : 0,
+          vehicle.hybridCo2,
         ),
       this.audit(actorId, 'vehicle.created', 'vehicle', vehicle.id, now, { unit: vehicle.unit }),
     ]);
@@ -224,7 +249,8 @@ export class D1VehicleStore implements VehicleStore {
     now: string,
   ): Promise<boolean> {
     const sets: string[] = [];
-    const values: (string | null)[] = [];
+    const values: (string | number | null)[] = [];
+    const [euro, stage] = patch.euroStandard === undefined ? [] : euroColumns(patch.euroStandard);
     if (patch.label !== undefined) {
       sets.push('label = ?');
       values.push(patch.label);
@@ -240,8 +266,12 @@ export class D1VehicleStore implements VehicleStore {
     for (const [column, value] of [
       ['fuel', patch.fuel],
       ['vehicle_category', patch.category],
-      ['euro_standard', patch.euroStandard],
+      ['euro_standard', euro],
+      ['euro_vi_stage', stage],
       ['n1_class', patch.n1Class],
+      ['n2_mass', patch.n2Mass],
+      ['mobile_crane', patch.mobileCrane === undefined ? undefined : patch.mobileCrane ? 1 : 0],
+      ['hybrid_co2', patch.hybridCo2],
       ['first_registered_on', patch.firstRegisteredOn],
     ] as const) {
       if (value === undefined) continue;

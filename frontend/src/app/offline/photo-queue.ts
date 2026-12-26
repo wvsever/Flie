@@ -62,6 +62,11 @@ export interface QueuedPhoto {
   readonly findingId?: string;
   /** The place in a round of site photos it belongs to (BC54, ADR 0127). */
   readonly placeId?: string;
+  /**
+   * The API path of the record it belongs to, for a photo in a log of the site (BC84, BC87), or of
+   * the photo itself where a record has one.
+   */
+  readonly owner?: string;
   readonly blob: Blob;
   readonly addedAt: string;
   readonly state: 'waiting' | 'failed';
@@ -71,6 +76,9 @@ export interface QueuedPhoto {
 
 /** Where a waiting photo goes; a site photo also says when it was taken, by this phone's clock. */
 function uploadPath(item: QueuedPhoto): string {
+  if (item.owner !== undefined)
+    // A record with one photo names the photo itself, such as the receipt of a waste removal (BC52).
+    return `/api/v1${item.owner}${item.owner.endsWith('/photo') ? '' : `/photos/${item.id}`}`;
   if (item.placeId !== undefined)
     return `/api/v1/condition-places/${item.placeId}/photos/${item.id}?takenAt=${encodeURIComponent(item.addedAt)}`;
   if (item.findingId !== undefined)
@@ -126,6 +134,7 @@ export class PhotoQueue {
     snagId?: string,
     findingId?: string,
     placeId?: string,
+    owner?: string,
   ): Promise<QueuedPhoto | 'full'> {
     const userId = this.session.user()?.id;
     if (userId === undefined) throw new Error('No signed-in member');
@@ -140,6 +149,7 @@ export class PhotoQueue {
       ...(snagId === undefined ? {} : { snagId }),
       ...(findingId === undefined ? {} : { findingId }),
       ...(placeId === undefined ? {} : { placeId }),
+      ...(owner === undefined ? {} : { owner }),
       blob,
       addedAt: new Date().toISOString(),
       state: 'waiting',

@@ -10,7 +10,7 @@ import {
   type OnInit,
 } from '@angular/core';
 import { Api } from '../api/api';
-import type { Project } from '../api/models';
+import type { InvoiceSummary, Project } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
@@ -20,14 +20,25 @@ import { PageRun, RunMessage } from '../shared/page-run';
 import { localToday } from '../shared/today';
 import { HeldAmountDetail } from './held-amount';
 import { HeldAmountForm } from './held-amount-form';
+import type { InterestRate } from './interest-rules';
 import {
   heldTasks,
   outstanding,
   SIDES,
   type HeldAmount,
+  type HeldDocument,
   type HeldFields,
   type Side,
 } from './held-rules';
+
+interface ReceivedInvoice {
+  readonly id: string;
+  readonly kind: 'invoice' | 'credit-note';
+  readonly projectId: string | null;
+  readonly number: string;
+  readonly supplierName: string;
+  readonly issuedOn: string;
+}
 
 /**
  * Money held back and guarantees (BC68, ADR 0131), for administrators: what others hold of the
@@ -83,8 +94,11 @@ import {
                       <flie-held-amount
                         [held]="held"
                         [projects]="projects()"
+                        [documents]="documents()"
                         [today]="today()"
                         [run]="run"
+                        [rates]="rates()"
+                        (ratesSaved)="rates.set($event)"
                         (gone)="open.set(null)"
                       />
                     }
@@ -102,6 +116,7 @@ import {
           <flie-held-amount-form
             #adding
             [projects]="projects()"
+            [documents]="documents()"
             [project]="shownProject()"
             [today]="today()"
             [busy]="run.busy()"
@@ -125,7 +140,10 @@ export class HeldAmounts implements OnInit {
   protected readonly run = new PageRun(this.i18n, () => this.load());
   protected readonly amounts = signal<readonly HeldAmount[] | null>(null);
   protected readonly projects = signal<readonly Project[]>([]);
+  protected readonly documents = signal<readonly HeldDocument[]>([]);
   protected readonly shownProject = linkedSignal(() => this.project() ?? '');
+  /** Official rates the office typed (ADR 0177). */
+  protected readonly rates = signal<readonly InterestRate[]>([]);
   protected readonly open = signal<string | null>(null);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly projectOptions = computed((): FieldOption[] => [
@@ -137,8 +155,40 @@ export class HeldAmounts implements OnInit {
 
   ngOnInit(): void {
     void this.run.do(async () => {
-      this.projects.set((await this.api.get<{ projects: Project[] }>('/projects')).projects);
+      const [{ projects }, own, received, { rates }] = await Promise.all([
+        this.api.get<{ projects: Project[] }>('/projects'),
+        this.api.get<{ invoices: InvoiceSummary[] }>('/invoices'),
+        this.api.get<{ invoices: ReceivedInvoice[] }>('/supplier-invoices'),
+        this.api.get<{ rates: InterestRate[] }>('/interest-rates'),
+      ]);
+      this.projects.set(projects);
+      this.rates.set(rates);
+      this.documents.set([
+        ...own.invoices
+          .filter(({ kind, state }) => kind === 'invoice' && state === 'issued')
+          .map(({ id, projectId, number, billToName, issuedOn }) =>
+            this.document(id, 'ours', projectId, number, billToName, issuedOn),
+          ),
+        ...received.invoices
+          .filter(({ kind }) => kind === 'invoice')
+          .map(({ id, projectId, number, supplierName, issuedOn }) =>
+            this.document(id, 'theirs', projectId, number, supplierName, issuedOn),
+          ),
+      ]);
     });
+  }
+
+  private document(
+    id: string,
+    side: Side,
+    projectId: string | null,
+    number: string | null,
+    party: string | null,
+    issuedOn: string | null,
+  ): HeldDocument {
+    const day = issuedOn === null ? null : this.i18n.formatLocalDate(issuedOn);
+    const label = [number, party, day].filter((part) => part !== null).join(' · ');
+    return { id, side, projectId, label };
   }
 
   protected sideKey(side: Side): MessageKey {

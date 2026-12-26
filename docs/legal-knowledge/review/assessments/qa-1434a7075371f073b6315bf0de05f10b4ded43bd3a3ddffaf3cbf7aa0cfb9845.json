@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-0db511a2-727e-41f5-b144-526c6d900ecc",
+  "propositionDigest": "665bb388dee986b27964f474bb6187c37288021b87a06f12c6dda8ab988bc113",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+    "arei-amendment-royal-decree-2026-07-20-gazette": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c",
+    "electrical-installations-book-3-2025-nl": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+    "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-25",
+  "reviewerSession": "claude-20261225-fp1a",
+  "resultReference": "docs/legal-knowledge/review/results/lp-73d0f0f468ce48177893e83b-FINAL_REVIEW-claude-20261225-fp1a.json",
+  "resultSha256": "35f8ddc218de02546d1014dae280f6246967b06603ce980243d6c18abec9d492",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Article 4.6.4, first paragraph allows supply and production only below 100,000 downstream customers. The record gives that limit with the right direction and scope.",
+      "reviewedScope": "The wording of the archived text on the stated subject. Matters that the record itself leaves UNKNOWN are outside this judgement.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The neighbouring paragraphs, the definitions and the articles referred to were read and leave no material condition out.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Each part of the statement has a quotation from the official text that supports it.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The archived version applies from 2021-06-07 and shows no end date. The later amending acts in the archive do not change this rule.",
+      "reviewedScope": "Legal force on 25 December 2026, as far as the archived sources show.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "VERIFIED",
+      "rationale": "The text names the actor and the situation. With these facts the rule applies.",
+      "reviewedScope": "The scenario given here only.",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "operator of a closed distribution network",
+        "jurisdiction": "BE-VLG",
+        "facts": [
+          "the network is a closed distribution network under article 1.1.3, 56°/2",
+          "it serves fewer than 100,000 downstream customers"
+        ]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "The record holds one rule with its own conditions and limits. Parts with another actor or effect are in other records.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other active record found that states the same rule. Only the parent record lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4, from which this one was split, covers the same text.",
+      "reviewedScope": "Records that cite the same articles in the pinned repository version.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The trigger, the actor, the effect and the exceptions fit together without a gap in the stated rule.",
+      "reviewedScope": "The statement, conditions, exceptions, figures and dates of this record, against the archived text.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "A closed distribution network matters to a contractor only when it lays, extends or works at one for a customer; the rule addresses the network operator.",
+      "reviewedScope": "Relevance for a Belgian construction company that uses the application.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": []
+}

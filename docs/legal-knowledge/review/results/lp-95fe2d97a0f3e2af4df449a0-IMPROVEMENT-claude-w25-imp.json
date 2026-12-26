@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-95fe2d97a0f3e2af4df449a0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "startedAt": "2026-12-25T08:52:15Z",
+  "completedAt": "2026-12-25T08:58:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    }
+  ],
+  "assigned": [
+    "lk-55a1460e-fd70-432a-a166-5d2dae8525c0",
+    "lk-807c8edb-c78c-4986-8277-95ddc27f9184"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-55a1460e-fd70-432a-a166-5d2dae8525c0",
+      "inputSha256": "ad15ce4ddb677cbdf36a6e4c5b3d94e2615d34e70b339c63122d6825b3c868bb",
+      "outputSha256": "2e3476b1c790a78cab0a32ed46f0bba9b1782af2ad1e23e95a6d2866011a738e",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-015-20261215-handoff f1] The 120-day filing window is correct under Article 11.7.8, but the record lacks the statutory scope and exclusions in Articles 11.7.1–3. The deadline must not imply eligibility for excluded projects or applicants.",
+          "proposedCorrection": "Add eligibility scope and restrictions by primary-text evidence; distinguish one-premium ceiling and separate decision deadline.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as a scope gap, resolved by cross-reference rather than duplication. The quoted Art. 11.7.8 states only the window and does not grant eligibility. Eligibility is already held in ACTIVE records outside this package: Art. 11.7.3 (passage p-cb052cbe03d786e48850146d: 'Een premie voor buitensporige opgravingskosten kan worden toegekend voor archeologische opgravingen bij projecten die vallen onder het toepassingsgebied van artikel 5.4.1 van het Onroerenderfgoeddecreet.') in lk-997efe95-68dc-4667-8d2a-6208181c0ba1, and Art. 11.7.1 (passage p-1ed86bc489fcfbbe4bf57fa5: 'In de volgende gevallen wordt er geen premie voor buitensporige opgravingskosten toegekend ...') in lk-a39c280a-9e1e-4a53-9004-990d59220bd7. A new dated limitation names both records, the budget proviso of Art. 11.7.2 (p-64f38d079e786e65f3b1e90f), the one-premium rule of Art. 11.7.6 ('kan hoogstens één premie voor buitensporige opgravingskosten toegekend worden', p-efe9cf2492bb78ddb18ec208) and the separate ninety-day decision term of Art. 11.7.9 (p-09b48ed48113d0a715b89890) as rules not recorded here. No typed edge added: Art. 11.7.8 does not itself refer to these articles.",
+          "resolutionEvidence": [
+            "e1",
+            "p-cb052cbe03d786e48850146d",
+            "p-1ed86bc489fcfbbe4bf57fa5",
+            "p-64f38d079e786e65f3b1e90f",
+            "p-efe9cf2492bb78ddb18ec208",
+            "p-09b48ed48113d0a715b89890"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9050505082f6f37c7ae63d9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed86bc489fcfbbe4bf57fa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64f38d079e786e65f3b1e90f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb052cbe03d786e48850146d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe9cf2492bb78ddb18ec208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09b48ed48113d0a715b89890",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of Art. 11.7.8: not read; the archived Codex Vlaanderen consolidation (version 1278867, no end date) was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: limitation added that the window does not establish eligibility, cross-referring the Art. 11.7.3 and 11.7.1 records; claims unchanged."
+    },
+    {
+      "propositionId": "lk-807c8edb-c78c-4986-8277-95ddc27f9184",
+      "inputSha256": "4861911516b78d94dcb8a258ff8ffc9e60d260b18a18c90343df38a0765a9b36",
+      "outputSha256": "300ee0ace9935387c261361e40d1fd5bb134261426aad340eefcd95d8f049217",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 11.2.36 continues, in the same paragraph as the quoted sentences: 'Die aanvraag bevat, als dat van toepassing is: 1° de bestelling van de werken of diensten; 2° een afschrift van het aanvangsbevel; 3° het borgstellingbewijs; 4° het rekeningnummer waarop de premie moet worden gestort; 5° de data van de werfvergaderingen.' The record omits these required contents of the advance request, so an application built on it would present an incomplete request as sufficient.",
+          "proposedCorrection": "Quote and add as conditions the five elements the advance request contains where applicable (order of the works or services, copy of the start order, proof of the surety, bank account number, dates of site meetings).",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e2"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Archived Art. 11.2.36 (Codex version 1413748, passage p-0271f1cea554d337fc53ddc4) continues after the quoted sentences: 'Die aanvraag bevat, als dat van toepassing is: 1° de bestelling van de werken of diensten; 2° een afschrift van het aanvangsbevel; 3° het borgstellingbewijs; 4° het rekeningnummer waarop de premie moet worden gestort; 5° de data van de werfvergaderingen.' The record now quotes the lead-in and each of the five points (e3-e8) and states them as one condition, each 'where applicable'.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e7", "e8", "p-0271f1cea554d337fc53ddc4"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] 'kan ... vragen' is an entitlement of the beneficiary; the imperative action text 'Request an advance' reads as an obligation.",
+          "proposedCorrection": "'May request an advance of 50% of the awarded premium at the start of the works or services, by a written or digital-platform application to the agency.'",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.2.36 reads 'De premienemer kan ... een voorschot van 50 % van de toegekende erfgoedpremie vragen' (e1): an option. The action text now reads 'May request an advance of 50% of the awarded heritage premium ...'.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Article 11.2.36 itself prescribes what the advance request contains, as far as applicable: 1° the order for the works or services; 2° a copy of the start order; 3° the proof of guarantee; 4° the account number for the payment; 5° the dates of the site meetings. The record states only that a written or digital request is made, so a request built from it would be incomplete.",
+          "proposedCorrection": "Quote 'Die aanvraag bevat, als dat van toepassing is:' and points 1° to 5° of Article 11.2.36, and add them as conditions (each only where applicable).",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e2"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Archived Art. 11.2.36 (Codex version 1413748, passage p-0271f1cea554d337fc53ddc4) continues after the quoted sentences: 'Die aanvraag bevat, als dat van toepassing is: 1° de bestelling van de werken of diensten; 2° een afschrift van het aanvangsbevel; 3° het borgstellingbewijs; 4° het rekeningnummer waarop de premie moet worden gestort; 5° de data van de werfvergaderingen.' The record now quotes the lead-in and each of the five points (e3-e8) and states them as one condition, each 'where applicable'.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e7", "e8", "p-0271f1cea554d337fc53ddc4"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-20261223-rv2a f1] The second sentence of Article 11.2.36 is recorded only as an application in writing or through the platform. The third sentence lists what that application contains, where applicable: the order for the works or services, a copy of the order to commence, the proof of security, the account number and the dates of the site meetings. The action text also reads as an instruction, while the article gives an option (\"kan\").",
+          "proposedCorrection": "Write \"may request\" and add the five content items, each \"where applicable\", with the exact quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.2.36 reads 'De premienemer kan ... een voorschot van 50 % van de toegekende erfgoedpremie vragen' (e1): an option. The action text now reads 'May request an advance of 50% of the awarded heritage premium ...'. The five contents were added as in f1: Accepted. Archived Art. 11.2.36 (Codex version 1413748, passage p-0271f1cea554d337fc53ddc4) continues after the quoted sentences: 'Die aanvraag bevat, als dat van toepassing is: 1° de bestelling van de werken of diensten; 2° een afschrift van het aanvangsbevel; 3° het borgstellingbewijs; 4° het rekeningnummer waarop de premie moet worden gestort; 5° de data van de werfvergaderingen.' The record now quotes the lead-in and each of the five points (e3-e8) and states them as one condition, each 'where applicable'.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0271f1cea554d337fc53ddc4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of Art. 11.2.36 and of the amending decree of 11 December 2020: not read; the archived Codex Vlaanderen consolidation (version 1413748, no end date) was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: action states the option, the five application contents added with exact quotations, and a limitation that the article names no decider of applicability and no payment term."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10071 propositions, worktree at main b52a12575c4c with the two corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10071 records, 4407 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-7d9029b4-998f-4b60-af98-681ef2ee12d2 and validate.history fr-5d4adcef-95c2-4e9e-b798-98d4fbb1d3be",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main b52a12575c4c, no errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-95fe2d97a0f3e2af4df449a0, fence 2792 (scope improvement:lp-186c2be084f4ca5762f560ff), routed by improvement.plan fr-c1ba9bce-3a4b-4a32-afc4-4b7a49d49647. Findings handled: claude-w25-rev-a, claude-w25-rev-b, claude-20261223-rv2a (lk-807c8edb) and chatgpt-p1-015-20261215-handoff (lk-55a1460e); all resolved, none dismissed. No split, merge or new record."
+}

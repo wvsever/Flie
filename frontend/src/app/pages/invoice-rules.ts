@@ -273,3 +273,21 @@ export function unclaimedCents(sources: BillableSources): number | null {
   const total = sources.project.contractValueCents;
   return total === null ? null : Math.max(0, total - sources.progressClaimedCents);
 }
+
+/**
+ * Whether the project's invoices, with the kind of line being added, bill both a part of the
+ * contract value and lines of a quotation: then the same work may be billed twice. Extra work
+ * comes on top of the contract, so it does not count. Advice only: Flie cannot see which work a
+ * progress claim covers.
+ */
+export function billsBothWays(
+  sources: Pick<BillableSources, 'progressClaimedCents' | 'quotationLines'>,
+  adding: { readonly progress: boolean; readonly quoted: QuotedLine | null },
+): boolean {
+  const inContract = (line: QuotedLine): boolean => (line.extra ?? null) === null;
+  return (
+    (sources.progressClaimedCents > 0 || adding.progress) &&
+    (sources.quotationLines.some((line) => line.billedThousandths > 0 && inContract(line)) ||
+      (adding.quoted !== null && inContract(adding.quoted)))
+  );
+}

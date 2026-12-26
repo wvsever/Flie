@@ -1,0 +1,857 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-44622d33e53a4ba590c9b4df",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-182"
+  },
+  "baseCommit": "684b9cb4c91efdb5796a8a50e1e8b9128d15709d",
+  "startedAt": "2026-12-25T02:43:22Z",
+  "completedAt": "2026-12-25T02:49:59Z",
+  "assigned": [
+    "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d",
+    "lk-64395198-ff1a-4756-92a3-2a572d84805d",
+    "lk-721a06a2-a02c-4532-875d-0a28bc4ade88",
+    "lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58",
+    "lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b",
+    "lk-997fd237-071c-4dd4-b27a-1b3f316551a1",
+    "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3",
+    "lk-ce619912-632c-4173-b639-e89a0cecab6e",
+    "lk-dccc40e7-d435-4c2b-b31e-3ae88f5069aa",
+    "lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d",
+      "inputSha256": "c0e7e6bb3c2c57e069caca39f8c2acd524b281924d17b19e69af0bb58e742a11",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that for plug-in hybrids this cap concerns petrol and diesel costs only and that electricity and other costs have their own rates. Those own rates stand in art. 550, fifth paragraph. Art. 198bis ITC (art. 57 of the Act of 10 February 2026, passage p-d290849426d5773018517fa4) says that the fifth paragraph does not apply; it stands in the corporate-tax part of the Code, and tax authority circular 2026/C/11, read on a professional website, says the plug-in hybrid rules apply exclusively in personal income tax. For a company subject to corporate tax the cap of the fourth paragraph therefore covers all car costs of such a plug-in hybrid, electricity included. The record does not mention art. 198bis, so a construction company would read its cap as narrower than it is.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the separate rates of the fifth paragraph do not apply where art. 198bis ITC applies (corporate tax), so that the cap then covers all costs of the plug-in hybrid; add art. 57 of the Act of 10 February 2026 as evidence and limit the present sentence to taxpayers outside art. 198bis.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c094adee9861fd745f8279e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "c0e7e6bb3c2c57e069caca39f8c2acd524b281924d17b19e69af0bb58e742a11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-64395198-ff1a-4756-92a3-2a572d84805d": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc"
+      }
+    },
+    {
+      "propositionId": "lk-64395198-ff1a-4756-92a3-2a572d84805d",
+      "inputSha256": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation points to separate rates per type of cost for plug-in hybrids without saying that art. 198bis ITC disapplies the fifth paragraph in corporate tax. The linked records do state that exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the separate rates do not apply where art. 198bis applies; the formula and cap of this record then cover all costs.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 66, § 2, ITC makes art. 550 inapplicable to certain vehicles; art. 56, 1°, of the Act of 10 February 2026 (passage p-8aa6d1345de630f7de00e4de) shows this. The record does not mention that exclusion.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that art. 66, § 2, excludes certain vehicles from art. 550 and that its consolidated text was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Consolidated art. 66 of the Income Tax Code 1992 (income year 2026)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c094adee9861fd745f8279e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2442ddfa06dc2013ea551e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-721a06a2-a02c-4532-875d-0a28bc4ade88",
+      "inputSha256": "1f3c78463c07b2b6d8c57c26ef2d016490a2a911cc43af9a06f7510c2c18be7c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 66, § 2, ITC makes art. 550 inapplicable to certain vehicles; art. 56, 1°, of the Act of 10 February 2026 (passage p-8aa6d1345de630f7de00e4de) shows this. The record does not mention that exclusion.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that art. 66, § 2, excludes certain vehicles from art. 550 and that its consolidated text was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Consolidated art. 66 of the Income Tax Code 1992 (income year 2026)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2442ddfa06dc2013ea551e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "1f3c78463c07b2b6d8c57c26ef2d016490a2a911cc43af9a06f7510c2c18be7c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58",
+      "inputSha256": "a4e7a6b6a1e8bd51d8017716133cf935b8e4b576020e5c6aa15b599d3dd210ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The exception leaves open which taxpayers art. 198bis concerns. Tax authority circular 2026/C/11 (read on a professional website, not archived) says that these rules apply exclusively in personal income tax, so a company subject to corporate tax cannot use this rate. The exception is stated, so the record does not hide it, but title and actor speak of any taxpayer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the consequence: not for taxpayers under art. 198bis (corporate tax); archive the circular as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Circular 2026/C/11 on the deduction of professional costs of plug-in hybrids"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa6d1345de630f7de00e4de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2442ddfa06dc2013ea551e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "a4e7a6b6a1e8bd51d8017716133cf935b8e4b576020e5c6aa15b599d3dd210ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-64395198-ff1a-4756-92a3-2a572d84805d": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc"
+      }
+    },
+    {
+      "propositionId": "lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b",
+      "inputSha256": "53e6e5e0979235922ab86c01346c5210dfce313cf9f86df6e34b440ca908876d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The exception leaves open which taxpayers art. 198bis concerns. Tax authority circular 2026/C/11 (read on a professional website, not archived) says that these rules apply exclusively in personal income tax, so a company subject to corporate tax cannot use this rate. The exception is stated, so the record does not hide it, but title and actor speak of any taxpayer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the consequence: not for taxpayers under art. 198bis (corporate tax); archive the circular as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Circular 2026/C/11 on the deduction of professional costs of plug-in hybrids"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa6d1345de630f7de00e4de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2442ddfa06dc2013ea551e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "53e6e5e0979235922ab86c01346c5210dfce313cf9f86df6e34b440ca908876d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-64395198-ff1a-4756-92a3-2a572d84805d": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc"
+      }
+    },
+    {
+      "propositionId": "lk-997fd237-071c-4dd4-b27a-1b3f316551a1",
+      "inputSha256": "9e7179c4134bb3a9e4c7ae2dc9c255a2dc31b21e47b9808ec59e0af8847914b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The exception leaves open which taxpayers art. 198bis concerns. Tax authority circular 2026/C/11 (read on a professional website, not archived) says that these rules apply exclusively in personal income tax, so a company subject to corporate tax cannot use this rate. The exception is stated, so the record does not hide it, but title and actor speak of any taxpayer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the consequence: not for taxpayers under art. 198bis (corporate tax); archive the circular as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Circular 2026/C/11 on the deduction of professional costs of plug-in hybrids"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c094adee9861fd745f8279e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa6d1345de630f7de00e4de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2442ddfa06dc2013ea551e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "9e7179c4134bb3a9e4c7ae2dc9c255a2dc31b21e47b9808ec59e0af8847914b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-64395198-ff1a-4756-92a3-2a572d84805d": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc"
+      }
+    },
+    {
+      "propositionId": "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3",
+      "inputSha256": "7ed82b65634f81e4fb698287fd8a527a3f587bdca43f2f9eb44ae95b9b53ee9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that for plug-in hybrids this cap concerns petrol and diesel costs only and that electricity and other costs have their own rates. Those own rates stand in art. 550, fifth paragraph. Art. 198bis ITC (art. 57 of the Act of 10 February 2026, passage p-d290849426d5773018517fa4) says that the fifth paragraph does not apply; it stands in the corporate-tax part of the Code, and tax authority circular 2026/C/11, read on a professional website, says the plug-in hybrid rules apply exclusively in personal income tax. For a company subject to corporate tax the cap of the fourth paragraph therefore covers all car costs of such a plug-in hybrid, electricity included. The record does not mention art. 198bis, so a construction company would read its cap as narrower than it is.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the separate rates of the fifth paragraph do not apply where art. 198bis ITC applies (corporate tax), so that the cap then covers all costs of the plug-in hybrid; add art. 57 of the Act of 10 February 2026 as evidence and limit the present sentence to taxpayers outside art. 198bis.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c094adee9861fd745f8279e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2442ddfa06dc2013ea551e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "7ed82b65634f81e4fb698287fd8a527a3f587bdca43f2f9eb44ae95b9b53ee9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-64395198-ff1a-4756-92a3-2a572d84805d": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc"
+      }
+    },
+    {
+      "propositionId": "lk-ce619912-632c-4173-b639-e89a0cecab6e",
+      "inputSha256": "4f46f974a5955014fecd2cd191ec14fc373cc2189f0e338dabfb9b5dbacc1b61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2442ddfa06dc2013ea551e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "4f46f974a5955014fecd2cd191ec14fc373cc2189f0e338dabfb9b5dbacc1b61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-64395198-ff1a-4756-92a3-2a572d84805d": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc",
+        "lk-721a06a2-a02c-4532-875d-0a28bc4ade88": "1f3c78463c07b2b6d8c57c26ef2d016490a2a911cc43af9a06f7510c2c18be7c"
+      }
+    },
+    {
+      "propositionId": "lk-dccc40e7-d435-4c2b-b31e-3ae88f5069aa",
+      "inputSha256": "81542512cdcac56eb7466ab26eee1a14098e69e6725e05e2b2394c47159470a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The exception leaves open which taxpayers art. 198bis concerns. Tax authority circular 2026/C/11 (read on a professional website, not archived) says that these rules apply exclusively in personal income tax, so a company subject to corporate tax cannot use this rate. The exception is stated, so the record does not hide it, but title and actor speak of any taxpayer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the consequence: not for taxpayers under art. 198bis (corporate tax); archive the circular as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Circular 2026/C/11 on the deduction of professional costs of plug-in hybrids"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa6d1345de630f7de00e4de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecee296d6ca5514a7d8f976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8832d3d73d7c94e5d337e77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2442ddfa06dc2013ea551e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "81542512cdcac56eb7466ab26eee1a14098e69e6725e05e2b2394c47159470a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-721a06a2-a02c-4532-875d-0a28bc4ade88": "1f3c78463c07b2b6d8c57c26ef2d016490a2a911cc43af9a06f7510c2c18be7c"
+      }
+    },
+    {
+      "propositionId": "lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d",
+      "inputSha256": "b726db230ac881a8c9515e388fa56eaf0fcf935b294206065366abd1345c204c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d290849426d5773018517fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a94ea750d7587eab7351c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e374a029eb86db7af28051a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated arts. 66 and 550 of the Income Tax Code for income year 2027 or later",
+        "Original text of circular 2026/C/11 (a professional website's page was read)"
+      ],
+      "notes": "Read art. 550 paragraph by paragraph against arts. 11 and 12 of the Act of 25 November 2021; the paragraph numbers used by art. 11 match the replaced article. Web check: page on circular 2026/C/11 and a jubel.be article on corporate car tax 2026.",
+      "attestation": {
+        "propositionSha256": "b726db230ac881a8c9515e388fa56eaf0fcf935b294206065366abd1345c204c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian income-tax rule for professional car costs, for a construction business with such vehicles, for taxable periods within the stated dates.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-721a06a2-a02c-4532-875d-0a28bc4ade88": "1f3c78463c07b2b6d8c57c26ef2d016490a2a911cc43af9a06f7510c2c18be7c"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.5,
+      "detail": "run by the remote factory executor at 684b9cb4c91efdb5796a8a50e1e8b9128d15709d"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.4,
+      "detail": "run by the remote factory executor at 684b9cb4c91efdb5796a8a50e1e8b9128d15709d"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "income-tax-code-art-198bis-income-2026",
+      "sourceSha256": "d1262a8004d0ecc9eac1ac2a4705a7f22cc7569317e9c8979e9988cea7526536"
+    },
+    {
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "sourceSha256": "f1d234e09edd413a56ff82ef666af80a11e3398d43f231d12e0cf382880f9499"
+    },
+    {
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "sourceSha256": "5aa080be6cdb28392a4e7d1f0dcdda25f4d5f54a95dfd3d1b8bc80976e739034"
+    }
+  ]
+}

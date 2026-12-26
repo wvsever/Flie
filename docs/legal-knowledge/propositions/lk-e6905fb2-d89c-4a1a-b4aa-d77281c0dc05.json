@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05",
   "kind": "exception",
   "title": "VLAREM II arts. 5.2.2.4.1 and 5.2.2.4.2 § 3: at an installation for storing and treating non-hazardous solid waste, solid waste may be processed if the environmental permit expressly says so, and, by way of derogation from the liquid-tight concrete floor otherwise required for treatment and storage, inert waste and non-tar asphalt are stored and treated on a hardened ground that need not be liquid-tight",
@@ -58,18 +58,10 @@
     "§§ 1, 2 and 5 of art. 5.2.2.4.2 (liquid-tight floor, orderly storage, avoiding long storage and large quantities) were read as context only; they are in another passage.",
     "Tar-containing asphalt and non-inert construction waste are not covered by the derogation; how 'inert' and 'teerhoudend' are determined (definitions, VLAREMA, tar tests) was not checked.",
     "Subsection 5.2.2.4bis (temporary treatment on one construction or demolition site or road work) has its own rules, which were not read.",
+    "LR5 improvement 2026-12-24: split into lk-3e85a7a4-ba4d-47fc-a1fd-0d332d501916 (art. 5.2.2.4.1) and lk-8a43fc16-c66d-4ad0-bc22-21375e40fad0 (art. 5.2.2.4.2 § 3, without the permit-mention condition); this record keeps its original text, evidence and history and is no longer the current statement.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "d79cdcffeee152dbca73564b183ee9eb05028ab8a20ec07561a42a24cd378957",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.2.2.4.1 and 5.2.2.4.2 §§ 1 to 6 and rubrics 2.2.1 and 2.2.2 of the archived classification list. Every claim has its quote. It applies to a construction company that operates a classified yard for storing, sorting or crushing inert rubble or non-tar asphalt."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -83,5 +75,13 @@
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 5.2.2.4.1 (processing of solid waste where the permit expressly mentions it) and the floor derogation of art. 5.2.2.4.2 § 3, and presenting the first as a condition of the second; two Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-6cef8c676f7267d34bcc2113) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-3e85a7a4-ba4d-47fc-a1fd-0d332d501916",
+      "lk-8a43fc16-c66d-4ad0-bc22-21375e40fad0"
+    ]
+  }
 }

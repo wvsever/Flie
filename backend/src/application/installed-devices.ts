@@ -11,6 +11,7 @@ import {
   optionalLine,
   readDevice,
   sameDevice,
+  type Device,
   type DeviceFields,
 } from '../domain/installed-devices';
 import { isLocalDate, type LocalDate } from '../domain/dates';
@@ -48,7 +49,20 @@ export interface DeviceWrite extends DeviceFields {
   readonly changedAfterSent: boolean;
 }
 
+/** Devices on an order planned that day of which no day the operator was told is recorded. */
+export interface UntoldDevices {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  /** Brussels, or null when nobody recorded the site's region, so the rule stays unknown. */
+  readonly region: 'brussels' | null;
+  readonly devices: readonly Exclude<Device, 'oil-boiler'>[];
+}
+
 export interface InstalledDeviceStore {
+  /** Of the orders planned that day and not accepted, on sites in Belgium; oil boilers aside. */
+  untoldOn(day: LocalDate): Promise<UntoldDevices[]>;
   listForOrder(workOrderId: string): Promise<InstalledDevice[]>;
   /** Every device kept, latest installation first, those without a day at the top. */
   listAll(): Promise<NoticeDevice[]>;

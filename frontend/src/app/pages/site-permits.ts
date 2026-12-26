@@ -12,8 +12,11 @@ import { CompanyProfile } from '../company/company.service';
 import type { SiteRegion } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { PrintPaper } from '../shared/print-paper';
 import { localToday } from '../shared/today';
+import { GuidingTraffic } from './guiding-traffic';
 import {
+  PERMIT_FILE_MAX_BYTES,
   SITE_PERMIT_KINDS,
   asksGipod,
   permitState,
@@ -29,6 +32,13 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'site-archived': 'sitePermits.siteArchived',
   'too-many-permits': 'sitePermits.tooMany',
   'validUntil:before-start': 'sitePermits.endBeforeStart',
+  'file:size': 'products.refused.size',
+  'file:type': 'products.refused.type',
+  'storage-budget': 'products.refused.budget',
+  'no-photo-storage': 'sitePermits.file.noStorage',
+  'demo-disabled': 'products.refused.demo',
+  'personal-data-key-missing': 'records.error.noKey',
+  'stale-version': 'sitePermits.file.stale',
 };
 
 const STATUS: Readonly<Record<PermitState, string>> = {
@@ -125,11 +135,12 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
 /**
  * A site's municipal and road-authority permits (BC16, ADR 0036) on its page: administrators
  * record, extend and remove them, and type three optional follow-up dates with a short regional
- * explanation; the site's supervisor reads them. The reference and dates, never a copy of the
- * document. A site with no permit recorded says only that.
+ * explanation, and may store the permit itself as a PDF (ADR 0167); the site's supervisor reads
+ * all of it. With the company's choice, the signal person's checklist can be printed. A site with no permit recorded says only that.
  */
 @Component({
   selector: 'flie-site-permits',
+  imports: [GuidingTraffic, PrintPaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .conditions {
@@ -148,6 +159,17 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
     }
     fieldset p {
       margin: 0;
+    }
+    summary,
+    .file {
+      min-height: 44px;
+      padding-block: 0.625rem;
+    }
+    .file {
+      display: inline-block;
+    }
+    summary {
+      cursor: pointer;
     }
   `,
   template: `
@@ -184,6 +206,31 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
                 }
                 @if (followUp(permit); as followUp) {
                   <span class="row-meta">{{ followUp }}</span>
+                }
+                @if (permit.hasFile) {
+                  <span class="row-meta">
+                    <a
+                      class="file"
+                      [href]="'/api/v1/site-permits/' + permit.id + '/file'"
+                      download
+                      [attr.aria-label]="i18n.t('sitePermits.file.openOne', { name: name(permit) })"
+                      >{{ i18n.t('sitePermits.file.open') }}</a
+                    >
+                  </span>
+                }
+                @if (canManage()) {
+                  <label class="small">
+                    {{
+                      i18n.t(permit.hasFile ? 'sitePermits.file.replace' : 'sitePermits.file.add')
+                    }}
+                    <input
+                      type="file"
+                      accept="application/pdf"
+                      [disabled]="busy()"
+                      [attr.aria-label]="i18n.t('sitePermits.file.of', { name: name(permit) })"
+                      (change)="upload(permit, $any($event.target))"
+                    />
+                  </label>
                 }
                 @if (signalling(permit); as notes) {
                   <ul class="small signalling">
@@ -275,6 +322,19 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
                     >
                       {{ i18n.t('sitePermits.editDates') }}
                     </button>
+                    @if (permit.hasFile) {
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        [disabled]="busy()"
+                        [attr.aria-label]="
+                          i18n.t('sitePermits.file.removeOne', { name: name(permit) })
+                        "
+                        (click)="removeFile(permit)"
+                      >
+                        {{ i18n.t('sitePermits.file.remove') }}
+                      </button>
+                    }
                     <button
                       type="button"
                       class="btn btn-secondary"
@@ -292,6 +352,16 @@ export function permitName(i18n: I18n, permit: Pick<SitePermit, 'kind' | 'label'
             <li class="muted">{{ i18n.t('sitePermits.none') }}</li>
           }
         </ul>
+        @if (withFile()) {
+          <p class="small muted" data-file-note>{{ i18n.t('sitePermits.file.copy') }}</p>
+        }
+        @if (answer.signalChecklist) {
+          <details data-guiding>
+            <summary>{{ i18n.t('guiding.open') }}</summary>
+            <flie-print-paper />
+            <flie-guiding-traffic class="paper-doc" [region]="region()" />
+          </details>
+        }
       }
 
       @if (canManage() && siteActive()) {
@@ -460,6 +530,9 @@ export class SitePermits implements OnInit {
   protected readonly edited = signal<OfficeFields>(NO_FIELDS);
   protected readonly newUntil = signal('');
   protected readonly today = computed(() => localToday(this.company.timeZone()));
+  protected readonly withFile = computed(
+    () => this.answer()?.permits.some((permit) => permit.hasFile) ?? false,
+  );
   protected readonly complete = computed(
     () =>
       this.validFrom() !== '' &&
@@ -614,6 +687,34 @@ export class SitePermits implements OnInit {
     await this.run(async () => {
       await this.api.send('DELETE', `/site-permits/${permit.id}`, { version: permit.version });
       this.message.set({ text: this.i18n.t('sitePermits.removed'), error: false });
+    });
+  }
+
+  /** Stores the permit itself, or replaces the file there; the server checks it again. */
+  protected async upload(permit: SitePermit, input: HTMLInputElement): Promise<void> {
+    const file = input.files?.[0];
+    input.value = '';
+    if (file === undefined) return;
+    if (file.size > PERMIT_FILE_MAX_BYTES) {
+      this.message.set({ text: this.i18n.t('products.refused.size'), error: true });
+      return;
+    }
+    await this.run(async () => {
+      await this.api.send(
+        'PUT',
+        `/site-permits/${permit.id}/file`,
+        new Blob([file], { type: 'application/pdf' }),
+      );
+      this.message.set({ text: this.i18n.t('sitePermits.file.saved'), error: false });
+    });
+  }
+
+  protected async removeFile(permit: SitePermit): Promise<void> {
+    if (!window.confirm(this.i18n.t('sitePermits.file.confirmRemove', { name: this.name(permit) })))
+      return;
+    await this.run(async () => {
+      await this.api.send('DELETE', `/site-permits/${permit.id}/file`);
+      this.message.set({ text: this.i18n.t('sitePermits.file.removed'), error: false });
     });
   }
 

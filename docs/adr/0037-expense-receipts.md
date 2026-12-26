@@ -141,4 +141,25 @@ A person who paid for the company wants the money back, and the office had no li
 - **Paid with the company's card.** Flie does not know how a receipt was paid. The page says so, and such a receipt is unticked and stays in the list.
 - **Who sees it.** The person sees the day on their own receipt and in their data export. The accountant's CSV has it as a last column, `repaidOn`. Each change is audited with the day before and after, and goes with the receipt.
 
-Not built: remembering that a receipt needs no repayment, a list across periods, repayment through the payroll file, and advances. Flie gives no view on whether a repayment is wage.
+Not built then: remembering that a receipt needs no repayment and a list across periods, both below; repayment through the payroll file, and advances. Flie gives no view on whether a repayment is wage.
+
+## Amendment, 26 December 2026: every receipt still to pay back
+
+Accepted by the agent under the same wish. Migration 0276. Evidence: [EV-655d13fa-fcce-4f80-9358-ff337d3023fb](../evidence/ev-655d13fa-fcce-4f80-9358-ff337d3023fb.md).
+
+- **The list no longer follows the period.** It holds every approved receipt with nothing recorded about its repayment, oldest first, at most 500 (`GET /expense-receipts/repayment`, administrators). Before, an expense from an earlier month disappeared from view when nobody chose that month.
+- **"No repayment needed".** An administrator marks what the company paid itself, for example with its card (`repayment_not_needed`). It goes only without a day of repayment; recording a day replaces it, and it can be cleared. The person sees it on their own receipt and in their data export.
+- **Undoing** happens in the list of the period shown, because the marked receipts grow without end.
+- **The accountant's CSV is unchanged:** `repaidOn` stays empty for such a receipt.
+- Each change is audited with the day and the mark before and after.
+
+Still not built: repayment through the payroll file, and advances.
+
+## Amendment, 26 December 2026: withdrawing a waiting receipt
+
+Accepted by the agent under the owner's wish of 24 December 2026; no migration. It replaces "withdrawing a waiting receipt" in the list of what an earlier amendment left out.
+
+- **Who and when.** The person who sent a receipt can take it back while it waits and nobody has ever decided about it (`POST /expense-receipts/{id}/withdrawal`, with the version they saw). A receipt sent again after a rejection stays, because its history says what somebody decided.
+- **What goes.** The record, its photo and its audit events, as when a receipt's keeping period ends. Nothing says afterwards that it existed; no decision, cost or repayment was based on it.
+- **Order.** The record first becomes one nobody can see or decide about, then the photo is deleted, then the record. When that stops halfway, the nightly run finishes it.
+- **On the phone** it asks first and needs a connection. The button is not shown while the phone may still send the same receipt again, because a repeat would bring it back.

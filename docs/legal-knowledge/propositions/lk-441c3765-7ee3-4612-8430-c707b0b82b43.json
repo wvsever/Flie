@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
   "kind": "financial",
-  "title": "Antwerp LEZ day pass full refund grounds and deadlines",
+  "title": "Antwerp LEZ fee regulation 2026-2027, art. 8 § 1: a day pass is refunded in full if it was bought twice or was not needed because the vehicle was already admitted (request within three months of its start date), or if access is no longer needed (request within one week)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
   "evidence": [
@@ -85,6 +85,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "betreffende LEZ-dagpas ingetrokken (en wordt de ingetrokken LEZ-dagpas geacht nooit te zijn\nverleend)."
+    },
+    {
+      "id": "e9",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met ingang van 1 januari 2026 en voor een periode eindigend op 31 december 2027 wordt een\nretributie geheven"
+    },
+    {
+      "id": "e10",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-8133de885031ad9e15c7c310",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zoals bepaald in artikel 2.1 van het LEZ-reglement, of een toegelaten voertuig\nwas mits registratie of toelating zoals bepaald in artikel 2.2, 1° en 2° van het LEZ-\nreglement, en de"
+    },
+    {
+      "id": "e11",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-8133de885031ad9e15c7c310",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§1. Een LEZ-dagpas komt in aanmerking voor een volledige terugbetaling wanneer aan volgende\nvoorwaarden cumulatief is voldaan"
     }
   ],
   "actor": {
@@ -92,36 +122,69 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Article 8(1) provides full refund for specified duplicate, unnecessary-admission or no-longer-needed pass cases, subject to cumulative requirements and applicable evidence; the refunded pass is withdrawn and deemed never granted.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+    "text": "Article 8 § 1 gives a full refund of the day-pass fee when an entitled person asks for it on one of the three listed grounds and within the time limit of that ground. The refunded pass is withdrawn and counts as never granted.",
+    "evidenceIds": ["e11", "e1", "e2", "e3", "e4", "e5", "e8"]
   },
   "conditions": [
     {
-      "text": "Eligible requester and one of the specified grounds; duplicate payment evidence and other documents as stated in the provision.",
-      "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"]
+      "text": "The request comes from the original applicant, the plate holder or their legal successor.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "One of three grounds: (1) more than one day pass was bought for the same day and the same number plate; (2) the pass was not needed because, during its validity, the vehicle was already admitted without formalities (art. 2.1 of the LEZ regulation) or was admitted through a registration or an LEZ permission (art. 2.2, 1° and 2°); (3) the reason for buying lapsed, so access is no longer needed.",
+      "evidenceIds": ["e2", "e3", "e10", "e5"]
+    },
+    {
+      "text": "Proof of double payment must always be added to the request. Proof of a double application or the registration certificate is optional, but must be handed over if the LEZ manager asks for it.",
+      "evidenceIds": ["e6", "e7"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Duplicate pass or unnecessary pass for an admitted vehicle: three months from validity start; no-longer-needed access: one week from validity start.",
-      "evidenceIds": ["e2", "e3", "e4", "e5"]
+      "text": "Grounds 1 and 2: request at the latest three months after the start date of the pass. Ground 3: at the latest one week after that start date.",
+      "evidenceIds": ["e2", "e4", "e5"]
+    },
+    {
+      "text": "The fee regulation applies from 1 January 2026 up to and including 31 December 2027 (art. 1).",
+      "evidenceIds": ["e9"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026–2027. Official five-page PDF visually cross-checked against the archived extraction.",
-    "Verify exact Article 8 cross-references, including admission subject to registration or authorisation, and evidence requirements for the applicable ground. Refund is not harmless if the pass was needed for actual access.",
-    "Independent review required. No executable rule; empty collections do not imply absence."
+    "Ask for a refund only if the pass was not needed for an actual entry: the refunded pass counts as never granted, so an entry on that day would no longer be covered. The sanction rules are in lk-02d62557-3187-425e-95fe-bfb49004fbc9. The fee itself (45 euro, excluding VAT) is in lk-0d7638cf-46a8-4963-8bd3-efc28064f58a.",
+    "No rule for the time after 31 December 2027 is archived; do not carry these terms or amounts over to 2028 without the next council decision.",
+    "LR5 improvement 2026-12-26: the reference to the fee record updated.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-26",
     "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "5a516d263e9387d5a8e0c0387a42f678e0eb28af1e97e7eec109143b1975fb78",
+    "propositionSha256": "e947939ef14f0accdfede6299f50e80324b6b63b351183ea988b9091d19c643b",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the Antwerp LEZ price regulation 2026-2027 (decision 2025_GR_01030) was read in full; art. 8, para. 1, gives the three refund grounds with deadlines of three months and one week as stated, and applies to a company that buys day passes for its vehicles."
+    "notes": "Grounds, terms, proof rules, withdrawal and period match arts. 1 and 8 § 1. Negative scenario: a request two weeks after the start date because the trip was cancelled.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-e",
+    "reviewedAt": "2026-12-26T05:40:16Z",
+    "result": "docs/legal-knowledge/review/results/lp-67784a232e2c4533abb760d7-FINAL_REVIEW-run-opus-round9-20261226-e.json"
+  },
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e9"],
+      "note": "Art. 1 of the Antwerp fee regulation for 2026-2027 (council decision of 15 December 2025). What applied before 2026 is in an earlier fee regulation that is not archived."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2028-01-01",
+      "evidenceIds": ["e9"],
+      "note": "Exclusive end: art. 1 sets a period that ends on 31 December 2027. How a later refund request for a pass bought before that date is handled is not stated."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

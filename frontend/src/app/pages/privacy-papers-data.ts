@@ -66,6 +66,7 @@ export const KIND_IDS = [
   'work-orders',
   'photos',
   'signatures',
+  'acceptances',
   'receipts',
   'purchases',
   'mileage',
@@ -74,12 +75,19 @@ export const KIND_IDS = [
   'safety',
   'accidents',
   'sick-pay',
+  'signs',
   'dossier',
   'attendance',
   'customers',
   'customer-payments',
+  'letter-mails',
+  'invoices',
+  'installed-devices',
   'counterparties',
   'bankruptcies',
+  'renovation-loans',
+  'payment-holds',
+  'inspection-visits',
   'messages',
   'agents',
   'privacy-log',
@@ -152,6 +160,30 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'leerlingen, studenten en jonge werknemers: begeleider, schooldagen, duur van de overeenkomst en de achttiende verjaardag zolang die nog moet komen',
           fr: 'apprentis, étudiants et jeunes travailleurs : tuteur, jours d’école, durée du contrat et dix-huitième anniversaire tant qu’il est à venir',
           en: 'apprentices, students and young workers: mentor, school days, length of the agreement and the eighteenth birthday while it is ahead',
+        },
+      },
+      {
+        when: 'choice.flexiJobs',
+        data: {
+          nl: 'flexi-job: dag van de raamovereenkomst, nagekeken kwartalen en of iemand gepensioneerd is (versleuteld)',
+          fr: 'flexi-job : jour du contrat-cadre, trimestres vérifiés et si la personne est pensionnée (chiffré)',
+          en: 'flexi-job: day of the framework agreement, quarters checked and whether somebody is a pensioner (encrypted)',
+        },
+      },
+      {
+        when: 'choice.studentContracts',
+        data: {
+          nl: 'studenten: dag van het contract, aangegeven uren per kwartaal, dag van de brief en van het risicogesprek (versleuteld)',
+          fr: 'étudiants : jour du contrat, heures déclarées par trimestre, jour de la lettre et de l’analyse des risques (chiffré)',
+          en: 'students: day of the contract, declared hours per quarter, day of the letter and of the risk talk (encrypted)',
+        },
+      },
+      {
+        when: 'choice.workerRequests',
+        data: {
+          nl: 'schriftelijke vraag over tijdskrediet, voorspelbaarder werk of de redenen van een ontslag: dag, groepsgrootte en dag van het antwoord, zonder motief of reden (versleuteld)',
+          fr: 'demande écrite sur le crédit-temps, un travail plus prévisible ou les motifs d’un licenciement : jour, taille de l’entreprise et jour de la réponse, sans motif ni raison (chiffré)',
+          en: 'written request about time credit, more predictable work or the reasons of a dismissal: day, size group and day of the answer, without motive or reason (encrypted)',
         },
       },
     ],
@@ -284,17 +316,17 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
   photos: {
     name: { nl: 'Foto’s van het werk', fr: 'Photos du travail', en: 'Photos of the work' },
     data: {
-      nl: 'Foto’s van het werk, waarop mensen kunnen staan, wie ze nam en wanneer',
-      fr: 'Photos du travail, où des personnes peuvent apparaître, leur auteur et leur date',
-      en: 'Photos of the work, which may show people, who took them and when',
+      nl: 'Foto’s van het werk, waarop mensen of het huis van de klant kunnen staan, wie ze nam en wanneer',
+      fr: 'Photos du travail, où des personnes ou l’habitation du client peuvent apparaître, leur auteur et leur date',
+      en: 'Photos of the work, which may show people or the customer’s home, who took them and when',
     },
     purpose: {
       nl: 'Bewijzen wat is uitgevoerd of vastgesteld',
       fr: 'Prouver ce qui a été exécuté ou constaté',
       en: 'Evidence of what was done or found',
     },
-    groups: WORKERS,
-    when: ['service.photos', 'holds.photos', 'choice.neighbourPhotos'],
+    groups: [...WORKERS, 'customers'],
+    when: ['service.photos', 'holds.photos', 'choice.neighbourPhotos', 'choice.signedPaperPhotos'],
     periods: [
       {
         setting: 'period.photoDays',
@@ -305,6 +337,16 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           en: 'and until the work order or snag is accepted',
         },
       },
+      {
+        setting: 'choice.neighbourPhotoYears',
+        unit: 'years',
+        from: {
+          nl: 'na het einde van het jaar van de laatste ronde, voor foto’s van de straat en de buren',
+          fr: 'après la fin de l’année de la dernière ronde, pour les photos de la rue et des voisins',
+          en: 'after the end of the year of the last round, for photos of the street and the neighbours',
+        },
+        when: 'choice.neighbourPhotos',
+      },
     ],
     extra: [
       {
@@ -313,6 +355,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'foto’s van de straat en de buren vóór de werken',
           fr: 'photos de la rue et des voisins avant les travaux',
           en: 'photos of the street and the neighbours before the works',
+        },
+      },
+      {
+        when: 'choice.signedPaperPhotos',
+        data: {
+          nl: 'foto’s van een getekende vuurvergunning, met naam en handtekening, versleuteld bewaard; ze blijven zolang als afgesloten dossiers, of vijf jaar',
+          fr: 'photos d’un permis de feu signé, avec nom et signature, conservées chiffrées ; elles restent aussi longtemps que les dossiers clos, ou cinq ans',
+          en: 'photos of a signed fire permission, with name and signature, stored encrypted; they stay as long as ended records, or five years',
         },
       },
     ],
@@ -336,6 +386,26 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     groups: ['customers'],
     when: ['choice.workerSignature', 'holds.signatures'],
     periods: [WORK_ORDERS],
+  },
+  acceptances: {
+    name: {
+      nl: 'Getekende opleveringen',
+      fr: 'Réceptions signées',
+      en: 'Signed acceptances',
+    },
+    data: {
+      nl: 'Naam en handtekening van de klant en van wie voor het bedrijf tekent',
+      fr: 'Nom et signature du client et de la personne qui signe pour l’entreprise',
+      en: 'Name and signature of the customer and of who signs for the company',
+    },
+    purpose: {
+      nl: 'De oplevering van de werken bewijzen',
+      fr: 'Prouver la réception des travaux',
+      en: 'Proving the acceptance of the works',
+    },
+    groups: ['customers', 'office'],
+    when: ['holds.acceptances'],
+    periods: [ENDED],
   },
   receipts: {
     name: { nl: 'Onkostenbonnetjes', fr: 'Notes de frais', en: 'Expense receipts' },
@@ -427,7 +497,29 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     },
     groups: WORKERS,
     when: ['holds.vehicles', 'choice.vehicleLetters'],
-    periods: [ENDED],
+    periods: [
+      ENDED,
+      {
+        setting: 'choice.vehicleLetterDays',
+        unit: 'days',
+        from: {
+          nl: 'na het antwoord op een brief over een boete, voor de naam erbij',
+          fr: 'après la réponse à une lettre sur une amende, pour le nom qui y figure',
+          en: 'after a letter about a fine was answered, for the name with it',
+        },
+        when: 'choice.vehicleLetters',
+      },
+      {
+        setting: 'choice.vehicleLetterYears',
+        unit: 'years',
+        from: {
+          nl: 'na de feiten, voor de brief zelf',
+          fr: 'après les faits, pour la lettre elle-même',
+          en: 'after the facts, for the letter itself',
+        },
+        when: 'choice.vehicleLetters',
+      },
+    ],
     extra: [
       {
         when: 'choice.vehicleLetters',
@@ -579,8 +671,8 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'That a worker was ill from a day, when the certificate was sent and how the refund request ended; no illness, length, doctor or amount is asked',
     },
     purpose: {
-      nl: 'Het gewaarborgd loon op tijd terugvragen bij de compensatiekas',
-      fr: 'Demander à temps le remboursement du salaire garanti à la caisse de compensation',
+      nl: 'Het gewaarborgd loon op tijd terugvragen bij de patronale vereveningsdienst',
+      fr: 'Demander à temps le remboursement du salaire garanti à l’office patronal de compensation',
       en: 'Asking the compensation office in time to refund the guaranteed wage',
     },
     groups: ['own'],
@@ -593,6 +685,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'na het jaar van de eerste ziektedag',
           fr: 'après l’année du premier jour de maladie',
           en: 'after the year of the first sick day',
+        },
+      },
+    ],
+  },
+  signs: {
+    name: {
+      nl: 'Controlerondes van de signalisatie',
+      fr: 'Tournées de la signalisation',
+      en: 'Rounds along the road signs',
+    },
+    data: {
+      nl: 'Naam en telefoonnummer van wie verantwoordelijk is voor de signalisatie, wie een ronde deed en wanneer, oproepen met een opmerking; versleuteld bewaard, geen locatie',
+      fr: 'Nom et numéro de téléphone de la personne responsable de la signalisation, qui a fait une tournée et quand, appels avec une remarque ; conservés chiffrés, aucune localisation',
+      en: 'Name and telephone number of who answers for the signs, who made a round and when, calls with a remark; stored encrypted, no location',
+    },
+    purpose: {
+      nl: 'De signalisatie rond het werk veilig houden en kunnen tonen dat ze is nagekeken',
+      fr: 'Garder la signalisation des travaux sûre et pouvoir montrer qu’elle a été contrôlée',
+      en: 'Keeping the signs around the work safe and being able to show that they were checked',
+    },
+    groups: ['own', 'others'],
+    when: ['choice.signRounds', 'holds.signs'],
+    periods: [
+      {
+        setting: 'choice.signRoundYears',
+        unit: 'years',
+        from: {
+          nl: 'na de ronde, de oproep of de laatste wijziging van de verantwoordelijke',
+          fr: 'après la tournée, l’appel ou la dernière modification de la personne responsable',
+          en: 'after the round, the call or the last change of the contact',
         },
       },
     ],
@@ -642,9 +764,9 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
   customers: {
     name: { nl: 'Klanten', fr: 'Clients', en: 'Customers' },
     data: {
-      nl: 'Naam, e-mailadres, projecten die de klant kan volgen, bericht over een bezoek dat niet past',
-      fr: 'Nom, adresse e-mail, projets que le client peut suivre, message sur une visite qui ne convient pas',
-      en: 'Name, e-mail address, projects the customer can follow, message about a visit that does not suit',
+      nl: 'Naam, e-mailadres, projecten die de klant kan volgen, bericht over een bezoek dat niet past, wanneer de klant aanmeldde, de dag waarop die meerwerk goedkeurde of weigerde of het opleverdossier ontving',
+      fr: 'Nom, adresse e-mail, projets que le client peut suivre, message sur une visite qui ne convient pas, moments de connexion, le jour où il a approuvé ou refusé un travail supplémentaire ou reçu le dossier de livraison',
+      en: 'Name, e-mail address, projects the customer can follow, message about a visit that does not suit, when they signed in, the day they approved or refused extra work or received the handover file',
     },
     purpose: {
       nl: 'De klant het eigen project laten volgen',
@@ -652,7 +774,7 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Letting the customer follow their own project',
     },
     groups: ['customers'],
-    when: ['holds.customers', 'choice.afterSales'],
+    when: ['holds.customers', 'choice.afterSales', 'choice.maintenanceRegister'],
     periods: [
       years(
         'ended',
@@ -678,6 +800,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'klachten na oplevering, met wie ze meldde, foto’s en de afspraken over de herstelling',
           fr: 'plaintes après réception, avec la personne qui les a signalées, photos et suivi de la réparation',
           en: 'complaints after handover, with who reported them, photos and how the repair was followed',
+        },
+      },
+      {
+        when: 'choice.customerDefects',
+        data: {
+          nl: 'gebreken die een klant zelf meldt, in eigen woorden',
+          fr: 'défauts signalés par un client, dans ses propres mots',
+          en: 'defects a customer reports, in their own words',
         },
       },
       {
@@ -719,6 +849,47 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         },
       },
     ],
+  },
+  'letter-mails': {
+    name: { nl: 'Brieven per e-mail', fr: 'Lettres par e-mail', en: 'Letters by e-mail' },
+    data: {
+      nl: 'E-mailadres, de brief zoals hij vertrok, de dag en of hij verstuurd is',
+      fr: 'Adresse e-mail, la lettre telle qu’elle est partie, le jour et si elle a été envoyée',
+      en: 'E-mail address, the letter as it went, the day and whether it was sent',
+    },
+    purpose: {
+      nl: 'Klanten, buren en aannemers schrijven, en kunnen tonen wat verstuurd is',
+      fr: 'Écrire aux clients, voisins et entrepreneurs, et pouvoir montrer ce qui a été envoyé',
+      en: 'Writing to customers, neighbours and contractors, and showing what was sent',
+    },
+    groups: ['customers', 'traders'],
+    when: ['choice.letterMails'],
+    periods: [
+      {
+        setting: 'choice.paymentYears',
+        unit: 'years',
+        from: {
+          nl: 'na de dag van een herinnering',
+          fr: 'après le jour d’un rappel',
+          en: 'after the day of a reminder',
+        },
+      },
+      {
+        setting: 'choice.neighbourPhotoYears',
+        unit: 'years',
+        from: {
+          nl: 'na het einde van het jaar van een uitnodiging aan de buren',
+          fr: 'après la fin de l’année d’une invitation aux voisins',
+          en: 'after the end of the year of an invitation to the neighbours',
+        },
+        when: 'choice.neighbourPhotos',
+      },
+    ],
+    fixed: {
+      nl: 'Andere brieven zolang de klacht, de offerte of het onderhoudscontract waarover ze gaan, bewaard wordt',
+      fr: 'Les autres lettres aussi longtemps que la plainte, le devis ou le contrat d’entretien dont elles parlent',
+      en: 'Other letters as long as the complaint, quotation or maintenance contract they are about is kept',
+    },
   },
   counterparties: {
     name: {
@@ -785,6 +956,142 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'na het afsluiten van het dossier',
           fr: 'après la clôture du dossier',
           en: 'after the file was closed',
+        },
+      },
+    ],
+  },
+  'renovation-loans': {
+    name: {
+      nl: 'Verbouwleningen van klanten',
+      fr: 'Prêts à la rénovation des clients',
+      en: 'Customers’ renovation loans',
+    },
+    data: {
+      nl: 'Per offerte bij welke kredietgever de klant een verbouwlening aanvraagt, en de dagen van aanvraag, goedkeuring, ondertekening en een voorschot zonder factuur; nooit een inkomen of bedrag. Versleuteld bewaard',
+      fr: 'Par devis, le prêteur auprès duquel le client demande un prêt à la rénovation et les dates de demande, d’accord, de signature et d’un acompte sans facture ; jamais un revenu ni un montant. Conservé chiffré',
+      en: 'Per quotation, the lender the customer applies to for a renovation loan, and the days of application, approval, signing and a deposit without an invoice; never an income or an amount. Stored encrypted',
+    },
+    purpose: {
+      nl: 'De klant niet te vroeg laten tekenen of betalen',
+      fr: 'Ne pas faire signer ou payer le client trop tôt',
+      en: 'Not letting the customer sign or pay too early',
+    },
+    groups: ['customers'],
+    when: ['choice.renovationLoans'],
+    periods: [],
+    fixed: {
+      nl: 'Drie volledige kalenderjaren na de laatste wijziging',
+      fr: 'Trois années civiles complètes après la dernière modification',
+      en: 'Three whole calendar years after the last change',
+    },
+  },
+  'payment-holds': {
+    name: {
+      nl: 'Brieven dat een schuldeiser beslag legt',
+      fr: 'Lettres d’un créancier qui saisit',
+      en: 'Letters that a creditor claims what we owe',
+    },
+    data: {
+      nl: 'Naam en ondernemingsnummer van de onderaannemer of leverancier, wie beslag legt, referentie, bedrag en dagen; versleuteld bewaard',
+      fr: 'Nom et numéro d’entreprise du sous-traitant ou fournisseur, qui saisit, référence, montant et jours ; conservés chiffrés',
+      en: 'Name and company number of the subcontractor or supplier, who claims, reference, amount and days; stored encrypted',
+    },
+    purpose: {
+      nl: 'Niet betalen wat beslagen is, en op tijd aangifte doen',
+      fr: 'Ne pas payer ce qui est saisi et faire la déclaration à temps',
+      en: 'Not paying what is claimed, and declaring it in time',
+    },
+    groups: ['traders'],
+    when: ['choice.paymentHolds'],
+    periods: [
+      {
+        setting: 'choice.paymentHoldYears',
+        unit: 'years',
+        from: {
+          nl: 'na het afsluiten van de brief',
+          fr: 'après la clôture de la lettre',
+          en: 'after the letter was closed',
+        },
+      },
+    ],
+  },
+  invoices: {
+    name: { nl: 'Facturen', fr: 'Factures', en: 'Invoices' },
+    data: {
+      nl: 'Naam, adres, btw-nummer en referentie van de klant, wat gefactureerd is en de bedragen',
+      fr: 'Nom, adresse, numéro de TVA et référence du client, ce qui est facturé et les montants',
+      en: 'The customer’s name, address, VAT number and reference, what was invoiced and the amounts',
+    },
+    purpose: {
+      nl: 'Het werk aanrekenen en de boekhouding staven',
+      fr: 'Facturer le travail et justifier la comptabilité',
+      en: 'Charging for the work and supporting the accounts',
+    },
+    groups: ['customers'],
+    when: ['holds.invoices'],
+    periods: [],
+    fixed: {
+      nl: 'Flie verwijdert ze niet zelf; facturen moeten zeven jaar bewaard worden (Btw-Wetboek, art. 60)',
+      fr: 'Flie ne les supprime pas de lui-même ; les factures se conservent sept ans (Code de la TVA, art. 60)',
+      en: 'Flie does not delete them itself; invoices must be kept for seven years (VAT Code, art. 60)',
+    },
+  },
+  'installed-devices': {
+    name: {
+      nl: 'Geplaatste toestellen bij klanten',
+      fr: 'Appareils installés chez des clients',
+      en: 'Devices installed at customers',
+    },
+    data: {
+      nl: 'Naam, e-mailadres, telefoon- en btw-nummer van de klant, EAN-code van de aansluiting, het toestel en de keuring',
+      fr: 'Nom, adresse e-mail, numéros de téléphone et de TVA du client, code EAN du raccordement, l’appareil et son contrôle',
+      en: 'The customer’s name, e-mail address, phone and VAT number, the EAN code of the connection, the device and its inspection',
+    },
+    purpose: {
+      nl: 'De meldingen als installateur en de aangifte van de klant voorbereiden',
+      fr: 'Préparer les déclarations de l’installateur et celle du client',
+      en: 'Preparing the installer’s notices and the customer’s own declaration',
+    },
+    groups: ['customers'],
+    when: ['choice.installerNotices', 'holds.installedDevices'],
+    periods: [
+      {
+        setting: 'choice.installerNoticeYears',
+        unit: 'years',
+        from: {
+          nl: 'na het einde van het jaar van plaatsing',
+          fr: 'après la fin de l’année d’installation',
+          en: 'after the end of the year of installation',
+        },
+      },
+    ],
+  },
+  'inspection-visits': {
+    name: {
+      nl: 'Bezoeken van een inspecteur',
+      fr: 'Visites d’un inspecteur',
+      en: 'Visits by an inspector',
+    },
+    data: {
+      nl: 'Het bezoek, wat gevraagd is, brieven aan het bedrijf en hun dagen, een bevel om het werk stil te leggen, foto’s van herstellingen; geen namen van werknemers gevraagd; tekst en foto’s versleuteld bewaard',
+      fr: 'La visite, ce qui est demandé, lettres à l’entreprise et leurs jours, un ordre d’arrêter le travail, photos de réparations ; aucun nom de travailleur demandé ; texte et photos conservés chiffrés',
+      en: 'The visit, what was asked, letters to the company and their days, a stop order, photos of repairs; no workers’ names are asked; text and photos are stored encrypted',
+    },
+    purpose: {
+      nl: 'Een inspectie op tijd beantwoorden en gebreken herstellen',
+      fr: 'Répondre à temps à une inspection et réparer les défauts',
+      en: 'Answering an inspection in time and repairing what is wrong',
+    },
+    groups: ['own', 'office'],
+    when: ['choice.inspectionVisits'],
+    periods: [
+      {
+        setting: 'choice.inspectionVisitYears',
+        unit: 'years',
+        from: {
+          nl: 'na het afsluiten van het bezoek',
+          fr: 'après la clôture de la visite',
+          en: 'after the visit was closed',
         },
       },
     ],
@@ -907,7 +1214,12 @@ export const GROUP_NAMES: Readonly<Record<Group, Text>> = {
 };
 
 /** Who receives data outside the company, by the setting that says the service is in use. */
-export const RECIPIENTS: readonly { readonly when: string | null; readonly name: Text }[] = [
+export const RECIPIENTS: readonly {
+  readonly when: string | null;
+  /** Receives nothing about a customer. */
+  readonly workersOnly?: boolean;
+  readonly name: Text;
+}[] = [
   {
     when: null,
     name: {
@@ -926,6 +1238,7 @@ export const RECIPIENTS: readonly { readonly when: string | null; readonly name:
   },
   {
     when: 'service.attendance',
+    workersOnly: true,
     name: {
       nl: 'de RSZ, voor de aanwezigheidsregistratie',
       fr: 'l’ONSS, pour l’enregistrement des présences',
@@ -934,6 +1247,7 @@ export const RECIPIENTS: readonly { readonly when: string | null; readonly name:
   },
   {
     when: 'service.billRetainment',
+    workersOnly: true,
     name: {
       nl: 'de RSZ, voor de controle van de inhoudingsplicht',
       fr: 'l’ONSS, pour le contrôle de l’obligation de retenue',
@@ -964,6 +1278,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Bewaartermijn van controles op de inhoudingsplicht',
     fr: 'Conservation des contrôles de l’obligation de retenue',
     en: 'How long withholding checks are kept',
+  },
+  'choice.customerDefects': {
+    nl: 'Klanten melden zelf een gebrek',
+    fr: 'Les clients signalent eux-mêmes un défaut',
+    en: 'Customers report a defect themselves',
   },
   'choice.paymentYears': {
     nl: 'Bewaartermijn van betalingen',
@@ -1035,6 +1354,36 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Apprentis et jeunes travailleurs',
     en: 'Apprentices and young workers',
   },
+  'choice.apprenticeSiteNotes': {
+    nl: 'Meldingen over leerlingen voor werfleiders',
+    fr: 'Remarques sur les apprentis pour les chefs de chantier',
+    en: 'Notes about apprentices for supervisors',
+  },
+  'choice.flexiJobs': {
+    nl: 'Flexi-jobbers',
+    fr: 'Travailleurs en flexi-job',
+    en: 'Flexi-job workers',
+  },
+  'choice.studentContracts': {
+    nl: 'Studentencontracten',
+    fr: 'Contrats d’étudiant',
+    en: 'Student contracts',
+  },
+  'choice.workerRequests': {
+    nl: 'Schriftelijke vragen van werknemers',
+    fr: 'Demandes écrites des travailleurs',
+    en: 'Written requests of workers',
+  },
+  'choice.signRounds': {
+    nl: 'Verantwoordelijke, controlerondes en oproepen over signalisatie',
+    fr: 'Responsable, tournées et appels sur la signalisation',
+    en: 'Contact, rounds and calls about road signs',
+  },
+  'choice.signRoundYears': {
+    nl: 'Bewaartermijn van controlerondes van signalisatie',
+    fr: 'Conservation des tournées de signalisation',
+    en: 'How long rounds of road signs are kept',
+  },
   'choice.limosaSeen': {
     nl: 'Dag waarop het Limosa-bewijs is gezien',
     fr: 'Jour où l’accusé Limosa a été vu',
@@ -1066,6 +1415,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Liste du travail en équipe sur chantier',
     en: 'List of team work on site',
   },
+  'choice.signedPaperPhotos': {
+    nl: 'Foto’s van een getekende vuurvergunning',
+    fr: 'Photos d’un permis de feu signé',
+    en: 'Photos of a signed fire permission',
+  },
   'choice.neighbourPhotos': {
     nl: 'Foto’s van de straat en de buren',
     fr: 'Photos de la rue et des voisins',
@@ -1096,6 +1450,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Conservation des lettres sur les amendes',
     en: 'How long letters about fines are kept',
   },
+  'choice.installerNotices': {
+    nl: 'Meldingen als installateur',
+    fr: 'Déclarations de l’installateur',
+    en: 'Installer’s notices',
+  },
+  'choice.installerNoticeYears': {
+    nl: 'Bewaartermijn van geplaatste toestellen',
+    fr: 'Conservation des appareils installés',
+    en: 'How long installed devices are kept',
+  },
   'choice.workerItems': {
     nl: 'Materiaal aan werknemers',
     fr: 'Matériel remis aux travailleurs',
@@ -1111,10 +1475,40 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Paiements des clients et rappels',
     en: 'Payments by customers and reminders',
   },
+  'choice.letterMails': {
+    nl: 'Brieven versturen per e-mail',
+    fr: 'Envoi de lettres par e-mail',
+    en: 'Sending letters by e-mail',
+  },
   'choice.bankruptcyFiles': {
     nl: 'Dossiers bij een faillissement',
     fr: 'Dossiers en cas de faillite',
     en: 'Files for a bankruptcy',
+  },
+  'choice.renovationLoans': {
+    nl: 'Verbouwleningen van klanten op offertes',
+    fr: 'Prêts à la rénovation des clients sur les devis',
+    en: 'Customers’ renovation loans on quotations',
+  },
+  'choice.paymentHolds': {
+    nl: 'Brieven dat een schuldeiser beslag legt',
+    fr: 'Lettres d’un créancier qui saisit',
+    en: 'Letters that a creditor claims what we owe',
+  },
+  'choice.paymentHoldYears': {
+    nl: 'Bewaartermijn van brieven over beslag',
+    fr: 'Conservation des lettres de saisie',
+    en: 'How long letters of a claim are kept',
+  },
+  'choice.inspectionVisits': {
+    nl: 'Bezoeken van een inspecteur',
+    fr: 'Visites d’un inspecteur',
+    en: 'Visits by an inspector',
+  },
+  'choice.inspectionVisitYears': {
+    nl: 'Bewaartermijn van bezoeken van een inspecteur',
+    fr: 'Conservation des visites d’un inspecteur',
+    en: 'How long visits by an inspector are kept',
   },
   'choice.afterSales': {
     nl: 'Klachten en herstellingen na oplevering',
@@ -1227,6 +1621,7 @@ export interface PaperText {
   readonly kept: string;
   readonly recipients: string;
   readonly recipientsNote: string;
+  readonly customerRecipientsNote: string;
   readonly transfers: string;
   readonly duty: string;
   readonly measures: string;
@@ -1234,6 +1629,7 @@ export interface PaperText {
   readonly measuresFlie: string;
   readonly source: string;
   readonly sourceText: string;
+  readonly customerSource: string;
   readonly rights: string;
   readonly rightsText: readonly string[];
   readonly automated: string;
@@ -1250,8 +1646,8 @@ export interface PaperText {
   readonly foot: string;
 }
 
-/** The three papers: GDPR art. 30(1), art. 13 and art. 14. */
-export const PAPER_IDS = ['record', 'workers', 'others'] as const;
+/** The papers: GDPR art. 30(1), art. 13 and art. 14; customers get what both articles ask. */
+export const PAPER_IDS = ['record', 'workers', 'others', 'customers'] as const;
 export type PaperId = (typeof PAPER_IDS)[number];
 
 export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
@@ -1260,6 +1656,7 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
       record: 'Register van de verwerkingen',
       workers: 'Privacyverklaring voor werknemers',
       others: 'Privacyverklaring voor mensen van wie wij gegevens via anderen kregen',
+      customers: 'Privacyverklaring voor klanten',
     },
     draft: 'Ontwerp',
     intro: {
@@ -1267,6 +1664,8 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
       workers: 'Welke gegevens wij in Flie over u bewaren, waarom en hoe lang (AVG, art. 13).',
       others:
         'Welke gegevens wij in Flie over u bewaren, van wie wij ze kregen, waarom en hoe lang (AVG, art. 14).',
+      customers:
+        'Welke gegevens wij in Flie over u bewaren, van wie wij ze kregen, waarom en hoe lang (AVG, art. 13 en 14).',
     },
     controller: 'Verwerkingsverantwoordelijke',
     contact: 'Contactpersoon',
@@ -1279,6 +1678,7 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
     kept: 'Bewaard',
     recipients: 'Wie de gegevens ontvangt',
     recipientsNote: 'Het loonkantoor en andere ontvangers buiten Flie:',
+    customerRecipientsNote: 'De boekhouder en andere ontvangers buiten Flie:',
     transfers: 'Doorgifte buiten de Europese Economische Ruimte',
     duty: 'Moet u deze gegevens geven, en wat als u dat niet doet',
     measures: 'Beveiliging',
@@ -1287,6 +1687,8 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
     source: 'Van wie wij de gegevens kregen',
     sourceText:
       'Van uw werkgever, het uitzendkantoor of het bedrijf waarvoor u werkt, of uit openbare registers van ondernemingen.',
+    customerSource:
+      'Van uzelf, of van wie het werk voor u aanvroeg of opvolgt, zoals een architect, een syndicus of een familielid.',
     rights: 'Uw rechten',
     rightsText: [
       'U kunt ons vragen uw gegevens in te zien, te verbeteren, te wissen, de verwerking te beperken of de gegevens over te dragen. U kunt bezwaar maken. Of een recht geldt, hangt af van de rechtsgrond.',
@@ -1315,6 +1717,7 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
       workers: 'Déclaration de confidentialité pour les travailleurs',
       others:
         'Déclaration de confidentialité pour les personnes dont les données nous viennent d’autres',
+      customers: 'Déclaration de confidentialité pour les clients',
     },
     draft: 'Projet',
     intro: {
@@ -1323,6 +1726,8 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
         'Quelles données nous conservons sur vous dans Flie, pourquoi et combien de temps (RGPD, art. 13).',
       others:
         'Quelles données nous conservons sur vous dans Flie, de qui nous les tenons, pourquoi et combien de temps (RGPD, art. 14).',
+      customers:
+        'Quelles données nous conservons sur vous dans Flie, de qui nous les tenons, pourquoi et combien de temps (RGPD, art. 13 et 14).',
     },
     controller: 'Responsable du traitement',
     contact: 'Personne de contact',
@@ -1335,6 +1740,7 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
     kept: 'Conservation',
     recipients: 'Destinataires des données',
     recipientsNote: 'Le secrétariat social et les autres destinataires hors de Flie :',
+    customerRecipientsNote: 'Le comptable et les autres destinataires hors de Flie :',
     transfers: 'Transferts hors de l’Espace économique européen',
     duty: 'Devez-vous donner ces données, et que se passe-t-il sinon',
     measures: 'Sécurité',
@@ -1343,6 +1749,8 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
     source: 'De qui nous tenons les données',
     sourceText:
       'De votre employeur, de l’agence d’intérim ou de l’entreprise pour laquelle vous travaillez, ou de registres publics d’entreprises.',
+    customerSource:
+      'De vous-même, ou de la personne qui a demandé ou suit les travaux pour vous, comme un architecte, un syndic ou un membre de votre famille.',
     rights: 'Vos droits',
     rightsText: [
       'Vous pouvez nous demander d’accéder à vos données, de les rectifier, de les effacer, d’en limiter le traitement ou de les transférer. Vous pouvez vous opposer au traitement. L’existence d’un droit dépend de la base juridique.',
@@ -1371,6 +1779,7 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
       record: 'Record of processing activities',
       workers: 'Privacy notice for workers',
       others: 'Privacy notice for people whose data came to us from others',
+      customers: 'Privacy notice for customers',
     },
     draft: 'Draft',
     intro: {
@@ -1378,6 +1787,8 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
       workers: 'What we keep about you in Flie, why and for how long (GDPR, art. 13).',
       others:
         'What we keep about you in Flie, who gave it to us, why and for how long (GDPR, art. 14).',
+      customers:
+        'What we keep about you in Flie, who gave it to us, why and for how long (GDPR, arts. 13 and 14).',
     },
     controller: 'Controller',
     contact: 'Contact person',
@@ -1390,6 +1801,7 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
     kept: 'Kept',
     recipients: 'Who receives the data',
     recipientsNote: 'The payroll office and other recipients outside Flie:',
+    customerRecipientsNote: 'The accountant and other recipients outside Flie:',
     transfers: 'Transfers outside the European Economic Area',
     duty: 'Whether you must give this data, and what happens if you do not',
     measures: 'Security',
@@ -1398,6 +1810,8 @@ export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
     source: 'Who gave us the data',
     sourceText:
       'Your employer, the temporary work agency or the company you work for, or public registers of companies.',
+    customerSource:
+      'You, or whoever asked for or follows the work on your behalf, such as an architect, a property manager or a relative.',
     rights: 'Your rights',
     rightsText: [
       'You can ask us to see, correct, erase, restrict or transfer your data. You can object. Whether a right applies depends on the legal basis.',

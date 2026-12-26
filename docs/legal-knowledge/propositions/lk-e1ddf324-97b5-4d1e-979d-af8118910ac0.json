@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e1ddf324-97b5-4d1e-979d-af8118910ac0",
   "kind": "financial",
-  "title": "Price revision guidance (FPS Economy note, not law): new contracts may use index I-2021 in place of the old index I; contracts ending before end 2022 may keep index I; contracts started before I-2021 and ending after December 2022 must combine both indexes from an agreed switch date; because I-2021 is published in the second month, parties may invoice on the last available index or postpone invoicing",
+  "title": "Price revision guidance (FPS Economy note, not law): the old materials index I was published only until December 2022; new contracts may use index I-2021 instead; contracts started before I-2021 and ending after December 2022 must combine both indexes from an agreed switch date; because I-2021 is published in the second month, parties may invoice on the last available index or postpone invoicing; the option to keep index I alone was only for contracts ended before the end of 2022",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -125,6 +125,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "betrokken partijen kunnen evenwel overeenkomen om over te schakelen naar de index I-2021 (zie"
+    },
+    {
+      "id": "e13",
+      "sourceId": "fps-economy-price-revision-indices-page-2026-12-09",
+      "sourceSha256": "857f10bf9f78df9574763b570da23337d3d6486de997cda60867934592bfd84b",
+      "passageId": "p-0abdd703eb79db77970373a7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mededeling over het einde van de index I (PDF, 106.98 KB)"
     }
   ],
   "actor": {
@@ -141,7 +151,7 @@
       "evidenceIds": ["e4"]
     },
     {
-      "text": "Contracts started before I-2021 and ended before end 2022: the old index I may still be used; the parties may agree to switch to I-2021.",
+      "text": "Past case: contracts started before I-2021 and ended before the end of 2022 could still use the old index I alone; the parties could agree to switch to I-2021.",
       "evidenceIds": ["e7", "e12"]
     },
     {
@@ -152,8 +162,12 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "Index I-2021 was introduced in January 2021; the old index I is published until December 2022. I-2021 is published in the first days of the second month of the period analysed, so parties may invoice on the last available I-2021 at completion of the works or postpone invoicing until an index closer to the completion date is available.",
-      "evidenceIds": ["e1", "e5", "e6"]
+      "text": "Index I-2021 was introduced in January 2021. The note announced that the old index I would be published until December 2022; the FPS Economy page as on 9 December 2026 lists a notice on the end of index I.",
+      "evidenceIds": ["e1", "e13"]
+    },
+    {
+      "text": "I-2021 is published in the first days of the second month of the period analysed, so parties may invoice on the last available I-2021 at completion of the works or postpone invoicing until an index closer to the completion date is available.",
+      "evidenceIds": ["e5", "e6"]
     }
   ],
   "quantities": [
@@ -168,7 +182,8 @@
     "The note's worked example uses fictitious index values and is not copied here.",
     "Whether the parties may freely choose between invoicing on the last available index and postponing invoicing in a public contract depends on the contract documents and public procurement rules, which were not read.",
     "For Flie: a browser-side price revision helper could apply the formula with weights and index values the company enters from its contract and the published indexes, shown as a calculation aid, never as a legal entitlement. Flie holds no index values.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "The FPS Economy notices on the end of index I and on the change of base of February 2024 are not archived; check them before combining index values of different periods."
   ],
   "secondOpinions": [
     {
@@ -178,14 +193,16 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "0afe1b62e83d1cbbfe819260a7ff913eda9f41c3cae661857361955ee8d7c393",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the FPS Economy note on index I-2021 says what the proposition says about the three cases, the combined formula and the publication delay, and it is marked as guidance, not law. It concerns price revision in works contracts, which the register entry names."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "UNKNOWN",
+      "note": "The note has no date in the archived text. It says only that index I-2021 was introduced in January 2021."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No end date for the note as a whole. The case of contracts ended before the end of 2022, using index I alone, is past; the cases for new contracts and for contracts that combine both indexes have no end date in the text."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

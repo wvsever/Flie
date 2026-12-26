@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e11e09d3343f470cdc1aa902",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T06:39:09Z",
+  "completedAt": "2026-12-25T06:50:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "civil-code-book-3-property-2020",
+      "sourceSha256": "c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b"
+    }
+  ],
+  "assigned": [
+    "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+    "lk-c7b46d43-baac-4a29-9bef-f7a722902702"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+      "inputSha256": "dcd4319367f0af81d6ed652535d4bff55d819e975d9e57f6c801a7495debfd92",
+      "outputSha256": "2bfb292ab11b530b2896c8664639f4199cb9e0337220f5a198a880d9720c9720",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the five separate paragraphs of Energiebesluit art. 9.3.5, each a distinct rule with its own trigger or actor: the demolition exemption (first paragraph, whose term was amended on its own by art. 77 of the decision of 12 December 2025), the heritage exemption (second), the roof building-right/long-lease exemption (third), and two ministerial powers (fourth: power to exempt temporary movable constructions; fifth: power to regulate proof). These are independently amendable and apply in different scenarios, so one record states several rules; the corpus elsewhere holds such provisions paragraph by paragraph (e.g. art. 11.2/2.1, § 2).",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into atomic successors: (1) art. 9.3.5, first paragraph, demolition within six years (with the art. 77 / art. 95 timing); (2) second paragraph, heritage exemption; (3) third paragraph, roof building right or long lease; (4) fourth and fifth paragraphs, the ministerial powers (or rely on lk-425dea07 for the ministerial exemption and state the proof power separately). Keep the EXCEPTION_TO edges to lk-388e2baf and lk-523a2ad6 on each exemption successor.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; claude-w25-rev-b called the grouping acceptable, but the archived text supports the split: art. 9.3.5 (version 1546006, same wording in the Codex text valid on 7 January 2027) has five paragraphs with distinct triggers or actors (demolition, heritage, roof right, ministerial power for temporary movable constructions, ministerial power on proof), and art. 77 of the decision of 12 December 2025 amended the first paragraph alone ('vijf' to 'zes'). Split into lk-3989c52d (first paragraph, with the art. 77/art. 95 timing), lk-d6de5849 (second), lk-03bbe6b1 (third), lk-0cce0a49 (fourth, cross-referring lk-425dea07 for the exemption made under it) and lk-b363661d (fifth, DEPENDS_ON the four). The three exemption successors keep the EXCEPTION_TO edges to lk-388e2baf and lk-523a2ad6.",
+          "resolutionEvidence": [
+            "p-3d78a705446151c2c4ea14da",
+            "p-7884f8d4b744c3eb03756b57",
+            "p-b151dc99fd85a1b9b88c7b0a"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] The title cites \"art. 9.3.5, first to third paragraphs\" but the record also states the fourth paragraph (ministerial power for temporary movable constructions) and the fifth (proof).",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Make the paragraph locator match the content of each successor.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each successor's title names only its own paragraph; the original's title locator now reads 'first to fifth paragraphs'.",
+          "resolutionEvidence": ["p-3d78a705446151c2c4ea14da"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b f1] The title says 'first to third paragraphs' but the record also states the fourth paragraph (ministerial power for temporary movable constructions) and the fifth paragraph (proof rules), both quoted as e4 and e5.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Say 'art. 9.3.5 (all five paragraphs)' or 'first to fifth paragraphs' in the title.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as f2: the original's title now names the first to fifth paragraphs and each successor its own paragraph.",
+          "resolutionEvidence": ["p-3d78a705446151c2c4ea14da"]
+        }
+      ],
+      "successorIds": [
+        "lk-3989c52d-23c4-4ca1-8f24-144058b80566",
+        "lk-d6de5849-8dac-4042-9d74-47eef3aa6c59",
+        "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68",
+        "lk-0cce0a49-c283-4ca2-a531-f519994e9b70",
+        "lk-b363661d-bd82-4215-b972-0c7b7747185f"
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7884f8d4b744c3eb03756b57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3": "a7255864b0d06c201b4290afbec958ebd7f8794a75754ad28418d110296319a2",
+        "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9": "1aa8f2d583e9c6a820eb078d96d755c346dd7ab5c882cb6c156a048631e139ce"
+      },
+      "unreadSources": [
+        "Ministerial rule on how an exemption under art. 9.3.5 is proven: Title 7/1 of the archived ministerial decree of 28 December 2018 holds only art. 93/1; no other ministerial instrument was read."
+      ],
+      "notes": "Lifecycle SPLIT with five successors. Also read: art. 46 of the decision of 29 May 2026 ('notariële overdracht' replaced), Energiebesluit art. 1.1.1, § 2, 72°/0/1 and 87° (version 1545945 and Codex text valid on 7 January 2027), ministerial decree art. 93/1, and the guidance page's exemption list. No typed edge from another record targets this record; text cross-references to it remain in the unassigned lk-2f745f2c, lk-388e2baf, lk-523a2ad6 and lk-f84eb84a."
+    },
+    {
+      "propositionId": "lk-c7b46d43-baac-4a29-9bef-f7a722902702",
+      "inputSha256": "c44f8e8476ceb9b7db9f12e4962d2fc91e32743e6ac448f8605c9b8fc0142523",
+      "outputSha256": "c2bbf941f7eb7a5a11bc38d044734e96bcefc535e40158ffc8b513f30e72cb3a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/jurisdiction",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The operative rule is federal law: Civil Code Book 3 art. 3.88, § 1, 1°, b) applies to every building in forced co-ownership in Belgium, not only in Flanders. The record sets jurisdiction BE-VLG and links only the Flemish renovation register, so the majority rule would be missing for co-ownerships in Brussels and Wallonia and appears as a Flemish rule. Only the VEKA page reading (e3) is Flemish.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Set jurisdiction to BE for the Civil Code majority rule and keep the VEKA reading as Flemish guidance context (or hold the page reading in a separate BE-VLG guidance record linked to this one).",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (claude-w25-rev-b f1 agrees). Art. 3.88, § 1, 1°, b) is in Civil Code Book 3, a federal act; jurisdiction is now BE and the title says the rule applies to every building in forced co-ownership in Belgium. The VEKA reading is marked as Flemish guidance in the title, condition and limitations; the Flemish renovation register link is kept for that context.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] The archived Justel text shows Book 3 in force from 1 September 2021 and lists no amendment of art. 3.88 (only arts. 3.62, 3.89, 3.133, 3.154, 3.157, 3.161, 3.182 are amended); art. 3.89, § 5, 2° gives the syndic the power to take all conservatory measures and acts of provisional management. The limitation that no version date was available and that the reservation was not read can be made precise.",
+          "proposedCorrection": "State that art. 3.88 is unchanged since Book 3 entered into force on 1 September 2021 and what art. 3.89, § 5, 2° reserves.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived Justel text (updated to 16 February 2026; Book 3 in force 1 September 2021): art. 3.88 carries no amendment note. Art. 3.89, § 5, 2° (syndic's task to take all conservatory measures and acts of provisional management) and art. 3.87, § 8, second paragraph (abstentions, blank and invalid votes not counted) are now quoted as e4 and e5, and limitation 0 states this.",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/jurisdiction",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b f1] The leading rule is federal Civil Code law (art. 3.88) that applies in all regions, but the record is tagged BE-VLG only, so a query outside Flanders would miss the majority rule; only the guidance link to the Flemish renovation obligation is regional.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Tag the Civil Code majority rule as BE (federal), or state in the title/limitations that the majority rule itself is federal and only the page context is Flemish.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as f1: jurisdiction BE; only the page reading is Flemish.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4987256e73d842b06d14cf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9937f8888016e9f47f88983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93109edfe96d7077624a8f81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134a154a60949b85135934a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": []
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10056 propositions, worktree at main 908d450c673e with two corrections and five new records; no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10056 records, 4388 edges: 0 errors, 66 warnings, 0 dependency cycles; no warning names a changed or new record"
+    },
+    {
+      "command": "Factory validate.proposition fr-4703eb11-9f51-404f-aa31-b94428d668e8; validate.history fr-ffb204bc-2f87-477a-b829-ec81c20a087b",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 7 records at main d0d5e2a87802; only DIFFERS_FROM_MAIN/NEW_RECORD info and IMPROVEMENT_CHAIN_REQUIRED; expectedDigests matched"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-e11e09d3343f470cdc1aa902, fence 2744 (scope improvement:lp-5c3f28b95892821fcac88eab), routed by improvement.plan fr-8d43b268-076b-41ab-8faf-a45efa4f844e. Findings handled: published blind Opus final reviews claude-w25-rev-a and claude-w25-rev-b of lp-5c3f28b95892821fcac88eab; no unpublished review. Both MAJOR findings resolved, none dismissed. lk-adc709ec SPLIT into five successors (reviewers disagreed on atomicity; the binding text supports the split). lk-c7b46d43 corrected (jurisdiction BE). Typed edges to the split original: none from other records. Twin with the same atomicity defect (not edited, unassigned): lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4 joins the non-residential obligation of art. 9.3.1, § 1 with the art. 9.3.2 heritage, demolition, temporary-construction and roof exemptions and art. 9.3.7. No other record states Civil Code art. 3.88."
+}

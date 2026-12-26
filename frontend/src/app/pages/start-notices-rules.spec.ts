@@ -17,6 +17,7 @@ const permit = (over: Partial<SitePermit> = {}): SitePermit => ({
   gipodReference: null,
   gipodRequestedOn: null,
   gipodEnteredOn: null,
+  hasFile: false,
   version: 1,
   ...over,
 });

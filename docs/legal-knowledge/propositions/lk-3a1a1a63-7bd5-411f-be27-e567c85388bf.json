@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
   "kind": "financial",
   "title": "Royal decree no. 38, art. 15/1 (summarised in the report to the King): a principal or contractor withholds 15% of the amount owed excl. VAT when the public RSVZ database shows the (sub)contractor with self-employed social debts at payment",
@@ -245,6 +245,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "1° paragraaf 4 wordt vervangen als volgt:"
+    },
+    {
+      "id": "e25",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-fc4f6ce8d1e9452c02bf26cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een jaarlijks geïndexeerde drempelwaarde (vastgelegd op 2.647,00 euro voor het referentiejaar 2026)."
     }
   ],
   "actor": {
@@ -265,8 +275,8 @@
       "evidenceIds": ["e9", "e22", "e15", "e23", "e24"]
     },
     {
-      "text": "Not counted as social debts (art. 15/1, § 1, 5°, second paragraph): amounts totalling no more than EUR 558.55; amounts whose payment term has not expired when RSVZ checks; amounts under a correctly respected payment plan with the social insurance fund or the bailiff; and amounts of a debtor who already has a debt as referred to in arts. 30bis or 30ter of the Act of 27 June 1969 and in art. 55 WMGI.",
-      "evidenceIds": ["e10", "e11"]
+      "text": "Not counted as social debts (art. 15/1, § 1, 5°, second paragraph): amounts totalling no more than EUR 558.55 (base amount in the law, to be indexed; for 2026 RSVZ guidance gives EUR 2,647.00, see the quantities); amounts whose payment term has not expired when RSVZ checks; amounts under a correctly respected payment plan with the social insurance fund or the bailiff; and amounts of a debtor who already has a debt as referred to in arts. 30bis or 30ter of the Act of 27 June 1969 and in art. 55 WMGI.",
+      "evidenceIds": ["e10", "e11", "e25", "e13"]
     }
   ],
   "exceptions": [
@@ -295,8 +305,8 @@
       "evidenceIds": ["e2", "e3", "e4", "e5"]
     },
     {
-      "text": "Social-debt floor: amounts totalling no more than EUR 558.55 are not social debts; the amount is linked to the index of art. 14, § 1, and adjusted on 1 January each year; the King may raise it to at most EUR 5,000 (art. 15/1, § 1).",
-      "evidenceIds": ["e10", "e13"]
+      "text": "Social-debt floor: amounts totalling no more than EUR 558.55 (base amount) are not social debts; the amount is linked to the index of art. 14, § 1, and adjusted on 1 January each year; the King may raise it to at most EUR 5,000 (art. 15/1, § 1). The base amount is therefore not the amount to use in practice: RSVZ guidance (INSTRUCTION, not law) gives EUR 2,647.00 for reference year 2026; the amount for 2027 is not archived.",
+      "evidenceIds": ["e10", "e13", "e25"]
     }
   ],
   "limitations": [
@@ -325,5 +335,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-06-11",
+      "evidenceIds": ["e15"],
+      "note": "Start of the latest wording of art. 15/1 of royal decree no. 38 of 27 July 1967 that the record relies on: footnote (2), amendment by art. 142 of the Act of 30 May 2026, in force 11 June 2026. Art. 15/1 itself has been in force since 1 July 2024, so an earlier wording applied from then. The RSVZ guidance that withholdings start on 30 October 2026 is not a legal start date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked. The indexed amounts that the record gives for 2026 hold for 2026 only; they are adjusted each 1 January."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

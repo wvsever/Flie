@@ -28,7 +28,7 @@ async function render() {
   await settle(fixture);
   const element = fixture.nativeElement as HTMLElement;
   const type = (selector: string, value: string) => {
-    const input = element.querySelector<HTMLInputElement>(selector);
+    const input = element.querySelector<HTMLInputElement | HTMLTextAreaElement>(selector);
     if (input === null) throw new Error(`${selector} missing`);
     input.value = value;
     input.dispatchEvent(new Event('input'));
@@ -91,6 +91,25 @@ describe('tax codes', () => {
     expect(element.querySelector('[role="alert"]')).not.toBeNull();
     // The page reads the list again after a refusal too.
     expect(changed).toHaveBeenCalledTimes(2);
+    http.verify();
+  });
+
+  it('changes the statement of a code in use, longer than a line of text', async () => {
+    const { fixture, element, changed, type, http } = await render();
+    // An archived code is not on new lines, so its statement stays as it is.
+    expect(element.querySelector('[aria-label="Change the statement of Old code"]')).toBeNull();
+    element.querySelector<HTMLButtonElement>('[aria-label="Change the statement of 21%"]')?.click();
+    await settle(fixture);
+    const words = 'Synthetic words. '.repeat(60);
+    type('#tax-note-edit', words);
+    element.querySelector<HTMLTextAreaElement>('#tax-note-edit')?.form?.requestSubmit();
+    await settle(fixture);
+    const request = http.expectOne('/api/v1/tax-codes/a');
+    expect(request.request.body).toEqual({ version: 1, invoiceNote: words.trim() });
+    request.flush({});
+    await settle(fixture);
+    expect(element.querySelector('#tax-note-edit')).toBeNull();
+    expect(changed).toHaveBeenCalledTimes(1);
     http.verify();
   });
 });

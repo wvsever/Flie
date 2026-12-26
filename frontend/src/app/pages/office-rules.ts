@@ -29,8 +29,6 @@ export interface CompanyPaper extends Stored {
   readonly endsOn: string | null;
   readonly noticeBy: string | null;
   readonly keptAt: string | null;
-  readonly sentTo: string | null;
-  readonly sentOn: string | null;
   readonly closedOn: string | null;
   readonly replacesId: string | null;
 }
@@ -55,6 +53,29 @@ export function paperMark(
   if (paper.noticeBy !== null && paper.noticeBy < today) return 'noticePassed';
   if (paper.noticeBy !== null && paper.noticeBy <= soon) return 'noticeSoon';
   return paper.endsOn !== null && paper.endsOn <= soon ? 'endsSoon' : null;
+}
+
+export interface PaperCopy extends Stored {
+  readonly paperId: string;
+  readonly sentTo: string;
+  readonly sentOn: string | null;
+}
+const sameName = (name: string): string => name.trim().toLowerCase();
+/**
+ * Who was sent the paper this one renews but, as far as Flie knows, not this one. Only the paper
+ * right before it counts, so somebody who no longer needs it drops off at the next renewal.
+ */
+export function stillWithOld(paper: CompanyPaper, copies: readonly PaperCopy[]): string[] {
+  if (paper.replacesId === null) return [];
+  const sent = new Set(
+    copies.filter((copy) => copy.paperId === paper.id).map((copy) => sameName(copy.sentTo)),
+  );
+  return copies.flatMap((copy) => {
+    const name = sameName(copy.sentTo);
+    if (copy.paperId !== paper.replacesId || sent.has(name)) return [];
+    sent.add(name);
+    return [copy.sentTo];
+  });
 }
 
 export const OFFICE_LINES = [
@@ -88,6 +109,20 @@ export function taskDay(task: OfficeTask, year: number): string | null {
   const last = new Date(Date.UTC(year, task.dueMonth, 0)).getUTCDate();
   const two = (value: number): string => String(value).padStart(2, '0');
   return `${String(year)}-${two(task.dueMonth)}-${two(Math.min(task.dueDay, last))}`;
+}
+/** Next year's tasks that are due within the reminder's days and not ticked yet. */
+export function tasksDueEarly(
+  tasks: readonly OfficeTask[],
+  ticks: readonly Pick<OfficeTick, 'year' | 'taskId'>[],
+  today: string,
+): OfficeTask[] {
+  const next = Number(today.slice(0, 4)) + 1;
+  const soon = shiftDays(today, PAPER_DAYS);
+  return tasksOf(tasks, next).filter((task) => {
+    const day = taskDay(task, next);
+    const ticked = ticks.some((tick) => tick.year === next && tick.taskId === task.id);
+    return day !== null && day <= soon && !ticked;
+  });
 }
 
 export const TOOL_KINDS = ['machine', 'tool', 'scaffold', 'container', 'other'] as const;

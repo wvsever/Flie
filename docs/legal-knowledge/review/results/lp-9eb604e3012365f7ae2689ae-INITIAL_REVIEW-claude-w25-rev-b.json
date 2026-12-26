@@ -1,0 +1,546 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9eb604e3012365f7ae2689ae",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:53:35Z",
+  "completedAt": "2026-12-24T17:57:35Z",
+  "assigned": [
+    "lk-3706cf84-71bc-4398-9874-adf8414df3b9",
+    "lk-3a859c30-447f-41b4-bc85-cb7560b1c07f",
+    "lk-3c3483c4-5e90-427f-a9fa-965e8ccb8a75",
+    "lk-47ab3252-091d-46b8-bb12-eb59596a0fa5",
+    "lk-4c57eaa2-ec63-4149-9a2d-a48388f03a57",
+    "lk-52992ebc-e294-4b31-a252-7d25d6976a12",
+    "lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08",
+    "lk-6b5acf97-d15b-4b4e-8758-18c1699cfbd3",
+    "lk-6f17797d-58d0-4de1-b5e9-549d63554e4f",
+    "lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3706cf84-71bc-4398-9874-adf8414df3b9",
+      "inputSha256": "6d46390077391ca210837d006b1ac8ecde894a11bf9fd91ed0557483d7baf565",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 37.5 is correctly read: for badly repaired work in the blocking period the City may repair ex officio, while outside it the client always gets the improved-repair chance of art. 37.3, so stating it as a limit on the improved-repair window is justified. The record however also restates 37.5's own content (cost basis including administrative and personnel costs, start on the next working day after warning, immediate start for acute safety). No ACTIVE record holds art. 37.5 as its own rule, and the next-working-day rule in 37.5, second paragraph, is not textually confined to blocking-period works: it also governs ex officio repair after a failed improved repair under the last paragraph of 37.3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e17", "e20"],
+          "proposedCorrection": "Keep the exception to the blocking-period limit only. Record art. 37.5 (ex officio definitive repair, start term, evidence, invoicing) as its own record and refer to it from here. Do not tie the next-working-day start to the blocking period alone.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ba7e7ffb082b70e2ef16be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a5946ba62e3cd1bf8af7a09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb44514aee0ce259a03137e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e86c0e097e2b8cdcac8be20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable.",
+        "SB 250 standard specification (tests referred to in art. 37.3): not read for this review."
+      ],
+      "attestation": {
+        "propositionSha256": "6d46390077391ca210837d006b1ac8ecde894a11bf9fd91ed0557483d7baf565",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter II applies to utility and infrastructure works on Ghent public domain by utility companies or other clients and their contractors, which includes Belgian construction contractors carrying out such works; temporal force after 1 April 2021 rests on art. 69 with later amendments unknown.",
+        "blind": true
+      },
+      "notes": "Art. 37.3, paragraphs 2-6, and art. 37.5 read in the archived PDF (pages 35-37). Quotations, ten-working-day term, deviation request, report, SB 250 tests, repeat procedure and art. 59 working day all verified. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-3a859c30-447f-41b4-bc85-cb7560b1c07f",
+      "inputSha256": "e100bbfaa6599a0368706b09aa6e7a7a8281a2139f15d050538a46dbb5c68c09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f15bd5ebbd1be7af7dfe25e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6e7707ab7cc4c4298a5711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable.",
+        "Decision of the Ghent college of mayor and aldermen fixing the entry into force of chapter III and any transitional provisions (art. 69): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "e100bbfaa6599a0368706b09aa6e7a7a8281a2139f15d050538a46dbb5c68c09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III annual authorisations may be granted to network operators, utility companies, public services and/or their contractors (art. 62, § 1), so a Belgian construction contractor can be a holder; whether chapter III is in force is unknown as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 66, § 1, first paragraph, first sentence verified verbatim. Read with arts. 62-69. The second sentence is lk-6f17797d. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-3c3483c4-5e90-427f-a9fa-965e8ccb8a75",
+      "inputSha256": "cdd5afac16b7d1bee106613bcb87dadac927af4559a53e8abbdaf3e44d28bf31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "In the archived PDF (page 27) the Ghent 'Deels afwijkende bepaling' box under art. 26.2 holds only the sentence applying the principles and terms of the Ghent supplementary provision. The 48-hour written-information duty and its list are the reproduced VVSG Code text below the box. The title's '(... Ghent partly derogating provision)' attributes the 48-hour duty to the Ghent addition. That has no legal effect, since both parts bind in Ghent, but it misdescribes the provenance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Say 'art. 26.2 (category 1 and 2 and specific works, Code text; the Ghent partly derogating provision adds the supplementary-provision principles and terms)', or drop the parenthetical attribution.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "cdd5afac16b7d1bee106613bcb87dadac927af4559a53e8abbdaf3e44d28bf31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter II applies to utility and infrastructure works on Ghent public domain by utility companies or other clients and their contractors, which includes Belgian construction contractors carrying out such works; temporal force after 1 April 2021 rests on art. 69 with later amendments unknown.",
+        "blind": true
+      },
+      "notes": "Art. 26 (Ghent supplementary provision), 26.1-26.4 read on pages 26-28, including the PDF layout. The list, the 48-hour term, the art. 26.4 consequences and the Ghent refusal/stop power are verified. The interaction with the 7-calendar-day letter is correctly kept as a limitation. No ACTIVE duplicate found (lk-f28927fc holds the copy to the City)."
+    },
+    {
+      "propositionId": "lk-47ab3252-091d-46b8-bb12-eb59596a0fa5",
+      "inputSha256": "0bb5d2bdd237b7820db4d4c0c8ebfd45de414b14b61f10891b368df438eb4916",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d969d5facbffdab07e45ea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c1e0f77a7e8085b245b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "0bb5d2bdd237b7820db4d4c0c8ebfd45de414b14b61f10891b368df438eb4916",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter II applies to utility and infrastructure works on Ghent public domain by utility companies or other clients and their contractors, which includes Belgian construction contractors carrying out such works; temporal force after 1 April 2021 rests on art. 69 with later amendments unknown.",
+        "blind": true
+      },
+      "notes": "Art. 34.1 read in full (pages 32-34), including the Ghent supplementary provision and arts. 34.2-34.3. The weekend/holiday rules, the 50 m limit, signalling, the urgent-works exclusion and the indented technical-reasons exception are verified, and the record's scope caveat on that exception is accurate. No ACTIVE duplicate found among the art. 34.1 successors."
+    },
+    {
+      "propositionId": "lk-4c57eaa2-ec63-4149-9a2d-a48388f03a57",
+      "inputSha256": "9f446a986bea87d83e0270dca2e0e25924fff68c017fe570199609d9fbea4be7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ba7e7ffb082b70e2ef16be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a5946ba62e3cd1bf8af7a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eb44514aee0ce259a03137e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e86c0e097e2b8cdcac8be20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090"
+      },
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable.",
+        "Art. 44 guarantee period and art. 5 blocking-period details: not analysed beyond the headings; the record already limits these."
+      ],
+      "attestation": {
+        "propositionSha256": "9f446a986bea87d83e0270dca2e0e25924fff68c017fe570199609d9fbea4be7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter II applies to utility and infrastructure works on Ghent public domain by utility companies or other clients and their contractors, which includes Belgian construction contractors carrying out such works; temporal force after 1 April 2021 rests on art. 69 with later amendments unknown.",
+        "blind": false
+      },
+      "notes": "Listed in knownReviewExposure, so attested non-blind; law verified independently. Art. 37.4 read verbatim (pages 36-37): the four cases incl. GIPOD and guarantee-period conditions, the general or per-work agreement, the digital confirmation before start, the ten-working-day start term with extension, and the charging of actual work at market prices. Art. 37.2 cross-reference and the art. 50 definitions checked; the DEPENDS_ON target digest was recomputed with legal-review.py proposition_digest on origin/main. Only omission, without effect: the parenthetical in the third case on urgent works being entered in GIPOD in future."
+    },
+    {
+      "propositionId": "lk-52992ebc-e294-4b31-a252-7d25d6976a12",
+      "inputSha256": "3d9a42a6d9d1146cb57952d9097cf6976eaaff310aca78b9f7c510013c3183b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a6e7707ab7cc4c4298a5711",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable.",
+        "Decision of the Ghent college of mayor and aldermen fixing the entry into force of chapter III and any transitional provisions (art. 69): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "3d9a42a6d9d1146cb57952d9097cf6976eaaff310aca78b9f7c510013c3183b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III annual authorisations may be granted to network operators, utility companies, public services and/or their contractors (art. 62, § 1), so a Belgian construction contractor can be a holder; whether chapter III is in force is unknown as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 66, § 2, second paragraph, second sentence verified verbatim. The impersonal wording and the unknown link to the prior-consent rule are correctly kept as limitations. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08",
+      "inputSha256": "7822e5c2b8fe61b8c7ebda03129ff8b0f32129339d9e193ebfaf01875b3d7ed3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a6e7707ab7cc4c4298a5711",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable.",
+        "Decision of the Ghent college of mayor and aldermen fixing the entry into force of chapter III and any transitional provisions (art. 69): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "7822e5c2b8fe61b8c7ebda03129ff8b0f32129339d9e193ebfaf01875b3d7ed3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III annual authorisations may be granted to network operators, utility companies, public services and/or their contractors (art. 62, § 1), so a Belgian construction contractor can be a holder; whether chapter III is in force is unknown as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 66, § 2, first paragraph, second sentence verified verbatim. The cross-reference to arts. 26.2-26.3 was checked against art. 26.3 (immediate phone and e-mail report of urgent works before execution). No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-6b5acf97-d15b-4b4e-8758-18c1699cfbd3",
+      "inputSha256": "81ea57d42e50eea5955f1e92c634920b9998a85fac4d7bc981a7eca48ed7bb66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-50ecfa17794aec7337e7f871",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58061a16b7c2c842845af468",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable.",
+        "Decision of the Ghent college of mayor and aldermen fixing the entry into force of chapter III and any transitional provisions (art. 69): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "81ea57d42e50eea5955f1e92c634920b9998a85fac4d7bc981a7eca48ed7bb66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III annual authorisations may be granted to network operators, utility companies, public services and/or their contractors (art. 62, § 1), so a Belgian construction contractor can be a holder; whether chapter III is in force is unknown as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 67, first paragraph verified verbatim. The record is correct that the notice-and-defence procedure applies only to suspension or revocation. Art. 69 commencement and transitional power verified. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-6f17797d-58d0-4de1-b5e9-549d63554e4f",
+      "inputSha256": "c0a27abfb547596120fc8d41000bb990cd97fece6ae350b85196b5e4a6ef6b12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f15bd5ebbd1be7af7dfe25e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6e7707ab7cc4c4298a5711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable.",
+        "Decision of the Ghent college of mayor and aldermen fixing the entry into force of chapter III and any transitional provisions (art. 69): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "c0a27abfb547596120fc8d41000bb990cd97fece6ae350b85196b5e4a6ef6b12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III annual authorisations may be granted to network operators, utility companies, public services and/or their contractors (art. 62, § 1), so a Belgian construction contractor can be a holder; whether chapter III is in force is unknown as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 66, § 1, first paragraph, second sentence verified verbatim. Kind 'reference' is fitting for a liability rule. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643",
+      "inputSha256": "1bb7065b9e0e12c358bb9953849df9ac88261df1cd0f3fde216b39d2a7c6577a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a6e7707ab7cc4c4298a5711",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: none archived; currency beyond the archived 56-page PDF not verifiable.",
+        "Decision of the Ghent college of mayor and aldermen fixing the entry into force of chapter III and any transitional provisions (art. 69): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "1bb7065b9e0e12c358bb9953849df9ac88261df1cd0f3fde216b39d2a7c6577a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III annual authorisations may be granted to network operators, utility companies, public services and/or their contractors (art. 62, § 1), so a Belgian construction contractor can be a holder; whether chapter III is in force is unknown as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 66, § 2, third paragraph verified verbatim. The record correctly treats the conflict check as information, not a duty. The IPR refusal power (fourth paragraph) is left to lk-f93435eb. No ACTIVE duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.6,
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23"
+    }
+  ],
+  "notes": "Every member checked against the archived PDF of the Ghent NINF regulation (SHA-256 907f63f1…21d2), rendered with pdftotext; arts. 26, 34, 37, 50, 58-60 and 62-69 read in full, and page 27 checked visually. No source outside the bundle cited. Duplicate search on the propositions of origin/main found only SPLIT originals."
+}

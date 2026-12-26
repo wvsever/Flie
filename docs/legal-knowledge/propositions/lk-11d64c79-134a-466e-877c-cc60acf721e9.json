@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-11d64c79-134a-466e-877c-cc60acf721e9",
   "kind": "financial",
   "title": "Tax-part sanctions: fine of double the amount not withheld and joint liability",
@@ -155,6 +155,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De artikelen 54 en 55 zijn niet van toepassing op de opdrachtgever-natuurlijke persoon in de mate dat hij voor louter privédoeleinden de in artikel 53, eerste lid, 1°, vermelde werken laat uitvoeren."
+    },
+    {
+      "id": "e16",
+      "sourceId": "recovery-code-art-53",
+      "sourceSha256": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+      "passageId": "p-8bce7cf4f3abf43d13f95723",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De sommen waarvoor een correct nageleefd afbetalingsplan bestaat en de schulden in de opschorting tijdens de periode van opschorting die wordt bedoeld in het Wetboek van economisch recht, boek XX, titel V, met betrekking tot de gerechtelijke reorganisatie, worden niet beschouwd als schulden in de zin van de artikelen 54 tot 59."
+    },
+    {
+      "id": "e17",
+      "sourceId": "recovery-code-art-53",
+      "sourceSha256": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+      "passageId": "p-8e32324d6420a081a27645cc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 53 gewijzigd door de wet van 20.12.2021 (B.S. 28.12.2021 - Numac: 2021034484). Inwerkingtreding op 07.01.2022."
+    },
+    {
+      "id": "e18",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-aa3280b3d544dc879473d44f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 54 treedt in werking op 01.01.2020"
     }
   ],
   "actor": {
@@ -178,6 +208,10 @@
     {
       "text": "Recovery Code arts. 54 and 55 (joint liability and withholding, and so the fine for not paying over) do not apply to a principal who is a natural person, to the extent that this person has the works carried out purely for private purposes (Recovery Code art. 58).",
       "evidenceIds": ["e15"]
+    },
+    {
+      "text": "Sums under a correctly observed instalment plan, and debts in the suspension during the suspension period of a judicial reorganisation (Code of Economic Law, book XX, title V), do not count as debts for the joint liability and the withholding (Recovery Code art. 53, second paragraph).",
+      "evidenceIds": ["e16"]
     }
   ],
   "timing": [],
@@ -213,5 +247,18 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-01-07",
+      "evidenceIds": ["e17", "e18"],
+      "note": "Recovery code art. 53, which defines the works, was amended by the Act of 20 December 2021 from 7 January 2022; the fine and exemption rules (income tax code art. 393, decree art. 210) and recovery code arts. 54 and 58 start on 1 January 2020. The later date is used; an earlier wording applied from 1 January 2020. The amendment of 2026 to art. 54, § 3, only changes a Civil Code reference."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

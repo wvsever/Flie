@@ -1,3 +1,4 @@
+import { SIGN_SCOPE } from './d1-site-log-store';
 import type {
   ErasureOutcome,
   ErasureStore,
@@ -5,7 +6,9 @@ import type {
   PersonalDataExport,
   PrivacyStore,
 } from '../../application/privacy-ports';
+import type { RecordSealer } from '../../application/sealed-records';
 import type { ErasureFacts } from '../../domain/erasure';
+import { exportSealedRecords } from './d1-sealed-record-store';
 
 /**
  * Kept compliance evaluations the person kept or recorded a status on, listed only when the
@@ -42,11 +45,14 @@ const ARCHIVED = "(archive_until IS NOT NULL AND archive_until >= date('now', '-
  * these columns, never a token hash or another person's details beyond the
  * names needed to read a record.
  */
-const SECTIONS: readonly {
+interface Section {
   readonly name: string;
   readonly sql: string;
   readonly by: 'user' | 'worker' | 'both';
-}[] = [
+  /** The scope of the `sealed` column (ADR 0153); its facts are exported opened. */
+  readonly opens?: string;
+}
+const SECTIONS: readonly Section[] = [
   {
     name: 'member',
     by: 'user',
@@ -175,7 +181,8 @@ const SECTIONS: readonly {
     name: 'timesheetApprovals',
     by: 'worker',
     sql: `SELECT a.id, a.week_start AS weekStart, a.sequence, a.revision, a.snapshot, ua.display_name AS approvedBy,
-            a.approved_at AS approvedAt, ur.display_name AS reopenedBy, a.reopened_at AS reopenedAt, a.reopen_reason AS reopenReason
+            a.approved_at AS approvedAt, ur.display_name AS reopenedBy, a.reopened_at AS reopenedAt, a.reopen_reason AS reopenReason,
+            a.payroll_given_at AS givenToPayrollAt
           FROM timesheet_approvals a LEFT JOIN users ua ON ua.id = a.approved_by LEFT JOIN users ur ON ur.id = a.reopened_by
           WHERE a.worker_id = ?1 ORDER BY a.week_start, a.sequence`,
   },
@@ -246,6 +253,15 @@ const SECTIONS: readonly {
           FROM work_order_asbestos WHERE updated_by = ?1 ORDER BY updated_at`,
   },
   {
+    // The company's own removal work and its notice, as the person last saved them (ADR 0198).
+    name: 'asbestosRemovals',
+    by: 'user',
+    sql: `SELECT work_order_id AS workOrderId, method, notice_sent_on AS noticeSentOn,
+            notice_start_on AS noticeStartOn, notice_reference AS noticeReference,
+            agreed_on AS agreedOn, updated_at AS updatedAt
+          FROM work_order_asbestos_removals WHERE updated_by = ?1 ORDER BY updated_at`,
+  },
+  {
     // The analysis and the decision to resume after a find, as the person recorded them.
     name: 'asbestosOutcomes',
     by: 'user',
@@ -286,6 +302,75 @@ const SECTIONS: readonly {
             state, taken_at AS takenAt, created_at AS createdAt,
             '/api/v1/condition-places/' || place_id || '/photos/' || id AS download
           FROM condition_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
+  },
+  {
+    // Pollution the person recorded and whom they told (BC84, ADR 0150). It stays with the site
+    // when they are erased, under the label, as do the other logs below.
+    name: 'pollutionRecorded',
+    by: 'user',
+    sql: `SELECT e.id, s.label AS worksite, e.cause, e.happened_on AS happenedOn,
+            e.happened_time AS happenedTime, e.place, e.product, e.litres, e.measures,
+            e.created_at AS recordedAt
+          FROM pollution_events e JOIN worksites s ON s.id = e.worksite_id
+          WHERE e.recorded_by = ?1 ORDER BY e.created_at`,
+  },
+  {
+    name: 'pollutionNotices',
+    by: 'user',
+    sql: `SELECT id, event_id AS eventId, party, whom, told_on AS toldOn, told_time AS toldTime, how,
+            created_at AS recordedAt
+          FROM pollution_notices WHERE recorded_by = ?1 ORDER BY created_at`,
+  },
+  {
+    // What they recorded about a complaint after handover (BC64, ADR 0176).
+    name: 'repairsRecorded',
+    by: 'user',
+    sql: `SELECT id, file_id AS fileId, done_on AS doneOn, outcome, note, created_at AS recordedAt
+          FROM after_sales_repairs WHERE recorded_by = ?1 ORDER BY created_at`,
+  },
+  {
+    // The person as the contact for the signs of a site (BC87, ADR 0151); goes when they are erased.
+    name: 'signContact',
+    by: 'worker',
+    opens: SIGN_SCOPE,
+    sql: `SELECT r.id, s.label AS worksite, r.sealed, r.updated_at AS updatedAt
+          FROM sign_records r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.worker_id = ?1 ORDER BY r.updated_at`,
+  },
+  {
+    // Rounds and calls about signs they recorded; a contact they typed is about somebody else.
+    name: 'signRecords',
+    by: 'user',
+    opens: SIGN_SCOPE,
+    sql: `SELECT r.id, s.label AS worksite, r.kind, r.sealed, r.created_at AS recordedAt
+          FROM sign_records r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 AND r.kind <> 'contact' ORDER BY r.created_at`,
+  },
+  {
+    name: 'siteLogPhotos',
+    by: 'user',
+    sql: `SELECT id, content_type AS contentType, size_bytes AS sizeBytes, sha256, state,
+            created_at AS createdAt,
+            CASE WHEN sign_record_id IS NULL
+              THEN '/api/v1/pollution-events/' || pollution_event_id
+              ELSE '/api/v1/sign-records/' || sign_record_id END || '/photos/' || id AS download
+          FROM site_log_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
+  },
+  {
+    // Meter readings and pumping jobs the person recorded (BC88, ADR 0152).
+    name: 'pumpingReadings',
+    by: 'user',
+    sql: `SELECT r.id, s.label AS worksite, r.meter, r.read_on AS readOn, r.litres,
+            r.created_at AS recordedAt
+          FROM pumping_readings r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 ORDER BY r.created_at`,
+  },
+  {
+    name: 'pumpingJobs',
+    by: 'user',
+    sql: `SELECT j.id, s.label AS worksite, j.label, j.created_at AS recordedAt
+          FROM pumping_jobs j JOIN worksites s ON s.id = j.worksite_id
+          WHERE j.recorded_by = ?1 ORDER BY j.created_at`,
   },
   {
     // Materials the person booked or reversed on work orders (E1, ADR 0026).
@@ -605,7 +690,7 @@ const SECTIONS: readonly {
     name: 'applianceVisits',
     by: 'worker',
     sql: `SELECT id, appliance_id AS applianceId, done_on AS doneOn, kind,
-            worker_number AS workerNumber, reason, findings, created_at AS recordedAt
+            worker_number AS workerNumber, reason, findings, parts, created_at AS recordedAt
           FROM appliance_visits WHERE worker_id = ?1 ORDER BY done_on, id`,
   },
   {
@@ -700,6 +785,7 @@ const SECTIONS: readonly {
             e.invoice_number AS invoiceNumber, e.state, e.decision_reason AS decisionReason,
             d.display_name AS decidedBy, e.decided_at AS decidedAt,
             e.submitted_at AS submittedAt, e.repaid_on AS repaidOn,
+            e.repayment_not_needed AS repaymentNotNeeded,
             CASE WHEN e.object_key IS NOT NULL
               THEN '/api/v1/expense-receipts/' || e.id || '/image' END AS download
           FROM expense_receipts e JOIN worksites s ON s.id = e.worksite_id
@@ -747,7 +833,29 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
   constructor(
     private readonly db: D1Database,
     private readonly newId: () => string = () => crypto.randomUUID(),
+    /** Opens the encrypted records for a data export (ADR 0153); erasing needs no key. */
+    private readonly sealer: () => Promise<RecordSealer | null> = () => Promise.resolve(null),
   ) {}
+
+  /** A section's rows, with a sealed text replaced by what it says. */
+  private async opened(
+    section: Section,
+    rows: readonly Record<string, unknown>[],
+  ): Promise<Record<string, unknown>[]> {
+    const scope = section.opens;
+    if (scope === undefined || rows.length === 0) return [...rows];
+    const sealer = await this.sealer();
+    // Without the key the export still says that the record exists and could not be read.
+    return Promise.all(
+      rows.map(async ({ sealed, ...row }) => {
+        const facts = await sealer?.open(scope, String(row['id']), String(sealed));
+        return {
+          ...row,
+          ...(typeof facts === 'object' && facts !== null ? facts : { unreadable: true }),
+        };
+      }),
+    );
+  }
 
   async resolve(
     userId: string | null,
@@ -788,12 +896,22 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         return statement.bind(userId ?? NONE, workerId ?? NONE);
       }),
     );
-    return Object.fromEntries(
-      sections.map((section, index) => [
-        section.name,
-        (results[index]?.results ?? []) as Record<string, unknown>[],
-      ]),
+    const listed: readonly (readonly [string, Record<string, unknown>[]])[] = await Promise.all(
+      sections.map(
+        async (section, index) =>
+          [
+            section.name,
+            await this.opened(
+              section,
+              (results[index]?.results ?? []) as Record<string, unknown>[],
+            ),
+          ] as const,
+      ),
     );
+    return {
+      ...Object.fromEntries(listed),
+      ...(await exportSealedRecords(this.db, await this.sealer(), workerId ?? NONE)),
+    };
   }
 
   async recordExport(
@@ -1007,6 +1125,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM travel_days WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM supplement_hours WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM own_tools WHERE worker_id = ?1').bind(w),
+      // Who answers for the signs of a site (BC87, ADR 0151).
+      this.db.prepare('DELETE FROM sign_records WHERE worker_id = ?1').bind(w),
       // Things handed to them (BC72, ADR 0138).
       this.db.prepare('DELETE FROM worker_items WHERE worker_id = ?1').bind(w),
       // Their privacy requests stay as proof of the answer, by dates and type only (ADR 0119).
@@ -1166,6 +1286,16 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE mentor_worker_id = ?1`,
         )
         .bind(w, at),
+      // Flexi-jobs, student contracts and written requests (ADRs 0154 to 0156), with their events:
+      // that somebody made a request says something about them too.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events
+           WHERE resource_type IN ('flexi-job', 'student-contract', 'worker-request', 'weather-notice-number')
+             AND resource_id IN (SELECT id FROM sealed_worker_records WHERE worker_id = ?1)`,
+        )
+        .bind(w),
+      this.db.prepare('DELETE FROM sealed_worker_records WHERE worker_id = ?1').bind(w),
       // Manual or not (BC29, ADR 0050 amendment), the day the Limosa receipt was seen and the
       // part-time terms (BC55, ADR 0124): the engagement stays until ended-record retention removes it, without what the company
       // recorded about the worker.

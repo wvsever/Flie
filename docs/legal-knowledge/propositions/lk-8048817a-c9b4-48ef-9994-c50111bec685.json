@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
   "kind": "prohibition",
   "title": "Flemish Energiebesluit: Five-year repeat energy premium restriction (version from 1 January 2027)",
@@ -79,16 +79,15 @@
     "evidenceIds": ["e1"]
   },
   "conditions": [],
-  "exceptions": [
-    {
-      "text": "For applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027, arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 keep applying (art. 66 of the decree of 29 May 2026).",
-      "evidenceIds": ["e3"]
-    }
-  ],
+  "exceptions": [],
   "timing": [
     {
       "text": "This version applies from 1 January 2027 (art. 69 of the decree of 29 May 2026, which brings its arts. 17, 18 and 26 into force on that date).",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Transition, not an exception to this rule: art. 66 of the decree of 29 May 2026 keeps arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 applicable to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027. The five-year bar concerns premiums of arts. 6.4.1/1 and 6.4.1/5, and § 3, third paragraph, reads the same in the version to 31 December 2026 and in this version, so art. 66 does not change it.",
+      "evidenceIds": ["e3", "e1"]
     },
     {
       "text": "The premiums of art. 6.4.1/5 (non-residential buildings) can be applied for until 28 February 2026 at the latest (version from 1 January 2026, not amended by the decree of 29 May 2026); no new application under that article is possible since then, so for those premiums the five-year bar only concerns applications granted on requests filed by that date.",
@@ -109,7 +108,8 @@
     "Version dates are publisher metadata, not verified legal applicability. Verify the authentic amending act and its commencement before relying on this; empty arrays do not establish absence of conditions or exceptions.",
     "No executable rule, eligibility determination or government submission.",
     "LR5 improvement 2026-12-17: aligned with the corrected twin lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (orchestrator finding after wave 23): added the closing date of 28 February 2026 for art. 6.4.1/5 premiums, the art. 6.4.1/1 amount periods, and the continuing art. 6.4.1/2, § 2 route for associations of co-owners from 1 March 2026. Arts. 6.4.1/1, 6.4.1/2 and 6.4.1/5 each have one archived version (from 1 January 2026) with no future version, and the decree of 29 May 2026 amends only arts. 6.4.1/5/2 and 6.4.1/6, § 5 among these premium articles, so the periods are the same for this 2027 version. The earlier review record no longer binds this digest. Network-operator practice and the single-desk procedure were not checked.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-energy-climate-amending-decree-2026-05-29 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-energy-climate-amending-decree-2026-05-29 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "LR5 improvement 2026-12-25: after package lp-1a09811c656dc7ccf22effd1 (blind Opus initial reviews claude-w25-rev-a and -b) and final review claude-20261224-lr7-dates-150: the art. 66 transition moved from the exceptions to the timing as context, since it does not change § 3, third paragraph; the start-date note now says that only § 5 changed on 1 January 2027 and that the rule is the same in the earlier version. Not merged into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684: that record quotes version 1527401 (1 July 2025 to 31 December 2026), while this record holds the quotation of version 1545978 from 1 January 2027. The two records state the same rule, and they overlap from 1 January 2027 only because lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 keeps an open end; bounding that record to 31 December 2026 was not done here, since it was outside this package."
   ],
   "review": null,
   "secondOpinions": [
@@ -119,5 +119,18 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of this version of art. 6.4.1/6 (publisher version 1545978), as changed by art. 18 of the decree of 29 May 2026, which enters into force on 1 January 2027 (art. 69 of that decree). Art. 18 changes only § 5, first paragraph; § 3, third paragraph, the rule stated here, has the same wording in the earlier version from 1 July 2025 to 31 December 2026, so the rule itself already applied before this date. The other quoted articles start earlier."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

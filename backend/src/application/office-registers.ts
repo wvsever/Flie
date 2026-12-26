@@ -26,6 +26,36 @@ export type RegisterRecord = RegisterFields & {
 /** `unknown`: a record it names does not exist. `taken`: another line already has its place. */
 export type RegisterRefusal = 'unknown' | 'taken';
 
+/** A thing the company handed to the worker who reads it. */
+export interface OwnItem {
+  readonly id: string;
+  readonly kind: string;
+  readonly name: string;
+  readonly identifier: string | null;
+  readonly quantity: number;
+  readonly givenOn: LocalDate;
+}
+
+/** Where a tool was, from a day the office typed, or else from when it was recorded. */
+export interface ToolPlace {
+  readonly worksiteId: string | null;
+  readonly vehicleId: string | null;
+  readonly placedOn: LocalDate | null;
+  readonly recordedAt: string;
+}
+
+/** A tool as its site sees it: no hire company, cost or paper, which stay with the office. */
+export interface SiteTool {
+  readonly id: string;
+  readonly kind: string;
+  readonly name: string;
+  readonly identifier: string | null;
+  readonly placedOn: LocalDate | null;
+  /** Null for an own tool, or when the office typed none. */
+  readonly hireEndsOn: LocalDate | null;
+  readonly nextInspectionOn: LocalDate | null;
+}
+
 export interface OfficeRegisterStore {
   list(spec: RegisterSpec): Promise<RegisterRecord[]>;
   get(spec: RegisterSpec, id: string): Promise<RegisterRecord | null>;
@@ -44,6 +74,12 @@ export interface OfficeRegisterStore {
   ): Promise<'changed' | 'stale' | RegisterRefusal>;
   /** False when there was nothing to remove. */
   remove(spec: RegisterSpec, id: string, actorId: string, at: string): Promise<boolean>;
+  /** The newest place first; null when there is no such tool. */
+  toolPlaces(id: string): Promise<ToolPlace[] | null>;
+  /** What is at a site and not gone, by name. */
+  siteTools(worksiteId: string): Promise<SiteTool[]>;
+  /** What a worker was handed and did not return, newest first. */
+  itemsWith(workerId: string): Promise<OwnItem[]>;
   due(today: LocalDate): Promise<OfficeDue>;
 }
 
@@ -178,6 +214,66 @@ export async function removeFromRegister(
   return isRecordId(id) && (await deps.registers.remove(spec, id, allowed.value.userId, now(deps)))
     ? ok({ removed: true })
     : fail({ kind: 'not-found' });
+}
+
+/** Where a tool was before (BC72, ADR 0138): sites and vehicles, never a person. */
+export async function listToolPlaces(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+  id: string,
+): Promise<Result<{ readonly places: readonly ToolPlace[] }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const places = isRecordId(id) ? await deps.registers.toolPlaces(id) : null;
+  return places === null ? fail({ kind: 'not-found' }) : ok({ places });
+}
+
+export interface SiteToolList {
+  readonly siteLabel: string;
+  readonly today: LocalDate;
+  readonly tools: readonly SiteTool[];
+}
+
+/** For administrators and the site's supervisors today (BC72); another site is "not found". */
+export async function listSiteTools(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<SiteToolList>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const site = isRecordId(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  const day = await today(deps);
+  if (!admin) {
+    const supervised = await deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor');
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+  }
+  return ok({
+    siteLabel: site.label,
+    today: day,
+    tools: await deps.registers.siteTools(worksiteId),
+  });
+}
+
+/**
+ * What the signed-in worker still has from the company (BC72, ADR 0138 amendment of 26 December
+ * 2026): their own lines only, while the company keeps the list and shows it to workers.
+ */
+export async function myWorkerItems(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly enabled: boolean; readonly items: readonly OwnItem[] }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const [choices, worker] = await Promise.all([
+    currentChoices(deps.choices),
+    deps.store.findWorkerByUser(actor.userId),
+  ]);
+  if (!choices.workerItems || !choices.workerOwnItems || worker === null)
+    return ok({ enabled: false, items: [] });
+  return ok({ enabled: true, items: await deps.registers.itemsWith(worker.id) });
 }
 
 /** What asks for a look, as counts only. */

@@ -33,10 +33,17 @@ import {
 } from '../shared/calendar';
 import { belgianPublicHolidays, type PublicHoliday } from '../shared/belgian-holidays';
 import { holdFocus } from '../shared/focus';
-import { missingAgreementRestDays, missingDecreeRestDays } from '../shared/replacement-days';
+import {
+  DECREE_REST_DAYS,
+  missingAgreementRestDays,
+  missingDecreeRestDays,
+  missingRegimeRestDays,
+} from '../shared/replacement-days';
 import { localToday } from '../shared/today';
 
 type RestDaySource = 'decree' | 'agreement';
+/** The year whose rest days come from other texts than those of 2027 and 2028. */
+const EARLIER_TEXTS = 2026;
 
 /**
  * The company's days off for planning (BC12, ADR 0033), for administrators. Flie ships no dates:
@@ -227,7 +234,7 @@ type RestDaySource = 'decree' | 'agreement';
             </p>
             <p class="small muted">{{ i18n.t(restKey(offer.source, 'hint')) }}</p>
             @if (offer.source === 'agreement') {
-              <flie-agreement-links [numbers]="['200903']" />
+              <flie-agreement-links [numbers]="agreementNumbers()" />
             }
             <button
               type="button"
@@ -238,6 +245,40 @@ type RestDaySource = 'decree' | 'agreement';
               {{ i18n.t(restKey(offer.source, 'add'), { n: offer.dates.length, year: year() }) }}
             </button>
           </div>
+        }
+        @if (regimeOffers().length > 0) {
+          <div class="suggestion" data-rest-days="regime">
+            <p class="small">
+              {{
+                i18n.t('calendar.restDays.regime.hint', {
+                  year: year(),
+                  before: year() - 1,
+                  articles: year() === EARLIER_TEXTS ? '2, 2/1, 2/2' : '3, 4, 5',
+                })
+              }}
+            </p>
+            <p class="small muted">{{ i18n.t('calendar.restDays.regime.one') }}</p>
+            <flie-agreement-links [numbers]="agreementNumbers()" />
+            @for (offer of regimeOffers(); track offer.regime) {
+              <button
+                type="button"
+                class="btn btn-secondary"
+                [attr.data-regime]="offer.regime"
+                [disabled]="busy()"
+                (click)="addRestDays('agreement', offer.dates)"
+              >
+                {{
+                  i18n.t('calendar.restDays.regime.add', {
+                    regime: offer.regime,
+                    dates: restDayDates(offer.dates),
+                  })
+                }}
+              </button>
+            }
+          </div>
+        }
+        @if (hasRestDayTexts()) {
+          <p class="small muted" data-rest-days="work">{{ i18n.t('calendar.restDays.work') }}</p>
         }
       </section>
 
@@ -473,9 +514,8 @@ export class CalendarPage implements OnInit {
   );
 
   /**
-   * PC 124 rest days of the year shown that no rest-day entry covers: those of the royal decree of
-   * 4 October 2026, then those of the agreement of 2 July 2026 (binding fifteen days after its Gazette notice), a day both
-   * lists contain offered once.
+   * PC 124 rest days of the year shown that no rest-day entry covers: those of the royal decree,
+   * then those of the collective agreement, a day both lists contain offered once.
    */
   protected readonly restDayOffers = computed(() =>
     (
@@ -485,6 +525,17 @@ export class CalendarPage implements OnInit {
       ] as const
     ).filter((offer) => offer.dates.length > 0),
   );
+
+  /** The agreement's two days that depend on the regime: the administrator picks one regime. */
+  protected readonly regimeOffers = computed(() =>
+    missingRegimeRestDays(this.year(), this.entries()),
+  );
+  /** Whether Flie holds the sector's rest days of the year shown, entered already or not. */
+  protected readonly hasRestDayTexts = computed(() => this.year() in DECREE_REST_DAYS);
+  protected readonly agreementNumbers = computed(() =>
+    this.year() === EARLIER_TEXTS ? ['172954', '196413'] : ['200903'],
+  );
+  protected readonly EARLIER_TEXTS = EARLIER_TEXTS;
 
   ngOnInit(): void {
     void this.load();
@@ -531,6 +582,10 @@ export class CalendarPage implements OnInit {
     source: RestDaySource,
     part: 'offer' | 'hint' | 'add' | 'source' | 'name',
   ): MessageKey {
+    if (this.year() === EARLIER_TEXTS) {
+      if (part === 'hint' || part === 'source') return `calendar.restDays.${source}.${part}2026`;
+      if (part === 'name' && source === 'agreement') return 'calendar.restDays.agreement.name2026';
+    }
     return `calendar.restDays.${source}.${part}`;
   }
 

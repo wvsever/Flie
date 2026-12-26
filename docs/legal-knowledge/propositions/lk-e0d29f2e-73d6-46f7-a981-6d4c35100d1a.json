@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a",
   "kind": "prohibition",
   "title": "VLAREM II art. 5.17.3.3.9 §§ 1, 4 and 5 (stores of dangerous gases in fixed tanks): precise written instructions are given to the person filling and that person keeps constant attentive supervision; filling hoses are used only in the open air unless the permit says otherwise (for class 3 stores an approved expert may allow part of the hose indoors, stated in the examination report); filling a fixed tank with visible defects that may affect safety, or without a report of an approved body or expert showing that the store meets the rules and conditions, is prohibited",
@@ -86,18 +86,10 @@
     "Read from the Codex Vlaanderen plain-text copy of VLAREM II (SHA-256 1acee144…), whose table of contents lists art. 5.17.3.3.9 with the version '23/02/2017 - ...' (no end date recorded in the copy); the effective period on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
     "The scope article 5.17.3.3.1 is listed with the version '04/10/2014 - ...'. Its § 2 excludes stores existing on 1 May 1999 except as provided in art. 5.17.3.3.17, which makes art. 5.17.3.3.9 apply to them as well; §§ 2-3 of art. 5.17.3.3.9 (filling percentages and vapour pressure) were read but are not claimed here. The federal royal decree of 21 October 1968 on LPG stores, preserved by art. 5.17.3.3.1, is saved (source propane-butane-stores-royal-decree-1968) but was not compared for this proposition.",
     "The similar rule for portable cylinders with an expired inspection date is an earlier proposition on another article and is not repeated.",
+    "LR5 improvement 2026-12-24: split into lk-783d48c6-357c-45fb-88ab-a2201ed648b3 (§ 1), lk-9a38ce33-3804-474f-846a-c886e15eaa5b (§ 4) and lk-92e88f14-941a-4514-87c5-d19bbf6f3e76 (§ 5); this record keeps its original text, evidence and history and is no longer the current statement. Its title says the person filling keeps supervision; § 1 says an appointee does.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "973aed594883754630514075ed56faa6437bdbca514de1b085a52b32898263f3",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: VLAREM II art. 5.17.3.3.9 §§ 1 to 5 read in full with the scope article 5.17.3.3.1, art. 5.17.3.3.17 on existing stores and the rubric 17.1.2.2 rows of annex 1; every claim has a quote that says it. It applies to a construction or field-service company that keeps a fixed gas tank at its depot or fills and services such tanks."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -111,5 +103,14 @@
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three independent rules of art. 5.17.3.3.9 (§ 1 instructions and supervision, § 4 hoses in the open air with the class 3 exception, § 5 no filling of a defective or unreported tank); an Opus initial review (claude-w25-rev-b, package lp-99609775e3a39bb3b04a4f18) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-783d48c6-357c-45fb-88ab-a2201ed648b3",
+      "lk-9a38ce33-3804-474f-846a-c886e15eaa5b",
+      "lk-92e88f14-941a-4514-87c5-d19bbf6f3e76"
+    ]
+  }
 }

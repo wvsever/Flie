@@ -10,7 +10,9 @@ import type {
   ConditionSweep,
   Stamp,
 } from '../../application/site-condition';
+import type { LogSweepLimits, SweptLogs } from '../../application/site-logs';
 import type { LocalDate } from '../../domain/dates';
+import { deleteSweptLogs, logSweepStatements, readSweptLogs } from './d1-site-log-store';
 import type { PhotoType } from '../../domain/photos';
 import type {
   AccessAnswer,
@@ -507,12 +509,15 @@ export class D1SiteConditionStore implements SiteConditionStore {
     reservedBefore: string,
     beforeDay: LocalDate,
     rounds: number,
+    logs: LogSweepLimits,
   ): Promise<ConditionSweep> {
     const oldRounds = `SELECT r.id FROM condition_rounds r
       WHERE r.taken_on < ?1 AND ${LATEST('r.worksite_id')} < ?1 ORDER BY r.taken_on, r.id LIMIT ?2`;
     const oldAccess = `SELECT n.id FROM site_access_notices n
       WHERE n.until_on < ?1 AND ${LATEST('n.worksite_id')} < ?1 ORDER BY n.until_on, n.id LIMIT 100`;
-    const [reserved, found, photos, , access] = await this.db.batch<Record<string, string>>([
+    const [reserved, found, photos, , access, , ...logRows] = await this.db.batch<
+      Record<string, string>
+    >([
       this.db
         .prepare(
           `SELECT id, object_key FROM condition_photos
@@ -532,6 +537,15 @@ export class D1SiteConditionStore implements SiteConditionStore {
         )
         .bind(beforeDay),
       this.db.prepare(`DELETE FROM site_access_notices WHERE id IN (${oldAccess})`).bind(beforeDay),
+      // Invitations e-mailed from Flie, counted from their own day (ADR 0190).
+      this.db
+        .prepare(
+          `DELETE FROM letter_mails WHERE id IN (SELECT m.id FROM letter_mails m
+             WHERE m.worksite_id IS NOT NULL AND m.written_on < ?1
+             ORDER BY m.written_on, m.id LIMIT 100)`,
+        )
+        .bind(beforeDay),
+      ...logSweepStatements(this.db, logs),
     ]);
     const objects = (
       rows: D1Result<Record<string, string>> | undefined,
@@ -545,10 +559,15 @@ export class D1SiteConditionStore implements SiteConditionStore {
       rounds: (found?.results ?? []).map((row) => row['id'] ?? ''),
       photos: objects(photos),
       accessNotices: access?.meta.changes ?? 0,
+      logs: readSweptLogs(logRows),
     };
   }
 
-  async deleteSwept(reservations: readonly string[], rounds: readonly string[]): Promise<void> {
+  async deleteSwept(
+    reservations: readonly string[],
+    rounds: readonly string[],
+    logs: SweptLogs,
+  ): Promise<void> {
     const old = 'SELECT value FROM json_each(?1)';
     await this.db.batch([
       this.db
@@ -561,6 +580,7 @@ export class D1SiteConditionStore implements SiteConditionStore {
         `DELETE FROM condition_places WHERE round_id IN (${old})`,
         `DELETE FROM condition_rounds WHERE id IN (${old})`,
       ].map((sql) => this.db.prepare(sql).bind(JSON.stringify(rounds))),
+      ...deleteSweptLogs(this.db, logs),
     ]);
   }
 

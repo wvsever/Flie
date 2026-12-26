@@ -1,0 +1,530 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-4dd8d44b5839accf8cdbcace",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv832b"
+  },
+  "baseCommit": "606717b61716be963bbdce00ee953b55e0d2a2d8",
+  "startedAt": "2026-12-24T21:26:00Z",
+  "completedAt": "2026-12-24T21:36:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "adaptation-premium-ministerial-decree-2019",
+      "sourceSha256": "d12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4"
+    },
+    {
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "sourceSha256": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa"
+    },
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    },
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "assigned": [
+    "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c",
+    "lk-0ef33276-41d0-40ab-91b7-fd31debe5504",
+    "lk-34697d72-1185-4770-b41e-efe8c92e208a",
+    "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+    "lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e",
+    "lk-eae1d8c0-5ea3-4b68-80d4-51dbde697270"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c",
+      "inputSha256": "84ae0d0b738a0850c458cc9da9d2373c1013021a97b999f452555d66cac7c8e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e9"],
+          "explanation": "Article 6 also delegates the power to set the control arrangements and the conditions for paying the aid back. The record names only confirming infringements and recovery.",
+          "proposedCorrection": "Add the power to set control arrangements and conditions for repayment (article 6).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "evidenceIds": [],
+          "explanation": "The limitation says articles 84 to 86 of the ordinance of 3 May 2018 were not read. They are archived, so the note is out of date. The Government decree of 14 February 2019 is still not archived.",
+          "proposedCorrection": "Refer to the archived articles 84 to 86 and keep only the missing decree as a gap.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "14 February 2019 Brussels Government decree on the flat-rate compensation for businesses affected by public road works",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25428e904880ffac285b217c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-757c592bf15353b75c1f9f09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d1b5280e369e0b2e0b13704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "ordinance article 84"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "ordinance article 85"
+        },
+        {
+          "passageId": "p-a936698f6d455e41fb029113",
+          "outcome": "CONTEXT_ONLY",
+          "note": "ordinance article 86"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Articles 3 to 10, 12 and 14 of the ministerial decree of 4 April 2019 say what the record states: the Director-General decides and signs on granting, refusing, committing, paying and recovering the aid, can be replaced, and the minister keeps the right to take a case over. In force from 4 April 2019.",
+      "attestation": {
+        "propositionSha256": "84ae0d0b738a0850c458cc9da9d2373c1013021a97b999f452555d66cac7c8e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-0ef33276-41d0-40ab-91b7-fd31debe5504",
+      "inputSha256": "a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "Two limitations contradict each other: the first ones say the enforcement decree and title IX are not archived, later ones say they are. The archived texts confirm the later notes.",
+          "proposedCorrection": "Delete the two outdated limitations and cite the archived consolidated annex 3.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b37ef3347d954bf1d65541",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated annex 3, article 1, with title IX inserted"
+        },
+        {
+          "passageId": "p-671503c436b526301d23d902",
+          "outcome": "CONTEXT_ONLY",
+          "note": "title IX of the environmental policy decree (air)"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 41 inserts 'titel IX' in annex 3, article 1, 1°, of the enforcement decree of 23 May 2025, from 11 December 2026. The archived consolidated text carries the insertion and title IX of the environmental policy decree is the air title, as the record says.",
+      "attestation": {
+        "propositionSha256": "a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Applies from 11 December 2026 (articles 41 and 42); the archived consolidated annex 3 already carries the insertion."
+      }
+    },
+    {
+      "propositionId": "lk-34697d72-1185-4770-b41e-efe8c92e208a",
+      "inputSha256": "adc32ddbb09ffc313fcf6929dc06018bcdba27fad84d3e67b2b601c28ff72279",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": [],
+          "explanation": "The note says the premium is understood to have been merged into Mijn VerbouwPremie. The archived Flemish Housing Code Decree 2021 still contains the adaptation premium (articles 5.196 to 5.207), and article 6 has no end date in the archive.",
+          "proposedCorrection": "Replace the note by a reference to articles 5.196 to 5.207.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "evidenceIds": [],
+          "explanation": "The note says articles 5.196 to 5.207 were not read. They are archived and settle who may apply (occupant or landlord), the works, the amount and the ceilings.",
+          "proposedCorrection": "Cite these articles for applicant, works and amounts.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d254c4433ceb01432c4aa148",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa01aa29f3df68c358ce4c47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 5: eligible works"
+        },
+        {
+          "passageId": "p-cc1cce1d424e11d92169c700",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 5.196: definitions, applicant"
+        },
+        {
+          "passageId": "p-8766af3aa769387cdb5a193f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 5.197: premium for adapting the home to a person aged 65 or over"
+        },
+        {
+          "passageId": "p-21d00fb02717166c79faaa29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 5.200: categories of works"
+        },
+        {
+          "passageId": "p-5bcf9fe1b16efe9d9485009b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 5.203: amount"
+        },
+        {
+          "passageId": "p-f3804d723beea90db9109be7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Spatial Planning Code article 4.2.4"
+        },
+        {
+          "passageId": "p-c803303b139b81db17c3a525",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Spatial Planning Code article 4.1.1, 18°: care dwelling"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 6 says that, for an existing or new care dwelling under article 4.2.4 of the Spatial Planning Code, the premium is calculated on the cost of the works regardless of which housing unit they concern. The record states this and correctly flags that the text refers to itself where the works list of article 5 is meant.",
+      "attestation": {
+        "propositionSha256": "adc32ddbb09ffc313fcf6929dc06018bcdba27fad84d3e67b2b601c28ff72279",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Article 6 has no end date in the archived decree, and the adaptation premium it belongs to is still in articles 5.196 to 5.207 of the archived Flemish Housing Code Decree 2021."
+      }
+    },
+    {
+      "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+      "inputSha256": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e2"],
+          "explanation": "The record presents 1 January 2030 as a fixed date. Article 2.5.2.4.1/1, inserted by article 21 of the same decree, lets the Flemish Minister postpone it for a specific zone, for PM10 and PM2.5 among others, to 1 January 2040 or 1 January 2035, in the second case with one last extension of at most two years, if the conditions of paragraph 2 are met. Article 2.5.2.3.2 says expressly that the table 1 date may be postponed. The record has an empty exceptions list and no limitation about this.",
+          "proposedCorrection": "Add the postponement per zone as an exception to the 2030 date, with its two end dates, the last extension and a reference to the conditions in paragraph 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e2", "e4"],
+          "explanation": "Articles 2.5.2.3.5 and 2.5.2.3.6 have special rules for exceedances caused by natural sources and by winter sanding or salting of roads. They affect how an exceedance of the PM values counts and are not mentioned.",
+          "proposedCorrection": "Mention both rules or list them as a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e4"],
+          "explanation": "The record combines two tables with different dates and two pollutants.",
+          "proposedCorrection": "Consider separate records for table 1 and table 2.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6421ecf9b4749c9fd9549ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851fce94a7bf3246faa99108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ff4f1999c948f908f13343",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02fc436399ae77cc42e4a90",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 2.5.2.3.2: the table 1 date may be postponed"
+        },
+        {
+          "passageId": "p-2348d2295bdd2d5fe87eaf70",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 21, paragraph 1: postponement per zone"
+        },
+        {
+          "passageId": "p-f336c767941fd9c75cf0cfea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 21, paragraph 2: conditions"
+        },
+        {
+          "passageId": "p-c7e1742c350b913bf23817ed",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 21, paragraph 3: duties during postponement"
+        },
+        {
+          "passageId": "p-cc3dc3d73a9979fa634a0a95",
+          "outcome": "CONTEXT_ONLY",
+          "note": "natural sources"
+        },
+        {
+          "passageId": "p-fd32e1b8adcf9b0c9c06a273",
+          "outcome": "CONTEXT_ONLY",
+          "note": "winter sanding and salting"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "All limit values and dates for PM10 and PM2.5 match the two tables. The record leaves out that the table 1 date of 1 January 2030 can be postponed per zone under article 2.5.2.4.1/1, inserted by the same decree."
+    },
+    {
+      "propositionId": "lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e",
+      "inputSha256": "bbca5dcb00d2f3d2dc7b95db8df696a3f6712214993f72150b094adf9b5e173d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The title limits the definition to part 2. Article 1.1.2, second paragraph, says the definitions are grouped by theme but, unless provided otherwise, also apply to the same terms in other parts.",
+          "proposedCorrection": "Add that the definition also applies to the same term elsewhere in VLAREM II unless provided otherwise.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e2"],
+          "explanation": "Whether the exclusion covers a construction site stays UNKNOWN: the reference is to an article number that does not exist, and the second paragraph of article III.1-1 leaves temporary or mobile construction sites out of that title.",
+          "proposedCorrection": "Keep the existing limitation until the reference is officially corrected.",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d94155f88de956bb924113cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee85cd1a6cdf5056db532c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32ab89813443395a383e7820",
+          "outcome": "CONTEXT_ONLY",
+          "note": "consolidated VLAREM II of 13 December 2026: same definition"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 1.1.2, second paragraph: reach of the definitions"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Code on well-being at work, article III.1-1"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Definition 21° reads as the record says: outdoor air in the troposphere, without the workplaces it refers to. The record correctly reports that the cited article 'III.1-1.2' does not exist under that number in the archived Code on well-being at work and leaves open what that means for a construction site.",
+      "attestation": {
+        "propositionSha256": "bbca5dcb00d2f3d2dc7b95db8df696a3f6712214993f72150b094adf9b5e173d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-eae1d8c0-5ea3-4b68-80d4-51dbde697270",
+      "inputSha256": "56b8cadaaedfca4a7f7feb8924b25dee5e32604d9a2f7e039b4a27fb2c4f2b00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "The two language versions differ. In French, 'adopted after the entry into force' describes the decisions; the Dutch column can be read as loading adopted decisions after the entry into force. The record follows the French text without saying so.",
+          "proposedCorrection": "Add a limitation that names the difference between the two authentic texts.",
+          "rootCause": "TRANSLATION",
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83fb80ef806ce6b35bc6a99f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 8 requires the competent authority to load the seven listed kinds of decisions into the IT system, and article 49, paragraph 2, 2°, a), leaves its entry into force to a date still to be set. The record states both correctly.",
+      "attestation": {
+        "propositionSha256": "56b8cadaaedfca4a7f7feb8924b25dee5e32604d9a2f7e039b4a27fb2c4f2b00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 606717b61716be963bbdce00ee953b55e0d2a2d8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 17.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 606717b61716be963bbdce00ee953b55e0d2a2d8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.5
+    }
+  ],
+  "policyVersion": "2.1.0",
+  "notes": "Independent initial review from the blind bundle and the archived sources only."
+}

@@ -50,7 +50,23 @@ describe('TeamWork', () => {
     http.expectOne((r) => r.url.startsWith('/api/v1/payroll/team-work?month=')).flush(value);
     await settle(fixture);
   }
-  async function render(value: TeamWorkMonth): Promise<void> {
+  /** The lists the ticks come from (ADR 0180); null for one that cannot be read. */
+  async function lists(students: object | null, apprentices: object[] | null): Promise<void> {
+    for (const [path, body] of [
+      ['/student-contracts', students],
+      ['/apprentices', apprentices && { records: apprentices }],
+    ] as const) {
+      const request = http.expectOne(`/api/v1${path}`);
+      if (body === null) request.flush(null, { status: 503, statusText: 'x' });
+      else request.flush(body);
+    }
+    await settle(fixture);
+  }
+  async function render(
+    value: TeamWorkMonth,
+    students: object | null = { records: [], engagements: [] },
+    apprentices: object[] | null = [],
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -59,6 +75,7 @@ describe('TeamWork', () => {
     fixture.detectChanges();
     root = fixture.nativeElement as HTMLElement;
     await flush(value);
+    if (value.enabled) await lists(students, apprentices);
   }
   const text = (selector: string): string => root.querySelector(selector)?.textContent.trim() ?? '';
   const button = (label: string): HTMLButtonElement => {
@@ -119,6 +136,42 @@ describe('TeamWork', () => {
     expect(root.querySelector(`[data-worker="${AN}"] [data-third="true"]`)).not.toBeNull();
     expect(text('[data-answer]')).toContain('Answered by Alex Admin (demo)');
     expect(text('[data-proof="none"]')).toContain('No proof recorded');
+  });
+
+  it('ticks who the lists name that day, and names one an answer left out', async () => {
+    const student = {
+      records: [{ engagementId: 'g1' }],
+      engagements: [{ id: 'g1', workerId: BO, startsOn: '2027-01-01', endsOn: '2027-01-31' }],
+    };
+    await render(data(), student);
+    const ticks = [...root.querySelectorAll('[data-listed]')];
+    expect(ticks).toHaveLength(1);
+    fixture.destroy();
+    TestBed.resetTestingModule();
+
+    const answer = {
+      id: 'd1',
+      worksiteId: NORTH,
+      date: '2027-01-04',
+      outcome: 'team',
+      task: 'Formwork (demo)',
+      partner: null,
+      members: [
+        { workerId: AN, minutes: 240, learner: false },
+        { workerId: BO, minutes: 240, learner: false },
+      ],
+      confirmedAt: '2027-02-02T08:00:00.000Z',
+      confirmedByName: 'Alex Admin (demo)',
+    } as TeamWorkMonth['days'][number];
+    await render(data({ days: [answer] }), student);
+    expect(text('[data-not-ticked]')).toContain('Bo Example (demo)');
+    expect(text('[data-not-ticked]')).not.toContain('An Example (demo)');
+  });
+
+  it('says so when a list could not be read, and ticks nobody', async () => {
+    await render(data(), null, null);
+    expect(text('[data-unread]')).toContain('could not be read');
+    expect(root.querySelector('[data-listed]')).toBeNull();
   });
 
   it('refuses minutes above the approved time before sending', async () => {

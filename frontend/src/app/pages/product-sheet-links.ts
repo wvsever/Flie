@@ -9,7 +9,15 @@ import { hasSheet, sheetFile, type ProductSheet } from './product-rules';
   template: `
     @if (known()) {
       <span class="row-meta">
-        @if (product().hasFile) {
+        @if (kept(); as kept) {
+          <a
+            [href]="kept"
+            [attr.download]="product().name + '.pdf'"
+            [attr.aria-label]="label('products.fileOf')"
+            >{{ i18n.t('products.file') }}</a
+          >
+          <span data-kept>{{ i18n.t('mySheets.kept') }}</span>
+        } @else if (product().hasFile) {
           <a [href]="file()" download [attr.aria-label]="label('products.fileOf')">{{
             i18n.t('products.file')
           }}</a>
@@ -38,6 +46,8 @@ import { hasSheet, sheetFile, type ProductSheet } from './product-rules';
 export class ProductSheetLinks {
   protected readonly i18n = inject(I18n);
   readonly product = input.required<ProductSheet>();
+  /** The address of the file kept on this phone, when there is one (ADR 0175). */
+  readonly kept = input<string | null>(null);
 
   protected known(): boolean {
     return hasSheet(this.product());

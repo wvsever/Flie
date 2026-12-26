@@ -48,3 +48,7 @@ Rules version 1 showed the fourteenth day after signing, also when that was a Sa
 - **Not changed:** the 30 days for the Breyne guarantee proof and the 15 days for a release are the company's own deadlines, so the earlier day stays the safe one to show.
 
 An AI reading, not validated by a specialist; no migration.
+
+## Note, 24 December 2026: reminders for the dates
+
+The dates of these contracts are now counted on the Overview and in the weekly e-mail ([ADR 0171](0171-open-paperwork-reminders.md)). Taking the works done from invoices stays out: an invoice shows what was asked, not what was done.

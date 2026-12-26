@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f160d923065095de3331b48f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-z91a"
+  },
+  "baseCommit": "67c0d8356408230d31567717a279b072737d4a52",
+  "startedAt": "2026-12-25T03:17:47Z",
+  "completedAt": "2026-12-25T03:24:12Z",
+  "assigned": ["lk-372be03f-e5c3-4e21-ae38-c7298ab860b0"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 67c0d8356408230d31567717a279b072737d4a52",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 67c0d8356408230d31567717a279b072737d4a52",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.1
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c"
+    },
+    {
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "sourceSha256": "512e2bae84d11c46ca448cab94d42b34c5c2f4f99ddbd8ec6d8cba3e374c6faf"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+      "inputSha256": "7bd8bf74fb80c4004f917e002d9999a21e800f8fe4f7c9e22e59d767178231c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The note that characters such as § and ° are extracted as U+FFFD no longer matches the passages: they and quote e16 show § correctly. No effect on the duty.",
+          "proposedCorrection": "Remove this limitation at the next substantive edit."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccb139501b9d650fe25c7ac1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb1c4824bccd0468c942afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774c94e04414badb26e18144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd9b0845db93614fff882821",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03cfc7f53187f9f1dea30a03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7ee548cc312a08296f8ac7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel consolidation of the royal decree of 30 March 1967 after 18 October 2023: the live page returned a bot check and was not read."
+      ],
+      "notes": "The other paragraphs of art. 48 around the flat deduction are covered: certificate, double pay, correction, payslip, cap, actual deduction, overview on request and cash advance. Art. 49 is correctly separated. The two-month spreading in the report to the King is guidance and its absence is harmless; the record refers to lk-8b0a87cc. Web check through page extracts: the NSSO DmfA instructions and a Partena article updated 4 December 2026 still describe the 90% flat deduction, 10% payment and December or end-of-contract settlement. A draft decree approved on 4 September 2026 concerns art. 15 (fund contribution), not art. 48. The record itself states that later amendments were not checked.",
+      "attestation": {
+        "propositionSha256": "7bd8bf74fb80c4004f917e002d9999a21e800f8fe4f7c9e22e59d767178231c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that hires white-collar staff who hand in a holiday certificate from a former employer owes holiday pay under art. 48; its manual workers are paid through the holiday fund.",
+        "blind": true
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
   "kind": "exception",
-  "title": "REACH Annex XVII entry 79: PFHxA construction-textile exclusion",
+  "title": "REACH Annex XVII entry 79, point 3(d): textile used as construction textile is excluded from the PFHxA restrictions of point 1 (from 10 October 2026) and point 2 (not yet applicable, from 10 October 2027)",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -25,14 +25,54 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "textiel dat als bouwtextiel wordt gebruikt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-0e4b6e673b317d4aebb66fb7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1. Mogen vanaf 10 oktober 2026 niet in de handel worden gebracht of worden gebruikt in een concentratie gelijk aan of groter dan 25 ppb voor de som van PFHxA en zouten daarvan, of 1 000 ppb voor de som van aan PFHxA-verwante stoffen, gemeten in homogeen materiaal, in:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-0e4b6e673b317d4aebb66fb7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2. Mogen vanaf 10 oktober 2027 niet in de handel worden gebracht of worden gebruikt in een concentratie gelijk aan of groter dan 25 ppb voor de som van PFHxA en zouten daarvan, of 1 000 ppb voor de som van aan PFHxA-verwante stoffen, gemeten in homogeen materiaal, in textiel, leder, bont en huiden, met uitzondering van kleding en aanverwante accessoires als bedoeld in lid 1, voor het grote publiek."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-0e4b6e673b317d4aebb66fb7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "textiel, leder, bont en huiden in kledingstukken en -accessoires voor het grote publiek;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-0e4b6e673b317d4aebb66fb7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "schoeisel voor het grote publiek;"
     }
   ],
   "actor": {
-    "text": "Suppliers and users assessing PFHxA entry 79 points 1–2.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Anyone who places textile containing PFHxA, its salts or related substances on the market or uses it.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "action": {
-    "text": "Exclude textile used as construction textile from these two specific restrictions.",
+    "text": "The restrictions of points 1 and 2 of entry 79 do not apply to textile that is used as construction textile.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
@@ -42,11 +82,33 @@
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Point 1 (among others clothing and footwear for the general public) restricts from 10 October 2026, so the exclusion has effect for point 1 from that date.",
+      "evidenceIds": ["e1", "e3", "e5", "e6"]
+    },
+    {
+      "text": "Point 2 (other textiles, leather, furs and hides for the general public) restricts only from 10 October 2027. Until then there is no restriction under point 2 from which construction textile must be excluded.",
+      "evidenceIds": ["e1", "e4"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Entry 79 point 3(d). Does not exempt other PFAS restrictions, other applications, or general chemical-safety obligations. Verify classification and intended use.",
     "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-10-10",
+      "evidenceIds": ["e1", "e2", "e3", "e4"],
+      "note": "The exclusion has no date of its own. It has effect from the first restriction that it lifts, point 1, which starts on 10 October 2026. For point 2 it has effect only from 10 October 2027. The start clause of Regulation (EU) 2024/2462, which inserted the entry, is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

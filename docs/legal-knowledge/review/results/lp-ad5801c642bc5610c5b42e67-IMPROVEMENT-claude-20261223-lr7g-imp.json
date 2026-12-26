@@ -1,0 +1,1872 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ad5801c642bc5610c5b42e67",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "d277a5d1545c89a0eb2276bee90569a553628e2b",
+  "startedAt": "2026-12-24T23:48:28Z",
+  "completedAt": "2026-12-24T23:48:28Z",
+  "assigned": [
+    "lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d",
+    "lk-314f8d31-a053-4599-8b8d-ff6dac47de10",
+    "lk-3fd59444-cc9b-49f8-ba0c-1f02e4408cb5",
+    "lk-56288edb-65e4-4c4a-948f-8244ef2620bf",
+    "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+    "lk-7016b71a-2f4a-42a2-af92-000000000002",
+    "lk-820a49f4-642a-4c98-a6ad-842f80a8a872",
+    "lk-893616b6-6385-4a72-b7c5-30ab4510e8de",
+    "lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d",
+    "lk-8e0e673a-e15a-46e5-b443-7ec53d79b31a",
+    "lk-982a98e0-9e67-41e7-97ea-13d5cb518db0",
+    "lk-af587f13-cd21-415c-bd39-e9da32ec55ab",
+    "lk-b1190254-123a-41c3-8971-97d0eed7b8d9",
+    "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+    "lk-c1f884f1-5e1b-4319-b7e3-1ab50d1cda02",
+    "lk-c6f3a082-67e0-4a83-bf10-cd26a419e5b3",
+    "lk-d39c8926-fd37-4115-8dd6-85eb80850fa5",
+    "lk-d471f3d7-69c3-4996-a09e-68abc3d4e5f6",
+    "lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452",
+    "lk-d9540f79-45fd-4e03-afb1-3a9fb7366135",
+    "lk-db08a38e-2a9a-4d96-a469-5c88109e84f7",
+    "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+    "lk-e1ddf324-97b5-4d1e-979d-af8118910ac0",
+    "lk-f48c9d03-4b3e-489c-b8b2-957176d15830",
+    "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d",
+      "inputSha256": "6a2a6f6803175d30e7508bc6f9eaf5041a07b47e0568ac95f289408015d9630d",
+      "outputSha256": "3ef02afb072f80c6ae2159405eb1d48c8f5ebcde746a404276939cd69daf2c87",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say that the rule ends on 31 December 2026.",
+          "resolutionNote": "Period added.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not say what applies from 1 January 2027.",
+          "resolutionNote": "Period, later regulation and rule for occupations that run on stated.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cf0b4544c61636e440db37e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The regulation ends on 31 December 2026, but the record has no dates that search can use.",
+          "resolutionNote": "Start 1 February 2026 and exclusive end 1 January 2027.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-3e07410383b2dc4ba49bb2f4"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say how the rule changes from 1 January 2027.",
+          "resolutionNote": "Limitation added with the passage of the later regulation.",
+          "resolutionEvidence": ["p-03a4328289ef35358910927c", "p-a3255702a486dc746d3bec34"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03a4328289ef35358910927c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3255702a486dc746d3bec34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-314f8d31-a053-4599-8b8d-ff6dac47de10",
+      "inputSha256": "c7a9ba4f77802be14e8a94d0157c3adc95026658d551e9dd3da275e89a3b9179",
+      "outputSha256": "e03c1c92bb381669fdfc43f9a559f2852a82c3ae9baf3795864eaf00f4ad498c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say that the rule ends on 31 December 2026.",
+          "resolutionNote": "Period added.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not say what applies from 1 January 2027.",
+          "resolutionNote": "Period, later regulation and rule for occupations that run on stated.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cf0b4544c61636e440db37e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The regulation ends on 31 December 2026, but the record has no dates that search can use.",
+          "resolutionNote": "Start 1 February 2026 and exclusive end 1 January 2027.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-3e07410383b2dc4ba49bb2f4"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say how the rule changes from 1 January 2027.",
+          "resolutionNote": "Limitation added with the passage of the later regulation.",
+          "resolutionEvidence": ["p-03a4328289ef35358910927c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03a4328289ef35358910927c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3fd59444-cc9b-49f8-ba0c-1f02e4408cb5",
+      "inputSha256": "33923d811c07e2c87696466a73f590b93c6dc66dc9f083ea948874fc23f30434",
+      "outputSha256": "957418b6e561678592cd73fa3d89204c3c7d143972945063174b41e035e88c16",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The values hold for one quarter only, but the record has no dates that search can use.",
+          "resolutionNote": "Start 1 October 2026 and exclusive end 1 January 2027.",
+          "resolutionEvidence": ["p-29229dbe72b9dc8d1c35ba33", "p-8abae3d5cd282ac23651bfa3"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not stress that the values end on 31 December 2026.",
+          "resolutionNote": "\"Valid only\" added.",
+          "resolutionEvidence": ["p-29229dbe72b9dc8d1c35ba33"]
+        },
+        {
+          "id": "f3",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names an earlier reviewer, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remark was removed; the substance stays.",
+          "resolutionEvidence": ["p-29229dbe72b9dc8d1c35ba33"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29229dbe72b9dc8d1c35ba33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8abae3d5cd282ac23651bfa3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-56288edb-65e4-4c4a-948f-8244ef2620bf",
+      "inputSha256": "2dcaf1212c379730b82f4b438613fd4eae726ce18a1aeb6e2efc6b07babf1425",
+      "outputSha256": "737a70018fa6d76a169d1dbdc3274951df7901a584f25b681f2f418c8c306739",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say that the rule ends on 31 December 2026.",
+          "resolutionNote": "Period added.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not say what applies from 1 January 2027.",
+          "resolutionNote": "Period, later regulation and rule for occupations that run on stated.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cf0b4544c61636e440db37e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The regulation ends on 31 December 2026, but the record has no dates that search can use.",
+          "resolutionNote": "Start 1 February 2026 and exclusive end 1 January 2027.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-3e07410383b2dc4ba49bb2f4"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say how the rule changes from 1 January 2027.",
+          "resolutionNote": "Limitation added with the passage of the later regulation.",
+          "resolutionEvidence": ["p-03a4328289ef35358910927c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03a4328289ef35358910927c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+      "inputSha256": "c57c37235d0097f10895795a8799c87ae02b2524384af9e7026ad3bdf1058542",
+      "outputSha256": "04bfeff0f6085694cb119902e41df8b40dc20642b886d3b31d905e15acf375bd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, so default search could not tell whether the rule still applies.",
+          "resolutionNote": "Start of the archived version, exclusive end, repeal and transitional rule recorded.",
+          "resolutionEvidence": [
+            "p-00af2ccf78e3347a516ed916",
+            "p-7369de9097f82bead196f68d",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-1ba85ef08a11d2f6708239f4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not say that the premium ends for applications from 1 January 2027.",
+          "resolutionNote": "Closing date and the article of the Energiebesluit added.",
+          "resolutionEvidence": ["p-7369de9097f82bead196f68d", "p-af3bdf0dcf39ffa497ece9d5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00af2ccf78e3347a516ed916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000002",
+      "inputSha256": "eb5484989891f22079c9ef74abe0336d677c6b926b0d4591cb5aef99f4e64a6c",
+      "outputSha256": "0790f2bae5f3862f1c03bbe0036fecad963efebc096e328166fcca9074347270",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The rule can be used only for requests filed before 1 January 2028, but the record has no start and end date that search can use.",
+          "resolutionNote": "Start 1 January 2026 and exclusive end 1 January 2028.",
+          "resolutionEvidence": ["p-e0a8606ebdbefee60f316030", "p-7e4288985d8d7c36a068ba43"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0a8606ebdbefee60f316030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e4288985d8d7c36a068ba43",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-820a49f4-642a-4c98-a6ad-842f80a8a872",
+      "inputSha256": "24d1b38ba94b6b506159635502b7c588df4cf1e92524b3ae1025689816017ff9",
+      "outputSha256": "c8ef5448ea1b1fabfb40f4329c7e578227472d05e4fe86ff99e650d5a59c76aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say that the rule ends on 31 December 2026.",
+          "resolutionNote": "Period added.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The end of the rule on 31 December 2026 stands only in the limitations.",
+          "resolutionNote": "Period, later regulation and rule for occupations that run on stated.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cf0b4544c61636e440db37e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The regulation ends on 31 December 2026, but the record has no dates that search can use.",
+          "resolutionNote": "Start 1 February 2026 and exclusive end 1 January 2027.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say how the rule changes from 1 January 2027.",
+          "resolutionNote": "Limitation added with the passage of the later regulation.",
+          "resolutionEvidence": ["p-bcd879ef59488dfc4c54d3f2", "p-f17a766d5f2122c45f9cc9f2"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action does not give the term.",
+          "resolutionNote": "Term added from the same quotation.",
+          "resolutionEvidence": ["p-bcd879ef59488dfc4c54d3f2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd879ef59488dfc4c54d3f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17a766d5f2122c45f9cc9f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-893616b6-6385-4a72-b7c5-30ab4510e8de",
+      "inputSha256": "2bc55ccb8cfcc392dfa72e32b71381c37ab44e6030cd8a45f6c14ace32e56f4a",
+      "outputSha256": "ddefb81e2673d9d64793b3f25f7a1f3381d6694c1577ec06ebfb9fd952927d7a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say that the rule ends on 31 December 2026.",
+          "resolutionNote": "Period added.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The end of the rule on 31 December 2026 stands only in the limitations.",
+          "resolutionNote": "Period, later regulation and rule for occupations that run on stated.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cf0b4544c61636e440db37e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The regulation ends on 31 December 2026, but the record has no dates that search can use.",
+          "resolutionNote": "Start 1 February 2026 and exclusive end 1 January 2027.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-78d7b7494c6d3380331c8693"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say how the rule changes from 1 January 2027.",
+          "resolutionNote": "Limitation added with the passage of the later regulation.",
+          "resolutionEvidence": ["p-3e115363ba2848ec83d5e01b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78d7b7494c6d3380331c8693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e115363ba2848ec83d5e01b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d",
+      "inputSha256": "a9f477e73f9afbe427f915c5c8cbc5df462f7de186472f8f3420b6dd1714eb1a",
+      "outputSha256": "aba71e5436285aa4b7b157cdc5b0035944b62ee0b5eb02e4e51a77ad3ac26e0b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say that the rule ends on 31 December 2026.",
+          "resolutionNote": "Period added.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not say what applies from 1 January 2027.",
+          "resolutionNote": "Period, later regulation and rule for occupations that run on stated.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cf0b4544c61636e440db37e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The regulation ends on 31 December 2026, but the record has no dates that search can use.",
+          "resolutionNote": "Start 1 February 2026 and exclusive end 1 January 2027.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-3e07410383b2dc4ba49bb2f4"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say how the rule changes from 1 January 2027.",
+          "resolutionNote": "Limitation added with the passage of the later regulation.",
+          "resolutionEvidence": ["p-03a4328289ef35358910927c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03a4328289ef35358910927c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8e0e673a-e15a-46e5-b443-7ec53d79b31a",
+      "inputSha256": "63b0e23bb912f0f0df06db22404bc4e6b40abfe44f97b1eed4a1d940efa18791",
+      "outputSha256": "1d6584700dd275ee80292ce5fe37bbe07bcfa373ef33e08c3225705497884616",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, so default search could not tell whether the rule still applies.",
+          "resolutionNote": "Start, exclusive end, repeal and transitional rule recorded from the final articles.",
+          "resolutionEvidence": [
+            "p-b670569378bf5169617d2c78",
+            "p-56b1af6a0d609d6b5c4022f2",
+            "p-366ffa492b817df8c66ea865",
+            "p-46afd83410b5a3d2fc87313c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action read as a present requirement.",
+          "resolutionNote": "Application period and past tense added.",
+          "resolutionEvidence": ["p-56b1af6a0d609d6b5c4022f2", "p-366ffa492b817df8c66ea865"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The entry into force of the repealing decree was not quoted.",
+          "resolutionNote": "Art. 8 of the decree of 26 June 2025 added.",
+          "resolutionEvidence": ["p-46afd83410b5a3d2fc87313c"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation recorded the work of an earlier reviewer, which prevents a blind review.",
+          "resolutionNote": "Reviewer remark reduced to the split history.",
+          "resolutionEvidence": ["p-7cdb8370cb6fee163447277f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b670569378bf5169617d2c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56b1af6a0d609d6b5c4022f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cdb8370cb6fee163447277f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-982a98e0-9e67-41e7-97ea-13d5cb518db0",
+      "inputSha256": "2652ddcb98117f6439b08ffacccde1a5a87478813a26dd22797fba171feb1d5f",
+      "outputSha256": "33373a83fd6266b1cc1dc872028e38148322d3fc0759170f3d50b5ae05676752",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say in which period the exemption had effect.",
+          "resolutionNote": "The title starts with the period.",
+          "resolutionEvidence": ["p-1c4ae7e49f97483b568cafa2", "p-b2fec9a6ae9ef50980dfefdd"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record gives no timing.",
+          "resolutionNote": "Period of effect stated.",
+          "resolutionEvidence": ["p-1c4ae7e49f97483b568cafa2", "p-b2fec9a6ae9ef50980dfefdd"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "Without an end date search can show a spent exemption as current.",
+          "resolutionNote": "Start 1 June 2008 and exclusive end 1 January 2015.",
+          "resolutionEvidence": ["p-1c4ae7e49f97483b568cafa2", "p-b2fec9a6ae9ef50980dfefdd"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation says that the repealing act and date are unknown.",
+          "resolutionNote": "Names the repealing act as read online and says that it is not archived.",
+          "resolutionEvidence": ["p-1c4ae7e49f97483b568cafa2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4ae7e49f97483b568cafa2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-af587f13-cd21-415c-bd39-e9da32ec55ab",
+      "inputSha256": "d8df156676c2fc85b6e6194df7457272749cee7f02e04a8be64075e07c28caa9",
+      "outputSha256": "90dfd81a54a1dbc904d418d5f7eb189099f84056b9d4072cc226ce4ddc28e8ec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not give the period of each regulation.",
+          "resolutionNote": "Periods added.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cb5b24ab10a1816b8d09b812"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not say when each regulation applies.",
+          "resolutionNote": "Periods stated.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cb5b24ab10a1816b8d09b812"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date and does not say that the rule continues in 2027.",
+          "resolutionNote": "Start 1 February 2026; end UNKNOWN because the next regulation repeats the rule.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-c7b1c5e87e07e69d5bd17a1a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb5b24ab10a1816b8d09b812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b1c5e87e07e69d5bd17a1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b1190254-123a-41c3-8971-97d0eed7b8d9",
+      "inputSha256": "34525f7544203548ec31c2fbcba320b3801caedd97422b52d2627fc1f0db8e73",
+      "outputSha256": "984a55d2e091926c39e12af62d8b75dec92559d9a7501736bb8aa96807cc6c0a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say that the rule ends on 31 December 2026.",
+          "resolutionNote": "Period added.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not say what applies from 1 January 2027.",
+          "resolutionNote": "Period, later regulation and rule for occupations that run on stated.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cf0b4544c61636e440db37e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The regulation ends on 31 December 2026, but the record has no dates that search can use.",
+          "resolutionNote": "Start 1 February 2026 and exclusive end 1 January 2027.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-3e07410383b2dc4ba49bb2f4"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say how the rule changes from 1 January 2027.",
+          "resolutionNote": "Limitation added with the passage of the later regulation.",
+          "resolutionEvidence": ["p-03a4328289ef35358910927c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03a4328289ef35358910927c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+      "inputSha256": "91ed23e798e1712f8dc0cc8dbdb6abb8d0379640e7aef4b33e77c6264b2e63c9",
+      "outputSha256": "d304e47d18e70ca113207595687391216e45928312c1cb6ebce76c792ae89c42",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation leaves open whether the 2022 wording still applies, although the archive shows that it does.",
+          "resolutionNote": "Replaced by the result of the comparison.",
+          "resolutionEvidence": ["p-2a1acc49ff737f3dd350cc60", "p-340f1787b5a6bce02506ad24"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation presents the § 5/1 derogation as if it could still be used and names no records for the related rules.",
+          "resolutionNote": "States that the derogation can no longer be used and names the records that hold both rules.",
+          "resolutionEvidence": ["p-2a1acc49ff737f3dd350cc60", "p-8b96a4e8fc53106f21a3956f"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not warn that several of the premiums are closed to new applications.",
+          "resolutionNote": "Limitation added with the record that says which.",
+          "resolutionEvidence": ["p-4acd3ff82dcc79a686f5f91f"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "From 1 January 2027 the final-invoice rule names arts. 6.4.1/1 to 6.4.1/5/1 and no longer art. 6.4.1/5/2, § 1. The record gives only the old list and calls the whole a 2022 wording.",
+          "resolutionNote": "Both lists are stated, each with its period.",
+          "resolutionEvidence": [
+            "p-cb907779d5159db7e3920032",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-09d24244780d49baf595ce7c"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "From 1 January 2027 the final-invoice rule names arts. 6.4.1/1 to 6.4.1/5/1 and no longer art. 6.4.1/5/2, § 1. The record gives only the old list and calls the whole a 2022 wording.",
+          "resolutionNote": "Both lists are stated, each with its period.",
+          "resolutionEvidence": [
+            "p-cb907779d5159db7e3920032",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-09d24244780d49baf595ce7c"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing misses the change of 1 January 2027 and its transitional rule.",
+          "resolutionNote": "Change and transitional rule added; the start is stated for § 5.",
+          "resolutionEvidence": [
+            "p-cb907779d5159db7e3920032",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-1ba85ef08a11d2f6708239f4"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start or end date.",
+          "resolutionNote": "Start 1 July 2022; open end, because § 5 continues with one changed list that the record states.",
+          "resolutionEvidence": ["p-e8e046a2d64c8cee7989f67d", "p-cb907779d5159db7e3920032"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09d24244780d49baf595ce7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c1f884f1-5e1b-4319-b7e3-1ab50d1cda02",
+      "inputSha256": "dc452a7cf9458a11a4fca36bc1e9d0d68cb63a8daf2540988e11552333b13b5f",
+      "outputSha256": "6fe31236952d05a34a7b19897de0ad3c6aea6147dd0183902fd82204ada8329a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, so default search could not tell whether the rule still applies.",
+          "resolutionNote": "Start, exclusive end, repeal and transitional rule recorded from the final articles.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action read as a present requirement.",
+          "resolutionNote": "Application period and past tense added.",
+          "resolutionEvidence": ["p-46afd83410b5a3d2fc87313c", "p-785b981678b3fbf508619d1c"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The entry into force of the repealing decree was not quoted.",
+          "resolutionNote": "Art. 9 of the decree of 25 February 2026 added.",
+          "resolutionEvidence": ["p-2c44e5eada698716c7a4b1b3"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation recorded the work of an earlier reviewer, which prevents a blind review.",
+          "resolutionNote": "Reviewer remark removed; its lasting substance kept.",
+          "resolutionEvidence": ["p-e0cbd2f9ada39bae404b3a39"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0cbd2f9ada39bae404b3a39",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c6f3a082-67e0-4a83-bf10-cd26a419e5b3",
+      "inputSha256": "ff65f6ae60e28463d60cc19d5b7f2010801086229dec7a29869966f4b8d99036",
+      "outputSha256": "0a6577029212209219ab8a26751c94df79715ef7adb96ff959dccad4157d1f06",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, so default search could not tell whether the rule still applies.",
+          "resolutionNote": "Exclusive end 1 July 2022 for activation recorded, start UNKNOWN, five-year period given as transitional rule.",
+          "resolutionEvidence": ["p-2f36d55dfde4a6ae2872574a", "p-edc49953b2738e6c77ed594b"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named only the first closing date.",
+          "resolutionNote": "Close of the 2021 choice route added.",
+          "resolutionEvidence": ["p-2f36d55dfde4a6ae2872574a"]
+        },
+        {
+          "id": "f3",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation recorded the work of an earlier reviewer, which prevents a blind review.",
+          "resolutionNote": "Reviewer remark removed; its lasting substance kept.",
+          "resolutionEvidence": ["p-edc49953b2738e6c77ed594b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edc49953b2738e6c77ed594b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d39c8926-fd37-4115-8dd6-85eb80850fa5",
+      "inputSha256": "6cf593867252caec6cdfb6575e7e4a7117a75feff165349e082ff20b9427e658",
+      "outputSha256": "fc75a5c2cd7d941a0d6ee6c878446da342ccad428707a72631f34de5757d9509",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title states the art. 4 nomenclature, which ended on 30 June 2025, as if it still had effect.",
+          "resolutionNote": "Art. 4 is stated as ended.",
+          "resolutionEvidence": ["p-0e53278068c0a07add82da94", "p-ed16b4f394ed0b58a38753cd"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing states past dates in the present tense, also for the ended art. 4.",
+          "resolutionNote": "Past dates marked as such.",
+          "resolutionEvidence": ["p-0e53278068c0a07add82da94", "p-ed16b4f394ed0b58a38753cd"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, and its parts start and end on different days.",
+          "resolutionNote": "Start 1 July 2025, when the last headings started and art. 4 had ended; open end.",
+          "resolutionEvidence": ["p-ed16b4f394ed0b58a38753cd", "p-0e53278068c0a07add82da94"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-d20cb55f6942716c07fc29e0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e53278068c0a07add82da94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d471f3d7-69c3-4996-a09e-68abc3d4e5f6",
+      "inputSha256": "fcfce1240bbbac76a03e79452e96f5dc00b8cbfa2a760e84cfe3ceab3b1873ca",
+      "outputSha256": "d72d5121765a64efa277386c0ccc6c6f006a0a13dd6b4e0f1c24defc3ac8f377",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, so default search could not tell whether the rule still applies.",
+          "resolutionNote": "Start 1 November 2022 and exclusive end 1 May 2023 recorded.",
+          "resolutionEvidence": ["p-d471f3d769c3e996e09e68ab"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title said Expired without dates or article.",
+          "resolutionNote": "Period, actor and article added.",
+          "resolutionEvidence": ["p-d471f3d769c3e996e09e68ab"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action read as a present instruction.",
+          "resolutionNote": "Put in the past tense with the period.",
+          "resolutionEvidence": ["p-d471f3d769c3e996e09e68ab"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d471f3d769c3e996e09e68ab",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452",
+      "inputSha256": "6a6bdb16573cc98f8d3ea83d6a68a91d252cf0ee09886a9ac977d0a1e673ef0e",
+      "outputSha256": "6e8a5a5188c8af31ce19368470e4e1cff2218a1fe53a209644400253a2231c25",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, so default search could not tell whether the rule still applies.",
+          "resolutionNote": "Start of tax year 2017 and exclusive end 1 January 2020 recorded.",
+          "resolutionEvidence": ["p-9ffeba0919e7d5e24482dc83", "p-214f2200e2e73bb90ee6fc4e"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not give the last day of the old wording.",
+          "resolutionNote": "31 December 2019 added.",
+          "resolutionEvidence": ["p-214f2200e2e73bb90ee6fc4e"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The duty of the lender was in the present tense and the electronic copy had no quotation.",
+          "resolutionNote": "Past tense used and the current third paragraph quoted.",
+          "resolutionEvidence": ["p-214f2200e2e73bb90ee6fc4e"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The change of 1 January 2020 was stated without evidence.",
+          "resolutionNote": "Timing entry with quotations added.",
+          "resolutionEvidence": ["p-214f2200e2e73bb90ee6fc4e"]
+        },
+        {
+          "id": "f5",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation recorded the work of an earlier reviewer, which prevents a blind review.",
+          "resolutionNote": "Reviewer remark and outdated schema remark removed; the replacement stays in the second limitation.",
+          "resolutionEvidence": ["p-776e328a9a43ef6b57db370e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ffeba0919e7d5e24482dc83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-214f2200e2e73bb90ee6fc4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-776e328a9a43ef6b57db370e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d9540f79-45fd-4e03-afb1-3a9fb7366135",
+      "inputSha256": "64038d103a30cf5b2d4e5c90471f414328698b631071c4c25ae36b6107f6a49f",
+      "outputSha256": "d27e9aa51e5086b236faa17ca1cf3e676e22a5ecc7ffcb787f8c6b3bc1e018d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, so default search could not tell whether the rule still applies.",
+          "resolutionNote": "Start, exclusive end, repeal and transitional rule recorded from the final articles.",
+          "resolutionEvidence": [
+            "p-b670569378bf5169617d2c78",
+            "p-56b1af6a0d609d6b5c4022f2",
+            "p-366ffa492b817df8c66ea865",
+            "p-46afd83410b5a3d2fc87313c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action read as a present requirement.",
+          "resolutionNote": "Application period and past tense added.",
+          "resolutionEvidence": ["p-56b1af6a0d609d6b5c4022f2", "p-366ffa492b817df8c66ea865"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The entry into force of the repealing decree was not quoted.",
+          "resolutionNote": "Art. 8 of the decree of 26 June 2025 added.",
+          "resolutionEvidence": ["p-46afd83410b5a3d2fc87313c"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation recorded the work of an earlier reviewer, which prevents a blind review.",
+          "resolutionNote": "Reviewer remark reduced to the split history.",
+          "resolutionEvidence": ["p-7cdb8370cb6fee163447277f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b670569378bf5169617d2c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56b1af6a0d609d6b5c4022f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cdb8370cb6fee163447277f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-db08a38e-2a9a-4d96-a469-5c88109e84f7",
+      "inputSha256": "3def7d507e3c6bb999eb60f18c0f6138aac462c5198160e4d80c152132519595",
+      "outputSha256": "9fb9806042d71e7afd3d22f80eb60f8e3391aac440f19dfdca89e9d9315d3437",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, so default search could not tell whether the rule still applies.",
+          "resolutionNote": "Start of the archived version and exclusive end 1 January 2026 for applications recorded.",
+          "resolutionEvidence": ["p-2d62659d7b6b9d810d1366ab", "p-48a0cbc707dd890a35e0b56d"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not say that the scheme is closed.",
+          "resolutionNote": "Closing date, article and content added.",
+          "resolutionEvidence": ["p-2d62659d7b6b9d810d1366ab", "p-48a0cbc707dd890a35e0b56d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing left open from which day the six-month route of § 3, second paragraph, was counted.",
+          "resolutionNote": "Reading explained with § 5, which counts from the same day.",
+          "resolutionEvidence": ["p-2d62659d7b6b9d810d1366ab", "p-eced4a9acffa467c4f1cf552"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation repeated the change history and the open counting day.",
+          "resolutionNote": "Reduced to what is still unknown.",
+          "resolutionEvidence": ["p-2d62659d7b6b9d810d1366ab"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d62659d7b6b9d810d1366ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a0cbc707dd890a35e0b56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eced4a9acffa467c4f1cf552",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+      "inputSha256": "a60daa9d4e64d09af685d538e74f56c29733293620960abb6505586e2cb4613b",
+      "outputSha256": "27a025dc77441701573413f57aedab824cac386fce80ea0fcd874e572bdc4513",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title does not say that the rule ends on 31 December 2026.",
+          "resolutionNote": "Period added.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The end of the rule on 31 December 2026 stands only in the limitations.",
+          "resolutionNote": "Period, later regulation and rule for occupations that run on stated.",
+          "resolutionEvidence": [
+            "p-ab7d065d548b1916e576fd23",
+            "p-90a18fa9a9431e5ecda22e28",
+            "p-cf0b4544c61636e440db37e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The regulation ends on 31 December 2026, but the record has no dates that search can use.",
+          "resolutionNote": "Start 1 February 2026 and exclusive end 1 January 2027.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f4",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-78d7b7494c6d3380331c8693"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/7",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say how the rule changes from 1 January 2027.",
+          "resolutionNote": "Limitation added with the passage of the later regulation.",
+          "resolutionEvidence": ["p-3e115363ba2848ec83d5e01b", "p-af9d22e933712b66489bba49"]
+        },
+        {
+          "id": "f6",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-78d7b7494c6d3380331c8693"]
+        },
+        {
+          "id": "f7",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names earlier reviewers and their verdicts, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remarks were removed; the substance stays.",
+          "resolutionEvidence": ["p-78d7b7494c6d3380331c8693"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a18fa9a9431e5ecda22e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0b4544c61636e440db37e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78d7b7494c6d3380331c8693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e115363ba2848ec83d5e01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af9d22e933712b66489bba49",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e1ddf324-97b5-4d1e-979d-af8118910ac0",
+      "inputSha256": "0afe1b62e83d1cbbfe819260a7ff913eda9f41c3cae661857361955ee8d7c393",
+      "outputSha256": "5ba01121c12928d4afbe70d473d65272e578cb57a8d7ffb6d21de900307e940c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The record presents the use of index I alone, for contracts ending before the end of 2022, as a current option, and says that index I is still published.",
+          "resolutionNote": "The title says that index I ended and that this option is past.",
+          "resolutionEvidence": ["p-d42fa10586f34f0b61b87109", "p-2272004967ffcf1b9e63fc34"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record presents the use of index I alone, for contracts ending before the end of 2022, as a current option, and says that index I is still published.",
+          "resolutionNote": "The case is marked as past.",
+          "resolutionEvidence": ["p-2272004967ffcf1b9e63fc34"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record presents the use of index I alone, for contracts ending before the end of 2022, as a current option, and says that index I is still published.",
+          "resolutionNote": "Past tense, with the FPS Economy page as evidence that index I has ended; the publication delay is a separate entry.",
+          "resolutionEvidence": ["p-d42fa10586f34f0b61b87109", "p-0abdd703eb79db77970373a7"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say from when or until when the guidance applies.",
+          "resolutionNote": "Both dates UNKNOWN with the reason; the ended case is named.",
+          "resolutionEvidence": ["p-d42fa10586f34f0b61b87109", "p-2272004967ffcf1b9e63fc34"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not mention two later notices that can matter for the calculation.",
+          "resolutionNote": "Limitation added.",
+          "resolutionEvidence": ["p-0abdd703eb79db77970373a7"]
+        },
+        {
+          "id": "f6",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation names an earlier reviewer, which prevents a blind review.",
+          "resolutionNote": "Only the reviewer remark was removed; the substance stays.",
+          "resolutionEvidence": ["p-d42fa10586f34f0b61b87109"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d42fa10586f34f0b61b87109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2272004967ffcf1b9e63fc34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0abdd703eb79db77970373a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f48c9d03-4b3e-489c-b8b2-957176d15830",
+      "inputSha256": "5ac227dbca3d62dd81a2f06bed89568a61c7e14fa49ea92a7761506902a2f11a",
+      "outputSha256": "487c3f26602fdea3f44a9b2c47274f3af49eea2a8e3fbd3c61e848eedf34c289",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start and end date, although the regulation is valid only from 1 February to 31 December 2026.",
+          "resolutionNote": "Added both dates from art. 6 and the header.",
+          "resolutionEvidence": ["p-78d7b7494c6d3380331c8693", "p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title gives only the start of this version, so it reads as an open-ended exemption.",
+          "resolutionNote": "The title now gives the period.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The end of the regulation stood only in the limitations.",
+          "resolutionNote": "Added a timing entry with the period and the successor record.",
+          "resolutionEvidence": ["p-ab7d065d548b1916e576fd23"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The note spoke about earlier reviews.",
+          "resolutionNote": "Kept only the origin and scope of the record.",
+          "resolutionEvidence": ["p-78d7b7494c6d3380331c8693"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78d7b7494c6d3380331c8693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692",
+      "inputSha256": "e68b11698ac3c9adb509c3229c41fc6744fba5450c46a3c59b15e119ae762e2d",
+      "outputSha256": "87d97b89568e1c1886b6173fa29016e3c22722a1b02a7f55a79edfaecd893881",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, so default search could not tell whether the rule still applies.",
+          "resolutionNote": "Start 1 July 2022 and exclusive end 1 January 2023 recorded.",
+          "resolutionEvidence": ["p-0594c8c73e1e78cbcd78d7f9"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action read as an open instruction for a window that closed in 2022.",
+          "resolutionNote": "Put in the past tense with the date.",
+          "resolutionEvidence": ["p-0594c8c73e1e78cbcd78d7f9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-31c772fc-b786-4934-a1a1-646c38b825c8 and validate.history fr-266f849c-3996-43cd-a412-09c9f6f1837d",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds sourced start and end dates to records of rules with a fixed term, a known repeal or a known change, and corrects wording that could mislead about the period. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

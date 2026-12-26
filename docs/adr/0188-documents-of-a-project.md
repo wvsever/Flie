@@ -1,0 +1,39 @@
+# ADR 0188 — Product, as-built and maintenance documents of a project
+
+Status: accepted by the agent on 24 December 2026, for [BC40](../belgian-construction/bc40.md) and [BC62](../belgian-construction/bc62.md), which the project owner accepted with these files named in them. The details here were not put to the owner one by one. Built locally with synthetic data; nothing is deployed.
+
+## Context
+
+The handover dossier named what Flie did not hold: plans, as-built drawings and product documents ([ADR 0085](0085-handover-dossier.md)). The energy evidence listed products, while their data sheets stayed in a mailbox ([ADR 0117](0117-energy-evidence.md)). The office had to send them beside the dossier.
+
+## Decision
+
+- **One list of documents per project**, for administrators: product, as-built, maintenance or other, each with a title. A product document can name a part of the energy evidence.
+- **A PDF or a photo of at most 5 MiB, 100 per project.** The bytes decide the type, not the name. A photo larger than that is made smaller on the device.
+- **Always encrypted**, with the key of [ADR 0153](0153-encrypted-personal-records.md), because a plan or a sheet can name somebody. Without the key nothing can be stored or opened; removing still works.
+- **Two steps.** The browser first says what the document is, then sends the file. The title therefore never stands in an address or a log. A document without its file is not listed and goes after a day. A repeat after a lost answer adds nothing twice.
+- **Never replaced.** A new version is a new document, so what a customer was given does not change unseen. Removing is for good.
+- **Always a download**, never opened inside Flie's own pages, with a policy that lets nothing in it run.
+- **In the dossier:** a line per document. Without a product or an as-built document the dossier says "not recorded". The printed energy sheet names the data sheets of each part.
+- **For the customer:** documents start unticked when the office shares the dossier, and each can be left out. A customer opens a file only while it is a line of the newest version that is not withdrawn ([ADR 0164](0164-handover-file-shared-with-the-customer.md)). Withdrawing that version, or sharing a newer one without the document, closes it at once. The read-only link of [ADR 0029](0029-customer-access.md) shows none.
+- **No company choice.** Nothing is stored until an administrator adds a file.
+- **How long:** with the project, or until an administrator removes it. No text read gives a period.
+- Migration `0252` adds the table `attached_files`, shared with [ADR 0189](0189-photos-of-events-and-signed-papers.md). A row whose project is gone still names its file, so the nightly run deletes both.
+
+## Consequences
+
+- The public demo has no key, so it holds no documents.
+- Files count towards the company's storage limit for photos and files.
+- Flie does not read a document. A price or a name in one reaches the customer when the office shares it; the page asks to check first.
+- Not built: the photos and signatures themselves in the dossier, one download of all files, and documents per site or per delivery. The coordinator's post-intervention file is a kind of its own since [ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md).
+- Dutch and French texts need a native speaker.
+
+## Alternatives considered
+
+- **Links to files kept elsewhere.** Rejected: a customer could not open them, and access would not follow the shared version.
+- **A copy of each file per shared version.** Rejected: more storage, and a withdrawn version would leave copies.
+- **Letting a supervisor read them.** Not now: a product document can hold prices.
+
+## Amendment: one download (24 December 2026)
+
+One download of all files, with photos and signatures, is built ([ADR 0195](0195-handover-files-in-one-download.md)).

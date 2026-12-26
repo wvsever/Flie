@@ -58,3 +58,11 @@ Not built: a list of exported payroll periods that a later decree covers, which 
 ## Amendment, 24 December 2026: records per worker
 
 The supplements and the tool allowance of the page above can now be recorded per worker, as a company choice ([ADR 0118](0118-pay-records-per-worker.md)). The other allowances stay a list.
+
+## Amendment, 24 December 2026: months to check after a later decree
+
+Status: accepted by the agent on 24 December 2026 on the same terms, for the list of payroll periods named above as not built. No migration. Not legal advice, and not validated by a specialist.
+
+- When a royal decree binds every employer from a day before its publication, the agreement's entry, shipped or added, names the months from that day to the day before publication, or to the agreement's last day when that is earlier. It asks the office to have the payroll office check them if the company did not apply the agreement yet.
+- **Shown for a year after the publication.** That is Flie's choice; for how long pay can be claimed is not worked out.
+- **Months, not files.** Flie keeps no record of payroll downloads, so it does not say which files are affected, and it compares no amounts: whether pay was too low stays with the payroll office.

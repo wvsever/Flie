@@ -1,0 +1,721 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2f406c30f44b355314ae2b6c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7ef9832da1e67350776c119c24628716dad8ab83",
+  "startedAt": "2026-12-25T03:55:48Z",
+  "completedAt": "2026-12-25T04:02:51Z",
+  "assigned": [
+    "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+    "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+    "lk-3acdccf1-658e-43b1-9ad5-d33206d6c528",
+    "lk-507e9ebd-e52e-4c76-bc31-36ca83890350",
+    "lk-702735d2-b750-4d73-9d41-eddc3d656850",
+    "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
+    "lk-78f7d9bc-d571-4931-b2c1-23a227b6295b",
+    "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328",
+    "lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897",
+    "lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd",
+    "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+    "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
+      "inputSha256": "09732e926f4be3ffa181b7ed328b08b6c866ccd006c806b8735ccd16414e7ece",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17ce83cbc9f52e6225dd42b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650d8dfae9dcaf59c01ba7ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e618dbead0a7d42b62a6950f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b0924c5eed93d4a4666145",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1055edd3618261bf07314fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37071a52c57f269fbb12b69f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2403ea37ed29be57553878f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6e3833a87b55fcf168b8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3aba5e9c3385bb734a1b8d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later consolidated versions or amendments of Regulation (EU) 2024/573 after 20.02.2024 are not archived; currency after that date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "09732e926f4be3ffa181b7ed328b08b6c866ccd006c806b8735ccd16414e7ece",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that operate or install HVAC, refrigeration or electrical switchgear equipment containing F-gases; directly applicable EU regulation.",
+        "blind": true
+      },
+      "notes": "Checked against Regulation (EU) 2024/573 consolidated NL text 20.02.2024, Art. 5(1)-(5), 7(1)-(2), 32, 37, 38: register items (a)-(g), five-year retention, database proviso limited to the 7(2)(a)/(b) list and availability on request as separate subparagraph all correct. No active duplicate (lk-b7a910cd is the 7(2)(b) servicing-undertaking copy; lk-0344dcf5 is a Flemish enforcement record)."
+    },
+    {
+      "propositionId": "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+      "inputSha256": "e79d9c3cb7bd10b4e846a0a6829956fc95f4c7f961709c44d11b53ca513b7b55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "In art. 68 § 1 the A31 sentence reads 'Het signalisatievoertuig uitgerust met de lichten bedoeld in artikel 64 is eveneens uitgerust met een verkeersbord A31'; e2 quotes it from 'is eveneens' and the action states the A31 duty for the signalling vehicle without that qualifier. The effect is small (the same paragraph lets the art. 64 lights be omitted when an FLR or LED screen is used), but the wording should follow the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Quote the A31 sentence from 'Het signalisatievoertuig uitgerust met de lichten bedoeld in artikel 64' and state the A31 duty for the signalling vehicle equipped with the art. 64 lights.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-948ba31ead883ce38531bb42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825b96195398292e33b87c4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061b8a5dd8cc7c107e90a36c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99009c30182b2f351087203d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daccf0cb7e2657db9916762f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b52cb08bcdf0820be2ab5fc9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French (authentic) text of the Walloon government decree of 16 December 2020 on signalling works: not archived; only the Dutch Justel translation was read.",
+        "Walloon government decree of 6 June 2024 amending art. 68: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "e79d9c3cb7bd10b4e846a0a6829956fc95f4c7f961709c44d11b53ca513b7b55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies carrying out category 6 works on Walloon public roads (2007 decree art. 10 § 2 puts worksite signalling on whoever executes the works).",
+        "blind": true
+      },
+      "notes": "Checked against Walloon decree of 16 December 2020 arts. 18, 64-69, 73 (Dutch Justel text) and 2007 decree art. 10 § 2 (FR). Art. 68 § 1 stripes, RA1, striped board, A31, FLR type III/IV, D1 at <=50 km/h, LED screen and annex 4 replacement correctly stated; art. 64, 1 definition supports the vehicle scope. No active duplicate (lk-dafb1fd5 is art. 64 lights).",
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      }
+    },
+    {
+      "propositionId": "lk-3acdccf1-658e-43b1-9ad5-d33206d6c528",
+      "inputSha256": "4f9fd7d9a74119170fb0731a66d0d7b8a0ca8cf6da2d6d3aa3f0cd39b5d59d8a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments of Regulation (EU) 2024/573 after the 20.02.2024 consolidation: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "4f9fd7d9a74119170fb0731a66d0d7b8a0ca8cf6da2d6d3aa3f0cd39b5d59d8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that operate or install HVAC, refrigeration or electrical switchgear equipment containing F-gases; directly applicable EU regulation.",
+        "blind": true
+      },
+      "notes": "Art. 13(14) read with 13(9)-(17): the pre-order derogation has only the order-before-11-March-2024 condition; 13(16) and 13(17) are correctly kept as separate duties. Ban dates in 13(9)(a)-(d) match the legalValidity note."
+    },
+    {
+      "propositionId": "lk-507e9ebd-e52e-4c76-bc31-36ca83890350",
+      "inputSha256": "8554b3c5867c5625b0dc7a0af831ed1d4dd7f29cc137fc122d80657c371982e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60a3177a619d39426be90fbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f05172a0731e05a25c453ee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca5780f08a00942be2ff741f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8724f9e278cf9af9395e316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8750464401ff9ab1eec40038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4afb70eb993354e4196c162",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adbb267dd7b62d90f8718212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22e2b95e5932f462fb6a4163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cacbf01334557589ae6e0885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6e5beb24a98195d5620428",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3b4ba3401e3bace3a18c4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code (CoBAT) not archived; New Municipal Law arts. 133 and 135 not read."
+      ],
+      "attestation": {
+        "propositionSha256": "8554b3c5867c5625b0dc7a0af831ed1d4dd7f29cc137fc122d80657c371982e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction work on Brussels sites (permits, heritage property, road works) carried out by or for a construction company.",
+        "blind": true
+      },
+      "notes": "Checked CoBAT arts. 214-220 and 233-237 (Dutch Justel consolidation, SHA-256 35ad18cc...): notice to Government and delegated heritage official, Government approval (minister in school summer holiday for protected property only), forty-day enforceability and extension by arts. 219/236 to properties under procedure all correct. No active duplicate."
+    },
+    {
+      "propositionId": "lk-702735d2-b750-4d73-9d41-eddc3d656850",
+      "inputSha256": "c106269beb21d4055dfeef8784ee0a57864824b3560d3e991bf8bf9ff593e14e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb6a2c67b298a1830db9b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 13 November 2008 listing exempt works (archived, not re-read for this record); French text of CoBAT not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "c106269beb21d4055dfeef8784ee0a57864824b3560d3e991bf8bf9ff593e14e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction work on Brussels sites (permits, heritage property, road works) carried out by or for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 98 §§ 2 and 2/1 read in full with § 1, § 3 and art. 96: general exemption list excluded for protected/listed/under-procedure property and separate heritage list after RCMS opinion correctly stated. Atomic successor of lk-dd05f7d5; no active duplicate (lk-023ac60b covers § 1)."
+    },
+    {
+      "propositionId": "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
+      "inputSha256": "2d38b742c7341a7bbbf4d9ab854a7ca84208cb772e34e8b01d94d53d89d313d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments of Regulation (EU) 2024/573 after the 20.02.2024 consolidation: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "2d38b742c7341a7bbbf4d9ab854a7ca84208cb772e34e8b01d94d53d89d313d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that operate or install HVAC, refrigeration or electrical switchgear equipment containing F-gases; directly applicable EU regulation.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept unchanged. Its statements are accurate against Art. 13(14), (16) and (17) (both duties cover derogation (14)); the compound framing is resolved by the successors lk-3acdccf1 and lk-78f7d9bc, and the 13(16) duty is lk-e9b302f1. No change needed to the history record."
+    },
+    {
+      "propositionId": "lk-78f7d9bc-d571-4931-b2c1-23a227b6295b",
+      "inputSha256": "9c192d814b01cae2dc1f5e775ac73fc44cec3829f5c4fb3c471f644514dae3e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0544b893f398c4d415cb59fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian or regional designation of the competent authority to be notified under Art. 13(17): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "9c192d814b01cae2dc1f5e775ac73fc44cec3829f5c4fb3c471f644514dae3e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that operate or install HVAC, refrigeration or electrical switchgear equipment containing F-gases; directly applicable EU regulation.",
+        "blind": true
+      },
+      "notes": "Art. 13(17) names derogations 11, 12, 14 and 15 only (not 10 or 13), correctly stated; no time limit, form or Belgian authority in the text, kept UNKNOWN. DEPENDS_ON lk-3acdccf1 bound to its current digest.",
+      "dependencyDigests": {
+        "lk-3acdccf1-658e-43b1-9ad5-d33206d6c528": "4f9fd7d9a74119170fb0731a66d0d7b8a0ca8cf6da2d6d3aa3f0cd39b5d59d8a"
+      }
+    },
+    {
+      "propositionId": "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328",
+      "inputSha256": "8591f903eb74abe7006327d73aea4862b4f66825356c0678bea7c510819af4bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity block although the evidence carries versionStart 2026-01-01 for art. 5.16.3.3 and annex 5.16.8 and the codex of 13 December 2026 shows no other version.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add legalValidity with applicationFrom KNOWN 2026-01-01 (version of art. 5.16.3.3 and annex 5.16.8; earlier wording not compared) and applicationUntil OPEN_ENDED.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93079f4308aeb744242792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6be92769453c9643f4fb0e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREL art. 6, 1, f) not re-read for this record (covered by lk-00f1ceb3).",
+        "Version of Energy Decree art. 11.1/1.2 in force from 1 January to 20 March 2026: not archived.",
+        "Belgian Official Gazette texts of the VLAREM amendments: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "8591f903eb74abe7006327d73aea4862b4f66825356c0678bea7c510819af4bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies operating, installing or maintaining classified refrigeration/heat-pump installations (subrubric 16.3) with air-conditioning systems above 70 kW in Flanders.",
+        "blind": true
+      },
+      "notes": "Checked VLAREM II art. 5.16.3.1, 5.16.3.3 §§ 1-8 (version from 2026-01-01) and annex 5.16.8 in flemish-vlarem-ii-1995, the codex of 13 December 2026 table of contents (only 01/01/2026 version) and the 2026 VLAREM amendment decrees (no change to these provisions), plus Energy Decree art. 11.1/1.2 version from 21 March 2026. Inspection duty, first inspection, content and exemptions a)-c) correctly stated; open questions on exemption c) honestly bounded. No active duplicate (lk-0bb54cf8 is the report duty)."
+    },
+    {
+      "propositionId": "lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897",
+      "inputSha256": "7d4a6765c21c322439ffd12dc35b61b5418f234159436e4b6c0c2be3fab22e6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any commencement decree for the deferred provisions published but not linked on the Justel lists cannot be ruled out (as the record states)."
+      ],
+      "attestation": {
+        "propositionSha256": "7d4a6765c21c322439ffd12dc35b61b5418f234159436e4b6c0c2be3fab22e6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction work on Brussels sites (permits, heritage property, road works) carried out by or for a construction company.",
+        "blind": false
+      },
+      "notes": "Art. 49 § 2 of the Brussels decree of 4 April 2019 (Justel FR text, and Gazette excerpt p-0c4d8ab0) read: 1 October 2019 start, art. 39 § 1, 1 and 2 a) from 1 December 2020, and arts. 8, Book II title 4, 33 and 46 § 2, 2 at a later date are correctly stated. § 1 is only in lk-13e180eb; no active duplicate of § 2. Attested non-blind because the Factory lists this member in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd",
+      "inputSha256": "ad47387bde3777ec720e20f1827c308b6e79655ebf79598bc00eb9b5e677aa10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb6a2c67b298a1830db9b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of CoBAT not archived; ordinances of 14 May 2009 and 15 March 2013 (transitional rules) not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "ad47387bde3777ec720e20f1827c308b6e79655ebf79598bc00eb9b5e677aa10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction work on Brussels sites (permits, heritage property, road works) carried out by or for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 98 § 3 read with art. 96 (same rule from the regulation side): regulation-imposed permit for works not in § 1, excluded for works on the §§ 2 and 2/1 lists, correctly stated; amendment markers 2009 and 2013 match the legalValidity note. Atomic successor of lk-dd05f7d5; no active duplicate."
+    },
+    {
+      "propositionId": "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+      "inputSha256": "3cc56599697342867a8a7ab3ca2b31c5b45f18e55645fa85aefcba904d9bc3c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Art. 197/21, fourth paragraph, derogates from 'artikel 126, § 11', but art. 126 § 11 concerns derogations from plans and regulations; the consultation list is art. 126 § 2. The record repeats the § 11 reference without noting the apparent cross-reference slip. Practical effect is nil because chapter IIIter applications are decided by the delegated official (art. 123/2 § 1, 6°) under art. 177, but the mismatch should be stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation: the Dutch text of art. 197/21 refers to art. 126 § 11, not § 2; the French text was not compared; the exception reaches the fire service consultation through the 'niet voorgelegd aan de besturen en adviesinstanties' wording and the delegated official's competence under art. 177.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dd4f68b464701299c775730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e907d820578e7b925178f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d53381212edcff5113b3b4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db949777b8ed824b76538354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45e60a4412e27931ff99b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e89b27fae240e9dcd9310bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12a635bc01d1ed120578f764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of CoBAT not archived; Government decree setting the consultation exemption list and the 60-day cases not read."
+      ],
+      "attestation": {
+        "propositionSha256": "3cc56599697342867a8a7ab3ca2b31c5b45f18e55645fa85aefcba904d9bc3c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction work on Brussels sites (permits, heritage property, road works) carried out by or for a construction company.",
+        "blind": true
+      },
+      "notes": "Checked CoBAT arts. 123/1, 123/2, 125, 126, 176/1, 177, 197/18-197/22: fire-service consultation in all cases subject to § 4, no permit without its opinion, 60-day and delay rules, the chapter IIIter exception of art. 197/21 fourth paragraph and the art. 197/19 § 1 second subparagraph restriction for heritage property all correctly stated. No active duplicate (lk-8926333a is the art. 197/21 exception itself)."
+    },
+    {
+      "propositionId": "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+      "inputSha256": "88d79252f38bb80f4ca7d3a3bfed328f7901aaaacffd44d9658ac73b3ed2fbbb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb6a2c67b298a1830db9b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["French text of CoBAT not archived."],
+      "attestation": {
+        "propositionSha256": "88d79252f38bb80f4ca7d3a3bfed328f7901aaaacffd44d9658ac73b3ed2fbbb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction work on Brussels sites (permits, heritage property, road works) carried out by or for a construction company.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept unchanged. Its statements of art. 98 §§ 2, 2/1 and 3 are accurate against the archived text; the compound scope is resolved by the successors lk-702735d2 and lk-9d974b1f. No change needed to the history record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7ef9832da1e67350776c119c24628716dad8ab83",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7ef9832da1e67350776c119c24628716dad8ab83",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.8
+    }
+  ],
+  "notes": "Blind LR5 final review of changed revisions. lk-9ba98842 attested non-blind (Factory knownReviewExposure). Split originals lk-74f1cdb6 and lk-dd05f7d5 reviewed as history records."
+}

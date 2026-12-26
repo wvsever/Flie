@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { Assignment, WorkOrder } from '../api/models';
+import { AccountCache } from '../offline/account-cache';
 import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
 import { Outbox } from '../offline/outbox';
@@ -74,6 +75,21 @@ describe('MyWorkOrders', () => {
     await render([order(), order({ id: 'o2', title: 'Dig trench', groundWorks: true })]);
     const links = [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(links).toEqual(['/work-orders/o2/ground-works']);
+  });
+
+  it('keeps a technician’s job on the phone, and forgets it with the order (ADR 0176)', async () => {
+    await render([order({ serviceJob: true })]);
+    expect(root.querySelector('a[href="/work-orders/o1/job"]')).not.toBeNull();
+    http.expectOne('/api/v1/work-orders/o1/job').flush({ enabled: true });
+    await settle(fixture);
+    const device = await TestBed.inject(DEVICE_STORE);
+    expect(await device.get('cache:robin:job:o1')).toEqual({ enabled: true });
+    fixture.destroy();
+    fixture = TestBed.createComponent(MyWorkOrders);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/me/work-orders').flush({ workOrders: [] });
+    await settle(fixture);
+    expect(await device.get('cache:robin:job:o1')).toBeUndefined();
   });
 
   it('asks to photograph insulation on its sites only, while the work can still be done (BC62)', async () => {
@@ -312,6 +328,39 @@ describe('MyWorkOrders', () => {
     await settle(fixture);
     expect(root.textContent).toContain('Completed');
     expect(() => button(root, 'Mark complete')).toThrow();
+  });
+
+  it('ignores a list asked for before a completion while that completion is still being stored', async () => {
+    await render([order({ state: 'in-progress', version: 3 })]);
+    // A list is on its way when the worker completes the order.
+    void (fixture.componentInstance as unknown as { reload(): Promise<void> }).reload();
+    const beforeCompletion = http.expectOne('/api/v1/me/work-orders');
+    button(root, 'Mark complete').click();
+    await settle(fixture);
+    button(root, 'Send').click();
+    await settle(fixture);
+    let stored = (): void => undefined;
+    vi.spyOn(TestBed.inject(AccountCache), 'put').mockImplementationOnce(
+      () => new Promise((resolve) => (stored = resolve)),
+    );
+    http.expectOne('/api/v1/work-orders/o1/actions').flush({
+      workOrder: order({ state: 'completed', version: 4 }),
+      replayed: false,
+    });
+    await settle(fixture);
+    // The time card has refreshed, and the older list answers before the phone has stored the order.
+    TestBed.inject(Outbox).clearConfirmed();
+    beforeCompletion.flush({ workOrders: [order({ state: 'in-progress', version: 3 })] });
+    await settle(fixture);
+    expect(root.textContent).toContain('Completed');
+    // The connection drops, so no newer list can put it right.
+    stored();
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/me/work-orders')
+      .error(new ProgressEvent('error'), { status: 0, statusText: 'Unknown Error' });
+    await settle(fixture);
+    expect(root.textContent).toContain('Completed');
   });
 
   it('shows no card when there is nothing for today', async () => {

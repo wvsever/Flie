@@ -209,6 +209,7 @@ describe('appliances in service', () => {
     [{ doneOn: addDays(today, 1) }, 'doneOn', 'not-after-today'],
     [{ kind: 'leak-check' }, 'kind', 'unknown'],
     [{ quantityGrams: 5 }, 'quantityGrams', 'not-allowed'],
+    [{ parts: 'x'.repeat(501) }, 'parts', 'length'],
     [{ workerId: '00000000-0000-4000-8000-000000000000' }, 'workerId', 'unknown'],
   ])('refuses the visit %j', async (over, field, reason) => {
     await choose(true);
@@ -290,5 +291,18 @@ describe('appliances in service', () => {
     expect(
       appliances.find((one) => one['id'] === inService)?.visits.map((one) => one['doneOn']),
     ).toEqual(['2016-03-01', '2014-03-01']);
+  });
+
+  it('tells the Overview how many appliances there are while the choice is on', async () => {
+    const count = async (): Promise<unknown> =>
+      (await json<Fields>(await call('/api/v1/office-reminders', { cookie: admin })))[
+        'maintainedAppliances'
+      ];
+    expect(await count()).toBe(0);
+    await choose(true);
+    await call(PATH, { method: 'POST', cookie: admin, body: boiler() });
+    expect(await count()).toBe(1);
+    await choose(false);
+    expect(await count()).toBe(0);
   });
 });

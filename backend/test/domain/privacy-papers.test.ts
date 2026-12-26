@@ -21,6 +21,7 @@ describe('privacy papers (ADR 0119)', () => {
         officer: '',
         transfers: '',
         duty: '',
+        customerDuty: '',
         measures: '',
         bases: { time: 'Legal duty' },
       },

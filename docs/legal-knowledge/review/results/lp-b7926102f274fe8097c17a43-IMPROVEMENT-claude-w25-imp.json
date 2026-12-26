@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b7926102f274fe8097c17a43",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bbe91f609843cf56ecab9ebfa6c9a6d595a749e4",
+  "startedAt": "2026-12-25T18:56:35Z",
+  "completedAt": "2026-12-25T19:05:38Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76"
+    },
+    {
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1"
+    },
+    {
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "sourceSha256": "3277cd857cf944da50042933e6560092c134ce75cfb3f766858ee81d1edfdc92"
+    },
+    {
+      "sourceId": "ghent-lez-regulation-2026",
+      "sourceSha256": "9bdd2c43da4dd821f30c8c2d11ece796f5090ccaf8bef434a30dd5e281b0e32d"
+    }
+  ],
+  "assigned": ["lk-824b16a0-dd6f-40d7-86a0-9ea56788966c"],
+  "items": [
+    {
+      "propositionId": "lk-824b16a0-dd6f-40d7-86a0-9ea56788966c",
+      "inputSha256": "c7a50ee4f37ca78b1a118f1649dbc2122ea43878516d6d09a08113ad8674c1f1",
+      "outputSha256": "de12a2394bbf5973699764fa722bec41d8d37191c57204170336d401c40c54c8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-f686d01b-8ead-433e-810c-5acfaa67ef99",
+        "lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17",
+        "lk-4bb778cd-b951-495e-ab16-20117c1fab7d"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-2729de261669b551e6889257 f1] Besides the LEZ rule of art. 3 § 3 (signs placed under the decree of 16 May 2008; on a regional road art. 4 of that decree always applies, with its approval procedure), the record restates as its own rules art. 7 (who places traffic signs) and art. 10, first sentence (who bears their cost) of the decree of 16 May 2008: general road-sign rules with a different actor (road authority) and consequence, independently amendable and not specific to LEZs.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e8", "e10", "e11"],
+          "proposedCorrection": "Keep art. 3 § 3 with the art. 4 approval procedure (municipality, Government, 60 days, deemed approval) here; move art. 7 and art. 10, first sentence, to a separate record on placing and cost of traffic signs (with its exceptions) and reference it.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the texts: art. 3 § 3 of the LEZ decree refers to the decree of 16 May 2008 and makes only its art. 4 'always applicable' on regional roads; arts. 7 and 10, first sentence, are general rules on all traffic signs with their own actors (road authority; placing authority) and consequences. Split into lk-f686d01b-8ead-433e-810c-5acfaa67ef99 (art. 3 § 3 with the art. 4 approval procedure), lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17 (who places traffic signs, art. 7 with art. 9) and lk-4bb778cd-b951-495e-ab16-20117c1fab7d (who bears their cost, art. 10, first sentence, with its second sentence as exception); the original is SPLIT and kept for history.",
+          "resolutionEvidence": [
+            "p-b393dce7e28eb2b98af31678",
+            "p-3125e58fabc409bc9d5139c9",
+            "p-c4b5c293552bad510c250e43",
+            "p-44f7e9e233a6a0c33e63aefc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW lp-2729de261669b551e6889257 f2] Art. 7 of the decree of 16 May 2008 is stated as 'signs are placed by the authority managing the road' with only the Government's derogation; its second and third sentences are omitted: at a junction of roads of different road authorities the signs are placed by the highest authority managing one of the roads, and signs on the art. 6 roads (forests, nature reserves) are placed by the Flemish Region. LEZ entry signs typically stand at junctions with regional roads, so the omission can name the wrong placing (and, under art. 10, paying) authority.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10"],
+          "proposedCorrection": "State the junction rule and the art. 6 road rule of art. 7 wherever art. 7 is stated (preferably in the separate record of f1).",
+          "resolutionNote": "Accepted: art. 7 of the decree of 16 May 2008 (all four paragraphs) is now stated in its own record lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17: the road authority places signs; at a junction of roads of different road authorities the highest authority managing one or more of them; signs on the art. 6 roads (forests and nature areas) the Flemish Region; and the Government's derogation for the municipality, now quoted in full including the art. 6, first paragraph, roads. Art. 9 (level crossings, railway operator) is added there as an exception.",
+          "resolutionEvidence": [
+            "p-c4b5c293552bad510c250e43",
+            "p-39c0b730522ee33b08f67242",
+            "p-028d9b04174da38322faa5a4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW lp-2729de261669b551e6889257 f1] Art. 7 of the decree of 16 May 2008 has four paragraphs; the record states the first and fourth but omits the second (signs at a crossroads of roads of different road authorities are placed by the highest authority) and third (signs on art. 6 roads are placed by the Flemish Region), which can decide who places LEZ signs at a junction of municipal and regional roads. Art. 12 (notification terms run from the third working day after posting) also bears on the 60-day term but is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10", "e7"],
+          "proposedCorrection": "Add art. 7, second and third paragraphs, as a condition (or a limitation pointing to them) and note art. 12 on how the 60-day term from notification is computed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: art. 7 of the decree of 16 May 2008 (all four paragraphs) is now stated in its own record lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17: the road authority places signs; at a junction of roads of different road authorities the highest authority managing one or more of them; signs on the art. 6 roads (forests and nature areas) the Flemish Region; and the Government's derogation for the municipality, now quoted in full including the art. 6, first paragraph, roads. Art. 9 (level crossings, railway operator) is added there as an exception. Art. 12 (terms from notification by letter run from the third working day after posting, unless the addressee proves otherwise) is added to the timing of lk-f686d01b-8ead-433e-810c-5acfaa67ef99 for the 60-day term.",
+          "resolutionEvidence": ["p-c4b5c293552bad510c250e43", "p-cecddfd43c81650a198d7d23"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-4f35666ff58c61df820f6852 f1] The record bundles four distinct rules with different actors from two instruments: the LEZ decree art. 3, § 3 renvoi (signs placed under the decree of 16 May 2008, art. 4 always applicable on regional roads), the approval procedure of art. 4 of the 2008 decree (municipality and Flemish Government, 60-day deemed approval), who places traffic signs under art. 7 (road authority, with a derogation for the municipality) and who bears the cost under art. 10, first sentence. Arts. 7 and 10 are general traffic-sign rules, not LEZ rules, and carry their own actors and conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e8", "e10", "e11"],
+          "proposedCorrection": "Keep in this record the LEZ decree art. 3, § 3 with the art. 4 approval procedure it makes applicable on regional roads; move art. 7 (placement by the road authority and the derogation) and art. 10, first sentence (cost borne by the placing authority) into separate atomic records of the decree of 16 May 2008, referred to from this one.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the texts: art. 3 § 3 of the LEZ decree refers to the decree of 16 May 2008 and makes only its art. 4 'always applicable' on regional roads; arts. 7 and 10, first sentence, are general rules on all traffic signs with their own actors (road authority; placing authority) and consequences. Split into lk-f686d01b-8ead-433e-810c-5acfaa67ef99 (art. 3 § 3 with the art. 4 approval procedure), lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17 (who places traffic signs, art. 7 with art. 9) and lk-4bb778cd-b951-495e-ab16-20117c1fab7d (who bears their cost, art. 10, first sentence, with its second sentence as exception); the original is SPLIT and kept for history.",
+          "resolutionEvidence": [
+            "p-b393dce7e28eb2b98af31678",
+            "p-3125e58fabc409bc9d5139c9",
+            "p-c4b5c293552bad510c250e43",
+            "p-44f7e9e233a6a0c33e63aefc"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW lp-4f35666ff58c61df820f6852 f2] The limitation calls the meaning of signs F 117 and F 118 an assumption, but art. 3 of the archived Ghent LEZ regulation states that F117 and F118 mark the start and end of the low-emission zone.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say that the Ghent LEZ regulation art. 3 describes F117 and F118 as the signs marking the start and end of the zone; the Highway Code art. 71.2 itself was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: art. 3 of the archived Ghent LEZ regulation reads 'De plaatsing van de verkeersborden (F117 en F118) die het begin en het einde van de lage-emissiezone aanduiden wordt vastgesteld in een aanvullend verkeersreglement.' The limitation of lk-f686d01b-8ead-433e-810c-5acfaa67ef99 now says so, as a municipal text, and that the Highway Code art. 71.2 was not read.",
+          "resolutionEvidence": ["p-899123ec4736f127739e6ec4"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-4f35666ff58c61df820f6852 f1] The record joins at least three separate rules with different actors and triggers: (1) LEZ decree art. 3 § 3 with the art. 4 approval procedure of the decree of 16 May 2008 (municipality submits, Flemish Government approves, refuses, modifies or replaces, deemed approval after 60 days); (2) art. 7 of the 2008 decree, who places traffic signs (the road authority, with the Government's derogation for municipalities); (3) art. 10, first sentence, who bears the cost of placing, maintaining and renewing signs. Arts. 7 and 10 are general rules on all traffic signs, not part of the art. 3 § 3 renvoi to art. 4, and have their own actors; a combined record cannot be passed or corrected per rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10", "e11"],
+          "proposedCorrection": "Keep in this record only art. 3 § 3 of the LEZ decree with the art. 4 approval procedure it makes applicable on regional roads (e1-e7, e12, e9). Move art. 7 (sign placement by the road authority, including its second and third paragraphs and the derogation) and art. 10, first sentence (cost borne by the placing authority) into separate atomic records; no other active record states them (lk-b953ad9e and lk-82141ab7 hold only art. 8 and art. 10, second sentence).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the texts: art. 3 § 3 of the LEZ decree refers to the decree of 16 May 2008 and makes only its art. 4 'always applicable' on regional roads; arts. 7 and 10, first sentence, are general rules on all traffic signs with their own actors (road authority; placing authority) and consequences. Split into lk-f686d01b-8ead-433e-810c-5acfaa67ef99 (art. 3 § 3 with the art. 4 approval procedure), lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17 (who places traffic signs, art. 7 with art. 9) and lk-4bb778cd-b951-495e-ab16-20117c1fab7d (who bears their cost, art. 10, first sentence, with its second sentence as exception); the original is SPLIT and kept for history.",
+          "resolutionEvidence": [
+            "p-b393dce7e28eb2b98af31678",
+            "p-3125e58fabc409bc9d5139c9",
+            "p-c4b5c293552bad510c250e43",
+            "p-44f7e9e233a6a0c33e63aefc"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW lp-4f35666ff58c61df820f6852 f2] Art. 7 of the 2008 decree is quoted only in its first and fourth paragraphs. The omitted second and third paragraphs say that at a junction of roads with different road authorities the signs are placed by the highest authority managing one of the roads, and that signs on the roads of art. 6 are placed by the Flemish Region. 'Signs are placed by the road authority' is therefore incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "In the art. 7 successor, state the junction rule and the art. 6 roads rule from p-c4b5c293552bad510c250e43.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: art. 7 of the decree of 16 May 2008 (all four paragraphs) is now stated in its own record lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17: the road authority places signs; at a junction of roads of different road authorities the highest authority managing one or more of them; signs on the art. 6 roads (forests and nature areas) the Flemish Region; and the Government's derogation for the municipality, now quoted in full including the art. 6, first paragraph, roads. Art. 9 (level crossings, railway operator) is added there as an exception.",
+          "resolutionEvidence": ["p-c4b5c293552bad510c250e43"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-223bde785245491726227446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b393dce7e28eb2b98af31678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c226cbc231005e4f753bca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5736b664188779a284f8df12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3125e58fabc409bc9d5139c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39c0b730522ee33b08f67242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b5c293552bad510c250e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdcc323c1d8e63d83885564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028d9b04174da38322faa5a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f7e9e233a6a0c33e63aefc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c3ae8d803aed96d20c5818e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecddfd43c81650a198d7d23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6ec4fb0300b26c5ccc4b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5566286e9ed06aec86bcb6e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ec2adc337ffd1ad0a236fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73690381e41ae8e949c5f69c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a1c6741efd42183cf353ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899123ec4736f127739e6ec4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Highway Code (royal decree of 1 December 1975) art. 71.2 on signs F 117 and F 118: not archived for this check.",
+        "Art. 15 of the coordinated laws of 16 March 1968 on road traffic police, referred to in art. 9 of the decree of 16 May 2008: not read.",
+        "Amendments to the Codex copies of the decrees of 16 May 2008 and 27 November 2015 after their capture: not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-f686d01b-8ead-433e-810c-5acfaa67ef99, lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17, lk-4bb778cd-b951-495e-ab16-20117c1fab7d; the original keeps its text, gains a dated limitation line and lifecycle SPLIT; review stays null. Successors carry SPLIT_FROM lk-824b16a0-dd6f-40d7-86a0-9ea56788966c and review null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; worktree at main bbe91f609843 with 1 split original and 3 new successor records; no warning on a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10260 records, 4643 edges, 0 errors, 0 dependency cycles, 69 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-26ae6d41-a3e5-4090-99a3-0f6c0b3c5a64 and validate.history fr-ddfa4969-e2b0-486c-bec7-b216b125d9e4",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main d40f0f8dfa18 (no errors or warnings in validate.proposition; expectedDigests matched); validate.history: IMPROVEMENT chain c7a50ee4f37c -> de12a2394bbf required for the assigned record, 3 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-b7926102f274fe8097c17a43, fence 3036 (scope improvement:lp-4f35666ff58c61df820f6852). Findings handled: the four published blind Opus results named in the plan (two final reviews of lp-2729de261669b551e6889257, two initial reviews of lp-4f35666ff58c61df820f6852); no unpublished results this round. Reviewers agreed on the split except one final review (PASS with a MINOR on art. 7); the text supports the split because art. 3 § 3 of the LEZ decree makes only art. 4 of the decree of 16 May 2008 always applicable. All MAJOR and MINOR findings resolved. No record has a typed edge to lk-824b16a0-dd6f-40d7-86a0-9ea56788966c; lk-2fb046b9-1a83-4e02-8d54-e3c86deda756 lists it as a successor, and unassigned siblings lk-810739b7-e49f-420a-9bc5-a24cfed73d81, lk-cda69a76-110c-42b2-aea0-e9dda4edbbfa, lk-489bc03b-d974-4afb-b34e-cc17de8b0584 and lk-83e530f3-243f-48c3-9289-1e1422f3aa2f mention it in limitations only (not edited). Main moved to d40f0f8dfa18 during the work; none of its 34 changed files touches these records or their sources."
+}

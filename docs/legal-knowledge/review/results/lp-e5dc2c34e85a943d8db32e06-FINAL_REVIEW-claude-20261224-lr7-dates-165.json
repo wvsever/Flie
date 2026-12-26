@@ -1,0 +1,1862 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e5dc2c34e85a943d8db32e06",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-165"
+  },
+  "baseCommit": "19a05b1f428423299e33d5bd79244c34b723fb18",
+  "startedAt": "2026-12-25T00:37:39Z",
+  "completedAt": "2026-12-25T00:47:06Z",
+  "assigned": [
+    "lk-14e72688-266a-47f4-b127-7fffcce29fb2",
+    "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+    "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+    "lk-87a63aec-e56d-4586-98ed-46e63ab9e3a2",
+    "lk-87d865ed-0a45-47f6-a9d7-33fd0e817353",
+    "lk-915bfbdd-c2bf-4426-9433-6a039a8537da",
+    "lk-93840ebb-18f3-471a-9239-648fb316e55e",
+    "lk-9e807063-b79a-4e34-981a-9bfc50510ff7",
+    "lk-a4a19770-d05e-44f3-8790-c314dec5cebe",
+    "lk-caac5b82-d939-4477-ad5a-7b805e347ec7",
+    "lk-d43f8c06-7678-4795-9f5e-874566519ead",
+    "lk-dddbc857-1eda-4a2d-b6af-035c8a85a150"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-14e72688-266a-47f4-b127-7fffcce29fb2",
+      "inputSha256": "325829df7d9f5785ea10376753270633ee3bfe2956d6196a78318fc84b116c41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "1 January 2018 is only a consolidation date. The wording that comes from Regulation (EU) No 465/2012 started on 28 June 2012, which can be derived from art. 87 bis(1) of Regulation 883/2004 in the archive. The date given is not too early, but later than needed.",
+          "proposedCorrection": "Use 28 June 2012 with art. 87 bis(1) of Regulation 883/2004 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14da2dcabc8480d9c6486e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a66efc6ac14c225e90bf9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63741b394c1e1a7504945bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f39c81b0c700d7ea8208298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-369a29ecf9bc817f1de5c816",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d6852cc617fc31e09fdd1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd48f146e30ee87d600803c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03efcfb653f1483a0a809f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e79babf6a7260bc65ec7014f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee6bec69bc0253d4e5cd211f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fb49c2744268ccbae96b5ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881451f6aa8810f620fa97f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20014a498a4962589e7f25e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b9eb206359161fa68cb909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0058c39a454565d0ed93ac6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-968fa0415d14dd04dbba8acd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68e1067af267b77359006e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c90f872fc4fbe130f1544c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f47d9262e892844887f5fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cd099df22692136a0cb592a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf8e30b6a6f68ad424299697",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1de7dd49017a82ab24f308d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal text of the base regulation (only the archived consolidation was read)",
+        "Regulation (EU) No 465/2012 and Regulation (EC) No 988/2009 (not archived)"
+      ],
+      "notes": "Art. 15(1) read in the archived consolidations and in the new wording; duty and end date agree.",
+      "attestation": {
+        "propositionSha256": "325829df7d9f5785ea10376753270633ee3bfe2956d6196a78318fc84b116c41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The employer that posts workers must notify the competent institution.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+      "inputSha256": "5ff6617ecae1d2171f4b957d626ef4e7ad18fec45e63eeb440fd35b678b265ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09a5ac69824980da71a847e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19f75b0b9a7b0f32915d0ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd831696a1c73c66baea3c4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-317e39eb9ea6fd7012be9267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df07fb666ec144eed12e56c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17888de10873ab030c9676ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61292c06fad2226bc6f4697f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e098df50599688f92a6bead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d48b25fa138422896be386c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f661ed3f874831db8177a53d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b101acbb74670513a040b8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette originals (only the archived copies were read)",
+        "Decision on the extension of the paper-card transition into 2025"
+      ],
+      "notes": "Royal and ministerial decrees of 9 July 2024 and the RVA leaflets read; the end date and transition agree.",
+      "attestation": {
+        "propositionSha256": "5ff6617ecae1d2171f4b957d626ef4e7ad18fec45e63eeb440fd35b678b265ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule has ended and no longer applies to current work of a Belgian construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+      "inputSha256": "5a4ec3a26a9500cc67fa3d374684460f363094e5172e9208315929b005b38ef0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a11205bdfa64dbc42859f72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21128e7e785526e33b96000b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fbb45708a37779d4e2f3352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc6f20bdce0ba7469bbdaf17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddc45b91d0859e2734a95fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07f0e0b3e3757836f9cc3007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcad87965378cd70d1d1d41e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab474cfd3cc8fbfc187a0722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2278a1d7feb7f14b6f3e023d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d3e6c0d481ab798eb129a96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14ee0df5c90e16f0410052f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fafc9570489895d4a059535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66ddfb44c7d0cad29350e9a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22fe59e43e635d93bfd91e50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e63ae39aa7295325930e6aa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3ca05d5aa8a8962789d71f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Live RVA pages"],
+      "notes": "Leaflet T66 and the statutory context passages read; labelled as guidance.",
+      "attestation": {
+        "propositionSha256": "5a4ec3a26a9500cc67fa3d374684460f363094e5172e9208315929b005b38ef0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The leaflet addresses employers that use temporary unemployment, as construction companies do.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-87a63aec-e56d-4586-98ed-46e63ab9e3a2",
+      "inputSha256": "cc705cdf1cec7c892d7a5296e913f5a911d7705d2239c003408c84060762b1fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e80022cbe5140351ed85eed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d2b74a6f81793c8514ba77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14da2dcabc8480d9c6486e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b97a8d0a93e89297d428f9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e79babf6a7260bc65ec7014f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee6bec69bc0253d4e5cd211f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0b61fbb52c8888be5777f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ac6661fe02f41f701c7f4d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b99923963b30b8d530ff1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-582f62f6ce19353abb0938bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd48f146e30ee87d600803c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03efcfb653f1483a0a809f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e858080c59d2258d79be2c2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881451f6aa8810f620fa97f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20014a498a4962589e7f25e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f47d9262e892844887f5fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0058c39a454565d0ed93ac6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968fa0415d14dd04dbba8acd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c90f872fc4fbe130f1544c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal text of the base regulation (only the archived consolidation was read)",
+        "Regulation (EU) No 465/2012 and Regulation (EC) No 988/2009 (not archived)"
+      ],
+      "notes": "Art. 14(8) and (10) read; the 25% indication and the assessment period agree.",
+      "attestation": {
+        "propositionSha256": "cc705cdf1cec7c892d7a5296e913f5a911d7705d2239c003408c84060762b1fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to workers of a Belgian construction company active in two or more member states.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-87d865ed-0a45-47f6-a9d7-33fd0e817353",
+      "inputSha256": "59a230002927c1d70f6852f1ee6052927e99acb8672a61d6830ba90bacf6126c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13c26cfb7d8e0e8960474c7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60f0698ffd2944d0e88f6e44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03977fbbe2e325369a91e424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac15830d76dc2fd49eb069c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-798648cdda0877be132ed77a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7478eac879f9585eb29ffa0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c42a6d7b67f3a66b58ab11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6124462938c9af618f3c2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4003bfbf7dedbde7acb2087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b8f846dd7351a78b7854d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-034fb49fbb5afc681e00ff96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d0cc58f341e6b29708001f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9f2e843faa93704c5ff6cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27486a866acba65c82509887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53052d383bdd498d86d110a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-582f62f6ce19353abb0938bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55a6f46e3cbab5c871c0016f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f79dbe8d64d8b761e4481bfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4071660e424aba3682771012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e63b912f51ab4ff9d2c1799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022581b920ee3659c8d09a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f497cb4b40d1caa512c1b0ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal text of the base regulation (only the archived consolidation was read)",
+        "Regulation (EU) No 465/2012 and Regulation (EC) No 988/2009 (not archived)",
+        "Regulation (EC) No 987/2009 arts. 22-31"
+      ],
+      "notes": "Art. 19 old and new wording and the new arts. 87 ter and 91 read; dates agree.",
+      "attestation": {
+        "propositionSha256": "59a230002927c1d70f6852f1ee6052927e99acb8672a61d6830ba90bacf6126c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Workers posted by a Belgian construction company may rely on it during a stay abroad.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-915bfbdd-c2bf-4426-9433-6a039a8537da",
+      "inputSha256": "bb8f83b6a3b82dd10cdd4577287a01699514e4df1d2e2eb8d9f003194006d4e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9590f995ea69b53d327c22f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69966260bb26725fd303a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff869b55c86cbeb816e5eeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-582f62f6ce19353abb0938bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55a6f46e3cbab5c871c0016f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f79dbe8d64d8b761e4481bfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7478eac879f9585eb29ffa0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53052d383bdd498d86d110a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4071660e424aba3682771012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27486a866acba65c82509887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e63b912f51ab4ff9d2c1799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022581b920ee3659c8d09a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f497cb4b40d1caa512c1b0ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal text of the base regulation (only the archived consolidation was read)",
+        "Regulation (EU) No 465/2012 and Regulation (EC) No 988/2009 (not archived)"
+      ],
+      "notes": "Art. 87(8) read; the calculated end is disclosed as calculated.",
+      "attestation": {
+        "propositionSha256": "bb8f83b6a3b82dd10cdd4577287a01699514e4df1d2e2eb8d9f003194006d4e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule has ended and no longer applies to current work of a Belgian construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-93840ebb-18f3-471a-9239-648fb316e55e",
+      "inputSha256": "1dcbeea89e04c7e0f8fc321152190d4d9f6e310a26c675ac74950f2840c0efd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac6a5c83c6e711fb917beb0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbe8f50729c751c6e899bbb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ed820d177a7af60da274bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49882846ac00eaedca2f03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3019e6e016934a4af25ffb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f273a14f3dcaf03d81b62f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69425b5636551174b110db5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-071a909650e11a48bed6edf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc0ab1a17e0a83c65aa94582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f237b016298533304eb7da0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bbc12c9ece54411245580b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decision on the extension of the paper-card transition into 2025",
+        "Live RVA pages"
+      ],
+      "notes": "RVA leaflet E21 and Dimona decree art. 5 read; labelled as historical guidance.",
+      "attestation": {
+        "propositionSha256": "1dcbeea89e04c7e0f8fc321152190d4d9f6e310a26c675ac74950f2840c0efd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule has ended and no longer applies to current work of a Belgian construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9e807063-b79a-4e34-981a-9bfc50510ff7",
+      "inputSha256": "f1edf4d8e41a3e5ef0f2ad41b69171e638b46e7db7eb76783f16c16946fd964b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e80022cbe5140351ed85eed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d2b74a6f81793c8514ba77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14da2dcabc8480d9c6486e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-104fc250d549b287976c612f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0b61fbb52c8888be5777f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ac6661fe02f41f701c7f4d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-582f62f6ce19353abb0938bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd48f146e30ee87d600803c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03efcfb653f1483a0a809f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6f321eac2307a5e851701cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e858080c59d2258d79be2c2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881451f6aa8810f620fa97f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f47d9262e892844887f5fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0058c39a454565d0ed93ac6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968fa0415d14dd04dbba8acd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c90f872fc4fbe130f1544c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478800d86fa34979142d7b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fe1896c3c753b9515b4eb55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5555d1da5d80bd40aa46a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d0cc58f341e6b29708001f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9f2e843faa93704c5ff6cbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal text of the base regulation (only the archived consolidation was read)",
+        "Regulation (EU) No 465/2012 and Regulation (EC) No 988/2009 (not archived)",
+        "Decisions of the Administrative Commission"
+      ],
+      "notes": "Art. 14(1) old and new wording read; the three-month rule starts with the new wording as stated.",
+      "attestation": {
+        "propositionSha256": "f1edf4d8e41a3e5ef0f2ad41b69171e638b46e7db7eb76783f16c16946fd964b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to workers recruited to be posted by a Belgian construction company.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-0c983594-9785-4a56-a9bb-6df8d6bef4f3": "b8cd92a78be74d943ebb46c1fd9a148b29199f41a1622a8300024a532ca289d5"
+      }
+    },
+    {
+      "propositionId": "lk-a4a19770-d05e-44f3-8790-c314dec5cebe",
+      "inputSha256": "9330c18de440f43074c662a87763869e62c8b4fd05535863cdb132f2e81def1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "31 July 2019 is only a consolidation date. The archived consolidation lets one derive 28 June 2012 as the start of the wording from Regulation (EU) No 465/2012: art. 87 bis(1) (p-ff869b55c86cbeb816e5eeac) names that date for its transitional rule. The date given is not too early, but later than needed.",
+          "proposedCorrection": "Use 28 June 2012 with art. 87 bis(1) as evidence, as lk-68ae7e96 does.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06f6f4e7c6fcd6fcdf1585e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-982b17d48e7c0eaa396f3d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd1dc295ae6c1ddbd42b21de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a50cf297494e61178b0e8cff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03977fbbe2e325369a91e424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac15830d76dc2fd49eb069c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-798648cdda0877be132ed77a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86a7b71f869fdb76fc34b275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17ff80bf562dfcd8e73f753b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a947aef1f48fd79d4c8d9e56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34d0cc58f341e6b29708001f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-582f62f6ce19353abb0938bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55a6f46e3cbab5c871c0016f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e63b912f51ab4ff9d2c1799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022581b920ee3659c8d09a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f497cb4b40d1caa512c1b0ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c5c3c371febfc1f4adbe4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e46b3f486f30f6833307a1cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b17d642f62be8ff389e3733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9f2e843faa93704c5ff6cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27486a866acba65c82509887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53052d383bdd498d86d110a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e23a302db7edf9755ea9d8bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b9459fa2b0852f20809d1a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c90e60084faaaf1377796fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a55b713b1e9a227bea60fd52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal text of the base regulation (only the archived consolidation was read)",
+        "Regulation (EU) No 465/2012 and Regulation (EC) No 988/2009 (not archived)"
+      ],
+      "notes": "Paragraphs 2, 3 and 5 read in old and new wording; the content and end date agree.",
+      "attestation": {
+        "propositionSha256": "9330c18de440f43074c662a87763869e62c8b4fd05535863cdb132f2e81def1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns wholly unemployed former workers of a company who live in another member state.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-caac5b82-d939-4477-ad5a-7b805e347ec7",
+      "inputSha256": "30355d069b30dca91f00cb47589de7c4e4f05c61d7ae5f0bfab586fe2d799e67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Under art. 16(3) in the current wording the provisional determination does not become definitive after two months where the legislation was already definitively determined under art. 16(4). The record gives only the exception for an institution that objects.",
+          "proposedCorrection": "Add the art. 16(4) case to the two-month rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a66efc6ac14c225e90bf9d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63741b394c1e1a7504945bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cd099df22692136a0cb592a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd48f146e30ee87d600803c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03efcfb653f1483a0a809f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20014a498a4962589e7f25e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b9eb206359161fa68cb909a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e8f8652323fe2fd9c739fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-968fa0415d14dd04dbba8acd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68e1067af267b77359006e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82e1e0fe4d4fb27e23e18b7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c90f872fc4fbe130f1544c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f47d9262e892844887f5fe9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal text of the base regulation (only the archived consolidation was read)",
+        "Regulation (EU) No 465/2012 and Regulation (EC) No 988/2009 (not archived)"
+      ],
+      "notes": "Art. 16 read in old and new wording; steps, two-month period and change date agree.",
+      "attestation": {
+        "propositionSha256": "30355d069b30dca91f00cb47589de7c4e4f05c61d7ae5f0bfab586fe2d799e67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to workers active in two or more member states.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d43f8c06-7678-4795-9f5e-874566519ead",
+      "inputSha256": "1835d4f8bf283f94374b879e9e5a56b77a19ae224e972739173437a04e961af3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ceef6b7cb9300d6b2e45deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d41be6ad4707e4204c7a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd5f6669a7e7b28cd140811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8179167fad95146863480c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb0820a190bcc265e9200fe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa26442a76c3dac2a4166ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1dc295ae6c1ddbd42b21de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a50cf297494e61178b0e8cff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38b83a31bc8b4c15f8abef73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-582f62f6ce19353abb0938bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55a6f46e3cbab5c871c0016f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f79dbe8d64d8b761e4481bfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7478eac879f9585eb29ffa0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53052d383bdd498d86d110a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4071660e424aba3682771012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27486a866acba65c82509887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e63b912f51ab4ff9d2c1799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022581b920ee3659c8d09a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f497cb4b40d1caa512c1b0ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-981bc2a8beeda28a7a3adfda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0bf645590964f373032c640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0fbb15eae4c83b62c105642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7cbce73a66966ce3ff897c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9202dd6678d2fdebfcb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c5c3c371febfc1f4adbe4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46b3f486f30f6833307a1cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d0cc58f341e6b29708001f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9f2e843faa93704c5ff6cbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Journal text of the base regulation (only the archived consolidation was read)",
+        "Regulation (EU) No 465/2012 and Regulation (EC) No 988/2009 (not archived)"
+      ],
+      "notes": "Art. 6 read with scope and date provisions; the record agrees.",
+      "attestation": {
+        "propositionSha256": "1835d4f8bf283f94374b879e9e5a56b77a19ae224e972739173437a04e961af3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Aggregation of periods covers workers with a career in several member states, including construction workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-dddbc857-1eda-4a2d-b6af-035c8a85a150",
+      "inputSha256": "8f596a20e1a850a65abbe7d2654ed768270c0b121a271e76d04007464cea31d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-677b5347d45df1aa48182103",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8996b0c22714f4ce766b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3767af5c3abf2bdb193647fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Live RSZ pages"],
+      "notes": "RSZ portal pages and the royal decree of 16 September 2026 read; the record labels it as guidance.",
+      "attestation": {
+        "propositionSha256": "8f596a20e1a850a65abbe7d2654ed768270c0b121a271e76d04007464cea31d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sites with mandatory presence registration use the Checkinatwork service.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 19a05b1f428423299e33d5bd79244c34b723fb18",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 19a05b1f428423299e33d5bd79244c34b723fb18",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.2
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "fod-waso-employment-contracts-amounts-2026-01-01",
+      "sourceSha256": "5e787630726cd3660f8dc171e808dc144b310181a84fe64687c20ffc4f64fc3f"
+    },
+    {
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "sourceSha256": "d20a33ec7df8c64ff7e1e91b90cbc96fff6ece6f9aed82f9335ded53ac4abb22"
+    },
+    {
+      "sourceId": "regulation-2026-2359",
+      "sourceSha256": "c82deedf808d2b1e3257637da976de2d1facfb1be5743556bc027159698573a6"
+    },
+    {
+      "sourceId": "regulation-883-2004",
+      "sourceSha256": "3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb"
+    },
+    {
+      "sourceId": "regulation-987-2009",
+      "sourceSha256": "92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839"
+    },
+    {
+      "sourceId": "regulation-987-2009-consolidated-2018-01-01",
+      "sourceSha256": "ae94964ccf38917ccfe82e240b2ccca1eabc1154483666b25e18dfce67fbb361"
+    },
+    {
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35"
+    },
+    {
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c"
+    },
+    {
+      "sourceId": "rsz-client-report-about",
+      "sourceSha256": "b01c5b15a7fe48801a74852ac394209b7cc01cd4b0c1c9c2377f49ead4530a9a"
+    },
+    {
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf"
+    },
+    {
+      "sourceId": "rva-infoblad-e74-control-card-employer",
+      "sourceSha256": "f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e"
+    },
+    {
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c"
+    },
+    {
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0"
+    },
+    {
+      "sourceId": "temporary-unemployment-control-card-ministerial-decree-2024-07-09",
+      "sourceSha256": "afea31b5f76e7e6145ce9902bae48ab0e4e05e94ce133bc6083261a41c8e922e"
+    },
+    {
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ]
+}

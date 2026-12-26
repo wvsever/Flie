@@ -1,4 +1,9 @@
-import type { AsbestosAnswerFields, AsbestosOutcomeFields } from '../domain/asbestos-check';
+import type {
+  AsbestosAnswerFields,
+  AsbestosOutcomeFields,
+  AsbestosRemovalFields,
+  RemovalMethod,
+} from '../domain/asbestos-check';
 
 /** What the office knows about one work order (BC48, ADR 0096). */
 export interface AsbestosRecord extends AsbestosAnswerFields {
@@ -14,6 +19,22 @@ export interface AsbestosOutcome extends AsbestosOutcomeFields {
   readonly version: number;
   readonly updatedByName: string;
   readonly updatedAt: string;
+}
+
+/** The company's own removal work on one order (ADR 0198). */
+export interface AsbestosRemoval extends AsbestosRemovalFields {
+  readonly version: number;
+  readonly updatedByName: string;
+  readonly updatedAt: string;
+}
+
+/** Own removal work planned on a day, for the ready-to-start check. */
+export interface PlannedRemoval extends Omit<AsbestosRemovalFields, 'method' | 'noticeReference'> {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly method: RemovalMethod;
 }
 
 /** Who saves, when, and the version it becomes. */
@@ -35,4 +56,12 @@ export interface AsbestosCheckStore {
     fields: AsbestosOutcomeFields,
     stamp: Stamp,
   ): Promise<'saved' | 'stale'>;
+  getRemoval(workOrderId: string): Promise<AsbestosRemoval | null>;
+  saveRemoval(
+    workOrderId: string,
+    fields: AsbestosRemovalFields,
+    stamp: Stamp,
+  ): Promise<'saved' | 'stale'>;
+  /** Orders on sites in Belgium, not accepted. */
+  removalsOn(date: string): Promise<PlannedRemoval[]>;
 }

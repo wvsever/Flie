@@ -10,10 +10,20 @@ import { formatRate, parseRateBasisPoints } from '../shared/quotations';
  * The company's own tax codes, one list that the Quotations and the Invoices page both show
  * (ADR 0067 and ADR 0068, amendments of 23 December 2026). Flie ships no code, rate or statement.
  * A code's label and rate never change: another rate is another code, and the old one is archived.
+ * Its printed statement can, for lines added or confirmed from then on (ADR 0165).
  */
 @Component({
   selector: 'flie-tax-codes',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .tax-note {
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    textarea {
+      min-height: 4.5rem;
+    }
+  `,
   template: `
     <section class="card" [attr.aria-label]="i18n.t('taxCodes.title')">
       <h2>{{ i18n.t('taxCodes.title') }}</h2>
@@ -35,13 +45,24 @@ import { formatRate, parseRateBasisPoints } from '../shared/quotations';
             <div class="row-main">
               <span class="row-title">{{ code.label }} · {{ rate(code.rateBasisPoints) }}</span>
               @if (code.invoiceNote; as note) {
-                <span class="row-meta">{{ note }}</span>
+                <span class="row-meta tax-note">{{ note }}</span>
               }
               @if (!code.active) {
                 <span class="row-meta">{{ i18n.t('taxCodes.archived') }}</span>
               }
             </div>
             <div class="row-actions">
+              @if (code.active && editing()?.id !== code.id) {
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy()"
+                  [attr.aria-label]="i18n.t('taxCodes.editNoteOne', { name: code.label })"
+                  (click)="editing.set({ id: code.id, note: code.invoiceNote ?? '' })"
+                >
+                  {{ i18n.t('taxCodes.editNote') }}
+                </button>
+              }
               <button
                 type="button"
                 class="btn btn-secondary"
@@ -57,6 +78,37 @@ import { formatRate, parseRateBasisPoints } from '../shared/quotations';
               </button>
             </div>
           </li>
+          @if (editing(); as edited) {
+            @if (edited.id === code.id) {
+              <li>
+                <form class="form" (submit)="$event.preventDefault(); saveNote(code)">
+                  <div class="field">
+                    <label class="field-label" for="tax-note-edit">{{
+                      i18n.t('taxCodes.noteOf', { name: code.label })
+                    }}</label>
+                    <textarea
+                      id="tax-note-edit"
+                      maxlength="2000"
+                      aria-describedby="tax-note-edit-hint"
+                      [value]="edited.note"
+                      (input)="editing.set({ id: code.id, note: $any($event.target).value })"
+                    ></textarea>
+                    <span id="tax-note-edit-hint" class="muted small">{{
+                      i18n.t('taxCodes.noteHint')
+                    }}</span>
+                  </div>
+                  <div class="form-row">
+                    <button type="submit" class="btn btn-primary" [disabled]="busy()">
+                      {{ i18n.t('common.save') }}
+                    </button>
+                    <button type="button" class="btn btn-secondary" (click)="editing.set(null)">
+                      {{ i18n.t('common.cancel') }}
+                    </button>
+                  </div>
+                </form>
+              </li>
+            }
+          }
         } @empty {
           <li class="muted">{{ i18n.t('taxCodes.none') }}</li>
         }
@@ -91,13 +143,12 @@ import { formatRate, parseRateBasisPoints } from '../shared/quotations';
         </div>
         <div class="field">
           <label class="field-label" for="tax-note">{{ i18n.t('taxCodes.note') }}</label>
-          <input
+          <textarea
             id="tax-note"
-            maxlength="300"
-            autocomplete="off"
+            maxlength="2000"
             [value]="note()"
             (input)="note.set($any($event.target).value)"
-          />
+          ></textarea>
         </div>
         <button type="submit" class="btn btn-secondary" [disabled]="busy()">
           {{ i18n.t('taxCodes.add') }}
@@ -117,6 +168,8 @@ export class TaxCodes {
   protected readonly label = signal('');
   protected readonly typedRate = signal('');
   protected readonly note = signal('');
+  /** The code whose printed statement is being changed, with what is typed. */
+  protected readonly editing = signal<{ readonly id: string; readonly note: string } | null>(null);
 
   protected rate(basisPoints: number): string {
     return formatRate(basisPoints, this.i18n.locale());
@@ -140,6 +193,20 @@ export class TaxCodes {
       this.typedRate.set('');
       this.note.set('');
       return this.i18n.t('taxCodes.added', { name: label });
+    });
+  }
+
+  /** Changes a code's statement; lines that already carry the old one keep it. */
+  protected async saveNote(code: TaxCode): Promise<void> {
+    const edited = this.editing();
+    if (edited === null) return;
+    await this.run(async () => {
+      await this.api.send('PATCH', `/tax-codes/${code.id}`, {
+        version: code.version,
+        invoiceNote: edited.note.trim() || null,
+      });
+      this.editing.set(null);
+      return this.i18n.t('taxCodes.noteSaved', { name: code.label });
     });
   }
 

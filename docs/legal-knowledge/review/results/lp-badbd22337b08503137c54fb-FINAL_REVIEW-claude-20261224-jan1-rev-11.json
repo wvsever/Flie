@@ -1,0 +1,742 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-badbd22337b08503137c54fb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-rev-11"
+  },
+  "baseCommit": "a9410f52410b5a388896aa906f9e4de955411146",
+  "startedAt": "2026-12-24T16:27:27Z",
+  "completedAt": "2026-12-24T16:34:25Z",
+  "assigned": [
+    "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+    "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+    "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+    "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+    "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+      "inputSha256": "dca2d82df72c74275ea0d4fa688be4fe23d1fc7be7ae950afe06bfcd54f5f12a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 3 § 2, 4° (p-e8e9d8cd4901610bc8cb7e80) defines the owner as the full or bare owner and holds undivided co-owners jointly and indivisibly as owner. The record does not say this, so a company that only leases, or holds a usufruct, long lease or building right, cannot see from it whether it is the addressee.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor or conditions: owner means the full or bare owner; undivided co-owners are each regarded as owner, jointly and indivisibly (art. 3 § 2, 4°).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b4c9de2ad11bddeacdbc07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0851bd66c0dff5d80c0ca27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f83104748e77a4ed4e04758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a892fef09c3f2c13111e872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb2f0f50b5a16dd797118bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-361418573cb065256e33e949",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66293ad051be322e8d717cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97fd0e65a3da69b933708dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1a71df55357a89925d1e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d1d5fdab6c3f678c631456",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc9968e1f6c4cfd544b475b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3c11ea7212b8b8961bf9a76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa87a2e3a8a254c5de7f7920",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 13 November 2026 (14 December 2026): not opened; the date 24 December 2026 rests on the archived Codex Vlaanderen article headings",
+        "Inspection protocol for asbestos inventories (inspectieprotocol asbestinventarisatie): not archived, not read"
+      ],
+      "notes": "Compared § 3, second paragraph, before and after the change with art. 18, 4° of the amending decree: words removed, adapted inventory added and document duty added, all stated correctly. Arts. 15 and 16, the only deferred articles, concern arts. 33/6/1 and 33/7 and do not touch this rule. No transitional clause in arts. 1 to 28.",
+      "attestation": {
+        "propositionSha256": "dca2d82df72c74275ea0d4fa688be4fe23d1fc7be7ae950afe06bfcd54f5f12a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty is on the owner of the building; a construction company is concerned for buildings it owns itself.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+      "inputSha256": "a374f575d78548dbd84a03b829c01965b60bef66cf8af1acada61de5949de7fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Art. 1409 § 1ter, second paragraph, keeps meal vouchers outside the aggregation of art. 1411 and outside the exceptions of art. 1412. The record says that vouchers are not attachable at all, but its exceptions say without reservation that the limits fall away for maintenance debts, and the aggregation condition does not leave vouchers out.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that meal vouchers meeting art. 19bis are not aggregated under art. 1411 and stay exempt even in the cases of art. 1412.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e9", "e18"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "The record has no legalValidity field although it states amounts for two successive periods. The periods are correctly stated in timing and quantities, so the reader is not misled, but the validity is not available as structured data.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add legalValidity for the scale (open-ended), with a note that the 2026 amounts end and the 2027 amounts start on 1 January 2027.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e38"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0dff0abc44776f6f7b75c740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26e1b88d6bcb31a794dc8db1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2def108539642b26ad3b4e76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3645b60a4be4e93aa2f1beac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3feac6f7500d37d111cf7ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-428e50feede8e1189a5a54d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-475aca67bda4801a7cec0ac1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edc04c3564b786595d07ebd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdce872b04d149bcd8d86ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2fb5b5be282664ca75eeae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f2e0a27b7c1424efe1e5e1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71d6d8441780414e81ba8cf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-745798df6049aa96cd7e1ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a003f886069aa348ad198f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bb49e9a79604ba3229b7452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a382efc5f2bbe466a19fedac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91bc3fc6b273bd6d843e301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af160afe01ed83fa1bec00df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2d1848bb1cfd535734573e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ed3987868894e8634e2c68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc78ab7e40943ef9b729fcf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf088cdd027ef4c683a74bc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf77055152ef42e822494be7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd747a73894ef8ca9094cbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2edd4ec1cadc34ff80fff5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea95c8ff476fccebdfd841c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e12d2f86d0b78adbeaa24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa4067b01e59c94cc7e9b746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc12d8b5553c0fedae2f55b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 27 December 2004 (dependent child, art. 1): the Justel page returned a human-verification page, not read",
+        "Belgian Official Gazette text of the royal decree of 9 December 2026 on ejustice: returned a human-verification page; the archived copy was read instead",
+        "Belgian Official Gazette for possible adjustments during 2026 under art. 1409 § 2bis: not checked"
+      ],
+      "notes": "Recalculated the ten rounded amounts from the base amounts and the index figures (133.07 and 138.62 over 123.47); all agree, despite the misprints in art. 1 of the 2026 decree. The law of 8 February 2026 marked in art. 1409 concerns the rounding. The 2027 scales and child amounts also agree with the Securex notice for employers read on the web (secondary source). Read arts. 27 to 31 and 34 of the Wage Protection Act for the limitation that summarises them.",
+      "attestation": {
+        "propositionSha256": "a374f575d78548dbd84a03b829c01965b60bef66cf8af1acada61de5949de7fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The limits bind any employer that receives a notice of seizure or assignment of a worker's wages, including a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+      "inputSha256": "d6dc60a4b9567a3f0edcaaf6fa73916f13ea8cebea0645fb76f252f70069ef86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07b4c9de2ad11bddeacdbc07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e9070303fc51dc23066bb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fa87de79017ab7112f3c488",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6045dc1b167827d842be17bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d406448c37fdbd0eeeb4a49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b7b156478274fe29681b208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c588bbeb733f5ed14c2ab82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1a71df55357a89925d1e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c74de1186a4a3f7f44868a3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbbc3370aaec23fbbf68872b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbee5d0b470d7ad0c6786e94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7afe44f5186c33167ec0904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f19688f55ac9ae3be07f92a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 13 November 2026 (14 December 2026): not opened; the date 24 December 2026 rests on the archived Codex Vlaanderen article headings",
+        "VLAREMA measures implementing art. 12 § 4: not read"
+      ],
+      "notes": "Art. 12 § 4 is identical in both archived versions (version from 18 July 2022). In art. 3 § 1 only 5°/2 changed for asbestos; 5°/1 is unchanged. The other changes of art. 4 of the amending decree in § 1 (6° and 25°/3) do not concern this rule. Date and wording are right.",
+      "attestation": {
+        "propositionSha256": "d6dc60a4b9567a3f0edcaaf6fa73916f13ea8cebea0645fb76f252f70069ef86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any legal person that manages asbestos-containing materials is addressed, which includes construction companies that hold or handle such materials.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+      "inputSha256": "0c663984ec28fa413f1ffaf68a1c85568f503db48773491dd0dcb780c421ff9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "VLAREMA art. 5.4.10 (p-a1b6f514bf2fce0615750911) lets a person-certified expert practise actively only when employed by, or director-manager of, an expert holding a process certificate (art. 5.4.12). The record mentions only certification by a certification body, so a company engaging an expert would not see that the process certificate also matters.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the process-certificate condition of VLAREMA arts. 5.4.10 and 5.4.12 for external experts, or name it in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b4c9de2ad11bddeacdbc07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a3ccc8ad0e6ba86615ab573",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f83104748e77a4ed4e04758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a892fef09c3f2c13111e872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb2f0f50b5a16dd797118bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d94b236b59826fe11203a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66293ad051be322e8d717cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97fd0e65a3da69b933708dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e3db796a68e2c8976f5bc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1a71df55357a89925d1e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7c119fcfe0eeeffaebb09bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc5c88aaf9c2db1af3ad496d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d1d5fdab6c3f678c631456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d419326cb3cb5e91b8642758",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc9968e1f6c4cfd544b475b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd31e621cbd231d47a8e6bdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3c11ea7212b8b8961bf9a76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa87a2e3a8a254c5de7f7920",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 13 November 2026 (14 December 2026): not opened; the date 24 December 2026 rests on the archived Codex Vlaanderen article headings",
+        "Inspection protocol for asbestos inventories (inspectieprotocol asbestinventarisatie): not archived, not read",
+        "Certification regulation (certificatiereglement) under VLAREMA art. 5.4.11: not archived, not read"
+      ],
+      "notes": "Compared § 3, first and last paragraphs, art. 33/16 and the amending arts. 18, 3° and 7°, and 24. The record rightly keeps the VLAREMA route to the ordinary inventory and leaves the adapted one unsettled. VLAREMA art. 5.4.11 is archived in one version, from 8 April 2024, without end date.",
+      "attestation": {
+        "propositionSha256": "0c663984ec28fa413f1ffaf68a1c85568f503db48773491dd0dcb780c421ff9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The internal-adviser route applies to an employer for the part of its own or operated building where it employs workers, which can be a construction company; otherwise the rule tells it whom to engage.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b",
+      "inputSha256": "8120c4ddcf894ceeb3fda0529612527bd35a7d49b0f1aa5ffb8e13e3113836a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "Art. 3 § 2, 2° excludes public underground infrastructure for the transit, transport, transmission or distribution of substances, energy or information from the term construction with a risk building year. The quotation e3 stops before that exclusion and the condition states only the building year.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the exclusion of public underground infrastructure for transit, transport, transmission or distribution and extend e3 to cover it.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 3 § 2, 4° (p-e8e9d8cd4901610bc8cb7e80) defines the owner as the full or bare owner and holds undivided co-owners jointly and indivisibly as owner. The record does not say this, so a company that only leases, or holds a usufruct, long lease or building right, cannot see from it whether it is the addressee.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor or conditions: owner means the full or bare owner; undivided co-owners are each regarded as owner, jointly and indivisibly (art. 3 § 2, 4°).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b4c9de2ad11bddeacdbc07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0851bd66c0dff5d80c0ca27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f83104748e77a4ed4e04758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eb2f0f50b5a16dd797118bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-361418573cb065256e33e949",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66293ad051be322e8d717cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b7b156478274fe29681b208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97fd0e65a3da69b933708dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1a71df55357a89925d1e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7c119fcfe0eeeffaebb09bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc5c88aaf9c2db1af3ad496d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbbc3370aaec23fbbf68872b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d1d5fdab6c3f678c631456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc9968e1f6c4cfd544b475b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f19688f55ac9ae3be07f92a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa87a2e3a8a254c5de7f7920",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 13 November 2026 (14 December 2026): not opened; the date 24 December 2026 rests on the archived Codex Vlaanderen article headings",
+        "Possible government rules on the exercise of access under art. 33/10 § 3, fourth paragraph: not searched beyond the archived VLAREMA"
+      ],
+      "notes": "Compared the old and new art. 3 § 2, 9° and art. 33/10 § 3, fourth paragraph, with arts. 4, 9° and 18, 6° of the amending decree. The new test (roof, roof frame and/or ceiling, one support enough, 1.75 m high) and its date are stated correctly.",
+      "attestation": {
+        "propositionSha256": "8120c4ddcf894ceeb3fda0529612527bd35a7d49b0f1aa5ffb8e13e3113836a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty is on the owner of the building; a construction company is concerned for buildings it owns itself.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.4,
+      "detail": "run by the remote factory executor at a9410f52410b5a388896aa906f9e4de955411146"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run by the remote factory executor at a9410f52410b5a388896aa906f9e4de955411146"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "sourceSha256": "9fdd465282efc1790eb837278cf0a8508d6ba2a7ff62f3a605cfa8b418b1a39b"
+    },
+    {
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398"
+    },
+    {
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "sourceSha256": "7a434fcc4d3b783d0548d8f72646bc6c9de4c78d1bdad568dcef939bbba3a752"
+    },
+    {
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "sourceSha256": "c13c44004175a40ebbe6f5792a1519c42cf32747e41bb37ef6cf5423e4e0e456"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    },
+    {
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    },
+    {
+      "sourceId": "wage-seizure-amounts-royal-decree-2026-12-09",
+      "sourceSha256": "b0e537671bb055de98c4cf007182ebb08da295a1ffabffe5899d0fb228c55cf4"
+    }
+  ]
+}

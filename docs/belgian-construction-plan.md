@@ -116,7 +116,7 @@ BC64 to BC78 were added on 24 December 2026 from the [analysis of the open items
 
 ## Second reading of 24 December 2026: BC79 to BC93
 
-BC79 to BC93 were added on 24 December 2026 at the project owner's request, from a [second reading of the saved texts and propositions](legal-analysis-2026-12-24.md). The owner accepted all of them except BC85 the same day, with personal data only encrypted and deletable ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)). BC85 was accepted later that day as a printed sheet that stores none of the answers ([D-39426cf3-900b-452b-8e80-32a8ef39f264](decisions/d-39426cf3-900b-452b-8e80-32a8ef39f264.md#d-39426cf3-900b-452b-8e80-32a8ef39f264)). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
+BC79 to BC93 were added on 24 December 2026 at the project owner's request, from a [second reading of the saved texts and propositions](legal-analysis-2026-12-24.md). The owner accepted all of them except BC85 the same day, with personal data only encrypted and deletable ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)). BC85 was accepted later that day as a printed sheet that stores none of the answers ([D-39426cf3-900b-452b-8e80-32a8ef39f264](decisions/d-39426cf3-900b-452b-8e80-32a8ef39f264.md#d-39426cf3-900b-452b-8e80-32a8ef39f264)). What is built of each is on its own page; none of it was validated by a lawyer. Like every BC ticket, they advise and never block.
 
 | Ticket | Priority | Scope | Depends on |
 |---|---|---|---|

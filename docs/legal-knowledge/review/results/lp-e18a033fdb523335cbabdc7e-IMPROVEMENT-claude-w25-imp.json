@@ -1,0 +1,648 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e18a033fdb523335cbabdc7e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:16:56Z",
+  "completedAt": "2026-12-25T04:30:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+    },
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-enforcement-amendment-2025-12-12",
+      "sourceSha256": "5537621c31010708299b4f5cfd9116f2908b53b5da8838c0f1da9c711aba0947"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    }
+  ],
+  "assigned": [
+    "lk-081e43a9-24b2-4594-a56d-278b52ddb770",
+    "lk-0b160003-a110-4e16-8016-00000000d22d",
+    "lk-0b160003-a110-4e16-8016-00000000d2f2",
+    "lk-4dcaf8f3-00f4-4a9d-a577-6c301d05ef60",
+    "lk-519ad82b-347a-4eb1-9c5e-e2c31aa89fa0",
+    "lk-7999e7e1-9a5c-414c-a6d2-caf083e25c46",
+    "lk-7d214b18-f2c3-4f7f-9f35-1dab2381c4ef",
+    "lk-85ce3acf-8760-4d5f-b1f7-de4657d2e271"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-081e43a9-24b2-4594-a56d-278b52ddb770",
+      "inputSha256": "b6c9592c0b685d11763ebe7539074c4c0fc921aa0d5093840de2f587f1203853",
+      "outputSha256": "fb781dd9ace450dd4db90fcb38888522378f99cb5f68a4a4a5bed4df308a8568",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1-015-20261215-handoff f1] Article 3.5.7/1 point 4 supports the biennial training duty, and Article 3.5.7 connects it to continuing designation of type 1 and 2 archaeologists. Current consolidated text agrees, but authentic amending instrument and full commencement history remain unverified.",
+          "proposedCorrection": "Record continued designation scope and verify authentic instrument before unrestricted use.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted in part. Art. 3.5.7 (e3) is now condition 0: designation as recognised archaeologist type 1 and 2 remains valid as long as the recognition conditions and the art. 3.5.7/1 follow-up conditions are met. The authentic amending instrument that introduced art. 3.5.7/1 and its commencement history are not archived and stay unverified; a dated limitation says so.",
+          "resolutionEvidence": ["e3", "p-33d54494d48671aa1c47f521"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c6c9eebe11d3b8765e47091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33d54494d48671aa1c47f521",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: continued-designation link to art. 3.5.7 added.",
+      "unreadSources": [
+        "Authentic Official Gazette text of the amending decree that introduced Onroerenderfgoedbesluit art. 3.5.7/1 and its commencement: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d22d",
+      "inputSha256": "31b6ede4afc838241e0037269885a4c74231e2f1fdc553e234cd21b57d2dfe30",
+      "outputSha256": "bfbc95b30d7245cadd899c25caa9bdd15d2abd9a40679c8d43e8e4b349919de9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The record title suggests general appointment of heritage supervisors; art. 12.3.1 §3 second paragraph instead confers the specific status under Kaderdecreet art. 22 §1 first paragraph (authority to request a judicial visitatie). Basic appointment is under §1; §2 limits certain municipal supervisors' territory; separate judicial police and art. 87 designations exist.",
+          "proposedCorrection": "Narrow title/action to the ministerial designation for art. 22 status, with prior competent supervisor appointment and nomination; link or explicitly distinguish training, territorial and judicial authorization prerequisites. Do not equate special status with a general search power.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "BVR 12 December 2025, NUMAC 2026000561, https://refli.be/nl/lex/2026000561; check implementing decree of 26 April 2024 and applicable commencement for the sector",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 12.3.1, § 3, second paragraph (e1) confers only the Kaderdecreet art. 22, § 1, first paragraph status. Title and action now name that status and what it allows under Kaderdecreet art. 22, § 1 (e4: express, reasoned request to the police judge for a visitation), condition 0 adds the prior supervisor appointment and the art. 12.4.1 training requirement of art. 12.3.1, § 1 (e2, e3), condition 1 states that the visitation itself needs police-judge authorisation on the listed conditions (e5, e6), so the status is not a general search power. The § 2 territorial limit and the § 3 first and third paragraph designations (judicial police; art. 87) are distinguished in a limitation. The BVR of 12 December 2025 (NUMAC 2026000561) named as missing is archived (flemish-heritage-enforcement-amendment-2025-12-12); its art. 12.3.1 has the same text, and its Justel page gives entry into force 6 February 2026 (publisher metadata).",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "p-2f9e7f054e524368eb1c4907"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record does not say what the art. 22, §1 status means. Art. 22, §1 of the Kaderdecreet Vlaamse Handhaving lets a supervisor whom the Government designates ask the police judge to authorise a visitation (forced entry with police help), subject to listed conditions. The text also frames the rule as a status that supervisors obtain when designated, not as a duty of the minister.",
+          "proposedCorrection": "Add that the designation lets the heritage supervisor request a visitation under Kaderdecreet art. 22, §1, and phrase the action as a status obtained on designation by the minister.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The action now states what the art. 22, § 1 status means (request to the police judge for a visitation with police help and, if necessary, by force; e4) and is phrased as a status that supervisors obtain on ministerial designation, not as a duty of the minister.",
+          "resolutionEvidence": ["e1", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25754708c1ca94c44241bdb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67eb5edc2721608cb23815f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81342879e078b8137a15584a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6990ad8c09d6ebb73e2b4ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f9e7f054e524368eb1c4907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4293a9e3aeb07f72be7cf8c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: status rule and its effect (art. 22, § 1 visitation request) stated; prior appointment and visitation conditions added; other art. 12.3.1 designations distinguished.",
+      "unreadSources": [
+        "Belgian Official Gazette text of the BVR of 12 December 2025 beyond the archived Justel copy, and later amendments of Kaderdecreet art. 22 beyond the Codex consolidation: not read."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d2f2",
+      "inputSha256": "fa6663811681681f5f3610ec2bdb35feb88287547dd9f0d97a9fbdcc22908a45",
+      "outputSha256": "2334ab1a52578163597095eb8c32624d09564cd6253b76ff57c41313d810831f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Ratification threshold is strictly greater than EUR 500,000, measured by estimated financial equivalent of public damage left factually unrestored, not total settlement value. Article 12.6.1 §1 applies Kaderdecreet art. 62 §1 correspondingly to mayoral settlements; that provision requires ratification and enforceable authentic act, except settlements with a Flemish Government member acting as competent restoration authority.",
+          "proposedCorrection": "Encode the strict threshold and relevant metric, identify the agency head/delegate at exactly EUR 500,000, distinguish who concludes versus ratifies and ratification versus legal effect. Link/check the applicable art. 62 prerequisite and its exception; avoid asserting that ratification alone makes every settlement enforceable.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "BVR 12 December 2025, NUMAC 2026000561, https://refli.be/nl/lex/2026000561; check implementing decree of 26 April 2024 and applicable commencement for the sector",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Condition 0 encodes the strict threshold ('meer dan 500.000 EURO overstijgt') on the estimated financial equivalent of the public damage left factually unrestored, with the agency head or delegate ratifying at EUR 500,000 or less (e1). Condition 1 adds art. 12.6.1, § 1 (the mayor or substitute may also conclude settlements; Kaderdecreet art. 62, § 1 applies correspondingly; e2) and notes that § 2 names who ratifies, not who concludes. Condition 2 adds Kaderdecreet art. 62, § 1: legal effect only after ratification and recording in an enforceable act under the notary law, not applicable to settlements with a member of the Flemish Government (e3 to e6), so ratification alone is not stated to give legal effect. The BVR of 12 December 2025 named as missing is archived; its art. 12.6.1 has the same text.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "p-5be4ad53eae4f6cbfff2e8d2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] Ratification implements Kaderdecreet art. 62, §1, 1°: settlements with Flemish-authority restoration bodies take effect only after ratification and recording in an authentic deed, and §1 does not apply to a settlement concluded with a member of the Flemish Government. These links are not mentioned.",
+          "proposedCorrection": "Mention in a limitation that art. 12.6.1, §2 designates the ratifying body under Kaderdecreet art. 62, §1, which also requires an authentic deed and excludes settlements with a Government member.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The Kaderdecreet art. 62, § 1 link (ratification and authentic deed; exclusion of settlements with a Government member) is now condition 2 with quotations e3 to e6, and a limitation states that art. 12.6.1, § 2 does not itself cite art. 62, § 1, 1°.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cba319dad494228b7a3cbef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d98ebb007273675add6b76fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02aec9e7e2ea257c2fdd7422",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebb9373f791752ee191b1ecd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5be4ad53eae4f6cbfff2e8d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: threshold strictness and metric, mayor settlements and Kaderdecreet art. 62, § 1 legal-effect requirements added.",
+      "unreadSources": [
+        "Belgian Official Gazette text of the BVR of 12 December 2025 beyond the archived Justel copy: not read."
+      ]
+    },
+    {
+      "propositionId": "lk-4dcaf8f3-00f4-4a9d-a577-6c301d05ef60",
+      "inputSha256": "5f9157453e70419c2e03cf98608a4f68760ef9b95ad0298a1354a4aa5779dea9",
+      "outputSha256": "749d05c50e232fc27374365ddc9079c573f187cf36d86ee9ffa41c2a8270fea4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.6.1, para 1, covers only 'bepaalde handelingen': the third subparagraph says the Flemish Government determines the acts that need authorisation and the procedure. The record presents the duty as operative for 'specified acts' without saying who specifies them, and the archived Onroerenderfgoedbesluit (all article versions searched for 'werelderfgoed') contains no such list. Without that list it cannot be known which acts, if any, need the college's authorisation.",
+          "proposedCorrection": "State that the duty applies only to acts designated by the Flemish Government under art. 6.6.1, para 1, third subparagraph; record that no designation was found in the archived Onroerenderfgoedbesluit, so the set of acts concerned (and whether the duty is operative) is UNKNOWN; add the college's assessment against the outstanding universal value (para 1, second subparagraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted. Art. 6.6.1, § 1, third paragraph (e3) leaves the acts requiring authorisation to the Flemish Government. A search of the archived Onroerenderfgoedbesluit (flemish-heritage-government-decree-2014, all article versions, for 'werelderfgoed', 'toelatingsplichtige' and references to art. 6.6.1) found no designation of such acts for world heritage or buffer zones; the only list of toelatingsplichtige handelingen found concerns protection decisions. The title, action and condition 0 now limit the duty to the designated acts and state that the acts covered are UNKNOWN and that the duty cannot be applied to a concrete act until the designating measure is identified. Kept bounded: the absence in the archive is not proof that no designating measure exists. The college's check of the outstanding universal value (§ 1, second paragraph, e2) is added to the action.",
+          "resolutionEvidence": ["e2", "e3", "p-dc1d6867b9b90ea6cfc3be94"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Para 3 displaces the world-heritage authorisation: for property also protected as monument, landscape, archaeological site or townscape, only the authorisation, notification or advice duties that follow from the protection apply within the protected delimitation; for unprotected property in a fixed inventory, only the inventory authorisation duties (art. 4.1.1, third paragraph) apply within the inventoried delimitation. The record only says 'also examine the overlapping regimes in paragraphs 2 and 3' and does not state this rule, so it overstates when the college's authorisation is needed.",
+          "proposedCorrection": "Add the para 3 rules as exceptions with their own evidence quotes (passage p-534690cbc1db38baae4e9d1a), and state para 2 (where a forest or nature-conservation permit is also needed, that permit authority checks the outstanding universal value).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.6.1, § 3 (passage p-534690cbc1db38baae4e9d1a) is now quoted as e4 and e5 and encoded as exceptions 1 and 2: for acts also subject to protection-based duties of art. 6.4.4, §§ 1 to 3, only those duties apply within the delimitation of the protected property; for unprotected inventoried property with an art. 4.1.1, third paragraph, authorisation duty, only that duty applies within the delimitation. The vague 'also examine' text is removed. § 2 (permit authority checks the outstanding universal value where a Forest or Nature Conservation Decree permit is also needed) is recorded as context in a limitation, without inferring whether the college authorisation then lapses.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-534690cbc1db38baae4e9d1a",
+            "p-210c28dc13f3e14060729692"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f3] 'Werelderfgoed' and 'bufferzone' are defined in art. 2.1, 46°/1 (property on the UNESCO World Heritage List) and 20°/1 (zone fixed by the World Heritage Committee); the record does not use these definitions.",
+          "proposedCorrection": "Add the two definitions as conditions with quotes from art. 2.1.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The art. 2.1, 46°/1 (werelderfgoed) and 20°/1 (bufferzone) definitions are quoted as e6 and e7 and stated in condition 2.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6.6.1, §3 displaces the §1 college authorisation: where acts on world heritage or buffer-zone property are also subject to the art. 6.4.4 permission, notification or advice duties because of a protection, only the protection-based duties apply for the protected property. For non-protected property in an established inventory, only the art. 4.1.1 permission duties apply. The record only tells the reader to 'examine' §§2-3 and cites only §1, so it states the authorisation duty where the law excludes it.",
+          "proposedCorrection": "Add exceptions quoted from §3: for the delineated protected property only the protection-based duties of art. 6.4.4 apply, and for inventoried property only the art. 4.1.1 permission duties apply. Add §2 as context: where a Forest or Nature Decree permit is needed, that authority checks the outstanding universal value.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.6.1, § 3 (passage p-534690cbc1db38baae4e9d1a) is now quoted as e4 and e5 and encoded as exceptions 1 and 2: for acts also subject to protection-based duties of art. 6.4.4, §§ 1 to 3, only those duties apply within the delimitation of the protected property; for unprotected inventoried property with an art. 4.1.1, third paragraph, authorisation duty, only that duty applies within the delimitation. The vague 'also examine' text is removed. § 2 (permit authority checks the outstanding universal value where a Forest or Nature Conservation Decree permit is also needed) is recorded as context in a limitation, without inferring whether the college authorisation then lapses.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-534690cbc1db38baae4e9d1a",
+            "p-210c28dc13f3e14060729692"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] 'Bepaalde handelingen' are only the acts that the Flemish Government lists (§1, third paragraph: 'De Vlaamse Regering bepaalt de toelatingsplichtige handelingen'). The record calls them 'specified acts' and does not say that the duty depends on that implementing list. The archived Onroerenderfgoedbesluit (Codex, consolidated through December 2026) has no list of world-heritage acts that need authorisation, so it is UNKNOWN which acts, if any, are currently covered.",
+          "proposedCorrection": "State that the duty covers only the acts listed by the Flemish Government, quote the third paragraph, and add a limitation that no implementing list was found in the archived Onroerenderfgoedbesluit, so the covered acts are unknown and the rule is not operative until the list is identified.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Flemish Government implementing measure listing the acts that need authorisation under Onroerenderfgoeddecreet art. 6.6.1, §1 (not found in the archived Onroerenderfgoedbesluit)",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted. Art. 6.6.1, § 1, third paragraph (e3) leaves the acts requiring authorisation to the Flemish Government. A search of the archived Onroerenderfgoedbesluit (flemish-heritage-government-decree-2014, all article versions, for 'werelderfgoed', 'toelatingsplichtige' and references to art. 6.6.1) found no designation of such acts for world heritage or buffer zones; the only list of toelatingsplichtige handelingen found concerns protection decisions. The title, action and condition 0 now limit the duty to the designated acts and state that the acts covered are UNKNOWN and that the duty cannot be applied to a concrete act until the designating measure is identified. Kept bounded: the absence in the archive is not proof that no designating measure exists.",
+          "resolutionEvidence": ["e3", "p-dc1d6867b9b90ea6cfc3be94"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-p1-015-20261213-1823 f1] Art. 6.6.1 §3 gives exclusive effect, within the defined protected area, to overlapping Art. 6.4.4 protection requirements; for unprotected inventoried property with an Art. 4.1.1 third paragraph authorization requirement it gives precedence to that inventory authorization within the defined area. The generic instruction to examine overlapping regimes does not express these operative exceptions. §2 separately places outstanding universal value assessment on the permit authority for listed permit regimes.",
+          "proposedCorrection": "Encode §3's two precise territorial and conditional precedence rules. Distinguish §2 permit-authority assessment from §1 standalone authorization without assuming all forest/nature permit cases remove the standalone duty; verify the implementing measure.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.6.1, § 3 (passage p-534690cbc1db38baae4e9d1a) is now quoted as e4 and e5 and encoded as exceptions 1 and 2: for acts also subject to protection-based duties of art. 6.4.4, §§ 1 to 3, only those duties apply within the delimitation of the protected property; for unprotected inventoried property with an art. 4.1.1, third paragraph, authorisation duty, only that duty applies within the delimitation. The vague 'also examine' text is removed. § 2 (permit authority checks the outstanding universal value where a Forest or Nature Conservation Decree permit is also needed) is recorded as context in a limitation, without inferring whether the college authorisation then lapses.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-534690cbc1db38baae4e9d1a",
+            "p-210c28dc13f3e14060729692"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-015-20261213-1823 f2] The Flemish Government must specify authorization-required acts and procedure under §1. The archived and currently displayed general implementing decree did not establish the necessary list for this provision in the reviewed passages; absence in the archive is not proof no implementing instrument exists.",
+          "proposedCorrection": "Acquire and verify the binding implementing instrument and its effective date, scope and list, or explicitly mark operational applicability UNKNOWN and prevent an unconditional requirement inference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted. Art. 6.6.1, § 1, third paragraph (e3) leaves the acts requiring authorisation to the Flemish Government. A search of the archived Onroerenderfgoedbesluit (flemish-heritage-government-decree-2014, all article versions, for 'werelderfgoed', 'toelatingsplichtige' and references to art. 6.6.1) found no designation of such acts for world heritage or buffer zones; the only list of toelatingsplichtige handelingen found concerns protection decisions. The title, action and condition 0 now limit the duty to the designated acts and state that the acts covered are UNKNOWN and that the duty cannot be applied to a concrete act until the designating measure is identified. Kept bounded: the absence in the archive is not proof that no designating measure exists.",
+          "resolutionEvidence": ["e3", "p-dc1d6867b9b90ea6cfc3be94"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc1d6867b9b90ea6cfc3be94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-210c28dc13f3e14060729692",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-534690cbc1db38baae4e9d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c0c03d4edc3b3291524088a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77efab05f3a9ad6abad53142",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594963e020bc05018a7b2659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: scope limited to the acts the Flemish Government designates (designation not found, acts covered UNKNOWN); § 3 precedence rules, the college check and the art. 2.1 definitions added; § 2 recorded as context.",
+      "unreadSources": [
+        "Flemish Government implementing measure designating the acts that need authorisation under Onroerenderfgoeddecreet art. 6.6.1, § 1, third paragraph: not found in the archived Onroerenderfgoedbesluit; acts covered UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-519ad82b-347a-4eb1-9c5e-e2c31aa89fa0",
+      "inputSha256": "9c3ac254af072beaeee5def00a5a88b0736a386e426dde00b05ab9b5d1a7eb69",
+      "outputSha256": "16fffadc7182e3a58d34466ead6b245042cf4a4963ec6576a67a04877b8104e9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.4.15 sits in onderafdeling 7 of afdeling 4, chapter 5 (procedure where preliminary investigation with ground intervention is impossible or undesirable before the permit application). The text is impersonal; the investigation is carried out by the recognised archaeologist appointed by the initiator (art. 5.4.12, 5.4.14). 'Party carrying out' is vague.",
+          "proposedCorrection": "Name the recognised archaeologist appointed by the initiator as the party carrying out the investigation, and mention the onderafdeling 7 context.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The actor is now the recognised archaeologist appointed by the initiator, noting that art. 5.4.15 is impersonal and that arts. 5.4.12 and 5.4.14 (e2, e4) assign the note and the start notification to that archaeologist; title and condition 0 name onderafdeling 7.",
+          "resolutionEvidence": ["e2", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-015-20261213-1823 f1] Art. 5.4.15 governs the deferred subsection 7 investigation with a duly acknowledged archaeological note. Without structured scope, the action can be applied to the ordinary Art. 5.4.7 investigation, where the proposed method is in the authorization application.",
+          "proposedCorrection": "Add the deferred-route conditions supported by Arts. 5.4.5/12–15, distinguish the method from the ordinary route, and keep the acknowledgement conditions and code of good practice.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Conditions now restrict the record to the onderafdeling 7 route: intrusive investigation impossible or undesirable before the permit application, only non-intrusive investigation done, archaeology note reported by the appointed archaeologist (art. 5.4.12, e2) and acknowledged, the acknowledgement counting as authorisation (art. 5.4.13, fourth paragraph, e3). A limitation distinguishes the ordinary route, where the method is the one proposed in the authorisation application (art. 5.4.7, lk-0390e07c). The acknowledgement conditions and code of good practice stay in the action.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-fa4777b5085532e6885425d3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5851df158ca50db84d3e2603",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00934c8434ed57c31128115",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4abf168ae89e753d7fb1aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c18e5a136f8c1ae1f1cf73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78768a8689465dd99a200a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4777b5085532e6885425d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: onderafdeling 7 route conditions and appointed archaeologist added."
+    },
+    {
+      "propositionId": "lk-7999e7e1-9a5c-414c-a6d2-caf083e25c46",
+      "inputSha256": "d10b29f6b48d00a2f1cfd8e9a04a2cd88d3dc45cdc851ee7037a0d1f65cbf10b",
+      "outputSha256": "45cf32b4325c437e9d7768b1c01646e0c463882f42c2ee9cf0322a0d10295e68",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The subdivision sentence of art. 5.4.19 ('heeft de opgraving in voorkomend geval betrekking op de volledige zone ... en op het volledige projectgebied') widens the excavation area for subdivision files where applicable; it is not an exception granting an option ('may concern').",
+          "proposedCorrection": "Move it to conditions: for subdivision files, where applicable, the excavation covers the whole zone eligible for development and the whole project area.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.4.19, second paragraph, reads 'Bij verkavelingsdossiers heeft de opgraving in voorkomend geval betrekking op de volledige zone die voor ontwikkeling in aanmerking komt en op het volledige projectgebied' (e2): an extension of the excavation area where applicable, not an option or exception. It is now condition 1 ('covers, where applicable,'), and the exception is removed.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The text says that in subdivision dossiers the excavation 'heeft in voorkomend geval betrekking op' (where applicable covers) the whole developable zone and the whole project area. That is an extension of scope, not a discretionary 'may'.",
+          "proposedCorrection": "Replace 'may concern' with 'covers, where applicable,'.",
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.4.19, second paragraph, reads 'Bij verkavelingsdossiers heeft de opgraving in voorkomend geval betrekking op de volledige zone die voor ontwikkeling in aanmerking komt en op het volledige projectgebied' (e2): an extension of the excavation area where applicable, not an option or exception. It is now condition 1 ('covers, where applicable,'), and the exception is removed.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-015-20261213-1823 f1] Art. 5.4.19 is the deferred/subsection 7 excavation procedure; the note acknowledgment under Art. 5.4.17 authorizes excavation to the extent the permitted and noted works correspond. Art. 5.4.11 states an equivalent excavation extent in the ordinary archaeological-note route. Scope-free action duplicates the other rule and obscures which acknowledgement governs.",
+          "proposedCorrection": "State the deferred note context (including shifted ground intervention route where applicable), cross-link to the ordinary Art. 5.4.11 record or consolidate only with both authorities and explicit route distinctions. Preserve the conditional subdivision exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Title and condition 0 now state the onderafdeling 7 (deferred) route: the excavation described in a note acknowledged under art. 5.4.17, whose acknowledgement counts as authorisation to the extent the permitted works of art. 5.4.3 correspond to the noted works (e3). A limitation cross-links the ordinary-route record lk-7d214b18 (art. 5.4.11). The subdivision rule is preserved, as a condition: the binding text widens the excavation area where applicable rather than creating an exception (the two Opus reviewers' reading, which the text supports).",
+          "resolutionEvidence": ["e2", "e3", "p-900af9c7c772191bdd534479"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c935197ffa0a20ffb6494412",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-900af9c7c772191bdd534479",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a1ca555d85ec946c0a33ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f334df279dbd3f3f7469f33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-935a8ae7415825bc013c553e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: subdivision sentence moved to conditions; onderafdeling 7 route condition added."
+    },
+    {
+      "propositionId": "lk-7d214b18-f2c3-4f7f-9f35-1dab2381c4ef",
+      "inputSha256": "9b9986894cb0852896471ba4a80dd546ad7b8b9a6a2b40b803cce6c7b7d9a9a7",
+      "outputSha256": "e8b01d08c467a17c8a253e12ecfc2da8a414b0da3ab2f8fe2a0cd9324d7bbb55",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] As in art. 5.4.19, the subdivision sentence of art. 5.4.11 widens the excavation area for subdivision files where applicable; it is not an exception or an option ('may concern').",
+          "proposedCorrection": "Move it to conditions: for subdivision files, where applicable, the excavation covers the whole zone eligible for development and the whole project area.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.4.11, second sentence, reads 'Bij verkavelingsdossiers heeft de opgraving in voorkomend geval betrekking op de volledige zone die voor ontwikkeling in aanmerking komt en op het volledige projectgebied' (e2): an extension of the excavation area where applicable, not an option or exception. It is now condition 1 ('covers, where applicable,'), and the exception is removed.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The title does not show that art. 5.4.11 belongs to onderafdeling 6 (execution of an acknowledged archaeology note, art. 5.4.9), which distinguishes it from the identical art. 5.4.19 in the deferred procedure (lk-7999e7e1).",
+          "proposedCorrection": "Add the procedural context (excavation after an archaeology note acknowledged under art. 5.4.9; the acknowledgement counts as authorisation) to the title or a condition.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The title names onderafdeling 6 (ordinary route) and condition 0 states that the excavation is the one in an archaeology note acknowledged under art. 5.4.9, whose acknowledgement counts as authorisation to the extent the permitted works correspond (e3).",
+          "resolutionEvidence": ["e3", "p-7eabe0505115ef06a717755c"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.4.11 sits in onderafdeling 6 (duties of the appointed recognised archaeologist when carrying out an acknowledged archaeology note). Art. 5.4.19 (lk-7999e7e1) states the same rule for the deferred route. Neither the title nor the actor names the route or the appointed recognised archaeologist, and the subdivision sentence is again rendered as 'may'.",
+          "proposedCorrection": "Name the regular archaeology-note route and the appointed recognised archaeologist in the title and actor, and render the subdivision sentence as 'covers, where applicable,'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Title names the ordinary archaeology-note route (onderafdeling 6), the actor names the recognised archaeologist carrying out the excavation (art. 5.4.10, e4, has that archaeologist report its start), and the subdivision sentence is rendered as 'covers, where applicable,' in condition 1.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-015-20261213-1823 f1] Art. 5.4.11 belongs to the ordinary acknowledged archaeological-note execution route; Art. 5.4.19 governs the deferred route. Both textually match excavation extent and conditional subdivision exception, but their legal antecedents differ. Scope-free duplicate is ambiguous.",
+          "proposedCorrection": "Specify Arts. 5.4.9–11 ordinary route and the permitted-work correspondence condition of Art. 5.4.9; cross-link Art. 5.4.19 or consolidate with both sources and both route triggers. Keep the subdivision qualification.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Condition 0 states the ordinary route (arts. 5.4.8 to 5.4.11) and the art. 5.4.9, fourth paragraph, correspondence condition between the permitted works of arts. 5.4.1 and 5.4.2 and the noted works (e3); a limitation cross-links the deferred-route record lk-7999e7e1 (art. 5.4.19). The subdivision qualification is kept as condition 1.",
+          "resolutionEvidence": ["e2", "e3", "p-7eabe0505115ef06a717755c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-935a8ae7415825bc013c553e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eabe0505115ef06a717755c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-347826421f26f6b4c7328013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec706e0c4d6ad30dbc56401",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c935197ffa0a20ffb6494412",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: subdivision sentence moved to conditions; onderafdeling 6 route and appointed archaeologist added."
+    },
+    {
+      "propositionId": "lk-85ce3acf-8760-4d5f-b1f7-de4657d2e271",
+      "inputSha256": "e9c6f56e56104e485d02d67a6477a02d8437c724423a93bb916e1fd0d86fc26c",
+      "outputSha256": "76b0f08b52a5e48bd103cbbad5d7e829bf67dc443328a369cb5baebb70044678",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.4.3 is impersonal ('Het is verboden'): it binds anyone, not only persons carrying out acts affecting protected property. 'Beschermd goed' is defined in art. 2.1, 15° (protected archaeological site, monument, cultural-historical landscape or townscape). Breach of this passive-conservation principle is an offence under art. 11.2.2, first paragraph, 7°.",
+          "proposedCorrection": "State the actor as anyone, add the art. 2.1, 15° definition, and note in a limitation that breach is an offence under art. 11.2.2, first paragraph, 7° (penalty to be stated in a separate record).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The actor is now anyone ('Het is verboden'); the art. 2.1, 15° definition of 'beschermd goed' is quoted as e2 and stated as condition 0; a limitation records that breach of the passive conservation principle of arts. 5.1.1 and 6.4.3 is an offence under art. 11.2.2, first paragraph, 7°, with the penalty not encoded here.",
+          "resolutionEvidence": ["e1", "e2", "p-8fd25ec3267118b87469e61f"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1-015-20261213-1823 f1] The quoted Art. 6.4.3 passive conservation prohibition is correct. Its broad wording needs a bounded contextual link to the distinct conditional demolition authorization regime in Art. 6.4.7. Do not infer either that statutory authorized demolition is always forbidden or that an ordinary permit automatically derogates from the prohibition.",
+          "proposedCorrection": "Retain the general prohibition; distinguish and cite the special statutory demolition regime and its conditions without creating a blanket exception. Explain that ordinary authorizations do not by themselves remove the passive conservation duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Accepted in part. The general prohibition is kept, and a limitation distinguishes the separate demolition regime of art. 6.4.7 (lk-a8c97d0c) without creating an exception. The requested statement that ordinary authorisations do not by themselves remove the passive conservation duty is not in the passages read (art. 6.4.3 has no exception, and neither art. 6.4.4 nor art. 6.4.7 says whether an authorisation lifts it); the limitation therefore records the question as open and infers neither answer.",
+          "resolutionEvidence": ["e1", "p-22bf7b174dcee510fb97a0a9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c38b2194f8ce1e183fd7d163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-195bf4a666d85a9101e82877",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd25ec3267118b87469e61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bf7b174dcee510fb97a0a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: actor widened to anyone; protected-property definition, offence reference and art. 6.4.7 distinction added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10029 propositions, worktree at main a96b335ee128 with the eight corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10029 records, 4347 edges, 0 errors, 0 dependency cycles, 62 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-80e8d914-2a10-4505-9611-b307d58452a8 and validate.history fr-54871be1-0534-4986-9f3b-be5f6a7f1c2a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 8 records at main 4127be30033a, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-e18a033fdb523335cbabdc7e, fence 2672 (scope improvement:lp-f254bc8505a5e5b53627f21e), routed by improvement.plan fr-c52e7c90-5651-4124-86df-ad094d91eb68. Findings handled: published INITIAL_REVIEW results claude-w25-rev-a, claude-w25-rev-b, chatgpt-p1-015-20261213-1823, chatgpt-p1-015-20261215-handoff and chatgpt-p1-016-20261213-1923; every MAJOR and MINOR finding on the eight IMPROVE records resolved or bounded, none dismissed. No split, merge or supersession; no typed edge added. No typed edge in the corpus points to an edited record (lk-4f64fcb9-614f-4765-abc3-cad3037673c0 names lk-0b160003-...d2f2 in limitation text only). Twins not edited (outside the package): lk-72433e81-7dd9-4825-87a6-c415cafdab96 and lk-ea9a2ea4-df26-40a1-aeae-c165fdbc9dda quote other points of art. 3.5.7/1 and lack the same art. 3.5.7 continued-designation link. REMARKS follow-up: lk-058f6c83-9ce0-47a0-bb4a-b0eef5d99974 title says 'leased' where art. 11.1.1, second paragraph, 5° covers only long lease (erfpacht); its exceptions field is correct."
+}

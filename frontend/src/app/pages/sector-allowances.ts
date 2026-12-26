@@ -34,7 +34,7 @@ const FACTS: readonly FactGroup[] = [
     facts: [
       { text: 'allowances.meals.count', agreement: '199088', articles: '12' },
       { text: 'allowances.meals.employer', agreement: '199088, 200904', articles: '4-5; 3' },
-      { text: 'allowances.meals.already', agreement: '199088, 200904', articles: '6-7; 3' },
+      { text: 'allowances.meals.already', agreement: '199088, 200904', articles: '6-7, 10, 20; 3' },
       { text: 'allowances.meals.when', agreement: '199088', articles: '13' },
     ],
     note: 'allowances.meals.note',

@@ -22,6 +22,7 @@ test('a worker asks for time off, an administrator approves it, and the worker s
   const workerContext = await browser.newContext();
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await worker.waitForLoadState('networkidle');
   const timeOff = worker.getByRole('region', { name: 'Time off' });
   await timeOff.getByRole('button', { name: 'Ask for time off' }).click();
   await timeOff.getByLabel('Reason').selectOption({ label: 'Compensatory rest day' });
@@ -81,6 +82,7 @@ test('the time-off form fits a narrow phone: date and time boxes stay inside the
   const context = await browser.newContext({ viewport: { width: 320, height: 640 } });
   const page = await context.newPage();
   await signInAs(page, /Robin Worker/);
+  await page.waitForLoadState('networkidle');
   const timeOff = page.getByRole('region', { name: 'Time off' });
   await timeOff.getByRole('button', { name: 'Ask for time off' }).click();
   await timeOff.getByRole('radio', { name: 'Part of each day' }).check();
@@ -131,6 +133,7 @@ test('a holiday over a company day off names the day for the worker and the admi
   const workerContext = await browser.newContext();
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  await worker.waitForLoadState('networkidle');
   const timeOff = worker.getByRole('region', { name: 'Time off' });
   await timeOff.getByRole('button', { name: 'Ask for time off' }).click();
   await timeOff.getByLabel('Reason').selectOption({ label: 'Holiday' });
@@ -160,7 +163,9 @@ test('a holiday over a company day off names the day for the worker and the admi
   if (year !== String(new Date().getFullYear()))
     await admin.getByRole('button', { name: `${year} →` }).click();
   await admin
-    .getByRole('button', { name: new RegExp(`^Remove ${name.replace(/[()]/g, '\\$&')}`) })
+    .getByRole('button', {
+      name: new RegExp(`^Remove ${name.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')}`),
+    })
     .click();
   await expect(admin.getByRole('status')).toContainText(`${name} removed.`);
   await adminContext.close();

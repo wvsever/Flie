@@ -32,6 +32,7 @@ const LINES = [
   ['companyNumber', 40],
   ['reference', 60],
   ['findings', 500],
+  ['parts', 500],
 ] as const;
 
 /** One act at an appliance (BC57, ADR 0116). What is not known may stay empty. */
@@ -64,21 +65,23 @@ const LINES = [
             (input)="set('doneOn', $any($event.target).value)"
           />
         </div>
-        <div class="field grow">
-          <label class="field-label" for="visit-worker">{{
-            i18n.t('maintenance.visit.worker')
-          }}</label>
-          <select id="visit-worker" (change)="set('workerId', $any($event.target).value)">
-            <option value="" [selected]="draft().workerId === ''">
-              {{ i18n.t('maintenance.unknown') }}
-            </option>
-            @for (worker of active(); track worker.id) {
-              <option [value]="worker.id" [selected]="worker.id === draft().workerId">
-                {{ worker.displayName }}
+        @if (workers() !== null) {
+          <div class="field grow">
+            <label class="field-label" for="visit-worker">{{
+              i18n.t('maintenance.visit.worker')
+            }}</label>
+            <select id="visit-worker" (change)="set('workerId', $any($event.target).value)">
+              <option value="" [selected]="draft().workerId === ''">
+                {{ i18n.t('maintenance.unknown') }}
               </option>
-            }
-          </select>
-        </div>
+              @for (worker of active(); track worker.id) {
+                <option [value]="worker.id" [selected]="worker.id === draft().workerId">
+                  {{ worker.displayName }}
+                </option>
+              }
+            </select>
+          </div>
+        }
       </div>
       @if (moved()) {
         <div class="form-row">
@@ -172,8 +175,15 @@ const LINES = [
 })
 export class VisitForm {
   protected readonly i18n = inject(I18n);
-  readonly appliance = input.required<Appliance>();
-  readonly workers = input.required<readonly Worker[]>();
+  readonly appliance = input.required<
+    Pick<Appliance, 'kind' | 'refrigerant'> & {
+      readonly visits: readonly Pick<ApplianceVisit, 'companyNumber'>[];
+    }
+  >();
+  /** Null on the technician's own phone: the visit is then theirs. */
+  readonly workers = input.required<readonly Worker[] | null>();
+  /** The technician's own number as typed last, on their own phone. */
+  readonly workerNumber = input('');
   readonly today = input.required<string>();
   readonly busy = input(false);
   readonly saved = output<VisitFields>();
@@ -183,7 +193,9 @@ export class VisitForm {
   protected readonly origins = GAS_ORIGINS;
   protected readonly lines = LINES;
   protected readonly wrong = signal(false);
-  protected readonly active = computed(() => this.workers().filter((worker) => worker.active));
+  protected readonly active = computed(() =>
+    (this.workers() ?? []).filter((worker) => worker.active),
+  );
   private readonly boiler = computed(() => this.appliance().kind === 'boiler');
   protected readonly kinds = computed(() => (this.boiler() ? BOILER_VISITS : COOLING_VISITS));
   /** Starts again when another visit was recorded, with the numbers of the last one. */
@@ -193,7 +205,7 @@ export class VisitForm {
       kind: this.kinds()[0] ?? 'full-service',
       doneOn: this.today(),
       workerId: '',
-      workerNumber: '',
+      workerNumber: this.workerNumber(),
       // The company's own number is the same each time; a technician's is not guessed.
       companyNumber: visits.find((visit) => visit.companyNumber !== null)?.companyNumber ?? '',
       reference: '',
@@ -203,6 +215,7 @@ export class VisitForm {
       gasOrigin: '',
       gasSource: '',
       findings: '',
+      parts: '',
     };
   });
   protected readonly filled = computed(() =>
@@ -256,6 +269,7 @@ export class VisitForm {
       gasOrigin: GAS_ORIGINS.find((origin) => this.filled() && origin === draft.gasOrigin) ?? null,
       gasSource: text(draft.gasSource, this.sourced()),
       findings: text(draft.findings),
+      parts: text(draft.parts),
     });
   }
 }

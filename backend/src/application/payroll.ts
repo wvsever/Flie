@@ -15,7 +15,7 @@ import {
   type PayrollPolicy,
 } from '../domain/payroll';
 import { hasPermission } from '../domain/roles';
-import { addDays, isWeekStart } from '../domain/timesheets';
+import { addDays, isWeekStart, type NightWork } from '../domain/timesheets';
 import type { WageCategory } from '../domain/wage-categories';
 import type { WeatherListActivity } from '../domain/company-choices';
 import type { CompanyChoicesStore } from './company-choices';
@@ -148,6 +148,11 @@ export interface PayrollWorker {
   readonly approvedAt: string | null;
   readonly dailyMs: readonly number[] | null;
   readonly totalMs: number | null;
+  /**
+   * The approved week's night work (BC5); null while not approved, and for a week approved before
+   * Flie kept it, where it is not known.
+   */
+  readonly night: NightWork | null;
   readonly absences: readonly PayrollAbsenceDay[];
   /** Engagements overlapping the week, ended ones included, oldest first. */
   readonly engagements: readonly PayrollEngagement[];
@@ -193,6 +198,7 @@ export interface PayrollWeek {
 interface Snapshot {
   readonly dailyMs?: number[];
   readonly totalMs?: number;
+  readonly night?: NightWork;
   readonly workerName?: string;
 }
 
@@ -296,6 +302,7 @@ export async function payrollWeek(
       approvedAt: record.approvedAt,
       dailyMs: [0, 1, 2, 3, 4, 5, 6].map((day) => snapshot.dailyMs?.[day] ?? 0),
       totalMs: snapshot.totalMs ?? 0,
+      night: snapshot.night ?? null,
       absences: absent(record.workerId),
       engagements: engaged(record.workerId),
       pc124BlueCollar: pc124.has(record.workerId),
@@ -314,6 +321,7 @@ export async function payrollWeek(
       approvedAt: null,
       dailyMs: null,
       totalMs: null,
+      night: null,
       absences,
       engagements: engaged(row.workerId),
       pc124BlueCollar: pc124.has(row.workerId),
@@ -331,6 +339,7 @@ export async function payrollWeek(
       approvedAt: null,
       dailyMs: null,
       totalMs: null,
+      night: null,
       absences: absent(day.workerId),
       engagements: engaged(day.workerId),
       pc124BlueCollar: pc124.has(day.workerId),

@@ -83,6 +83,15 @@ describe('QuotationPage (B1)', () => {
   };
 
   afterEach(() => {
+    // The renovation loan (BC83) is read again whenever the shown version changes; off here.
+    for (const request of http.match(`/api/v1/quotations/${QUOTATION}/renovation-loan`))
+      request.flush({ enabled: false, recorded: false });
+    // Extra work for the customer to approve (ADR 0163): not marked here.
+    for (const request of http.match(`/api/v1/quotations/${QUOTATION}/extra`))
+      request.flush({ extra: null, customers: [], answers: [], measure: null, ordered: [] });
+    // The last day the price holds, on the copy of a sent version (ADR 0172).
+    for (const request of http.match((one) => one.url.endsWith('/follow-up')))
+      request.flush({ validUntil: null, askAgainOn: null, lostReason: null, version: 0 });
     http.verify();
     fixture.destroy();
   });
@@ -132,6 +141,7 @@ describe('QuotationPage (B1)', () => {
           unitCostCents: 3000,
           taxCodeId: CODE,
           prevention: false,
+          premium: null,
         },
       ],
     });
@@ -151,6 +161,64 @@ describe('QuotationPage (B1)', () => {
     expect(save?.disabled).toBe(false);
   });
 
+  it('keeps product facts for a renovation premium on a line, and refuses a half-typed number', async () => {
+    const line = {
+      id: '99999999-9999-4999-8999-999999999999',
+      revisionId: DRAFT,
+      position: 1,
+      sourceLineId: null,
+      kind: 'material',
+      description: 'Roof insulation',
+      quantityThousandths: 80_000,
+      unit: 'square-metre',
+      unitPriceCents: 6000,
+      unitCostCents: null,
+      taxCodeId: CODE,
+      prevention: false,
+      premium: { kind: 'roof-insulation', values: { brand: 'Example', rd: '4.5' } },
+    };
+    await open([revision({ lines: [line] })]);
+    const save = async () => {
+      root().querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit'));
+      await settle(fixture);
+    };
+    // Costs and dates belong to the invoice, not to a quotation.
+    expect(root().querySelector('#line-premium-0-materialCost')).toBeNull();
+    type('line-premium-0-rd', '5,');
+    await save();
+    http.expectNone(`/api/v1/quotation-revisions/${DRAFT}`);
+    expect(root().querySelector('[data-quoted-premium] [role=alert]')?.textContent).toContain(
+      'Type a number',
+    );
+    // No advice beside a number that cannot be read.
+    const gaps = () =>
+      Array.from(root().querySelectorAll('[data-premium-gap]'), (gap) => gap.textContent);
+    expect(gaps()).toEqual([]);
+    type('line-premium-0-rd', '4,4');
+    await settle(fixture);
+    expect(gaps()).toHaveLength(2);
+    expect(gaps()[0]).toContain('Still open for the premium sheet: ');
+    // The quantity in square metres is the area, and costs are not a quotation's.
+    expect(gaps()[0]).not.toMatch(/area|cost/i);
+    expect(gaps()[1]).toContain('is below 4.5, the lowest value');
+    type('line-premium-0-rd', '5,25');
+    await save();
+    const request = http.expectOne(`/api/v1/quotation-revisions/${DRAFT}`);
+    expect(request.request.body).toMatchObject({
+      lines: [{ premium: { kind: 'roof-insulation', values: { brand: 'Example', rd: '5.25' } } }],
+    });
+    request.flush(revision({ version: 2 }));
+    await settle(fixture);
+    http.expectOne(`/api/v1/quotations/${QUOTATION}`).flush({
+      quotation: { id: QUOTATION, projectId: PROJECT },
+      budgetRevisionId: null,
+      revisions: [revision({ version: 2, lines: [line] })],
+    });
+    http.expectOne('/api/v1/tax-codes').flush({ taxCodes: [code] });
+    http.expectOne('/api/v1/projects').flush({ projects: [] });
+    await settle(fixture);
+  });
+
   it('keeps the actions off after a save until the new version number is read', async () => {
     const line = {
       id: '99999999-9999-4999-8999-999999999999',
@@ -164,6 +232,7 @@ describe('QuotationPage (B1)', () => {
       unitPriceCents: 10000,
       unitCostCents: 7000,
       taxCodeId: CODE,
+      premium: null,
     };
     await open([revision({ lines: [line] })]);
     const review = (): HTMLButtonElement | undefined =>
@@ -262,6 +331,7 @@ describe('QuotationPage (B1)', () => {
     taxRateBasisPoints: 2100,
     netCents,
     prevention,
+    premium: null,
   });
   const plan = { requested: true, reference: 'VGP-3', parts: null, approach: null };
   const gaps = (): string => root().querySelector('[data-plan-gaps]')?.textContent ?? '';
@@ -380,6 +450,88 @@ describe('QuotationPage (B1)', () => {
     expect(papers).toContain('Edge protection first.');
     expect(papers).not.toContain('77.77');
     expect(gaps()).toBe('');
+  });
+
+  it('starts extra work for a marked measure of an accepted version (BC59)', async () => {
+    const accepted = revision({
+      state: 'accepted',
+      version: 4,
+      safetyPlan: plan,
+      lines: [planLine(1, 10001, false), planLine(2, 20002, true)],
+    });
+    await open([accepted]);
+    await sites(null);
+    const page = { extra: null, customers: [], answers: [], measure: null };
+    const ordered = {
+      lineId: planLine(2, 0, true).id,
+      quotationId: 'extra-1',
+      title: 'Extra: Line 2 (synthetic)',
+      state: 'accepted',
+      netCents: 40004,
+    };
+    for (const request of http.match(`/api/v1/quotations/${QUOTATION}/extra`))
+      request.flush({ ...page, ordered: [ordered] });
+    await settle(fixture);
+    const card = root().querySelector('[data-measures]');
+    expect(card?.textContent).not.toContain('Line 1 (synthetic)');
+    expect(card?.querySelector('[data-measure-extra]')?.textContent).toContain('€400.04');
+    expect(card?.querySelector('[data-measure-extra] a')?.getAttribute('href')).toBe(
+      '/quotations/extra-1',
+    );
+
+    const submit = async (): Promise<void> => {
+      card?.querySelector('form')?.dispatchEvent(new Event('submit'));
+      await settle(fixture);
+    };
+    await submit();
+    expect(card?.textContent).toContain('Type how much was ordered.');
+    type('field-measure-0', '2,5');
+    await settle(fixture);
+    await submit();
+    const created = http.expectOne({ method: 'POST', url: '/api/v1/quotations' });
+    const { id, revisionId } = created.request.body as { id: string; revisionId: string };
+    expect(created.request.body).toMatchObject({
+      projectId: PROJECT,
+      title: 'Extra: Line 2 (synthetic)',
+    });
+    created.flush({});
+    await settle(fixture);
+    http.expectOne(`/api/v1/quotations/${id}/extra`).flush({ ...page, ordered: [] });
+    await settle(fixture);
+    const marked = http.expectOne({ method: 'PUT', url: `/api/v1/quotations/${id}/extra` });
+    expect(marked.request.body).toEqual({
+      customerId: null,
+      measureLineId: planLine(2, 0, true).id,
+      version: 0,
+    });
+    marked.flush({ extra: {} });
+    await settle(fixture);
+    http.expectOne(`/api/v1/quotations/${id}`).flush({ revisions: [revision({ id: revisionId })] });
+    await settle(fixture);
+    const lines = http.expectOne(`/api/v1/quotation-revisions/${revisionId}`);
+    expect(lines.request.body).toMatchObject({
+      version: 1,
+      lines: [{ quantityThousandths: 2500, unitPriceCents: 20002, taxCodeId: CODE }],
+    });
+    // A failure keeps the same draft for the next try.
+    lines.flush({}, { status: 500, statusText: 'x' });
+    await settle(fixture);
+    await submit();
+    const again = http.expectOne({ method: 'POST', url: '/api/v1/quotations' });
+    expect(again.request.body).toMatchObject({ id, revisionId });
+    again.flush({}, { status: 500, statusText: 'x' });
+    await settle(fixture);
+  });
+
+  it('loads the other quotation when a link opens it on the same page', async () => {
+    await open([revision()]);
+    fixture.componentRef.setInput('id', 'other');
+    await settle(fixture);
+    http.expectOne('/api/v1/quotations/other').flush({}, { status: 404, statusText: 'x' });
+    http.expectOne('/api/v1/tax-codes').flush({ taxCodes: [code] });
+    http.expectOne('/api/v1/projects').flush({ projects: [] });
+    await settle(fixture);
+    expect(root().textContent).not.toContain('Bathroom (synthetic)');
   });
 
   it('says which paper is missing on a sent version, and shows nothing without the mark (BC59)', async () => {

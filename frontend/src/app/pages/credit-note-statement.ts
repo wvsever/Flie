@@ -1,8 +1,8 @@
 /**
  * The statement a credit note carries when it gives VAT back (BC10, ADR 0068): royal decree no. 4,
- * art. 4, § 1, 3°. The French words are the decree's, as saved in
- * `vat-royal-decrees-fisconet-collection-2026-02`. The Dutch text of the decree is not saved: its
- * words are those UNIZO and several accountants print, read on 24 December 2026.
+ * art. 4, § 1, 3°. Both are the decree's own words: the French as saved in
+ * `vat-royal-decrees-fisconet-collection-2026-02`, the Dutch as a review read them on FisconetPlus
+ * on 24 December 2026 (document 78a784be-1c34-497c-90e0-330c2ae62768, not saved here yet).
  */
 import type { InvoiceDetail } from '../api/models';
 import type { Language } from '../i18n/messages';

@@ -1,0 +1,955 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f772ffef28803fbfd3046904",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-146"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:14:02Z",
+  "completedAt": "2026-12-24T22:27:30Z",
+  "assigned": [
+    "lk-065515d3-a445-424e-adf6-a3a6a91d0a0c",
+    "lk-1ffca29b-f2e2-49b8-9377-13d7d40aad4c",
+    "lk-209aa1f8-6c41-4eeb-b995-3de354e8ee61",
+    "lk-20aaa784-4c56-4d8b-8a29-425ab9c43198",
+    "lk-22af8fb3-1739-4903-9b84-17875f08f863",
+    "lk-2e6be696-826e-4a39-b1de-7fe8ab1d27b5",
+    "lk-3aeb6ebf-2704-42e4-b0fa-a62cb2f41610",
+    "lk-3d88b035-606b-49cb-a6c0-e8ce36e46faf",
+    "lk-40338159-1222-471d-9b9e-492136f5ed9d",
+    "lk-51026e9c-1c88-4d33-8da9-085087ca8ca5",
+    "lk-6eed03b7-fed4-44a1-85bf-b0af78b81da1",
+    "lk-81aea9df-539a-4573-9f86-473fe6a61a75",
+    "lk-9600de5e-bdc0-44ce-a46b-2adea9302523",
+    "lk-96c7aa97-fd92-41a0-bea2-b958ab4000ec",
+    "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+    "lk-a11c191f-04ec-4264-8b54-510a1a27b711",
+    "lk-a15692b4-0a89-48be-9f12-bcc8bc70cae2",
+    "lk-b55abbf5-d8cc-4914-a7ad-f2e25290ebe7",
+    "lk-b9c03729-c7fd-4e6a-9b28-fa1ebf0b0845",
+    "lk-d45b5442-49a9-48e7-b926-bc287eb457eb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-065515d3-a445-424e-adf6-a3a6a91d0a0c",
+      "inputSha256": "5225a9611813a78a12da389ce4eec6d1fb5b5c07d5aea78192c68fb1ddfa8fc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The start date is not affected. The record says it could not be settled whether 'EPB adviser' or 'EPB expert' is in force. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1, settles it for the replacement made by art. 10 § 1, 1°: it enters into force only on a date the government fixes, so the 'EPB adviser' wording stays until then. The Justel footnote that gives 1 April 2024 for that replacement conflicts with art. 79.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the open question by a reference to art. 79 § 1 of the ordinance of 7 March 2024 once it is archived.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "Ordinance of 7 March 2024, art. 79"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2018-05-24) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "5225a9611813a78a12da389ce4eec6d1fb5b5c07d5aea78192c68fb1ddfa8fc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2018-05-24, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1ffca29b-f2e2-49b8-9377-13d7d40aad4c",
+      "inputSha256": "8c077baf01f5d672197d60727c721de4d5c54e81fc1025e955b29cad8c017dc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The start date is not affected. The record says it could not be settled whether 'EPB adviser' or 'EPB expert' is in force. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1, settles it for the replacement made by art. 10 § 1, 1°: it enters into force only on a date the government fixes, so the 'EPB adviser' wording stays until then. The Justel footnote that gives 1 April 2024 for that replacement conflicts with art. 79.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the open question by a reference to art. 79 § 1 of the ordinance of 7 March 2024 once it is archived.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "Ordinance of 7 March 2024, art. 79"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2015-01-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "8c077baf01f5d672197d60727c721de4d5c54e81fc1025e955b29cad8c017dc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2015-01-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-209aa1f8-6c41-4eeb-b995-3de354e8ee61",
+      "inputSha256": "a4d510da386ff83dd998959dd539d18abc7b08a85ada6d0c52aa2d429d10f3cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aa20eea70a592a6059ac9fba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d29ee0bf7de0bbc1e997d09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 7 December 2017 on low-emission zones (only its Justel footnotes were seen)",
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "a4d510da386ff83dd998959dd539d18abc7b08a85ada6d0c52aa2d429d10f3cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-20aaa784-4c56-4d8b-8a29-425ab9c43198",
+      "inputSha256": "e1b646f81e25e45f8440a3d7f6f8c14aa1e3caac6c8330b80a3d101b4de2adbf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0280702f5aae16dae6e8638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4aeea2df51ca56fb27ee22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-904f02300d0dac2ec4af7a4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "e1b646f81e25e45f8440a3d7f6f8c14aa1e3caac6c8330b80a3d101b4de2adbf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-22af8fb3-1739-4903-9b84-17875f08f863",
+      "inputSha256": "aa1b1ec97aab6a0e7a1ae74f6b7edbcf8d917fcde587895498a9dab20c3c6bda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6694aaf38cb603bbefd8627e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65639372adb3b1e8505b3fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-449bb07de393b23eb828903f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc113754bdb05b02f928567a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b89a3b5bd347b5ef765b9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d92a0a1c98e9fac889b245c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "aa1b1ec97aab6a0e7a1ae74f6b7edbcf8d917fcde587895498a9dab20c3c6bda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2e6be696-826e-4a39-b1de-7fe8ab1d27b5",
+      "inputSha256": "ad724851fa820f9298ac1ba05bd0250c1b5e12897cad2eb0f0d8636043840d2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The start date is not affected. The record says it could not be settled whether 'EPB adviser' or 'EPB expert' is in force. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1, settles it for the replacement made by art. 10 § 1, 1°: it enters into force only on a date the government fixes, so the 'EPB adviser' wording stays until then. The Justel footnote that gives 1 April 2024 for that replacement conflicts with art. 79.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the open question by a reference to art. 79 § 1 of the ordinance of 7 March 2024 once it is archived.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "Ordinance of 7 March 2024, art. 79"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8370bc61bc79b883f4bbefa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2015-01-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "ad724851fa820f9298ac1ba05bd0250c1b5e12897cad2eb0f0d8636043840d2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2015-01-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3aeb6ebf-2704-42e4-b0fa-a62cb2f41610",
+      "inputSha256": "ae82559b678ecfc4c4f69a75e9c12b1096976fe65001675945aa822a4f7ac50f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8370bc61bc79b883f4bbefa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2015-01-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "ae82559b678ecfc4c4f69a75e9c12b1096976fe65001675945aa822a4f7ac50f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2015-01-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3d88b035-606b-49cb-a6c0-e8ce36e46faf",
+      "inputSha256": "17f5a3bcb89c2b3d1238d96064059b14182f32e173cd79630d38ae989bab2568",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The start date is right, but a transitional rule is missing. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 2: until the provisions on the EPB expert enter into force on a date the government fixes, the EPB adviser performs the tasks of the EPB expert under art. 2.2.12. The record names only the EPB expert.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the EPB adviser performs this task until the EPB expert provisions enter into force (art. 79 § 2 of the ordinance of 7 March 2024).",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Ordinance of 7 March 2024, art. 79 § 2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a4204438725e90e66907948",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "17f5a3bcb89c2b3d1238d96064059b14182f32e173cd79630d38ae989bab2568",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-40338159-1222-471d-9b9e-492136f5ed9d",
+      "inputSha256": "6a9df2e0ac7c7125ad7a95541449151cced1b7532de1b117763b7bd33fdcb64c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "6a9df2e0ac7c7125ad7a95541449151cced1b7532de1b117763b7bd33fdcb64c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-51026e9c-1c88-4d33-8da9-085087ca8ca5",
+      "inputSha256": "8e0a8112d9f0e7947e5510a021c686876a8e2c8f30b1f94b163a1878424f859b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The start date is not affected. The record says it could not be settled whether 'EPB adviser' or 'EPB expert' is in force. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1, settles it for the replacement made by art. 10 § 1, 1°: it enters into force only on a date the government fixes, so the 'EPB adviser' wording stays until then. The Justel footnote that gives 1 April 2024 for that replacement conflicts with art. 79.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the open question by a reference to art. 79 § 1 of the ordinance of 7 March 2024 once it is archived.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "Ordinance of 7 March 2024, art. 79"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "8e0a8112d9f0e7947e5510a021c686876a8e2c8f30b1f94b163a1878424f859b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6eed03b7-fed4-44a1-85bf-b0af78b81da1",
+      "inputSha256": "2a0f8066d1ec4a0bc36cadf18e4c0c7ebb48676e54bffac1c9c3cbff80b3f0fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The start date is right, but a transitional rule is missing. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 2: until the provisions on the EPB expert enter into force on a date the government fixes, the EPB adviser performs the tasks of the EPB expert under art. 2.2.11 § 3. The record names only the EPB expert.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the EPB adviser performs this task until the EPB expert provisions enter into force (art. 79 § 2 of the ordinance of 7 March 2024).",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Ordinance of 7 March 2024, art. 79 § 2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "2a0f8066d1ec4a0bc36cadf18e4c0c7ebb48676e54bffac1c9c3cbff80b3f0fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-81aea9df-539a-4573-9f86-473fe6a61a75",
+      "inputSha256": "267b35117621ce8573b2edf9fb035f3ff3684b69e6ee5222590b8e64558d62bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aa20eea70a592a6059ac9fba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec80f3dd519626048657ef42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d29ee0bf7de0bbc1e997d09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 7 December 2017 on low-emission zones (only its Justel footnotes were seen)",
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2018-01-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "267b35117621ce8573b2edf9fb035f3ff3684b69e6ee5222590b8e64558d62bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2018-01-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9600de5e-bdc0-44ce-a46b-2adea9302523",
+      "inputSha256": "d1bcf9602d4c46938c8b8755dde9336feb0d7b20362c9f6f8e71a25ddc0ab76f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-422b648b7437bca5b4dde184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-807c36568b4babb88056e597",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c134078e3ab195d4a2bb406",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa20eea70a592a6059ac9fba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 7 December 2017 on low-emission zones (only its Justel footnotes were seen)",
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "d1bcf9602d4c46938c8b8755dde9336feb0d7b20362c9f6f8e71a25ddc0ab76f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-96c7aa97-fd92-41a0-bea2-b958ab4000ec",
+      "inputSha256": "9f2afc3f585eda314c27b48dff72fa6a825b9563ad9d2be8a2f796c14786ca3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f49d2ab5f12ff3e1dbc031d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a9a8b0d5369ea352cf3ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c2964c037eaab92d456ab7f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 23 July 2018 amending the Brussels energy code (only its Justel footnotes were seen)",
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2018-11-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "9f2afc3f585eda314c27b48dff72fa6a825b9563ad9d2be8a2f796c14786ca3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2018-11-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+      "inputSha256": "b41d212b60a09b6c78cfc76f33802eab8ec183682510eea56bc33dc57d1d7ada",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "1 April 2024 is not the start of the approval of 'EPB experts'. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1: the government fixes the entry into force of, among others, art. 9 §§ 12 and 13, art. 10 § 1, 1° and 2° (the replacement of 'EPB adviser' and 'certifier' by 'EPB expert') and art. 55, 1°. Only 'EPB controller' (art. 10 § 1, 3°) changed on 1 April 2024. The archived current text of art. 2.1.1, 15° and 16°, still defines the EPB adviser and the certifier. A Brussels Environment document on the reform puts the start of the EPB expert approval at 2027 at the earliest, as a forecast that depends on a ministerial decree. The Justel footnote in e12 conflicts with art. 79. The record sends a company to an approval that did not exist on that date; the approvals in force are those of the EPB adviser and the certifier.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Describe the approvals in force (EPB adviser of art. 2.1.1, 15°, certifier of 16°, EPB controller of 18°, auditor, technician) and keep 2024-04-01 only for the 'EPB controller' wording. State that the 'EPB expert' wording has no start date yet under art. 79 § 1 of the ordinance of 7 March 2024, and archive that article. Record the conflict with the Justel footnote.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e2", "e3", "e12"],
+          "missingSource": "Ordinance of 7 March 2024, art. 79 (numac 2024002045); any later decree that fixes the entry into force of art. 10 § 1, 1° and 2°"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0280702f5aae16dae6e8638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4aeea2df51ca56fb27ee22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-904f02300d0dac2ec4af7a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f49d2ab5f12ff3e1dbc031d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a9a8b0d5369ea352cf3ece",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date does not agree with the enacting text; see the finding.",
+      "attestation": {
+        "propositionSha256": "b41d212b60a09b6c78cfc76f33802eab8ec183682510eea56bc33dc57d1d7ada",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Not confirmed: the stated start is wrong for all or part of the rule (see the finding).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a11c191f-04ec-4264-8b54-510a1a27b711",
+      "inputSha256": "d0180764a6bd9fb41b16e5d68c61d9d321ea69c5618042e98b4eb375f201d524",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-461567b205d633be042b99a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d0cf4dedf8512d0ccad99de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2021-09-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "d0180764a6bd9fb41b16e5d68c61d9d321ea69c5618042e98b4eb375f201d524",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2021-09-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a15692b4-0a89-48be-9f12-bcc8bc70cae2",
+      "inputSha256": "5e4b958dac2e5b20c415602de2c76968079b3fbafbdcdab28e710fac976dfebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2015-01-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "5e4b958dac2e5b20c415602de2c76968079b3fbafbdcdab28e710fac976dfebe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2015-01-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b55abbf5-d8cc-4914-a7ad-f2e25290ebe7",
+      "inputSha256": "974b0ae69fccfb30813f0db2a2cfdc726399bdb3890b78fbf76e44031fd3a8f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The start date is not affected. The record says it could not be settled whether 'EPB adviser' or 'EPB expert' is in force. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1, settles it for the replacement made by art. 10 § 1, 1°: it enters into force only on a date the government fixes, so the 'EPB adviser' wording stays until then. The Justel footnote that gives 1 April 2024 for that replacement conflicts with art. 79.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the open question by a reference to art. 79 § 1 of the ordinance of 7 March 2024 once it is archived.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "Ordinance of 7 March 2024, art. 79"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3eeee1ed92ccf89523e8a19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa5fc6e4a25dd0246870a0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8370bc61bc79b883f4bbefa9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "974b0ae69fccfb30813f0db2a2cfdc726399bdb3890b78fbf76e44031fd3a8f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b9c03729-c7fd-4e6a-9b28-fa1ebf0b0845",
+      "inputSha256": "6a415db6d521e64362cd4fc0350c688cdba8b11e305c40c48c35bb128ef007e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The start date is not affected. The record says it could not be settled whether 'EPB adviser' or 'EPB expert' is in force. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1, settles it for the replacement made by art. 10 § 1, 1°: it enters into force only on a date the government fixes, so the 'EPB adviser' wording stays until then. The Justel footnote that gives 1 April 2024 for that replacement conflicts with art. 79.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the open question by a reference to art. 79 § 1 of the ordinance of 7 March 2024 once it is archived.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "Ordinance of 7 March 2024, art. 79"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2024-04-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. Checked outside the archive: Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be (art. 79 and the amending articles concerned). These copies are not archived sources of the factory. The date agrees with the archived text and footnotes and with the enacting text; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "6a415db6d521e64362cd4fc0350c688cdba8b11e305c40c48c35bb128ef007e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2024-04-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d45b5442-49a9-48e7-b926-bc287eb457eb",
+      "inputSha256": "51b2899fde9c741bfe96e27abdb7f6a713bad708819f0f225911279f8594da10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c2964c037eaab92d456ab7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8932016a17c90f3c42477ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-008d2d314f2a415b4a60c865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Changes to the Brussels energy code after 28 March 2025 (Justel was not visited)"
+      ],
+      "notes": "Date review of applicationFrom (2015-01-01) and of the record as a whole. Quotations compared by script (letters and digits) with the archived text: all match. The date agrees with the archived text and footnotes; no earlier or later start was found.",
+      "attestation": {
+        "propositionSha256": "51b2899fde9c741bfe96e27abdb7f6a713bad708819f0f225911279f8594da10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Code of Air, Climate and Energy Management: the quoted provision covers the stated actor and act in the Brussels-Capital Region, from 2015-01-01, on the archived text. Changes after the archived consolidation of 28 March 2025 were not checked.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.6,
+      "detail": "run by the remote factory executor at 53460f639680da9e84d6d81d45dc589f2e31ae83"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.4,
+      "detail": "run by the remote factory executor at 53460f639680da9e84d6d81d45dc589f2e31ae83"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    }
+  ]
+}

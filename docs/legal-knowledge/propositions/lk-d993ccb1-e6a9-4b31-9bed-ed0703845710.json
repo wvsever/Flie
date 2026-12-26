@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d993ccb1-e6a9-4b31-9bed-ed0703845710",
   "kind": "financial",
   "title": "RSZ instructions 2026/4 (not law): first-recruitment reduction amounts: 1st worker flat-rate G21 of EUR 2,000 per quarter without time limit (also for running rights from 1 July 2026); 2nd to 5th worker G1 of EUR 1,000 for at most 12 quarters within 20 for rights opened from 1 July 2026; older rights keep G14/G15/G16 schemes",
@@ -325,6 +325,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "ten belope van 36,45 EUR per kwartaal waarvoor de werkgever effectief de doelgroepvermindering waarin voorzien bij artikel 16, § 1, 1° heeft genoten."
+    },
+    {
+      "id": "e33",
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "sourceSha256": "30cd7fb39ed2475f135a100acd0b200f4af9f633d360f62db2ebd8f42dd68b49",
+      "passageId": "p-200fefb1ebc12c6d3d9d39a0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kunnen maar genoten worden indien de betrokken werkgever in het betrokken kwartaal gelijktijdig minstens n werknemers tewerkstelt en de bijkomende tewerkstelling minstens één maand na de datum van indiensttreding aanhoudt."
+    },
+    {
+      "id": "e34",
+      "sourceId": "contribution-reductions-royal-decree-2003-05-16",
+      "sourceSha256": "30cd7fb39ed2475f135a100acd0b200f4af9f633d360f62db2ebd8f42dd68b49",
+      "passageId": "p-d730f26018bd398a596fa90a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(10)<KB 2026-06-30/01, art. 2, 092; Inwerkingtreding : 01-07-2026>"
     }
   ],
   "actor": {
@@ -337,8 +357,8 @@
   },
   "conditions": [
     {
-      "text": "The reduction for an nth worker applies only in a quarter during which at least n workers were employed at the same time.",
-      "evidenceIds": ["e6"]
+      "text": "The reduction for an nth worker applies only in a quarter during which at least n workers were employed at the same time. By law the additional employment must also last at least one month after the date of hire, otherwise the reduction for the 2nd to 5th worker cannot be enjoyed (royal decree of 16 May 2003, art. 16, § 7; see lk-4e4343ec-da0a-43b9-8482-2ca93f9730ba).",
+      "evidenceIds": ["e6", "e33"]
     },
     {
       "text": "An employer affiliated with a social secretariat receives EUR 36.45 towards affiliation costs for each quarter in which it claims the 1st-worker reduction (not prorated; calculated by RSZ outside the DmfA).",
@@ -376,5 +396,18 @@
     "LR5 improvement 2026-12-11: timing corrected: G20 (EUR 3,100) was the 1st-worker cap from 1 January 2024 to 30 June 2026 for rights with start date from 1 January 2016, not a forfait for rights opened from 2024 ('Vanaf 2024' is the period). Authority: the archived Programme Act 2026 chapter only adds 'G21 is gelijk aan 2000 euro' to art. 336 § 1 (art. 103), replaces 'drie' by 'vijf' in art. 342, first paragraph (art. 104), changes the French text of arts. 343 and 353ter (arts. 105-106), leaves the transitional rules for rights begun before 1 July 2026 to a royal decree (art. 107, e27) and sets entry into force on 1 July 2026 (art. 108). For workers hired from 1 July 2026 the legal basis is archived: art. 336, § 1, of the Programme Act (I) of 24 December 2002 sets the amounts G1, G14, G15, G16, G20 and G21 (programme-act-i-2002-12-24, p-bc16d7332da5307539568bb2, p-1bad26eb9ac218f81124bb3d), and art. 16, § 1, of the royal decree of 16 May 2003, as replaced by the royal decree of 30 June 2026, grants G21 for the 1st worker during the whole employment and G1 for the 2nd to 5th worker for at most 12 quarters within 20 (contribution-reductions-royal-decree-2003-05-16, p-200fefb1ebc12c6d3d9d39a0); art. 16bis of that decree sets the EUR 36.45. The application of G21 to running 1st-worker rights and the schemes for rights opened before 1 July 2026 are taken from RSZ guidance only: the archived consolidation prints art. 16 only in its present wording, and the transitional royal decree and the Act of 16 October 2023 were not found in the archive.",
     "Research proposition based on the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-07-01",
+      "evidenceIds": ["e16", "e29", "e30", "e34"],
+      "note": "Start of the amounts G21 (Programme Act of 30 May 2026, arts. 103 and 108) and of the 12 quarters G1 for the 2nd to 5th worker (art. 16, § 1 of the royal decree of 16 May 2003, Justel marker 10). The older schemes in the exceptions belong to rights opened before this date. The RSZ page is guidance and gives no start date for its explanations as such."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

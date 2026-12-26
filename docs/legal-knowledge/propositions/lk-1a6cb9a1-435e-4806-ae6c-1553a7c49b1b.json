@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1a6cb9a1-435e-4806-ae6c-1553a7c49b1b",
   "kind": "deadline",
-  "title": "Monolandfill aftercare minimum duration",
+  "title": "VLAREM II art. 5.2.5.6.3 § 1 (monolandfill for dredging spoil, section 5.2.5, version from 1 March 2009): the aftercare period lasts at least 30 years from the date of the supervisory authority's report establishing final completion; the permit authority may extend it; the environmental permit may derogate from section 5.2.5 if Directive 1999/31/EC is complied with",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,15 +15,55 @@
       "versionStart": "2009-03-01",
       "versionEnd": "",
       "quote": "§ 1. De periode van nazorg voor de monostortplaats bedraagt ten minste 30 jaar. De periode van nazorg vangt aan op datum van het proces-verbaal van de toezichthoudende overheid houdende vaststelling van de definitieve afwerking van de monostortplaats. De vergunningverlenende overheid kan de periode van nazorg verlengen op verzoek van de toezichthoudende overheid of van de Openbare Vlaamse Afvalstoffenmaatschappij en op basis van de evolutie van de grondwaterkwaliteit, het gedrag van de stortplaats, zettingen, de vorming van percolaat of stortgassen, of andere gebeurtenissen die een nadelige invloed op het milieu hebben."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-8e03b3f10bf498a4c9662676",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De exploitant blijft, nadat de stortplaats definitief is gesloten, verantwoordelijk voor onderhoud, toezicht en controle in de nazorgfase zolang de vergunningverlenende overheid zulks nodig acht, rekening houdend met de tijd gedurende welke de stortplaats gevaar kan opleveren."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-a141c62ce520c22f5603ea60",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "In de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit kan worden afgeweken van de door deze afdeling vastgestelde milieuvoorwaarden op voorwaarde dat wordt voldaan aan de bepalingen van de Europese richtlijn 1999/31/EG van 26 april 1999 betreffende het storten van afvalstoffen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-a0b74376fdcf3c78108c966e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afdeling 5.2.5. Monostortplaatsen voor baggerspecie afkomstig uit de oppervlaktewateren behorende tot het openbaar hydrografisch net"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-a141c62ce520c22f5603ea60",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "ART. 5.2.5.1.1. (vanaf 2017-02-23)"
     }
   ],
   "actor": {
-    "text": "Party responsible for monolandfill aftercare",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a monolandfill for dredging spoil from surface waters of the public hydrographic network (VLAREM II section 5.2.5), who remains responsible for maintenance, supervision and control in the aftercare phase (art. 5.2.5.6.1 § 6).",
+    "evidenceIds": ["e1", "e2", "e4"]
   },
   "action": {
-    "text": "Provide aftercare for the stated minimum period starting on the date of the supervisory authority report establishing final completion.",
-    "evidenceIds": ["e1"]
+    "text": "Carry out aftercare for at least the minimum period, which starts on the date of the supervisory authority's report establishing final completion of the monolandfill.",
+    "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
@@ -31,7 +71,12 @@
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The environmental permit may derogate from the environmental conditions of section 5.2.5, provided the provisions of Directive 1999/31/EC on the landfill of waste are complied with (art. 5.2.5.1.1, second paragraph).",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "timing": [
     {
       "text": "At least 30 years.",
@@ -40,7 +85,23 @@
   ],
   "quantities": [],
   "limitations": [
-    "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule."
+    "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open data converted to plain text (flemish-vlarem-ii-1995, SHA-256 1acee144…). Currency: the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows art. 5.2.5.6.3 only in its version from 1 March 2009, art. 5.2.5.6.1 from 23 February 2017 and art. 5.2.5.1.1 from 23 February 2017, with the quoted wording. Archived Codex Vlaanderen consolidations only; the Belgian Official Gazette texts of the amending decrees were not read.",
+    "Scope: art. 5.2.5.6.3 is in section 5.2.5 (monolandfills for dredging spoil); other monolandfills and landfills fall under section 5.2.4, whose aftercare rules are not covered here. Directive 1999/31/EC is not archived, so what a permit derogation must respect was not read.",
+    "LR5 improvement 2026-12-25: scope narrowed to section 5.2.5 monolandfills for dredging spoil, the operator named as actor (art. 5.2.5.6.1 § 6) and the permit derogation of art. 5.2.5.1.1 added as an exception. Quotations re-checked against the archived Codex text.",
+    "Research proposition, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2017-02-23",
+      "evidenceIds": ["e5", "e3", "e2", "e1"],
+      "note": "Start of the archived versions of VLAREM II arts. 5.2.5.1.1 (permit derogation) and 5.2.5.6.1 (operator's responsibility), on which the record relies. The 30-year period of art. 5.2.5.6.3 is printed in its version from 1 March 2009, so it applied earlier with older wordings of the other two articles."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text (Codex Vlaanderen copy of 13 December 2026); later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

@@ -52,7 +52,7 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "A reasoned request by registered mail suspends the contested decision and must be directed to designated officials within 15 days from posting of the notification under paragraph 1. Officials communicate their decision within 30 days from posting of the request, with one reasoned extension of 30 days. Failure to send a decision within the prescribed period means the request is deemed granted.",
+    "text": "A reasoned request for remission, reduction or deferral of payment, sent by registered letter to the officials designated by the Flemish Government, suspends the contested decision and must be sent within 15 days from posting of the registered notification under paragraph 1. The officials communicate their decision to the applicant within 30 days from posting of the request; by a reasoned registered letter addressed to the applicant, the competent official may extend that period once by 30 days. If the decision is not sent within the prescribed period, the request is deemed granted.",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "conditions": [],
@@ -62,7 +62,18 @@
   "limitations": [
     "P1-011 package rq-fa5b756d52c7318f0a36359912d42929. Archived Codex versions beginning 21 March 2026; verify authentic current text and commencement.",
     "Only the listed sanctions; verify notification, posting evidence, service, and computation of periods. Not a general appeal period.",
+    "Separate remedies not stated here: the ten-day registered-letter notice of material errors and calculation errors for fines calculated under arts. 13.4.1, § 2, 13.4.2, § 2 and 13.4.3, § 2 (art. 13.4.4, § 3), and the payment period and deferral of § 5 (lk-0b7217f0-81d4-4656-8ca6-4361c905c44c).",
+    "LR5 improvement 2026-12-24: review chatgpt-p1-011-20261214-review found that the action omitted that the one-time 30-day extension must be made by a reasoned registered letter addressed to the applicant (art. 13.4.4, § 2, third paragraph); the action now says so, and the separate § 3 and § 5 remedies are named in the limitations.",
+    "LR5 improvement 2026-12-25: split into lk-1ee215c6-95f9-4af0-a893-dd6b185612de (art. 13.4.4, § 2, first and second paragraphs: fined person's reasoned registered request within 15 days, suspensive effect) and lk-0325382a-5fa8-40db-9502-4ecf529db6a4 (third and fourth paragraphs: officials' decision within 30 days, one extension, deemed grant) after two final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-5b86c1b439f675bf58a9d0d1, finding f1) found that this record joined two rules with different actors. This record keeps its text and history and should not be used on its own.",
     "Independent review required. No executable rule; empty collections do not imply absence."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two rules of art. 13.4.4, § 2 with different actors (fined person's 15-day request, designated officials' 30-day decision with deemed grant); final reviews claude-w25-rev-a and claude-w25-rev-b (package lp-5b86c1b439f675bf58a9d0d1), finding f1 of both. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-1ee215c6-95f9-4af0-a893-dd6b185612de",
+      "lk-0325382a-5fa8-40db-9502-4ecf529db6a4"
+    ]
+  }
 }

@@ -23,3 +23,15 @@ The payroll office decides on the claim, adds the pay and files. Flie never says
 Not in this slice: the statement an agency needs for its own claim, confirmation by crew leaders, and the minimum hourly wage; the amount for 2027 is not published.
 
 **For a specialist:** how much overlap makes a team, whether a subcontractor's or agency worker can be the second person, and whether a confirmation made at the end of the month is good enough evidence.
+
+## Amendment: the statement for a temporary agency (25 December 2026)
+
+Accepted by the agent. For an agency's workers the agency claims the exemption, and it needs a statement from the company they worked at.
+
+- **One statement per agency and month**, on the same page, to print. It is worked out in the browser from the confirmed teams; nothing is stored or sent, and there is no migration.
+- **The office ticks the lines.** A day counts by itself when two of the company's own people who are not students or learners were in the team. With fewer, the line starts unticked with the advice to ask. A changed confirmation cannot be ticked.
+- **What it says:** the workers actually did this work in a team, on site, and the company is able to prove the conditions; per worker the team hours beside the hours recorded here through this agency; per site the declaration of works. A place for a name and a signature is Flie's addition.
+- **What the page says beside it:** a written agreement with the agency is needed, and Flie does not check that there is one.
+- The page now also asks about days on which an agency worker was on site with one other person.
+
+**Basis, an AI reading; no lawyer checked it** ([reading](../legal-review-2026-12-24/23-agency-statement.md)). Not settled: whether two agency workers, or one with one of the company's own people, make a team.

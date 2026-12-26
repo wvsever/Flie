@@ -223,6 +223,14 @@ import { localToday } from '../shared/today';
                     >{{ i18n.t('leaving.link') }}</a
                   >
                 }
+                @if (!worker.erased && outsideEngagement(worker); as engagement) {
+                  <!-- The nine points for a self-employed person in the crew (BC85, ADR 0160). -->
+                  <a
+                    [routerLink]="['/workers/nine-points', engagement.id]"
+                    [attr.aria-label]="i18n.t('ninePoints.linkFor', { name: worker.displayName })"
+                    >{{ i18n.t('ninePoints.link') }}</a
+                  >
+                }
                 @if (!worker.erased && welcomeEngagementOf(worker); as engagement) {
                   <!-- A newcomer's welcome and workstation sheet (BC44, ADR 0065). -->
                   <flie-worker-welcome
@@ -376,6 +384,13 @@ export class Workers implements OnInit {
     const latest = worker.engagements.at(-1);
     const own = this.employers().some((one) => one.ownCompany && one.id === latest?.employerId);
     return own && latest !== undefined && latest.endsOn !== null ? latest : null;
+  }
+
+  /** The shown engagement when it is with another company that is not an agency. */
+  protected outsideEngagement(worker: Worker): Engagement | null {
+    const shown = this.shownEngagement(worker);
+    const employer = this.employers().find((one) => one.id === shown?.employerId);
+    return employer === undefined || employer.ownCompany || employer.temporaryAgency ? null : shown;
   }
 
   protected welcomeEngagementOf(worker: Worker): Engagement | null {

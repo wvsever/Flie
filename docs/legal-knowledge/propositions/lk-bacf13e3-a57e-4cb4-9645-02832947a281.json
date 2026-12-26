@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-bacf13e3-a57e-4cb4-9645-02832947a281",
+  "kind": "financial",
+  "title": "Fine of 250 to 5,000 euro VEKA may impose on an instrumenting official or third party who did not comply with obligations imposed under art. 11.2.2 § 3 (Energy Decree art. 13.4.10 § 3/2)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-98d31684e3ee09b60910b22c",
+      "versionId": "1540880",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 3/2. Indien blijkt dat de instrumenterende ambtenaar of een derde de hem op grond van artikel 11.2.2, § 3, opgelegde verplichtingen niet heeft nageleefd, en de betrokkene werd gehoord of naar behoren opgeroepen, dan kan het VEKA hem een administratieve geldboete opleggen die niet lager is dan 250 euro en niet hoger dan 5000 euro."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-11dcd52568b9b8585b8b35a9",
+      "versionId": "1540880",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 4. De procedure in artikel 13.4.8 is van overeenkomstige toepassing."
+    }
+  ],
+  "actor": {
+    "text": "The instrumenting official (instrumenterende ambtenaar) or a third party; VEKA may impose the fine.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "When it appears that the instrumenting official or a third party did not comply with the obligations imposed on them under art. 11.2.2, § 3, VEKA may impose an administrative fine of at least 250 euro and at most 5,000 euro.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The person concerned was heard or duly summoned.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The procedure of art. 13.4.8 applies mutatis mutandis (§ 4).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "At least 250 euro and at most 5,000 euro.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "P1-011 package rq-fa5b756d52c7318f0a36359912d42929 (original record lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a).",
+    "Archived Codex version 1540880 of art. 13.4.10 of the Energy Decree, in force from 21 March 2026 with no end date in the archive; the authentic Belgian Official Gazette text was not read.",
+    "Art. 11.2.2, § 3 only empowers the Flemish Government to impose obligations on the instrumenting official and third parties; the implementing government decree that sets those obligations was not read. § 4 applies the procedure of art. 13.4.8 (notification by registered mail, thirty days for counter-arguments, payment within sixty days after notification, recovery by writ of execution, five-year limitation) mutatis mutandis; that procedure is not restated here.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a after blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-1e858cfaa01add3f935b7109) and a GPT-6.2 review (chatgpt-p1-011-20261214-review) found it joined three sanctions with different actors, predicates and ranges; quotations re-checked against the archived Codex text.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound original, from the same archived text."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 13.4.10 of the Energy Decree, which holds § 3/2 and § 4. The date is the one the Codex shows; the act that made this version is not archived. The fine for an instrumenting official or third party may have existed before in the same words. The duties under art. 11.2.2, § 3 start with the Government decision that imposes them."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

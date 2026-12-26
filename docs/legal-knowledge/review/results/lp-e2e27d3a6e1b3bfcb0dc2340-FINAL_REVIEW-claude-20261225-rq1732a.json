@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-e2e27d3a6e1b3bfcb0dc2340",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rq1732a"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-25T08:54:45Z",
+  "completedAt": "2026-12-25T09:00:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d"
+    }
+  ],
+  "assigned": [
+    "lk-1aaddee6-3213-4b3f-9c59-56b2f9da1804",
+    "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+    "lk-31f2c363-3a82-4074-a903-2f23936ad90d",
+    "lk-35c189c4-bfe3-412e-9067-b9b62c06d464",
+    "lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207",
+    "lk-5b69c512-b07a-432c-91b6-0944c801e52c",
+    "lk-61de9549-5bdc-4fb6-9d71-2c97bbce6143",
+    "lk-67c6cd40-fa67-4f18-96ce-bde1be3473f1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1aaddee6-3213-4b3f-9c59-56b2f9da1804",
+      "inputSha256": "21e83d13da88ee245b3a8d886830e1fbf84e3c7bc84d00240a48379924f3b849",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The duty protects against noise of \"lawful activities\", but the definition in § 1, 1° (operating a venue in accordance with its use under art. 98 § 1, 5°, a)) is not stated. A venue without the right use falls outside the duty. The definition of clubbing is also left out.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the definition of lawful activity and mention that clubbing is defined in § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e5fa784e9d5deff0003e188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97783544200de0c7451cd269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e30bc7d353ac0c5c8c47970d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "21e83d13da88ee245b3a8d886830e1fbf84e3c7bc84d00240a48379924f3b849",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2026-07-06 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+      "inputSha256": "41971c2dd499c0dd25b37f2fac5c683ff0b04da4b7370ba05b1896fcfe8795ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The loss of the permit on a final refusal of the environmental permit is a separate consequence, not a ground for suspending the lapse period. The definition of \"final\" in § 7 is not stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the loss of the permit as its own record and add the definition of \"final\".",
+          "evidenceIds": ["e5"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "For soil remediation and for a mixed project the text suspends the permit itself as well as its lapse period, so work may not start. The title names only the lapse period. The condition on soil remediation does say it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say in the title and in the mixed-project condition that the permit is suspended too.",
+          "evidenceIds": ["e2", "e5"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a28efb6188f1464ccc075eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9bdd010f499e9e996d5c6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02ba00ff9a388413c755ff46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a6936cf86c538270815048d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "41971c2dd499c0dd25b37f2fac5c683ff0b04da4b7370ba05b1896fcfe8795ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2019-09-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-31f2c363-3a82-4074-a903-2f23936ad90d",
+      "inputSha256": "76afd7edbc9eff58581d0ec21029b95ff3744ca04f594c04bcb8d596bd0bea64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "The record uses the term clubbing without its definition from § 1.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention that § 1 defines the term."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e5fa784e9d5deff0003e188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97783544200de0c7451cd269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e30bc7d353ac0c5c8c47970d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "76afd7edbc9eff58581d0ec21029b95ff3744ca04f594c04bcb8d596bd0bea64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2026-07-06 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-35c189c4-bfe3-412e-9067-b9b62c06d464",
+      "inputSha256": "8e6563697bf7ddc97037a21fae1f4b639fbd595d1e0767b7fb19ae03cde84b64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "The start is UNKNOWN because the paragraphs carry no amendment mark. Other unmarked articles of the same Code were dated from the start of the Code, 5 June 2004. UNKNOWN is safe but not consistent.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e30bc7d353ac0c5c8c47970d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1401d4044114cd1543b979d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4d242a3bae37ff57541da2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8e6563697bf7ddc97037a21fae1f4b639fbd595d1e0767b7fb19ae03cde84b64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207",
+      "inputSha256": "fab4490b65e57b50999db1a954ff6aaf318b6405ee9f673dd6bdafb30e541c0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-02ba00ff9a388413c755ff46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6936cf86c538270815048d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-467bb68572036a0cfd113b64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fab4490b65e57b50999db1a954ff6aaf318b6405ee9f673dd6bdafb30e541c0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2019-09-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-5b69c512-b07a-432c-91b6-0944c801e52c",
+      "inputSha256": "e4829ca612ffcd2602709208fe64a0410f6f1f2d1f998a56c5c1d90d72cd453f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c7bbac1f4b5522103a420a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a919352e3016d5cb7e877b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb0d8feb671b510a6139bac4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b304685a54530dcce2dae779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-310d7ec596096a978c6cf7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7da20f538aa60b2813d86a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ee4e8387508cfbef591904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afefe23074574d1e4755b4f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38223a1c23b207c85e0f4e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b1a3573193e2633d8bdc4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5449e72d52f920338614885a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3744a9601261d5ca980046ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2a17a4ac5bd5316e3089bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afdba3a48c441200adee0db9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cf8c0e021c3afb25fdd270d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e4829ca612ffcd2602709208fe64a0410f6f1f2d1f998a56c5c1d90d72cd453f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2019-09-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-61de9549-5bdc-4fb6-9d71-2c97bbce6143",
+      "inputSha256": "08d6484cdea65907dc762a00847f87aefb872a4153eb49690fd9d716d0db89ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "The start is UNKNOWN because the article carries no amendment mark. Other unmarked articles of the same Code were dated from the start of the Code, 5 June 2004. UNKNOWN is safe but not consistent.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ef8db2864c0522c761c7d447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e0d85917107f5e296f7b741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02bbde55e063ff8e93ae03d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5449e72d52f920338614885a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50df5124090cfdcdbfbd5abc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33dc4297ba43871e95dd36e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f634e3e557a719a703402779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2be0e752327bc1879ea58558",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0af9477a16e33c68affd5b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1bd254ea3209e9ccec96720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0eba18ae3ff0f073948c471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29201f2b12cd9975d529ee4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-005e7a01954ee91d154b0028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0e606b3cfe7f234ee518b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c912297a0209db010d0f21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Its limitations on arts. 177, 197/19 and 197/21 were checked against the archived text. The record itself quotes conclusions of earlier final reviews, so this assessment is not attested as blind.",
+      "attestation": {
+        "propositionSha256": "08d6484cdea65907dc762a00847f87aefb872a4153eb49690fd9d716d0db89ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-67c6cd40-fa67-4f18-96ce-bde1be3473f1",
+      "inputSha256": "cc8a75ac4b97b6a0c6bf9b175c2b9c5c2a56562fc9e03c774feab51cc8085879",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c14af0b5baa6e098ed6a4a52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0bcf817923ee73e712d3411",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e52bb8dc05982b3ed862156e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6936cf86c538270815048d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-467bb68572036a0cfd113b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d337b75d4e310dd9a8f28f9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cc8a75ac4b97b6a0c6bf9b175c2b9c5c2a56562fc9e03c774feab51cc8085879",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2014-08-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.1
+    }
+  ]
+}

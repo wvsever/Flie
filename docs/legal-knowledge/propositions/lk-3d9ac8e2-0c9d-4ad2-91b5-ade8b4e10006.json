@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3d9ac8e2-0c9d-4ad2-91b5-ade8b4e10006",
   "kind": "deadline",
   "title": "Weekly rest start limit",
@@ -15,6 +15,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Een wekelijkse rusttijd mag niet later beginnen dan aan het einde van zes perioden van 24 uur te rekenen vanaf het einde van de vorige wekelijkse rusttijd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-1e91e318ee20845929306966",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "02006R0561 — NL — 31.12.2024 — 005.001"
     }
   ],
   "actor": {
@@ -38,14 +48,18 @@
     "Check vehicle/operation scope, national derogations, AETR and later amendments; driving time is distinct from working time.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
-    "propositionSha256": "edb2a60811ae537553362050b293e60d6d94d0a4eaf58a1db54314ea2f758eff",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Article 8, including paragraphs 6 and 6 bis, and Article 4(h) of Regulation (EC) No 561/2006 (consolidated to 31 December 2024); weekly rest must start within six 24-hour periods, as quoted. It applies to a company's drivers of in-scope vehicles."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-12-31",
+      "evidenceIds": ["e2"],
+      "note": "Date of the archived EUR-Lex consolidation of Regulation (EC) No 561/2006, so the wording applies from this day at the latest. Art. 8(6) is marked as text of Regulation (EU) 2020/1054 (▼M3), published on 31 July 2020, whose start clause is not archived. The wording very probably applied earlier."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived text shows no end date; changes after the consolidation of 31 December 2024 not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

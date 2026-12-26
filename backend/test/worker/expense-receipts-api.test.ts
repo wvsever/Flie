@@ -556,6 +556,56 @@ describe('resubmitting a rejected receipt (ADR 0037 amendment)', () => {
     expect(rounds).toBe(1);
   });
 
+  it('takes back a waiting receipt with its photo, and never one somebody decided about', async () => {
+    const withdraw = (cookie: string, { id, version }: Pick<Receipt, 'id' | 'version'>) =>
+      call(`/api/v1/expense-receipts/${id}/withdrawal`, {
+        method: 'POST',
+        cookie,
+        body: { version },
+      });
+    const objects = async () => (await env.FILES.list({ prefix: 'receipts/' })).objects.length;
+    const rows = async (id: string) =>
+      (
+        await env.DB.prepare(
+          `SELECT (SELECT count(*) FROM expense_receipts WHERE id = ?1)
+             + (SELECT count(*) FROM audit_events WHERE resource_id = ?1) AS n`,
+        )
+          .bind(id)
+          .first<{ n: number }>()
+      )?.n;
+    const before = await objects();
+    const waiting = await created(await submit(robin));
+    expect(await rows(waiting.id)).toBe(2);
+    expect((await withdraw('', waiting)).status).toBe(401);
+    expect((await withdraw(lee, waiting)).status).toBe(404);
+    expect((await withdraw(sam, waiting)).status).toBe(403);
+    expect((await withdraw(admin, waiting)).status).toBe(403);
+    expect((await withdraw(robin, { ...waiting, version: 0 })).status).toBe(422);
+    expect(await reason(await withdraw(robin, { ...waiting, version: 2 }))).toBe(
+      'version-mismatch',
+    );
+    expect(await rows(waiting.id)).toBe(2);
+    expect(await objects()).toBe(before + 1);
+
+    expect((await withdraw(robin, waiting)).status).toBe(200);
+    expect(await rows(waiting.id)).toBe(0);
+    expect(await objects()).toBe(before);
+    expect((await withdraw(robin, waiting)).status).toBe(404);
+    expect((await decide(sam, waiting, 'approve')).status).toBe(404);
+
+    const approved = await created(await submit(robin));
+    await decide(sam, approved, 'approve');
+    expect(await reason(await withdraw(robin, { ...approved, version: 2 }))).toBe(
+      'already-decided',
+    );
+    // Sent again after a rejection: the history stays.
+    const rejected = await rejectedReceipt();
+    expect(await reason(await withdraw(robin, rejected))).toBe('already-decided');
+    const again = (await json<Outcome>(await resubmit(robin, rejected))).receipt;
+    expect(again.state).toBe('submitted');
+    expect(await reason(await withdraw(robin, again))).toBe('already-decided');
+  });
+
   it('only the submitter, only from rejected and only on the version they saw', async () => {
     const rejected = await rejectedReceipt();
     // Another worker cannot see it; a reviewer who sees it may not change it.
@@ -1197,8 +1247,55 @@ describe('paying receipts back (ADR 0037 amendment of 24 December 2026)', () => 
       await env.DB.prepare('SELECT repaid_on, repaid_by, repaid_at FROM expense_receipts').first(),
     ).toEqual({ repaid_on: null, repaid_by: null, repaid_at: null });
     expect(await events(receipt.id)).toEqual([
-      { repaidOn: today(), before: null },
-      { repaidOn: null, before: today() },
+      { repaidOn: today(), before: null, notNeeded: 0, notNeededBefore: 0 },
+      { repaidOn: null, before: today(), notNeeded: 0, notNeededBefore: 0 },
+    ]);
+  });
+
+  it('lists what is to pay back from any period, until a day or no need is recorded', async () => {
+    const receipt = await created(await submit(robin));
+    const open = async () =>
+      json<{ complete: boolean; receipts: { id: string }[] }>(
+        await call('/api/v1/expense-receipts/repayment', { cookie: admin }),
+      );
+    expect(await open()).toEqual({ complete: true, receipts: [] });
+    await decide(admin, receipt, 'approve');
+    await env.DB.prepare("UPDATE expense_receipts SET spent_on = '2024-01-05'").run();
+    expect((await open()).receipts.map((one) => one.id)).toEqual([receipt.id]);
+    for (const cookie of [robin, sam])
+      expect((await call('/api/v1/expense-receipts/repayment', { cookie })).status).toBe(403);
+
+    const mark = (cookie: string, body: Record<string, unknown>) =>
+      call('/api/v1/expense-receipts/repayment', {
+        method: 'POST',
+        cookie,
+        body: { receiptIds: [receipt.id], ...body },
+      });
+    expect((await mark(robin, { repaidOn: null, notNeeded: true })).status).toBe(403);
+    expect((await mark(admin, { repaidOn: today(), notNeeded: true })).status).toBe(422);
+    expect((await mark(admin, { repaidOn: null, notNeeded: 'yes' })).status).toBe(422);
+    for (let i = 0; i < 2; i += 1)
+      expect((await mark(admin, { repaidOn: null, notNeeded: true })).status).toBe(200);
+    expect((await open()).receipts).toEqual([]);
+    const mine = await json<{ receipts: { repaymentNotNeeded: boolean }[] }>(
+      await call('/api/v1/expense-receipts/mine', { cookie: robin }),
+    );
+    expect(mine.receipts[0]?.repaymentNotNeeded).toBe(true);
+    const row = () =>
+      env.DB.prepare(
+        'SELECT repaid_on, repayment_not_needed, repaid_by IS NULL AS nobody FROM expense_receipts',
+      ).first();
+    expect(await row()).toEqual({ repaid_on: null, repayment_not_needed: 1, nobody: 0 });
+    // A day recorded afterwards replaces the mark, and clearing puts it back on the list.
+    expect((await mark(admin, { repaidOn: today() })).status).toBe(200);
+    expect(await row()).toEqual({ repaid_on: today(), repayment_not_needed: 0, nobody: 0 });
+    expect((await mark(admin, { repaidOn: null })).status).toBe(200);
+    expect(await row()).toEqual({ repaid_on: null, repayment_not_needed: 0, nobody: 1 });
+    expect((await open()).receipts).toHaveLength(1);
+    expect(await events(receipt.id)).toEqual([
+      { repaidOn: null, before: null, notNeeded: 1, notNeededBefore: 0 },
+      { repaidOn: today(), before: null, notNeeded: 0, notNeededBefore: 1 },
+      { repaidOn: null, before: today(), notNeeded: 0, notNeededBefore: 0 },
     ]);
   });
 

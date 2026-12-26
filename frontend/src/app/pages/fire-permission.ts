@@ -12,18 +12,24 @@ import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import type { CrewMessageDraft } from '../shared/crew-message-draft';
+import { shiftDays } from '../shared/today';
+import { PhotoQueue } from '../offline/photo-queue';
+import { sendOwnedPhotos } from '../offline/send-owned-photos';
 import {
   FIRE_KINDS,
   FIRE_PLACE_MAX,
   FIRE_TEXT_MAX,
   fireAdvice,
   NO_FIRE_PERMISSION,
+  SIGNED_COPY_PHOTOS,
   type FireKind,
   type FirePermission,
   type FirePermissionFields,
   type FirePermissionPage,
 } from './fire-permission-rules';
 import { FirePermissionSheet } from './fire-permission-sheet';
+import { SiteLogPhotos } from './site-log-photos';
 import type { SiteSafetyRecord } from './site-safety-records';
 
 const REASONS: Readonly<Record<string, MessageKey>> = {
@@ -46,7 +52,7 @@ const DONE_DAYS = [
  */
 @Component({
   selector: 'flie-fire-permission',
-  imports: [RouterLink, FirePermissionSheet],
+  imports: [RouterLink, FirePermissionSheet, SiteLogPhotos],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -191,6 +197,17 @@ const DONE_DAYS = [
                   </div>
                 }
               </div>
+              @if (crewMessage(); as draft) {
+                <p>
+                  <a
+                    class="btn btn-secondary"
+                    [routerLink]="['/sites', p.workOrder.worksiteId]"
+                    [state]="{ crewMessage: draft }"
+                    >{{ i18n.t('fire.tellCrew') }}</a
+                  >
+                </p>
+                <p class="small muted">{{ i18n.t('fire.tellCrewHint') }}</p>
+              }
               <div class="form-row">
                 <div class="field grow">
                   <label class="field-label" for="fire-signedOn">{{
@@ -254,6 +271,24 @@ const DONE_DAYS = [
           }
           <p class="small muted">{{ i18n.t('fire.noHold') }}</p>
         </section>
+        @if (p.signedCopy; as copy) {
+          <section class="card" aria-labelledby="fire-copy-heading">
+            <h2 id="fire-copy-heading">{{ i18n.t('fire.copy.title') }}</h2>
+            <p class="small muted">{{ i18n.t('fire.copy.hint') }}</p>
+            @if (p.record === null) {
+              <p>{{ i18n.t('fire.copy.saveFirst') }}</p>
+            } @else {
+              <flie-site-log-photos
+                [owner]="path()"
+                [name]="i18n.t('fire.copy.title')"
+                [photos]="copy.photos"
+                [most]="most"
+                [ready]="copy.ready"
+                (changed)="copiesChanged()"
+              />
+            }
+          </section>
+        }
         @if (fields().inBusiness) {
           <section class="card" aria-labelledby="fire-sheet-heading">
             <h2 id="fire-sheet-heading">{{ i18n.t('fire.sheet.title') }}</h2>
@@ -269,11 +304,13 @@ export default class FirePermissionPageComponent implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly company = inject(CompanyProfile);
   private readonly api = inject(Api);
+  private readonly queue = inject(PhotoQueue);
 
   /** The work order, from the route. */
   readonly id = input.required<string>();
 
   protected readonly kinds = FIRE_KINDS;
+  protected readonly most = SIGNED_COPY_PHOTOS;
   protected readonly answers = ['yes', 'no', 'unknown'] as const;
   protected readonly doneDays = DONE_DAYS;
   protected readonly textMax = FIRE_TEXT_MAX;
@@ -293,8 +330,41 @@ export default class FirePermissionPageComponent implements OnInit {
     return p === null ? [] : fireAdvice(this.fields(), p.workOrder.country, p.otherContractors);
   });
 
+  /** The start of a crew message; one can only be sent for today or tomorrow. */
+  protected readonly crewMessage = computed<CrewMessageDraft | null>(() => {
+    const order = this.page()?.workOrder;
+    const tomorrow = order?.plannedOn === shiftDays(this.today(), 1);
+    if (order === undefined || (!tomorrow && order.plannedOn !== this.today())) return null;
+    return { body: this.i18n.t('fire.crewMessage', { work: order.title }), tomorrow };
+  });
+
   ngOnInit(): void {
-    void this.load();
+    void this.load()
+      .then(() => this.queue.load())
+      .then(async () => {
+        if (this.page()?.signedCopy && (await this.sendCopies()) === 'sent')
+          await this.readCopies();
+      });
+  }
+
+  private sendCopies(): ReturnType<typeof sendOwnedPhotos> {
+    return sendOwnedPhotos(this.queue, new Set([this.path()]));
+  }
+
+  /** One was added on this device, or removed at the server. */
+  protected async copiesChanged(): Promise<void> {
+    await this.sendCopies();
+    await this.readCopies();
+  }
+
+  /** Reads the photos again; what is typed on the form stays. */
+  private async readCopies(): Promise<void> {
+    try {
+      const { signedCopy } = await this.api.get<FirePermissionPage>(this.path());
+      this.page.update((page) => (page === null ? page : { ...page, signedCopy }));
+    } catch (error: unknown) {
+      this.fail(error);
+    }
   }
 
   private async load(): Promise<void> {
@@ -319,7 +389,7 @@ export default class FirePermissionPageComponent implements OnInit {
     }
   }
 
-  private path(): string {
+  protected path(): string {
     return `/work-orders/${this.id()}/fire-permission`;
   }
 

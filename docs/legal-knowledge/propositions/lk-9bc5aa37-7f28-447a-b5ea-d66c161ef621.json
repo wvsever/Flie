@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9bc5aa37-7f28-447a-b5ea-d66c161ef621",
   "kind": "financial",
-  "title": "Antwerp LEZ full paid admission refund conditions",
+  "title": "Antwerp LEZ fee regulation 2026-2027, art. 7 § 1: the fee for an LEZ permission is refunded in full on a written request within one week of its start date, or within three months if the plate was cancelled, the vehicle was a total loss or the plate moved to a compliant vehicle before that date",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
   "evidence": [
@@ -95,6 +95,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "wordt de betreffende LEZ-toelating ingetrokken (en wordt de ingetrokken LEZ-toelating geacht\nnooit te zijn verleend)."
+    },
+    {
+      "id": "e10",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met ingang van 1 januari 2026 en voor een periode eindigend op 31 december 2027 wordt een\nretributie geheven"
+    },
+    {
+      "id": "e11",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-b48969c10da09deadf9e68e5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§1. LEZ-toelatingen komen in aanmerking voor een volledige terugbetaling wanneer cumulatief\naan de volgende voorwaarden is voldaan"
+    },
+    {
+      "id": "e12",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-b48969c10da09deadf9e68e5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De\npersoon die de terugbetaling aanvraagt wordt geacht hiervoor de toestemming te\nhebben bekomen van de titularis van de nummerplaat dan wel de initiële aanvrager"
     }
   ],
   "actor": {
@@ -102,40 +132,64 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Article 7(1) allows full refund only when its cumulative requirements are satisfied; the admission is then withdrawn and deemed never granted.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+    "text": "Article 7 § 1 gives a full refund of the fee for an LEZ permission if the request comes from an entitled person, in writing and in time. The permission is then withdrawn and counts as never granted.",
+    "evidenceIds": ["e11", "e1", "e2", "e3", "e9"]
   },
   "conditions": [
     {
-      "text": "Written request by an eligible requester; presumed consent as stated in the full clause.",
-      "evidenceIds": ["e1"]
+      "text": "Written request by the original applicant, the plate holder or their legal successor. The person who asks is presumed to have the consent of the plate holder or the original applicant.",
+      "evidenceIds": ["e1", "e12"]
     },
     {
-      "text": "Extended deadline applies if cancellation of plate, insurance total loss or attachment of plate to a regionally compliant vehicle occurred before validity began; corresponding evidence must accompany that request.",
+      "text": "The three-month limit applies only if, before the start date of the permission, the number plate was cancelled, the insurer declared the vehicle a total loss, or the plate was attached to a vehicle that meets the regional access conditions. Proof of this must be added to the request.",
       "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Ordinary deadline one week after start of validity; alternative deadline three months after start where the pre-start event conditions hold.",
+      "text": "Request at the latest one week after the start date of the permission; or at the latest three months after it if one of the three events happened before the start date.",
       "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "The fee regulation applies from 1 January 2026 up to and including 31 December 2027 (art. 1).",
+      "evidenceIds": ["e10"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026–2027. Official five-page PDF visually cross-checked against the archived extraction.",
-    "Refund withdrawal may have consequences for past access; verify the separate LEZ regulation and actual access history before advising a refund.",
-    "Independent review required. No executable rule; empty collections do not imply absence."
+    "A full refund withdraws the permission with effect from its start, so an entry that already took place would no longer be covered. A partial refund for a permission of four months or a year is in lk-f65e4d8c-fec2-4c84-a17d-d7b6acddbd2f.",
+    "No rule for the time after 31 December 2027 is archived; do not carry these terms or amounts over to 2028 without the next council decision.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "9e91c7056621b73e91418a49231b57f745540c40fae49d601b4b34b882b42c2d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the Antwerp LEZ price regulation 2026-2027 (decision 2025_GR_01030) was read in full; art. 7, para. 1, sets the cumulative conditions and the one-week and three-month deadlines as stated, and applies to a company holding a paid permission."
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-24",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md#run-opus-round5-20261224-c",
+      "propositionSha256": "9e91c7056621b73e91418a49231b57f745540c40fae49d601b4b34b882b42c2d",
+      "digestVersion": "2",
+      "sessionId": "run-opus-round5-20261224-c",
+      "reviewedAt": "2026-12-24T19:15:52Z",
+      "result": "docs/legal-knowledge/review/results/lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e10"],
+      "note": "Art. 1 of the Antwerp fee regulation for 2026-2027 (council decision of 15 December 2025). What applied before 2026 is in an earlier fee regulation that is not archived."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2028-01-01",
+      "evidenceIds": ["e10"],
+      "note": "Exclusive end: art. 1 sets a period that ends on 31 December 2027. How a later refund request for a permission bought before that date is handled is not stated."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

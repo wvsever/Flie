@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ea775a9ce318a6b6b547ed62",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rf1500b"
+  },
+  "baseCommit": "beacd6b594dfe302d502810ac99fc183288ae357",
+  "startedAt": "2026-12-24T16:12:19Z",
+  "completedAt": "2026-12-24T16:15:49Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    }
+  ],
+  "assigned": ["lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2"],
+  "items": [
+    {
+      "propositionId": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+      "inputSha256": "b75429c5da08525210173b16d82407d36cf0a428919a239449f99a71d5909b10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "Later acts exist that are not in the archive. Regulation (EU) 2026/2382 of 21 October 2026 (OJ L, 3.11.2026) replaces Article 1(4) of the CLP Regulation, on national exemptions in the interests of defence; read in English outside the archive, it does not mention Annex VIII or the UFI. The act PE-CONS 48/1/26 REV 1, dated 25 November 2026, would replace Annex II, Part 5; according to an automated reading of the Council document (read in part, not archived) it keeps the copy of the label elements for ready-mixed cement and wet concrete and drops the UFI at filling stations. I found no publication of it on 24 December 2026.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The record states that changes published later were not compared. Neither act, as far as read, changes point 5.2. Recheck the record when the second act is published and archived.",
+          "resolutionEvidence": ["e1", "e26"],
+          "evidenceIds": ["e1", "e26"],
+          "missingSource": "Regulation (EU) 2026/2382 and the published text of PE-CONS 48/1/26 are not archived."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "The general exclusions in Article 1(2) and following of the CLP Regulation (for example radioactive mixtures and mixtures in customs transit) and the national defence exemptions are not restated. They concern the whole Regulation and not point 5.2 in particular.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The record says that its lists do not establish the absence of other exceptions. The exclusions specific to Annex VIII (points 2.2 and 2.2 bis) are stated correctly.",
+          "resolutionEvidence": ["e13", "e14"],
+          "evidenceIds": ["e13", "e14"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The UNKNOWN about the reference in the new point 2.1 to Article 45(1c) alone is justified. The official English text has the same reference, and the one Dutch corrigendum found (OJ L, 2025/90529, 25.6.2025) only concerns Annex I, point 4. This suggests that it is not a Dutch translation slip; it does not settle the point.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Kept as an explicit UNKNOWN in the record. Points 1.1 to 1.5 of the new text name importers and downstream users through Article 45(1b), so the actor stated is supported.",
+          "resolutionEvidence": ["e3", "e8"],
+          "evidenceIds": ["e3", "e8"],
+          "missingSource": "English text and Dutch corrigendum were read at the Publications Office, not in the archive."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67cc19028c4b748098ba99da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b46ee06b21ef0fddb3b726cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42261f18ca80ae08fca0d007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e771df0230b297d19153f7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cc939fa2516b7c405892521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f11788dd8c44567c7244e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7107f684a7a786ea4842a8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f4c0976b07a75d27ab36f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85de53858830bd1745a1ecdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe3675b2482262ca67eefc32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-405745b0e3832d4c8d0ce39b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8b472b8b264f6a18d27c7a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/2382: not archived; read in English at the Publications Office only.",
+        "PE-CONS 48/1/26 REV 1 (act amending the CLP Regulation): not archived, publication not found; read only in part and through an automated summary.",
+        "Earlier versions of Annex VIII (Regulations (EU) 2017/542, 2020/11 and 2020/1677): the original instruments were not compared; the consolidated text was used."
+      ],
+      "notes": "Checked claim by claim against the archived Dutch texts. Action: point 5.2 word for word (UFI, capitals, colon, visible, legible, indelible). Actor: points 2.1 old and new; date 1 January 2027 from Article 2(3) of Regulation (EU) 2024/2865 as replaced by Regulation (EU) 2025/2439, which covers Annex IV and Article 1(24)(b). Placement, bulk supply and industrial-site rules: point 5.3 and Article 29(3), with Annex II, Part 5. The consolidated text already shows the new Part 5, which applies only from 1 January 2028; the quoted cement sentence is unaffected in substance by that date question as far as the record uses it. Transition: points 1.4 and 1.5. Not triggered: a contractor that only buys and uses a labelled mixture; a mixture classified only as gas under pressure. Boundary: a distributor before 1 January 2027 is not a submitter under the archived text unless it is also an importer or downstream user.",
+      "attestation": {
+        "propositionSha256": "b75429c5da08525210173b16d82407d36cf0a428919a239449f99a71d5909b10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex VIII, Part A, points 1.1 to 1.3 and 5.2 in the consolidated text of 1 July 2026: in application since 1 January 2021 and 1 January 2024. The extension to distributors is confirmed as future law from 1 January 2027. Whether a particular company or product is covered was not assessed.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at beacd6b594dfe302d502810ac99fc183288ae357",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at beacd6b594dfe302d502810ac99fc183288ae357",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.9
+    }
+  ]
+}

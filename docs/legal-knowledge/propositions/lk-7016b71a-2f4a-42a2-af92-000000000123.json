@@ -33,7 +33,9 @@
     "Applicability guard (VLAREBO art. 21, consolidation checked 2026-12-12): Annex I concerns activities begun before 1 June 2015. A new activity begun on that date or later is not classified by this row; consult the applicable column 8 list. A qualifying temporary or mobile activity is excluded from risk-installation status under art. 21. Check all exclusions, actual site facts and subsequent activities or supplementary permits. The Annex I rubric numbering and incorporated VLAREM I notes refer to 31 May 2015, not today's permit classes.",
     "Unreviewed research on the archived Annex I classification. OVAM explains that Annex I is relevant to installations started before 1 June 2015; for later starts consult the applicable VLAREM list and check the actual activity, expansions, article 21 exclusions and applicable permit.",
     "Classification labels are not authorisation to carry out the activity or universal investigation triggers. Resolve historical wording, table hierarchy, footnotes, overlap and source amendments before use.",
-    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "LR5 improvement 2026-12-24: two blind Opus reviews (claude-w25-rev-a f1, claude-w25-rev-b f1) found that ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same Annex I rubric 15.2 category A row from Codex item version 1356683, with the art. 21 conditions and exclusions. That row reads word for word as quoted here. A merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 needs a MERGED_FROM back-edge on that record, which this improvement could not add; until the merge, use lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 for the rule and do not count both records.",
+    "LR5 improvement 2026-12-25: merged into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3, which states the same row with the art. 21 scope and exclusions and now also carries this record's quotation. This record keeps its original text, evidence and history and is no longer the current statement; use lk-3ddbbc43-882d-403f-af80-dec29ca41aa3."
   ],
   "review": null,
   "legalValidity": {
@@ -45,8 +47,13 @@
     },
     "applicationUntil": {
       "status": "OPEN_ENDED",
-      "note": "The archived Codex version shows no end date; later amendments not checked."
+      "note": "The archived Codex table of contents lists a single version of Annex I rubric 15 (04/10/2014 - ..., version 1540305) with no end date and no later or future version. The archived Codex item version 1356683 (from 2019-04-01, no end date), which holds the Annex I table, gives the quoted row word for word. Chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. Amending acts that are not archived were not read."
     },
     "verifiedOn": "2026-12-24"
+  },
+  "lifecycle": {
+    "state": "MERGED",
+    "reason": "Duplicate: lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same VLAREBO Annex I rubric 15.2 category A row (identical row text in the Annex I table version 1356683 and in the per-rubric Codex item version 1540305 quoted here), with the art. 21 scope, exclusions and Annex I footnotes (1) and (4). This record is kept as history.",
+    "successorIds": ["lk-3ddbbc43-882d-403f-af80-dec29ca41aa3"]
   }
 }

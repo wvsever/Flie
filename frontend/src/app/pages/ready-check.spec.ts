@@ -206,6 +206,7 @@ describe('ReadyCheckSection', () => {
       gipodReference: null,
       gipodRequestedOn: null,
       gipodEnteredOn: null,
+      hasFile: false,
       version: 1,
     };
     answer(TOMORROW, [a1], undefined, [container]);
@@ -253,6 +254,29 @@ describe('ReadyCheckSection', () => {
     // Only the site has a link: the dossier and Workers are the office's pages.
     expect(links).toEqual(['/sites/s2']);
     expect(text()).toContain('Piotr (synthetic)');
+    http.verify();
+  });
+
+  it('shows a supervisor the notes about apprentices the server gives (ADR 0144)', async () => {
+    const { fixture, http, root, open } = await render();
+    await open();
+    http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush({
+      ...readyAnswer({
+        date: TOMORROW,
+        plan: 'published',
+        shifts: [shift('w1', 'Noa (synthetic)', 's1', 'Harbour Lane', TOMORROW)],
+        workers: [worker('w1', 'Noa (synthetic)', 'domestic')],
+        worksites: [worksite('s1', 'Harbour Lane')],
+      }),
+      apprenticeNotes: [{ workerId: 'w1', kind: 'mentor-absent' }],
+    });
+    http
+      .expectOne(`/api/v1/compliance?date=${TOMORROW}`)
+      .flush(compliance([site('s1', 'Harbour Lane', 'd1')]));
+    await settle(fixture);
+    expect(root.querySelector('[data-apprentice-notes]')?.textContent).toContain(
+      'Noa (synthetic): the mentor is not planned on the same site on',
+    );
     http.verify();
   });
 
@@ -369,6 +393,8 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
       'Not decided Ben (synthetic): planned on a site outside Belgium (Netherlands), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country. Open the dossier',
     ]);
     expect(text()).toContain('Outside Belgium: Breda works.');
+    expect(text()).toContain('declare the posting before the work starts');
+    expect(text()).toContain('more than four weeks in a row');
     expect(text()).not.toContain('declaration of works recorded');
     // ADR 0048 amendment of 7 December 2026: the months abroad, against art. 12's 24 months.
     expect(text()).toContain('Months on sites abroad');
@@ -521,6 +547,50 @@ describe('ReadyCheckSection for a new worker', () => {
     http.verify();
   });
 
+  it('suggests the mentor from the list of apprentices as the colleague (ADR 0180)', async () => {
+    const { fixture, http, root, open } = await render();
+    await open();
+    http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush({
+      ...readyAnswer({
+        date: TOMORROW,
+        shifts: [
+          shift('w1', 'Noa (synthetic)', 's1', 'Harbour Lane', TOMORROW),
+          shift('w2', 'Ben (synthetic)', 's1', 'Harbour Lane', TOMORROW),
+        ],
+        workers: [
+          worker('w1', 'Noa (synthetic)', 'domestic'),
+          worker('w2', 'Ben (synthetic)', 'domestic'),
+        ],
+        worksites: [worksite('s1', 'Harbour Lane')],
+        welcome: [
+          { workerId: 'w1', engagementId: 'g1', startsOn: TOMORROW, agency: false, record: null },
+        ],
+      }),
+      apprentices: true,
+    });
+    http
+      .expectOne(`/api/v1/compliance?date=${TOMORROW}`)
+      .flush(compliance([site('s1', 'Harbour Lane', 'd1')]));
+    await settle(fixture);
+    http.expectOne('/api/v1/apprentices').flush({
+      records: [
+        {
+          workerId: 'w1',
+          mentorWorkerId: 'w2',
+          kind: 'alternating',
+          startsOn: TOMORROW,
+          endsOn: null,
+          schoolDays: [],
+          adultOn: null,
+        },
+      ],
+    });
+    await settle(fixture);
+    expect(root.querySelector<HTMLSelectElement>('#welcome-colleague-g1')?.value).toBe('w2');
+    expect(root.querySelector('[data-mentor]')?.textContent).toContain('Chosen for you');
+    http.verify();
+  });
+
   // BC27, ADR 0069: a marked order planned tomorrow on a Flemish site with no plans day, shown
   // with its source and a link to its ground-works page, also on a supervisor's published check.
   it('shows ground works with no plans recorded as received, with the source and a link', async () => {
@@ -608,6 +678,39 @@ describe('ReadyCheckSection for a new worker', () => {
     const link = root.querySelector('.items a');
     expect(link?.getAttribute('href')).toBe('/sites');
     expect(link?.textContent).toContain('Open the chain on Sites');
+    http.verify();
+  });
+
+  it('reads the notes about flexi-job workers only when the answer says the company keeps them', async () => {
+    const { fixture, http, root, open } = await render();
+    await open();
+    http
+      .expectOne(`/api/v1/ready-check?date=${TOMORROW}`)
+      .flush({ ...readyAnswer({ date: TOMORROW }), flexiJobs: true });
+    http.expectOne(`/api/v1/compliance?date=${TOMORROW}`).flush(compliance([]));
+    await settle(fixture);
+    http.expectOne(`/api/v1/flexi-jobs/day?date=${TOMORROW}`).flush({
+      date: TOMORROW,
+      workers: [
+        {
+          workerId: 'w1',
+          workerName: 'Ana (synthetic)',
+          firstDay: TOMORROW,
+          agreementSignedOn: null,
+          checkedQuarters: [
+            `${TOMORROW.slice(0, 4)}-Q${Math.ceil(Number(TOMORROW.slice(5, 7)) / 3)}`,
+          ],
+          pensioner: 'yes',
+          basicSafety: true,
+          shifts: [],
+          starts: [],
+        },
+      ],
+    });
+    await settle(fixture);
+    expect(root.querySelector('[data-flexi-day]')?.textContent).toContain(
+      'No framework agreement recorded',
+    );
     http.verify();
   });
 });

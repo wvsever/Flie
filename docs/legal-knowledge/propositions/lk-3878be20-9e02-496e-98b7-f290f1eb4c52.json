@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
   "kind": "obligation",
-  "title": "ORES gas connection regulation (2014), section IV.k: any change in or to the room in which the connection is located, even partly, that affects the accessibility or visibility of the connection may be carried out only in consultation with the GRD; it must always remain possible to watch over the connection",
+  "title": "ORES gas connection regulation (2014), section IV.k: for ORES connections below 250 m³(n)/h the regulation repeats, as a contract term binding the URD, the binding R.T. Gaz art. 105 rule (stated for every Walloon gas connection in lk-1e2de4d7) that any change in or to the room housing the connection that affects its accessibility or visibility may be carried out only in consultation with the GRD and that surveillance of the connection must always remain possible",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -28,31 +28,58 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "l’URD est le seul tenu et bénéficiaire des obligations et droits le concernant issus du\nprésent Règlement"
+    },
+    {
+      "id": "e3",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-aef29745394a5365abdde89c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toute modification dans ou au local dans lequel se trouve, même partiellement, le raccordement, qui a un effet sur l'accessibilité ou la visibilité du raccordement, ne peut être exécutée qu'en concertation avec le GRD. Une surveillance du raccordement doit toujours être possible."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de contradiction entre le présent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
     }
   ],
   "actor": {
-    "text": "The URD (network user), the only party bound by the regulation's obligations (section II); a contractor or the owner acting for it is bound only through its contract with the URD.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Under the ORES contract term, the URD (network user), the only party bound by the regulation's obligations (section II); a contractor or the owner acting for it is bound only through its contract with the URD. The binding R.T. Gaz art. 105 does not name the actor (see lk-1e2de4d7).",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "Carries out changes in or to the connection room that affect the accessibility or visibility of the connection only in consultation with the GRD.",
-    "evidenceIds": ["e1"]
+    "text": "Carries out changes in or to the connection room that affect the accessibility or visibility of the connection only in consultation with the GRD, as R.T. Gaz art. 105 already requires for every Walloon gas connection; IV.k repeats the rule word for word as an operator condition.",
+    "evidenceIds": ["e1", "e3"]
   },
   "conditions": [
     {
       "text": "It must always remain possible to watch over (surveiller) the connection.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Binding basis: R.T. Gaz art. 105 states both sentences as regulation; in case of contradiction the R.T. Gaz prevails over the ORES text.",
+      "evidenceIds": ["e3", "e4"]
     }
   ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
-    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict. The rule itself is binding law in R.T. Gaz art. 105 (archived as walloon-gas-distribution-technical-regulation-2007), which applies to every Walloon gas connection whatever its capacity; this record holds only the ORES repetition for connections below 250 m³(n)/h and its section II actor statement, and depends on lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 for the binding rule.",
+    "In-force status: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it. The archived CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register; agency page, not law, which refers to events of November 2026) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version 24 April 2014, and states that the Walloon Government decree of 12 July 2007 (R.T. Gaz) entered into force on its publication in the Moniteur belge on 21 August 2007; the archived Wallex text of the R.T. Gaz (walloon-gas-distribution-technical-regulation-2007) shows 'En vigueur du 21/08/2007 au ...', with no end date. Whether a newer ORES version has been published on the ORES website, and whether the Wallex text includes every later amendment of the R.T. Gaz, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "The text is impersonal ('ne peut être exécutée'); the actor is read from section II. Flie must not decide whether a change affects accessibility or visibility.",
     "LR5 improvement 2026-12-24: created as an atomic successor of lk-4110802e-d69f-46a6-8c7e-223eb57b7be2 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "LR5 improvement 2026-12-24 (claude-w25-imp, after the final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-ebbddd16d7725dd4f61b5a2f): both final reviews found this record a duplicate of the ACTIVE record lk-1e2de4d7 (R.T. Gaz art. 105). That record is not assigned to this improvement and could not receive a MERGED_FROM back-edge, so this record was narrowed instead of merged: it now cites art. 105 as the binding basis, states IV.k as its operator-condition repetition for ORES connections below 250 m³(n)/h and depends on lk-1e2de4d7. A merge remains open for a session that holds both records.",
+    "LR5 improvement 2026-12-24 (claude-w25-imp, package lp-20c4e3b9bdf2ccdc2db05b10, after the initial reviews claude-w25-rev-a and claude-w25-rev-b of package lp-5e7ca0eddc6083752a674b12 and the final reviews of package lp-3aa73c15845aeade736cf917): the in-force limitation now cites the archived CWaPE register and the Wallex text of the R.T. Gaz instead of saying the status was not checked. All four reviews again found this record a duplicate of lk-1e2de4d7 (MERGE); lk-1e2de4d7 was again not assigned and could not receive the MERGED_FROM back-edge a merge needs, so the merge is still open for a session that holds both records.",
+    "LR5 improvement 2026-12-26: merged into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": null,
@@ -62,6 +89,17 @@
       "target": "lk-4110802e-d69f-46a6-8c7e-223eb57b7be2",
       "evidenceIds": ["e1", "e2"],
       "note": "Atomic successor: IV.k, changes to the connection room only in consultation with the GRD."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0",
+      "evidenceIds": ["e3", "e4"],
+      "note": "The binding rule repeated here is R.T. Gaz art. 105, stated in lk-1e2de4d7 for every Walloon gas connection; the ORES text is subordinate to the R.T. Gaz."
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "MERGED",
+    "reason": "Duplicate: lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 states the same binding rule (R.T. Gaz art. 105) for every Walloon gas connection and now also names the repetition in the ORES regulation. This record is kept as history.",
+    "successorIds": ["lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0"]
+  }
 }

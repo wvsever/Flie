@@ -1,0 +1,525 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1ced135b714284d28a779a1e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-5",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c9eaaf4da8d5541851ec74515d0e738558970b4c",
+  "startedAt": "2026-12-26T05:46:00Z",
+  "completedAt": "2026-12-26T05:46:44Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "sourceSha256": "e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf"
+    },
+    {
+      "sourceId": "public-road-code-royal-decree-2024",
+      "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce"
+    },
+    {
+      "sourceId": "road-code-1975",
+      "sourceSha256": "3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    }
+  ],
+  "assigned": [
+    "lk-8b1df79f-2337-43ae-a52d-652a998c0ea8",
+    "lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1",
+    "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+    "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+    "lk-fad4db37-a539-403d-b13a-65f742923bd3",
+    "lk-7fdba60e-deff-407a-821e-34cf77f55aec",
+    "lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8b1df79f-2337-43ae-a52d-652a998c0ea8",
+      "inputSha256": "c1d8544c169d552937d2677f8ad1f8f64d3fe87d27634118945c623d641d16ab",
+      "outputSha256": "cf99240448ff83aa471870f6503b67e92c89ef1e5d3fb850cb783d70bc35939d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-f f1] The record says a works vehicle would need a free-passage card for a school street, and conditions/0 says access to pedestrian zones and play streets is limited to the listed drivers. Art. 55, § 4 of the same Code provides that arts. 28, § 1, 29, § 1, 30, § 1 and 31, § 1, among others, do not apply to vehicles for the supervision, control and maintenance of the road network where the nature of their task justifies it. Such a road-maintenance vehicle needs neither a listed ground nor a card, so the statement is wrong for a group of vehicles that construction companies use.",
+          "proposedCorrection": "Add art. 55, § 4 as an exception with its text (\"gelden niet voor de voertuigen voor toezicht, controle en onderhoud van het wegennet, als de aard van hun opdracht het rechtvaardigt\"), limit the sentence on the free-passage card and conditions/0 to works vehicles outside that exception, and qualify the last clause of the title in the same way.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e17"],
+          "resolutionNote": "Accepted after reading the archived text. The exception of art. 55, § 4 for road-maintenance vehicles added.",
+          "resolutionEvidence": ["e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-992ed8f5566b44e267ea3e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-197953cf934f7d4421948a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13bb55442f9fff0c4f0aa2cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2a8028eaafe88867e988e83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce7265e10d30eba90d0fe639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1d5b4c4c80010727116520d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72333dac1a20a6467933c6d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8eb1df7721c5aa1b3c71e3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1",
+      "inputSha256": "f89897f819805fa3ae1afedb318da213c96ab126130525ec38da10e516ad3524",
+      "outputSha256": "a2e037f5edd6e198e6e20f873089011cd54d16b97588d630f6dec643581a68a0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round9-20261226-f f1] The condition says temporary lane markings are required \"on category 1 works\". Art. 2.1.1.5° of the ministerial decree of 7 May 1999 stands in point 2.1.1 (motorways) of point 2.1 (works that strongly hinder traffic). It is not repeated in point 2.1.2 (other public roads) or point 2.2 (works that hinder traffic little), so the record widens the duty to category 1 works on all roads.",
+          "proposedCorrection": "Limit the condition to category 1 works on motorways that strongly hinder traffic (point 2.1.1, 5°), and say that the decree does not repeat the duty for the other category 1 works.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "resolutionNote": "Accepted after reading the archived text. The duty to place markings limited to motorway works that strongly hinder traffic.",
+          "resolutionEvidence": [
+            "p-174e657f5f5b2d1a65501433",
+            "p-186b5b51ba86cadcc7612ea6",
+            "p-63e386793d173c824a48ba9a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-174e657f5f5b2d1a65501433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186b5b51ba86cadcc7612ea6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72333dac1a20a6467933c6d7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+      "inputSha256": "a862ac650e8220a71fe83aa77e716761249003e233ea397b92c380fc2ea82fb3",
+      "outputSha256": "8c85acd1127bca084eb06377a8ca93a1abfe47749add0b12e085719f0c8e0265",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round9-20261226-f f1] Art. 5.6.1.3.17 § 4, 2° expressly excepts, for existing tanks, the rules on the construction and liquid-tightness of the bund of tank parks. This record states exactly those rules (strength and tightness of the bund, art. 5.6.1.3.6 § 3), yet the exception leaves § 4, 2° out, and limitations/4 calls it read and not claimed and says that the text does not say expressly that existing tanks in a tank park are not bound. For construction and tightness of the bund it does say so.",
+          "proposedCorrection": "Add art. 5.6.1.3.17 § 4, 2° to the exception with its text (passage p-ccc2a32aaa60b4b0a82f8207), as lk-b2ee843e-4329-4339-8ce2-262e465bca76 does, and restrict the last sentence of limitations/4 to the other rules of art. 5.6.1.3.6 (for example the floor).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The exemption of art. 5.6.1.3.17 § 4 for existing tanks and the short-term storage rule of art. 5.6.1.1.1 § 2 added.",
+          "resolutionEvidence": ["e15", "e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round9-20261226-f f2] The scope condition gives only art. 5.6.1.1.1 § 1. § 2 of the same article takes short-term storage connected with transport by road, rail, water or air out of the rules, except stores in ports, along quays or in railway yards meant for regular short-term storage.",
+          "proposedCorrection": "Add art. 5.6.1.1.1 § 2 (exclusion and its counter-exception) to the scope condition or as an exception, with its text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "resolutionNote": "Accepted after reading the archived text. The exemption of art. 5.6.1.3.17 § 4 for existing tanks and the short-term storage rule of art. 5.6.1.1.1 § 2 added.",
+          "resolutionEvidence": ["e15", "e16", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+      "inputSha256": "21c15790124aa758f847c766af233c88ee3458dd165e55a5e8b208cd54084833",
+      "outputSha256": "ba186d669d291d2fe3df43a736f17b779b834e6655ac886a71fa89b67d1eb4ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round9-20261226-f f1] The scope condition gives only art. 5.6.1.1.1 § 1. § 2 of the same article takes short-term storage connected with transport by road, rail, water or air out of the rules, except stores in ports, along quays or in railway yards meant for regular short-term storage.",
+          "proposedCorrection": "Add art. 5.6.1.1.1 § 2 (exclusion and its counter-exception) to the scope condition or as an exception, with its text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "resolutionNote": "Accepted after reading the archived text. The short-term storage rule of art. 5.6.1.1.1 § 2 added.",
+          "resolutionEvidence": ["e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-fad4db37-a539-403d-b13a-65f742923bd3",
+      "inputSha256": "8aee1817eecc3baa2dc60e8b8bb0ef12af8487cd7aca0b9f593986d34938c96a",
+      "outputSha256": "ee631ca7a3d541311b31a055ad5d3171cfcdb8e3b70c79f75b4c5a20698445fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round9-20261226-f f1] The scope condition gives only art. 5.6.1.1.1 § 1. § 2 of the same article takes short-term storage connected with transport by road, rail, water or air out of the rules, except stores in ports, along quays or in railway yards meant for regular short-term storage.",
+          "proposedCorrection": "Add art. 5.6.1.1.1 § 2 (exclusion and its counter-exception) to the scope condition or as an exception, with its text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "resolutionNote": "Accepted after reading the archived text. The exemption of art. 5.6.1.3.17 § 4 for existing tanks and the short-term storage rule of art. 5.6.1.1.1 § 2 added.",
+          "resolutionEvidence": ["e16", "e17", "e18"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus run-opus-round9-20261226-f f2] Art. 5.6.1.3.17 § 4, 1° excepts the construction and placement of the tanks for existing tanks, which bears directly on this record (placing tanks on a support). It is only in a limitation, which adds that the text does not say expressly that existing tanks in a tank park are not bound.",
+          "proposedCorrection": "Move the exemption of § 4, 1° to the exception on existing tanks and restrict the last sentence of the limitation to what is really left open.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The exemption of art. 5.6.1.3.17 § 4 for existing tanks and the short-term storage rule of art. 5.6.1.1.1 § 2 added.",
+          "resolutionEvidence": ["e16", "e17", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccc2a32aaa60b4b0a82f8207",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7fdba60e-deff-407a-821e-34cf77f55aec",
+      "inputSha256": "99bb9a149cde38e5762e95654679a7d09e8405677a7aba05b89f31beca76f082",
+      "outputSha256": "1061fc0e09264ee0e00472f506b7d046283c58a93170a2b9349e1097126adabe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-opus-round9-20261226-f f1] The kind is definition, but the action states who may give directions, where they may not and that road users must obey at once; that is a rule of conduct, not a definition.",
+          "proposedCorrection": "Change the kind to the one used for duties and limits (obligation).",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Classified as an obligation, because the article sets rules of conduct.",
+          "resolutionEvidence": [
+            "p-c34b042a516085d211394907",
+            "p-625220546926f686841918c0",
+            "p-179d4bbb17da0e07f23a2add"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c34b042a516085d211394907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-625220546926f686841918c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-179d4bbb17da0e07f23a2add",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-983e1c4129ba1de1cc6c6be4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc",
+      "inputSha256": "ef4ad7872dc7fdf83721629ba3fef6f1822219214f73c4e60a2adb662e881128",
+      "outputSha256": "87cd83d78f62866017f9b4006f80c35326f98c13ac7d6fc106747c79e6e00639",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round9-20261226-f f1] The title says search lights and work projectors may never hinder other drivers (art. 32.1), but the action leaves that second limit out.",
+          "proposedCorrection": "Add to the action that search lights and work projectors never hinder other drivers, with the sentence of art. 32.1.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "resolutionNote": "Accepted after reading the archived text. The ban on hindering other drivers added to the action.",
+          "resolutionEvidence": ["e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e203cc77dc0cc85c61220747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72333dac1a20a6467933c6d7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

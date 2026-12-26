@@ -45,11 +45,31 @@
       "versionStart": "2012-06-01",
       "versionEnd": "",
       "quote": "5° ervoor zorgen dat pcb-houdende apparaten zo spoedig mogelijk worden gereinigd of verwijderd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-0356f74ee647624047d716e0",
+      "versionId": "1546414",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "63° pcb-houdend apparaat : elk toestel dat pcb's bevat of heeft bevat, zoals transformatoren, condensatoren, recipiënten die resthoeveelheden bevatten, en dat niet is gereinigd. Tenzij redelijkerwijs het tegendeel kan worden aangenomen, worden toestellen die mogelijk pcb's bevatten als pcb-houdende apparaten beschouwd;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-c5b6bd54ce2227a44c9f78ec",
+      "versionId": "1191427",
+      "versionStart": "2012-06-01",
+      "versionEnd": "",
+      "quote": "Apparaten en onderdelen van toestellen die minder dan 1 liter pcb's bevatten, moeten worden verwijderd op het einde van hun gebruiksduur."
     }
   ],
   "actor": {
-    "text": "The holder of PCB-containing devices (houder van pcb-houdende apparaten): the natural or legal person that has PCBs or a PCB-containing device in its possession.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "The holder of PCB-containing devices (houder van pcb-houdende apparaten): the natural or legal person that has PCBs or a PCB-containing device in its possession. A PCB-containing device is any device that contains or has contained PCBs, such as transformers, capacitors and receptacles containing residual quantities, and that has not been cleaned; unless the contrary can reasonably be assumed, devices that may contain PCBs are regarded as PCB-containing devices (art. 1.2.1, § 2, 63°).",
+    "evidenceIds": ["e1", "e2", "e5"]
   },
   "action": {
     "text": "Ensures that used PCBs are removed and that PCB-containing devices are cleaned or removed.",
@@ -59,18 +79,24 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "As soon as possible.",
+      "text": "As soon as possible (§ 1, 4° and 5°).",
       "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "Art. 5.2.8.11 (version from 1 June 2012) separately provides that devices and parts of devices containing less than 1 litre of PCBs must be removed at the end of their useful life. The archived text does not say how that rule relates to the duty of § 1, 5° to clean or remove PCB-containing devices as soon as possible, for example whether it sets the time for such small devices instead; this is left open, and § 1, 5° is not stated here as applying unqualified to them.",
+      "evidenceIds": ["e6"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Archived Codex Vlaanderen consolidation of VLAREMA (SHA-256 b36642e6…); art. 5.2.8.4 is shown in a single version (Codex version 1191420, from 1 June 2012, no end date recorded). Whether that version is still in force on 9 December 2026, and any later amendment, was not verified. The holder definition is quoted from art. 1.2.1, § 2, 40° in its version from 23 July 2026.",
+    "Archived Codex Vlaanderen consolidation of VLAREMA (SHA-256 b36642e6…); art. 5.2.8.4 is shown in a single version (Codex version 1191420, from 1 June 2012), with no end date and no later version recorded in the archive. Amendments made after the archived consolidation were not checked. The holder and device definitions are quoted from art. 1.2.1, § 2, 40° and 63°, in their version from 23 July 2026.",
     "For devices that must be inventoried (more than 1 litre of PCBs, art. 5.2.8.1), art. 5.2.8.5, § 1 (version from 27 August 2021) requires immediate taking out of use and cleaning or disposal within at most six months, and § 3 makes the executor of demolition works collect devices freed during demolition separately and take them to a permitted installation; see lk-a12c5c98-b242-47b9-a639-ba164c465ab6. Not restated here.",
-    "A construction company is a holder only where it owns or keeps such devices (for example in its own premises); a contractor working near another holder's device does not take over the holder's duties under this article. ",
+    "A construction company is a holder only where it owns or keeps such devices (for example in its own premises); a contractor working near another holder's device does not take over the holder's duties under this article.",
     "Annex 1, art. 24, to the Omgevingshandhavingsbesluit of 23 May 2025 (text from 23 July 2026) lists failing to meet art. 5.2.8.4, § 1, 1° to 3°, and § 2 as an infringement (inbreuk), as did annex VIII to the 2008 enforcement decree reproduced in the VLAREMA Codex item; § 1, 4° and 5° are in neither list. That listing is a rule of another instrument and is quoted in lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1, not turned into a claim here; the amount of a fine and who imposes it were not examined.",
     "The other duties of the holder under art. 5.2.8.4 are in lk-815cb006-c17d-4baf-b8bb-92787a73684e (notification and changes) and lk-1d9be1b2-6f99-488f-800f-fcf7f7354251 (labelling).",
     "LR5 improvement 2026-12-24: split from lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1, which a blind Opus review (claude-w25-rev-a) found joined five duties of the PCB holder with different triggers and deadlines and added the infringement listing of another instrument (another, claude-w25-rev-b, asked to move that listing out); this record states the removal and cleaning duties of § 1, 4° and 5°.",
+    "Devices and parts of devices containing less than 1 litre of PCBs, and the dismantling and street-lighting rules of arts. 5.2.8.12 and 5.2.8.13, are stated in lk-7b268826-51fe-4b74-b1d7-5428d26e8dcb.",
+    "LR5 improvement 2026-12-25: after a review by claude-w25-rev-b, added art. 5.2.8.11 (devices under 1 litre removed at the end of their useful life) with its unsettled relation to the 'as soon as possible' duty of § 1, 5°, added the presumption of art. 1.2.1, § 2, 63° to the holder, and corrected the currency note.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": null,
@@ -81,5 +107,18 @@
       "evidenceIds": ["e3", "e4"],
       "note": "Atomic successor (art. 5.2.8.4, § 1, 4°-5°, removal and cleaning) of the compound original, from the same archived text."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-07-23",
+      "evidenceIds": ["e2"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREMA art. 1.2.1, from which the definition of the holder is quoted: the latest version start among the quoted passages. Art. 5.2.8.4 is quoted from its version from 1 June 2012, so the rule itself probably applied earlier; the earlier text of the definition is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

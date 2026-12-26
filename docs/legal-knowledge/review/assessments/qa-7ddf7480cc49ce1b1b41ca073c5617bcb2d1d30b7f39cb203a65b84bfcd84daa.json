@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+  "propositionDigest": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+    "arei-amendment-royal-decree-2026-07-20-gazette": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c",
+    "electrical-installations-book-3-2025-nl": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv832b",
+  "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+  "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Article 25 removes the d.7.1 title, replaces the introductory exception, renumbers table 7.10 and replaces Dutch wording. The record wrongly says that calculations are revised and leaves out the repeal of d.7.2 from the rule itself.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The amending text is clear, but the wording it replaced cannot be confirmed for the period before 1 October 2026 without the 2023 amending decree.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "p-22a5f98a03a3ce1da345486c",
+        "p-b0944917b2c6e77705a46f36",
+        "p-167b966a860b20681e9a22bf",
+        "p-023941382c71827971e97f83",
+        "p-87da42a2ae5a77c473cbf0b5",
+        "p-ea433ac2ea7acff33d424773"
+      ],
+      "missingSources": [
+        "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The repeal of d.7.2 is not quoted.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "In force since 1 October 2026: first day of the second month after publication on 10 August 2026 (article 36).",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["p-22a5f98a03a3ce1da345486c", "p-b0944917b2c6e77705a46f36"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "In force since 1 October 2026, but the effect described in the record is not fully right.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Designer, builder or operator of electricity transmission or distribution installations",
+        "jurisdiction": "BE",
+        "facts": [
+          "The installation falls under chapter 7.1 of Book 3 of the AREI",
+          "The date is 1 October 2026 or later"
+        ],
+        "sectorContext": {
+          "status": "UNKNOWN"
+        }
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Several separate changes in one record.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Related records were seen only as titles, not compared in full, to keep this review blind.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The repeal that belongs to the removed exception is missing from the rule.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "e5"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Concerns overhead lines for electricity transmission and distribution, not ordinary building work; only a contractor that builds such lines meets it.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INCORRECT_INTERPRETATION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "findingId": "f4",
+      "subcode": "NON_ATOMIC"
+    },
+    {
+      "findingId": "f5",
+      "subcode": "INCORRECT_TIMING"
+    }
+  ]
+}

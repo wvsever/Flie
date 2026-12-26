@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-43391dac-82b6-47e7-8491-779c8a8689ad",
+  "kind": "threshold",
+  "title": "Maximum EPB reporter fine under art. 13.4.7: 10 euro per unit of protected volume newly built, renovated or changing use, and never more than 20,000 euro; the unit is printed 'm®' in the archived text",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-4b635ddde11d70c6673968c4",
+      "versionId": "1540876",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "De maximale boete bedraagt 10 euro per m® beschermd volume dat nieuw gebouwd wordt, gerenoveerd wordt of een functiewijziging ondergaat en bedraagt niet meer dan 20.000 euro."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-1a262cc0187d1d6909e27ed9",
+      "versionId": "1540876",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 1. Als bij controle blijkt dat de EPB-aangifte niet met de werkelijkheid overeenstemt, legt het VEKA tot vijf jaar na het indienen van de EPB-aangifte de verslaggever een administratieve geldboete op van :"
+    },
+    {
+      "id": "e3",
+      "sourceId": "be-2017011332-gazette-article",
+      "sourceSha256": "98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb",
+      "passageId": "p-a6f301e2475006272a87643e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"De maximale boete bedraagt 10 euro per m® beschermd volume dat nieuw gebouwd wordt, gerenoveerd wordt of een functiewijziging ondergaat en bedraagt niet meer dan 20.000 euro.\""
+    }
+  ],
+  "actor": {
+    "text": "VEKA, when it fines the EPB reporter under art. 13.4.7 § 1.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "The maximum fine is 10 euro per unit of protected volume that is newly built, renovated or undergoes a change of use, and is not more than 20,000 euro.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "10 euro per unit of protected volume newly built, renovated or changing use; the archived text prints the unit as 'm®'.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "At most 20,000 euro.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "P1-011 package rq-fa5b756d52c7318f0a36359912d42929 (original record lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6).",
+    "Archived Codex version 1540876 of art. 13.4.7 of the Energy Decree, in force from 21 March 2026 with no end date in the archive; the authentic Belgian Official Gazette text was not read.",
+    "Unit not verified: the archived consolidation prints 'm®'. The parallel art. 13.4.6 (archived version 1490038 from 17 December 2023) uses 'per m3 ... beschermd volume' in its maximum, which suggests cubic metres, but a GPT-6.2 reviewer's reading of the Belgian Official Gazette of 30 March 2017 (decree of 17 February 2017, art. 23, 5°) is not archived and was not read. Do not rely on a per-m3 cap until the authentic text is archived.",
+    "Applies to the fine of lk-3453a663-643e-4742-badf-1a0853148f6f; whether the cap also limits the § 5 fines was not decided by the text read.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6 after blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-1e858cfaa01add3f935b7109) and a GPT-6.2 review (chatgpt-p1-011-20261214-review) found it bundled separate rules and omitted the trigger, the five-year limit and § 2; quotations re-checked against the archived Codex text.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound original, from the same archived text."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-3453a663-643e-4742-badf-1a0853148f6f",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Caps the fine VEKA imposes under art. 13.4.7 § 1."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 13.4.7 of the Energy Decree. The maximum is older: Art. 23, 5°, of the decree of 17 February 2017, archived in its Gazette text, already has the same sentence, with the same misprinted unit \"m®\". The later date is that of the present version of the fine to which the maximum applies."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date and no later version of the article is archived; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

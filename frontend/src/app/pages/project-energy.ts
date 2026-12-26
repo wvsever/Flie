@@ -15,6 +15,8 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { localToday } from '../shared/today';
+import { ProjectDocumentList } from './project-documents';
+import type { ProjectDocuments } from './project-document-rules';
 import {
   choices,
   ENERGY_PARTS,
@@ -39,7 +41,7 @@ const EMPTY: EnergyFile = { askedOn: null, givenOn: null, parts: [], version: 0 
  */
 @Component({
   selector: 'flie-project-energy',
-  imports: [RouterLink],
+  imports: [ProjectDocumentList, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Unscoped so the print rule can hide the rest of the page; it loads with this page only.
   encapsulation: ViewEncapsulation.None,
@@ -75,6 +77,11 @@ const EMPTY: EnergyFile = { askedOn: null, givenOn: null, parts: [], version: 0 
     @media print {
       body.printing-energy * {
         visibility: hidden;
+      }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-energy:has(.energy-sheet)
+        :not(:has(.energy-sheet), .energy-sheet, .energy-sheet *) {
+        display: none;
       }
       body.printing-energy .energy-sheet,
       body.printing-energy .energy-sheet * {
@@ -269,6 +276,17 @@ const EMPTY: EnergyFile = { askedOn: null, givenOn: null, parts: [], version: 0 
             </div>
           </form>
 
+          <section class="card" aria-labelledby="energy-documents">
+            <h2 id="energy-documents">{{ i18n.t('energy.documents') }}</h2>
+            <p class="muted small">{{ i18n.t('energy.documentsHint') }}</p>
+            <flie-project-documents
+              [projectId]="id()"
+              [stored]="documents()"
+              [parts]="partsNamed()"
+              (changed)="readDocuments()"
+            />
+          </section>
+
           <section class="card" aria-labelledby="energy-preview">
             <h2 id="energy-preview">{{ i18n.t('energy.preview') }}</h2>
             @if (changed()) {
@@ -312,6 +330,9 @@ const EMPTY: EnergyFile = { askedOn: null, givenOn: null, parts: [], version: 0 
                     } @empty {
                       <li>{{ i18n.t('energy.evidenceNone') }}</li>
                     }
+                    @for (sheet of sheets(line.part); track sheet.id) {
+                      <li>{{ i18n.t('energy.dataSheet', { name: sheet.title }) }}</li>
+                    }
                   </ul>
                   <div class="energy-photos">
                     @for (link of links(line); track link.key) {
@@ -353,6 +374,10 @@ export class ProjectEnergy implements OnInit {
   protected readonly label = signal('');
   /** Null until the server answered. */
   protected readonly stored = signal<EnergyEvidence | null>(null);
+  protected readonly documents = signal<ProjectDocuments>({ documents: [], ready: false });
+  protected readonly partsNamed = computed(
+    () => this.stored()?.file?.parts.map(({ part }) => part) ?? [],
+  );
   protected readonly draft = signal<EnergyFile>(EMPTY);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ key: MessageKey; error: boolean } | null>(null);
@@ -378,6 +403,16 @@ export class ProjectEnergy implements OnInit {
     const stored = await this.api.get<EnergyEvidence>(this.path());
     this.stored.set(stored);
     this.draft.set(stored.file ?? EMPTY);
+    if (stored.enabled && stored.file !== null) await this.readDocuments();
+  }
+
+  protected async readDocuments(): Promise<void> {
+    this.documents.set(await this.api.get<ProjectDocuments>(`/projects/${this.id()}/documents`));
+  }
+
+  /** The product documents added for a part, to name on the printed sheet. */
+  protected sheets(part: EnergyPart): ProjectDocuments['documents'] {
+    return this.documents().documents.filter((one) => one.part === part);
   }
 
   protected partKey(part: EnergyPart): MessageKey {

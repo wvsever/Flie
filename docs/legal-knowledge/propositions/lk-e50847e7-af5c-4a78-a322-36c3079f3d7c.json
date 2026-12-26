@@ -2,17 +2,35 @@
   "schemaVersion": "1.2.0",
   "id": "lk-e50847e7-af5c-4a78-a322-36c3079f3d7c",
   "kind": "financial",
-  "title": "PC 124 travel-cost scale B (other means of transport) from 1 February 2026: weekly travel-cost refund by actual total daily distance",
+  "title": "PC 124 travel-cost scale B (own means of transport other than the train) from 1 February 2026: weekly travel-cost refund by actual total daily distance; not for the journey in an employer's vehicle and not for cyclists",
   "actor": {
-    "text": "PC 124 employer of manual workers who travel by means other than train (scale B).",
-    "evidenceIds": ["e2"]
+    "text": "PC 124 employer of manual workers who travel by their own means other than the train (scale B; art. 4 of the travel CAO of 30 September 2019), subject to the exceptions below.",
+    "evidenceIds": ["e2", "e17"]
   },
   "action": {
-    "text": "Scale B column 2 gives the weekly travel-cost refund (terugbetaling reiskosten, bedrag per week) according to the actual total distance travelled per day in km (column 1).",
-    "evidenceIds": ["e3", "e4"]
+    "text": "Scale B column 2 gives the weekly travel-cost refund (terugbetaling reiskosten, bedrag per week) according to the actual total distance travelled per day in km (column 1) by the worker's own means.",
+    "evidenceIds": ["e3", "e4", "e17"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "When a worker uses several means of transport, the part by train is calculated under scale A and the part by other means under scale B, and the two amounts are added (art. 4).",
+      "evidenceIds": ["e18"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Where the employer provides a vehicle for the journeys, this refund is due only for any journey between the worker's home and the pick-up point agreed at company level, not for the journey in that vehicle; the mobility allowance is due over the whole route (art. 2, § 2; amounts in lk-b8a1565d-56d8-401f-b010-ab69549d513a).",
+      "evidenceIds": ["e19", "e20"]
+    },
+    {
+      "text": "A worker who travels by bicycle receives a bicycle allowance instead of this refund and of the mobility allowance (art. 6, in the wording in force from 1 September 2023; the replacement of art. 6 from 1 October 2026 by the agreement of 5 February 2026, for which no binding royal decree is archived, keeps this rule). The amounts are in lk-1983b488-67dc-458e-af80-61a4e74a59df.",
+      "evidenceIds": ["e21", "e22", "e23", "e24"]
+    },
+    {
+      "text": "Young people employed under a contract in a dual learning scheme: art. 1, third paragraph, extends only the provisions on the mobility allowance to them, not this refund of travel costs.",
+      "evidenceIds": ["e25"]
+    }
+  ],
   "timing": [
     {
       "text": "Scale valid from 1 February 2026.",
@@ -26,7 +44,7 @@
     }
   ],
   "limitations": [
-    "Research package rq-fc08fc50331fdc1912458ccf324efcfe (9 passages, all read; evidence e15 is from the context passage p-d73a53c72605d38cbb7a640e, last page). The source is a copy published by a signatory union (ABVV Algemene Centrale), authority SECONDARY; the underlying deposit and any royal decree making the scales binding are not in this source. The source page states the scales are issued under the PC 124 travel CAO of 30 September 2019 (made generally binding by the royal decree of 6 September 2020, Gazette of 7 October 2020, archived as source pc124-travel-cao-2019-binding-2020-09-06); conditions for entitlement (who receives which allowance, driver categories, 10 km rules, mode of transport) are in that CAO, not in the table.",
+    "Research package rq-fc08fc50331fdc1912458ccf324efcfe (9 passages, all read; evidence e15 is from the context passage p-d73a53c72605d38cbb7a640e, last page). The source is a copy published by a signatory union (ABVV Algemene Centrale), authority SECONDARY; the underlying deposit and any royal decree making the scales binding are not in this source. The source page states the scales are issued under the PC 124 travel CAO of 30 September 2019 (made generally binding by the royal decree of 6 September 2020, Gazette of 7 October 2020, archived as source pc124-travel-cao-2019-binding-2020-09-06); the conditions for entitlement are in that CAO, not in the table; those that limit this refund are stated above, and those of the mobility allowance (driver categories, 10 km rule) are in lk-b8a1565d-56d8-401f-b010-ab69549d513a. The CAO does not say how the weekly amount is reduced for a week in which the worker travels on fewer days, or on days with different distances.",
     "Table geometry checked against pdftotext -layout output: columns are (1) actual total distance per day in km, (2) weekly travel-cost refund, (3) mobility allowance passenger, (4) driver alone, (5) driver of personnel, the last three per day. The column header in column 1 says total actual daily distance (\"totale afstand per dag\"), unlike scale A. The refund reaches EUR 154.00 at 284 km and stays at that amount up to the last row, 350 km (rows 284-350 checked, including context passage p-ec913d022a68deec6a3f4a41, which is not cited).",
     "Amounts valid from 1 February 2026 in a secondary-source copy; later indexation not verified. Flie computes no pay. No executable rule; empty collections do not imply absence."
   ],
@@ -192,6 +210,96 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Bij elke wijziging van de tarieven van het spoorwegvervoer wordt het bedrag van de terugbetaling van de reiskosten vermeld in de barema's A en B aangepast."
+    },
+    {
+      "id": "e17",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-85a59317d3973ab6969be3e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de arbeiders die zich op eigen kracht met een ander vervoermiddel dan de trein verplaatsen, is het bedrag van de terugbetaling van de reiskosten opgenomen in barema B. Dit barema bepaalt het wekelijks verschuldigd bedrag voor de werkelijke totale afstand die per dag wordt afgelegd."
+    },
+    {
+      "id": "e18",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-85a59317d3973ab6969be3e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet de tegemoetkoming afzonderlijk berekend worden voor het traject dat de arbeider per trein aflegt (barema A) en voor het traject dat hij met andere vervoermiddelen aflegt (barema B), en worden de aldus bekomen bedragen opgeteld."
+    },
+    {
+      "id": "e19",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-b89727b6d49ff2e7e3191202",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de werkgever voor de verplaatsingen een voertuig ter beschikking stelt, genieten de arbeiders van een terugbetaling van de reiskosten zoals hierna bepaald voor de eventuele verplaatsing tussen hun woonplaats en de opstapplaats en van de mobiliteitsvergoeding over het ganse traject."
+    },
+    {
+      "id": "e20",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-b89727b6d49ff2e7e3191202",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de op ondernemingsniveau afgesproken plaats van waaruit en tot waar de arbeider gebruik maakt van het voertuig dat de werkgever ter beschikking stelt."
+    },
+    {
+      "id": "e21",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "sourceSha256": "c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31",
+      "passageId": "p-c9161992e2d90cd627b15edb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De arbeider die zich met de fiets verplaatst, ontvangt een fietsvergoeding in plaats van de terugbetaling van de reiskosten en de mobiliteitsvergoeding bedoeld in de artikelen 4 en 5 van deze collectieve arbeidsovereenkomst."
+    },
+    {
+      "id": "e22",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "sourceSha256": "c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31",
+      "passageId": "p-ec08af7588c73f51f927e13e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze collectieve arbeidsovereenkomst treedt in werking op 1 september 2023."
+    },
+    {
+      "id": "e23",
+      "sourceId": "pc124-cao-2026-02-05-travel",
+      "sourceSha256": "b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a",
+      "passageId": "p-06bbf511c15d67ac256e6d15",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "verplaatst, ontvangt een fietsvergoeding in reçoit une indemnité de déplacement à\nplaats van de terugbetaling van de reiskosten en bicyclette au lieu d'un remboursement des frais\nde mobiliteitsvergoeding bedoeld in de artikelen de déplacement et de l'indemnité de mobilité"
+    },
+    {
+      "id": "e24",
+      "sourceId": "pc124-cao-2026-02-05-travel",
+      "sourceSha256": "b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a",
+      "passageId": "p-d8aa833bce7307c9268be136",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "werking op 1 oktober 2026."
+    },
+    {
+      "id": "e25",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-e039303bf87e4359f6a75525",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze collectieve arbeidsovereenkomst betreffende de toekenning van een mobiliteitsvergoeding zijn eveneens van toepassing op de jongeren tewerkgesteld met een overeenkomst in een stelsel van duaal leren."
     }
   ],
   "review": null,

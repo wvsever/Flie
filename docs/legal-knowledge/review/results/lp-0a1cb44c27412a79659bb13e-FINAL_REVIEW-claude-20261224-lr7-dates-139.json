@@ -1,0 +1,1566 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0a1cb44c27412a79659bb13e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-139"
+  },
+  "baseCommit": "dbdafb79fd78d5c5ed55b97a1ac1f193f13b04f6",
+  "startedAt": "2026-12-24T21:20:54Z",
+  "completedAt": "2026-12-24T21:34:36Z",
+  "assigned": [
+    "lk-0142914c-7d30-4e41-bdcb-b37e22ef2f6d",
+    "lk-06fbea06-e6de-4830-a49d-6fa645542488",
+    "lk-2cfff338-7a51-4521-bad5-fc154b2d8825",
+    "lk-5a83f675-4851-4c11-aed6-c6a4abcb4245",
+    "lk-5de542cc-1ea7-4dfc-8964-06f0112365eb",
+    "lk-676e6a33-8214-49d1-9862-c32ffbc7903c",
+    "lk-6b8103fc-d100-456c-aa60-b11e5e565805",
+    "lk-72bdc899-757e-42dc-acfe-8dafe5f8f375",
+    "lk-755302d4-db31-4a41-b8cb-31e602d80f32",
+    "lk-77a585db-2929-49bd-b54a-4e1c55d2857a",
+    "lk-7d89509f-785e-4b54-bbf9-a097e17074cb",
+    "lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0",
+    "lk-a2753752-ef05-4b24-bd5a-4ba04c269e3a",
+    "lk-a7907ff2-51c7-4b95-87b9-811e282340ba",
+    "lk-b9698699-68c1-4f00-9d7c-fccdad640d62",
+    "lk-ec5e4306-35c9-4556-a7cd-6a5940ff8edb",
+    "lk-ec68e73d-bd7c-4503-87a1-a86a2dc4ec03",
+    "lk-fb432fc6-c99b-4f85-aaeb-7d0461593354",
+    "lk-fcef39cc-a70f-4e83-b34b-079b4e8e2d20",
+    "lk-fd5fc5ff-b118-408c-870b-a93032328133"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0142914c-7d30-4e41-bdcb-b37e22ef2f6d",
+      "inputSha256": "621103f3d36ab4225005e459adfc9346028e7cef275c6d43e02f14ff0652d501",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "explanation": "The timing text still says that the application date of the 2024 change is unknown, while legalValidity now gives 20 May 2024.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the 2024 wording applies since 20 May 2024 according to the consolidated text.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e9", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a9b4fde55e8fc439d0ceef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43034cccaf205fe78d0cf4a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6669363459f4dba858ecf99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8dea2ed5d5c928210effe4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b203b33a1e619f0b63e7cc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9ce22de2f0ed470da00e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6b0a724d4c51c400eb15907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee85d8ef94877a53fe881aef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0114a4c31de5a0e47075c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (commencement article): not archived."
+      ],
+      "notes": "Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early. No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "621103f3d36ab4225005e459adfc9346028e7cef275c6d43e02f14ff0652d501",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-06fbea06-e6de-4830-a49d-6fa645542488",
+      "inputSha256": "94e2f7af5bf7153e2d0f158ce9408f1e109b6aef91950d35ecc1cd4ac958ce03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-161dd191316140187eb30e2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31287c6048bc3d563ae7b3bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3318ae33ffca77bf31a5a82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6669363459f4dba858ecf99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6143bb73c1ee9d95953493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-720d2bb18bd6e01bfcf6d559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c3b44df7da5ddc0de2e9da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78fab9a7c0806617578c78c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b203b33a1e619f0b63e7cc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ade3c3f134a14dc089273c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a269a5cb43af42cae11c389f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d07495a11a7f74cc67658144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5e991f4f8c725d9ef78c0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee85d8ef94877a53fe881aef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73bc961f64324137555f06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0114a4c31de5a0e47075c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (commencement article): not archived."
+      ],
+      "notes": "Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early. No web source was consulted; amendments after the archive dates were not checked. Not blind: the record's own text reports an earlier review of this record. No review result file was opened.",
+      "attestation": {
+        "propositionSha256": "94e2f7af5bf7153e2d0f158ce9408f1e109b6aef91950d35ecc1cd4ac958ce03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-2cfff338-7a51-4521-bad5-fc154b2d8825",
+      "inputSha256": "acb3c3485982380c730a1590ab1eaba95fc6f87939b3847363d37d0bf3dac020",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-261c31e387d350cf8f35fb0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-497d9c520481d2ddae055b14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1e5dc2b3996a89d0b84e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd9e315468013acf0b11661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a4cc34a52d574f644e79f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8aa990b25ee391b40ffc84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d91d7f23590f907fd8068e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b28b09a7b7649dae4b80ae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2db6785ed14161a2e26feb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbfe27826863c9761db862fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eafef34c59b4076e9712c491",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef02f57890546e6dcefb4705",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 1bis of the Royal Decree of 14 November 2011 carries the marker of the Royal Decree of 3 February 2014 for 23 March 2014; the other cited parts are older. The 2016 change of art. 2 concerns other cases. No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "acb3c3485982380c730a1590ab1eaba95fc6f87939b3847363d37d0bf3dac020",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Art. 1bis of the Royal Decree of 14 November 2011 carries the marker of the Royal Decree of 3 February 2014 for 23 March 2014; the other cited parts are older. The 2016 change of art. 2 concerns other cases.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5a83f675-4851-4c11-aed6-c6a4abcb4245",
+      "inputSha256": "a65e84971b39dd5043300fd82a5d13e7ff1a3f410d4b54a2dc0827ad99b75f65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0328e412d586d75d3085e1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0332489df9b9a94ba03a563a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159c1be156b3b7551430bdcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496ba8c57f2e2c7ec0ad8d0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f15dadf9f549047380c467b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b152d3bf230e14506917cb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a8293c03a3e6aae6091354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bad31b9a2d3d16c2d9c6bc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de8b9c97e706f460659482d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. XII.13 of the Code of Economic Law carries the marker for 31 May 2014; the Royal Decree of 4 April 2003 it is combined with has applied since 28 May 2003. The latest part sets the date. No web source was consulted; amendments after the archive dates were not checked.",
+      "dependencyDigests": {
+        "lk-48d5e5e1-88f4-48bf-a6ec-99317ead15ca": "451c62eaebfd6c4570465e3b283a67ffe5c0dcb54247d00ec9e434e61776a4df"
+      },
+      "attestation": {
+        "propositionSha256": "a65e84971b39dd5043300fd82a5d13e7ff1a3f410d4b54a2dc0827ad99b75f65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Art. XII.13 of the Code of Economic Law carries the marker for 31 May 2014; the Royal Decree of 4 April 2003 it is combined with has applied since 28 May 2003. The latest part sets the date.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5de542cc-1ea7-4dfc-8964-06f0112365eb",
+      "inputSha256": "1c78da6ad549bde08622077457d3839ba879fb30b47b95467b850282eafde673",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a4a6fb1cbd009fa65359da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3214da8f50c5381da03bc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20cef7523ad284bff1369f2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e8330add7ff924ecfc316e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a9b4fde55e8fc439d0ceef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54820b4fdec60993579a490a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bcd14f72bb872eb0228aaa1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-720d2bb18bd6e01bfcf6d559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a269a5cb43af42cae11c389f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0dbc21a695e20f3d0645fea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bef7d1fcbbf11cc0ae191944",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c947b9ae3d5d6d6f23268da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcdb95c32ddc97a31a8db0ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The cited articles of the Code of Economic Law were inserted by the Act of 21 July 2016, in force 28 September 2016 (Royal Decree of 14 September 2016, art. 1); the eIDAS rules relied on are older. No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "1c78da6ad549bde08622077457d3839ba879fb30b47b95467b850282eafde673",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: The cited articles of the Code of Economic Law were inserted by the Act of 21 July 2016, in force 28 September 2016 (Royal Decree of 14 September 2016, art. 1); the eIDAS rules relied on are older.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-676e6a33-8214-49d1-9862-c32ffbc7903c",
+      "inputSha256": "da1ba8f08554511321d26528c116b9d79e999f1a17aa937e4dea75fa8e49db1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ffb5255801e443eb5c5b9d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35347c55252aeb07af5a9e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b650332081dddd908632581",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e076038a353ee8d1ba96128b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 1bis of the Royal Decree of 14 November 2011 carries the marker of the Royal Decree of 3 February 2014 for 23 March 2014; the other cited parts are older. The 2016 change of art. 2 concerns other cases. No web source was consulted; amendments after the archive dates were not checked. Not blind: the record's own text reports an earlier review of this record. No review result file was opened.",
+      "attestation": {
+        "propositionSha256": "da1ba8f08554511321d26528c116b9d79e999f1a17aa937e4dea75fa8e49db1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Art. 1bis of the Royal Decree of 14 November 2011 carries the marker of the Royal Decree of 3 February 2014 for 23 March 2014; the other cited parts are older. The 2016 change of art. 2 concerns other cases.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6b8103fc-d100-456c-aa60-b11e5e565805",
+      "inputSha256": "4d2f79c1494d50e412b551b1edc7d70816a65d9b4b71928d5e8ec1cbef91bd47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-176873c91bdc4d565c74b069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cdc1fd20befe5e85eebfdd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eff3b69f4dbce67df4304b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5065069b89c2f1874ee58e26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720d5fce4991c1e7931a6b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9caf163350a134095d85f502",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "eIDAS art. 52(2) sets 1 July 2016 as general application date; its exceptions do not cover the cited articles, whose cited paragraphs carry no later marker. No web source was consulted; amendments after the archive dates were not checked. Not blind: the record's own text reports an earlier review of this record. No review result file was opened.",
+      "attestation": {
+        "propositionSha256": "4d2f79c1494d50e412b551b1edc7d70816a65d9b4b71928d5e8ec1cbef91bd47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: eIDAS art. 52(2) sets 1 July 2016 as general application date; its exceptions do not cover the cited articles, whose cited paragraphs carry no later marker.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-72bdc899-757e-42dc-acfe-8dafe5f8f375",
+      "inputSha256": "383ec75399ca3d6a601fd4d69ce9dcd8107a4654ab242b0f639a277d3ad7c247",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a9959fb7eb3282c9fff514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aafbe7c4992e3984758d13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The amendment marker on the cited art. 51bis gives 13 May 2003. No web source was consulted; amendments after the archive dates were not checked. Not blind: the record's own text reports an earlier review of this record. No review result file was opened.",
+      "attestation": {
+        "propositionSha256": "383ec75399ca3d6a601fd4d69ce9dcd8107a4654ab242b0f639a277d3ad7c247",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: The amendment marker on the cited art. 51bis gives 13 May 2003.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-755302d4-db31-4a41-b8cb-31e602d80f32",
+      "inputSha256": "4265f3eacf223f1a82d2c231667deb2e8a29db0d83fb4821c438e9728c7eba7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0203f0c6dac63c7c94cd6f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b8c32af005c43cda31b3c79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64985c7763bd2bba5df612fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b216dd26bd08484621670ee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c44280f6c0ee9b7bfc869be6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e657efc76f99efc74e4a744c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "eIDAS art. 52(2) sets 1 July 2016 as general application date; its exceptions do not cover the cited articles, whose cited paragraphs carry no later marker. No web source was consulted; amendments after the archive dates were not checked. Not blind: the record's own text reports an earlier review of this record. No review result file was opened.",
+      "attestation": {
+        "propositionSha256": "4265f3eacf223f1a82d2c231667deb2e8a29db0d83fb4821c438e9728c7eba7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: eIDAS art. 52(2) sets 1 July 2016 as general application date; its exceptions do not cover the cited articles, whose cited paragraphs carry no later marker.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-77a585db-2929-49bd-b54a-4e1c55d2857a",
+      "inputSha256": "f5213ba64709342c1d22075c2c4f78bf7c9552a4f441dba17c35c8cb7f547bad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b42100cef2453c86a912c3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed719447e6f7a6d6492ec28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd76718bb8a85014002b65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf681c608af3d252897385fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The marker of the Royal Decree of 12 July 2016 on art. 2 gives 1 August 2016 for the wording stated. No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "f5213ba64709342c1d22075c2c4f78bf7c9552a4f441dba17c35c8cb7f547bad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: The marker of the Royal Decree of 12 July 2016 on art. 2 gives 1 August 2016 for the wording stated.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7d89509f-785e-4b54-bbf9-a097e17074cb",
+      "inputSha256": "dbdc7b0f392331fef7747977df4cb28057884649bb26b0c51f48927a1ef9714a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "explanation": "The timing text still says that the application date of the 2024 change is unknown, while legalValidity now gives 20 May 2024.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the 2024 wording applies since 20 May 2024 according to the consolidated text.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-161dd191316140187eb30e2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6669363459f4dba858ecf99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78fab9a7c0806617578c78c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ade3c3f134a14dc089273c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee85d8ef94877a53fe881aef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (commencement article): not archived."
+      ],
+      "notes": "Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early. No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "dbdc7b0f392331fef7747977df4cb28057884649bb26b0c51f48927a1ef9714a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7d95b2a1-8ba1-4ef1-98e1-3ab652d761e0",
+      "inputSha256": "7f668dfb66ab182661e4be9be874bb54b0fad24bdc97bbf5525720fa3f175058",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0328e412d586d75d3085e1a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0332489df9b9a94ba03a563a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159c1be156b3b7551430bdcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496ba8c57f2e2c7ec0ad8d0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f15dadf9f549047380c467b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b152d3bf230e14506917cb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6a8293c03a3e6aae6091354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bad31b9a2d3d16c2d9c6bc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de8b9c97e706f460659482d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. XII.13 of the Code of Economic Law carries the marker for 31 May 2014; the Royal Decree of 4 April 2003 it is combined with has applied since 28 May 2003. The latest part sets the date. No web source was consulted; amendments after the archive dates were not checked.",
+      "dependencyDigests": {
+        "lk-48d5e5e1-88f4-48bf-a6ec-99317ead15ca": "451c62eaebfd6c4570465e3b283a67ffe5c0dcb54247d00ec9e434e61776a4df"
+      },
+      "attestation": {
+        "propositionSha256": "7f668dfb66ab182661e4be9be874bb54b0fad24bdc97bbf5525720fa3f175058",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Art. XII.13 of the Code of Economic Law carries the marker for 31 May 2014; the Royal Decree of 4 April 2003 it is combined with has applied since 28 May 2003. The latest part sets the date.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a2753752-ef05-4b24-bd5a-4ba04c269e3a",
+      "inputSha256": "39fab6fb4ca26a57e2f5b498a027fac2cb359d4fc17cd85c7e93e666c9c86961",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2513523c2099dd890e788723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-710a2c0ff68f21b06c03aeb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720d5fce4991c1e7931a6b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86fa730f65ee2d2d54842f79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caf163350a134095d85f502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44190851f448f565ff84edd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "eIDAS art. 52(2) sets 1 July 2016 as general application date; its exceptions do not cover the cited articles, whose cited paragraphs carry no later marker. No web source was consulted; amendments after the archive dates were not checked. Not blind: the record's own text reports an earlier review of this record. No review result file was opened.",
+      "attestation": {
+        "propositionSha256": "39fab6fb4ca26a57e2f5b498a027fac2cb359d4fc17cd85c7e93e666c9c86961",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: eIDAS art. 52(2) sets 1 July 2016 as general application date; its exceptions do not cover the cited articles, whose cited paragraphs carry no later marker.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a7907ff2-51c7-4b95-87b9-811e282340ba",
+      "inputSha256": "bf9be194a5a4c2d73ffd63dafe089245aa68ab9e1498220a35b7957c89b50d2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13bae0121e50d1afeba5d5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f8e08fdcb3f82a9066f44d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2397881a75fdd84455c00dd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a31bdee5f385941be0c0eb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a994d105d690a6938045789",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa1c8cb954ed6b3df06227e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "eIDAS art. 52(2) sets 1 July 2016 as general application date; its exceptions do not cover the cited articles, whose cited paragraphs carry no later marker. No web source was consulted; amendments after the archive dates were not checked. Not blind: the record's own text reports an earlier review of this record. No review result file was opened.",
+      "attestation": {
+        "propositionSha256": "bf9be194a5a4c2d73ffd63dafe089245aa68ab9e1498220a35b7957c89b50d2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: eIDAS art. 52(2) sets 1 July 2016 as general application date; its exceptions do not cover the cited articles, whose cited paragraphs carry no later marker.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b9698699-68c1-4f00-9d7c-fccdad640d62",
+      "inputSha256": "c389767f9268939691c284dc3c42c1a3e80bc48d3e55648c10996eec5f1a3ad7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-261c31e387d350cf8f35fb0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74474ce5c59477fc2d4308b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 1bis of the Royal Decree of 14 November 2011 carries the marker of the Royal Decree of 3 February 2014 for 23 March 2014; the other cited parts are older. The 2016 change of art. 2 concerns other cases. No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "c389767f9268939691c284dc3c42c1a3e80bc48d3e55648c10996eec5f1a3ad7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Art. 1bis of the Royal Decree of 14 November 2011 carries the marker of the Royal Decree of 3 February 2014 for 23 March 2014; the other cited parts are older. The 2016 change of art. 2 concerns other cases.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ec5e4306-35c9-4556-a7cd-6a5940ff8edb",
+      "inputSha256": "57e59c1387002e1a21178cc2fb822c7d3783c27a7bd7f7c6bc87e6bd52339275",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a4a6fb1cbd009fa65359da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3214da8f50c5381da03bc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20cef7523ad284bff1369f2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e8330add7ff924ecfc316e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a9b4fde55e8fc439d0ceef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54820b4fdec60993579a490a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bcd14f72bb872eb0228aaa1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-720d2bb18bd6e01bfcf6d559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81fb9cf859a7ca20d5546096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a269a5cb43af42cae11c389f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0dbc21a695e20f3d0645fea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bef7d1fcbbf11cc0ae191944",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c947b9ae3d5d6d6f23268da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e440a7c04d4d6294994159af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8916dbcef1ed57edb521737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcdb95c32ddc97a31a8db0ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The cited articles of the Code of Economic Law were inserted by the Act of 21 July 2016, in force 28 September 2016 (Royal Decree of 14 September 2016, art. 1); the eIDAS rules relied on are older. No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "57e59c1387002e1a21178cc2fb822c7d3783c27a7bd7f7c6bc87e6bd52339275",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: The cited articles of the Code of Economic Law were inserted by the Act of 21 July 2016, in force 28 September 2016 (Royal Decree of 14 September 2016, art. 1); the eIDAS rules relied on are older.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ec68e73d-bd7c-4503-87a1-a86a2dc4ec03",
+      "inputSha256": "c2a8bc18ec86b42715164f5cf2df6e632ffbbe2a909347afeb08cf5d907a4e8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6669363459f4dba858ecf99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd43ed8cf290e708a609d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9836e5b2ec27b5b1b1e1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c48aabd93d36344032e9d23c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0f1e11913ccbe0ebbe03e2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d30ea3f4b2cf2495e13475da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee85d8ef94877a53fe881aef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa78ec51c0bcdff405e8a404",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (commencement article): not archived."
+      ],
+      "notes": "Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early. No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "c2a8bc18ec86b42715164f5cf2df6e632ffbbe2a909347afeb08cf5d907a4e8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fb432fc6-c99b-4f85-aaeb-7d0461593354",
+      "inputSha256": "6b68542fcbca9fdcbe9193d9407edefd0a76c4083d596eadc573978b3cd57830",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0332489df9b9a94ba03a563a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159c1be156b3b7551430bdcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2838eedf27730e3cd0555d29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861aea5805f23d9f547c7603",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-945a93915a0e24d5fe9c346b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e6aa6f375ec6e2e0401accf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f15dadf9f549047380c467b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b152d3bf230e14506917cb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22688c3f959cf6210d9d170",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The Royal Decree of 4 April 2003 enters into force on the day of publication, 28 May 2003 (art. 3). No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "6b68542fcbca9fdcbe9193d9407edefd0a76c4083d596eadc573978b3cd57830",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: The Royal Decree of 4 April 2003 enters into force on the day of publication, 28 May 2003 (art. 3).",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fcef39cc-a70f-4e83-b34b-079b4e8e2d20",
+      "inputSha256": "8354775b54a38628b29d488ac3112cba3364f6e6d8115de14620bb9174feead8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "explanation": "The timing text still says that the application date of the 2024 change is unknown, while legalValidity now gives 20 May 2024.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the 2024 wording applies since 20 May 2024 according to the consolidated text.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-161dd191316140187eb30e2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cdf9548376012c1bcd6c415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3e334d7cb05121b8b3643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6669363459f4dba858ecf99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78fab9a7c0806617578c78c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8353de584807cecbcddc9e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c780a2a76fcf35abbcd5193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ade3c3f134a14dc089273c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c593901c6c1263b5da8d0bdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7678a267165bbf31055485c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee85d8ef94877a53fe881aef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/1183 as published in the Official Journal (commencement article): not archived."
+      ],
+      "notes": "Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early. No web source was consulted; amendments after the archive dates were not checked.",
+      "attestation": {
+        "propositionSha256": "8354775b54a38628b29d488ac3112cba3364f6e6d8115de14620bb9174feead8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Checked against the archived eIDAS consolidation of 20 May 2024: the amended parts carry the marker of Regulation (EU) 2024/1183 (OJ L, 30.4.2024), whose twentieth day after publication is 20 May 2024. The unchanged parts are older, so the date is not too early.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fd5fc5ff-b118-408c-870b-a93032328133",
+      "inputSha256": "c5544240bb86e085185ffa54c46ea4515e318aedda2146ed4272d281b52b0bab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0168639f4b592c5b3b2ea20b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b96cf896c7358b8bd52a244",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85c0c1ac35ce1d05ae0b57db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88225f8644d65d70c0d06fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88dd51118eb512bf16da781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d088e60aa242c22cfa2dce0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9b0a4d220beb68c25e47fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1f25cf123509cd9e75acc44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe21a0baf8136c6f4edb9558",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff015e6c1179b3530239d574",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Arts. 5 and 6 of the Royal Decree of 24 June 2003 carry the marker of the Royal Decree of 21 December 2018 for 11 February 2019; arts. 3 and 7 are older and unmarked. The 2020 change concerns art. 4 only. No web source was consulted; amendments after the archive dates were not checked. Not blind: the record's own text reports an earlier review of this record. No review result file was opened.",
+      "attestation": {
+        "propositionSha256": "c5544240bb86e085185ffa54c46ea4515e318aedda2146ed4272d281b52b0bab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Application in time: Arts. 5 and 6 of the Royal Decree of 24 June 2003 carry the marker of the Royal Decree of 21 December 2018 for 11 February 2019; arts. 3 and 7 are older and unmarked. The 2020 change concerns art. 4 only.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.1,
+      "detail": "run by the remote factory executor at dbdafb79fd78d5c5ed55b97a1ac1f193f13b04f6"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.5,
+      "detail": "run by the remote factory executor at dbdafb79fd78d5c5ed55b97a1ac1f193f13b04f6"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "eidas-regulation-910-2014",
+      "sourceSha256": "72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0"
+    },
+    {
+      "sourceId": "eidas-regulation-910-2014-consolidated-2024-05-20",
+      "sourceSha256": "f521b39b20ced316dbd61b828435968e26b4b7e5a91fbe075494989197bcc186"
+    },
+    {
+      "sourceId": "email-advertising-royal-decree-2003-04-04",
+      "sourceSha256": "2a9d7245cf6189d1f17087f36c8845302ac0d09b7885c3180bfa494dce832ddb"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "enterprise-number-royal-decree-2003-06-24",
+      "sourceSha256": "104d711954d9599ec645bfe90d7fedd1957c4ec23994b70e4b88a42b53c31be6"
+    },
+    {
+      "sourceId": "normal-wage-bad-weather-royal-decree-1999-05-03",
+      "sourceSha256": "b544e1c6aaef146267d7200022002300be5ada4358d273c6521b477db5eaad6b"
+    },
+    {
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61"
+    },
+    {
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf"
+    },
+    {
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2"
+    },
+    {
+      "sourceId": "rva-temporary-unemployment-electronic-communication",
+      "sourceSha256": "86cf098ced1bbd53d44e75eb8e4c6c57052a3c58a0939e799241d1ba3292fe0b"
+    }
+  ]
+}

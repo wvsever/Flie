@@ -1,0 +1,293 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5aba78c268a32955f8b7ebba",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-im875w"
+  },
+  "baseCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+  "startedAt": "2026-12-25T06:55:12Z",
+  "completedAt": "2026-12-25T07:49:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "bd878b5c4979d362ac5f7cdd50ac01c27422fb491be572026f8d0e7ac864f1d2",
+      "outputSha256": "c378af00f92e7c6ef848c687c2fbbb2c443e263632b811fb9d20d4c81ba196e2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Rubric 20.3.2 has a heading that limits all its points: \"Inrichtingen voor productie en omzetting van asbestproducten\" (installations for the production and conversion of asbestos products). Point a) is one row under that heading. The title, the actor and the conditions speak only of \"industrial activities using asbestos\" or \"in which asbestos is used\" and never state the heading in English. Read alone, they also cover an installation that uses asbestos without producing or converting asbestos products, which the rubric does not reach. The quotations contain the heading, so the text supports the narrower claim.",
+          "proposedCorrection": "Add the heading to the title and the actor, for example: \"installations for the production and conversion of asbestos products: industrial activities in which asbestos is used, with a total installed motive power of ...\".",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The heading of rubric 20.3.2 is now part of the title and the actor, and a limitation says that use of asbestos outside such installations does not fall under this row. The quotations already held the heading.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The last sentence, under the operator as actor, says that an investigation is also required at transfer, closure and bankruptcy. Annex I states this without naming a person. Under the archived Soil Decree only closure falls on the operator; at transfer the transferor or the mandatary acts and pays (art. 29), and at bankruptcy the trustee takes the initiative (art. 123). The limitations leave out the rules for a transfer but say nothing about bankruptcy. The operator duty itself (arts. 61 and 62) is stated correctly.",
+          "proposedCorrection": "State who acts in those cases: the transferor or the mandatary at transfer (Soil Decree, art. 29), the operator at closure (arts. 32 and 122) and the trustee in bankruptcy at bankruptcy (art. 123), with quotations of those articles.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Soil Decree arts. 29, 122 and 123, which are now quoted. The operator is named only for the periodic investigations and the closure. The timing states the transferor or mandatary at transfer and the trustee at bankruptcy, each with the quoted article.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "6 December 2026 is right for the current wording of art. 62. Art. 22 of the decree of 16 October 2026 changed only the reference to the other list, for installations begun after 31 May 2015. The rows, the categories and the schedule for the installations of this record did not change on that date. The note already says that an earlier version may have applied.",
+          "proposedCorrection": "Optional: say in the note that the change of 6 December 2026 does not concern installations listed in Annex I.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against art. 22 of the decree of 16 October 2026, which replaces only the reference to the other list. The note on the start date now says that the change does not concern the words on Annex I.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list in force on 31 May 2015 (explanations, remarks and exceptions of rubric 20.3.2, Annex I footnote 4): not archived; the record keeps this as UNKNOWN."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "inputSha256": "c090532c4bb7a5e2a034e7f8f398c3a05e93c4ee9314b526442f31b825d96f76",
+      "outputSha256": "b0fd0c45a1ad85378b4bbc6ac66975e2aaec7323a52530698f9f80413de58f50",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The last sentence, under the operator as actor, says that an investigation is also required at transfer, closure and bankruptcy. Annex I states this without naming a person. Under the archived Soil Decree only closure falls on the operator; at transfer the transferor or the mandatary acts and pays (art. 29), and at bankruptcy the trustee takes the initiative (art. 123). The limitations leave out the rules for a transfer but say nothing about bankruptcy. The operator duty itself (arts. 61 and 62) is stated correctly.",
+          "proposedCorrection": "State who acts in those cases: the transferor or the mandatary at transfer (Soil Decree, art. 29), the operator at closure (arts. 32 and 122) and the trustee in bankruptcy at bankruptcy (art. 123), with quotations of those articles.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Checked against Soil Decree arts. 29, 122 and 123, which are now quoted. The operator is named only for the periodic investigations and the closure. The timing states the transferor or mandatary at transfer and the trustee at bankruptcy, each with the quoted article. The heading of rubric 20.3.2 is added to the actor as well.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-f7173ed1d6489edd21ff4997",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "12 February 2024 is the start of the archived Codex version of art. 21, not a date read in an amending act; that act is not archived. The note says this and says that an earlier version may have applied. Art. 64 of VLAREBO itself also names 12 February 2024 in connection with art. 21, first paragraph, 3°, which supports the date of that version.",
+          "proposedCorrection": "None needed unless the amending act is archived.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "No change needed. The act that set the date of 12 February 2024 is not archived; the note already says what the date is based on.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-f7173ed1d6489edd21ff4997",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-1a4a912de91de26c4547b4e0",
+            "p-d02055c93e3680c213b808b5",
+            "p-e033ae280449003aa490cc21",
+            "p-409966f54ae2115b642d6c8b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7173ed1d6489edd21ff4997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list in force on 31 May 2015 (explanations, remarks and exceptions of rubric 20.3.2, Annex I footnote 4): not archived; the record keeps this as UNKNOWN."
+      ],
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-f4455406-d09e-4486-89bc-a584d9f04334; both records valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-f4455406-d09e-4486-89bc-a584d9f04334; both records valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-1a3b8464-ceed-440b-b7b6-2e5821b7e478; both records valid"
+    }
+  ],
+  "notes": "Corrections by a session that wrote these revisions and may not review them."
+}

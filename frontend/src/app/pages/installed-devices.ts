@@ -207,6 +207,9 @@ const amountsOf = (fields: DeviceFields): Amounts => ({
                   />
                 </div>
               </div>
+              @if (boilerNote(); as note) {
+                <p class="notice" role="note">{{ i18n.t(note) }}</p>
+              }
               @if (power()) {
                 <fieldset class="field">
                   <legend class="field-label">{{ i18n.t('installed.placement') }}</legend>
@@ -471,6 +474,13 @@ export default class InstalledDevicesPage implements OnInit {
   );
 
   protected readonly boiler = computed(() => this.fields().device === 'oil-boiler');
+  /** Where the region limits oil boilers; it stops nothing. */
+  protected readonly boilerNote = computed(() => {
+    const order = this.page()?.workOrder;
+    return this.boiler() && order?.country === 'BE' && order.region !== null
+      ? (`installed.boiler.${order.region}` as const)
+      : null;
+  });
   protected readonly power = computed(
     () => this.fields().device === 'solar' || this.fields().device === 'battery',
   );

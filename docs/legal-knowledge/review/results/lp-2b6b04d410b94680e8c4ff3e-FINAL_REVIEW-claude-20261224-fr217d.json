@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2b6b04d410b94680e8c4ff3e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr217d"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:01:37Z",
+  "completedAt": "2026-12-24T20:11:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "sourceSha256": "1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f"
+    },
+    {
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+    },
+    {
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53"
+    },
+    {
+      "sourceId": "plant-protection-sustainable-use-royal-decree-2013-03-19",
+      "sourceSha256": "4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161"
+    }
+  ],
+  "assigned": ["lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9"],
+  "items": [
+    {
+      "propositionId": "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+      "inputSha256": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 14 § 1 of the ordinance organises the basic examination for the P3, P2, NP and P1 phytolicences only; art. 13 § 1 excepts P2s ('Specifiek professioneel gebruik'), whose examination is before a jury under art. 32 of the royal decree of 19 March 2013. The record says 'the basic examination for a phytolicence' without naming the types. The term 'basic examination' keeps the claim correct, but a reader could apply it to P2s.",
+          "proposedCorrection": "Add a limitation: the rule covers the basic examination for P3, P2, NP and P1 (art. 14 § 1), not the P2s jury examination.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "evidenceIds": ["e2", "e4", "e5", "e6"],
+          "explanation": "The limitation says the French text was not compared. That is right for the ordinance, but the authentic bilingual Gazette text of the decree of 31 March 2017 is archived (flemish-lez-annex-gazette-2017-05-09, PDF pages 258, 260 and 263). I compared arts. 3 § 1, 7 (validity and attempts) and 20: the French text agrees with the Dutch text on every point this record states ('titulaires de l'attestation de formation initiale valable pour le même type de phytolicence'; 'durée de validité de 3 ans'; 'présenter deux fois l'examen de base').",
+          "proposedCorrection": "Limit the statement to the ordinance and record that the decree's French and Dutch Gazette texts agree on arts. 3 § 1, 7 (validity and attempts) and 20.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/kind",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 14 § 2 is a conditional permission ('kan zich opnieuw aanbieden nadat'), not a duty. The schema has no kind for a permission. The title says 'can', the action states a precondition and a limitation says that nobody must retake the examination, so the kind does not mislead about a duty.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Kept as an explicit limitation of the record; the modality of the operative text is correct.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/6",
+          "explanation": "The note 'This revision is not yet independently reviewed' describes the state before this review and becomes outdated; it concerns no legal claim.",
+          "proposedCorrection": "Remove the sentence at the next revision.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0236ce2a40feb1c12b8d10cb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 19: transitional rules concern continuing training only."
+        },
+        {
+          "passageId": "p-13c7ca7f87acf0a3e87c7580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3f72f67a680327647333f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 15: the basic training."
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Federal royal decree art. 31: a failed candidate may present again only (slechts) after the basic training."
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry into force 19 May 2017; Gazette publication 9 May 2017."
+        },
+        {
+          "passageId": "p-3ced0e3f30a1d7375d8e15a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 26 (passage labelled art. 7), third paragraph and Justel note: arts. 13 to 16 in force on 19-05-2017. Only the opening blocks were read, not the annexes."
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex 2, part B, point 4: attendance checks during the training."
+        },
+        {
+          "passageId": "p-716de9827b8d92413ec782c6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-74b40278815c609a3ff994c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f95e1a9f24d254921c6b0d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Definitions of basic examination, basic training and certificate."
+        },
+        {
+          "passageId": "p-75afc7f5ea0733a8392447ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81bd01c709688749b61ccbf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-874708e72f4ec2427d98fd3a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 4: 70 % pass mark."
+        },
+        {
+          "passageId": "p-8c152bc1b139cf6c7dab4fac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Authentic bilingual Gazette text of decree art. 20."
+        },
+        {
+          "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 7: attendance, 3-year validity, two attempts."
+        },
+        {
+          "passageId": "p-8eddcc2865db34f2d7d9c6f2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8f76b1bbfb0d604231478e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 14 § 2: a failed candidate may present again after regularly following the art. 15 training; § 1 names P3, P2, NP and P1."
+        },
+        {
+          "passageId": "p-94f415f804cd415240b43158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 20: arts. 13 to 16 enter into force with the decree."
+        },
+        {
+          "passageId": "p-9dfc3fd51946eaa1f8a8c9c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Authentic bilingual Gazette text of decree art. 7: the French agrees on 3 years and two attempts."
+        },
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 13: role of the basic examination; P2s excepted."
+        },
+        {
+          "passageId": "p-b8cdc3ef80e723c1b20dc955",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Authentic bilingual Gazette text of decree art. 3 § 1: the French agrees."
+        },
+        {
+          "passageId": "p-b954198e0fafcf6783e9808e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 3 § 1: two alternative admission routes."
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-dbe7f72c56ae4fe7edc08d7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eed7438cc9a2dff968acef61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the ordinance of 20 June 2013 (Gazette 21 June 2013, p. 40062): not archived, so not read.",
+        "Ministerial decisions on the certificate form (decree art. 7) and the examination fee (decree art. 18): not archived, so not read.",
+        "Annex 1 of the decree (training programme): Justel omits the image; it was not read because it does not bear on the claims."
+      ],
+      "attestation": {
+        "propositionSha256": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Confirmed for the scope the record states: a person who failed the Brussels basic examination (P3, P2, NP or P1). Ordinance art. 14 § 2 and decree arts. 3 § 1 and 7 set the rule; ordinance art. 26 and decree art. 20 bring art. 14 into force on 19 May 2017. The archived Justel consolidation shows only an amendment of art. 22 of the ordinance (ordinance of 8 May 2014) and none of the decree, and the source register records an identical Justel page for the ordinance on a later fetch. An amendment that Justel does not show is not excluded. This does not establish that a given company, worker or person is covered.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734",
+        "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788"
+      },
+      "notes": "Independent final review of the current digest. blind is false because the record's own limitations summarise findings on earlier revisions; I read no other review result. Every quotation was compared with the archived passage. Scenarios: (1) failed a first attempt without training: needs the training and a valid certificate for the same type; (2) followed the training, failed once, certificate still valid: decree art. 7 allows a second attempt, which the record marks as a reading; (3) first attempt without training: not triggered (decree art. 3 § 1, 1°); (4) certificate older than 3 years: not valid, so route 2° is closed. How attempts beyond two are counted stays UNKNOWN. Both dependency records were read with their review fields removed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.8
+    }
+  ]
+}

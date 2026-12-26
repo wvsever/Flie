@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cc6be71b3c49be316e3754b7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "bbe91f609843cf56ecab9ebfa6c9a6d595a749e4",
+  "startedAt": "2026-12-25T18:56:35Z",
+  "completedAt": "2026-12-25T19:05:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": [
+    "lk-df5211b6-97bf-4147-a795-cc1bc9e62d13",
+    "lk-df66a17f-420f-443e-bc04-79dfb8d51c13",
+    "lk-e8d1f4c1-7964-4346-a27c-22a1a7c49b21"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-df5211b6-97bf-4147-a795-cc1bc9e62d13",
+      "inputSha256": "a228d0737ae34ac885f51c0ced57e7a4858887a74b87034862e058c739d05f76",
+      "outputSha256": "a10d61e21ddc10196e772345f5f067f08f272f46f2e132bc8d13a8515321fea5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.41.1.5 sits in chapter 5.41 (textile); art. 5.41.1.1 limits the chapter to installations of rubric 41 of the classification list. The actor only says \"within article 5.41.1.5 scope\" and the title does not name the textile sector.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Actor: operator of a textile installation of rubric 41 (VLAREM II art. 5.41.1.1); add the sector to the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 5.41.1.1 reads 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 41 van de indelingslijst.' and the chapter heading is 'HOOFDSTUK 5.41. TEXTIEL'. The title, actor and a new condition now state the textile scope with these quotations (e7, e8).",
+          "resolutionEvidence": [
+            "p-5af6cfb3d03e79ae17c7e034",
+            "p-5bacef40823507a6c9b93887",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/evidenceIds",
+          "explanation": "[Opus claude-w25-rev-a f2] The sodium hypochlorite exception is supported by e4 only; e1-e3, e5 and e6 do not state it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Set the exception evidenceIds to [\"e4\"].",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4"],
+          "resolutionNote": "Accepted. Only § 2, 3° ('natriumhypochloriet voor bleektoepassingen, met uitzondering voor hoge witheidseisen en gevoelige weefsels (acryl).') states the exception; its evidenceIds are now ['e4'].",
+          "resolutionEvidence": ["e4", "p-df5211b697bf0147f795cc1b"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.41.1.5 sits in chapter 5.41 (Textiel); art. 5.41.1.1 limits the chapter to installations in rubric 41 of the classification list. Neither the title nor the actor states this textile-sector scope, so the substitution duty reads as a general rule for any operator using these substances.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the duty applies to the operator of a textile installation classified under rubric 41 (VLAREM II chapter 5.41, art. 5.41.1.1), and add this to the title.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted (same defect as the other review's scope finding; severity followed as MAJOR because without the scope the duty reads as general). Art. 5.41.1.1 limits chapter 5.41 ('HOOFDSTUK 5.41. TEXTIEL') to installations of rubric 41 of the classification list; the title, actor and a condition now state this (e7, e8).",
+          "resolutionEvidence": [
+            "p-5af6cfb3d03e79ae17c7e034",
+            "p-5bacef40823507a6c9b93887",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The sodium hypochlorite exception is supported only by e1 and e4, but it cites e1 to e6.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Limit the exception evidenceIds to e1 and e4.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Resolved as e4 only. The lead-in e1 ('dienen maximaal te worden vervangen') sets the duty, not the exception; the exception wording is in e4 alone, which both reviews name. e1 remains cited by the actor and action.",
+          "resolutionEvidence": ["e4", "p-df5211b697bf0147f795cc1b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48bcf63153999706b79182ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bacef40823507a6c9b93887",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex plain-text consolidation flemish-vlarem-ii-1995 was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: textile scope of chapter 5.41 (art. 5.41.1.1) added; exception evidence narrowed to e4. Twin: lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14 (art. 5.41.1.5 § 3, outside this package) has the same 'Operator within article 5.41.1.5 scope' actor without the rubric 41 scope."
+    },
+    {
+      "propositionId": "lk-df66a17f-420f-443e-bc04-79dfb8d51c13",
+      "inputSha256": "3d08fff34aef40ad8196e6a584095246484662dc175b732b3ca22099c276f3bb",
+      "outputSha256": "dc2c67db5943d4600621f277a5f824fb1b8c0fac829fecb0e7051d12aa41c483",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.2.8.1.2 is in afdeling 4.2.8 (discharge of household wastewater in a municipality whose municipal zoning plan is definitively adopted) and subafdeling 4.2.8.1 (discharges located in the individually or collectively optimised outlying area). The record omits both conditions, so it reads as a general permission wherever a road lacks a sewer.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add conditions: the municipal zoning plan is definitively adopted and the discharge is located in the individually or collectively optimised outlying area (afdeling 4.2.8, subafdeling 4.2.8.1); cite the headings or art. 4.2.8.1.1 § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 4.2.8.1.2 sits under 'Afdeling 4.2.8. Lozing van huishoudelijk afvalwater in een gemeente waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld' and 'Subafdeling 4.2.8.1. [Lozing van huishoudelijk afvalwater in het individueel te optimaliseren buitengebied of het collectief te optimaliseren buitengebied ...]' (table of contents). Both are now conditions with quotations (e2, e3); the art. 4.2.8.1.1 conditions are cited with its § 1 lead-in (e7) and a DEPENDS_ON link to lk-9c6ff593-9532-43fa-ae55-42384157b4a2.",
+          "resolutionEvidence": [
+            "p-846c3900c21a9f6d733b184f",
+            "p-ffb9c4dff1b9b58a38210178",
+            "e2",
+            "e3",
+            "e7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] Chapter 4.2 (art. 4.2.1.1, version from 8 April 2025) covers household wastewater of rubric 3.2; household wastewater from dwellings and non-dwelling household wastewater up to 600 m3 a year are governed by part 6. \"Party discharging household wastewater\" overgeneralises the actor.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Actor: operator of a classified discharge of household wastewater (rubric 3.2) within chapter 4.2; note that dwellings and small discharges fall under part 6.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. Art. 4.2.1.1 (version from 8 April 2025) applies chapter 4.2 to 'huishoudelijk afvalwater zoals bedoeld in de rubriek 3.2' and places in part 6 the conditions for household wastewater from dwellings and for other household wastewater up to 600 m3/year. The actor and a condition now state this (e4-e6).",
+          "resolutionEvidence": ["p-c26d8e280186c83daef79937", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4.2.8.1.2 is in section 4.2.8 (discharge of domestic wastewater in a municipality whose municipal zoning plan has been definitively established) and subsection 4.2.8.1 (discharges in the individually or collectively to-be-optimised outlying area). The record omits both conditions, so it suggests the permission applies wherever a public road has no sewer.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the conditions that the municipal zoning plan is definitively established and that the discharge lies in the individually or collectively to-be-optimised outlying area (section 4.2.8, subsection 4.2.8.1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; same correction as the other review's conditions finding: section 4.2.8 and subsection 4.2.8.1 headings added as conditions (e2, e3).",
+          "resolutionEvidence": ["p-846c3900c21a9f6d733b184f", "e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Under art. 4.2.1.1 (version from 8 April 2025), chapter 4.2 covers domestic wastewater discharges as meant in rubric 3.2. Discharges from dwellings, and other domestic wastewater discharges of at most 600 m3 a year, are governed by part 6. The actor \"Party discharging household wastewater\" is therefore too broad.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the operator of a classified domestic-wastewater discharge (rubric 3.2) within chapter 4.2, and note that dwellings and small discharges fall under part 6.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; same correction as the other review's actor finding: art. 4.2.1.1 scope (rubric 3.2; dwellings and discharges up to 600 m3/year in part 6) now in the actor and conditions (e4-e6).",
+          "resolutionEvidence": ["p-c26d8e280186c83daef79937", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df66a17f420f743e8c0479df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-846c3900c21a9f6d733b184f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffb9c4dff1b9b58a38210178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d5ecdb1b1193f4e9643fb90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9c6ff593-9532-43fa-ae55-42384157b4a2": "ce69c14a0f1e210fe80ee43c8e7ea4f41578e6a1b65cc0e159beffd873dafe5f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex plain-text consolidation flemish-vlarem-ii-1995 was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: section 4.2.8 / subsection 4.2.8.1 conditions and the art. 4.2.1.1 chapter scope added; DEPENDS_ON lk-9c6ff593 (art. 4.2.8.1.1 § 1)."
+    },
+    {
+      "propositionId": "lk-e8d1f4c1-7964-4346-a27c-22a1a7c49b21",
+      "inputSha256": "34d749c31ac88d736c1f10975cd2ca9a9f063613b939668201ab1a044fdf77d8",
+      "outputSha256": "86bdd81dd959e37dcbc11dfd38042cbeb4a38deef78d9f08ccd2bd05d9ab9c86",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Chapter 6.5 (art. 6.5.1.1, version from 1 January 2025) covers private storage installations with a heating-oil tank under 5,000 kg serving a property mainly used as a dwelling, and art. 6.5.3.2 is in afdeling 6.5.3 (underground tanks). The title says only \"fuel tank\".",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Title and actor: underground private heating-oil tank under 5,000 kg (chapter 6.5, afdeling 6.5.3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 6.5.1.1 (version from 1 January 2025): 'De bepalingen van dit hoofdstuk zijn van toepassing op particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg.' serving 'een onroerend goed dat hoofdzakelijk als woongelegenheid wordt gebruikt'; art. 6.5.3.2 sits under 'Afdeling 6.5.3. Bepalingen voor opslaginstallaties met ondergrondse houders'. Title, actor and conditions now state this (e2-e4).",
+          "resolutionEvidence": [
+            "p-0f774482b41e248fe316019b",
+            "p-193d6f52d441ab3732c3f8d4",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Chapter 6.5 covers only private heating-oil storage installations whose tank holds less than 5,000 kg and which heat a building used mainly as a dwelling (art. 6.5.1.1, version from 1 January 2025). Section 6.5.3 covers only underground tanks. The record says \"fuel tank\" in general.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the scope: underground private heating-oil tanks under 5,000 kg serving a building used mainly as a dwelling (VLAREM II art. 6.5.1.1, section 6.5.3).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; same correction as the other review's scope finding (severity followed as MAJOR): chapter 6.5 scope of art. 6.5.1.1 and the section 6.5.3 underground-tank limitation added to the title, actor and conditions (e2-e4).",
+          "resolutionEvidence": [
+            "p-0f774482b41e248fe316019b",
+            "p-193d6f52d441ab3732c3f8d4",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 6.5.7.1 (version from 1 January 2025) disapplies the chapter construction and installation rules for existing tanks, meaning tanks first filled before 1 August 1995. A replacement tank must comply. The record has no exceptions.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the existing-tank exception of art. 6.5.7.1 and the rule that replacement tanks must comply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 6.5.7.1 (version from 1 January 2025) defines existing tanks as those first filled before 1 August 1995, disapplies the chapter's prohibition/distance rules and 'de constructie- en de installatiewijzen' to them, and requires a replacement tank to comply except for the prohibition/distance rules. Added as an exception with quotations (e5-e7); a limitation notes that the text does not say expressly whether the backfill rule is an 'installatiewijze'.",
+          "resolutionEvidence": ["p-ad2057b3fb29f367f1e29850", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8d1f4c179641346b27c22a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-193d6f52d441ab3732c3f8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-130414d4b37045b82d239545",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex plain-text consolidation flemish-vlarem-ii-1995 was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: chapter 6.5 / section 6.5.3 scope added; existing-tank exception of art. 6.5.7.1 added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10257 propositions, worktree at main bbe91f609843 with the three corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10257 records, 4641 edges, 0 errors, 0 dependency cycles, 69 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-f78eb443-876e-4b73-b7da-adabb9da12d4 and validate.history fr-a8220e3c-71a6-4c70-bbfa-a9f820e366cc",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main d40f0f8dfa18, expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-cc6be71b3c49be316e3754b7, fence 3039 (scope improvement:lp-1b8a6abd56d63a409ae11bef), routed by improvement.plan fr-912176ff-7265-4c90-8523-863487c7c8da. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. No split, merge or supersession. Twin not edited (outside the package): lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14 (art. 5.41.1.5 § 3) has the same actor lacking the rubric 41 textile scope."
+}

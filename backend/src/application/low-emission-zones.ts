@@ -57,6 +57,25 @@ export interface DayPass {
   readonly withdrawalReason: string | null;
 }
 
+/**
+ * A derogation or individual permit the authority granted for one vehicle in one zone, from the
+ * first to the last day written on the decision (ADR 0035 amendment of 5 December 2026). It
+ * answers a plan warning on those days; Flie does not confirm it. One recorded by mistake is
+ * withdrawn, as a day pass is.
+ */
+export interface Derogation {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly zoneId: string;
+  readonly firstDay: LocalDate;
+  readonly lastDay: LocalDate;
+  readonly reference: string | null;
+  readonly recordedBy: string;
+  readonly recordedAt: string;
+  readonly withdrawnAt: string | null;
+  readonly withdrawalReason: string | null;
+}
+
 export interface SiteZone {
   readonly worksiteId: string;
   readonly zoneId: string;
@@ -105,6 +124,13 @@ export interface ZoneStore {
   addDayPass(pass: DayPass): Promise<'added' | 'duplicate-id' | 'duplicate-day'>;
   /** Marks the pass withdrawn with its audit event; false when it was already withdrawn. */
   withdrawDayPass(pass: DayPass, actorId: string): Promise<boolean>;
+  /** Derogations not withdrawn that cover at least one day in [from, to]. */
+  listDerogations(from: LocalDate, to: LocalDate, limit: number): Promise<Derogation[]>;
+  getDerogation(id: string): Promise<Derogation | null>;
+  /** Inserts the derogation and its audit event, unless its id exists. */
+  addDerogation(derogation: Derogation): Promise<'added' | 'duplicate-id'>;
+  /** Marks it withdrawn with its audit event; false when it was already withdrawn. */
+  withdrawDerogation(derogation: Derogation, actorId: string): Promise<boolean>;
 }
 
 export interface ZonePatch {
@@ -555,4 +581,139 @@ export async function withdrawDayPass(
     return stored === null ? fail({ kind: 'not-found' }) : replay(stored);
   }
   return ok(dayPassView(withdrawn));
+}
+
+/** What a reader sees of a derogation: who recorded it stays in the audit trail. */
+const derogationView = (derogation: Derogation): Omit<Derogation, 'recordedBy'> => ({
+  id: derogation.id,
+  vehicleId: derogation.vehicleId,
+  zoneId: derogation.zoneId,
+  firstDay: derogation.firstDay,
+  lastDay: derogation.lastDay,
+  reference: derogation.reference,
+  recordedAt: derogation.recordedAt,
+  withdrawnAt: derogation.withdrawnAt,
+  withdrawalReason: derogation.withdrawalReason,
+});
+
+/** Derogations that cover at least one day in [from, to], at most two calendar years. */
+export async function listDerogations(
+  deps: ZoneDeps,
+  actor: Actor | null,
+  from: string | null,
+  to: string | null,
+): Promise<Result<Omit<Derogation, 'recordedBy'>[]>> {
+  const allowed = admin(actor);
+  if (!allowed.ok) return allowed;
+  if (!isLocalDate(from)) return invalid('from', 'date');
+  if (!isLocalDate(to)) return invalid('to', 'date');
+  if (to < from) return invalid('to', 'before-from');
+  if (to > addDays(from, DAY_PASSES_MAX_DAYS - 1)) return invalid('to', 'too-long');
+  const list = await deps.zones.listDerogations(from, to, DAY_PASSES_MAX + 1);
+  if (list.length > DAY_PASSES_MAX) return fail({ kind: 'conflict', reason: 'too-many' });
+  return ok(list.map(derogationView));
+}
+
+const sameDerogation = (a: Derogation, b: Derogation): boolean =>
+  a.vehicleId === b.vehicleId &&
+  a.zoneId === b.zoneId &&
+  a.firstDay === b.firstDay &&
+  a.lastDay === b.lastDay &&
+  a.reference === b.reference;
+
+/**
+ * Records a derogation or individual permit the authority granted. The days are the ones on the
+ * decision; Flie sets no longest period, because each region and municipality has its own.
+ */
+export async function recordDerogation(
+  deps: ZoneDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<
+  Result<{ readonly derogation: Omit<Derogation, 'recordedBy'>; readonly replayed: boolean }>
+> {
+  const allowed = admin(actor);
+  if (!allowed.ok) return allowed;
+  const body = asBody(raw);
+  for (const field of ['id', 'vehicleId', 'zoneId'] as const) {
+    const value = body[field];
+    if (typeof value !== 'string' || !UUID.test(value)) return invalid(field, 'uuid');
+  }
+  if (!isLocalDate(body['firstDay'])) return invalid('firstDay', 'date');
+  if (!isLocalDate(body['lastDay'])) return invalid('lastDay', 'date');
+  if (body['lastDay'] < body['firstDay']) return invalid('lastDay', 'before-first');
+  const reference = readDayPassReference(body['reference']);
+  if (reference === null) return invalid('reference', 'length');
+  const derogation: Derogation = {
+    id: body['id'] as string,
+    vehicleId: body['vehicleId'] as string,
+    zoneId: body['zoneId'] as string,
+    firstDay: body['firstDay'],
+    lastDay: body['lastDay'],
+    reference: reference.value,
+    recordedBy: allowed.value.userId,
+    recordedAt: nowIso(deps),
+    withdrawnAt: null,
+    withdrawalReason: null,
+  };
+  const replay = (
+    stored: Derogation | null,
+  ): Result<{ derogation: Omit<Derogation, 'recordedBy'>; replayed: boolean }> => {
+    if (stored === null || !sameDerogation(stored, derogation))
+      return fail({ kind: 'conflict', reason: 'mutation-reused' });
+    // A replay after the withdrawal does not bring it back.
+    return stored.withdrawnAt === null
+      ? ok({ derogation: derogationView(stored), replayed: true })
+      : fail({ kind: 'conflict', reason: 'withdrawn' });
+  };
+  const existing = await deps.zones.getDerogation(derogation.id);
+  if (existing !== null) return replay(existing);
+
+  const [vehicleExists, zone] = await Promise.all([
+    deps.zones.vehicleExists(derogation.vehicleId),
+    deps.zones.getZone(derogation.zoneId),
+  ]);
+  if (!vehicleExists) return invalid('vehicleId', 'unknown');
+  if (zone === null) return invalid('zoneId', 'unknown');
+  if (zone.state !== 'active') return fail({ kind: 'conflict', reason: 'zone-archived' });
+
+  // Two identical requests at once: the other one stored it.
+  if ((await deps.zones.addDerogation(derogation)) === 'duplicate-id')
+    return replay(await deps.zones.getDerogation(derogation.id));
+  return ok({ derogation: derogationView(derogation), replayed: false });
+}
+
+/** Withdraws a derogation recorded by mistake, with an optional reason; as `withdrawDayPass`. */
+export async function withdrawDerogation(
+  deps: ZoneDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<Omit<Derogation, 'recordedBy'>>> {
+  const allowed = admin(actor);
+  if (!allowed.ok) return allowed;
+  const current = UUID.test(id) ? await deps.zones.getDerogation(id) : null;
+  if (current === null) return fail({ kind: 'not-found' });
+  const body = asBody(raw);
+  if (body['withdrawn'] !== true) return invalid('withdrawn', 'only-true');
+  const reason = readWithdrawalReason(body['reason']);
+  if (reason === null) return invalid('reason', 'length');
+
+  const replay = (stored: Derogation): Result<Omit<Derogation, 'recordedBy'>> =>
+    stored.withdrawalReason === reason.value
+      ? ok(derogationView(stored))
+      : fail({ kind: 'conflict', reason: 'withdrawn' });
+  if (current.withdrawnAt !== null) return replay(current);
+
+  const withdrawn: Derogation = {
+    ...current,
+    withdrawnAt: nowIso(deps),
+    withdrawalReason: reason.value,
+  };
+  if (!(await deps.zones.withdrawDerogation(withdrawn, allowed.value.userId))) {
+    // Two requests at once: the other one withdrew it.
+    const stored = await deps.zones.getDerogation(id);
+    return stored === null ? fail({ kind: 'not-found' }) : replay(stored);
+  }
+  return ok(derogationView(withdrawn));
 }

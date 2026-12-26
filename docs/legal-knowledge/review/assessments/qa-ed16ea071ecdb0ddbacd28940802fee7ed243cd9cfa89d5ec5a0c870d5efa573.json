@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-c9d2e7a1-c7b1-48d3-9a2e-b7c1d9a30003",
+  "propositionDigest": "fc7ec3bd100d3308ecdde64deeecc61d1b297bf2e1af3b050c51956402b948ea",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+    "eu-ai-act-regulation-2024-1689": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv832b",
+  "resultReference": "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json",
+  "resultSha256": "5ed38d5e0573a7acecce3012f65f224755dfce59dbd5d056c7cd5e0efc407624",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Article 12(1) deems a product with digital elements that is also a high-risk AI system to comply with the cybersecurity requirements of article 15 of the AI Act if the three listed conditions are met, without prejudice to the accuracy and robustness requirements. The record states the three conditions and the reservation correctly.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The core rule is complete, but the record leaves out context listed in the findings, such as the application date.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "p-3ea3848bfd46c583fe14ae28",
+        "p-90b34054b794b3e4673b4c87",
+        "p-6abc0547ec41fe9c00919b55",
+        "p-2e7ec8f1ec44edcda85acc97"
+      ],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Every statement in the record is covered by the cited quote, compared with the archived consolidated text.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The Regulation entered into force on the twentieth day after publication (article 71(1)). This provision is in force but applies only from 11 December 2027.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "The actor is clear, but the provision applies only from 11 December 2027, so it binds nobody today.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Manufacturer of a product with digital elements that is a high-risk AI system",
+        "jurisdiction": "SUPRANATIONAL_APPLICABLE_BE",
+        "facts": [
+          "Annex I, parts I and II, are met",
+          "The EU declaration of conformity shows the required level of protection"
+        ],
+        "sectorContext": {
+          "status": "UNKNOWN"
+        }
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One deeming rule with cumulative conditions.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Related records were seen only as titles, not compared in full, to keep this review blind.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The rule and its conditions as far as the cited text states them are carried over.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3", "e4"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Concerns makers of high-risk AI products; a contractor may use such products but does not have to meet this rule.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INCORRECT_INTERPRETATION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "INCORRECT_TIMING"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INCORRECT_TIMING"
+    }
+  ]
+}

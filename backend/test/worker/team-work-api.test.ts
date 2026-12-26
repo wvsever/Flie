@@ -80,6 +80,39 @@ const problem = async (body: unknown): Promise<unknown[]> => {
   return [read['status'], read['field'] ?? null, read['reason']];
 };
 
+describe('approved time beside hours with a supplement (BC35, ADR 0118)', () => {
+  it('adds up the day of the listed worker once the week is approved', async () => {
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, paySpecialWork: true },
+    });
+    await work(SAM, [
+      ['2026-06-01T06:00', '2026-06-01T10:00', HARBOUR],
+      ['2026-06-01T10:30', '2026-06-01T13:00', YARD],
+      ['2026-06-02T06:00', '2026-06-02T10:00', HARBOUR],
+    ]);
+    await work(KIM, [['2026-06-01T06:00', '2026-06-01T10:00', HARBOUR]]);
+    const hours = {
+      id: crypto.randomUUID(),
+      workerId: SAM,
+      date: '2026-06-01',
+      supplement: 'trenches',
+      caseNo: 0,
+      minutes: 400,
+    };
+    const path = '/api/v1/payroll/supplement-hours';
+    expect((await call(path, { method: 'POST', cookie: admin, body: hours })).status).toBe(201);
+    const approved = async () =>
+      (await json(await call(`${path}?month=2026-06`, { cookie: admin })))['approved'];
+    expect(await approved()).toEqual([]);
+    await approve(SAM);
+    await approve(KIM);
+    expect(await approved()).toEqual([{ workerId: SAM, date: '2026-06-01', minutes: 390 }]);
+  });
+});
+
 describe('team work on site', () => {
   it('lists the sessions of approved weeks, who employs whom and the proof per site', async () => {
     // Sam: 8 hours, then a night shift that belongs to the day it started.
@@ -96,6 +129,12 @@ describe('team work on site', () => {
     )
       .bind(crypto.randomUUID(), HARBOUR, DEMO.admin)
       .run();
+    // The agency's name goes along, for the statement it needs for its own claim.
+    await env.DB.prepare(
+      'UPDATE employers SET temporary_agency = 1 WHERE id = (SELECT employer_id FROM engagements WHERE worker_id = ?)',
+    )
+      .bind(KIM)
+      .run();
     expect(await month()).toMatchObject({
       month: '2026-06',
       enabled: true,
@@ -106,8 +145,8 @@ describe('team work on site', () => {
         { workerId: SAM, date: '2026-06-02', worksiteId: YARD, minutes: 480 },
       ],
       people: [
-        { workerId: KIM, employer: 'other' },
-        { workerId: ROBIN, employer: 'own' },
+        { workerId: KIM, employer: 'agency', agency: { id: expect.any(String) as unknown } },
+        { workerId: ROBIN, employer: 'own', agency: null },
         { workerId: SAM, employer: 'own' },
       ],
       sites: [

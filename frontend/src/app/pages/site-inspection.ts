@@ -66,6 +66,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
       body.printing-inspection * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-inspection:has(.inspection-print)
+        :not(:has(.inspection-print), .inspection-print, .inspection-print *) {
+        display: none;
+      }
       body.printing-inspection .inspection-print,
       body.printing-inspection .inspection-print * {
         visibility: visible;
@@ -183,6 +188,12 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                   <div class="row-main">
                     <span class="row-title">{{ name(line) }}</span>
                     <span class="row-meta">{{ details(line) }}</span>
+                    @if (line.item === 'declaration') {
+                      <!-- PC 124 agreement of 4 December 2014, art. 4 (ADR 0030, ADR 0110). -->
+                      <span class="row-meta" data-copy-on-site>{{
+                        i18n.t('inspection.copyOnSite')
+                      }}</span>
+                    }
                   </div>
                 </li>
               } @empty {

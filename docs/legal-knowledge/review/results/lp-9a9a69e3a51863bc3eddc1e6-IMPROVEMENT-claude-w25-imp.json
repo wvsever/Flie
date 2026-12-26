@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9a9a69e3a51863bc3eddc1e6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4d9d48529667849e6af19d5f70baf5616283d6ae",
+  "startedAt": "2026-12-24T19:05:37Z",
+  "completedAt": "2026-12-24T19:16:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": ["lk-f5e44a5c-f7fa-4e50-86f3-a7e270584295"],
+  "items": [
+    {
+      "propositionId": "lk-f5e44a5c-f7fa-4e50-86f3-a7e270584295",
+      "inputSha256": "2608ef5f5904312e257ec0f33b53064a1bfd9f0cc11b082f254b1b3fc93079ff",
+      "outputSha256": "bd5df238c65978091043faf24e10c72cb5356be53d065c343d8894f15f22e812",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines two independent obligations with different triggers and actions: (a) side marking of category 3 works with type IIc devices at most 5 m apart (art. 45, first and second paragraphs, for every category 3 work), and (b) a separated pedestrian/cyclist corridor of 1.50 m or 2 m, reducible to 1 m (art. 45, third to fifth paragraphs), only where the works force those users onto the carriageway. One record per rule is required; the combined action ('Place the side markers and, where needed, the separated corridor') cannot be evaluated as one rule.",
+          "proposedCorrection": "Split into (1) arts. 45, first and second paragraphs, and 49: side marking of category 3 works with type IIc devices at most 5 m apart; (2) arts. 45, third to fifth paragraphs, and 49: corridor width and its separation, each keeping the art. 18 DEPENDS_ON link.",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Art. 45 (section 'Zijdelingse signalisatie') states the side delineation with type IIc devices of annex 2 at most 5 m apart for every category 3 work that strongly hinders traffic (first and second paragraphs), and separately, only 'Indien de inplanting van het werk de voetgangers, de fietsers en de bestuurders van tweewielige bromfietsen noodzaakt het trottoir of het fietspad te verlaten en de rijbaan te volgen', the corridor of 1.50 m or 2 m, reducible to 1 m, with its delineations (third to fifth paragraphs); art. 49 applies the art. 45 side signalling to category 3 works that hardly hinder traffic. Split into lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad (side delineation, e1, e2, e3) and lk-8b36219b-0696-46f0-9767-ee3e9c66b17b (corridor, e2, e4-e9 and a new e12); both keep the DEPENDS_ON to lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9 and the actor (2007 decree art. 10, § 2) and entry into force (art. 73). The original is marked SPLIT and otherwise unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e7",
+            "p-e9ef99be37047537ec613503",
+            "p-e9b94ad34ddb4c3a52767d5e"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 45 attaches the separation and lighting requirements with 'In dit geval' straight after the reduction to 1 m. The text does not settle whether they apply to every corridor, as the record states, or only to a reduced corridor. Art. 33 uses the same structure for the corridor case. The first item is also lit 'overeenkomstig de bepalingen van het eerste en het tweede lid' (IIc devices at most 5 m apart), which e9 cuts off.",
+          "proposedCorrection": "In the corridor successor record, record that it is uncertain which case 'In dit geval' refers to (check against the French text), and complete the reference to the first and second paragraphs.",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "rootCause": "TRANSLATION",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviewers agree; the text supports the uncertainty). In art. 45 'In dit geval wordt :' directly follows 'Wanneer dit vanwege de configuratie van de plaatsgesteldheid niet mogelijk is, mag de breedte van de gang teruggebracht worden tot 1 m.', while in art. 33 the same phrase follows the corridor sentence with no reduction in between, so the Dutch text does not settle the scope. In lk-8b36219b-0696-46f0-9767-ee3e9c66b17b the condition now quotes 'In dit geval wordt :' (e12), states that the scope is unsettled, and a limitation records both readings, to be checked against the French text, which is not archived. e9 now quotes the full reference 'aangebracht en verlicht overeenkomstig de bepalingen van het eerste en het tweede lid;', and lk-8b36219b-0696-46f0-9767-ee3e9c66b17b has a DEPENDS_ON to lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad for that reference.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "p-e9ef99be37047537ec613503",
+            "p-a3b611ef2a006de714224548"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separate obligations of art. 45 (applied by art. 49). The first always applies: side delineation with type IIc devices at most 5 m apart. The second applies only when the works force pedestrians, cyclists and moped riders onto the carriageway: a corridor of 1.50 m or 2 m (1 m minimum), delineated and lit on the traffic side and separated from the works by a rigid device or net. The two have different triggers, quantities and exceptions, and the record's conditions apply only to the corridor part.",
+          "proposedCorrection": "Split into (a) arts. 45, first and second paragraphs, and 49: side delineation of category 3 works with type IIc devices at most 5 m apart (e1, e2, e3); and (b) arts. 45, third to fifth paragraphs, and 49: the pedestrian and cyclist corridor with its widths, the 1 m reduction and the delineation and separation requirements (e2, e4-e9). Keep the DEPENDS_ON to lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9 on both.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Art. 45 (section 'Zijdelingse signalisatie') states the side delineation with type IIc devices of annex 2 at most 5 m apart for every category 3 work that strongly hinders traffic (first and second paragraphs), and separately, only 'Indien de inplanting van het werk de voetgangers, de fietsers en de bestuurders van tweewielige bromfietsen noodzaakt het trottoir of het fietspad te verlaten en de rijbaan te volgen', the corridor of 1.50 m or 2 m, reducible to 1 m, with its delineations (third to fifth paragraphs); art. 49 applies the art. 45 side signalling to category 3 works that hardly hinder traffic. Split into lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad (side delineation, e1, e2, e3) and lk-8b36219b-0696-46f0-9767-ee3e9c66b17b (corridor, e2, e4-e9 and a new e12); both keep the DEPENDS_ON to lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9 and the actor (2007 decree art. 10, § 2) and entry into force (art. 73). The original is marked SPLIT and otherwise unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e7",
+            "p-e9ef99be37047537ec613503",
+            "p-e9b94ad34ddb4c3a52767d5e"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f2] In art. 45, 'In dit geval wordt' directly follows the sentence that allows the corridor to be reduced to 1 m. It can be read as applying to every corridor, which is the record's reading, or only to the reduced corridor. Art. 33 uses the same phrase where it clearly refers to the corridor as such. The record states one reading as a condition without noting this, and the French text is not archived.",
+          "proposedCorrection": "Add a limitation that 'in dit geval' may refer only to the 1 m reduced corridor, to be checked against the French text.",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "rootCause": "TRANSLATION",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviewers agree; the text supports the uncertainty). In art. 45 'In dit geval wordt :' directly follows 'Wanneer dit vanwege de configuratie van de plaatsgesteldheid niet mogelijk is, mag de breedte van de gang teruggebracht worden tot 1 m.', while in art. 33 the same phrase follows the corridor sentence with no reduction in between, so the Dutch text does not settle the scope. In lk-8b36219b-0696-46f0-9767-ee3e9c66b17b the condition now quotes 'In dit geval wordt :' (e12), states that the scope is unsettled, and a limitation records both readings, to be checked against the French text, which is not archived. e9 now quotes the full reference 'aangebracht en verlicht overeenkomstig de bepalingen van het eerste en het tweede lid;', and lk-8b36219b-0696-46f0-9767-ee3e9c66b17b has a DEPENDS_ON to lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad for that reference.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "p-e9ef99be37047537ec613503",
+            "p-a3b611ef2a006de714224548"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9ef99be37047537ec613503",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 45"
+        },
+        {
+          "passageId": "p-e9b94ad34ddb4c3a52767d5e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 49"
+        },
+        {
+          "passageId": "p-a3b611ef2a006de714224548",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 33, use of 'in dit geval'"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 60, category 5 daytime derogations"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "2007 decree art. 10, § 2: actor"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 73: entry into force"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French (authentic) text: not archived; only the Dutch Justel consolidation (text updated to 18 November 2024) was read",
+        "Amendments to the 2020 decree after 18 November 2024: no later consolidation archived",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021): not in the archived copy"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad (art. 45, first and second paragraphs, and art. 49: side delineation) and lk-8b36219b-0696-46f0-9767-ee3e9c66b17b (art. 45, third to fifth paragraphs, and art. 49: corridor); original marked SPLIT.",
+      "successorIds": [
+        "lk-eb38a4bc-f2ab-4fc1-a6c7-489ec9d71dad",
+        "lk-8b36219b-0696-46f0-9767-ee3e9c66b17b"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9757 propositions, worktree at main 4d9d48529667 with the SPLIT original and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9757 records, 3975 edges, 0 errors, 0 dependency cycles, 39 warnings"
+    },
+    {
+      "command": "Factory validate.proposition fr-9b428ce7-30e6-434a-b0f9-706b0e0aa7e3 and validate.history fr-639cba00-6040-431e-9764-4391620a9b05",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main cd1e933ff922, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from 2608ef5f5904"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-9a9a69e3a51863bc3eddc1e6, fence 2151 (scope improvement:lp-d6c3a95577dd2ece9bb26ca2), routed by improvement.plan fr-c939ae41-cc87-42af-a96b-e2f71be61ee1. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; both MAJOR and both MINOR findings resolved, none dismissed. Typed edges to the SPLIT original (not edited, outside the package): lk-4efa1a27-de38-4a99-8056-59082053c66b EXCEPTION_TO (art. 60 relaxes both successors) and lk-bcb748ca-095f-4cfe-90a4-9b7c7db7e53f DEPENDS_ON (art. 71 refers to the corridor rules, now lk-8b36219b-0696-46f0-9767-ee3e9c66b17b). Twin with the same compound structure (not edited): lk-837506ad-9a63-4ff5-89fa-14760c4ae30c, the category 2 counterpart (arts. 37 and 41)."
+}

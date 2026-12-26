@@ -81,6 +81,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 Still not found: the text that sets the RSVZ start on 30 October 2026, and the treatment of advances and credit notes. *Fable review, 8 December 2026:* the date may be operational rather than set by a text: the withholding duty arises once RSVZ's public database lists the debtor (notice plus 15 days), and 30 October 2026 is a Friday after the last Thursday of the month, RSVZ's update day (an inference, not a text). Status unchanged: no rule and no money movement.
 
+**Progress:** 24 December 2026. Read: the withholding laws ask it on every payment of "een deel of het geheel van de prijs", so an advance appears to fall under them; no text read says how. Judicial Code, arts. 1452, 1453, 1539 and 1543 (`judicial-code-part-5-seizure-1967`), and Recovery Code, art. 21: after a seizure in its hands a company declares within fifteen days what it owes, with copies of the supporting documents. After an enforcement seizure it pays over at the earliest two days after the fifteen days that follow the notice to the debtor. AI reading, not legal advice.
+
 ## REG-780d9ef1-f339-41fe-8732-1c158757b304
 
 **Posted workers, subcontracting and KBO**
@@ -146,6 +148,8 @@ Proposed, not built ([BC4](belgian-construction-plan.md#ticket-bc4), [ADR 0032](
 - **Posting exemption for assembly work.** Directive 96/71/EC excludes the construction activities of its annex from the eight-day exemption ([lk-a6a08644](legal-knowledge/propositions/lk-a6a08644-4b09-4c2b-8ba4-7183a911db60.json)); no royal decree under art. 6, § 2 of the Posting Act was found, because Justel's list of implementing decrees answered with a CAPTCHA. Recorded as an open point, not a conflict.
 
 Status unchanged.
+
+**Progress:** 24 December 2026. Read: Wage Protection Act of 12 April 1965 (`wage-protection-act-1965`), arts. 35/9 to 35/12, in force since 4 March 2013 in the whole country: a contractor outside a chain, or an intermediate contractor, is liable for the wages its direct subcontractor owes, unless it holds a written statement that the subcontractor employs and will employ no illegally staying third-country nationals; the main contractor and the client are liable once they know. Arts. 35/4 and 35/6/4: whoever receives a notice about unpaid wages puts up a copy where the works are done (for a direct contractor, if the notified employer did not). AI reading, not legal advice.
 
 ## REG-f8914123-76ae-408a-ad42-755998d8c635
 

@@ -1,10 +1,14 @@
 import type { CalendarEntry } from './calendar';
 import {
+  AGREEMENT_REST_DAYS,
+  DECREE_REST_DAYS,
+  REGIME_REST_DAYS,
   defaultReplacement,
   holidayReplacements,
   isOffDay,
   missingAgreementRestDays,
   missingDecreeRestDays,
+  missingRegimeRestDays,
   noticeDeadline,
   replacedHolidayDates,
   replacesHoliday,
@@ -119,7 +123,7 @@ describe('replacement days', () => {
     // A public holiday on the day does not count as the rest day.
     const holiday = entry({ kind: 'public-holiday', startsOn: '2027-12-24', endsOn: '2027-12-24' });
     expect(missingDecreeRestDays(2027, [holiday])).toContain('2027-12-24');
-    expect(missingDecreeRestDays(2026, [])).toEqual([]);
+    expect(missingDecreeRestDays(2029, [])).toEqual([]);
   });
 
   it("suggests the agreement's 2028 rest days apart, without a day the decree also lists", () => {
@@ -139,7 +143,63 @@ describe('replacement days', () => {
       '2028-11-02',
       '2028-11-03',
     ]);
-    expect(missingAgreementRestDays(2027, [])).toEqual([]);
+  });
+
+  it('knows the rest days of 2026: the decree of 19 December 2025 and the binding agreement', () => {
+    expect(missingDecreeRestDays(2026, [])).toEqual([
+      '2026-01-02',
+      '2026-05-15',
+      '2026-12-21',
+      '2026-12-22',
+      '2026-12-23',
+      '2026-12-24',
+    ]);
+    expect(missingAgreementRestDays(2026, [])).toEqual([
+      '2026-12-28',
+      '2026-12-29',
+      '2026-12-30',
+      '2026-12-31',
+    ]);
+  });
+
+  it('suggests the 2027 agreement days that both regimes share', () => {
+    expect(missingAgreementRestDays(2027, [])).toEqual([
+      '2027-12-28',
+      '2027-12-29',
+      '2027-12-30',
+      '2027-12-31',
+    ]);
+  });
+
+  it('offers both regimes until a day of one of them is entered', () => {
+    expect(missingRegimeRestDays(2026, [])).toEqual([
+      { regime: 'A', dates: ['2026-04-07', '2026-04-08'] },
+      { regime: 'B', dates: ['2026-04-29', '2026-04-30'] },
+    ]);
+    const a = { regime: 'A', dates: ['2027-03-30', '2027-03-31'] };
+    const b = { regime: 'B', dates: ['2027-05-04', '2027-05-05'] };
+    expect(missingRegimeRestDays(2027, [])).toEqual([a, b]);
+    const one = entry({ kind: 'rest-day', startsOn: '2027-05-04', endsOn: '2027-05-04' });
+    expect(missingRegimeRestDays(2027, [one])).toEqual([{ regime: 'B', dates: ['2027-05-05'] }]);
+    const both = entry({ kind: 'rest-day', startsOn: '2027-03-30', endsOn: '2027-03-31' });
+    expect(missingRegimeRestDays(2027, [both])).toEqual([]);
+    expect(missingRegimeRestDays(2028, [])).toEqual([]);
+  });
+
+  it('gives six decree days and six agreement days in every year it knows', () => {
+    for (const year of [2026, 2027, 2028]) {
+      expect(DECREE_REST_DAYS[year]).toHaveLength(6);
+      const regimes = REGIME_REST_DAYS[year] ?? [{ dates: [] }];
+      for (const { dates } of regimes) {
+        const days = [
+          ...(DECREE_REST_DAYS[year] ?? []),
+          ...(AGREEMENT_REST_DAYS[year] ?? []),
+          ...dates,
+        ];
+        expect(new Set(days).size).toBe(12);
+        expect(days.every((day) => ![0, 6].includes(weekday(day)))).toBe(true);
+      }
+    }
   });
 
   it('offers the binding PC 124 days of 2027 and 2028 next to the default, never as it', () => {

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-03bbe6b1-d72a-4846-b4b6-4680ee5cbe68",
+  "kind": "exception",
+  "title": "Energiebesluit art. 9.3.5, third paragraph (version from 1 September 2026): in derogation from art. 9.3.4, the creation or transfer of a building right or long lease on the roof of a residential building is exempt from the residential renovation obligation of art. 9.3.4",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-3d78a705446151c2c4ea14da",
+      "versionId": "1546006",
+      "versionStart": "2026-09-01",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 9.3.4 is het vestigen of overdragen van een opstalrecht of erfpacht op het dak van een residentieel gebouw vrijgesteld van de renovatieverplichting, vermeld in artikel 9.3.4."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a",
+      "passageId": "p-7884f8d4b744c3eb03756b57",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt het woord “vijf” vervangen door het woord “zes”."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a",
+      "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "artikel 74, artikel 75, artikel 76, artikel 77, artikel 78 en artikel 84 tot en met 91 treden in werking op 1 januari 2026."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-ffafe108b5e70043c2cf7f10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden de woorden \"notariële overdracht\" vervangen door de zinsnede \"verkoop, ruil, schenking of inbreng in een rechtspersoon\"."
+    }
+  ],
+  "actor": {
+    "text": "The person who creates, transfers or acquires a building right (opstalrecht) or long lease (erfpacht) on the roof of a residential building.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The creation or transfer of such a right on the roof is exempt from the art. 9.3.4 renovation obligation ('In afwijking van artikel 9.3.4').",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The building right or long lease is created or transferred on the roof of a residential building.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 9.3.5, third paragraph, version 1546006 from 1 September 2026, the only archived version (the archived Codex text valid on 7 January 2027 has the same wording); earlier versions were not read.",
+    "The archived guidance page 'Renovatieverplichting voor residentiële gebouwen' (flemish-residential-renovation-obligation) lists the demolition, temporary-construction and heritage exemptions but does not mention this one.",
+    "Art. 9.3.5, fifth paragraph, lets the minister regulate how it is shown that a building falls under this exemption (lk-b363661d-bd82-4215-b972-0c7b7747185f); no such ministerial rule was found.",
+    "LR5 improvement 2026-12-25: split from lk-adc709ec-f8de-4d08-825a-a480efe9a538 after the blind Opus final review claude-w25-rev-a (package lp-5c3f28b95892821fcac88eab) found the five paragraphs of art. 9.3.5 joined in one record; this record states the roof building-right and long-lease exemption of the third paragraph only. Quotation re-checked against the archived text.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-adc709ec-f8de-4d08-825a-a480efe9a538",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 9.3.5, third paragraph (building right or long lease on the roof)"
+    },
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-388e2baf-ac41-4b8d-bd31-200a54d19de3",
+      "evidenceIds": ["e1"],
+      "note": "The roof exemption derogates from the art. 9.3.4 label-D obligation stated in the target"
+    },
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+      "evidenceIds": ["e1"],
+      "note": "The roof exemption derogates from the later art. 9.3.4 label steps stated in the target"
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e1", "e2", "e3", "e4"],
+      "note": "The exemption for rights on a roof applied in these words at the latest on 1 January 2026. The Codex version of art. 9.3.5 of the Energiebesluit starts on 1 September 2026, but the third paragraph is older. Art. 46 of the decree of 29 May 2026, which made that version, only replaced \"notariële overdracht\", and art. 77 of the decree of 12 December 2025, in force on 1 January 2026, only replaced \"vijf\" by \"zes\". Neither word belongs to this paragraph. It probably dates from the decrees of 8 July 2022, 2 December 2022 or 16 June 2023, which are not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived Codex version; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

@@ -1,0 +1,817 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-34c49b1ccd0671af12d163d5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:58:19Z",
+  "completedAt": "2026-12-24T14:04:54Z",
+  "assigned": [
+    "lk-0599a99c-3242-4017-9e2b-65fce119e045",
+    "lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f",
+    "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+    "lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de",
+    "lk-754a5c77-51e7-4028-87d3-5102248bdeaa",
+    "lk-8c199137-4f83-46dc-9cc6-64e5c2247610",
+    "lk-93ea4eb6-8729-4e87-8697-adf1901daa87",
+    "lk-bb53e5e4-c4e0-468d-83a6-d48143ae5505",
+    "lk-e73145bd-8fe0-4d7b-9c44-3a22b20687c2",
+    "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0599a99c-3242-4017-9e2b-65fce119e045",
+      "inputSha256": "6b88bad542d9986de772305ad1735ba1f98f04587dff10a2a74033c4751e06d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note relies on the Codex Vlaanderen website (read 24 December 2026, not archived) for a new version of arts. 3 and 30 from 24 December 2026 under a decree of 13 November 2026 and asserts the quoted sentences are unchanged; neither that version nor the amending decree is archived, so the continuity claim is unverified.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Archive the amending decree of 13 November 2026 or the Codex version of arts. 3 and 30 from 24 December 2026 and re-verify; until then state that currency after 23 December 2026 is unknown rather than asserting the wording is the same.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e2"],
+          "explanation": "Hazardous waste presupposes 'afvalstof' (art. 3, § 1, 1°), whose list of exclusions (for example e) onuitgegraven bodem, k) bemalingswater returned or used under VLAREM) is relevant on construction sites but is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the duty applies only to substances that are waste under art. 3, § 1, 1°, which excludes among others unexcavated soil and certain dewatering water.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffcb4c20684b0f80da055998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3afe76ecf447ffae6b41cc0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b1732a9c5966f94c7547bf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 13 November 2026 and the Codex version of Materials Decree arts. 3 and 30 from 24 December 2026: not archived",
+        "VLAREMA implementing rules on identification of hazardous waste (flemish-vlarema-2012): not read for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "6b88bad542d9986de772305ad1735ba1f98f04587dff10a2a74033c4751e06d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "Art. 30 § 1 (version 1422349) and art. 3 § 1, 13° and 26° (version 1548713) checked in the archived Codex JSON; parent lk-4792c5ea is SPLIT; no other ACTIVE record states § 1."
+    },
+    {
+      "propositionId": "lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f",
+      "inputSha256": "893916938d450667645fa55e50a89657938f2593552f67fabeeb8f5b1eed4e6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe0e29b23293dcc16f12a2a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f84fe9513c688118879b18b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0742d1f64debd12f65494ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be79421e793b3cc04e4d659a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cffda78b85437176cf7d1e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "893916938d450667645fa55e50a89657938f2593552f67fabeeb8f5b1eed4e6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "Annex 2 arts. 10-13 and decree arts. 9, 20, 25 read in the archived Codex text; no later annex 2 version archived; no ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+      "inputSha256": "eb2799db941c81590f574f9b5786b563dbc2425a81aeebdf0e87fff41b9450c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d5658dbca37d468bb57da7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81d32dcfc1e1ced4e7cf3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14677bf6c033592689fcdd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1295051e5331fdf89b09b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-360d849d67e2c853a928d4f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bff9ea39f2525e70793d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b28d94bda027d27dcda66b7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd31c70529b645641435535",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4a3105d9fc7ac8b04ed4a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc299b641db6edae23fe7011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd2f38406cc4d384dc499ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba42d4895f00703105b50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971a6d55b1076d174c45ac60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc37b7b2fbb6a624608a8adb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecfe14413a6262a88d89394c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad": "3dfe04aa6ea294c1499f1a909f42054baf4df22b94077ca8f4f4df12d7a159cb"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eb2799db941c81590f574f9b5786b563dbc2425a81aeebdf0e87fff41b9450c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "Amending decree arts. 1-4 (Justel, 5 Feb 2026, header 15 Feb 2026), fee decree arts. 1-5 and 3/1, KLIP decree art. 5 read; narrowed record does not duplicate lk-61c62134."
+    },
+    {
+      "propositionId": "lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de",
+      "inputSha256": "228fb114af2c3f1651feaad788d96c7671bf1640d2d1b2c726e88a098c2bd55c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f835b318c6f78e5c1cc394f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50262597b9939577d1552427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cda132b27b724c7d918d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35dead060dd53ed2a6223cde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e25b2617549f239ff6b21ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bfaff509c05d9c6c3201d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f86274be90df6d394ade2a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-334c873324bb2d825de12c97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-796435ee4cf006be340ed31d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "228fb114af2c3f1651feaad788d96c7671bf1640d2d1b2c726e88a098c2bd55c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "Art. 17 §§ 1-3 of the decree and Kaderdecreet art. 71 (version 1544797) read; siblings lk-0ad29630 and lk-8c199137 state §§ 2 and 3."
+    },
+    {
+      "propositionId": "lk-754a5c77-51e7-4028-87d3-5102248bdeaa",
+      "inputSha256": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4a397bd758eb19e2824ab09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd7dad47800ba41b337a4bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7857ef7e0903e40f841d6a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e9030d6358a574e5425159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c962169505f2cd2d3e43e78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5063b5080b0cabee414c8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["NBN, CEN, ISO and VITO standards and VLAREL recognitions: not archived"],
+      "attestation": {
+        "propositionSha256": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "Art. 9 §§ 1-2 and art. 2, 9° (version from 23 July 2026) read; quotations exact; hierarchy and three fallbacks accurately stated."
+    },
+    {
+      "propositionId": "lk-8c199137-4f83-46dc-9cc6-64e5c2247610",
+      "inputSha256": "ff9d9e30e426dc986d5c73938e75c3643f1d47c624d773689f01fd437952f99d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a1cda132b27b724c7d918d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12346bfad00a80e84e5d5947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f835b318c6f78e5c1cc394f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50262597b9939577d1552427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65140e5d0bf78a1c44a531f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de": "228fb114af2c3f1651feaad788d96c7671bf1640d2d1b2c726e88a098c2bd55c"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff9d9e30e426dc986d5c73938e75c3643f1d47c624d773689f01fd437952f99d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "Art. 17 § 3 read in full; ninety-day, disproportionate-cost, information-effort and fourteen-day rules accurate."
+    },
+    {
+      "propositionId": "lk-93ea4eb6-8729-4e87-8697-adf1901daa87",
+      "inputSha256": "547bd5d736be45ea9279ab0ceb60d9789d2527bba62b668d8a05868e143e6ece",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe0e29b23293dcc16f12a2a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f84fe9513c688118879b18b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0742d1f64debd12f65494ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91d6d360cfef761b39496894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435b3901223b83abc1e1f40b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-900dda3a57ed527dcefafaae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "547bd5d736be45ea9279ab0ceb60d9789d2527bba62b668d8a05868e143e6ece",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "Annex 2 art. 13 § 1 read; the odd reference to 'artikel 9 van deze bijlage' is correctly left unresolved."
+    },
+    {
+      "propositionId": "lk-bb53e5e4-c4e0-468d-83a6-d48143ae5505",
+      "inputSha256": "02f69d6790229afb313e668bd325ab606bb785517a6c8917235268a8f5f4bd4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-548a34ad5d3120a2ee3a649a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbfc212d3baa59eb8e754aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1698f167eae7aac6f3de50cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85cf009726543395cffa4a18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36cb6dd20526b411b2997663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd7dad47800ba41b337a4bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e9030d6358a574e5425159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c962169505f2cd2d3e43e78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5063b5080b0cabee414c8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0ae81321-b37c-442a-847c-1e8a8ac54858": "3aa7911a29e44434da0c6c9d1afacc823353a087dd06dda76faf5888a08a451e"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "02f69d6790229afb313e668bd325ab606bb785517a6c8917235268a8f5f4bd4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "Art. 6 §§ 1-5 and art. 2, 8° read; content accurate; kind definition is the nearest available schema kind for this appointment power."
+    },
+    {
+      "propositionId": "lk-e73145bd-8fe0-4d7b-9c44-3a22b20687c2",
+      "inputSha256": "354e835e95d35bf2fe1b540cc5b096bd32f3df8fb17c7b31d06b47971909e8c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/1",
+          "evidenceIds": ["e1", "e4"],
+          "explanation": "Art. 9/3, fourth paragraph largely restates the initiator's duty to file the signalisation permit application already stated from arts. 8, § 5 and 9, § 3 in ACTIVE lk-72c24059-7615-4b25-bf23-d6aafedfb9d7; the record is a separate provision and is not a true duplicate, but the overlap should be explicit so the two are not shown as two independent duties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the limitations or relationship note that this paragraph restates, for the hindrance context of art. 9/3, the filing duty of arts. 8, § 5 and 9, § 3 and creates no separate application.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c1b6cdf958fe2ecf13fcf13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ff74b44b45e4c0915ce7a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7": "be9cf4c45bf699542234adf64d5f88ad7fd3057e23ec5dd7e025cccb2b753fab"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "354e835e95d35bf2fe1b540cc5b096bd32f3df8fb17c7b31d06b47971909e8c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "GIPOD decree art. 9/3 (version 1440060), art. 2 definitions, arts. 8 § 5 and 9 § 3 (versions 1546591/1546592) read."
+    },
+    {
+      "propositionId": "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed",
+      "inputSha256": "ab2174b35f352cb546e7bb693a3c3a9b357133c7b8d86bb4b4b734be18340fe3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e4", "e5"],
+          "explanation": "The record joins two rules with different actors: the operator's liability for calibration costs (annex 2, art. 18, § 2, second paragraph) and the supervisor's separate duty to invite the operator to attend before calibrating (§ 3); stating the invitation as a condition of the operator's cost liability is not supported by the text, which does not make the costs depend on the invitation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (1) the operator bears the calibration costs when the supervisor has the operator's legally or permit-imposed measuring equipment calibrated by a recognised laboratory or environmental expert (§ 2), and (2) before such calibration the supervisor invites the operator or its representative to attend on site (§ 3); do not state the invitation as a condition of the cost liability.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a0bc733404cb3bcdb975903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce2508610037774e3a23e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8025923a30e177d7540711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae4c7b84f4b66858b660471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab2174b35f352cb546e7bb693a3c3a9b357133c7b8d86bb4b4b734be18340fe3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region rule that can reach a Belgian construction company (contractor, operator, holder of goods or applicant) working in Flanders; Flie may only show company-entered facts.",
+        "blind": true
+      },
+      "notes": "Annex 2 art. 18 §§ 1-3 read; quotations exact; split needed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "notes": "Blind initial review; sources read in the archived files at origin/main 9028dab (identical blobs to the base commit)."
+}

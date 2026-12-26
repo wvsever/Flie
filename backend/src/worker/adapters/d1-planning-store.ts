@@ -241,7 +241,8 @@ export class D1PlanningStore implements PlanningStore {
       this.db.prepare('DELETE FROM shifts WHERE id = ?').bind(id),
       this.audit(actorId, 'shift.delete', 'shift', id, at),
     ]);
-    return (result?.meta.changes ?? 0) === 1;
+    // A visit planned from a maintenance contract leaves with it, and counts as a change too.
+    return (result?.meta.changes ?? 0) > 0;
   }
 
   async absencesBetween(from: string, to: string): Promise<Absence[]> {

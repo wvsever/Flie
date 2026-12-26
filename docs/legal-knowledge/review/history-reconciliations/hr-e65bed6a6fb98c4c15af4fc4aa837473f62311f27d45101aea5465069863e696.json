@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+        "assessmentSha256": "0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-258fdece10fc07f448565e55b5700eb0fa42851014883719a0e8783861ba79da",
+        "assessmentSha256": "258fdece10fc07f448565e55b5700eb0fa42851014883719a0e8783861ba79da",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json"
+      },
+      {
+        "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+        "assessmentSha256": "e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+    "propositionId": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+    "results": [
+      {
+        "completedAt": "2026-12-24T21:47:17Z",
+        "disposition": "CORRECT",
+        "itemSha256": "7cb1614f60d4e42d5c39c4c29ec66bbea073df7c55d0b7832b41907fe16139e4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+        "resultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+        "reviewerSession": "claude-20261224-rv365b"
+      },
+      {
+        "completedAt": "2026-12-17T20:29:24Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "0842ac519083ea6040cbe0594c420c235333f717a41384f12d211b4f505a7953",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "59845f4b61e9c417fe14693addb08c81ad2b2aa3c44d41af4d42615bf71d64f0",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "65fabc3af1d9eca0e01e44286b48e1ec1759753c3d6c47a9605859c6383a314a",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-fd3e9f8be30215ba4ff4ce55",
+  "fence": 2490,
+  "reviewerSession": "claude-20261224-rc365b",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "VERIFIED_RECONCILIATION",
+  "differenceDimensions": ["MATERIALITY", "EVIDENCE_AVAILABILITY", "REMEDIATION_STRATEGY"],
+  "scope": "Article 4.6.1 §§1 and 2 of the Flemish Energy Decree in the archived Codex copy (version from 1 January 2025), and articles 4.1.27 §1 and 4.1.28, to which §2 refers. Not assessed: authentic publication and the full amendment chain (the version dates are Codex metadata), duplicates in the whole corpus, and use in a real case.",
+  "conclusion": "The three reviews agree in substance. All accept the main rule: a closed distribution network that crosses the boundary of the own site needs prior authorisation from the Flemish Utilities Regulator. All say that the record leaves out rules in the same paragraph. The text confirms this: fifteen days for the advice, sixty days for the decision, a reasoned extension to ninety, and tacit authorisation when no decision is taken in time. Two reviews call the result INCOMPLETE; the third calls for a correction. The label differs because the third treats the tacit authorisation as a missing exception that can be added now, while the others also wait for the amendment chain. The record does name tacit authorisation and crossing procedures, but only as points to verify. Prior authorisation must therefore be read as express or tacit. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It finds the main rule supported but misses the decision terms, the tacit grant and the separate procedure for public land. Article 4.6.1 §2 confirms every one of these points, and §1 confirms that the own-site case needs only prior notification. It chooses INCOMPLETE because it wants these additions and the amendment history.",
+    "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It lists the same terms and the same order of steps, and the text confirms them. It rates the gap only MINOR because the limitations already point to tacit authorisation and crossing procedures. Its INCOMPLETE rests mainly on the unverified legal force.",
+    "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json": "It reports the same omission but rates the tacit authorisation MAJOR and files it as a missing exception. The last sentence of the first paragraph of §2 confirms the rule. Its label CORRECT asks for a correction and does not mean that the record is correct. Its point on public land is confirmed too, although the limitations already hint at that procedure."
+  },
+  "evidence": [
+    {
+      "passageId": "p-7acb51fee039c93c0d61c2e7",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1507377",
+      "provision": "Article 4.6.1 §2 of the Energy Decree: authorisation, terms, tacit grant and crossing of public land",
+      "passageSha256": "6f5362db7fa2b8d2d939e7238b426fdfb91bcf166fdd58e71cb656747b5555f2"
+    },
+    {
+      "passageId": "p-c3f613257eaab63d48fce4fa",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1507377",
+      "provision": "Article 4.6.1 §1 of the Energy Decree: prior notification for a network on the own site",
+      "passageSha256": "94eee470d74def39a80b06c07670fb95571ea8da4adbc1805305f699c849bb27"
+    },
+    {
+      "passageId": "p-d01180e745d10faaaea83535",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1445182",
+      "provision": "Article 4.1.28 of the Energy Decree: changes required by the domain manager",
+      "passageSha256": "aea3a8e04c3884517c015f29faa3198f17591f5a4ca4a3abc351b2b5b6659615"
+    }
+  ],
+  "blockers": []
+}

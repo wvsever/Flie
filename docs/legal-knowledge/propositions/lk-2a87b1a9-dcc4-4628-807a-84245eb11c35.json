@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2a87b1a9-dcc4-4628-807a-84245eb11c35",
   "kind": "obligation",
   "title": "Brussels road-works decree of 4 April 2019, art. 19: the application file for a site execution permit contains the nature of the site, the planned footprint, the work zone(s), the loading/unloading, site-vehicle parking, container and storage zones, the planned execution period, the estimated duration and a short non-technical public description of the works and their purpose; where relevant also the coordination report, proposed access routes for heavy site traffic, proposed temporary replacements (with the opinion of the Brussels Mobility taxi directorate or the transport operator) for taxi ranks or public-transport stops, replacements for other reserved parking or PRM facilities, and a reasoned request for point loading or unloading outside the footprint",
@@ -195,6 +195,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "société de transports en commun concernée à ce sujet;"
+    },
+    {
+      "id": "e20",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het huidige besluit treedt in werking op 1 oktober 2019, behalve"
     }
   ],
   "actor": {
@@ -259,14 +269,18 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8d02c34c160c5e622a010bde5f779da3092f222dcbb7bb256bb125de532ae5b2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 19 still gives the contents of the application file. The merge had kept the old source note and a passage ID of the whole Gazette issue; main's limitations (excerpt rebinding, p-ea182ef7 context passage, commencement of the coordination title) are adopted, keeping the fuller art. 7 wording."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-10-01",
+      "evidenceIds": ["e20"],
+      "note": "Start of the decree of 4 April 2019 (its Art. 49 § 2). Art. 19 is not among the deferred provisions, and the archived text shows no later amendment. The titles on coordination of sites are deferred and have no known start, so the parts on coordinated sites may have no effect yet."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

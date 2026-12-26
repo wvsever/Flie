@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0cf09d12-dd58-4d4d-a426-fa0d67248010",
   "kind": "exception",
   "title": "Ministerial decree of 28 December 2018 on energy performance, art. 54 (version from 1 January 2019): agricultural buildings with low energy demand are exempt from the EPB requirements of the Energy Decree of 19 November 2010",
@@ -55,10 +55,40 @@
       "versionStart": "2022-04-09",
       "versionEnd": "",
       "quote": "8° voor niet voor bewoning bestemde gebouwen van landbouwbedrijven met een lage energiebehoefte en niet voor bewoning bestemde gebouwen van landbouwbedrijven die in gebruik zijn bij een sector die onder een energiebeleidsovereenkomst inzake energieprestatie valt;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-58cdedbb6a1e4cc97a292646",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 1. ( 01/01/2024 - ... )"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-58cdedbb6a1e4cc97a292646",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In dit besluit wordt verstaan onder:"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-58cdedbb6a1e4cc97a292646",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "15° landbouwgebouw met lage energiebehoefte: elk gebouw of gebouwdeel van een landbouwbedrijf dat geen EPW-eenheid, EPN-eenheid, serre voor warme teelten, gebouw voor energie-intensieve productie-, bewaring en/of primaire behandeling van plantaardige producten, varkensstal of pluimveestal is;"
     }
   ],
   "actor": {
-    "text": "Builder (declarant) of an agricultural building with low energy demand; contractors building such sheds.",
+    "text": "No person is addressed: art. 54 exempts the qualifying agricultural building itself from the applicable EPB requirements.",
     "evidenceIds": ["e2"]
   },
   "action": {
@@ -66,6 +96,10 @@
     "evidenceIds": ["e2"]
   },
   "conditions": [
+    {
+      "text": "The building or building part qualifies under the definition of art. 1, 15° (version from 1 January 2024): every building or building part of an agricultural business that is not an EPW unit, an EPN unit, a greenhouse for warm cultivation, a building for energy-intensive production, storage and/or primary treatment of plant products, a pig house or a poultry house.",
+      "evidenceIds": ["e6", "e7", "e8", "e2"]
+    },
     {
       "text": "Context from the higher rules: the Energy Decree of 8 May 2009, art. 11.1.4, 8° (version from 9 April 2022) lets the Flemish Government exempt agricultural buildings not intended for habitation with a low energy demand; the Energy Order of 19 November 2010, art. 9.1.22/1 (version from 7 September 2023) says such buildings may be exempted from one or more EPB requirements, except EPW and EPN units.",
       "evidenceIds": ["e4", "e5", "e3"]
@@ -76,13 +110,19 @@
     {
       "text": "Article version from 1 January 2019.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The definition in art. 1, 15° is quoted in its version from 1 January 2024; the wording that applied between 1 January 2019 and 1 January 2024 is not archived.",
+      "evidenceIds": ["e6"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the ministerial decree of 28 December 2018 on energy performance (SHA-256 c6b1c52a…); linked annex files were not acquired. Article start dates are those shown in the archive; whether the version is still in force on 9 December 2026 was not verified.",
-    "Neither source defines 'landbouwgebouwen met lage energiebehoefte'. The enabling provisions are archived (flemish-energy-decree-2009 art. 11.1.4, 8°; flemish-energy-decree-2010 art. 9.1.22/1) and quoted as context: they limit the exemption to agricultural buildings not intended for habitation and, since 7 September 2023, exclude EPW and EPN units, whereas art. 54 itself is unqualified. Whether art. 54 still covers a building that is an EPW or EPN unit is not settled here.",
+    "'Landbouwgebouw met lage energiebehoefte' is defined in art. 1, 15° of the same ministerial decree (version from 1 January 2024); the definition excludes EPW and EPN units, greenhouses for warm cultivation, buildings for energy-intensive production, storage and/or primary treatment of plant products, pig houses and poultry houses, so art. 54 does not cover them. This is consistent with Energiebesluit art. 9.1.22/1 (version from 7 September 2023), which excludes EPW and EPN units, and with the limit of Energy Decree art. 11.1.4, 8° (version from 9 April 2022) to agricultural buildings not intended for habitation. The definition that applied to files before 1 January 2024 is not archived and stays UNKNOWN.",
     "Whether a given building qualifies is decided by the declarant, EPB reporter and authority, not by Flie.",
+    "Art. 54 does not address contractors; a contractor building such a shed is concerned only in that the EPB requirements do not apply to the building.",
+    "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-13abb346ef682f8d80cc65cf) found the record said the term was undefined and the EPW/EPN question open, although art. 1, 15° of the same ministerial decree defines it; the definition is added as evidence and condition, the limitation is corrected, and contractors are removed as actor. Quotations re-checked against the archived text.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -93,5 +133,18 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-01-01",
+      "evidenceIds": ["e6", "e7", "e8"],
+      "note": "Latest start among the parts used: the definition of an agricultural building with low energy demand (art. 1, 15° of the ministerial decree of 28 December 2018) has its archived wording from 1 January 2024. The exemption in art. 54 is archived from 1 January 2019, but the definition that applied until the end of 2023 is not archived. The enabling articles are archived from 9 April 2022 and 7 September 2023. Which definition governs a file from before 2024 was not verified."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

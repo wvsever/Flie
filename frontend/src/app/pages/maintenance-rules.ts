@@ -60,6 +60,7 @@ export interface ApplianceVisit {
   readonly gasOrigin: GasOrigin | null;
   readonly gasSource: string | null;
   readonly findings: string | null;
+  readonly parts: string | null;
   readonly reportedOn: string | null;
   readonly recordedAt: string;
 }
@@ -113,11 +114,34 @@ export type ServiceAdvice =
       readonly kind: 'due';
       readonly months: number;
       readonly due: string;
-      /** The decree allows at most three months more, without moving the next due day. */
-      readonly latest: string;
+      /** Flanders allows three months more, without moving the next due day; Brussels none (null). */
+      readonly latest: string | null;
       /** Counted from the first inspection, as no full service is recorded. */
       readonly fromInspection: boolean;
     };
+
+/**
+ * Brussels (decree of 21 June 2018, art. 2.2.1, §§ 2 and 3, version of November 2024): a periodic
+ * check every two years for gas and every year for other fuels, whatever the power, counted from the
+ * last one or else from the acceptance check, with no margin. A full service stands for the periodic
+ * check and a first inspection for the acceptance check; the page says so.
+ */
+function brusselsService({ fuel, visits }: Appliance): ServiceAdvice {
+  if (fuel === null) return { kind: 'unknown' };
+  const months = fuel === 'gas' ? 24 : 12;
+  const checked = daysOf(visits, ['full-service']).at(-1);
+  // Solid fuel has no acceptance check to count from (art. 2.1.1).
+  const accepted = fuel === 'solid' ? undefined : daysOf(visits, ['first-inspection']).at(-1);
+  const start = checked ?? accepted;
+  if (start === undefined) return { kind: 'no-visit', months };
+  return {
+    kind: 'due',
+    months,
+    due: addMonths(start, months),
+    latest: null,
+    fromInspection: checked === undefined,
+  };
+}
 
 /**
  * A central boiler's next full service (Flemish decree of 8 December 2006, art. 8, 4°): every year
@@ -125,6 +149,7 @@ export type ServiceAdvice =
  * three months more between two services, which do not move the rhythm.
  */
 export function serviceAdvice(appliance: Appliance, region: SiteRegion | null): ServiceAdvice {
+  if (region === 'brussels') return brusselsService(appliance);
   if (region !== 'flanders') return { kind: 'no-rule' };
   const { fuel, powerWatts } = appliance;
   if (fuel === null || (fuel !== 'solid' && powerWatts === null)) return { kind: 'unknown' };
@@ -147,22 +172,41 @@ export function serviceAdvice(appliance: Appliance, region: SiteRegion | null): 
   };
 }
 
-/** From here on whoever did the visit reports it (art. 15 § 7, as it reads since 1 July 2024). */
-const REPORTED_FROM = '2024-07-01';
 /**
- * The last day to report a Flemish boiler's first inspection or full service: thirty days after it.
- * Null when the saved rule asks for no report, or when it was reported.
+ * What the region of the site adds, as a sentence without dates: the cooling rules of the region,
+ * and what Brussels asks for a boiler besides the periodic check. Null when there is nothing to add.
+ */
+export function regionNote(
+  kind: Appliance['kind'],
+  region: SiteRegion | null,
+): 'service.brussels' | `leak.${SiteRegion}` | null {
+  if (region === null) return null;
+  if (kind !== 'boiler') return `leak.${region}`;
+  return region === 'brussels' ? 'service.brussels' : null;
+}
+
+/**
+ * From here on a visit is reported: in Flanders since art. 15 § 7 reads so, in Brussels since the
+ * version that was read (November 2024, art. 2.2.2, § 4, and 4.2.1, 11°). Earlier visits stay out.
+ */
+const REPORTED_FROM = { flanders: '2024-07-01', brussels: '2024-12-01' } as const;
+/**
+ * The last day to report a boiler's first inspection or full service in Flanders or Brussels: thirty
+ * days after it. Null when the rule asks for no report, or when it was reported.
  */
 export function reportBy(
   appliance: Appliance,
   visit: ApplianceVisit,
   region: SiteRegion | null,
 ): string | null {
+  if (region !== 'flanders' && region !== 'brussels') return null;
   const asked =
-    region === 'flanders' &&
     appliance.kind === 'boiler' &&
-    (visit.kind === 'full-service' || visit.kind === 'first-inspection') &&
-    visit.doneOn >= REPORTED_FROM;
+    (visit.kind === 'full-service' ||
+      // Brussels asks no acceptance check for solid fuel (art. 2.1.1).
+      (visit.kind === 'first-inspection' &&
+        !(region === 'brussels' && appliance.fuel === 'solid'))) &&
+    visit.doneOn >= REPORTED_FROM[region];
   return asked && visit.reportedOn === null ? shiftDays(visit.doneOn, 30) : null;
 }
 
@@ -240,22 +284,128 @@ export function leakAdvice(appliance: Appliance): LeakAdvice {
   };
 }
 
+export interface LeakLoss {
+  readonly year: string;
+  readonly addedGrams: number;
+  /** A top-up of the year has no quantity, so the loss is at least this. */
+  readonly partial: boolean;
+  /** Top-ups of the calendar year over the nominal charge, in percent; null without a charge. */
+  readonly percent: number | null;
+}
+
+/**
+ * The relative leak loss of one calendar year, up to and including `until`: every top-up over the
+ * nominal charge (VLAREM II, art. 1.1.2, "L = (B/N) x 100%"; the Brussels guide of 6 March 2025 has
+ * the same formula, per circuit). Null when the year has no top-up on record.
+ */
+export function leakLoss(
+  { visits, chargeGrams }: Appliance,
+  year: string,
+  until = `${year}-12-31`,
+): LeakLoss | null {
+  const added = visits.filter(
+    ({ kind, doneOn }) =>
+      kind === 'refrigerant-added' && doneOn.startsWith(year) && doneOn <= until,
+  );
+  if (added.length === 0) return null;
+  const addedGrams = added.reduce((sum, visit) => sum + (visit.quantityGrams ?? 0), 0);
+  return {
+    year,
+    addedGrams,
+    partial: added.some((visit) => visit.quantityGrams === null),
+    percent: chargeGrams === null || chargeGrams === 0 ? null : (addedGrams / chargeGrams) * 100,
+  };
+}
+
+/**
+ * Whether the loss limits of the region apply (VLAREM II, art. 5.16.3.3, § 5, through art. 6.8.1.2
+ * also for small sites; in Brussels for HFCs). A refrigerant on neither list may still harm the
+ * ozone layer, which has its own threshold in Flanders, so there it stays unknown.
+ */
+function lossLimited(appliance: Appliance, region: 'flanders' | 'brussels'): boolean | null {
+  const { gasGroup, co2eKg, sealed } = appliance;
+  if (gasGroup === 'hfo') return false;
+  if (gasGroup === 'none') return region === 'flanders' ? null : false;
+  if (gasGroup === null || co2eKg === null) return null;
+  // Below 5 tonnes Brussels can still ask it, for compressors above 10 kW, which Flie does not hold.
+  if (co2eKg < 5_000) return region === 'flanders' ? false : null;
+  if (co2eKg >= 10_000 || sealed === false) return true;
+  // Labelled as hermetically sealed: exempt in Flanders below 10 tonnes; not read for Brussels.
+  return region === 'flanders' && sealed === true ? false : null;
+}
+
+export interface LossWarning {
+  readonly kind:
+    /** Above 5 %, but whether the limit applies to this appliance is not known. */
+    | 'perhaps'
+    | 'over5'
+    /** Above 10 % in each of two calendar years in a row. */
+    | 'twice'
+    /** Flanders: above 100 % with a charge of more than 30 kg. */
+    | 'over100';
+  /** The calendar years it is about, earliest first. */
+  readonly years: readonly string[];
+}
+export interface LossAdvice {
+  /** The latest two calendar years with a top-up, newest first. */
+  readonly years: readonly LeakLoss[];
+  readonly warnings: readonly LossWarning[];
+}
+
+/** The leak loss per calendar year with the limits it passes; null where Flie holds no such rule. */
+export function lossAdvice(appliance: Appliance, region: SiteRegion | null): LossAdvice | null {
+  if (appliance.kind === 'boiler' || (region !== 'flanders' && region !== 'brussels')) return null;
+  const added = daysOf(appliance.visits, ['refrigerant-added']);
+  const all = [...new Set(added.map((day) => day.slice(0, 4)))].flatMap(
+    (year) => leakLoss(appliance, year) ?? [],
+  );
+  if (all.length === 0) return null;
+  const above = (losses: readonly LeakLoss[], limit: number): string[] =>
+    losses.filter(({ percent }) => (percent ?? 0) > limit).map(({ year }) => year);
+  const latest = all.slice(-2);
+  const years = [...latest].reverse();
+  const limited = lossLimited(appliance, region);
+  if (limited === false) return { years, warnings: [] };
+  const over5 = above(latest, 5);
+  if (limited === null)
+    return { years, warnings: over5.length > 0 ? [{ kind: 'perhaps', years: over5 }] : [] };
+  // Every pair counts, not only the latest years: the twelve months can still be running.
+  const over10 = above(all, 10);
+  const second = over10.filter((year) => over10.includes(String(Number(year) - 1))).at(-1);
+  const over100 =
+    region === 'flanders' && (appliance.chargeGrams ?? 0) > 30_000 ? above(latest, 100) : [];
+  const warnings: LossWarning[] = [
+    { kind: 'over5', years: over5 },
+    { kind: 'twice', years: second === undefined ? [] : [String(Number(second) - 1), second] },
+    { kind: 'over100', years: over100 },
+  ];
+  return { years, warnings: warnings.filter((warning) => warning.years.length > 0) };
+}
+
 /** What the Flemish copy for the owner names (VLAREL art. 53/7) and this line does not hold. */
 export type CopyField =
   | 'refrigerant'
   | 'quantity'
+  | 'charge'
+  | 'co2e'
   | 'reason'
   | 'technician'
   | 'workerNumber'
   | 'companyNumber'
   | 'findings'
   | 'gasSource';
-export function missingOnCopy(visit: ApplianceVisit): CopyField[] {
+export function missingOnCopy(
+  visit: ApplianceVisit,
+  { chargeGrams, co2eKg }: Pick<Appliance, 'chargeGrams' | 'co2eKg'>,
+): CopyField[] {
   const filled = visit.kind === 'installed' || visit.kind === 'refrigerant-added';
   const moved = filled || visit.kind === 'refrigerant-recovered';
   const asked: readonly (readonly [CopyField, boolean, unknown])[] = [
     ['refrigerant', moved, visit.refrigerant],
     ['quantity', moved, visit.quantityGrams],
+    // The nominal charge, also in tonnes of CO2 equivalent (2°, a).
+    ['charge', visit.kind === 'installed', chargeGrams],
+    ['co2e', visit.kind === 'installed', co2eKg],
     [
       'reason',
       visit.kind === 'refrigerant-added' || visit.kind === 'refrigerant-recovered',

@@ -1,0 +1,546 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-839b1c20bc6d117554f1ab97",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T03:09:20Z",
+  "completedAt": "2026-12-26T03:12:27Z",
+  "assigned": [
+    "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+    "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+    "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+    "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+    "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+    "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+    "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+    "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+    "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+    "lk-d34183e1-c060-45d3-bc11-06835b259b8a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+      "inputSha256": "fadb977d65299a599896b01c02988fe48b80d6a15278a673c9a63d09b5089987",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ac18cd8d1f0ca68022d498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ebe0960a9fea20794eae1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a40ed350dc690956c1f770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "fadb977d65299a599896b01c02988fe48b80d6a15278a673c9a63d09b5089987",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 3.5.1 second paragraph read with Part 3 scope sentence and 3.1.1 definition; battery-housing paragraph is a separate rule, so atomic. Duty correctly limited to machinery with mobility hazards. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    },
+    {
+      "propositionId": "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+      "inputSha256": "9fe6ae8274332cb6c2b0290756c88506c04e1cc993c39f05c345c2c8f642e7c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "9fe6ae8274332cb6c2b0290756c88506c04e1cc993c39f05c345c2c8f642e7c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 3.3.5 read in context (3.3.x, Part 3 scope). Accurate and atomic. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    },
+    {
+      "propositionId": "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+      "inputSha256": "5f0e7383044a76777632e89856cf1bed14a6ab96bf038f9ad3c1638d44246d8a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f035a7b7ccec3d744a6c5cea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78ba41d93c7fd1f22faeee60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "5f0e7383044a76777632e89856cf1bed14a6ab96bf038f9ad3c1638d44246d8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 4.4.2(a) second indent read with 4.4.2 heading (instructions for lifting machinery). Accurate. lk-9b1d0831 states the same rule under Regulation 2023/1230 (different instrument, successor), not a duplicate. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    },
+    {
+      "propositionId": "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+      "inputSha256": "321d1f6f6d01964fc49ecaecb20fdb8472a373a419d6c3290b36ded9d03ed998",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8056bf42a507472fe3f1817a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e8f0b6a9500190c8da4313d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb5932ddcbf0dae8a0629f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "321d1f6f6d01964fc49ecaecb20fdb8472a373a419d6c3290b36ded9d03ed998",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 2.2.2.1 third indent read with 2.2.2 heading and Part 2 scope sentence. Accurate and atomic. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    },
+    {
+      "propositionId": "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+      "inputSha256": "68accbcd9e7c26fcd940ec0abaa8205b05136ad9ba0f21235830125a1c31dd93",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Annex I 6.1.1 (passage p-851996009f9512abcb30cabd) states that the working coefficients for components set in points 4.1.2.4 and 4.1.2.5 are not sufficient for machinery for lifting persons and must as a rule be doubled. The record presents 4 as the general coefficient for lifting chains without this cross-referenced derogation, which is material for person-lifting machinery (construction hoists, mobile elevating work platforms); no Directive record for 6.1.1 exists to link as EXCEPTION_TO.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition/exception: for machinery for lifting persons (Annex I Part 6, point 6.1.1) the 4.1.2.4 chain coefficient is not sufficient and must as a rule be doubled; cite 6.1.1 or create and link a separate 6.1.1 record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Point 4.1.2.4 concerns chains used on lifting machinery (sheaves, drums, rollers, ropes and chains), so the duty falls on the manufacturer of the lifting machinery; separate lifting accessories are covered by 4.1.2.5(b) (short-link welded chains, coefficient as a rule 4). 'Manufacturer of lifting chains' blurs the two.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: manufacturer of lifting machinery (or its authorised representative) for chains used directly for lifting on that machinery; mention 4.1.2.5(b) separately if wanted.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de3a838ede2dd2c1c4bacbc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9898ac6a79d5f076470ac7ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I 6.1.1 doubling of coefficients for person lifting"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "68accbcd9e7c26fcd940ec0abaa8205b05136ad9ba0f21235830125a1c31dd93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 4.1.2.4 fifth paragraph read with 4.1.1(c) definition, 4.1.2.5(b) and 6.1.1. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    },
+    {
+      "propositionId": "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+      "inputSha256": "d08ff7af8151a4456d064deeacc14dd363b3bdf5cc4190c37683e201edb673f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d911b07c1b2c4e88260444",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "d08ff7af8151a4456d064deeacc14dd363b3bdf5cc4190c37683e201edb673f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 6.1.2 read with 4.2.2 (1000 kg / 40000 Nm thresholds) and Part 6 scope sentence. Accurate. lk-7a950706 is the Regulation 2023/1230 counterpart, not a duplicate. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    },
+    {
+      "propositionId": "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+      "inputSha256": "a9f49e29405be002f90113db525b68f3c5268bb320eddba72e96b80904f08eb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ce1c2c4c0402e201ec1f653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08e9d744b30d176880638d72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f035a7b7ccec3d744a6c5cea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "a9f49e29405be002f90113db525b68f3c5268bb320eddba72e96b80904f08eb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 4.3.2 first indent read with 4.3.2 label fallback paragraph. Accurate and atomic. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    },
+    {
+      "propositionId": "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+      "inputSha256": "9b275d8e3d49329f8441f576ca6f12e20a4c2e5b3ddc7a94dacf1add4addef72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ac18cd8d1f0ca68022d498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ebe0960a9fea20794eae1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "9b275d8e3d49329f8441f576ca6f12e20a4c2e5b3ddc7a94dacf1add4addef72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 3.6.1 first paragraph read with Part 3 scope; general 1.7 information duties are separate. Accurate. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    },
+    {
+      "propositionId": "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+      "inputSha256": "8c2e0bf854b520d5487df62db4cbc860ce61cf965155dc3326e91ab57960f989",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9898ac6a79d5f076470ac7ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22e0002183a0e61222d75ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "8c2e0bf854b520d5487df62db4cbc860ce61cf965155dc3326e91ab57960f989",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 4.1.2.5(e) read with 4.1.2.5 (a)-(f). Accurate; states method only, no coefficient value. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    },
+    {
+      "propositionId": "lk-d34183e1-c060-45d3-bc11-06835b259b8a",
+      "inputSha256": "9c1e3acf2e2391d6591d751f9a22d4c346613c191a7f4f2c30e22350cc964190",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac84e920379f74701b5735",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on placing machinery on the market) not archived in legal-sources; national transposition details remain UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "9c1e3acf2e2391d6591d751f9a22d4c346613c191a7f4f2c30e22350cc964190",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Product design/marking/instruction duty of the manufacturer or authorised representative under Directive 2006/42/EC; it applies to a Belgian construction company only where it manufactures, substantially modifies or places such machinery on the market, not as a site-employer duty.",
+        "blind": true
+      },
+      "notes": "Annex I 1.7.4.2(u) read in full, including the specific-directives exception captured as e2. Accurate; it is an instruction-content rule. Read the full archived consolidated Directive (NL, 30.05.2026, M1-M6) and Regulation 2023/1230 arts. 51, 52, 54."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.5
+    }
+  ]
+}

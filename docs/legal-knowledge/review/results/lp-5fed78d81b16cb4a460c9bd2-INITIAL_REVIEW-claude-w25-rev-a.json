@@ -1,0 +1,478 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5fed78d81b16cb4a460c9bd2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:45:46Z",
+  "completedAt": "2026-12-25T04:49:55Z",
+  "assigned": [
+    "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
+    "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
+    "lk-f765182f-6f7b-4930-b588-161199192f4a",
+    "lk-f8382acb-d041-4379-983c-7b702441b88a",
+    "lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3",
+    "lk-fd397969-82c9-488f-bb4d-cd337b32dc7b",
+    "lk-fd96c781-7bc4-477f-a652-a438652404d0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
+      "inputSha256": "b432820897180e889441c02bd8610355ef48bd55823dbbbd6ef89b1ca65ecdaa",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "The record joins the bund obligation of art. 4.1.7.2 §§ 1-2 (placement in a resistant bund, wall seals, ladders, clearances and minimum capacity) with the separate repair duty of § 3, which has its own trigger (repair of one tank in a shared bund) and its own content (a temporary liquid-tight wall as high as the bund edge); they are separately applicable and amendable rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split: keep §§ 1-2 (bund placement, construction conditions and capacity) in one record and state § 3 (temporary liquid-tight wall around a tank under repair in a shared bund) in its own record; consider § 4 (no incompatible liquids in one bund) separately if wanted.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 3.2.3.3 (same archived copy) made art. 4.1.7.2 §§ 1 and 2 applicable to existing storage only from 1 June 2018 where running conditions were less strict; the transition is past but could be noted for historical validity.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a short note that for existing storage §§ 1-2 applied from 1 June 2018 under art. 3.2.3.3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6518232bcec7a36ed158dfcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0690100b031bffcc5725bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613c0deed116cd01a5462207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c073426029fb4a785714986b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0029e68bef9e4282fe1655f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57b59c5a77873b7803c82c72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b432820897180e889441c02bd8610355ef48bd55823dbbbd6ef89b1ca65ecdaa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's yard storing diesel or other hazardous liquids above ground in a classified installation is subject to part 4 general conditions.",
+        "blind": false
+      },
+      "notes": "Quotations match the archived text of art. 4.1.7.2 (version from 23 February 2017). Checked locally: Codex Vlaanderen copy of 13 December 2026 (legal-sources/flemish-vlarem-ii-1995-codex-2026-12-13.txt, table of contents) lists the article version as current with no later or future version. No other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
+      "inputSha256": "8938fd882beaec1ff4c700d8929479e22c610f22af1e60d1ce588d8181a40c82",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 6.5.5.4 contains three separate duties with different triggers: a standing maintenance and marking-plate duty (first paragraph), a response to pollution or a found or suspected leak including taking out of use and immediate warning of the supervisor and drinking-water company (second paragraph), and a reuse condition after professional repair requiring a recognised technician's certificate and, for directly buried tanks, a tightness test (third and fourth paragraphs); the record states all three as one obligation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (1) maintenance and legible marking plate; (2) leak or pollution response, taking out of use, cleaning and emptying and immediate warning; (3) no reuse after repair before a recognised technician's certificate (and a passed tightness test under art. 6.5.5.1 § 2, 8° for directly buried tanks).",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf269740a315d1ba46418cc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "8938fd882beaec1ff4c700d8929479e22c610f22af1e60d1ce588d8181a40c82",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers and renovation contractors work on private heating-oil tanks under chapter 6.5, although the operator (not the contractor) is the duty-holder.",
+        "blind": true
+      },
+      "notes": "Quotations match art. 6.5.5.4 (version from 1 January 2025); scope art. 6.5.1.1 read; transitional arts. 6.5.7.1 and 6.5.7.2 read and do not derogate from art. 6.5.5.4. Checked locally: Codex Vlaanderen copy of 13 December 2026 (legal-sources/flemish-vlarem-ii-1995-codex-2026-12-13.txt, table of contents) lists the article version as current with no later or future version. No other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-f765182f-6f7b-4930-b588-161199192f4a",
+      "inputSha256": "c0b8884c3caa118b423ed00d0eeb8554ff3a4b8c6e81b89fef7d4653a1781305",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins rules from two articles in different chapters (art. 5.16.1.5 for rubric 16 gas installations and art. 5.17.3.1.5 for stores of dangerous gases) and four different duties: electrical conformity with the Codex and AREI (§ 1), conformity with the royal decree of 26 March 2003 (§ 2), equipotential bonding for GHS02 gases with an expert-approved alternative (§ 3) and keeping inspection certificates and the zoning plan available (§ 4); these have different conditions and are separately amendable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split per duty (and per article or with each article's scope stated): §§ 1-2 electrical/ATEX conformity, § 3 equipotential bonding for GHS02 (group 1) gases with its alternative, § 4 retention of inspection certificates and zoning plan; cite art. 5.17.3.1.5 §§ 1, 3 and 4 directly where the store rule is meant.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title cites 'art. 5.16.1.5 §§ 1-3 and 5.17.3.1.5 § 2' but also states the § 4 retention duty, and the identical wording of art. 5.17.3.1.5 §§ 1, 3 and 4 is not cited although the actor includes stores under section 5.17.3.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Align the cited paragraphs with the content after the split.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-331b2274535fbb4520fc2a3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42346bc451cc6d84066dafe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8d94daf02c3fa770fadd97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7223c8d77071559d2b125a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604229024e4224915f19692b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a732b6a0e8dee6ec7d6c2189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a9c05863872fd03c8cd9894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98f4cfe41fe103718b5d4037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34df77c3fc8ae915b09fe24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddf0de2f9790279597933031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee501086fc19440841a13c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f51fcce82edca127be4d14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations were read)",
+        "AREI and royal decree of 26 March 2003 (explosive atmospheres), referred to but not needed to verify the referral itself"
+      ],
+      "attestation": {
+        "propositionSha256": "c0b8884c3caa118b423ed00d0eeb8554ff3a4b8c6e81b89fef7d4653a1781305",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot storing or handling LPG or other dangerous gases can be a rubric 16 or 17 classified installation.",
+        "blind": false
+      },
+      "notes": "Quotations match arts. 5.16.1.5 and 5.17.3.1.5 (versions from 1 June 2015); scope arts. 5.16.1.1 read. Checked locally: Codex Vlaanderen copy of 13 December 2026 (legal-sources/flemish-vlarem-ii-1995-codex-2026-12-13.txt, table of contents) lists the article version as current with no later or future version. No other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-f8382acb-d041-4379-983c-7b702441b88a",
+      "inputSha256": "255e0634958b8700a50677ffea7d1339a5bea67e92be5c7e4babd118512c6a6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc30cc60d5c9a4cc6a569292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fac2781995b20d44ec1be77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c1088b4d3b8eaa7979a1f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f55ef72404561fe9459554f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57053eb67f9c0f2d108f3151",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e393b4caebe76ba31d281581",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "255e0634958b8700a50677ffea7d1339a5bea67e92be5c7e4babd118512c6a6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's depot with a rubric 6.4 store of flammable liquids (200 l or more, class 3) must apply section 5.6.1.",
+        "blind": false
+      },
+      "notes": "Quotations match art. 5.6.1.3.9 § 3 and art. 5.6.1.1.1 §§ 1-2 (versions from 1 June 2015); subsection 5.6.1.3 concerns above-ground tanks; transitional arts. 5.6.1.3.17 and 5.6.1.3.18 read and do not name this operational duty; rubric 6.4 read in the classification list. Checked locally: Codex Vlaanderen copy of 13 December 2026 (legal-sources/flemish-vlarem-ii-1995-codex-2026-12-13.txt, table of contents) lists the article version as current with no later or future version. Sibling records of the same split (§§ 1 and 2) state different duties; no duplicate."
+    },
+    {
+      "propositionId": "lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3",
+      "inputSha256": "5e351f26e1379841a98e0d3ae73c277393b79a96c4eef87bc85626084633e04e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record is typed as an exception but its action states the general duty of art. 4.5.1.1 § 1 (limit noise at the source and its transmission) and its exception field states the § 2 carve-out of sections 4.5.2-4.5.5 during the actual building, demolition or road works; § 2 is not an exception to the § 1 duty, so the structured fields read as if the § 1 duty lapsed during construction works, which contradicts the title and the text. Two rules with different content are joined in one record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split: state § 1 (general duty to limit noise at source and transmission, using BAT measures) as its own obligation; state § 2 as a scope exception whose subject is sections 4.5.2, 4.5.3, 4.5.4 and 4.5.5 (not applicable during the actual building, demolition or road works, unless other provisions apply to certain categories of installations).",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a96af34aa7779253a26a02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "5e351f26e1379841a98e0d3ae73c277393b79a96c4eef87bc85626084633e04e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly relevant to construction companies: the numerical noise rules of part 4 do not apply during actual building, demolition or road works.",
+        "blind": false
+      },
+      "notes": "Quotations match art. 4.5.1.1 (version from 26 November 2022), which has only §§ 1-2. Checked locally: Codex Vlaanderen copy of 13 December 2026 (legal-sources/flemish-vlarem-ii-1995-codex-2026-12-13.txt, table of contents) lists the article version as current with no later or future version. Records on arts. 4.5.3.1, 4.5.4.1 and 6.13.1.4 cite § 2 as context but state other rules; no duplicate."
+    },
+    {
+      "propositionId": "lk-fd397969-82c9-488f-bb4d-cd337b32dc7b",
+      "inputSha256": "b991f1135fc8644251592e6d8f6d67560394df4d1f676b7ac6461425d29cccdc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists the roller, spray can and brush, building or fixed-construction and road-marking exclusions but omits the exclusion of the activities of rubric 11 (printing), which the exception field does state.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'and the printing activities of rubric 11' to the title.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Classification attaches to installations, not to a contractor's duty; 'does not classify' as an action of the contractor is awkward wording.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Phrase the action as 'the following activities are not classified under rubric 4.3: ...'.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e6f5f0d0737485fcb5bdd6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab5c9999bcfb83604d2c17bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-475c7bf15ca2c448428309a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b991f1135fc8644251592e6d8f6d67560394df4d1f676b7ac6461425d29cccdc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Painting and road-marking contractors applying coatings on buildings, fixed constructions or roads fall outside rubric 4.3.",
+        "blind": true
+      },
+      "notes": "Exception wording matches the archived classification list (rubric block 4 to 7.14 from 3 November 2026) and the separately archived Codex article JSON legal-sources/flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03.json (StartDatum 2026-11-03, EindDatum null), read locally. Checked locally: Codex Vlaanderen copy of 13 December 2026 (legal-sources/flemish-vlarem-ii-1995-codex-2026-12-13.txt, table of contents) lists the article version as current with no later or future version. No other ACTIVE record states the same exception."
+    },
+    {
+      "propositionId": "lk-fd96c781-7bc4-477f-a652-a438652404d0",
+      "inputSha256": "d2b5e87e726cd292a0f41c46d8489adc9d5784372a4311f6c80b8ebe0f4aa42e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-04a9d01737665d6610f8ed43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2c17a683d18253824b0bf2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0e10f44d8d991926264bdb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a4c4b4a236960aa177e98a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac9655d73b7a06f5f25f927",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f7cbb6acb8603031a222b6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of VLAREM II and its amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "d2b5e87e726cd292a0f41c46d8489adc9d5784372a4311f6c80b8ebe0f4aa42e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors operating classified yards or building drainage for classified installations must follow the rainwater disposal order of chapter 4.2.",
+        "blind": false
+      },
+      "notes": "Quotations match art. 4.2.1.3 § 5 (version from 1 October 2019) and art. 4.2.1.1 (version from 8 April 2025); the full art. 4.2.1.3 §§ 1-6 was read. Checked locally: Codex Vlaanderen copy of 13 December 2026 (legal-sources/flemish-vlarem-ii-1995-codex-2026-12-13.txt, table of contents) lists the article version as current with no later or future version. The part 6 rule of art. 6.2.2.1.2 is a different article; sibling § 4 record states a different rule; no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.9
+    }
+  ],
+  "notes": "Blind attested only for members not listed in knownReviewExposure; the others were verified independently against the archived text."
+}

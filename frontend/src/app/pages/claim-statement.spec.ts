@@ -21,6 +21,10 @@ const CONTRACT: PublicContract = {
   provisionalOn: null,
   finalOn: null,
   category: null,
+  concludedOn: null,
+  guaranteePostedOn: null,
+  verificationDays: null,
+  buyer: 'authority',
   version: 1,
 };
 const FIRST: PublicClaim = {
@@ -99,11 +103,16 @@ describe('ClaimStatementPage (BC25)', () => {
     claims: PublicClaim[],
     statements: StoredStatement[],
     quotationLines: unknown[] = [QUOTED],
+    materials: unknown[] = [],
   ): Promise<void> {
     const get = (path: string) => http.expectOne(`/api/v1/projects/p1/${path}`);
     get('public-contract').flush({ contract: CONTRACT, claims });
     get('claim-statements').flush({ statements });
-    get('billable').flush({ project: { label: 'Town hall (synthetic)' }, quotationLines });
+    get('billable').flush({
+      project: { label: 'Town hall (synthetic)' },
+      quotationLines,
+      materials,
+    });
     await settle(fixture);
   }
 
@@ -120,6 +129,42 @@ describe('ClaimStatementPage (BC25)', () => {
   afterEach(() => {
     http.verify();
     fixture.destroy();
+  });
+
+  it('proposes what crews recorded less the earlier claims, and leaves the choice to the office', async () => {
+    const booking = (item: string, metres: number, over: object = {}) => ({
+      item,
+      unit: 'metre',
+      quantityThousandths: metres * 1000,
+      reversed: false,
+      bookedAt: '2026-03-20T09:00:00Z',
+      ...over,
+    });
+    await load(
+      [SECOND, FIRST],
+      [{ claimId: 'c1', lines: [GUTTER] }],
+      [QUOTED],
+      [
+        booking('zinc  gutter', 90),
+        booking('Zinc gutter', 22.5),
+        booking('Zinc gutter', 5, { reversed: true }),
+        booking('Zinc gutter', 5, { unit: 'piece' }),
+        // Recorded after the authority received this claim.
+        booking('Zinc gutter', 5, { bookedAt: '2026-04-02T09:00:00Z' }),
+        booking('Downpipe', 40),
+      ],
+    );
+    expect(text('[data-recorded]')).toBe(
+      'Recorded to date: 112.5 m. Not in earlier claims: 12.5 m.',
+    );
+    expect(text('[data-total]')).toContain('€0.00');
+    await click('Use 12.5 m: Zinc gutter');
+    expect(text('[data-item]')).toContain('To date: 112.5 m · this claim: €531.25');
+    type('Recorded on work orders', 'Downpipe');
+    await settle(fixture);
+    // Less than the earlier claims already hold: nothing to propose.
+    expect(text('[data-recorded]')).toContain('Not in earlier claims: 0 m.');
+    expect(root().querySelector('flie-claim-recorded button')).toBeNull();
   });
 
   it('adds the earlier claim, shows what passes the list and saves the lines with their total', async () => {
@@ -172,6 +217,46 @@ describe('ClaimStatementPage (BC25)', () => {
     expect(root().textContent).toContain('Save your changes to print the statement.');
   });
 
+  it('adds the price revision as a line of its own and shows it again', async () => {
+    await load([SECOND], []);
+    type('Quantity in this claim (m)', '100');
+    type('Revision coefficient', '0,98765');
+    await settle(fixture);
+    // 4,250.00 × (0.98765 − 1), rounded once.
+    expect(text('[data-revision]')).toBe(
+      'Price revision of €4,250.00 at coefficient 0.98765: -€52.49',
+    );
+    type('Amount it applies to', '1000');
+    type('Revision coefficient', '1.0345');
+    await settle(fixture);
+    expect(text('[data-total]')).toContain('€4,284.50');
+    await submit();
+    const put = http.expectOne(PUT);
+    const { lines } = put.request.body as { lines: ClaimLine[] };
+    expect(lines[1]).toEqual({
+      kind: 'revision',
+      itemKey: null,
+      description: 'Price revision of €1,000.00 at coefficient 1.0345',
+      unit: 'lump-sum',
+      unitPriceCents: 3_450,
+      listedThousandths: null,
+      quantityThousandths: 1_000,
+      revisionFactor: 103_450,
+      revisionBaseCents: 100_000,
+    });
+    put.flush({ claim: { ...SECOND, amountCents: 428_450, version: 2 }, lines });
+    await settle(fixture);
+    expect(root().querySelector('[data-other]')).toBeNull();
+    expect(root().querySelector<HTMLInputElement>('#claim-factor')?.value).toBe('1.03450');
+    expect(root().querySelector<HTMLInputElement>('#claim-base')?.value).toBe('1000.00');
+    expect(text('.claim-doc')).toContain('coefficient 1.0345 €34.50');
+    // An amount without a coefficient, or a percentage typed as one, is not sent.
+    type('Revision coefficient', '103,45');
+    await submit();
+    expect(text('[role="alert"]')).toContain('Check line “Price revision”');
+    http.expectNone(PUT);
+  });
+
   it('names a line it cannot read and sends nothing', async () => {
     await load([SECOND], []);
     await submit();
@@ -212,5 +297,61 @@ describe('ClaimStatementPage (BC25)', () => {
     await load([FIRST], []);
     expect(text('[role="alert"]')).toContain('This claim no longer exists.');
     expect(root().querySelector('form')).toBeNull();
+  });
+
+  it('notes what the authority accepted, and keeps it only for a line claimed the same', async () => {
+    const order: ClaimLine = {
+      ...GUTTER,
+      kind: 'order',
+      itemKey: null,
+      description: 'Order 3',
+      unit: 'lump-sum',
+      unitPriceCents: 10_000,
+      listedThousandths: null,
+      quantityThousandths: 1_000,
+    };
+    const lines = [{ ...GUTTER, quantityThousandths: 20_000 }, order];
+    await load([{ ...SECOND, amountCents: 95_000 }], [{ claimId: 'c2', lines }]);
+    const summary = (): string => text('[data-accepted]');
+    expect(summary()).toBe('No correction noted.');
+    type('Zinc gutter: claimed', 'a lot');
+    await settle(fixture);
+    expect(text('flie-claim-accepted')).toContain('Type an amount');
+    type('Zinc gutter: claimed', '800');
+    type('Order 3: claimed', '100');
+    await settle(fixture);
+    expect(summary()).toContain('€900.00 is accepted: €50.00 less than claimed');
+
+    await click('Save the corrections');
+    // An amount equal to the claimed one is no correction, and the claim keeps its amount.
+    const corrected = [
+      { ...lines[0], acceptedCents: 80_000 },
+      { ...order, acceptedCents: null },
+    ];
+    const sent = http.expectOne(PUT);
+    expect(sent.request.body).toEqual({ version: 1, amountCents: 95_000, lines: corrected });
+    sent.flush({ claim: { ...SECOND, amountCents: 95_000, version: 2 }, lines: corrected });
+    await settle(fixture);
+    expect(text('.notice')).toContain('the claim itself stays €950.00');
+
+    // Another order in the statement leaves the gutter's correction; another quantity drops it.
+    type('Unit price without VAT', '200');
+    await settle(fixture);
+    expect(root().querySelector('flie-claim-accepted')).toBeNull();
+    await submit();
+    const second = http.expectOne(PUT);
+    expect(second.request.body).toMatchObject({
+      amountCents: 105_000,
+      lines: [{ acceptedCents: 80_000 }, { unitPriceCents: 20_000 }],
+    });
+    second.flush({
+      claim: { ...SECOND, amountCents: 105_000, version: 3 },
+      lines: (second.request.body as { lines: ClaimLine[] }).lines,
+    });
+    await settle(fixture);
+    type('Quantity in this claim (', '21');
+    await submit();
+    const third = http.expectOne(PUT).request.body as { lines: ClaimLine[] };
+    expect(third.lines[0]?.acceptedCents ?? null).toBeNull();
   });
 });

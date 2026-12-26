@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e8c1a9f3-e31c-46a9-8db7-d31a6f2c0001",
   "kind": "exception",
   "title": "CRA integration alone does not determine important product classification",
@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De integratie van een product met digitale elementen met de belangrijkste functionaliteit van een categorie als vermeld in bijlage III betekent op zich niet dat het product waarin het wordt geïntegreerd, wordt onderworpen aan de in artikel 32, leden 2 en 3, bedoelde conformiteitsbeoordelingsprocedures."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
     }
   ],
   "actor": {
@@ -33,14 +53,18 @@
     "Verify product scope, operator role, Article 71 application dates, technical category descriptions and subsequent acts.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
-    "propositionSha256": "275f7340a7ea0a49948070a1e40233b6db4c5e6400e0c788a58e9916425563a0",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Article 7(1) and Annex III of Regulation (EU) 2024/2847; integrating a component with an Annex III core function does not by itself subject the product to Article 32(2)-(3), as quoted. It bears on the register's assessment of Flie, which integrates sign-in components."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-12-11",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Future rule: Art. 71(2) of Regulation (EU) 2024/2847 lets the Regulation apply from 11 December 2027, and Art. 7(1) is not among the provisions that apply earlier (Art. 14 from 11 September 2026, Chapter IV from 11 June 2026). Products placed on the market before that date are covered as Art. 69 sets out. A later postponement was not checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

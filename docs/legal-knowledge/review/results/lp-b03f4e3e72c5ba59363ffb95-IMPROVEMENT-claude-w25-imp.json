@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b03f4e3e72c5ba59363ffb95",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "startedAt": "2026-12-25T08:52:07Z",
+  "completedAt": "2026-12-25T09:00:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26",
+      "sourceSha256": "d2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b"
+    }
+  ],
+  "assigned": [
+    "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479",
+    "lk-bf16207c-ecb7-474a-a97b-111ca3df459a",
+    "lk-da062a5b-217d-495e-bd77-e7b61fcb953d"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10073 propositions, worktree at main b52a12575c4c with the corrections and 2 new successor records; no warning on the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10073 records, 4410 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-926ee8a8-33f5-4b2f-94e8-4fa79e3097e6 and validate.history fr-b53c313c-4967-44a2-a9c0-131e49dc5900",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main b52a12575c4c, 0 errors, all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; the 2 successors are new records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479",
+      "inputSha256": "ee2145259a56dd9cd6327fd26642159bb59fdd7f2f4b96647266e838606a0b6e",
+      "outputSha256": "bbc0db444312d6dd11e1e41a46938bcc3a168bc6a93ddd88c300d4f3fdf6fa38",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] SELF_CONTAINED probe: the title presents point 2.3.1 as the general rule for a change of destination of any built tank. Annex point 6 (e6, e7) limits this annex version to tanks built from 1 January 2025; a tank built earlier meets annex 5.17.2 as it applied before that date, which is not archived. A change of destination typically concerns an older tank, so the title suggests a broader scope than the operative condition in /conditions/2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to the title that the rule is stated for tanks built from 1 January 2025 (annex point 6) and that for older tanks the former annex 5.17.2 applies and is unknown.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted; the text supports rev-a. Annex 5.17.2, point 6, first paragraph: 'Deze bijlage is van toepassing op houders die gebouwd zijn vanaf 1 januari 2025.' and second paragraph: 'Behoudens andersluidende bepalingen voldoen houders die vóór 1 januari 2025 gebouwd zijn, aan de bepalingen van bijlage 5.17.2, zoals van toepassing vóór 1 januari 2025.' The title now states that this annex version applies to tanks built from 1 January 2025 and that for older tanks the former annex applies unless otherwise provided, which is not archived, so what applies to them stays unknown. The operative rule of point 2.3.1 is unchanged.",
+          "resolutionEvidence": ["e6", "e7", "p-f23226341a3f3e74ef99d384"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says it was not read whether chapter 5.17 contains a rule like art. 5.6.1.1.10, first subparagraph, 8°. Art. 5.17.4.1.16, first subparagraph, 9° (version from 1 January 2025, archived text line 41813) contains the same different-liquid rule for section 5.17.4 tanks.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite art. 5.17.4.1.16, first subparagraph, 9° beside art. 5.6.1.1.10, 8° in /conditions/1 and update the limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted (both reviewers). Art. 5.17.4.1.16 (heading 'ART. 5.17.4.1.16. (vanaf 2025-01-01)'), first subparagraph, 9°, reads: '9° een houder kan niet worden gevuld met een andere vloeistof dan een vloeistof waarvoor de houder is ontworpen, tenzij na een onderzoek conform bijlage 5.17.2 ...'. It is quoted as e9 in /conditions/1 beside art. 5.6.1.1.10, 8°, and limitation 4 now says only chapter 6.5 was not read for a similar rule.",
+          "resolutionEvidence": ["e9", "p-77878aa4724510438b539c7d"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says it was not read whether chapter 5.17 has a rule like art. 5.6.1.1.10, 8°. The archived VLAREM II text (13 December 2026 consolidation, art. 5.17.4.1.16, 9°, version from 1 January 2025) contains the same rule for section 5.17.4 tanks: a tank cannot be filled with another liquid than the one it was designed for unless an examination under annex 5.17.2 has shown it suitable.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote art. 5.17.4.1.16, 9° alongside art. 5.6.1.1.10, 8° in the third-paragraph condition, or state that section 5.17.4 has the parallel rule; chapter 6.5 can stay unread.",
+          "resolutionNote": "Accepted (both reviewers). Art. 5.17.4.1.16 (heading 'ART. 5.17.4.1.16. (vanaf 2025-01-01)'), first subparagraph, 9°, reads: '9° een houder kan niet worden gevuld met een andere vloeistof dan een vloeistof waarvoor de houder is ontworpen, tenzij na een onderzoek conform bijlage 5.17.2 ...'. It is quoted as e9 in /conditions/1 beside art. 5.6.1.1.10, 8°, and limitation 4 now says only chapter 6.5 was not read for a similar rule.",
+          "resolutionEvidence": ["e9", "p-77878aa4724510438b539c7d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b963a2e0f165614e34f7f6c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Annex 5.17.2 as it applied before 1 January 2025: not archived, so what a tank built before that date must meet stays unknown.",
+        "Chapter 6.5 of VLAREM II: not read for a rule on filling with another liquid."
+      ],
+      "notes": "Title bounded to tanks built from 1 January 2025 (annex point 6); art. 5.17.4.1.16, first subparagraph, 9° added as e9; formal review stays null; legalValidity.applicationFrom also cites e9 and verifiedOn is 2026-12-25."
+    },
+    {
+      "propositionId": "lk-bf16207c-ecb7-474a-a97b-111ca3df459a",
+      "inputSha256": "89d68505f3eaed3c9a962349c474797606fc592c1b43630e0d16f3f2dbd493ce",
+      "outputSha256": "f75a1958404b74d4f03e2fb30f8d67902f5fb729a7a9fd1516610d9efe7fc5e4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The action and title state that the store needs an environmental permit, but the only evidence (e1) is the annex 1 row, which sets class 2 and says nothing about a permit; the limitation states 'classes 1 and 2 need an environmental permit' without a source. The binding basis is DABM art. 5.2.1, § 6 (version from 23 February 2017): a classified installation or activity of the first or second class needs an environmental permit. DABM art. 5.2.1, §§ 3 and 4 also matter: a class 2 store is part of a class 1 classified installation or activity where one is operated on the same site, so the permit is that of the installation as a whole.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add DABM art. 5.2.1, § 6, first subparagraph (and §§ 3-4) as evidence from flemish-dabm-decree-1995 for the permit consequence and state that the duty attaches to the classified installation or activity as a whole; replace the unsourced class statement in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. DABM art. 5.2.1 (heading 'ART. 5.2.1. (vanaf 2017-02-23)'), § 6, first subparagraph: 'Voor de exploitatie van een ingedeelde inrichting of activiteit van de eerste of de tweede klasse of voor de verandering ervan is een omgevingsvergunning vereist'; § 4: a classified installation or activity is of the second class if it has at least one second-class installation and no first-class one; § 3, second subparagraph: a first-class one also includes the second- and third-class installations operated together at the location. These are now e2 to e4; title and action say the permit concerns the classified installation or activity of which the store is part, and the unsourced class statement in the limitations is removed. Art. 6 of the decree of 25 April 2014 is recorded as not read.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "p-3ba4554a7fab5e107f0d3313",
+            "p-6a099354249c1d25f63e3842",
+            "p-9fc061322dd01a0afa67f13e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says the version from 26 September 2027 is not archived. It is now archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26, Codex version 1517813, JSON /Tekst block 24) and its rubric 50 row has the same wording, class 2 and code A.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the archived version from 26 September 2027 keeps rubric 50 unchanged.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted (both reviewers). The archived source flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26 (Codex version 1517813, StartDatum 2027-09-26, no EindDatum) has the rubric 50 row 'Zout (strooizout) | opslagplaatsen van strooizout, met uitzondering van de opslagplaatsen, vermeld in rubriek 48, van meer dan 20 ton | 2 | ... | A', the same as e1, and rubric 48 still reads 'Zeehavengebieden en havens'. Limitation 1 now says so, and the title no longer ends the rule on 25 September 2027.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says the later Codex version of rubrics 46 to 56.2 from 26 September 2027 is not archived. It is archived as flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26 (SHA-256 d2ce2048…), and rubric 50 reads the same there ('opslagplaatsen van strooizout, met uitzondering van de opslagplaatsen, vermeld in rubriek 48, van meer dan 20 ton', class 2, A); the archived 3 November 2026 version (flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03) matches the quoted row.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the stale limitation: state that the archived version from 26 September 2027 keeps rubric 50 unchanged, and extend the application period accordingly or say why the title stays bounded to 25 September 2027.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted (both reviewers). The archived source flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26 (Codex version 1517813, StartDatum 2027-09-26, no EindDatum) has the rubric 50 row 'Zout (strooizout) | opslagplaatsen van strooizout, met uitzondering van de opslagplaatsen, vermeld in rubriek 48, van meer dan 20 ton | 2 | ... | A', the same as e1, and rubric 48 still reads 'Zeehavengebieden en havens'. Limitation 1 now says so, and the title no longer ends the rule on 25 September 2027.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c16efa622a21cc35d4efaa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba4554a7fab5e107f0d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a099354249c1d25f63e3842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc061322dd01a0afa67f13e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Decree of 25 April 2014 on the environmental permit (art. 6, to which DABM art. 5.2.1, § 6 refers): not read for this record.",
+        "Sectoral conditions for de-icing salt stores in part 5 of VLAREM II: not read."
+      ],
+      "notes": "The formal review of 2026-12-10 bound the old digest and is set to null; secondOpinions kept."
+    },
+    {
+      "propositionId": "lk-da062a5b-217d-495e-bd77-e7b61fcb953d",
+      "inputSha256": "e5710d293acaf5179674e416894857b79ad332927aaaff2ab530c1ba893bebef",
+      "outputSha256": "a590c688c6d291eb75bb762e39c61dd2afa2e22a94b5c2f03902cb742b0e77d6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the point 6 catch-up for double-walled tanks built before 1 January 2025 (with the bund alternative and the private heating-oil exemption, which limits it) and a separate construction rule from point 1 (e8): openings and connections of private heating-oil tanks under 5,000 kg are placed above the maximum fuel level. The point 1 rule has another actor (the builder or installer), another trigger (construction of a tank, and through point 6 only tanks built from 1 January 2025) and is a positive duty, not an exception to the catch-up; stating it as part of the exception suggests it also governs pre-2025 private tanks. For chapter 6.5 tanks the same placement duty is set by art. 6.5.1.4 (version from 1 March 2009), stated in the ACTIVE record lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e5", "e6"],
+          "proposedCorrection": "Keep in this record the catch-up of point 6, third paragraph, with the bund alternative and the fourth-paragraph exemption; remove the point 1 placement duty from the title and exceptions (e8 may stay as context explaining the exemption) and state it, if wanted, in its own record limited to tanks built from 1 January 2025, linked to lk-8de5ce5d for art. 6.5.1.4.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Point 6, first paragraph, limits this annex version to tanks built from 1 January 2025; the third paragraph ('In afwijking van het vorige lid voldoen dubbelwandige houders die vóór 1 januari 2025 gebouwd zijn, vanaf het eerstvolgende algemene onderzoek na 1 januari 2026 aan de bepalingen rond bewaakte doorboringen onder het vloeistofniveau') imports only the monitored-penetration rules, and the fourth exempts private heating-oil tanks under 5,000 kg from them; the point 1 sentence 'Voor particuliere stookolietanks met een inhoud van minder dan 5000 kilogram worden alle openingen en aansluitingen aan de houder geplaatst boven het maximumpeil van de opgeslagen brandstof ...' is a separate construction rule. Split into lk-6cdacea7-f4b5-4295-a551-03a72101e339 (point 6 catch-up, bund alternative and private-tank exemption) and lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5 (point 1 openings rule, bounded to tanks built from 1 January 2025, with a cross-reference to lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20 for art. 6.5.1.4); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e8",
+            "p-da22ed0b9544e428d3702f4d",
+            "p-f23226341a3f3e74ef99d384"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins the point 6 transitional rules for tanks built before 1 January 2025 with the point 1 construction rule that private heating-oil tanks under 5,000 kg have all openings and connections above the maximum fuel level. Point 1 belongs to the annex version that, by point 6, first paragraph, applies to tanks built from 1 January 2025; tanks built earlier meet the former annex (second paragraph), and the third-paragraph derogation imports only the monitored-penetration rules, from which the fourth paragraph exempts private tanks under 5,000 kg. As written, title and exceptions tell a reader that 'their' openings (private tanks, in a record about pre-2025 tanks) must be above the maximum fuel level, a duty the text does not impose on pre-2025 tanks. Stating it here is a separate rule with a different temporal scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Remove the point 1 openings rule (e8) from title and exceptions and state it in its own record bounded to tanks built from 1 January 2025 (point 6, first paragraph), or, if kept as context, say expressly that it applies to tanks built from 1 January 2025 and that its application to pre-2025 private tanks is not established.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Point 6, first paragraph, limits this annex version to tanks built from 1 January 2025; the third paragraph ('In afwijking van het vorige lid voldoen dubbelwandige houders die vóór 1 januari 2025 gebouwd zijn, vanaf het eerstvolgende algemene onderzoek na 1 januari 2026 aan de bepalingen rond bewaakte doorboringen onder het vloeistofniveau') imports only the monitored-penetration rules, and the fourth exempts private heating-oil tanks under 5,000 kg from them; the point 1 sentence 'Voor particuliere stookolietanks met een inhoud van minder dan 5000 kilogram worden alle openingen en aansluitingen aan de houder geplaatst boven het maximumpeil van de opgeslagen brandstof ...' is a separate construction rule. Split into lk-6cdacea7-f4b5-4295-a551-03a72101e339 (point 6 catch-up, bund alternative and private-tank exemption) and lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5 (point 1 openings rule, bounded to tanks built from 1 January 2025, with a cross-reference to lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20 for art. 6.5.1.4); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e8",
+            "p-da22ed0b9544e428d3702f4d",
+            "p-f23226341a3f3e74ef99d384"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.5.1.4 placement rule for chapter 6.5 tanks"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-be0d4e74-5566-4289-8279-f42201c4ea8a": "254ab1051b184d602afd92c7ef198e7168dd06e346fc9f0e1845c3f9dd85e263"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Annex 5.17.2 as it applied before 1 January 2025: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-6cdacea7-f4b5-4295-a551-03a72101e339 and lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5 (review null, no secondOpinions); original keeps its text, evidence and history.",
+      "successorIds": [
+        "lk-6cdacea7-f4b5-4295-a551-03a72101e339",
+        "lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5"
+      ]
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-b03f4e3e72c5ba59363ffb95, fence 2790 (scope improvement:lp-e1cf630e6654f8a995556405), routed by improvement.plan fr-2b6cc9fa-39e9-4eb7-a5aa-bdb4dbc42f5b. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. lk-da062a5b split into lk-6cdacea7-f4b5-4295-a551-03a72101e339 and lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5. No typed relationship in the corpus targets lk-da062a5b; its parent lk-d5855840 names it in lifecycle.successorIds and a limitation, and lk-be0d4e74-5566-4289-8279-f42201c4ea8a names it in exception text (not edited, unassigned). Twin: the SPLIT original lk-d5855840-ce1c-4a09-8096-9120c0e0c765 still describes lk-da062a5b as holding the point 1 openings rule (historical, unassigned)."
+}

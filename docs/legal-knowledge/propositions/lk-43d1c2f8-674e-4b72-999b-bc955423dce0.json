@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-43d1c2f8-674e-4b72-999b-bc955423dce0",
   "kind": "deadline",
   "title": "Provider retention of high-risk AI logs",
@@ -25,6 +25,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "van ten minste zes maanden, tenzij anders is bepaald in het toepasselijke Unie- of nationaal recht"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hoofdstuk III, de afdelingen 1, 2 en 3, met uitzondering van artikel 6, lid 5, van toepassing met ingang van:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III als AI-systemen met een hoog risico zijn aangemerkt, en"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I als AI-systemen met een hoog risico zijn aangemerkt"
     }
   ],
   "actor": {
@@ -53,14 +83,18 @@
     "Archived consolidated text of 27 July 2026. Verify article 113 staggered application dates, role, article 2 scope, article 6 classification, applicable annexes and amendments before any product rule; no high-risk classification inferred.",
     "Partial package research; empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "a48b85ec41955d25ccca87aee52dd54098332c8c9f932b90665791f62116f3c4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Art. 19 of the AI Act was read in full and the six-month minimum with its reservation for other law is stated correctly. It binds providers of high-risk systems and matters only if a Flie function were ever classed high-risk."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2028-08-02",
+      "evidenceIds": ["e3", "e4", "e5"],
+      "note": "Future rule. Article 19 of Regulation (EU) 2024/1689 (AI Act) is in Chapter III, Sections 1 to 3. Under Article 113, as changed by Regulation (EU) 2026/1744, those sections apply from 2 December 2027 to Annex III high-risk systems and from 2 August 2028 to high-risk systems under Article 6(1) and Annex I. The record covers both groups, so the later date is given: for Annex III systems, which include AI for recruitment and staff management, the rule already applies from 2 December 2027."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidated text of 27 July 2026; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

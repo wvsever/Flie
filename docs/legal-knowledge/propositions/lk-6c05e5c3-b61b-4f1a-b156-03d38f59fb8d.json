@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-6c05e5c3-b61b-4f1a-b156-03d38f59fb8d",
   "kind": "threshold",
-  "title": "PC 124: hours under art. 7 of RD 213 are outside the 91/143-hour no-recovery quota; combined maximum 180 hours; free choice of the worker",
+  "title": "PC 124: hours under art. 7 of RD 213 are outside the 91/143-hour no-recovery quota; combined maximum 180 hours; free choice of the worker, to be made before the end of the pay period",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -155,6 +155,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het kan evenwel nooit meer dan één jaar vóór de bekendmaking ervan terugwerken."
+    },
+    {
+      "id": "e16",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werknemer moet deze vraag gesteld hebben nog voor de betaalperiode gedurende welke de prestaties werden verricht, verlopen is."
+    },
+    {
+      "id": "e17",
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813",
+      "passageId": "p-20dca576856104e5d0c74265",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Naar keuze van de arbeider voor het einde van de betaalperiode waarin deze uren worden gepresteerd, kunnen inhaalrustdagen toegekend worden of kan een loontoeslag van 20 % per bijkomend uur toegekend worden."
+    },
+    {
+      "id": "e18",
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813",
+      "passageId": "p-20dca576856104e5d0c74265",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij ontstentenis van de in het vorige lid bedoelde keuze vóór het einde van de betaalperiode, worden inhaalrustdagen toegekend."
+    },
+    {
+      "id": "e19",
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813",
+      "passageId": "p-20dca576856104e5d0c74265",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Naar keuze van de arbeider voor het einde van de betaalperiode waarin deze uren op zaterdag werden gepresteerd, kunnen inhaalrustdagen toegekend worden."
     }
   ],
   "actor": {
@@ -162,10 +202,15 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Hours based on Art. 7 of royal decree no. 213 of 26 September 1983 do not count towards the 91-hour (143 with adhesion) yearly maximum; where the company uses Art. 7 RD 213 and the worker also exceeds normal limits under Art. 25 and/or 26 § 1, 3° of the Labour Act, the number of hours the worker may choose not to recover is at most 180 a year; the choice remains free and the union delegation may intervene with the employer if it is not respected.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+    "text": "Hours based on Art. 7 of royal decree no. 213 of 26 September 1983 do not count towards the 91-hour (143 with adhesion) yearly maximum; where the company uses Art. 7 RD 213 and the worker also exceeds normal limits under Art. 25 and/or 26 § 1, 3° of the Labour Act, the number of hours the worker may choose not to recover is at most 180 a year; the choice remains free, but must be made in time (see the condition), and the union delegation may intervene with the employer if it is not respected.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e16", "e17", "e18"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Time limit of the choice: for overtime under Labour Act art. 25 or 26 § 1, 3° the worker must have asked not to recover the hours before the end of the pay period in which they were worked (art. 26bis § 2bis, second paragraph). For hours under art. 7 § 1 of royal decree no. 213 the worker chooses between catch-up rest days and a pay supplement of 20% per hour before the end of the pay period in which the hours were worked; without a choice in time, catch-up rest days are granted. For Saturday hours under art. 7 § 2 the choice for catch-up rest days is also made before the end of the pay period.",
+      "evidenceIds": ["e16", "e17", "e18", "e19"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -182,6 +227,7 @@
   "limitations": [
     "Research package rq-ff0462c9bc79f542c754f2e974ac3b60. The source is a PC 124 sectoral collective labour agreement (CAO/CCT), not legislation. PC 124 CAO of 12 June 2014 on modernisation of labour law and working-time organisation, in force 1 January 2014 for an indefinite period (Art. 14 § 1); it was made generally binding by the royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), archived as pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (see timing); later amendment of the articles cited (other than Art. 53bis, replaced in 2023) was not verified. The underlying statutory limits are in Art. 26bis of the Labour Act of 16 March 1971 (see existing proposition lk-55db2d4e-9368-4791-8cbd-e0f22d61e444 on art. 26bis §§ 1bis and 2bis).",
     "Passage p-3ba6f49fd6a07bba27b9ac7d is outside the assigned passages and cited as context. The interaction with the 2005 agreement's 9-hour-day rules (Art. 7 RD 213) was not analysed.",
+    "The other conditions of royal decree no. 213 art. 7 (such as the limit per day, the agreement of the union delegation and the Saturday rules) are not set out here.",
     "Research proposition only: not legal advice and no executable rule. Empty arrays do not establish that no conditions, exceptions, timing or quantities exist."
   ],
   "review": null,

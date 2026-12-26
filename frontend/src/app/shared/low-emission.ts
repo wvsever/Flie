@@ -7,12 +7,14 @@
  */
 import type {
   DayPass,
+  Derogation,
   EmissionFacts,
   EuroStandard,
   Fuel,
   LezRegion,
   LowEmissionZone,
   N1Class,
+  N2Mass,
   VehicleCategory,
   VehicleView,
   ZoneCriterion,
@@ -23,8 +25,9 @@ import type {
 export const FUELS: readonly Fuel[] = ['diesel', 'petrol', 'gas', 'electric', 'hydrogen'];
 export const VEHICLE_CATEGORIES: readonly VehicleCategory[] = ['m1', 'n1', 'n2', 'n3'];
 export const N1_CLASSES: readonly N1Class[] = ['i', 'ii', 'iii'];
+export const N2_MASSES: readonly N2Mass[] = ['light', 'heavy'];
 export const REGIONS: readonly LezRegion[] = ['flanders', 'brussels', 'wallonia'];
-/** In order, least clean first. */
+/** Least clean first; the heavy Euro VI letters stand where they rank against the light steps. */
 export const EURO_STANDARDS: readonly EuroStandard[] = [
   'euro-0',
   'euro-1',
@@ -35,6 +38,8 @@ export const EURO_STANDARDS: readonly EuroStandard[] = [
   'euro-6',
   'euro-6d-temp',
   'euro-6d',
+  'euro-vi-d',
+  'euro-vi-e',
   'euro-7',
 ];
 
@@ -63,7 +68,13 @@ export function ruleInForce(rules: readonly ZoneRule[], day: string): ZoneRule |
  * allowed, so the office reads the standard from the registration certificate.
  */
 export type NotChecked =
-  'no-rule' | 'vehicle-facts' | 'not-covered' | 'n1-class' | 'no-estimate' | 'estimated';
+  | 'no-rule'
+  | 'vehicle-facts'
+  | 'not-covered'
+  | 'n1-class'
+  | 'n2-mass'
+  | 'no-estimate'
+  | 'estimated';
 
 /** A Euro standard estimated from the first registration date. */
 export interface Estimate {
@@ -90,7 +101,9 @@ export type ZoneOutcome =
 
 /** The facts the check reads; the amendment's facts are optional for older callers. */
 export type CheckedFacts = Pick<EmissionFacts, 'fuel' | 'category' | 'euroStandard'> &
-  Partial<Pick<EmissionFacts, 'n1Class' | 'firstRegisteredOn'>>;
+  Partial<
+    Pick<EmissionFacts, 'n1Class' | 'n2Mass' | 'mobileCrane' | 'hybridCo2' | 'firstRegisteredOn'>
+  >;
 
 /**
  * One table of first registration dates: from each day on, the standard a new vehicle had to
@@ -150,7 +163,7 @@ const N1_CLASS_II_III_WALLONIA: Table = [
   ['2021-01-01', null],
   ['2022-01-01', 'euro-6d'],
 ];
-/** N3 lorries (and N2 above 2,610 kg, which Flie does not record), Flanders and Wallonia. */
+/** N3 lorries and N2 above 2,610 kg, Flanders; every lorry in Wallonia, whose annex has one column. */
 const HEAVY: Table = [
   ['1993-10-01', 'euro-1'],
   ['1996-10-01', 'euro-2'],
@@ -162,7 +175,8 @@ const HEAVY: Table = [
 /**
  * Brussels table 5: no Euro standard before the first row; its Dutch Euro II row is misprinted
  * ("vanaf 1 oktober 1996 tot en met 30 september 1996", where the French reads 30 September 2001),
- * and from 1 September 2019 it names Euro VId and VIe, which the vehicle's fact cannot hold yet.
+ * and from 1 September 2019 it names Euro VId and VIe, whose dates do not match the regulation's
+ * letters D and E, so a first registration date cannot tell them apart (ADR 0035, fifth reading).
  */
 const HEAVY_BRUSSELS: Table = [
   ['0000-01-01', 'euro-0'],
@@ -173,6 +187,26 @@ const HEAVY_BRUSSELS: Table = [
   ['2009-10-01', 'euro-5'],
   ['2014-01-01', 'euro-6'],
   ['2019-09-01', null],
+];
+/**
+ * N2 up to 2,610 kg: the Flemish table (art. 2, § 3, 4°) and Brussels table 4, whose Euro II row
+ * has the same misprint as table 5. Brussels names the last step "Euro VId"; the papers of such a
+ * lorry show the light-duty Euro 6d from the same day (ADR 0035, Euro codes on the papers).
+ */
+const N2_LIGHT: Table = [
+  ['1993-10-01', 'euro-1'],
+  ['1996-10-01', 'euro-2'],
+  ['2001-10-01', 'euro-3'],
+  ['2006-10-01', 'euro-4'],
+  ['2012-01-01', 'euro-5'],
+  ['2016-09-01', 'euro-6'],
+  ['2022-01-01', 'euro-6d'],
+];
+const N2_LIGHT_BRUSSELS: Table = [
+  ['0000-01-01', 'euro-0'],
+  ['1993-10-01', 'euro-1'],
+  ['1996-10-01', null],
+  ...N2_LIGHT.slice(2),
 ];
 /** Only Brussels has rows for vehicles older than the first Euro standard. */
 const withoutStandard = (table: Table): Table => [['0000-01-01', 'euro-0'], ...table];
@@ -186,10 +220,17 @@ function read(table: Table, day: string): EuroStandard | null {
 function tableFor(
   category: VehicleCategory,
   n1Class: N1Class | null,
+  n2Mass: N2Mass | null,
   region: LezRegion | null,
 ): { readonly table: Table; readonly region: LezRegion | null } | null {
-  // Lorries of category N2 split at a reference mass of 2,610 kg, which Flie does not record.
-  if (category === 'n2') return null;
+  if (category === 'n2') {
+    if (region === 'wallonia') return { table: HEAVY, region };
+    // Flanders and Brussels split these lorries at a reference mass of 2,610 kg.
+    if (region === null || n2Mass === null) return null;
+    if (n2Mass === 'light')
+      return { table: region === 'brussels' ? N2_LIGHT_BRUSSELS : N2_LIGHT, region };
+    return { table: region === 'brussels' ? HEAVY_BRUSSELS : HEAVY, region };
+  }
   if (category === 'n1' && n1Class === null) return null;
   const light = category === 'm1' ? M1 : n1Class === 'i' && category === 'n1' ? N1_CLASS_I : null;
   // Without a region, only where the three regions agree: cars and class I vans from Euro 1.
@@ -207,34 +248,57 @@ function tableFor(
 export function estimateEuro(facts: CheckedFacts, region: LezRegion | null): Estimate | null {
   const day = facts.firstRegisteredOn ?? null;
   if (facts.euroStandard !== null || day === null || facts.category === null) return null;
-  const found = tableFor(facts.category, facts.n1Class ?? null, region);
+  const found = tableFor(facts.category, facts.n1Class ?? null, facts.n2Mass ?? null, region);
   if (found === null) return null;
   const standard = read(found.table, day);
   return standard === null ? null : { standard, region: found.region };
 }
 
-/** The criterion for a fuel and category; for a van, the one for its weight class. */
+/**
+ * The criterion for a fuel and category: for a mobile crane the one for cranes, for a hybrid the
+ * one for hybrids up to its CO2, else the one for a van's weight class or an N2 lorry's mass. A
+ * crane or hybrid without a criterion of its own is checked like any other vehicle.
+ */
 function criterionFor(
   facts: CheckedFacts,
   rule: ZoneRule,
-): ZoneCriterion | 'n1-class' | 'not-covered' {
-  const matches = rule.criteria.filter(
+): ZoneCriterion | 'n1-class' | 'n2-mass' | 'not-covered' {
+  const covering = rule.criteria.filter(
     (item) =>
       item.fuel === facts.fuel && item.categories.includes(facts.category as VehicleCategory),
   );
-  if (facts.category !== 'n1') return matches[0] ?? 'not-covered';
-  const n1Class = facts.n1Class ?? null;
-  const found = matches.find(
+  const crane = covering.find((item) => item.kind === 'mobile-crane');
+  if (facts.mobileCrane === true && crane !== undefined) return crane;
+  const co2 = facts.hybridCo2 ?? null;
+  const applies = (item: ZoneCriterion): boolean =>
+    (item.n1Classes === undefined ||
+      (facts.n1Class != null && item.n1Classes.includes(facts.n1Class))) &&
+    (item.n2Masses === undefined || (facts.n2Mass != null && item.n2Masses.includes(facts.n2Mass)));
+  const hybrid = covering.find(
     (item) =>
-      item.n1Classes === undefined || (n1Class !== null && item.n1Classes.includes(n1Class)),
+      item.hybridMaxCo2 !== undefined && co2 !== null && co2 <= item.hybridMaxCo2 && applies(item),
   );
+  if (hybrid !== undefined) return hybrid;
+  const matches = covering.filter(
+    (item) => item.kind === undefined && item.hybridMaxCo2 === undefined,
+  );
+  const found = matches.find(applies);
   if (found !== undefined) return found;
-  // The version splits vans by class and the vehicle's class is not recorded.
-  return n1Class === null && matches.length > 0 ? 'n1-class' : 'not-covered';
+  if (matches.length === 0) return 'not-covered';
+  // The version splits vans by class or N2 lorries by mass, and the vehicle's is not recorded.
+  if (facts.category === 'n1' && (facts.n1Class ?? null) === null) return 'n1-class';
+  if (facts.category === 'n2' && (facts.n2Mass ?? null) === null) return 'n2-mass';
+  return 'not-covered';
 }
 
+/**
+ * Light Euro 6d and heavy Euro VI-D rank the same: Brussels calls a light N2's 6d "Euro VId". That
+ * VId and VIe mean the letters D and E is an inference (ADR 0035, fifth reading).
+ */
+const rank = (standard: EuroStandard): number =>
+  EURO_STANDARDS.indexOf(standard === 'euro-vi-d' ? 'euro-6d' : standard);
 const atLeast = (standard: EuroStandard, minimum: EuroStandard): boolean =>
-  EURO_STANDARDS.indexOf(standard) >= EURO_STANDARDS.indexOf(minimum);
+  rank(standard) >= rank(minimum);
 
 /**
  * Whether a version of a zone's criteria lets a vehicle with these facts in. Without a recorded
@@ -251,7 +315,7 @@ export function zoneAccess(
   const criterion = criterionFor(facts, rule);
   if (typeof criterion === 'string') return { kind: 'unknown', why: criterion, rule };
   if (criterion.access === 'allowed') return { kind: 'allowed', rule };
-  if (criterion.access === 'banned')
+  if (criterion.access === 'banned' || criterion.access === 'derogation')
     return { kind: 'not-allowed', rule, criterion, estimate: null };
   if (criterion.minimumEuro === null) return { kind: 'unknown', why: 'vehicle-facts', rule };
   if (facts.euroStandard !== null)
@@ -293,6 +357,8 @@ export interface ZoneCheck {
   readonly kept: ZoneException | null;
   /** A day pass recorded for this vehicle, zone and day, for a warning; null otherwise. */
   readonly dayPass: DayPass | null;
+  /** A derogation or permit that covers this day, the one that lasts longest; null otherwise. */
+  readonly derogation: Derogation | null;
   /**
    * For a warning: the passes recorded for this vehicle in this zone in that calendar year, and
    * the number per year the version in force holds, null when it holds none (unknown).
@@ -318,6 +384,7 @@ const holds = (
  * vehicle at that site on that day: allowed, not allowed or unknown. A kept exception counts only
  * for the rule version it answered, so a newer version warns again. A recorded day pass answers a
  * warning for its vehicle, zone and day, and is counted per calendar year; a withdrawn pass does neither.
+ * A derogation or permit answers a warning on each day from its first to its last.
  * Sorted by day, site and vehicle.
  */
 export function planChecks(
@@ -326,6 +393,7 @@ export function planChecks(
   zones: readonly LowEmissionZone[],
   exceptions: readonly ZoneException[],
   dayPasses: readonly DayPass[] = [],
+  derogations: readonly Derogation[] = [],
 ): ZoneCheck[] {
   const zoneOfSite = new Map<string, LowEmissionZone>();
   for (const zone of zones) for (const site of zone.worksiteIds) zoneOfSite.set(site, zone);
@@ -383,6 +451,18 @@ export function planChecks(
         outcome,
         kept,
         dayPass: passes.find((pass) => pass.date === shift.date) ?? null,
+        derogation:
+          warned === null
+            ? null
+            : (derogations
+                .filter(
+                  (d) =>
+                    d.vehicleId === vehicle.id &&
+                    d.zoneId === zone.id &&
+                    d.firstDay <= shift.date &&
+                    d.lastDay >= shift.date,
+                )
+                .sort((a, b) => b.lastDay.localeCompare(a.lastDay))[0] ?? null),
         passes:
           warned === null
             ? null

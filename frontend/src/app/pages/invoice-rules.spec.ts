@@ -4,6 +4,7 @@ import {
   hoursFromMinutes,
   invoiceCsv,
   lineNet,
+  billsBothWays,
   overQuoted,
   parseBasisPoints,
   parseCents,
@@ -145,6 +146,7 @@ describe('invoice rules', () => {
     creditsLineId: null,
     releasedByLineId: null,
     creditedBy: null,
+    vat: null,
     ...over,
   });
 
@@ -191,6 +193,7 @@ describe('invoice rules', () => {
     credited: null,
     creditNotes: [],
     earlierDocuments: [],
+    vatBefore: null,
   });
 
   it('exports one row per line with the invoice figures and neutralised formulas', () => {
@@ -257,28 +260,47 @@ describe('invoice rules', () => {
     ).toBeNull();
   });
 
+  const quotedLine: QuotedLine = {
+    id: 'q1',
+    quotationId: 'q',
+    quotationTitle: 'Terrace',
+    quotationRevision: 1,
+    key: 'q1',
+    description: 'Lay slabs',
+    quantityThousandths: 40_000,
+    unit: 'square-metre',
+    unitPriceCents: 6500,
+    taxCodeId: 't1',
+    billedThousandths: 25_500,
+    billedInOtherUnit: false,
+  };
+
   it('sets a quotation line billed quantity beside the quoted one', () => {
-    const line: QuotedLine = {
-      id: 'q1',
-      quotationId: 'q',
-      quotationTitle: 'Terrace',
-      quotationRevision: 1,
-      key: 'q1',
-      description: 'Lay slabs',
-      quantityThousandths: 40_000,
-      unit: 'square-metre',
-      unitPriceCents: 6500,
-      taxCodeId: 't1',
-      billedThousandths: 25_500,
-      billedInOtherUnit: false,
-    };
-    expect(unbilledThousandths(line)).toBe(14_500);
-    expect(overQuoted(line)).toBe(0);
-    expect(overQuoted(line, 14_500)).toBe(0);
-    expect(overQuoted(line, 15_000)).toBe(500);
-    const passed = { ...line, billedThousandths: 41_000 };
+    expect(unbilledThousandths(quotedLine)).toBe(14_500);
+    expect(overQuoted(quotedLine)).toBe(0);
+    expect(overQuoted(quotedLine, 14_500)).toBe(0);
+    expect(overQuoted(quotedLine, 15_000)).toBe(500);
+    const passed = { ...quotedLine, billedThousandths: 41_000 };
     expect(unbilledThousandths(passed)).toBe(0);
     expect(overQuoted(passed)).toBe(1000);
+  });
+
+  it('notices a contract billed both by progress and by quoted line, extras aside', () => {
+    const billed: QuotedLine = { ...quotedLine, billedThousandths: 1000 };
+    const untouched: QuotedLine = { ...quotedLine, billedThousandths: 0 };
+    const extra: QuotedLine = { ...billed, extra: { approvedOn: null } };
+    const both = (
+      cents: number,
+      quotationLines: QuotedLine[],
+      progress = false,
+      quoted = null as QuotedLine | null,
+    ) => billsBothWays({ progressClaimedCents: cents, quotationLines }, { progress, quoted });
+    expect(both(100, [billed])).toBe(true);
+    expect(both(100, [untouched, extra])).toBe(false);
+    expect(both(0, [billed])).toBe(false);
+    expect(both(0, [billed], true)).toBe(true);
+    expect(both(100, [untouched], false, untouched)).toBe(true);
+    expect(both(100, [extra], false, extra)).toBe(false);
   });
 
   it('names the units Flie knows and leaves a typed one alone', () => {

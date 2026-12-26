@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d61a32ee78be674fe607ed8f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-z91b"
+  },
+  "baseCommit": "67c0d8356408230d31567717a279b072737d4a52",
+  "startedAt": "2026-12-25T03:17:47Z",
+  "completedAt": "2026-12-25T03:25:31Z",
+  "assigned": ["lk-372be03f-e5c3-4e21-ae38-c7298ab860b0"],
+  "items": [
+    {
+      "propositionId": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+      "inputSha256": "7bd8bf74fb80c4004f917e002d9999a21e800f8fe4f7c9e22e59d767178231c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that characters such as the section sign appear as U+FFFD in the evidence quotes. The current quotes carry the correct characters (e16 reads 'artikel 46, § 1'), so the note is out of date. It does not affect any duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove this limitation.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82b9c1a9382390ce2f57f661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccb139501b9d650fe25c7ac1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb1c4824bccd0468c942afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03cfc7f53187f9f1dea30a03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7ee548cc312a08296f8ac7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774c94e04414badb26e18144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd9b0845db93614fff882821",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Justel consolidation of the royal decree of 30 March 1967 after the archived update of 18 October 2023: the live page returned a bot challenge and was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "7bd8bf74fb80c4004f917e002d9999a21e800f8fe4f7c9e22e59d767178231c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 46 and 48 of the royal decree of 30 March 1967 apply to the employer of any white-collar worker taking holiday on a previous employer's certificate, which includes the office and site-management staff of a construction company; manual workers of PC 124 are correctly placed outside it.",
+        "blind": true
+      },
+      "notes": "Every quote was compared with arts. 1 to 4 of the amending decree and arts. 38, 39 and 45 to 49 of the archived consolidated decree, and art. 23 of the Wage Protection Act in full. Actor, 90% base, both settlement moments, payslip notice, cap of the fifth paragraph, actual-deduction option, overview on request, cash-advance rule and first application to holiday year 2024 are right. Web check, through machine-extracted summaries: the socialsecurity.be DmfA instructions 2026/4 and a payroll-office article of December 2025 still describe the 10% advance and the December or end-of-contract settlement; two web searches showed no later amendment of art. 48. The report's two-month spreading is not law and is properly left to lk-8b0a87cc. The linked records were read without their review fields; some of their limitations mention earlier edits of those records, not of this one."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run by the remote factory executor at 67c0d8356408230d31567717a279b072737d4a52"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.4,
+      "detail": "run by the remote factory executor at 67c0d8356408230d31567717a279b072737d4a52"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c"
+    },
+    {
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "sourceSha256": "512e2bae84d11c46ca448cab94d42b34c5c2f4f99ddbd8ec6d8cba3e374c6faf"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    }
+  ]
+}

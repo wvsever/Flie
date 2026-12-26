@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-24d45954-c25a-43be-bd55-89469102e827",
   "kind": "obligation",
-  "title": "ORES gas connection regulation (2014), section IV.k: if, for reasons attributable to the landowner or the URD, the part of the connection or installations on its land becomes inaccessible, the GRD may interrupt access after giving the owner or URD formal notice",
+  "title": "ORES gas connection regulation (2014), section IV.k: if, for reasons attributable to the landowner or the URD, the part of the connection or installations on its land becomes inaccessible, the GRD may interrupt access after giving the owner or URD formal notice; the R.T. Gaz, which prevails, provides for interruption where the URD manifestly refuses to comply with art. 20, §§ 2 and 3 (art. 20, § 4), in accordance with art. 131, whose suspension cases ORES section II calls limitative, so whether mere inaccessibility suffices is not determined",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -18,6 +18,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Si, pour des raisons imputables au propriétaire du fonds ou à l’URD, la partie du raccordement ou des\ninstallations sises sur son terrain devient inaccessible, le GRD peut, après mise en demeure du\npropriétaire ou de l’URD, interrompre l’accès."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de contradiction entre le présent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-7e627905c13a74907da494c3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sans que l’application des règles qui suivent ne porte préjudice au caractère limitatif des hypothèses\nd’interruption ou de suspensions de l’accès telles que prévues par le R.T. Gaz"
+    },
+    {
+      "id": "e4",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-24e01ee4c578d8e5093daab7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. L'URD reconnaît au GRD le droit d'accéder à ses installations, même en cours d'utilisation, lorsque des raisons de sécurité, d'exploitation ou de gestion du réseau l'exigent."
+    },
+    {
+      "id": "e5",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-921ddff437c66a860408721f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§4. En cas de refus manifeste de la part de l'URD de se conformer aux dispositions des §2 et §3, le GRD peut interrompre l'accès de l'URD à son réseau, conformément aux dispositions de l'article 131 du présent R.T.GAZ."
+    },
+    {
+      "id": "e6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-26a90002650e434b19cfd856",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sous réserve de l'application de dispositions légales ou réglementaires applicables notamment en matière d'obligations de service public, le GRD a le droit de suspendre en tout ou en partie l'accès à son réseau de distribution durant le temps strictement nécessaire à la régularisation des situations suivantes"
     }
   ],
   "actor": {
@@ -25,13 +75,17 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "The GRD may interrupt access after formal notice to the owner or URD.",
-    "evidenceIds": ["e1"]
+    "text": "The GRD may interrupt access after formal notice to the owner or URD (ORES contract term), but only within the interruption and suspension cases of the R.T. Gaz, which prevails.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "conditions": [
     {
       "text": "The part of the connection or installations on the land has become inaccessible for reasons attributable to the landowner or the URD.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Binding limits (R.T. Gaz): under art. 20, § 3 the URD recognises the GRD's right to access its installations, even in use, when safety, operation or network management require it, and under art. 20, § 4 the GRD may interrupt the URD's access in case of a manifest refusal by the URD to comply with §§ 2 and 3, in accordance with art. 131. Art. 131, subject to legal or regulatory provisions such as public service obligations, lets the GRD suspend access wholly or partly only for the time strictly necessary to regularise the situations it lists (emergency; a URD's unpaid financial obligations towards the GRD after formal notice, without prejudice to public service obligations for residential final customers; a non-residential URD's supplier failing its financial obligations; no supplier or shipper designated for the access point; a serious risk, as judged by the GRD, to the proper operation of the network or the safety of persons or equipment; repeated and significant overruns of the contracted capacity or imbalances).",
+      "evidenceIds": ["e4", "e5", "e6"]
     }
   ],
   "exceptions": [],
@@ -43,11 +97,13 @@
   ],
   "quantities": [],
   "limitations": [
-    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007, archived as walloon-gas-distribution-technical-regulation-2007), which prevails in case of conflict (section II).",
     "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "The text sets no period between the formal notice and the interruption; the general interruption rules of section V.b are in lk-23a0e312-7f05-44d7-9680-bf5af9db2fbf and were not re-read for this record.",
     "LR5 improvement 2026-12-24: created as an atomic successor of lk-4110802e-d69f-46a6-8c7e-223eb57b7be2 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Not determined (UNKNOWN): whether an inaccessibility attributable to the owner or URD that is neither a manifest refusal under R.T. Gaz art. 20, § 4 nor one of the art. 131 situations allows the GRD to interrupt access under IV.k. Section II says, in its paragraph on termination of the contract, that the rules that follow do not prejudice the limitative character of the R.T. Gaz interruption and suspension cases. This is a GRD-side power; Flie must not block work or workers on it. The ≥250 m³(n)/h regulation's equivalent sentence is in lk-745c08a6-6658-4489-bc10-6a69d60a40ef.",
+    "LR5 improvement 2026-12-24 (claude-w25-imp, after the final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-ebbddd16d7725dd4f61b5a2f): added the binding R.T. Gaz limits (art. 20, §§ 3-4 and art. 131) and the ORES subordination clauses; the IV.k interruption right is now stated as applying only within them, and its reach for mere inaccessibility is left unknown.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": null,

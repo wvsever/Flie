@@ -13,6 +13,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { localToday, shiftDays } from '../shared/today';
+import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
 import {
   groupOf,
@@ -26,15 +27,17 @@ import {
 
 /** Days offered from today for asking again. */
 const LATER = [7, 14, 30] as const;
+/** Days offered from the day of sending for how long the price holds. */
+const HOLDS = [30, 60, 90] as const;
 
 /**
  * Quotations without an answer (BC69, ADR 0134), for administrators: which to ask about today,
- * until when a price holds and why one was lost. The question to the customer is a text to copy;
- * Flie sends nothing, and a day that passed changes nothing on the quotation.
+ * until when a price holds and why one was lost. The question to the customer is a text to copy,
+ * or to e-mail where the company chose that (ADR 0190), and a day that passed changes nothing on the quotation.
  */
 @Component({
   selector: 'flie-quotation-follow-up',
-  imports: [RouterLink, OfficePaper],
+  imports: [RouterLink, LetterMail, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -72,6 +75,7 @@ const LATER = [7, 14, 30] as const;
           <h2 [id]="'group-' + group.name">{{ i18n.t(groupKey(group.name)) }}</h2>
           @if (group.name === 'lost') {
             <p data-reasons>{{ reasonText() }}</p>
+            <p class="muted small">{{ i18n.t('followUps.lostHint') }}</p>
           }
           <ul class="rows">
             @for (item of group.items; track item.revisionId) {
@@ -141,6 +145,17 @@ const LATER = [7, 14, 30] as const;
                           </div>
                         </div>
                         <div class="row-actions">
+                          @for (days of holds; track days) {
+                            <button
+                              type="button"
+                              class="btn btn-secondary"
+                              (click)="holdsFor(item, days)"
+                            >
+                              {{ i18n.t('followUps.holdsFor', { days }) }}
+                            </button>
+                          }
+                        </div>
+                        <div class="row-actions">
                           @for (days of later; track days) {
                             <button type="button" class="btn btn-secondary" (click)="askIn(days)">
                               {{ i18n.t('followUps.askIn', { days }) }}
@@ -157,7 +172,14 @@ const LATER = [7, 14, 30] as const;
                       <p class="muted small">{{ i18n.t('followUps.messageHint') }}</p>
                       <flie-office-paper
                         [label]="i18n.t('followUps.message')"
-                        [paragraphs]="question(item)"
+                        [paragraphs]="questions().get(item.revisionId) ?? []"
+                      />
+                      <flie-letter-mail
+                        kind="quotation-question"
+                        [subjectId]="item.revisionId"
+                        [title]="i18n.t('followUps.mailSubject', { title: item.title })"
+                        [paragraphs]="questions().get(item.revisionId) ?? []"
+                        [writtenOn]="today()"
                       />
                     }
                   </div>
@@ -181,6 +203,7 @@ export class QuotationFollowUp implements OnInit {
 
   protected readonly reasons = LOST_REASONS;
   protected readonly later = LATER;
+  protected readonly holds = HOLDS;
   /** Null until the server answered. */
   protected readonly items = signal<readonly FollowUp[] | null>(null);
   protected readonly busy = signal(false);
@@ -189,7 +212,7 @@ export class QuotationFollowUp implements OnInit {
   protected readonly validUntil = signal('');
   protected readonly askAgainOn = signal('');
   protected readonly reason = signal<LostReason | ''>('');
-  private readonly today = computed(() => localToday(this.company.timeZone()));
+  protected readonly today = computed(() => localToday(this.company.timeZone()));
 
   protected readonly groups = computed(() => {
     const today = this.today();
@@ -198,11 +221,15 @@ export class QuotationFollowUp implements OnInit {
       items: (this.items() ?? []).filter((item) => groupOf(item, today) === name),
     })).filter((group) => group.items.length > 0);
   });
+  /** The question per version, made again only when the list or the language changes. */
+  protected readonly questions = computed(
+    () => new Map((this.items() ?? []).map((item) => [item.revisionId, this.question(item)])),
+  );
   protected readonly reasonText = computed(() =>
     reasonCounts(this.items() ?? [])
       .map(
-        ({ reason, count }) =>
-          `${this.i18n.t(reason === null ? 'followUps.reason.none' : this.reasonKey(reason))}: ${String(count)}`,
+        ({ reason, count, grossCents }) =>
+          `${this.i18n.t(reason === null ? 'followUps.reason.none' : this.reasonKey(reason))}: ${String(count)} (${formatEuro(grossCents, this.i18n.locale())})`,
       )
       .join(' · '),
   );
@@ -253,7 +280,14 @@ export class QuotationFollowUp implements OnInit {
     this.askAgainOn.set(shiftDays(this.today(), days));
   }
 
-  protected question(item: FollowUp): string[] {
+  /** The day of sending is not counted, so 30 days after 1 June is 1 July. */
+  protected holdsFor(item: FollowUp, days: number): void {
+    this.validUntil.set(
+      shiftDays(localToday(this.company.timeZone(), new Date(item.sentAt)), days),
+    );
+  }
+
+  private question(item: FollowUp): string[] {
     const { i18n } = this;
     return [
       i18n.t('followUps.doc.greeting'),

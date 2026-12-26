@@ -125,6 +125,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De inhoudingsplicht in het sociaal statuut van de zelfstandigen zal van toepassing zijn vanaf 30 oktober 2026."
+    },
+    {
+      "id": "e13",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De opdrachtgever die voor de in § 1 vermelde werken een deel of het geheel van de prijs betaalt aan een\naannemer van wie, op het ogenblik van de betaling, werd vastgesteld"
+    },
+    {
+      "id": "e14",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De aannemer die voor de in § 1 vermelde werken een deel of het geheel van de prijs betaalt aan een\nonderaannemer van wie, op het ogenblik van de betaling, werd vastgesteld, op basis van een voor het publiek\ntoegankelijke gegevensbank, dat hij sociale schulden heeft, is verplicht bij die betaling 15 pct."
+    },
+    {
+      "id": "e15",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° werken: de werkzaamheden bedoeld in artikel 30bis, § 1, 1°, a), van de wet van 27 juni 1969"
+    },
+    {
+      "id": "e16",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d12402609870d65fa559f543",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken\nuitsluitend voor privédoeleinden laat uitvoeren."
     }
   ],
   "actor": {
@@ -143,9 +183,18 @@
     {
       "text": "Guidance (RSZ notice, INSTRUCTION; differs from this law text): for the social part, which in the notice includes RSVZ debts, the payer prepares the payment in Check Inhoudingsplicht or BillRetainment and states the structured communication obtained with the payment; the notice does not mention sending invoice data or an invoice copy to RSVZ.",
       "evidenceIds": ["e6", "e7", "e8"]
+    },
+    {
+      "text": "There is a withholding to transfer only where art. 15/1, § 6, of royal decree no. 38 requires one: a client pays a contractor, or a contractor pays a subcontractor, for works referred to in art. 30bis, § 1, 1°, a), of the Act of 27 June 1969, and at the time of payment the public database shows that the payee has social debts.",
+      "evidenceIds": ["e13", "e14", "e15"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "A client who is a natural person and has the works carried out only for private purposes is outside art. 15/1 of royal decree no. 38 (§ 7), so there is no withholding to transfer.",
+      "evidenceIds": ["e16"]
+    }
+  ],
   "timing": [
     {
       "text": "Simultaneously with the transfer of the withheld amount.",
@@ -156,7 +205,7 @@
   "limitations": [
     "Justel copy of the royal decree of 17 July 2024 saved on 4 December 2026; consolidated text, later amendments and the authentic Gazette publication of 26 July 2024 were not verified.",
     "Art. 3 of the decree ties its entry into force to chapter 1 of title 5 of the Programme Act of 22 December 2023, which starts on 1 July 2024 at the latest (art. 77 of that Act); the Justel header states 1 July 2024. That is the legal start. In practice, the RSVZ website (`rsvz-withholding`, guidance) says that the withholding applies from 30 October 2026.",
-    "The decree states no channel or format for sending this information. RSZ guidance (`rsz-withholding-contractors-clients-notice`, INSTRUCTION) routes the RSVZ part through RSZ's payment preparation and structured communication (new condition). The OpenAPI description v2.1 (`rsz-withholding-billretainment-rest-openapi-v2`, INSTRUCTION) is archived but its YAML member is not indexed, so it cannot be quoted; read directly, it describes a search for 1 to 200 enterprise identifiers and a payment preparation that takes the orderer, the contractor and invoice data (identifier, date, amount in eurocents) and returns a structured communication with the social withholding percentage. No saved text says that this preparation fulfils art. 53bis/2, and none mentions the invoice copy. RSVZ's own guidance was not checked for the channel.",
+    "The decree states no channel or format for sending this information. RSZ guidance (`rsz-withholding-contractors-clients-notice`, INSTRUCTION) routes the RSVZ part through RSZ's payment preparation and structured communication (new condition). The OpenAPI description v2.1 (`rsz-withholding-billretainment-rest-openapi-v2`, INSTRUCTION) is archived but its YAML member is not indexed, so it cannot be quoted; read directly, it describes a search for 1 to 200 enterprise identifiers and a payment preparation that takes the orderer, the contractor and invoice data (identifier, date, amount in eurocents) and returns a structured communication with the social withholding percentage. No saved text says that this preparation fulfils art. 53bis/2, and none mentions the invoice copy. RSVZ's own page (`rsvz-withholding`, guidance; p-ce1e3209ab973ec87bfae7b9, p-5f368046fac871b02eed15f9) also says that Check Inhoudingsplicht helps to prepare the payment of the withheld amount and gives the structured communication to state with it, and that the web service Billretainment can prepare payments; it does not mention an invoice copy.",
     "Research proposition only, not legal advice; empty arrays do not establish absence of conditions or exceptions. No executable rule.",
     "Follow-up 2026-12-10: RSZ's notice and the (unquoted) BillRetainment OpenAPI v2.1 were read for the channel; they cover invoice number, date and amount through the payment preparation but not the invoice copy, and they send the payment to RSZ's account (register conflict 24). The legal start and the later start that RSVZ applies are given in the date note. Claims from the decree unchanged."
   ],

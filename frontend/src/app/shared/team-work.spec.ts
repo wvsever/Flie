@@ -246,9 +246,14 @@ describe('the month’s list', () => {
         waiting: [{ workerId: 'An', minutes: 90 }],
       }),
     );
-    const [, an, bo] = csv.split('\r\n');
+    const [header, an, bo] = csv.split('\r\n');
+    // Annex IIIter, V/3 asks for two figures of paid suspended hours.
+    expect(header).toContain(
+      '"suspended_paid_hours_on_site_planned","suspended_paid_hours_total","taxable_pay"',
+    );
+    expect(header?.split(',')).toHaveLength(16);
     expect(an).toBe(
-      `"draft, not proof","2027-01","An","'=An","8.00","8.00","North (demo) (no proof recorded)","","","","","0.00","0.00","1.50","yes"`,
+      `"draft, not proof","2027-01","An","'=An","8.00","8.00","North (demo) (no proof recorded)","","","","","","0.00","0.00","1.50","yes"`,
     );
     expect(bo).toContain('South (demo) (declaration 1Y1SYNTHETXC0)');
   });

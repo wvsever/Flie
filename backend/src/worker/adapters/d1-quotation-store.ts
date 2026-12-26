@@ -38,7 +38,7 @@ interface RevisionRow {
   safety_plan_approach: string | null;
 }
 
-interface LineRow {
+export interface LineRow {
   id: string;
   revision_id: string;
   position: number;
@@ -54,6 +54,7 @@ interface LineRow {
   tax_rate_basis_points: number;
   net_cents: number;
   prevention: number;
+  premium: string | null;
 }
 
 const toQuotation = (r: QuotationRow): Quotation => ({
@@ -92,7 +93,7 @@ const toRevision = (r: RevisionRow): StoredRevision => ({
         },
 });
 
-const toLine = (r: LineRow): QuotationLine => ({
+export const toLine = (r: LineRow): QuotationLine => ({
   id: r.id,
   revisionId: r.revision_id,
   position: r.position,
@@ -108,6 +109,7 @@ const toLine = (r: LineRow): QuotationLine => ({
   taxRateBasisPoints: r.tax_rate_basis_points,
   netCents: r.net_cents,
   prevention: r.prevention === 1,
+  premium: r.premium === null ? null : (JSON.parse(r.premium) as QuotationLine['premium']),
 });
 
 /** The four safety plan columns, in the order the statements below name them. */
@@ -243,8 +245,8 @@ export class D1QuotationStore implements QuotationStore {
       .prepare(
         `INSERT INTO quotation_lines (id, revision_id, position, source_line_id, kind, description,
            quantity_thousandths, unit, unit_price_cents, unit_cost_cents, tax_code_id, tax_label,
-           tax_rate_basis_points, net_cents, prevention)
-         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+           tax_rate_basis_points, net_cents, prevention, premium)
+         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
          WHERE EXISTS (SELECT 1 FROM quotation_revisions WHERE id = ? AND state = 'draft')`,
       )
       .bind(
@@ -263,6 +265,7 @@ export class D1QuotationStore implements QuotationStore {
         line.taxRateBasisPoints,
         line.netCents,
         line.prevention ? 1 : 0,
+        line.premium === null ? null : JSON.stringify(line.premium),
         line.revisionId,
       );
   }

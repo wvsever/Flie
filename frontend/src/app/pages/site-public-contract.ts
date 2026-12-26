@@ -8,6 +8,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
@@ -30,9 +31,19 @@ export interface SiteSubcontractor {
 /** What the server gives a site page: days and names, never an amount or the contract reference. */
 export interface SitePublicContract {
   readonly contract:
-    (AcceptanceDays & Pick<PublicContract, 'authority' | 'category' | 'processingDays'>) | null;
+    | (AcceptanceDays &
+        Pick<
+          PublicContract,
+          'authority' | 'category' | 'processingDays' | 'verificationDays' | 'buyer'
+        > & {
+          /** Whether the royal decree applies by itself; the estimate behind it stays with the office. */
+          readonly decree: 'yes' | 'no' | 'unknown';
+        })
+    | null;
   readonly claims: readonly ClaimDays[];
   readonly subcontractors: readonly SiteSubcontractor[];
+  /** Whether the company lets the site record what may cost time or money (BC43). */
+  readonly recordsEvents: boolean;
 }
 
 /**
@@ -43,12 +54,25 @@ export interface SitePublicContract {
  */
 @Component({
   selector: 'flie-site-public-contract',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (found()?.contract; as contract) {
       <section class="card" aria-labelledby="site-public-contract-heading">
         <h2 id="site-public-contract-heading">{{ i18n.t('publicContract.title') }}</h2>
         <p>{{ contract.authority }}</p>
+        @if (found()?.recordsEvents) {
+          <p>
+            <a class="btn btn-secondary" [routerLink]="['/sites', siteId(), 'public-events']">{{
+              i18n.t('publicEvents.site.title')
+            }}</a>
+          </p>
+        }
+        @if (contract.decree === 'no') {
+          <p data-no-decree>{{ i18n.t('publicContract.siteNoDecree') }}</p>
+        } @else if (contract.buyer === 'undertaking') {
+          <p data-no-payment-rules>{{ i18n.t('publicContract.siteUndertaking') }}</p>
+        }
         @if (acceptances().length > 0) {
           <ul>
             @for (line of acceptances(); track line) {
@@ -119,11 +143,17 @@ export class SitePublicContractCard {
   protected readonly claims = computed(() => {
     const found = this.found();
     if (found === null || found.contract === null) return [];
-    const { processingDays } = found.contract;
+    const { contract } = found;
     const today = localToday(this.company.timeZone());
     return found.claims.map((claim) => ({
       label: claim.label,
-      ...claimLines(claim, processingDays, today, this.i18n),
+      ...claimLines(
+        claim,
+        contract,
+        today,
+        this.i18n,
+        contract.decree !== 'no' && contract.buyer !== 'undertaking',
+      ),
     }));
   });
 

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f65e4d8c-fec2-4c84-a17d-d7b6acddbd2f",
   "kind": "financial",
-  "title": "Antwerp LEZ partial admission refund calculation",
+  "title": "Antwerp LEZ fee regulation 2026-2027, art. 7 § 2: for an LEZ permission of four months or one year with at least one month left, the remaining full months are refunded in proportion on a written request",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
   "evidence": [
@@ -105,14 +105,24 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "wordt de LEZ-toelating opgeheven (voor de periode waarop de terugbetaling betrekking\nheeft)."
+    },
+    {
+      "id": "e11",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met ingang van 1 januari 2026 en voor een periode eindigend op 31 december 2027 wordt een\nretributie geheven"
     }
   ],
   "actor": {
     "text": "Original applicant, plate holder or legal successor of a four-month or one-year admission.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Article 7(2) permits partial refunds under cumulative conditions and calculates the amount from the remaining full months proportionally to the total paid fee.",
+    "text": "Article 7 § 2 gives a partial refund for an LEZ permission of four months or one year if the request is in writing, comes from an entitled person and at least one month of validity is left. The refund covers the remaining full months; the permission ends for that period.",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"]
   },
   "conditions": [
@@ -121,36 +131,60 @@
       "evidenceIds": ["e1", "e2", "e3"]
     },
     {
-      "text": "Reference date is day after request or date of one of three specified events with request within three months and required evidence.",
+      "text": "The month that must be left is counted from the day after the request, or from the date on which the plate was cancelled, the insurer declared the vehicle a total loss, or the plate was attached to a vehicle that meets the regional access conditions. Proof of such an event must be added to the request.",
       "evidenceIds": ["e4", "e5", "e6", "e7", "e8"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Event-based requests within three months of the event.",
+      "text": "A request based on one of the three events is made at the latest three months after that event.",
       "evidenceIds": ["e5", "e6", "e7"]
+    },
+    {
+      "text": "The fee regulation applies from 1 January 2026 up to and including 31 December 2027 (art. 1).",
+      "evidenceIds": ["e11"]
     }
   ],
   "quantities": [
     {
-      "text": "Refund = total paid tariff / total admission months × remaining full months.",
+      "text": "Refund = total fee paid ÷ number of months of the permission × number of remaining full months.",
       "evidenceIds": ["e9"]
     }
   ],
   "limitations": [
     "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026–2027. Official five-page PDF visually cross-checked against the archived extraction.",
-    "No rounding rule inferred. The refunded period is revoked; not a refund for every unused day.",
-    "Independent review required. No executable rule; empty collections do not imply absence."
+    "The text has no rounding rule. Loose days are not refunded, only full months. The full refund is in lk-9bc5aa37-7f28-447a-b5ea-d66c161ef621.",
+    "No rule for the time after 31 December 2027 is archived; do not carry these terms or amounts over to 2028 without the next council decision.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "609f211545d6c2e9e218afa495537a0e9807e01500652da03114f3ba246b54b0",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the Antwerp LEZ price regulation 2026-2027 (decision 2025_GR_01030) was read in full; art. 7, para. 2, sets the conditions, the three-month event deadlines and the per-month calculation as stated, and applies to a company holding a four-month or one-year permission."
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-24",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md#run-opus-round5-20261224-c",
+      "propositionSha256": "609f211545d6c2e9e218afa495537a0e9807e01500652da03114f3ba246b54b0",
+      "digestVersion": "2",
+      "sessionId": "run-opus-round5-20261224-c",
+      "reviewedAt": "2026-12-24T19:15:52Z",
+      "result": "docs/legal-knowledge/review/results/lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e11"],
+      "note": "Art. 1 of the Antwerp fee regulation for 2026-2027 (council decision of 15 December 2025). What applied before 2026 is in an earlier fee regulation that is not archived."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2028-01-01",
+      "evidenceIds": ["e11"],
+      "note": "Exclusive end: art. 1 sets a period that ends on 31 December 2027. How a later refund request for a permission bought before that date is handled is not stated."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

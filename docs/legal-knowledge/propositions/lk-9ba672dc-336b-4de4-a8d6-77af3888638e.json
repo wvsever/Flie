@@ -125,6 +125,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Iedere architect, aannemer of andere dienstverlener van de bouwsector waarvan de tienjarige burgerlijke aansprakelijkheid in het gedrang kan komen als gevolg van handelingen die hij beroepshalve op in België gelegen woningen verricht of van handelingen van zijn aangestelden, wordt verplicht gedekt door een verzekering bedoeld in artikel 3."
+    },
+    {
+      "id": "e13",
+      "sourceId": "ten-year-liability-insurance-act-2017",
+      "sourceSha256": "da2461a6dbb2264cd9877a3230cdcab4552b2b483a356782d7e98f0acc09b81c",
+      "passageId": "p-cfb8434f6b28a7693cba052f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "treedt deze wet in werking op 1 juli 2018."
+    },
+    {
+      "id": "e14",
+      "sourceId": "ten-year-liability-insurance-act-2017",
+      "sourceSha256": "da2461a6dbb2264cd9877a3230cdcab4552b2b483a356782d7e98f0acc09b81c",
+      "passageId": "p-9f11a10424ff3fdb970c429d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij geldt voor werken in onroerende staat waarvan de definitieve stedenbouwkundige vergunning werd afgeleverd na inwerkingtreding van deze wet."
     }
   ],
   "actor": {
@@ -144,6 +164,10 @@
   "exceptions": [],
   "timing": [
     {
+      "text": "Arts. 3 and 7 of the Act of 31 May 2017 are in force from 1 July 2018 (art. 22), for works whose final planning permission was issued after that date (art. 21).",
+      "evidenceIds": ["e13", "e14"]
+    },
+    {
       "text": "Arts. 38 and 39 of the Book 7 Act enter into force on the first day of the twelfth month after its publication in the Belgian Official Gazette; the archived Justel header gives publication on 23 September 2026 and entry into force on 1 September 2027. The early entry into force of art. 50, second paragraph (tenth day after publication) covers only arts. 6, 8, 11, 14 and 15, not arts. 38 and 39.",
       "evidenceIds": ["e5", "e6", "e7", "e8"]
     },
@@ -159,7 +183,6 @@
     "Wording differences, not resolved here: the amended art. 3 says 'conformiteitsgebrek dat zich voordoet ten laatste tien jaar' (that arises), while Civil Code art. 7.4.57 § 1 (passage p-dc726d5a521de62433b65c05, see lk-69ea994f and lk-b44c371c) says 'dat aan het licht komt ten laatste tien jaar' (that comes to light) and covers defects that threaten stability or strength, whereas the insurance also names watertightness. Both readings are shown; the company and its insurer decide.",
     "Scope (arts. 2 and 5): dwellings in Belgium for which an architect is compulsory; works whose final planning permission was issued after 1 July 2018 (art. 21, see lk-70808b07). Whether a project falls in scope must be decided by the company, not by Flie.",
     "For Flie: a project's insurance record could show the acceptance date and the end of the ten-year period as information; Flie must not decide whether a defect is covered or which wording applies.",
-    "LR5 improvement 2026-12-16: blind Opus initial reviews run-lr5-opus-w11-1bb0-a and -b; this successor holds only the change of liability basis and period, cites the archived header of the Book 7 Act for publication and entry into force instead of the source registry title, states that art. 50, second paragraph does not cover arts. 38-39, and states the art. 49 transition in timing.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
     "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from ten-year-liability-insurance-act-2017 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
   ],
@@ -171,5 +194,42 @@
       "note": "Atomic successor for the amendment of the liability basis and cover period of arts. 3 and 7 of the compound original."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-07-01",
+      "evidenceIds": ["e13", "e1", "e2"],
+      "note": "Art. 22 of the Act of 31 May 2017. This is the start of the first wording; the second starts on 1 September 2027, see the intervals."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date for the insurance rule itself. Its present wording ends on 31 August 2027 and is followed by the new wording, see the intervals."
+    },
+    "transitional": [
+      {
+        "text": "Transition: art. 49 of the Book 7 Act applies Book 7 to legal acts and facts after its entry into force and, unless the parties agreed otherwise, keeps the previous rules for the future effects of legal acts and facts before it. It is written for 'de bepalingen van boek 7 van het Burgerlijk Wetboek'; whether it also governs these amendments of the insurance Act, and so which wording applies to a policy or a project accepted before 1 September 2027, is not established and stays unknown.",
+        "evidenceIds": ["e9", "e10", "e11"]
+      }
+    ],
+    "intervals": [
+      {
+        "from": "2018-07-01",
+        "until": "2027-09-01",
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "COMMENCEMENT",
+        "evidenceIds": ["e13", "e1", "e2", "e8"]
+      },
+      {
+        "from": "2027-09-01",
+        "until": null,
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "AMENDMENT",
+        "evidenceIds": ["e3", "e4", "e5", "e8"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
+  }
 }

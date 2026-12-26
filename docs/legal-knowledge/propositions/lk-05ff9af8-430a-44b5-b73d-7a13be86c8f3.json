@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.2.0",
   "id": "lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3",
-  "kind": "obligation",
-  "title": "Flemish non-residential building automation and control requirements",
+  "kind": "reference",
+  "title": "Energiedecreet art. 11.1/1.2, fourth paragraph (version from 21 March 2026): the Flemish Government may exempt certain buildings that meet the building automation and control requirements of the first and second paragraphs from obligations on regular inspections of the accessible parts of heating or air-conditioning systems (including combined ventilation) above 70 kW",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -67,16 +67,6 @@
       "quote": "4° de binnenmilieukwaliteit monitoren."
     },
     {
-      "id": "e7",
-      "sourceId": "flemish-energy-decree-2009",
-      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
-      "passageId": "p-919799b66148ab8069308a60",
-      "versionId": "1540859",
-      "versionStart": "2026-03-21",
-      "versionEnd": "",
-      "quote": "De Vlaamse Regering kan uitzonderingen bepalen voor gevallen waar het technisch of economisch niet haalbaar is om gebouwen van gebouwautomatisering en -controlesystemen te voorzien."
-    },
-    {
       "id": "e8",
       "sourceId": "flemish-energy-decree-2009",
       "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
@@ -105,44 +95,39 @@
       "versionStart": "2026-03-21",
       "versionEnd": "",
       "quote": "2° de toegankelijke delen van airconditioningsystemen of gecombineerde airconditionings-en ventilatiesystemen met een nominaal vermogen van meer dan 70 kW."
-    },
-    {
-      "id": "e11",
-      "sourceId": "flemish-energy-decree-2009",
-      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
-      "passageId": "p-919799b66148ab8069308a60",
-      "versionId": "1540859",
-      "versionStart": "2026-03-21",
-      "versionEnd": "",
-      "quote": "De Vlaamse Regering kan bepalen hoe het nominaal vermogen berekend wordt en kan nadere vereisten bepalen voor een systeem voor gebouwautomatisering en -controle."
-    },
-    {
-      "id": "e12",
-      "sourceId": "flemish-energy-decree-2009",
-      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
-      "passageId": "p-919799b66148ab8069308a60",
-      "versionId": "1540859",
-      "versionStart": "2026-03-21",
-      "versionEnd": "",
-      "quote": "De Vlaamse Regering kan de eigenaars, de houders van een zakelijk recht of gebruikers van een gebouw of installatie opleggen dat het gebouw over een systeem voor gebouwautomatisering en -controle beschikt."
     }
   ],
   "actor": {
-    "text": "Non-residential buildings with covered heating or air-conditioning systems, including combined ventilation systems.",
-    "evidenceIds": ["e1"]
+    "text": "Flemish Government (enabling power); this paragraph imposes no duty on a building owner, user or contractor.",
+    "evidenceIds": ["e8"]
   },
   "action": {
-    "text": "Article 11.1/1.2 requires building automation and controls by 31 December 2025 for nominal capacity above 290 kW; from 31 December 2029 the threshold is above 70 kW. Minimum functions include continuous energy monitoring and adjustment, performance benchmarking and loss detection, interoperability and indoor environmental monitoring. Government may determine feasibility exceptions and specified inspection exemptions.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12"]
+    "text": "May lay down exemptions from obligations concerning regular inspections of (1°) the accessible parts of heating systems or combined space-heating and ventilation systems with a nominal output of more than 70 kW and (2°) the accessible parts of air-conditioning systems or combined air-conditioning and ventilation systems with a nominal output of more than 70 kW.",
+    "evidenceIds": ["e8", "e9", "e10"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Only for certain buildings that meet the conditions of the first and second paragraphs of art. 11.1/1.2: non-residential buildings with covered heating or air-conditioning systems above 290 kW (by 31 December 2025) or above 70 kW (from 31 December 2029) that have building automation and control systems with the four minimum capabilities (energy monitoring and adjustment; efficiency benchmarking, loss detection and informing the manager; communication and interoperability; indoor environmental quality monitoring). That requirement is stated in lk-dada9d71-3d6f-44c4-b0d1-019f076c135e.",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e8"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "P1-011 package rq-488c35400f00d975c1a4601850509aad. Archived Codex version identifiers preserved; verify authentic current text and commencement, including 1 September 2026 for article 11.2/2.1.",
-    "Strictly greater-than thresholds. Verify system capacity aggregation, implementing requirements, feasibility and inspection exemptions; do not infer automatic exemption.",
-    "Independent review required. No executable rule; empty collections do not imply absence."
+    "Source: Energiedecreet (flemish-energy-decree-2009), art. 11.1/1.2, Codex Vlaanderen version 1540859 from 21 March 2026, the only archived version of the article; the Belgian Official Gazette text was not read.",
+    "This is an enabling power, not an exemption: no inspection exemption follows from it until the Government lays one down. In the archived Energiebesluit (flemish-energy-decree-2010 and the consolidation flemish-energy-decree-2010-codex-2027-01-07) only art. 9.4.1 mentions 'gebouwautomatisering', and it lays down no inspection exemption. Whether the power has been exercised elsewhere, for instance in the rules on regular inspection of heating or air-conditioning systems, was not researched and stays UNKNOWN.",
+    "Not claimed here, because lk-dada9d71-3d6f-44c4-b0d1-019f076c135e holds them: the building automation and control duty itself (first and second paragraphs), the feasibility-exception power (third paragraph), the duty-bearer (Energiebesluit art. 9.4.1, third paragraph: owner or real-right holder of the systems, with a rebuttable presumption on the building owner or real-right holder), the exclusion of buildings with only one of space heating, space cooling and ventilation and the aggregation of connected generators (art. 9.4.1, first and second paragraphs). The fifth and sixth paragraphs (how nominal output is calculated and further requirements; imposing the duty on owners, real-right holders or users) are reflected in Energiebesluit art. 9.4.1 and are not claimed here either.",
+    "LR5 improvement 2026-12-24: three initial reviews (blind Opus claude-w25-rev-a and claude-w25-rev-b, package lp-13abb346ef682f8d80cc65cf; GPT-6.2 chatgpt-p1-011-20261214-review) found this record duplicated the ACTIVE record lk-dada9d71-3d6f-44c4-b0d1-019f076c135e (same passage, same duty) and named buildings as actor without the Energiebesluit art. 9.4.1 duty-bearer, exclusion and aggregation. lk-dada9d71 is outside this improvement package, so this record is not marked MERGED (no MERGED_FROM back-edge can be added to it); it is narrowed to the inspection-exemption power of the fourth paragraph, which lk-dada9d71 does not hold, with a DEPENDS_ON edge to it. The stray note on the commencement of art. 11.2/2.1 is removed. Quotations re-checked against the archived text.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+      "evidenceIds": ["e8"],
+      "note": "The power covers only buildings 'die voldoen aan de voorwaarden, vermeld in het eerste en tweede lid', i.e. the building automation and control requirement stated in the target."
+    }
+  ]
 }

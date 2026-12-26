@@ -17,12 +17,14 @@ import { PageRun, RunMessage } from '../shared/page-run';
 import { PrintPaper } from '../shared/print-paper';
 import type { Snag } from '../shared/snags';
 import { localToday } from '../shared/today';
+import { AcceptanceRecords } from './acceptance-records';
 import {
   acceptanceDays,
   breyneFinalFrom,
   endState,
   liability,
   type AcceptancePage,
+  type AcceptanceRecordFields,
   type TenYears,
 } from './acceptance-rules';
 
@@ -50,7 +52,7 @@ const shown = (value: boolean | null): string => (value === null ? '' : value ? 
  */
 @Component({
   selector: 'flie-project-acceptance',
-  imports: [FormField, PrintPaper, RouterLink, RunMessage],
+  imports: [AcceptanceRecords, FormField, PrintPaper, RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -183,6 +185,14 @@ const shown = (value: boolean | null): string => (value === null ? '' : value ? 
             }}</a>
           </p>
         </section>
+
+        <flie-acceptance-records
+          [projectId]="id()"
+          [projectLabel]="page.projectLabel"
+          [snags]="openSnags()"
+          [ownDays]="page.publicContract === null"
+          (useDay)="takeDay($event)"
+        />
 
         <section class="card" aria-labelledby="acceptance-paper">
           <h2 id="acceptance-paper">{{ i18n.t('acceptance.paper') }}</h2>
@@ -335,11 +345,14 @@ export class ProjectAcceptance implements OnInit {
   }
 
   private tenYears(page: AcceptancePage): string[] {
-    const advice = liability({
-      contractOn: page.acceptance?.contractOn ?? null,
-      singleAcceptance: page.acceptance?.singleAcceptance ?? null,
-      ...acceptanceDays(page),
-    });
+    const advice = liability(
+      {
+        contractOn: page.acceptance?.contractOn ?? null,
+        singleAcceptance: page.acceptance?.singleAcceptance ?? null,
+        ...acceptanceDays(page),
+      },
+      page.publicContract !== null,
+    );
     const words = (period: TenYears): string =>
       this.i18n.t(period.claimUntil === null ? 'acceptance.ten.old' : 'acceptance.ten.new', {
         from: this.i18n.t(`acceptance.ten.from.${period.from}`),
@@ -355,6 +368,19 @@ export class ProjectAcceptance implements OnInit {
       case 'new':
         return [
           advice.period === null ? this.i18n.t('acceptance.ten.notYet') : words(advice.period),
+        ];
+      case 'public':
+        return [
+          this.i18n.t('acceptance.ten.public', {
+            start: this.day(advice.period.start),
+            until: this.day(advice.period.until),
+          }),
+          ...(advice.newLaw
+            ? [
+                advice.other === null ? this.i18n.t('acceptance.ten.notYet') : words(advice.other),
+                this.i18n.t('acceptance.ten.publicNew'),
+              ]
+            : []),
         ];
       case 'old':
         return advice.periods.map(words);
@@ -373,6 +399,24 @@ export class ProjectAcceptance implements OnInit {
       contractOn: breyne?.signedOn ?? draft.contractOn,
       provisionalOn: breyne?.provisionalOn ?? draft.provisionalOn,
       finalOn: breyne?.finalOn ?? draft.finalOn,
+    }));
+  }
+
+  /** Fills in the day of a record; the office still saves it. */
+  protected takeDay(record: AcceptanceRecordFields): void {
+    const single = record.kind === 'single';
+    const { remarks, outcome } = record;
+    this.draft.update((draft) => ({
+      ...draft,
+      acceptances: single ? 'yes' : 'no',
+      provisionalOn: single
+        ? ''
+        : record.kind === 'provisional'
+          ? record.acceptedOn
+          : draft.provisionalOn,
+      finalOn: record.kind === 'provisional' ? draft.finalOn : record.acceptedOn,
+      reserved: outcome === 'with' ? 'yes' : 'no',
+      reservations: outcome === 'with' ? (remarks ?? draft.reservations) : '',
     }));
   }
 

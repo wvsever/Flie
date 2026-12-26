@@ -1,0 +1,882 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8ad32a3f8e7e78d5125ecff1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "claude-w25-orchestrator"
+  },
+  "baseCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:51:38Z",
+  "assigned": [
+    "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93",
+    "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+    "lk-5e2b8712-b20f-46ec-9e57-d4717c6039e8",
+    "lk-799edebd-327a-4146-a430-7ccc104f5993",
+    "lk-910c345d-ab13-491f-a033-b7c545c75b20",
+    "lk-9bc5aa37-7f28-447a-b5ea-d66c161ef621",
+    "lk-a21925a2-16fa-4f75-b2ac-449fba1c1880",
+    "lk-b47bf89e-3148-443d-9649-c3d6d95daf08",
+    "lk-ea2c7ac9-91aa-4ee7-a36a-43d9488e7cfc",
+    "lk-f686d01b-8ead-433e-810c-5acfaa67ef99"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93",
+      "inputSha256": "40c0fa80849b853395a264ce7e0015350c59948e2231bba28f1c4796d12b1383",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The same rule of the Brussels LEZ decree of 25 January 2018, art. 9, third paragraph (as replaced by art. 6, b) of the decree of 14 March 2024): registration before entering the zone by electronic form, or at the latest on the fifth day after entry if prior registration was impossible, on paper after a technical problem, on the spot after a mobile check, with the exemption for plates of countries whose data the authority has, is also stated as a claim in the ACTIVE records lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6 (whole of art. 9; its limitations acknowledge that it restates this record) and lk-718fea07-0cac-4ef0-92d0-582f1ce95273 (duty to register before entry, timing with the fifth-day rule and the same exempt-country exception). Three active records state one rule, so a correction to one would leave the others inconsistent.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e9"],
+          "proposedCorrection": "Keep lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93 as the single atomic record of the art. 9 registration deadline and its paper and on-the-spot alternatives. Remove the deadline from lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6 (which should be split into atomic records or superseded) and from the timing of lk-718fea07-0cac-4ef0-92d0-582f1ce95273, and link both to this record instead of restating it.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dada938609ad70edf55137ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dae1a769b48a1d947ffd58bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c13bde9c0a7aff6b697be2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae8186a4b17ef6f709f88d4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e51683e78c4cf5b158892870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e503f007db3deec9a824c91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0236988158e4bc22d4716474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b82fa335a36bfda09cac26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07cadd71f198a9ebb05dc3a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebe422b496f183e3712dfc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c4495a53d3f7230d872dda9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of the decree of 25 January 2018 and of the decree of 14 March 2024",
+        "Brussel Fiscaliteit registration portal (list of exempt countries)",
+        "any ministerial decision setting an earlier date for the transfer to Atlas.brussels (decree of 9 July 2026, art. 23 § 2)"
+      ],
+      "attestation": {
+        "propositionSha256": "40c0fa80849b853395a264ce7e0015350c59948e2231bba28f1c4796d12b1383",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company bringing a foreign-plated van or lorry into the Brussels zone must register it on time."
+      },
+      "notes": "Legal content verified against the 2024 amending decree (art. 6 b, art. 8) and the Justel consolidation to 9 July 2026 with notes 4 and 5, plus arts. 29 and 48 of the decree of 17 September 2026; no error found, the blocking issue is duplication with two active records."
+    },
+    {
+      "propositionId": "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+      "inputSha256": "a4e2e60f53c46072d6f9814514025a9c0f86232e5669d78f74110ff44b38be9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d91f2a45902e61af10c23c9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892dacde8be074035ca6b403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb532cb5c7e17e243841078",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b76479122165e8deabba71e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "municipal LEZ regulations that may have announced 2026/2028 T stages",
+        "pending annulment action against the decree of 28 November 2025 (only Codex metadata)"
+      ],
+      "attestation": {
+        "propositionSha256": "a4e2e60f53c46072d6f9814514025a9c0f86232e5669d78f74110ff44b38be9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Historical access conditions for category T vehicles in Flemish zones, context for a company recording LEZ facts per vehicle."
+      },
+      "notes": "Verified art. 2 § 1, 3° of the 2023 wording, art. 6 of the 2023 decree (six months), the 2024 preamble (27 April 2024) and art. 1 and the entry into force of the decree of 28 November 2025. Not blind: the record text itself carries an earlier LR5 improvement note recording a prior split decision; the law was still verified independently."
+    },
+    {
+      "propositionId": "lk-5e2b8712-b20f-46ec-9e57-d4717c6039e8",
+      "inputSha256": "6d0c332677c8de947118551e538ed062a455f990ec5765b1c733e005ac6e8cc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c92ddc9bf5e3fe842256af00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07cadd71f198a9ebb05dc3a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebe422b496f183e3712dfc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c4495a53d3f7230d872dda9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12dd24cd3b3d42ecfe0dedd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23871f36bee008d4aa44184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b40343b9edc2fcfa3c93f431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0e109133-60be-467e-acc4-311aaf612c7a": "acfe95e63eaabf9224799733c5ec4e5828378b9e2a405acf9b6c50ef7c398c0b"
+      },
+      "unreadSources": [
+        "French text of the decree of 25 January 2018",
+        "Brussels decree of 9 July 2026 establishing Atlas.brussels (arts. 8 and 23)"
+      ],
+      "attestation": {
+        "propositionSha256": "6d0c332677c8de947118551e538ed062a455f990ec5765b1c733e005ac6e8cc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Contractors running utility or infrastructure maintenance vehicles may need this Brussels LEZ derogation."
+      },
+      "notes": "Verified art. 5 § 2, 9° and § 3 (note 1, decree of 30 June 2022, in force 11 July 2022), art. 8 and art. 1, 2°, with arts. 29 and 48 of the decree of 17 September 2026. Dependency lk-0e109133 bound at its current digest."
+    },
+    {
+      "propositionId": "lk-799edebd-327a-4146-a430-7ccc104f5993",
+      "inputSha256": "07239e51f8d9739a6bf2c82aa0eadd8d89feef5e0ed35f99b47f0c5e823d3e3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ab433abc97668e392cfe5ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7ce398cca557a3ad03f919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38a13eac793df7410662e636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5c30a57414b56fb17ec0c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "amending Brussels decree of 24 October 2024 as published in the Gazette (transitional provisions)"
+      ],
+      "attestation": {
+        "propositionSha256": "07239e51f8d9739a6bf2c82aa0eadd8d89feef5e0ed35f99b47f0c5e823d3e3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "The definition governs Brudalex rules on construction and demolition rubble, recycled aggregates and soil that construction companies apply."
+      },
+      "notes": "Verified art. 1.1, 49° with marker [5 and note 5 (in force 1 August 2025), header update to 13-02-2025 and the amendment list (17-09-2026 decree touches only arts. 3.8.7-3.8.12). Not blind: the record text itself carries an earlier LR5 improvement note recording a prior split decision; the law was still verified independently."
+    },
+    {
+      "propositionId": "lk-910c345d-ab13-491f-a033-b7c545c75b20",
+      "inputSha256": "ab421d20941242e0005face5bbf272c222c92d193cd70cf7c5170f017f4ec949",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0cce1677d77bfe637d8cc2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cc0195d918f2709bf13580e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0939a7c89af2812a376ea3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db8190a6341970ad632f4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-481d1d85147663c1ad2c4a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "earlier Antwerp LEZ fee regulation for the period before 2026",
+        "later amendments to the Antwerp municipal LEZ regulation of 18 December 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "ab421d20941242e0005face5bbf272c222c92d193cd70cf7c5170f017f4ec949",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies with non-compliant vans or lorries entering Antwerp may buy such an LEZ permission."
+      },
+      "notes": "Read the whole archived five-page fee regulation; the amounts, VAT basis and period match arts. 1, 3 and 4."
+    },
+    {
+      "propositionId": "lk-9bc5aa37-7f28-447a-b5ea-d66c161ef621",
+      "inputSha256": "42936be5346049fdcab18456e0ae27bb32a2410eb6636a66c5cfd77bbb1b2711",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d1f313d8137a2155ef34b6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b48969c10da09deadf9e68e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c7b7e0d84b6e567eb498bd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c12f165b9ca6bba5b3f8d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["earlier Antwerp LEZ fee regulation for the period before 2026"],
+      "attestation": {
+        "propositionSha256": "42936be5346049fdcab18456e0ae27bb32a2410eb6636a66c5cfd77bbb1b2711",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Companies holding Antwerp LEZ permissions for fleet vehicles can claim this refund."
+      },
+      "notes": "Verified art. 7 § 1 in full (cumulative conditions, one-week and three-month limits, proof, withdrawal as never granted)."
+    },
+    {
+      "propositionId": "lk-a21925a2-16fa-4f75-b2ac-449fba1c1880",
+      "inputSha256": "913c07f1422f17a765c4bed755309984e4796bfab8bcbde6a9b304ebd254fdd3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-368b586e36a1599b62874a00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Antwerp municipal LEZ regulation of 27 June 2016 as currently amended (definitions referred to by art. 2)"
+      ],
+      "attestation": {
+        "propositionSha256": "913c07f1422f17a765c4bed755309984e4796bfab8bcbde6a9b304ebd254fdd3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Sets the scope and period of the Antwerp LEZ fees that apply to company vehicles."
+      },
+      "notes": "Verified arts. 1 and 2 of the fee regulation; the archived 2023 municipal regulation was read only in the bundle passages."
+    },
+    {
+      "propositionId": "lk-b47bf89e-3148-443d-9649-c3d6d95daf08",
+      "inputSha256": "a11c5d620aa32991d07a3e7cc041391cf1f091602bb623c221aa08681f5443be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins the EEV equivalence of art. 2 § 2 (which applies to all M and N vehicles of § 1, 2°) with the heavy-vehicle derivation table of § 3, 5°. The EEV rule is already stated in the active record lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a. The limitation also still names lk-47e281fc-b2e5-4348-9642-409303d20271 for the general rule of §§ 3-6, but that record has been split (successors lk-953da155, lk-107b4a38, lk-6d19af6a).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e11"],
+          "proposedCorrection": "Drop the EEV sentence (or reduce it to a cross-reference to lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a) and replace the reference to lk-47e281fc with its current successors.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e13c763ff0f3679c9af18ca7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a1b3ef1cb7916630552e175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecef4e10eb0f8029cdd110a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447299839f12a3c70496ef7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a0892bbced12c4a14a8ae46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-022a58ff544e0af7bc9f2ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbb1937937a4eed606065065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d767e9a6244b9658522eeb43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b399e5b695586432182a0f88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf8d891e07476c5bd28d61e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-761ac3c954463815e1dbd353",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "annex with emission limit values (Gazette 9 May 2017, p. 55502 onwards, unreadable font)"
+      ],
+      "attestation": {
+        "propositionSha256": "a11c5d620aa32991d07a3e7cc041391cf1f091602bb623c221aa08681f5443be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies run N2/N3 lorries whose LEZ status depends on this fallback table."
+      },
+      "notes": "Verified the § 3, 5° table in the 2017 Gazette and the Codex version from 15 December 2025 (identical), § 4, and the 2019 amendment (art. 2, 8° and 9°; art. 6, from 1 January 2020)."
+    },
+    {
+      "propositionId": "lk-ea2c7ac9-91aa-4ee7-a36a-43d9488e7cfc",
+      "inputSha256": "aac7d4f81432ec51c3b945d66197f887f746bb85f86f4c1443322c07a7083f97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception states that art. 13 has effect from 1 April 2021, but quotation e5 stops before the date; the date is in the same passage (\"met ingang vanaf 1 april 2021\").",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Extend e5 to include \"met ingang vanaf 1 april 2021.\"",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcf31ec2d216e141ec7ea368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e5ec32683a601d3cbef204f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d30d1a60d7e0c17e3f9be1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-552ef62876efbe071fb10edc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f02280cdf7a8401bdcf1840",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1c9bfa02d1c00679ef716f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a58dd1f20aecd0a5df1cb47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a5f27bc7c30ebedddcf088f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af9e3e17b5bbba425d6626e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f0ca26cfd5e1eefbc669d9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea878d9191ddf102690c80d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-346d6806cf8436039271cea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdbd9a0101ac056454001b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a32375f48ff0e21d6e0137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51296c12a5d7292f03f9eb8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-382b3c06d950bd1b9815bb93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e77528766f491c72afbe4b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f03bb454ae41e3d0a41f91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b40343b9edc2fcfa3c93f431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14b4cc1785c0b165de48666",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "annexes 1 and 2 of the decree of 30 June 2022 (not readable in the PDF text layer)",
+        "French text compared only in the Gazette columns"
+      ],
+      "attestation": {
+        "propositionSha256": "aac7d4f81432ec51c3b945d66197f887f746bb85f86f4c1443322c07a7083f97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The amending decree sets the Brussels 2025-2036 access criteria that apply to company vehicles."
+      },
+      "notes": "Verified arts. 1, 3, 4, 11, 13 and 14 in the Gazette of 11 July 2022 and the Justel notes dating arts. 1 and 3 to 11 July 2022."
+    },
+    {
+      "propositionId": "lk-f686d01b-8ead-433e-810c-5acfaa67ef99",
+      "inputSha256": "97c1c4bcf0dfb01b27626331f5375c50294881fbc557e4f6955762faf8a3784e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-223bde785245491726227446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b393dce7e28eb2b98af31678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c226cbc231005e4f753bca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5736b664188779a284f8df12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3125e58fabc409bc9d5139c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39c0b730522ee33b08f67242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ec2adc337ffd1ad0a236fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73690381e41ae8e949c5f69c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a1c6741efd42183cf353ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c3ae8d803aed96d20c5818e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecddfd43c81650a198d7d23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-260a894d4980a7ce4f3d8579",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Highway Code (royal decree of 1 December 1975) art. 71.2 on signs F 117 and F 118",
+        "arts. 3 and 6 of the decree of 16 May 2008"
+      ],
+      "attestation": {
+        "propositionSha256": "97c1c4bcf0dfb01b27626331f5375c50294881fbc557e4f6955762faf8a3784e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": false,
+        "applicabilityBasis": "The duty rests on municipalities and the Flemish Government; for a construction company it is context only."
+      },
+      "notes": "Verified art. 3 § 3 of the LEZ decree (version from 1 March 2016), art. 4 §§ 1-2 and art. 12 of the decree of 16 May 2008 (versions from 5 April 2009) and art. 9 of the 2016 government decree. Not blind: the record text itself carries an earlier LR5 improvement note recording a prior split decision; the law was still verified independently."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.6
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

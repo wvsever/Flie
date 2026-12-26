@@ -16,6 +16,7 @@ import {
   readCents,
   SIDES,
   type HeldAmount,
+  type HeldDocument,
   type HeldFields,
   type HeldForm,
   type Side,
@@ -32,6 +33,7 @@ const FIELDS = [
   'reference',
   'heldOn',
   'endsOn',
+  'document',
 ] as const;
 type Field = (typeof FIELDS)[number];
 type Draft = Readonly<Record<Field, string>>;
@@ -98,6 +100,17 @@ type Draft = Readonly<Record<Field, string>>;
           (valueChange)="set('rule', $event)"
         />
       }
+      @if (draft().form === 'money') {
+        <flie-form-field
+          [name]="name('document')"
+          kind="select"
+          [label]="i18n.t('held.invoice')"
+          [hint]="i18n.t('held.invoiceHint')"
+          [options]="documentOptions()"
+          [value]="document()"
+          (valueChange)="set('document', $event)"
+        />
+      }
       <flie-form-field
         [name]="name('condition')"
         [label]="i18n.t('held.condition')"
@@ -141,6 +154,7 @@ export class HeldAmountForm {
   protected readonly i18n = inject(I18n);
   readonly held = input<HeldAmount | null>(null);
   readonly projects = input.required<readonly Project[]>();
+  readonly documents = input<readonly HeldDocument[]>([]);
   /** The project a new amount starts with. */
   readonly project = input('');
   readonly today = input.required<string>();
@@ -176,6 +190,37 @@ export class HeldAmountForm {
     })),
   );
 
+  /** The invoices of the project and side in the form; a stored link stays in the list. */
+  protected readonly documentOptions = computed((): FieldOption[] => {
+    const { projectId, side } = this.draft();
+    const held = this.held();
+    const known = this.documents()
+      .filter(
+        (one) =>
+          one.side === side &&
+          projectId !== '' &&
+          (one.projectId === projectId || (one.projectId === null && side === 'theirs')),
+      )
+      .map((one) => ({ value: one.id, label: one.label }));
+    const stored = held === null ? '' : (held.invoiceId ?? held.supplierInvoiceId ?? '');
+    const missing =
+      stored !== '' &&
+      held?.side === side &&
+      held.projectId === projectId &&
+      !known.some(({ value }) => value === stored);
+    return [
+      { value: '', label: this.i18n.t('held.invoice.none') },
+      ...(missing ? [{ value: stored, label: held.invoiceNumber ?? stored }] : []),
+      ...known,
+    ];
+  });
+  /** What was picked, while it still fits the project and the side. */
+  protected readonly document = computed(() =>
+    this.documentOptions().some(({ value }) => value === this.draft().document)
+      ? this.draft().document
+      : '',
+  );
+
   /** Two forms can stand on the page, so an edited one names its fields after its amount. */
   protected name(field: string): string {
     return `${field}${this.held()?.id ?? ''}`;
@@ -185,11 +230,15 @@ export class HeldAmountForm {
     const start: Partial<Draft> =
       held === null
         ? { projectId: this.project(), side: 'ours', form: 'money', rule: 'contract' }
-        : { amount: centsText(held.amountCents) };
+        : {
+            amount: centsText(held.amountCents),
+            document: held.invoiceId ?? held.supplierInvoiceId ?? '',
+          };
     return Object.fromEntries(
       FIELDS.map((field) => [
         field,
-        start[field] ?? (held === null || field === 'amount' ? '' : (held[field] ?? '')),
+        start[field] ??
+          (held === null || field === 'amount' || field === 'document' ? '' : (held[field] ?? '')),
       ]),
     ) as Draft;
   }
@@ -210,6 +259,7 @@ export class HeldAmountForm {
     const amountCents = readCents(draft.amount);
     if (amountCents === null) return;
     const text = (field: Field): string | null => draft[field].trim() || null;
+    const document = draft.form === 'money' ? this.document() || null : null;
     this.saved.emit({
       projectId: draft.projectId,
       side: draft.side as Side,
@@ -221,6 +271,8 @@ export class HeldAmountForm {
       reference: text('reference'),
       heldOn: text('heldOn'),
       endsOn: text('endsOn'),
+      invoiceId: draft.side === 'ours' ? document : null,
+      supplierInvoiceId: draft.side === 'theirs' ? document : null,
     });
   }
 }

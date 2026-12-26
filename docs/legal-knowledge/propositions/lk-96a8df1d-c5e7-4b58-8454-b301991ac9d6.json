@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6",
   "kind": "financial",
-  "title": "ORES gas connection regulation (2014), section III.a: the connection costs are set notably according to the requested connection flow and are borne by the URD; the GRD sets the connection type on the basis of the R.T. Gaz and the existing network according to the requested flow, and the flow is agreed between the GRD and the URD within the capacity threshold of the R.T. Gaz",
+  "title": "ORES gas connection regulation (2014), section III.a: the connection costs are set notably according to the requested connection flow and are borne by the URD, subject to the free standard connection referred to in the R.T. Gaz (arts. 51 and 61 § 1), whose scope is unknown; the GRD sets the connection type on the basis of the R.T. Gaz and the existing network according to the requested flow, and the flow is agreed between the GRD and the URD within the capacity threshold of the R.T. Gaz",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -38,6 +38,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Le débit du raccordement est défini de commun accord entre le GRD et l’URD dans les limites du seuil\nde capacité fixé dans le R.T. Gaz."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-01da4f17471b764394106792",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’étendue et l’emplacement de cet espace sont déterminés en concertation, en tenant compte de\nl’intérêt de l’URD d’obtenir le bénéfice d’un raccordement standard gratuit"
+    },
+    {
+      "id": "e5",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-2491b7580082840cc68759d6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§1er. Afin d'installer le dispositif de comptage et, éventuellement, d'autres appareils reliés à l'ouvrage de raccordement, l'URD met à disposition du GRD une partie de mur ou un espace (éventuellement un terrain) de dimensions appropriées. L'étendue et l'emplacement de cet espace sont déterminés en concertation, en tenant compte de l'intérêt de l'URD d'obtenir le bénéfice d'un raccordement standard gratuit."
+    },
+    {
+      "id": "e6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-66cba9f02b5d2d5036e6ef8c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 51.\nLe raccordement standard visé à l'article 32, 3°, c du décret correspond à la mise en place complète d'un ouvrage de raccordement qui répond aux conditions suivantes:\n1. la distance entre le point d'accès de l'URD demandé et le point de raccordement est de maximum 8 mètres;\n2. la capacité de raccordement demandée est inférieure ou égale à 10 m³(n) par heure;\n3. la pression de fourniture demandée est comprise entre 21 et 25 mbar;\n4. l'ouvrage de raccordement est mis en service dans les douze mois qui suivent sa mise en place.\nSection 1.3\nPrescriptions techniques générales"
+    },
+    {
+      "id": "e7",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-74f05af0f3e377ebee5f36d2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. Le remplacement d'un ouvrage de raccordement à la demande d'un URD ou du propriétaire du bien desservi ne peut être considéré comme un raccordement standard."
     }
   ],
   "actor": {
@@ -58,15 +98,22 @@
       "evidenceIds": ["e3"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Possible free standard connection (scope unknown): ORES III.c.5 and the binding R.T. Gaz art. 61 § 1 refer to the URD's interest in obtaining the benefit of a free standard connection ('raccordement standard gratuit'); R.T. Gaz art. 51 defines the standard connection referred to in art. 32, 3°, c of the decree as the complete laying of a connection work whose distance between the requested access point and the connection point is at most 8 metres, whose requested capacity is at most 10 m³(n)/h, whose requested supply pressure is between 21 and 25 mbar, and which is put into service within twelve months of being laid; the replacement of a connection work at the request of a URD or of the owner cannot be considered a standard connection (art. 106 § 3). Whether, for whom and to what extent a standard connection is free is governed by art. 32 of the Walloon gas decree of 19 December 2002, which is not archived, and stays unknown; the URD's liability for the connection costs applies subject to it.",
+      "evidenceIds": ["e4", "e5", "e6", "e7"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
-    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "In-force status: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it. The archived CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register; agency page, not law, which refers to events of November 2026) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version 24 April 2014, and states that the Walloon Government decree of 12 July 2007 (R.T. Gaz) entered into force on its publication in the Moniteur belge on 21 August 2007; the archived Wallex text of the R.T. Gaz (walloon-gas-distribution-technical-regulation-2007) shows 'En vigueur du 21/08/2007 au ...', with no end date. Whether a newer ORES version has been published on the ORES website, and whether the Wallex text includes every later amendment of the R.T. Gaz, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "The amounts are not in this source; the tariff basis is in section IX (see the successors of lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3).",
     "LR5 improvement 2026-12-24: created as an atomic successor of lk-94da6fb3-4d31-4292-a574-7fb0309b9213 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "LR5 improvement 2026-12-24: added the possible free standard connection (ORES III.c.5, R.T. Gaz arts. 51, 61 § 1 and 106 § 3) as an exception whose scope under the unarchived art. 32 of the gas decree stays unknown, so the URD's cost liability is no longer stated as unconditional; in-force limitation updated (final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-aecb2f40db32dc04ef1976df).",
+    "LR5 improvement 2026-12-24: split into lk-73f6ecdd-a732-496c-a873-4abb0c2ac29d (connection costs borne by the URD, with the standard-connection exception), lk-f2ef716c-ecff-4445-a681-d7bb7e996eb0 (GRD defines the connection type) and lk-a36d82fe-f058-4728-a667-cdf2c4a39c42 (connection flow agreed between GRD and URD). This record keeps its original meaning and history and is no longer the record to cite.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": null,
@@ -77,5 +124,14 @@
       "evidenceIds": ["e1", "e2", "e3"],
       "note": "Atomic successor: III.a, connection costs borne by the URD according to the requested flow."
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record presenting two separate III.a rules with other actors (the GRD defines the connection type; GRD and URD agree the connection flow) as conditions of the URD's cost liability; the blind Opus initial review claude-w25-rev-b (package lp-8dae762669005d3d9f29992a) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-73f6ecdd-a732-496c-a873-4abb0c2ac29d",
+      "lk-f2ef716c-ecff-4445-a681-d7bb7e996eb0",
+      "lk-a36d82fe-f058-4728-a667-cdf2c4a39c42"
+    ]
+  }
 }

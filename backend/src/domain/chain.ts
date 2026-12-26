@@ -12,6 +12,20 @@ export const CHAIN_ROLES = ['client', 'main-contractor', 'subcontractor'] as con
 export type ChainRole = (typeof CHAIN_ROLES)[number];
 export const DECLARATION_STATUSES = ['not-declared', 'declared', 'not-required'] as const;
 export type DeclarationStatus = (typeof DECLARATION_STATUSES)[number];
+/**
+ * The clauses the law asks for in a contract with a subcontractor (BC4, ADR 0030 amendment of
+ * 24 December 2026): it keeps its safety duties on the site, and the other party may take the
+ * measures at its cost when it does not (Welfare Act of 4 August 1996, art. 29, 2°, a and b); it
+ * registers attendance and sends it on (royal decree of 11 February 2014, art. 12), and which
+ * means of registration the site takes (art. 16).
+ */
+export const CONTRACT_CLAUSES = [
+  'safety-duties',
+  'safety-own-measures',
+  'attendance-duty',
+  'attendance-means',
+] as const;
+export type ContractClause = (typeof CONTRACT_CLAUSES)[number];
 /** Parties per project; a chain longer than this is not a construction site's. */
 export const PARTIES_PER_PROJECT = 100;
 const CENTS_MAX = 1_000_000_000_000;
@@ -40,6 +54,8 @@ export interface ChainParty {
   readonly instructionsClause: boolean;
   readonly instructionsClauseOn: LocalDate | null;
   readonly instructionsClauseReference: string | null;
+  /** The clauses an administrator ticked; one left out is not recorded. Subcontractors only. */
+  readonly contractClauses: readonly ContractClause[];
   /**
    * What the company received from a company it hired directly on a Flemish project (ADR 0031
    * amendment of 23 December 2026): the written statement, and the documents asked for, complete
@@ -162,6 +178,7 @@ export function readParty(
         instructionsClause: false,
         instructionsClauseOn: null,
         instructionsClauseReference: null,
+        contractClauses: [],
         ...NO_STATEMENT,
         ...NO_WAGE_STATEMENT,
       },
@@ -172,6 +189,8 @@ export function readParty(
   if (!wages.ok) return wages;
   const clause = readClause(body, current);
   if (!clause.ok) return clause;
+  const contractClauses = readContractClauses(body['contractClauses'], current?.contractClauses);
+  if (contractClauses === null) return bad('contractClauses', 'unknown-clause');
   const status = body['declarationStatus'] ?? current?.declarationStatus ?? 'not-declared';
   if (typeof status !== 'string' || !(DECLARATION_STATUSES as readonly string[]).includes(status))
     return bad('declarationStatus', 'unknown-status');
@@ -217,6 +236,8 @@ export function readParty(
       declarationReference: declarationStatus === 'declared' ? reference : null,
       declaredOn: declarationStatus === 'declared' ? declaredOn : null,
       declarationNote: declarationStatus === 'not-required' ? note : null,
+      // The main contractor's own contract is with the client, whom these articles do not name.
+      contractClauses: role === 'subcontractor' ? contractClauses : [],
       ...clause.fields,
       ...statement.fields,
       ...wages.fields,
@@ -295,6 +316,17 @@ function readWageStatement(
   if (reference === undefined)
     return { ok: false, field: 'wageStatementReference', reason: 'length' };
   return { ok: true, fields: { wageStatementSignedOn: day, wageStatementReference: reference } };
+}
+
+/** The ticked clauses in their fixed order, each once; null for anything else. */
+function readContractClauses(
+  raw: unknown,
+  current: readonly ContractClause[] = [],
+): readonly ContractClause[] | null {
+  if (raw === undefined) return current;
+  if (!Array.isArray(raw)) return null;
+  if (!raw.every((code) => (CONTRACT_CLAUSES as readonly unknown[]).includes(code))) return null;
+  return CONTRACT_CLAUSES.filter((code) => raw.includes(code));
 }
 
 type ClauseFields = Pick<

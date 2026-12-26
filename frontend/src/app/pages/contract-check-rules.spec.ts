@@ -3,6 +3,10 @@ import {
   BREYNE_ITEMS,
   contractNotes,
   depositLimit,
+  longestWithdrawal,
+  settlement,
+  withdrawalApplies,
+  withdrawalEnd,
   yearLater,
   type ContractChecks,
   type ContractNote,
@@ -158,5 +162,111 @@ describe('contractNotes', () => {
     expect(moved('2027-03-15')).toEqual({ date: '2027-03-30', counted: '2027-03-29' });
     expect(moved('2026-12-18')).toEqual({ date: '2027-01-04', counted: '2027-01-01' });
     expect(moved('2027-03-08')).toBeUndefined();
+  });
+
+  // BC79, ADR 0145: signed at the customer's home on Monday 1 March 2027.
+  const atHome: Partial<ContractChecks> = {
+    offPremises: 'yes',
+    newOrConverted: 'no',
+    signedOn: '2027-03-01',
+    withdrawalInfoOn: '2027-03-01',
+  };
+
+  it('offers the request to start, and shows it once the customer asked', () => {
+    expect(note('early-ask', atHome)?.dates?.['date']).toBe('2027-03-15');
+    const asked = ids({ ...atHome, earlyStartAskedOn: '2027-03-01' });
+    expect(asked).toContain('early-asked');
+    expect(asked).not.toContain('early-ask');
+    // Art. VI.71, § 4, 1°, a: the request alone is not enough.
+    const uninformed = { ...atHome, earlyStartAskedOn: '2027-03-01', withdrawalInfoOn: null };
+    expect(note('early-asked-uninformed', uninformed)?.tone).toBe('warn');
+    expect(ids(uninformed)).not.toContain('early-asked');
+  });
+
+  it('gives an urgent repair no right to withdraw, and asks while in doubt', () => {
+    expect(ids({ ...atHome, urgentRepair: 'yes' })).toContain('withdrawal-urgent');
+    expect(ids({ ...atHome, urgentRepair: 'yes' })).not.toContain('withdrawal-applies');
+    expect(ids({ ...atHome, urgentRepair: 'adviser' })).toEqual(
+      expect.arrayContaining(['withdrawal-applies', 'withdrawal-urgent-ask']),
+    );
+  });
+
+  it('counts fourteen days from information given late, and a year more without any', () => {
+    const end = (withdrawalInfoOn: string | null) =>
+      withdrawalEnd({ signedOn: '2027-03-01', withdrawalInfoOn }).date;
+    expect(end('2027-02-20')).toBe('2027-03-15');
+    expect(end('2027-03-10')).toBe('2027-03-24');
+    // Given after the year: the period has ended by itself.
+    expect(end('2028-04-20')).toBe('2028-03-15');
+    expect(longestWithdrawal('2027-03-01')).toBe('2028-03-15');
+    expect(note('info-missing', { ...atHome, withdrawalInfoOn: null })?.dates).toEqual({
+      until: '2028-03-15',
+    });
+    expect(ids(atHome)).not.toContain('info-missing');
+  });
+
+  it('says when a withdrawal came after the last day', () => {
+    expect(ids({ ...atHome, withdrawnOn: '2027-03-15' })).toContain('withdrawn');
+    expect(ids({ ...atHome, withdrawnOn: '2027-03-16' })).toContain('withdrawn-late');
+    const uninformed = { ...atHome, withdrawalInfoOn: null };
+    expect(ids({ ...uninformed, withdrawnOn: '2028-03-15' })).toContain('withdrawn');
+    expect(ids({ ...uninformed, withdrawnOn: '2028-03-16' })).toContain('withdrawn-late');
+    const done = { ...atHome, earlyStartAskedOn: '2027-03-01', donePercent: 100 };
+    expect(ids({ ...done, withdrawnOn: '2027-03-10' })).toContain('withdrawn-done');
+  });
+});
+
+describe('settlement', () => {
+  const withdrawn: ContractChecks = {
+    ...NOTHING_RECORDED,
+    offPremises: 'yes',
+    newOrConverted: 'no',
+    signedOn: '2027-03-01',
+    withdrawalInfoOn: '2027-03-01',
+    earlyStartAskedOn: '2027-03-01',
+    withdrawnOn: '2027-03-10',
+    donePercent: 25,
+  };
+
+  it("covers the ticket's example: a quarter of €8,000", () => {
+    expect(settlement(withdrawn, 800_000)).toEqual({
+      refundBy: '2027-03-24',
+      amountCents: 200_000,
+      without: null,
+      doubt: null,
+    });
+    expect(settlement({ ...withdrawn, withdrawnOn: null }, 800_000)).toBeNull();
+  });
+
+  it('names no amount without a request, the information or the share', () => {
+    const without = (patch: Partial<ContractChecks>) =>
+      settlement({ ...withdrawn, ...patch }, 800_000);
+    expect(without({ earlyStartAskedOn: null })).toEqual({
+      refundBy: '2027-03-24',
+      amountCents: null,
+      without: 'request',
+      doubt: null,
+    });
+    expect(without({ earlyStartAskedOn: '2027-03-11' })?.without).toBe('request');
+    expect(without({ withdrawalInfoOn: null })?.without).toBe('information');
+    expect(without({ donePercent: null })?.without).toBe('share');
+    expect(without({ donePercent: 0 })?.amountCents).toBe(0);
+  });
+
+  it('asks the adviser first when the withdrawal is late or everything was done', () => {
+    const doubt = (patch: Partial<ContractChecks>) =>
+      settlement({ ...withdrawn, ...patch }, 800_000)?.doubt;
+    expect(doubt({ withdrawnOn: '2027-03-15' })).toBeNull();
+    expect(doubt({ withdrawnOn: '2027-03-16' })).toBe('late');
+    expect(doubt({ donePercent: 100 })).toBe('done');
+    // Without the customer's request the right does not end with the work.
+    expect(doubt({ donePercent: 100, earlyStartAskedOn: null })).toBeNull();
+  });
+
+  it('belongs to work at a home only', () => {
+    expect(withdrawalApplies(withdrawn)).toBe(true);
+    expect(withdrawalApplies({ ...withdrawn, urgentRepair: 'yes' })).toBe(false);
+    expect(withdrawalApplies({ ...withdrawn, newOrConverted: 'yes' })).toBe(false);
+    expect(withdrawalApplies({ ...withdrawn, offPremises: 'no' })).toBe(false);
   });
 });

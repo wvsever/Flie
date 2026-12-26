@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
   "kind": "definition",
-  "title": "Factors creating a PDOK (construction fund) social debt for invoice withholding",
+  "title": "Factors creating a PDOK (construction fund) social debt for invoice withholding (debts under a strictly respected payment plan are not counted)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -85,6 +85,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "<W 2018-12-21/49, art. 45, 072; Inwerkingtreding : 01-04-2019>"
+    },
+    {
+      "id": "e9",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-62f5b1b07e136da829f175aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden de schulden waarvoor de schuldenaar bij de Rijksdienst voor Sociale Zekerheid of bij een Fonds voor bestaanszekerheid"
+    },
+    {
+      "id": "e10",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-62f5b1b07e136da829f175aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een afbetalingsplan heeft verkregen zonder gerechtelijke procedure [2 noch dwangbevel,]2 of bij gerechtelijke beslissing die in kracht van gewijsde is getreden, en het bewijs levert dat de opgelegde termijnen strikt worden nageleefd, niet in aanmerking genomen om te bepalen of er al dan niet schulden bestaan."
+    },
+    {
+      "id": "e11",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-62f5b1b07e136da829f175aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<W 2016-12-01/22, art. 2, 065; Inwerkingtreding : 01-01-2017>"
     }
   ],
   "actor": {
@@ -92,11 +122,16 @@
     "evidenceIds": ["e1", "e3", "e5"]
   },
   "action": {
-    "text": "Is treated as having a social debt towards the Fund (PDOK) if not all gross pay data of its manual workers ('arbeiders'; guidance: 'werknemers') up to the penultimate elapsed quarter are available to PDOK, or if it owes more than EUR 70.00 in contributions for the loyalty and weather-delay stamps (law: art. 30bis § 3, seventh paragraph, and § 3/1, second paragraph; guidance agrees). RSZ guidance lists as a third item a foreign undertaking not identified as an active employer in Belgium but with a foreign identification number and within PC 124 for the stamp contributions; no archived law text states this item.",
+    "text": "Is treated as having a social debt towards the Fund (PDOK) if not all gross pay data of its manual workers ('arbeiders'; guidance: 'werknemers') up to the penultimate elapsed quarter are available to PDOK, or if it owes more than EUR 70.00 in contributions for the loyalty and weather-delay stamps, subject to the payment-plan exception below (law: art. 30bis § 3, seventh paragraph, and § 3/1, second paragraph; guidance agrees). RSZ guidance lists as a third item a foreign undertaking not identified as an active employer in Belgium but with a foreign identification number and within PC 124 for the stamp contributions; no archived law text states this item.",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Payment-plan exclusion (art. 12, § 3, second paragraph, of the Act of 27 June 1969, in force in its current wording since 1 January 2017): for the RSZ databases of art. 12, § 2, which tell a principal or contractor whether it must withhold on its co-contractor's invoices, debts for which the debtor obtained a payment plan from RSZ or a subsistence-security fund without court procedure or enforcement order, or by a court decision that has become final, are not taken into account to decide whether debts exist, provided the debtor proves that the instalments are strictly respected. It concerns sums owed; it does not say that it also covers missing gross pay data. See lk-9631fe56-5fad-4ded-a28e-4db3142ba139.",
+      "evidenceIds": ["e9", "e10", "e11"]
+    }
+  ],
   "timing": [
     {
       "text": "Gross pay data up to and including the penultimate elapsed quarter.",
@@ -105,14 +140,15 @@
   ],
   "quantities": [
     {
-      "text": "More than EUR 70.00 owed in loyalty and weather-delay stamp contributions.",
-      "evidenceIds": ["e2", "e7"]
+      "text": "More than EUR 70.00 owed in loyalty and weather-delay stamp contributions, not counting debts under a payment plan that meets the exception.",
+      "evidenceIds": ["e2", "e7", "e9", "e10"]
     }
   ],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
-    "LR5 improvement 2026-12-11: the earlier note to verify the EUR 70.00 figure and the PDOK conditions against art. 30bis § 3/1 is answered and removed: the archived law (art. 30bis § 3, seventh paragraph, and § 3/1, second paragraph, of the Act of 27 June 1969, current version) confirms both factors for a PC 124 employer and speaks of 'arbeiders', not 'werknemers'. The foreign-undertaking item is now a separate, guidance-only item."
+    "LR5 improvement 2026-12-11: the earlier note to verify the EUR 70.00 figure and the PDOK conditions against art. 30bis § 3/1 is answered and removed: the archived law (art. 30bis § 3, seventh paragraph, and § 3/1, second paragraph, of the Act of 27 June 1969, current version) confirms both factors for a PC 124 employer and speaks of 'arbeiders', not 'werknemers'. The foreign-undertaking item is now a separate, guidance-only item.",
+    "Art. 12, § 3, states the payment-plan exclusion 'for the application of paragraph 2' (the RSZ databases); art. 30bis, § 3/1, does not repeat it. Whether it also governs a joint-liability assessment made outside the databases is not stated in the archived texts and stays unknown."
   ],
   "secondOpinions": [
     {

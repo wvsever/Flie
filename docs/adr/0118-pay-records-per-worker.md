@@ -28,3 +28,11 @@ Not built: comparing these hours with approved time, meal vouchers, work clothes
 - **One switch for all three.** A company that pays no tool allowance would still collect who owns which tools.
 - **Working out the supplement.** It needs the wage, which Flie does not hold.
 - **Deriving special work from work orders.** The order says what was planned, not how long each worker did it.
+
+## Amendment, 25 December 2026: beside the approved time
+
+Accepted by the agent, for the comparison left open above. No migration, no new record.
+
+- The page notes a day on which one line is longer than the approved time that started that day, and a day without any approved time. Two supplements can hold for the same time, so each line is compared by itself and never the sum.
+- The server adds up the sessions of approved weeks as for the team-work list ([ADR 0125](0125-team-work-list.md)), only for the workers and days that have a line, and only for administrators. The time of a night shift belongs to the day it started, so work after midnight can give the second note.
+- It is advice: nothing is refused, and the monthly file is unchanged.

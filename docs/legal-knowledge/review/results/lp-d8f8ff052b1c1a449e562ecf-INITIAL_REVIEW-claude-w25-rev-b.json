@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d8f8ff052b1c1a449e562ecf",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+  "startedAt": "2026-12-25T02:40:16Z",
+  "completedAt": "2026-12-25T02:43:59Z",
+  "assigned": [
+    "lk-4b27059c-09d1-4130-a6b4-ee6a28a95d4b",
+    "lk-4dbdf39d-610e-42d9-a990-40773b4b8149",
+    "lk-4f124c78-b860-4ecd-acbf-83f41ca922fc",
+    "lk-5793109a-b0c7-41a3-9193-12d5e1d32e71",
+    "lk-5a8da869-cb48-4f10-9a08-0f951241bb4b",
+    "lk-617f13db-769e-4eae-bae7-f9e5df1ca510",
+    "lk-6636e60a-bca3-4f81-85aa-b3cb84769c65",
+    "lk-66b58ede-028d-4f73-80d3-f6ea49670b96",
+    "lk-6a0c85df-def4-4206-b8c0-6002e2a80b8b",
+    "lk-7016b71a-2f4a-42a2-af92-000000000006"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4b27059c-09d1-4130-a6b4-ee6a28a95d4b",
+      "inputSha256": "4321d483d235a5a9b2f173bd5458ac64efda96f16ab9453830d8c11610a6a15b",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "PASS",
+      "findings": [],
+      "notes": "Row 1.3. = B confirmed in Annex I version 1356683 (global row 4); legend B, art. 21 (version 1494946) scope and the five exclusions verified verbatim; footnotes (1) and (4) quoted from the 2016 fragment 1540429 are identical to the consolidated 1356683 text. Arts. 61, 62 (incl. version from 6 December 2026) do not change the ten-year schedule. No duplicate found.",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "4321d483d235a5a9b2f173bd5458ac64efda96f16ab9453830d8c11610a6a15b",
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-4dbdf39d-610e-42d9-a990-40773b4b8149",
+      "inputSha256": "1c0a4141e6d8583b877f22b4fbc8d7040f5941a7dab1e233f5105ab84ebb5d8b",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-0bb9f624e3c974ca2b55b4a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states the Annex I category without VLAREBO art. 21 (version 1494946, from 12 February 2024), whose second paragraph provides that installations closed before 11 February 1946, temporary installations and activities of DABM art. 5.1.1, 11° (at most one year when linked to a construction site), mobile or movable installations of art. 5.1.1, 10°, functional paving with distinguishable waste on existing soil, and installations within soil-remediation works covered by a conformity certificate are not risk installations; the record has no exceptions and its conditions mention only 'historical rubric exceptions', so a user could apply the category to an excluded installation.",
+          "proposedCorrection": "Add an exceptions entry with the five art. 21, second paragraph, exclusions quoted from p-b564b7b32e629bfb1133cd69 (and the DABM art. 5.1.1, 10°/11° definitions, noting that the Flemish Government designations were not read), and state in conditions that art. 21, first paragraph, 1° limits Annex I to installations whose operation began before 1 June 2015 while 2° routes later installations to column 8 of the DABM classification list; set applicationFrom with the art. 21 version accordingly."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "explanation": "The timing restates the Annex I legend only; the actual first and periodic due dates follow from VLAREBO arts. 61 (B) and 62 (A), versions 1310285/1310286 (art. 62 also in the version from 6 December 2026, same schedule), which the record neither cites nor caveats.",
+          "proposedCorrection": "Add a limitation that the category does not by itself fix the due date and point to arts. 61-62 and the art. 64 transfer exemptions."
+        }
+      ],
+      "notes": "Row 42.2.1 (Scheepswerven) = A confirmed in consolidated Annex I version 1356683 (from 1 April 2019; parsed global row 755); legend A confirmed; no annex I amendment found in the archive (future versions and the 2026-10-16 technical amending decree chapter 5 do not touch Annex I or art. 21). No duplicate ACTIVE record for this rubric found in propositions/.",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "1c0a4141e6d8583b877f22b4fbc8d7040f5941a7dab1e233f5105ab84ebb5d8b",
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-4f124c78-b860-4ecd-acbf-83f41ca922fc",
+      "inputSha256": "26a31536483062e517d87c203e5df2f5cdadeb03363a18c35ddcd364f0752b52",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-0bb9f624e3c974ca2b55b4a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states the Annex I category without VLAREBO art. 21 (version 1494946, from 12 February 2024), whose second paragraph provides that installations closed before 11 February 1946, temporary installations and activities of DABM art. 5.1.1, 11° (at most one year when linked to a construction site), mobile or movable installations of art. 5.1.1, 10°, functional paving with distinguishable waste on existing soil, and installations within soil-remediation works covered by a conformity certificate are not risk installations; the record has no exceptions and its conditions mention only 'historical rubric exceptions', so a user could apply the category to an excluded installation.",
+          "proposedCorrection": "Add an exceptions entry with the five art. 21, second paragraph, exclusions quoted from p-b564b7b32e629bfb1133cd69 (and the DABM art. 5.1.1, 10°/11° definitions, noting that the Flemish Government designations were not read), and state in conditions that art. 21, first paragraph, 1° limits Annex I to installations whose operation began before 1 June 2015 while 2° routes later installations to column 8 of the DABM classification list; set applicationFrom with the art. 21 version accordingly."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "explanation": "The timing restates the Annex I legend only; the actual first and periodic due dates follow from VLAREBO arts. 61 (B) and 62 (A), versions 1310285/1310286 (art. 62 also in the version from 6 December 2026, same schedule), which the record neither cites nor caveats.",
+          "proposedCorrection": "Add a limitation that the category does not by itself fix the due date and point to arts. 61-62 and the art. 64 transfer exemptions."
+        }
+      ],
+      "notes": "Row 41.10. (textile pretreatment/dyeing >10 t/day) = B confirmed in consolidated Annex I version 1356683 (from 1 April 2019; parsed global row 750); legend B confirmed; no annex I amendment found in the archive (future versions and the 2026-10-16 technical amending decree chapter 5 do not touch Annex I or art. 21). No duplicate ACTIVE record for this rubric found in propositions/.",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "26a31536483062e517d87c203e5df2f5cdadeb03363a18c35ddcd364f0752b52",
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-5793109a-b0c7-41a3-9193-12d5e1d32e71",
+      "inputSha256": "f94889cd02da54a94adbf136898247a453969a38b11ba546535f7002ffe34d70",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-22816d4edede6200c82a2a4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states the Annex I category without VLAREBO art. 21 (version 1494946, from 12 February 2024), whose second paragraph provides that installations closed before 11 February 1946, temporary installations and activities of DABM art. 5.1.1, 11° (at most one year when linked to a construction site), mobile or movable installations of art. 5.1.1, 10°, functional paving with distinguishable waste on existing soil, and installations within soil-remediation works covered by a conformity certificate are not risk installations; the record has no exceptions and its conditions mention only 'historical rubric exceptions', so a user could apply the category to an excluded installation.",
+          "proposedCorrection": "Add an exceptions entry with the five art. 21, second paragraph, exclusions quoted from p-b564b7b32e629bfb1133cd69 (and the DABM art. 5.1.1, 10°/11° definitions, noting that the Flemish Government designations were not read), and state in conditions that art. 21, first paragraph, 1° limits Annex I to installations whose operation began before 1 June 2015 while 2° routes later installations to column 8 of the DABM classification list; set applicationFrom with the art. 21 version accordingly."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "explanation": "Unlike its sibling records, the limitations omit Annex I footnote (1) (rubric numbers indicative) and footnote (2) (the cited BVR of 27 March 1985 is read as in force on 31 May 2015), and the Articles 61-62 due-date caveat.",
+          "proposedCorrection": "Add the footnote (1)/(2) limitations and the arts. 61-62 caveat used in lk-4b27059c-09d1-4130-a6b4-ee6a28a95d4b."
+        }
+      ],
+      "notes": "Row 52.1.2. (protection zones type III) = A confirmed in consolidated Annex I version 1356683 (from 1 April 2019; parsed global row 828); legend A confirmed; no annex I amendment found in the archive (future versions and the 2026-10-16 technical amending decree chapter 5 do not touch Annex I or art. 21). No duplicate ACTIVE record for this rubric found in propositions/.",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "f94889cd02da54a94adbf136898247a453969a38b11ba546535f7002ffe34d70",
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-5a8da869-cb48-4f10-9a08-0f951241bb4b",
+      "inputSha256": "b03a7f43dcda4543305a2773cd05ad765fecf4ad694e59a58742959927691250",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states the Annex I category without VLAREBO art. 21 (version 1494946, from 12 February 2024), whose second paragraph provides that installations closed before 11 February 1946, temporary installations and activities of DABM art. 5.1.1, 11° (at most one year when linked to a construction site), mobile or movable installations of art. 5.1.1, 10°, functional paving with distinguishable waste on existing soil, and installations within soil-remediation works covered by a conformity certificate are not risk installations; the record has no exceptions and its conditions mention only 'historical rubric exceptions', so a user could apply the category to an excluded installation.",
+          "proposedCorrection": "Add an exceptions entry with the five art. 21, second paragraph, exclusions quoted from p-b564b7b32e629bfb1133cd69 (and the DABM art. 5.1.1, 10°/11° definitions, noting that the Flemish Government designations were not read), and state in conditions that art. 21, first paragraph, 1° limits Annex I to installations whose operation began before 1 June 2015 while 2° routes later installations to column 8 of the DABM classification list; set applicationFrom with the art. 21 version accordingly."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "explanation": "The timing restates the Annex I legend only; the actual first and periodic due dates follow from VLAREBO arts. 61 (B) and 62 (A), versions 1310285/1310286 (art. 62 also in the version from 6 December 2026, same schedule), which the record neither cites nor caveats.",
+          "proposedCorrection": "Add a limitation that the category does not by itself fix the due date and point to arts. 61-62 and the art. 64 transfer exemptions."
+        }
+      ],
+      "notes": "Row 42.5. (Spoorwegmaterieelfabrieken) = A confirmed in consolidated Annex I version 1356683 (from 1 April 2019; parsed global row 763); legend A confirmed; no annex I amendment found in the archive (future versions and the 2026-10-16 technical amending decree chapter 5 do not touch Annex I or art. 21). No duplicate ACTIVE record for this rubric found in propositions/.",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "b03a7f43dcda4543305a2773cd05ad765fecf4ad694e59a58742959927691250",
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-617f13db-769e-4eae-bae7-f9e5df1ca510",
+      "inputSha256": "a374b7fc6e587c1acd7efbae659d9862c9d2b38ad18a0145ce769e900e486f1c",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-b0d81a38f446dbdf23d2c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states the Annex I category without VLAREBO art. 21 (version 1494946, from 12 February 2024), whose second paragraph provides that installations closed before 11 February 1946, temporary installations and activities of DABM art. 5.1.1, 11° (at most one year when linked to a construction site), mobile or movable installations of art. 5.1.1, 10°, functional paving with distinguishable waste on existing soil, and installations within soil-remediation works covered by a conformity certificate are not risk installations; the record has no exceptions and its conditions mention only 'historical rubric exceptions', so a user could apply the category to an excluded installation.",
+          "proposedCorrection": "Add an exceptions entry with the five art. 21, second paragraph, exclusions quoted from p-b564b7b32e629bfb1133cd69 (and the DABM art. 5.1.1, 10°/11° definitions, noting that the Flemish Government designations were not read), and state in conditions that art. 21, first paragraph, 1° limits Annex I to installations whose operation began before 1 June 2015 while 2° routes later installations to column 8 of the DABM classification list; set applicationFrom with the art. 21 version accordingly."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "explanation": "The timing restates the Annex I legend only; the actual first and periodic due dates follow from VLAREBO arts. 61 (B) and 62 (A), versions 1310285/1310286 (art. 62 also in the version from 6 December 2026, same schedule), which the record neither cites nor caveats.",
+          "proposedCorrection": "Add a limitation that the category does not by itself fix the due date and point to arts. 61-62 and the art. 64 transfer exemptions."
+        }
+      ],
+      "notes": "Row 13.1. (pharmaceutical substances) = A confirmed in consolidated Annex I version 1356683 (from 1 April 2019; parsed global row 321); legend A confirmed; no annex I amendment found in the archive (future versions and the 2026-10-16 technical amending decree chapter 5 do not touch Annex I or art. 21). No duplicate ACTIVE record for this rubric found in propositions/.",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "a374b7fc6e587c1acd7efbae659d9862c9d2b38ad18a0145ce769e900e486f1c",
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-6636e60a-bca3-4f81-85aa-b3cb84769c65",
+      "inputSha256": "9ef317aeeed2122dae67b332ffae9fb882a9b06d1e967e849a22414cfe752405",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-0bb9f624e3c974ca2b55b4a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states the Annex I category without VLAREBO art. 21 (version 1494946, from 12 February 2024), whose second paragraph provides that installations closed before 11 February 1946, temporary installations and activities of DABM art. 5.1.1, 11° (at most one year when linked to a construction site), mobile or movable installations of art. 5.1.1, 10°, functional paving with distinguishable waste on existing soil, and installations within soil-remediation works covered by a conformity certificate are not risk installations; the record has no exceptions and its conditions mention only 'historical rubric exceptions', so a user could apply the category to an excluded installation.",
+          "proposedCorrection": "Add an exceptions entry with the five art. 21, second paragraph, exclusions quoted from p-b564b7b32e629bfb1133cd69 (and the DABM art. 5.1.1, 10°/11° definitions, noting that the Flemish Government designations were not read), and state in conditions that art. 21, first paragraph, 1° limits Annex I to installations whose operation began before 1 June 2015 while 2° routes later installations to column 8 of the DABM classification list; set applicationFrom with the art. 21 version accordingly."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "explanation": "The timing restates the Annex I legend only; the actual first and periodic due dates follow from VLAREBO arts. 61 (B) and 62 (A), versions 1310285/1310286 (art. 62 also in the version from 6 December 2026, same schedule), which the record neither cites nor caveats.",
+          "proposedCorrection": "Add a limitation that the category does not by itself fix the due date and point to arts. 61-62 and the art. 64 transfer exemptions."
+        }
+      ],
+      "notes": "Row 41.11. (celstof >=100 t/day) = B confirmed in consolidated Annex I version 1356683 (from 1 April 2019; parsed global row 751); legend B confirmed; no annex I amendment found in the archive (future versions and the 2026-10-16 technical amending decree chapter 5 do not touch Annex I or art. 21). No duplicate ACTIVE record for this rubric found in propositions/.",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "9ef317aeeed2122dae67b332ffae9fb882a9b06d1e967e849a22414cfe752405",
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-66b58ede-028d-4f73-80d3-f6ea49670b96",
+      "inputSha256": "0d98973ff3484177b6c9702867ec070dd941e16c5483ceffd3a34aabfd9cb73c",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-2f3124f1879c60ae1267fec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states the Annex I category without VLAREBO art. 21 (version 1494946, from 12 February 2024), whose second paragraph provides that installations closed before 11 February 1946, temporary installations and activities of DABM art. 5.1.1, 11° (at most one year when linked to a construction site), mobile or movable installations of art. 5.1.1, 10°, functional paving with distinguishable waste on existing soil, and installations within soil-remediation works covered by a conformity certificate are not risk installations; the record has no exceptions and its conditions mention only 'historical rubric exceptions', so a user could apply the category to an excluded installation.",
+          "proposedCorrection": "Add an exceptions entry with the five art. 21, second paragraph, exclusions quoted from p-b564b7b32e629bfb1133cd69 (and the DABM art. 5.1.1, 10°/11° definitions, noting that the Flemish Government designations were not read), and state in conditions that art. 21, first paragraph, 1° limits Annex I to installations whose operation began before 1 June 2015 while 2° routes later installations to column 8 of the DABM classification list; set applicationFrom with the art. 21 version accordingly."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "explanation": "The timing restates the Annex I legend only; the actual first and periodic due dates follow from VLAREBO arts. 61 (B) and 62 (A), versions 1310285/1310286 (art. 62 also in the version from 6 December 2026, same schedule), which the record neither cites nor caveats.",
+          "proposedCorrection": "Add a limitation that the category does not by itself fix the due date and point to arts. 61-62 and the art. 64 transfer exemptions."
+        }
+      ],
+      "notes": "Row 36.2. (Bandenfabrieken) = A confirmed in consolidated Annex I version 1356683 (from 1 April 2019; parsed global row 709); legend A confirmed; no annex I amendment found in the archive (future versions and the 2026-10-16 technical amending decree chapter 5 do not touch Annex I or art. 21). No duplicate ACTIVE record for this rubric found in propositions/.",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "0d98973ff3484177b6c9702867ec070dd941e16c5483ceffd3a34aabfd9cb73c",
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-6a0c85df-def4-4206-b8c0-6002e2a80b8b",
+      "inputSha256": "4246abff7f17b10e5f5862f34bf82d34f63f908646b4f30c5e90b06a1411cf4a",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-bebc3d888a9c61ad817d7a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bebb0078352e4f28b8f4d039",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states the Annex I category without VLAREBO art. 21 (version 1494946, from 12 February 2024), whose second paragraph provides that installations closed before 11 February 1946, temporary installations and activities of DABM art. 5.1.1, 11° (at most one year when linked to a construction site), mobile or movable installations of art. 5.1.1, 10°, functional paving with distinguishable waste on existing soil, and installations within soil-remediation works covered by a conformity certificate are not risk installations; the record has no exceptions and its conditions mention only 'historical rubric exceptions', so a user could apply the category to an excluded installation.",
+          "proposedCorrection": "Add an exceptions entry with the five art. 21, second paragraph, exclusions quoted from p-b564b7b32e629bfb1133cd69 (and the DABM art. 5.1.1, 10°/11° definitions, noting that the Flemish Government designations were not read), and state in conditions that art. 21, first paragraph, 1° limits Annex I to installations whose operation began before 1 June 2015 while 2° routes later installations to column 8 of the DABM classification list; set applicationFrom with the art. 21 version accordingly."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "explanation": "The timing restates the Annex I legend only; the actual first and periodic due dates follow from VLAREBO arts. 61 (B) and 62 (A), versions 1310285/1310286 (art. 62 also in the version from 6 December 2026, same schedule), which the record neither cites nor caveats.",
+          "proposedCorrection": "Add a limitation that the category does not by itself fix the due date and point to arts. 61-62 and the art. 64 transfer exemptions."
+        }
+      ],
+      "notes": "Row 5.1. (pesticides other than 5.4) = B confirmed in consolidated Annex I version 1356683 (from 1 April 2019; parsed global row 206); legend B confirmed; no annex I amendment found in the archive (future versions and the 2026-10-16 technical amending decree chapter 5 do not touch Annex I or art. 21). No duplicate ACTIVE record for this rubric found in propositions/.",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "4246abff7f17b10e5f5862f34bf82d34f63f908646b4f30c5e90b06a1411cf4a",
+        "applicability": "NOT_CHECKED"
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000006",
+      "inputSha256": "cf3d9751264de1b4463b35f8f380581b476c4462239ebb47747f654e9e4e0a34",
+      "digestVersion": "2",
+      "passages": [
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) make its rubric explanations, remarks and exceptions apply): not archived, not read; rubric-level exceptions remain UNKNOWN."
+      ],
+      "dependencyDigests": {},
+      "disposition": "PASS",
+      "findings": [],
+      "notes": "Row 61.2, 2° (> 10,000 m3) = O confirmed both in fragment 1540448 and in consolidated Annex I version 1356683 (global row 908); legend O, art. 21 (1494946) and DABM art. 5.1.1, 10°/11° (archived DABM text) verified verbatim; footnotes (1) and (4) verified. Other 61.2 records (lk-9ffdf5b3..., lk-c21bf795...) concern VLAREM II / the permit decree, not Annex I: no duplicate. The Soil Decree art. 31 limitation was not separately verified in this review (it is a cross-reference only).",
+      "attestation": {
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "propositionSha256": "cf3d9751264de1b4463b35f8f380581b476c4462239ebb47747f654e9e4e0a34",
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating or transferring an intermediate storage site for excavated soil above 10,000 m3 in Flanders is directly concerned; the record keeps the art. 21 exclusions, including temporary construction-site installations, and leaves designations UNKNOWN."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.0
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f3327f320a1aea3f332d8958",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aae41979032e7bbaab5a462742204d98f0868ecc",
+  "startedAt": "2026-12-24T14:23:34Z",
+  "completedAt": "2026-12-24T14:33:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    }
+  ],
+  "assigned": [
+    "lk-0b160003-b110-4e16-8016-000000004f51",
+    "lk-24e72833-1ef7-458a-961e-2fd2b04a6753",
+    "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+    "lk-77a36117-0d2f-419c-a52a-656cd544325f"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a worktree at main aae41979032e with the 4 corrections; no diagnostic on the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9497 records, 3670 edges, 0 errors, 0 dependency cycles, 35 warnings"
+    },
+    {
+      "command": "Factory validate.proposition fr-21b9fe41-1a59-4984-a978-98679a8f193c and validate.history fr-df51cdf3-2ae0-4c13-b132-42f4acd6cdca",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main aae41979032e; expectedDigests matched; only INFO DIFFERS_FROM_MAIN and the IMPROVEMENT_CHAIN_REQUIRED warning this result answers"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004f51",
+      "inputSha256": "c2f90c8201420322dc279bc42b02708a51c9ef89edbbbeecf787381a8308a74b",
+      "outputSha256": "adbd66e8df6f905221280e9f60a27e8af480aaf3cf25bf7b47ddbbed82a7de85",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "[final review claude-20261224-lr7-dates-66 f1] Codex reports that an action for annulment of the amending decree of 27 February 2026, which changed art. 9, § 4 (quoted as e5), is pending before the Constitutional Court (case 8750). The exception in § 5 itself was not changed by it. OPEN_ENDED stays fair while no judgment exists.",
+          "proposedCorrection": "Mention the pending case 8750 in the note.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e5"],
+          "id": "f1",
+          "resolution": "BOUNDED",
+          "resolutionNote": "No petition, judgment or court record of Constitutional Court case 8750 and no amending decree of 27 February 2026 is archived (the archived Soil Decree JSON contains no reference to the case), so the reported action could not be verified. A limitation now records the reported case as unverified and the decree as reported; the exception in art. 9, § 5 is quoted from the archived version 1540453 without an end date and applicationUntil stays OPEN_ENDED.",
+          "resolutionEvidence": ["p-c131c6ea2ae4af0d11c30f14"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus initial review claude-w25-rev-a f1] Art. 76, § 2, second paragraph (Codex 1248621) separately provides that art. 9, §§ 2 and 4 do not apply once the competent authority has established a damage incident under its first paragraph. The record does not mention this parallel provision, which ties the disapplication to the authority's finding.",
+          "proposedCorrection": "Add a limitation noting that art. 76, § 2, second paragraph repeats the disapplication of art. 9, §§ 2 and 4 for a damage incident that the competent authority has established (quote it if desired).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 76, § 2, second paragraph (version 1248621) reads 'Als een schadegeval overeenkomstig het eerste lid wordt vastgesteld, zijn de bepalingen van artikel 9, § 2 en § 4, niet van toepassing.' A limitation now quotes it and notes that it ties the disapplication to the authority's establishment of the damage incident.",
+          "resolutionEvidence": ["p-e0a77223d209270043cc2432"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6948cb17a7411ef3dba1ca7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a77223d209270043cc2432",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3": "bf2a6c9c36465e5dfaf8ccac0ba3c57160ed103b830fc3cbe2d5569301c8980a",
+        "lk-da6c82f9-9a21-4419-bb85-14a427d6982b": "fcd8699512d53795925519bed65fb42c691f9e703a22dcbfcd6f26203aa6603c",
+        "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8": "3593c9e1b6dc130962d62634b995d51d449b6a9c17b061771fa3d53fa4f321f8",
+        "lk-95361508-c4d5-4fef-b39f-4655f36c9f81": "9d99d95e5faee9b4cc4d344c9c81c78b38d816edc6d26a1748fd61f11fbb9e71"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts, earlier Codex versions of the quoted articles and the amending acts behind the archived Codex versions (including those named in the reviews) are not archived and were not read; the archived Codex Vlaanderen consolidation of the Soil Decree (flemish-soil-decree-2006) was used, including its Inhoudstafel."
+      ],
+      "notes": "LR5 improvement 2026-12-24: limitations on art. 76, § 2, second paragraph and on the reported, unverified Constitutional Court case 8750."
+    },
+    {
+      "propositionId": "lk-24e72833-1ef7-458a-961e-2fd2b04a6753",
+      "inputSha256": "f3ee31569a9a9bcff10e98aaab4c73b5bd00ed7bfb4cbf2a3b50906e6978a2a2",
+      "outputSha256": "1f7eeb8a3eab27f2fa0c018c3b8fdfaaf2f3a41f9f1d43e12a21bcaf52d8c0f9",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus initial review claude-w25-rev-b f1] The limitation points to lk-34b8c8e3-ec54-4fe6-817d-03bbfb3a4360 for art. 16, §§ 1 and 2, but that record is now SPLIT into lk-33fd2903-a44e-4262-b76d-eb5a764e732c (§ 1) and lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432 (§ 2).",
+          "proposedCorrection": "Refer to the successor records lk-33fd2903-a44e-4262-b76d-eb5a764e732c and lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432 instead of the split record.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-34b8c8e3-ec54-4fe6-817d-03bbfb3a4360 has lifecycle SPLIT with successors lk-33fd2903-a44e-4262-b76d-eb5a764e732c (art. 16, § 1) and lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432 (art. 16, § 2); the limitation now names the successors.",
+          "resolutionEvidence": ["p-935bc585d513ad41f4d0e95d"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[final review claude-20261224-lr7-dates-67 f1] The recorded start 2017-02-23 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 25 April 2014 (in force here 23 February 2017) replaced only art. 16, § 2; the quoted §§ 1 and 3 are older, and art. 12 dates from 1 January 2015. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+          "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "id": "f2",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Bounded, not dismissed. The amending act the reviewer names is not archived, so it could not be checked which paragraphs it changed, and earlier versions of art. 16 are not in the archive. The start date 2017-02-23 was kept as the latest archived version start among the quoted passages, and the applicationFrom note now says which article sets it, from when the article stating the rule is quoted, and that applicability before the date was not verified (not a negative). Art. 16 itself states the cap, so the date is that of the rule's own article.",
+          "resolutionEvidence": ["p-935bc585d513ad41f4d0e95d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-935bc585d513ad41f4d0e95d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-538201fd0ff013232e300e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "9d2fef044f62b1e9cb9212a7fdcde6b285556803ab9bca8497d1828734cf7e0f",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "8242241f3b571e153259109d8be068b3f922579a9d8c18db29c9739a33f57a69",
+        "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04": "b8bf100586116d268b28b94a9bb7d90d342f98fe48f482af87b6221fc3bf956f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts, earlier Codex versions of the quoted articles and the amending acts behind the archived Codex versions (including those named in the reviews) are not archived and were not read; the archived Codex Vlaanderen consolidation of the Soil Decree (flemish-soil-decree-2006) was used, including its Inhoudstafel."
+      ],
+      "notes": "LR5 improvement 2026-12-24: limitation points to the successors of the split record; start-date note clarified."
+    },
+    {
+      "propositionId": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+      "inputSha256": "923cea5fc84181b9ded402c27a76cfa2332a1357aa0496df780d500d7af1f94a",
+      "outputSha256": "3593c9e1b6dc130962d62634b995d51d449b6a9c17b061771fa3d53fa4f321f8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus initial review claude-w25-rev-b f1] Art. 82quater (Codex 1368943, from 7 April 2019, passage p-db7e0e4a2354de8ca182a79a), read with art. 82ter (p-4178dc85b1f1addb25eeefc2), provides that heating-oil-tank contamination for which the Fund declared an application admissible and complete is handled under arts. 82quinquies-82decies and that, when that procedure is followed, art. 9, §§ 2 to 4 do not apply. Because this duty arises only 'in de gevallen, vermeld in artikel 9', the art. 11 duty does not arise in that case. The record lists art. 9, § 5 as an exception and says exceptions were checked in arts. 9, 12, 13-18, 27, 105, 110 and 132, but omits this derogation in the same decree (held separately in lk-2cae53a1-2916-4255-b7c3-27f0249fe348, with no link to this record). A reader would wrongly apply the art. 11 duty to a Fund-handled heating-oil-tank case, e.g. at a company office or yard building.",
+          "proposedCorrection": "Add an exception: where soil contamination from a heating-oil tank is admitted by the Fund (art. 82ter) and handled under arts. 82quinquies-82decies, art. 9, §§ 2 to 4 do not apply (art. 82quater), so this art. 11 duty does not arise; quote art. 82quater and add the relationship lk-2cae53a1-2916-4255-b7c3-27f0249fe348 EXCEPTION_TO this record (or cite it), and add arts. 82bis-82quater to the list of exceptions checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Art. 82quater (version 1368943, from 7 April 2019) reads: 'Als die procedure wordt gevolgd, zijn artikel 9, § 2 tot en met § 4, en artikel 19 niet van toepassing', for the contamination of art. 82ter (Fund declared the application admissible and complete). Art. 11 places the duty 'in de gevallen, vermeld in artikel 9'. An exception quoting arts. 82quater and 82ter was added, with a cross-reference to lk-2cae53a1-2916-4255-b7c3-27f0249fe348, and arts. 82bis-82quater were added to the exceptions checked. The proposed EXCEPTION_TO edge would have to be added on lk-2cae53a1-2916-4255-b7c3-27f0249fe348, which is not assigned to this package, so it was not added; the record is cited in the exception text instead. The exception also names the archived Codex table-of-contents heading of the section, Afdeling VIbis 'Bodemverontreiniging door gasolietanks, aangemeld bij het Fonds'.",
+          "resolutionEvidence": [
+            "p-db7e0e4a2354de8ca182a79a",
+            "p-4178dc85b1f1addb25eeefc2",
+            "p-0d1572ded0d328df61e44ef8"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus initial review claude-w25-rev-b f2] Limitation states 'Chapter headings are not in the archived Codex JSON', but the archived JSON's Inhoudstafel holds them: TITEL III, HOOFDSTUK III, 'Afdeling I Nieuwe bodemverontreiniging' covers arts. 9-18 (and 'Afdeling II Historische bodemverontreiniging' arts. 19-25). The inference drawn is right; the statement about the archive is not.",
+          "proposedCorrection": "Replace the sentence with: the archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging'.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived Codex JSON (flemish-soil-decree-2006, Inhoudstafel) lists TITEL III, HOOFDSTUK III with 'Afdeling I Nieuwe bodemverontreiniging' over arts. 9-18, 'Afdeling II Historische bodemverontreiniging' over arts. 19-25 and 'Afdeling III Gemengde bodemverontreiniging' over arts. 26-27. The limitation now says so and no longer claims the headings are missing; it also corrects the earlier range 'arts. 19-26' for historical contamination to arts. 19-25."
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[final review claude-20261224-lr7-dates-67 f1] The recorded start 2026-03-23 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 27 February 2026 (in force 23 March 2026) changed only art. 9, § 4, which is not quoted. The newest other quoted text is art. 11 (1 April 2018). The stated rule is supported from 2018-04-01. The rule is not hidden today.",
+          "proposedCorrection": "Set applicationFrom to 2018-04-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "id": "f3",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Bounded, not dismissed. Only one version of art. 9 (1540453, from 23 March 2026) is archived; the amending act behind it is not archived, so it could not be checked which paragraphs it changed. The start date 2026-03-23 was kept as the latest archived version start among the quoted passages, and the applicationFrom note now says that art. 11, which states the duty, is quoted from its version of 1 April 2018, that whether the quoted paragraphs of art. 9 read the same before 23 March 2026 was not verified, and that the date marks the archived art. 9 version, not a verified start of the duty.",
+          "resolutionEvidence": ["p-274a0d517be488b80925f489", "p-0d1572ded0d328df61e44ef8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7e0e4a2354de8ca182a79a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4178dc85b1f1addb25eeefc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "9d2fef044f62b1e9cb9212a7fdcde6b285556803ab9bca8497d1828734cf7e0f",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "8242241f3b571e153259109d8be068b3f922579a9d8c18db29c9739a33f57a69"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts, earlier Codex versions of the quoted articles and the amending acts behind the archived Codex versions (including those named in the reviews) are not archived and were not read; the archived Codex Vlaanderen consolidation of the Soil Decree (flemish-soil-decree-2006) was used, including its Inhoudstafel."
+      ],
+      "notes": "LR5 improvement 2026-12-24: added the art. 82quater heating-oil-tank exception (quoted with art. 82ter), corrected the chapter-heading note, clarified the start-date note."
+    },
+    {
+      "propositionId": "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+      "inputSha256": "a91e097d54883d792070046ee1b835b3fdd049b1d7629b403af8b801bd69693d",
+      "outputSha256": "d3977706413fba2108be1e17f054914cdb88273eed7c8b311aa7fb24924bd034",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "[Opus initial review claude-w25-rev-b f1] Limitation states 'Chapter headings are not in the archived Codex JSON', but the archived JSON's Inhoudstafel holds them: TITEL III, HOOFDSTUK III, 'Afdeling I Nieuwe bodemverontreiniging' covers arts. 9-18 (and 'Afdeling II Historische bodemverontreiniging' arts. 19-25). The inference drawn is right; the statement about the archive is not.",
+          "proposedCorrection": "Replace the sentence with: the archived Codex table of contents (Inhoudstafel) places arts. 9-18 under TITEL III, HOOFDSTUK III, Afdeling I 'Nieuwe bodemverontreiniging'.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived Codex JSON (flemish-soil-decree-2006, Inhoudstafel) lists TITEL III, HOOFDSTUK III with 'Afdeling I Nieuwe bodemverontreiniging' over arts. 9-18, 'Afdeling II Historische bodemverontreiniging' over arts. 19-25 and 'Afdeling III Gemengde bodemverontreiniging' over arts. 26-27. The limitation now says so and no longer claims the headings are missing; it also corrects the earlier range 'arts. 19-26' for historical contamination to arts. 19-25."
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[final review claude-20261224-lr7-dates-67 f1] The recorded start 2024-06-22 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 17 May 2024 (in force 22 June 2024), art. 2, changed only point 27° and added points 39° and 40° of art. 2; the quoted definitions were not changed. Art. 12 dates from 1 January 2015. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+          "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "id": "f2",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Bounded, not dismissed. The amending act the reviewer names is not archived, so it could not be checked which paragraphs it changed, and earlier versions of art. 2 are not in the archive. The start date 2024-06-22 was kept as the latest archived version start among the quoted passages, and the applicationFrom note now says which article sets it, from when the article stating the rule is quoted, and that applicability before the date was not verified (not a negative). The finding itself says the decree of 17 May 2024 changed point 27° of art. 2, and 27° (rechtsvoorganger) is the definition this record quotes and restates in its title, so the archived text does not support moving the date to 2015-01-01; the note says that art. 12, § 3 dates from 1 January 2015.",
+          "resolutionEvidence": ["p-e287476522d8097d5552494e", "p-4861674f5752aac13d119f17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "9d2fef044f62b1e9cb9212a7fdcde6b285556803ab9bca8497d1828734cf7e0f",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "8242241f3b571e153259109d8be068b3f922579a9d8c18db29c9739a33f57a69",
+        "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04": "b8bf100586116d268b28b94a9bb7d90d342f98fe48f482af87b6221fc3bf956f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts, earlier Codex versions of the quoted articles and the amending acts behind the archived Codex versions (including those named in the reviews) are not archived and were not read; the archived Codex Vlaanderen consolidation of the Soil Decree (flemish-soil-decree-2006) was used, including its Inhoudstafel."
+      ],
+      "notes": "LR5 improvement 2026-12-24: corrected the chapter-heading note; start-date note clarified."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-f3327f320a1aea3f332d8958, fence 1983 (scope improvement:lp-8755acc1dd4a06d7526181a1), routed by improvement.plan fr-731834f2-ab33-4dbc-8340-371c09a80b8e. Redo of the stale IMPROVEMENT of package lp-b369b87b11967cfade0ae857 on current main; its corrections to these four records were re-verified against the archived Soil Decree and reused, with small rewordings. The six RECHECK records changed by the LR7 date work are not assigned and were not edited. Findings handled from the Opus initial reviews claude-w25-rev-a and claude-w25-rev-b and the final reviews claude-20261224-lr7-dates-66 and -67. No split, merge or supersession; no typed relationship added or removed. Twins not edited (unassigned): lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3 (operator) and lk-da6c82f9-9a21-4419-bb85-14a427d6982b (user) lack the art. 82quater exception added here for the owner; the art. 22 records lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23, lk-8bb33908-f61d-4dad-b179-d3ffab6be519 and lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f do not mention art. 82quater, which also disapplies art. 19; the incorrect chapter-heading sentence recurs in 13 unassigned Soil Decree records."
+}

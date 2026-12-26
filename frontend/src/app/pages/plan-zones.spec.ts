@@ -2,7 +2,13 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { DayPass, LowEmissionZone, VehicleView, ZoneException } from '../api/models';
+import type {
+  DayPass,
+  Derogation,
+  LowEmissionZone,
+  VehicleView,
+  ZoneException,
+} from '../api/models';
 import type { PlannedVisit } from '../shared/low-emission';
 import { settle } from '../testing/settle';
 import { PlanZones } from './plan-zones';
@@ -87,8 +93,11 @@ describe('PlanZones', () => {
   let fixture: ComponentFixture<PlanZones>;
   let http: HttpTestingController;
   let root: HTMLElement;
+  /** The derogations the server answers with. */
+  let answered: Derogation[] = [];
 
   const PASSES = '/api/v1/low-emission-day-passes?from=2026-01-01&to=2026-12-31';
+  const DEROGATIONS = '/api/v1/low-emission-derogations?from=2026-12-07&to=2026-12-13';
 
   async function render(
     zones: LowEmissionZone[],
@@ -114,12 +123,14 @@ describe('PlanZones', () => {
         .expectOne('/api/v1/low-emission-exceptions?from=2026-12-07&to=2026-12-13')
         .flush({ exceptions });
       http.expectOne(PASSES).flush({ dayPasses });
+      http.expectOne(DEROGATIONS).flush({ derogations: answered });
       await settle(fixture);
     }
     root = fixture.nativeElement as HTMLElement;
   }
 
   afterEach(() => {
+    answered = [];
     http.verify();
     fixture.destroy();
   });
@@ -181,6 +192,7 @@ describe('PlanZones', () => {
       ],
     });
     http.expectOne(PASSES).flush({ dayPasses: [] });
+    http.expectOne(DEROGATIONS).flush({ derogations: answered });
     await settle(fixture);
     expect(root.textContent).toContain('Plan kept with your reason.');
     expect(root.querySelector('.warning.kept')?.textContent).toContain(
@@ -235,6 +247,7 @@ describe('PlanZones', () => {
     http.expectOne(PASSES).flush({
       dayPasses: [pass('p1', '2026-03-02'), { ...pass('p2', '2026-12-08'), reference: 'DP-0002' }],
     });
+    http.expectOne(DEROGATIONS).flush({ derogations: answered });
     await settle(fixture);
     const warning = root.querySelector('.warning.kept')?.textContent ?? '';
     expect(warning).toContain('Day pass recorded: DP-0002');
@@ -269,10 +282,82 @@ describe('PlanZones', () => {
       .expectOne('/api/v1/low-emission-exceptions?from=2026-12-07&to=2026-12-13')
       .flush({ exceptions: [] });
     http.expectOne(PASSES).flush({ dayPasses: [] });
+    http.expectOne(DEROGATIONS).flush({ derogations: answered });
     await settle(fixture);
     expect(root.textContent).toContain('Day pass withdrawn.');
     expect(root.querySelector('.warning.kept')).toBeNull();
     expect(root.querySelector('.warning')?.textContent).toContain('Record a day pass');
+  });
+
+  it('records a derogation with the days on the decision, and withdraws one', async () => {
+    const button = (name: string) =>
+      [...root.querySelectorAll<HTMLButtonElement>('.warning button')].find(
+        (item) => item.textContent.trim() === name,
+      );
+    const type = (selector: string, value: string) => {
+      const input = root.querySelector<HTMLInputElement>(selector);
+      if (input === null) throw new Error(`no ${selector}`);
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+    };
+    const reread = async () => {
+      await settle(fixture);
+      http.expectOne('/api/v1/low-emission-zones').flush({ zones: [ZONE] });
+      await settle(fixture);
+      http.expectOne('/api/v1/vehicles').flush({ vehicles: [van('old', 'euro-4')] });
+      http
+        .expectOne('/api/v1/low-emission-exceptions?from=2026-12-07&to=2026-12-13')
+        .flush({ exceptions: [] });
+      http.expectOne(PASSES).flush({ dayPasses: [] });
+      http.expectOne(DEROGATIONS).flush({ derogations: answered });
+      await settle(fixture);
+    };
+    await render([ZONE]);
+    button('Record a derogation or permit')?.click();
+    await settle(fixture);
+    // The last day is on the decision: nothing is filled in, and without it nothing is saved.
+    expect(button('Record it')?.disabled).toBe(true);
+    type('.warning [id^="last-"]', '2027-03-31');
+    type('.warning [id^="grant-"]', ' LEZ-1 ');
+    await settle(fixture);
+    button('Record it')?.click();
+    const request = http.expectOne({ method: 'POST', url: '/api/v1/low-emission-derogations' });
+    expect(request.request.body).toMatchObject({
+      vehicleId: 'old',
+      zoneId: 'z1',
+      firstDay: '2026-12-08',
+      lastDay: '2027-03-31',
+      reference: 'LEZ-1',
+    });
+    request.flush({ derogation: {}, replayed: false }, { status: 201, statusText: 'Created' });
+    answered = [
+      {
+        id: 'd1',
+        vehicleId: 'old',
+        zoneId: 'z1',
+        firstDay: '2026-12-08',
+        lastDay: '2027-03-31',
+        reference: 'LEZ-1',
+        recordedAt: '2026-12-03T10:00:00.000Z',
+      },
+    ];
+    await reread();
+    const kept = root.querySelector('.warning.kept')?.textContent ?? '';
+    expect(kept).toContain('Derogation or permit recorded from');
+    expect(kept).toContain('LEZ-1');
+    // It answers the warning; it does not say that the vehicle is allowed.
+    expect(kept).toContain('may not enter');
+
+    button('Withdraw the derogation or permit')?.click();
+    await settle(fixture);
+    button('Withdraw')?.click();
+    const undo = http.expectOne({ method: 'PATCH', url: '/api/v1/low-emission-derogations/d1' });
+    expect(undo.request.body).toEqual({ withdrawn: true, reason: null });
+    undo.flush({});
+    answered = [];
+    await reread();
+    expect(root.textContent).toContain('Derogation or permit withdrawn.');
+    expect(root.querySelector('.warning.kept')).toBeNull();
   });
 
   it('shows the limit as unknown when the version records no number', async () => {

@@ -1,0 +1,863 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-664315fe51b773128b19ed6f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-176"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T01:56:37Z",
+  "completedAt": "2026-12-25T02:06:56Z",
+  "assigned": [
+    "lk-d4c7a6bf-a16b-46c8-8d3f-7c9e24b10002",
+    "lk-d8b27f41-c48a-49e1-8d72-b7c1a6e20004",
+    "lk-e24a71c8-c48a-49e1-8d72-b7c1a6e20001",
+    "lk-e4b7a9d1-e8d2-4c71-9a3b-f1e7a9c20004",
+    "lk-e6a71d02-e25a-4b13-8c40-8df9b31c0006",
+    "lk-e71f4a92-a6c2-48f1-9bd3-d1e7a3b20004",
+    "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+    "lk-e8c1a9f3-e31c-46a9-8db7-d31a6f2c0001",
+    "lk-e90c43ab-a8d1-42b7-9c3e-ace8f13b0003",
+    "lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000",
+    "lk-e9f2d5a3-a39d-4c72-9b56-8e21d4f9a003",
+    "lk-ea564b13-e25a-4b13-8c40-8df9b31c0004",
+    "lk-f3b2a716-73d2-48b6-9fa1-fc7ab2e10001",
+    "lk-f6a28e30-a16b-46c8-8d3f-7c9e24b10003",
+    "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d4c7a6bf-a16b-46c8-8d3f-7c9e24b10002",
+      "inputSha256": "d969e582b26d4cb846e15eaa4fdfe8a8203d8582e7107affb3cdb3b00477305c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is the consolidation date, an upper bound, and is later than necessary. The quoted wording comes from Regulation (EU) 2020/1054, published on 31 July 2020. A summary of the legislation.gov.uk copy of that Regulation says that it entered into force on the twentieth day after publication, so about 20 August 2020; only point 15 of Article 1 and point 12 of Article 2 start on 31 December 2024. I did not read that clause verbatim and it is not archived. The note is honest about the upper bound and the rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Archive Regulation (EU) 2020/1054 and, once Article 3 is confirmed, use its entry-into-force date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4c562f964167e98419e6f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e91e318ee20845929306966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5498413ebd51948f8f2f01d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024",
+        "Regulation (EU) 2020/1054 (not archived; EUR-Lex page returned no article text)"
+      ],
+      "notes": "Article read with its amendment markers in the archived consolidation; see the finding on the date.",
+      "attestation": {
+        "propositionSha256": "d969e582b26d4cb846e15eaa4fdfe8a8203d8582e7107affb3cdb3b00477305c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d8b27f41-c48a-49e1-8d72-b7c1a6e20004",
+      "inputSha256": "bef7c2aaa89b6bda21d2a43e3f47a0a17fc75c5e451385c699eeacb1f82e3c49",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "bef7c2aaa89b6bda21d2a43e3f47a0a17fc75c5e451385c699eeacb1f82e3c49",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e24a71c8-c48a-49e1-8d72-b7c1a6e20001",
+      "inputSha256": "c44e06be9f1437d9d3225c80cce13776203c3ebc916f530fb48d7ec4a323c419",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "c44e06be9f1437d9d3225c80cce13776203c3ebc916f530fb48d7ec4a323c419",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e4b7a9d1-e8d2-4c71-9a3b-f1e7a9c20004",
+      "inputSha256": "b0e7e9a965dbead2385cd8602a29f76d26f36ce004dd9fedb63d5049d54ace40",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b98b2fe1aac4d0455735ac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbf20159e838ab35446832bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2a26d7fb35160f0708091d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "b0e7e9a965dbead2385cd8602a29f76d26f36ce004dd9fedb63d5049d54ace40",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e6a71d02-e25a-4b13-8c40-8df9b31c0006",
+      "inputSha256": "41919babbccf94a5e129c3334d1f82d0fcd80bf8aaf07b6a3d5e8e317c7f927c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c7cfc5ec1218f93911d33a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd7c1674053b5e699c389d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-163ade5495d7e55935bb6611",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "41919babbccf94a5e129c3334d1f82d0fcd80bf8aaf07b6a3d5e8e317c7f927c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e71f4a92-a6c2-48f1-9bd3-d1e7a3b20004",
+      "inputSha256": "d789c0f5ff4aa670b9869e1fb3b635bceef06c7573113d2b095633a71feccdbe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024"
+      ],
+      "notes": "Marker checked in the archived consolidation: the quoted text is original (B). Article 29 gives 11 April 2007 and does not except this provision.",
+      "attestation": {
+        "propositionSha256": "d789c0f5ff4aa670b9869e1fb3b635bceef06c7573113d2b095633a71feccdbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e8a7b3c1-c7b1-48d3-9a2e-b7c1d9a30000",
+      "inputSha256": "542f0f7f1b767ecc09d360ce99f8230b97b39e8b32d230fae0503db0744644a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aee8b647a6157ac6d41e562c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "542f0f7f1b767ecc09d360ce99f8230b97b39e8b32d230fae0503db0744644a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e8c1a9f3-e31c-46a9-8db7-d31a6f2c0001",
+      "inputSha256": "4a1ff74610d6f83ae237477ffa5937da4dd489f8a494261c122ab3bd0bf3b5af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a6c54b62d07b449f266d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53564e55618acf4aa73ab60f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dc03ba5e5ffec6f81844187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "4a1ff74610d6f83ae237477ffa5937da4dd489f8a494261c122ab3bd0bf3b5af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e90c43ab-a8d1-42b7-9c3e-ace8f13b0003",
+      "inputSha256": "72eb125c82f9837c32889ce57a8ae75fcbabf038f367a18390e65b50a0c7c534",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-429321872cd9df13cd0e37d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa4f3e5c048ef61db54fb1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d445853fecedb4d36358a8b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "72eb125c82f9837c32889ce57a8ae75fcbabf038f367a18390e65b50a0c7c534",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000",
+      "inputSha256": "76b35ed95afdd14f969e190d373b3fbb14344da82db376981e22d865d9ce0ec6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "76b35ed95afdd14f969e190d373b3fbb14344da82db376981e22d865d9ce0ec6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e9f2d5a3-a39d-4c72-9b56-8e21d4f9a003",
+      "inputSha256": "0e2715c98769056f83a2b7012424e6225a7062838b9e8913198e00faaf29b093",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "0e2715c98769056f83a2b7012424e6225a7062838b9e8913198e00faaf29b093",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ea564b13-e25a-4b13-8c40-8df9b31c0004",
+      "inputSha256": "de2b7223bad449fd87379e6a73fd3e47732d113b5293fe39d9c25f56b5ee9cc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-163ade5495d7e55935bb6611",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b5a9e609d737f4bb54f81cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66230cc8552216358194c877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "de2b7223bad449fd87379e6a73fd3e47732d113b5293fe39d9c25f56b5ee9cc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f3b2a716-73d2-48b6-9fa1-fc7ab2e10001",
+      "inputSha256": "a220be05699c6a2fdc1397d9af60aa30c80d168ac535616efe20d5bb7a8940bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Articles 69 and 71 and the quoted provision read. 11 December 2027 is the general date; the provision is not in Article 14 or Chapter IV, which start earlier. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "a220be05699c6a2fdc1397d9af60aa30c80d168ac535616efe20d5bb7a8940bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f6a28e30-a16b-46c8-8d3f-7c9e24b10003",
+      "inputSha256": "d000d32cb95a24a75e39048565fd38954037cbe6f81638200877740609a855e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b4c562f964167e98419e6f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024"
+      ],
+      "notes": "Marker checked in the archived consolidation: the quoted text is original (B). Article 29 gives 11 April 2007 and does not except this provision.",
+      "attestation": {
+        "propositionSha256": "d000d32cb95a24a75e39048565fd38954037cbe6f81638200877740609a855e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company that runs vehicles within its scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002",
+      "inputSha256": "563c13010ad1c5afc16afb6df515ea036f7b4f5bdb00ae37c346dc5eb665a705",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b399a48edea1fba954bcc93e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a2c1519d91f97512bc7eb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50de55d9825793d0320e6190",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac246b027fe8835a6202f20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c5481ece1662f94d9ef3809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EU) 2024/2847 after the archived consolidation of 20 November 2024 (corrigenda C1 and C2 included)"
+      ],
+      "notes": "Article 14 read in full. Article 71(2), second subparagraph, starts Article 14 on 11 September 2026; Article 69(3) covers older products. A web search on 25 December 2026 showed no postponement (a law firm page of July 2026 repeats the dates); not checked in the Official Journal.",
+      "attestation": {
+        "propositionSha256": "563c13010ad1c5afc16afb6df515ea036f7b4f5bdb00ae37c346dc5eb665a705",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation, directly applicable in Belgium; relevant to a construction company only if it makes, imports, sells or substantially modifies covered digital products.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.4
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    }
+  ]
+}

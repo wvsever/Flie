@@ -31,3 +31,7 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 - **Keeping the file in R2.** It would make Flie an archive with its own legal conditions, which are not established ([open questions](../open-questions-details.md)).
 - **Waiting for an access point.** The same facts and steps are needed after it; only the way the file arrives changes.
 - **Proposing a project from the chain.** A supplier can work on several; a wrong guess would be booked quietly.
+
+## Amendment, 24 December 2026
+
+Where a provider is configured, a document can also be opened from its inbox ([ADR 0185](0185-invoices-waiting-at-the-peppol-provider.md)). It then passes through the server, which stores no copy. A file opened on the device is still never sent.

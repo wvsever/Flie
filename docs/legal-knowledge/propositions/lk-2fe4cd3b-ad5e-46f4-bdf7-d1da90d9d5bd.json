@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
   "kind": "threshold",
   "title": "Metal lifting rope assembly working coefficient",
@@ -41,16 +41,16 @@
   ],
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
-    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule."
+    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+    "LR5 improvement 2026-12-26: split into lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4, lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f; the successors also limit the rule to lifting accessories and their components (Annex III 4.1.2.5) and state the person-lifting doubling of Annex III 6.1.1."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "cef51374a814f81c40daa568e3d48f95d99035941706c8c0c16f4cc888dd9020",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex III point 4.1.2.5 a) of Regulation (EU) 2023/1230 was read with the rest of point 4.1.2.5 and supports the coefficient of normally 5 and the splice rule; a design requirement for lifting accessories the company buys or makes."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Annex III 4.1.2.5(a) holds two separately testable rules: the working coefficient of the metal rope and termination assembly and the rule that ropes may have a splice or loop only at their ends. Successors: lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4 (the working coefficient); lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f (the splice and loop rule).",
+    "successorIds": [
+      "lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4",
+      "lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f"
+    ]
   }
 }

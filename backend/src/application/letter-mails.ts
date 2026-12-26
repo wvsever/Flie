@@ -1,0 +1,294 @@
+/**
+ * Letters an administrator e-mails from Flie through the installation's mail provider (ADR 0190):
+ * the invitation to look at the street (BC54), the papers about a complaint (BC64), the reminder
+ * of an invoice (BC66), the question about a quotation (BC69) and the reminder that a maintenance
+ * contract renews (BC76). Anyone else gets 404. Nothing goes out by itself: a person presses send
+ * for one letter to one address. It works only while the
+ * company choice `letterMails` is on and a provider is configured. A letter is written down before
+ * the provider is called; without an answer nobody claims that it was sent.
+ */
+import type { LocalDate } from '../domain/dates';
+import { ENTRIES_PER_INVOICE } from '../domain/customer-payments';
+import {
+  LETTERS_PER_DAY,
+  readLetter,
+  readLetterKind,
+  type LetterFields,
+  type LetterKind,
+} from '../domain/letter-mails';
+import { hasPermission } from '../domain/roles';
+import { currentChoices, type CompanyChoicesDeps } from './company-choices';
+import type { Actor } from './identity-ports';
+import type { MailFailure, MailSender } from './mail-ports';
+import { fail, ok, type Result } from './result';
+import { today, type SiteDeps } from './sites';
+
+export type LetterState = 'unconfirmed' | 'sent' | 'failed';
+
+export interface LetterMail extends LetterFields {
+  readonly id: string;
+  readonly kind: LetterKind;
+  /** The site, complaint, invoice, quotation version or maintenance contract it is about. */
+  readonly subjectId: string;
+  readonly provider: string;
+  readonly state: LetterState;
+  readonly failure: MailFailure | null;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+export interface StoredLetterMail extends LetterMail {
+  readonly providerMessageId: string | null;
+}
+
+/** What decides whether a letter about a record may go now. */
+export interface LetterFacts {
+  /** The site is archived, the quotation no longer waits, or the contract will not renew. */
+  readonly closed: boolean;
+  /** For an invoice only. */
+  readonly disputed: boolean;
+  readonly askableCents: number;
+  readonly entries: number;
+}
+
+export interface LetterMailStore {
+  /** Null when there is no such record. `on` is the company's day. */
+  facts(kind: LetterKind, subjectId: string, on: LocalDate): Promise<LetterFacts | null>;
+  /** The address to propose; null when none is certain. `on` is the company's day. */
+  suggested(kind: LetterKind, subjectId: string, on: LocalDate): Promise<string | null>;
+  /** Newest first. */
+  list(kind: LetterKind, subjectId: string): Promise<LetterMail[]>;
+  get(id: string): Promise<StoredLetterMail | null>;
+  countSince(at: string): Promise<number>;
+  /** Writes an unconfirmed letter and its audit event; false when the id is taken. */
+  add(value: StoredLetterMail, actorId: string): Promise<boolean>;
+  /**
+   * Writes the provider's answer over an unconfirmed letter. A reminder that was sent is recorded
+   * on its invoice or contract in the same step. False when the letter was no longer unconfirmed.
+   */
+  answer(value: StoredLetterMail, actorId: string): Promise<boolean>;
+  remove(id: string, actorId: string, at: string): Promise<boolean>;
+}
+
+/** Why a letter about a closed record does not go. */
+const CLOSED: Readonly<Record<LetterKind, string>> = {
+  'street-invitation': 'site-archived',
+  'after-sales': 'site-archived',
+  'payment-reminder': 'nothing-open',
+  'quotation-question': 'not-waiting',
+  'contract-renewal': 'not-renewing',
+};
+
+export interface LetterMailDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
+  readonly letters: LetterMailStore;
+  /** Null when the installation has no provider, or in demo mode. */
+  readonly mail: MailSender | null;
+}
+
+export interface LetterMails {
+  readonly enabled: boolean;
+  /** The address letters go out from; null while no provider is configured. */
+  readonly from: string | null;
+  readonly suggested: string | null;
+  readonly mails: readonly LetterMail[];
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const DAY_MS = 86_400_000;
+const nowOf = (deps: SiteDeps): string => new Date(deps.clock.now()).toISOString();
+
+function administrator(actor: Actor | null): Result<Actor> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  return hasPermission(actor.role, 'invoices:manage') ? ok(actor) : fail({ kind: 'not-found' });
+}
+
+const shown = (value: LetterMail): LetterMail => ({
+  id: value.id,
+  kind: value.kind,
+  subjectId: value.subjectId,
+  recipient: value.recipient,
+  subject: value.subject,
+  text: value.text,
+  writtenOn: value.writtenOn,
+  provider: value.provider,
+  state: value.state,
+  failure: value.failure,
+  createdAt: value.createdAt,
+  updatedAt: value.updatedAt,
+});
+
+export async function listLetterMails(
+  deps: LetterMailDeps,
+  actor: Actor | null,
+  rawKind: string | null,
+  subjectId: string | null,
+): Promise<Result<LetterMails>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const kind = readLetterKind(rawKind);
+  if (kind === null) return fail({ kind: 'invalid', field: 'kind', reason: 'unknown' });
+  if (subjectId === null || !UUID.test(subjectId)) return fail({ kind: 'not-found' });
+  if (!(await currentChoices(deps.choices)).letterMails)
+    return ok({ enabled: false, from: null, suggested: null, mails: [] });
+  const on = await today(deps);
+  if ((await deps.letters.facts(kind, subjectId, on)) === null) return fail({ kind: 'not-found' });
+  const [suggested, mails] = await Promise.all([
+    deps.letters.suggested(kind, subjectId, on),
+    deps.letters.list(kind, subjectId),
+  ]);
+  return ok({ enabled: true, from: deps.mail?.from ?? null, suggested, mails });
+}
+
+/** The provider, when a letter of this kind about this record may go now. */
+async function mayGo(
+  deps: LetterMailDeps,
+  kind: LetterKind,
+  subjectId: string,
+): Promise<Result<MailSender>> {
+  const facts = await deps.letters.facts(kind, subjectId, await today(deps));
+  if (facts === null) return fail({ kind: 'not-found' });
+  const choices = await currentChoices(deps.choices);
+  /** The register each letter belongs to. */
+  const registers: Readonly<Record<LetterKind, boolean>> = {
+    'street-invitation': choices.neighbourPhotos,
+    'after-sales': choices.afterSales,
+    'payment-reminder': choices.customerPayments,
+    'quotation-question': true,
+    'contract-renewal': choices.maintenanceRegister,
+  };
+  if (!choices.letterMails || !registers[kind])
+    return fail({ kind: 'conflict', reason: 'switched-off' });
+  if (deps.mail === null) return fail({ kind: 'conflict', reason: 'mail-not-configured' });
+  if (facts.closed) return fail({ kind: 'conflict', reason: CLOSED[kind] });
+  if (kind === 'payment-reminder') {
+    if (facts.disputed) return fail({ kind: 'conflict', reason: 'disputed' });
+    if (facts.askableCents <= 0) return fail({ kind: 'conflict', reason: 'nothing-open' });
+    // The reminder is recorded on the invoice once it was sent, so there must be room for it.
+    if (facts.entries >= ENTRIES_PER_INVOICE)
+      return fail({ kind: 'conflict', reason: 'too-many-records' });
+  }
+  return ok(deps.mail);
+}
+
+/** Calls the provider and writes its answer down. Only a clear refusal ends a letter as failed. */
+async function deliver(
+  deps: LetterMailDeps,
+  mail: MailSender,
+  actor: Actor,
+  letter: StoredLetterMail,
+): Promise<Result<LetterMail>> {
+  const result = await mail.send({
+    from: mail.from,
+    to: letter.recipient,
+    subject: letter.subject,
+    text: letter.text,
+    attachments: [],
+    idempotencyKey: letter.id,
+  });
+  const next: StoredLetterMail = {
+    ...letter,
+    updatedAt: nowOf(deps),
+    ...(result.ok
+      ? { state: 'sent', failure: null, providerMessageId: result.messageId }
+      : {
+          state: result.reason === 'unavailable' ? 'unconfirmed' : 'failed',
+          failure: result.reason,
+        }),
+  };
+  if (await deps.letters.answer(next, actor.userId)) return ok(shown(next));
+  // Another request had the provider's answer first.
+  const latest = await deps.letters.get(letter.id);
+  return latest === null ? fail({ kind: 'not-found' }) : ok(shown(latest));
+}
+
+export async function sendLetterMail(
+  deps: LetterMailDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<{ readonly mail: LetterMail; readonly replayed: boolean }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const body = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
+  const { id, subjectId } = body;
+  if (typeof id !== 'string' || !UUID.test(id))
+    return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
+  const kind = readLetterKind(body['kind']);
+  if (kind === null) return fail({ kind: 'invalid', field: 'kind', reason: 'unknown' });
+  if (typeof subjectId !== 'string' || !UUID.test(subjectId)) return fail({ kind: 'not-found' });
+  const read = readLetter(body);
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const { fields } = read;
+
+  // A repeated request answers what became of the first one and sends nothing.
+  const replay = (stored: StoredLetterMail | null): Result<{ mail: LetterMail; replayed: true }> =>
+    stored !== null &&
+    stored.kind === kind &&
+    stored.subjectId === subjectId &&
+    stored.recipient === fields.recipient &&
+    stored.subject === fields.subject &&
+    stored.text === fields.text
+      ? ok({ mail: shown(stored), replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  const existing = await deps.letters.get(id);
+  if (existing !== null) return replay(existing);
+
+  const mail = await mayGo(deps, kind, subjectId);
+  if (!mail.ok) return mail;
+  if (fields.writtenOn !== (await today(deps)))
+    return fail({ kind: 'conflict', reason: 'other-day' });
+  const dayAgo = new Date(Date.parse(deps.clock.now()) - DAY_MS).toISOString();
+  if ((await deps.letters.countSince(dayAgo)) >= LETTERS_PER_DAY)
+    return fail({ kind: 'conflict', reason: 'too-many-mails' });
+  const at = nowOf(deps);
+  const letter: StoredLetterMail = {
+    id,
+    kind,
+    subjectId,
+    ...fields,
+    provider: mail.value.provider,
+    state: 'unconfirmed',
+    failure: null,
+    providerMessageId: null,
+    createdAt: at,
+    updatedAt: at,
+  };
+  if (!(await deps.letters.add(letter, allowed.value.userId)))
+    return replay(await deps.letters.get(id));
+  const sent = await deliver(deps, mail.value, allowed.value, letter);
+  return sent.ok ? ok({ mail: sent.value, replayed: false }) : sent;
+}
+
+/**
+ * Offers a letter without an answer again, the same text under the same id. Only on the day it was
+ * written: its date and its term would no longer be right, and the provider forgets the id.
+ */
+export async function retryLetterMail(
+  deps: LetterMailDeps,
+  actor: Actor | null,
+  id: string,
+): Promise<Result<LetterMail>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const letter = UUID.test(id) ? await deps.letters.get(id) : null;
+  if (letter === null) return fail({ kind: 'not-found' });
+  if (letter.state !== 'unconfirmed') return ok(shown(letter));
+  const mail = await mayGo(deps, letter.kind, letter.subjectId);
+  if (!mail.ok) return mail;
+  if (mail.value.provider !== letter.provider)
+    return fail({ kind: 'conflict', reason: 'other-provider' });
+  if (letter.writtenOn !== (await today(deps)))
+    return fail({ kind: 'conflict', reason: 'other-day' });
+  return deliver(deps, mail.value, allowed.value, letter);
+}
+
+/** Forgets a letter and its address, also while the choice is off. It takes nothing back. */
+export async function removeLetterMail(
+  deps: LetterMailDeps,
+  actor: Actor | null,
+  id: string,
+): Promise<Result<{ readonly removed: true }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  return UUID.test(id) && (await deps.letters.remove(id, allowed.value.userId, nowOf(deps)))
+    ? ok({ removed: true })
+    : fail({ kind: 'not-found' });
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d56c9991-e973-482e-a213-5946826ecaba",
   "kind": "financial",
   "title": "Special wage moderation contribution owed to RSZ on moderated wages during the moderation periods (Programme Act 2026, arts. 64 to 72)",
@@ -13,15 +13,15 @@
   },
   "conditions": [
     {
-      "text": "The performance fraction a is J/D for full-time workers with incomplete performance and H/U for part-time workers, rounded to two decimals (0.005 rounded up) and never above 1; J is working days, H declared hours, D the month's maximum working days, U the full-time monthly hours.",
-      "evidenceIds": ["e3"]
+      "text": "The performance fraction a is J/D for full-time workers with incomplete performance and H/U for part-time workers, rounded to two decimals (0.005 rounded up) and never above 1; J is the working days of art. 24 of the royal decree of 28 November 1969, not counting the holidays of manual workers, holidays taken after the holiday year and certain overtime in the hospitality sector (art. 64, 8°), H the declared hours of a part-time worker, counted in line with J (9°), D the month's maximum working days, U the full-time monthly hours.",
+      "evidenceIds": ["e3", "e17", "e18", "e19", "e20"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Each month of the first moderation period, starting 1 June 2026 (art. 64, 4°); art. 67 sets the equivalent for the second period; chapter in force on the day of publication in the Gazette (art. 72).",
-      "evidenceIds": ["e1", "e5"]
+      "text": "Each month of the first moderation period, which starts on 1 June 2026 and ends on the day, set by royal decree, on which the moderation effect of art. 59 was reached for all wages with an index mechanism (art. 64, 4°); art. 67 sets the equivalent for each month of the second period, which starts on 1 January 2028 or on a date set by the King under art. 60, § 7, and ends in the same way (art. 64, 5°); chapter in force on the day of publication in the Gazette (art. 72).",
+      "evidenceIds": ["e1", "e5", "e21", "e22", "e23"]
     },
     {
       "text": "Related, separate contribution: art. 73 inserts art. 38, § 3vicies ter into the Act of 29 June 1981 (consolidated Justel text updated to 1 June 2026; annotated W 2026-05-30/01, art. 73, in force 1 June 2026), under which employers, assimilated persons and the paying third parties of art. 64 owe, to consolidate the wage moderation, a consolidated special wage moderation contribution on wages above EUR 4,000, calculated as the King sets by decree deliberated in the Council of Ministers. A provisional consolidated contribution is owed from the first day of the quarter following the quarter in which the moderation effect of art. 59 was reached for all wages subject to an indexation mechanism, and a definitive one from the first day of the quarter following the quarter in which the moderation effect of art. 60 was so reached, both as determined by royal decree deliberated in the Council of Ministers. NSSO collects the contribution quarterly. No royal decree determining when these effects were reached was found in the archive, so the calendar dates are unknown.",
@@ -39,7 +39,7 @@
     "Source is the archived Justel page of the Programme Act of 30 May 2026 as published (Belgian Official Gazette of 1 June 2026). It shows amending wording only, not the consolidated amended codes.",
     "The archived HTML renders some characters (degree sign, paragraph sign, accented letters) as U+FFFD and flattens superscript article numbers (for example 'artikel 2755' is art. 275^5 ITC 1992 and '2750/2' is a new art. 275^0/2 or similar); quotes keep the extracted characters.",
     "Flie does not compute payroll or withholding tax; this is context for payroll-export reconciliation only. Current force and later amendments not verified.",
-    "Art. 67 (second period formula), art. 69 (general social security rules) and art. 73 (consolidated contribution, new art. 38, § 3vicies ter of the Act of 29 June 1981) are summarised from neighbouring passages only. The Act of 29 June 1981 is not archived, and no royal decree under art. 68 (detailed calculation and declaration rules) was found in the archive. [Corrected 2026-12-11: the Act of 29 June 1981 is now archived as social-security-principles-act-1981 (Justel, text updated to 1 June 2026) and contains art. 38, § 3vicies ter as inserted by art. 73; see the timing entry added on 2026-12-11. No royal decree under art. 68 or under § 3vicies ter was found.]",
+    "The formula of art. 67 for the second period and art. 69 (general social security rules) are not set out in this record. The Act of 29 June 1981 is archived as social-security-principles-act-1981 (Justel, text updated to 1 June 2026) and contains art. 38, § 3vicies ter as inserted by art. 73 (see the second timing entry). No royal decree under art. 68 (detailed calculation and declaration rules) or under § 3vicies ter was found in the archive.",
     "Cross-check 2026-12-08: the erratum of 19 June 2026 (programme-act-2026-erratum-gazette-2026-06-19, passage p-43d2cc7ea641ddd3ef34418a, Belgian Official Gazette p. 32763) does not correct Programme Act arts. 64 to 73; its only correction concerns the French text of Annex 1, chapter 3, section 35 of the Programme Act (Gazette of 1 June 2026, p. 29.761): item VII.3.1.3 reads 'Demande d'autorisation de fermeture temporaire d'une officine pharmaceutique' instead of '... fermeture temporaire ou définitive ...'.",
     "Cross-check 2026-12-08: circular-2021-c-99-one-third-norm, fisconet-faq-shift-night-work-one-third-norm and fisconet-commentary-art-275-5-cit92 concern only the art. 275/5 withholding exemptions and do not address this measure.",
     "Cross-check 2026-12-09 (bill and supplementary committee report, not law; chamber-doc-56-1378-001-programme-act-bill passage p-0ff4819b44e85e12e7d67159, chamber-doc-56-1378-039-supplementary-report-social-affairs passages p-c84ea3ebbb0883e1a371b391 and p-075d8ca3be83e31b25820ed5): the index chapters were bill arts. 52 to 84 and are Act arts. 56 to 88 (bill art. 55 is Act art. 59). The bill already set the first moderation period from 1 June 2026. In the second reading of 21 May 2026 the committee adopted the articles and rejected the amendments. Wording not compared line by line.",
@@ -207,6 +207,86 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De geconsolideerde bijzondere loonmatigingsbijdrage wordt door de Rijksdienst voor Sociale Zekerheid op trimestri"
+    },
+    {
+      "id": "e17",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-4df8eb6e6b3ae8ca743eaf10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met uitsluiting van de vakantiedagen voor handarbeiders"
+    },
+    {
+      "id": "e18",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-4df8eb6e6b3ae8ca743eaf10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met uitsluiting van de vakantiedagen opgenomen na het vakantiejaar"
+    },
+    {
+      "id": "e19",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-4df8eb6e6b3ae8ca743eaf10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bedoelde overuren in de horeca-sector"
+    },
+    {
+      "id": "e20",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-4df8eb6e6b3ae8ca743eaf10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het aantal voor een deeltijdse werknemer aangegeven arbeidsuren overeenkomstig de factor J;"
+    },
+    {
+      "id": "e21",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-4df8eb6e6b3ae8ca743eaf10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "eerste matigingsperiode: periode die aanvangt op 1 juni 2026 en eindigt op de dag waarop het in artikel 59 beoogde matigingseffect werd bereikt voor alle lonen waarop een indexeringsmechanisme van toepassing is, zoals vastgesteld door de Koning bij een besluit vastgesteld na overleg in de Ministerraad;"
+    },
+    {
+      "id": "e22",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-4df8eb6e6b3ae8ca743eaf10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tweede matigingsperiode: periode die aanvangt op 1 januari 2028 of op de dag vastgesteld door de Koning in toepassing van artikel 60, § 7, en die eindigt op de dag waarop het in artikel 60 beoogde matigingseffect werd bereikt voor alle lonen"
+    },
+    {
+      "id": "e23",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-4719469082b383c2fdae2f72",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor iedere maand in de tweede matigingsperiode aan de Rijksdienst voor Sociale Zekerheid op de lonen waarop de loonmatiging bedoeld in artikel 60 werd toegepast, een bijzondere loonmatigingsbijdrage verschuldigd ten bedrage van de helft van de opbrengst van de loonmatiging"
+    },
+    {
+      "id": "e24",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-5769e094b53bee7945bbdfe1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Publicatie: 1 juni 2026"
     }
   ],
   "secondOpinions": [
@@ -223,5 +303,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-06-01",
+      "evidenceIds": ["e21", "e5", "e24"],
+      "note": "The contribution is owed for each month of the first moderation period, which starts on 1 June 2026 (Programme Act of 30 May 2026, art. 64, 4°); the chapter entered into force on publication, also 1 June 2026 (art. 72). The separate consolidated contribution of art. 73, mentioned as related, is owed only from a later quarter that depends on a royal decree; that date is unknown."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No fixed calendar date: the first moderation period ends on a day set by royal decree (art. 64, 4°), and no such decree is archived. A second period starts on 1 January 2028 or on a date set by the King."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

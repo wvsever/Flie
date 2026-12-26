@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-020af0879ceff046c0aa7867",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "startedAt": "2026-12-25T05:12:34Z",
+  "completedAt": "2026-12-25T05:19:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": ["lk-6198cbd3-00df-44c5-8244-23f09375d333"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10032 propositions, worktree at main 1ff93b67c13b with the split original and 3 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10032 records, 4350 edges, 0 errors, 0 dependency cycles, 62 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-6e9967de-a97d-4dba-96fe-39d81bec2d3b and validate.history fr-ec81f0f4-cb77-47c6-b41b-a0c81f8527d8",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main 1ff93b67c13b, 0 errors, 0 warnings in validate.proposition, all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain 112e50e17c06 -> 8f1616855c3e, successors are new records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6198cbd3-00df-44c5-8244-23f09375d333",
+      "inputSha256": "112e50e17c0639c8b9ade36713e43b18d057fceb4d2d3f8d8c45435b372c4809",
+      "outputSha256": "8f1616855c3e413990bd35106fcb0a29d25201734b9a27335dff78145c195f34",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three distinct norms of art. 14.3.5 with different actors and modalities: the administration's duty to enter the levy in the roll and declare it enforceable before 1 April of the following year (§ 1, first paragraph, designated official), the levy payer's duty to pay within two months after the notice is sent (§ 1, last paragraph), and the levy payer's option to lodge an administrative appeal with the Flemish Tax Service within three months (§ 2, 'kan'), plus the notice-content items of § 1. Each can be breached or exercised independently, and the appeal right has its own nullity conditions and procedure, so a single deadline record is compound.",
+          "proposedCorrection": "Split into (1) the levy payer's payment deadline (two months after the notice is sent), (2) the administrative appeal: within three months after the notice is sent, with the Flemish Tax Service, stating on pain of nullity the payer's name, roll number, levy year and grounds, and (3) the roll deadline for the designated official (or add it to lk-e3b9289d with the roll particulars). Keep the art. 14.3.1 scope and the § 3 reference to title III of the Flemish Tax Code as conditions where they apply.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: art. 14.3.5 § 1, first paragraph, binds the designated official ('wordt de heffing in het kohier ingeschreven en uitvoerbaar verklaard door de ambtenaar'), § 1, last paragraph, binds the levy payer ('moet de heffing betalen binnen twee maanden') and § 2 gives the levy payer an option ('kan ... beroep aantekenen') with its own nullity conditions. Split into lk-a49b322a-b61d-4f3e-8b9d-5e3ade924afe (roll deadline of the official, with the sending of the notices), lk-bda66716-9753-4478-a796-f77bb6d83823 (payment deadline, with the notice's final payment date, 7°) and lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5 (appeal within three months, with the § 2 nullity requirements, the government's further modalities, the written decision and the art. 1385undecies point). Each successor keeps the art. 14.3.1 scope and the § 3 reference to title III of the Flemish Tax Code. The roll deadline was not added to lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa, which is outside this package (REJECTED, roll particulars only); the notice items 1° to 6° are not stated. The original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "p-0752401d8da4c1c0861dd5d2",
+            "p-8855c8981be4759d9e9996f4",
+            "p-3e2b0a82b11f536af92c9474"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three independently amendable rules of art. 14.3.5 with two actors: the designated official's duty to enter the levy in the roll before 1 April of the following year (§ 1, first paragraph), the levy payer's duty to pay within two months after the notice is sent (§ 1, last paragraph), and the levy payer's right to lodge an administrative appeal with the Flemish Tax Service within three months (§ 2). The appeal is a separate right with its own formal requirements and is not named in the title; the payment duty and the roll deadline also have different actors and consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "proposedCorrection": "Keep this record as SPLIT history and create atomic successors: (a) official enters and declares enforceable the direct-line levy in the roll before 1 April of the year after the levy year; (b) levy payer (direct-line operator) pays within two months after the assessment notice is sent; (c) levy payer may appeal to the Flemish Tax Service within three months after the notice is sent, with the § 2 nullity requirements. Each successor keeps the art. 14.3.1 scope and the § 3 reference to title III of the Flemish Tax Code as context, and checks lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa (roll particulars) for overlap.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same correction as the first reviewer's f1, following the text: successors lk-a49b322a-b61d-4f3e-8b9d-5e3ade924afe (official, before 1 April of the year after the levy year), lk-bda66716-9753-4478-a796-f77bb6d83823 (levy payer, within two months after the notice is sent) and lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5 (levy payer's appeal to the Flemish Tax Service within three months, with the § 2 nullity requirements). Overlap with lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa checked: it holds only the roll particulars and is REJECTED, so no successor duplicates it.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "p-0752401d8da4c1c0861dd5d2",
+            "p-8855c8981be4759d9e9996f4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says the formal requirements of the § 2 appeal were not read, but the cited passage p-8855c8981be4759d9e9996f4 states them: on pain of nullity the appeal states the levy payer's name, the roll number, the levy year and the grounds; the decision is irrevocable unless a claim is brought before the court of first instance within the term of art. 1385undecies Judicial Code. Only the further modalities set by the Flemish Government are unread.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "In the appeal successor, state the § 2 nullity requirements and the 1385undecies point from the archived text, and limit the 'not read' statement to the government's further modalities.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted: p-8855c8981be4759d9e9996f4 reads 'Dat beroep vermeldt, op straffe van nietigheid, de naam van de heffingsplichtige, het kohiernummer, het heffingsjaar en de motieven van het beroep' and 'De beslissing is onherroepelijk als er geen vordering bij de rechtbank van eerste aanleg is ingesteld binnen de termijn, vermeld in artikel 1385undecies van het Gerechtelijk Wetboek'. lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5 quotes and states both; its 'not read' limitation is narrowed to the Flemish Government's further modalities, art. 1385undecies of the Judicial Code and title III of the Flemish Tax Code, which are not archived.",
+          "resolutionEvidence": ["e8", "p-8855c8981be4759d9e9996f4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0752401d8da4c1c0861dd5d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8855c8981be4759d9e9996f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9c48ce0b60fa4a9ba8a48f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e2b0a82b11f536af92c9474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c556b93934b465a332278d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec32637ea7b8e688ab9f41e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-a49b322a-b61d-4f3e-8b9d-5e3ade924afe",
+        "lk-bda66716-9753-4478-a796-f77bb6d83823",
+        "lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of title XIV, chapter 3 of the Energy Decree: not read; the archived Codex consolidation (art. 14.3.1 version 1355425, art. 14.3.5 version 1355429, no end date) was used.",
+        "Title III of the Flemish Tax Code of 13 December 2013 (applied mutatis mutandis by art. 14.3.5 § 3), the Flemish Government rules on the modalities of the § 2 appeal and art. 1385undecies of the Judicial Code: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-a49b322a-b61d-4f3e-8b9d-5e3ade924afe (roll deadline), lk-bda66716-9753-4478-a796-f77bb6d83823 (payment deadline) and lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5 (administrative appeal); new records carry review null and no secondOpinions."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-020af0879ceff046c0aa7867, fence 2721 (scope improvement:lp-d83497430b160cf16a1fd9a3), routed by improvement.plan fr-224a77d6-57d9-4d24-9675-74adfaf8a120. Findings handled: the published blind Opus FINAL_REVIEW results claude-w25-rev-a (f1 MAJOR) and claude-w25-rev-b (f1 MAJOR, f2 MINOR); all resolved, none dismissed. Split: lk-6198cbd3-00df-44c5-8244-23f09375d333 into lk-a49b322a-b61d-4f3e-8b9d-5e3ade924afe, lk-bda66716-9753-4478-a796-f77bb6d83823, lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5. No other record in the corpus has a typed edge to, or names, the split original. No ACTIVE duplicate: lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa (roll particulars, REJECTED, outside the package) is the only other record citing art. 14.3.5 § 1 and keeps its generic 'energy levy' title without the art. 14.3.1 scope (twin, not edited)."
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cea528cd-24b3-4235-8518-a8dad3138083",
   "kind": "deadline",
   "title": "Royal decree 11 February 2014 art. 4: registration transmitted and acknowledged when the person enters the workplace",
@@ -395,6 +395,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "REST-webservice van Check in and out at work"
+    },
+    {
+      "id": "e40",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de tijdelijke of mobiele bouwplaatsen waar werken worden uitgevoerd waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan [2 500.000]2 euro."
+    },
+    {
+      "id": "e41",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan het bedrag bedoeld in het eerste lid wijzigen."
+    },
+    {
+      "id": "e42",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-ecb70b6f1b047791a186efbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afdeling 4 van Hoofdstuk V van de wet van 4 augustus 1996 betreffende het welzijn van de werknemers bij de uitvoering van hun werk is niet van toepassing op de natuurlijke personen en activiteiten, bedoeld in artikel 23."
+    },
+    {
+      "id": "e43",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"activiteit van reiniging en/of onderhoud\": elke activiteit van reiniging en/of onderhoud in de zin van artikel 1"
+    },
+    {
+      "id": "e44",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die ook werk in onroerende staat is in de zin van artikel 19"
+    },
+    {
+      "id": "e45",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die onderworpen is aan een verklaring met toepassing van artikel 30bis"
+    },
+    {
+      "id": "e46",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-9e2f13afb8ba9725839187ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit hoofdstuk treedt in werking op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024"
     }
   ],
   "actor": {
@@ -407,11 +477,20 @@
   },
   "conditions": [
     {
+      "text": "Applies only within section 4 of chapter V of the Welfare Act, which this decree implements: temporary or mobile construction sites where works are carried out whose total amount excluding VAT is EUR 500,000 or more (art. 31bis, § 2; the King may change the amount; see lk-35dba91e-200a-4627-ae4d-00bff61477f4). On a site below that amount this requirement does not apply.",
+      "evidenceIds": ["e40", "e41"]
+    },
+    {
       "text": "The acknowledgement to the device applies if the device provides for it.",
       "evidenceIds": ["e4"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Since 1 January 2024 (at the latest; art. 48) this section of the Welfare Act does not apply to the natural persons and activities of art. 23 of the Programme Act of 26 December 2022 (art. 47 of that Act), that is cleaning and/or maintenance activities as defined in its art. 22, 2°, which must also be work in immovable property for VAT and be subject to a declaration under art. 30bis § 7 of the Act of 27 June 1969. Those fall under the separate registration regime of that Act, with registration of start, end and rest breaks (lk-32d255b2-eb78-4493-9f1a-b141ecd3166d, scope lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8, exclusion lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531). Building maintenance and repair outside that definition stay under this section.",
+      "evidenceIds": ["e42", "e43", "e44", "e45", "e46"]
+    }
+  ],
   "timing": [
     {
       "text": "At the moment the person enters the workplace.",
@@ -459,7 +538,7 @@
     "Research proposition based on the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
     "Follow-up 2026-12-09: title 6, chapter 1 (arts. 124 to 131) of the Programme Act of 30 May 2026 is archived as `programme-act-2026` (Justel) and was read now. It amends arts. 31ter, § 2, 31quater, § 2, 31quinquies, 31sexies and 31septies of the Welfare Act and art. 132/1 of the Social Penal Code; it does not amend the royal decree of 11 February 2014 itself, and arts. 129 and 131 leave the start to the King, at the latest 1 January 2027. Art. 126 inserts 'onmiddellijk' in art. 31quinquies, first paragraph (data registered and sent immediately to the database), and replaces the third paragraph: each contractor and subcontractor makes sure every person entering the site on its behalf can register before entering or leaving it; art. 127 requires registration at each arrival and departure. This is consistent with the immediate registration of art. 4 from 1 January 2027; the Act does not say whether the current service still accepts other registrations between 1 January and 1 April 2027. Claims unchanged.",
     "Follow-up 2026-12-10: RSZ's REST user guide 1.4, webservice page and procedures v5.0 (guidance) and the bill's memorandum and committee report 024 (preparatory) were added. The webservice acknowledges a departure like an arrival (guidance); still no legal text requires acknowledgement of a departure, and art. 4, second paragraph, is unchanged. Procedures v5.0 covers registrations that cannot be made on entry.",
-    "LR5 improvement 2026-12-10: the RSZ procedures v5.0 statement on infrastructure failure moves from exceptions to timing as guidance; no archived legal text provides an exemption for infrastructure failure, so exceptions are now empty. The guidance's own limits are added: failures not caused by the employer or by means it provides, and the reason may be verified."
+    "LR5 improvement 2026-12-10: the RSZ procedures v5.0 statement on infrastructure failure stands under timing as guidance, not under exceptions, because no archived legal text provides an exemption for infrastructure failure. The guidance's own limits are added: failures not caused by the employer or by means it provides, and the reason may be verified."
   ],
   "secondOpinions": [
     {
@@ -469,5 +548,14 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-checkinatwork-and-check-in-and-out-at-work"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The record joins the second paragraph of art. 4, which does not change, with two versions of the first paragraph: until 31 December 2026 and from 1 January 2027.",
+    "successorIds": [
+      "lk-5654916b-47ca-41cb-8f46-96cd08ec55fa",
+      "lk-09e1b6cd-088d-48ca-b01e-dbe5e0d9f4dc",
+      "lk-ede764ac-d0fe-41a4-9cb3-7e96b62d40a5"
+    ]
+  }
 }

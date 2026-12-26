@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c4f1069141bef8fff65a40f8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+  "startedAt": "2026-12-24T19:31:14Z",
+  "completedAt": "2026-12-24T19:36:59Z",
+  "assigned": [
+    "lk-0aea768d-b5f3-4559-9aa1-b51c428b0690",
+    "lk-1c0b15d0-01b1-429e-9070-8eb6c2e55ac7",
+    "lk-1f7ef859-1267-44f7-93d7-242f883fe524",
+    "lk-6de0073a-7a0a-4bf9-bea6-5fecdf8e241e",
+    "lk-72317679-ee5d-440e-aa8c-78710e1f84cd",
+    "lk-861357aa-03ee-4ca5-a954-f1dec81f01e8",
+    "lk-a7ea66da-3dc6-49fa-91ad-924e81639b5d",
+    "lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b",
+    "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873",
+    "lk-f7c57ee7-5875-49a5-a179-440aaedcd9a9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0aea768d-b5f3-4559-9aa1-b51c428b0690",
+      "inputSha256": "d6d1ec873721751c881a5283a773e1f47120ed7cbfaad5d4712bc7b909163680",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Gazette table of 29 April 2025 is image-only for text extraction; I compared rows A5-A13 by rendering Gazette pages 45482-45483 of the archived PDF, not by text quotation",
+        "Code wallon du Patrimoine (art. D.3, 45° and the regime for classified goods) not read",
+        "German-speaking Community version of art. R.IV.1-1 (only its heading paragraphs seen in context)",
+        "Amendments to art. R.IV.1-1 after the Justel update of 12 October 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "d6d1ec873721751c881a5283a773e1f47120ed7cbfaad5d4712bc7b909163680",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon planning-permit and architect nomenclature for building-envelope works that construction companies carry out in the Walloon Region.",
+        "blind": true
+      },
+      "notes": "Row A5 (grille or railing not visible from the public domain): exempt and no architect, confirmed. I verified the row text and column marks against a pdftotext -layout extraction of the archived Wallex PDF pages 1-4 and against rendered images of the authentic Gazette pages 45482-45483 (archived PDF pages 40-41), which show the same marks; the opening paragraphs, exceptions, limited-impact paragraph and definitions of art. R.IV.1-1 against the Gazette text and the Justel consolidation of the regulatory part (update 12-10-2026, sole amendment note ARW 2025-04-10/08 in force 1 May 2025); and the authorising art. D.IV.1 para. 2 and D.IV.16 in the decree-part consolidation (update 13-08-2026). No other ACTIVE record states the same row; lk-9c7a8c67 is SPLIT and lk-b0d7f514 MERGED."
+    },
+    {
+      "propositionId": "lk-1c0b15d0-01b1-429e-9070-8eb6c2e55ac7",
+      "inputSha256": "db63cb062776f3cd3fe727209e7cba3c23f09ba35b2f6c7bbe2bb7a02776d7ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Gazette table of 29 April 2025 is image-only for text extraction; I compared rows A5-A13 by rendering Gazette pages 45482-45483 of the archived PDF, not by text quotation",
+        "Code wallon du Patrimoine (art. D.3, 45° and the regime for classified goods) not read",
+        "German-speaking Community version of art. R.IV.1-1 (only its heading paragraphs seen in context)",
+        "Amendments to art. R.IV.1-1 after the Justel update of 12 October 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "db63cb062776f3cd3fe727209e7cba3c23f09ba35b2f6c7bbe2bb7a02776d7ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon planning-permit and architect nomenclature for building-envelope works that construction companies carry out in the Walloon Region.",
+        "blind": true
+      },
+      "notes": "Row A7 (doors/frames aimed at energy standards): exempt and no architect, confirmed. I verified the row text and column marks against a pdftotext -layout extraction of the archived Wallex PDF pages 1-4 and against rendered images of the authentic Gazette pages 45482-45483 (archived PDF pages 40-41), which show the same marks; the opening paragraphs, exceptions, limited-impact paragraph and definitions of art. R.IV.1-1 against the Gazette text and the Justel consolidation of the regulatory part (update 12-10-2026, sole amendment note ARW 2025-04-10/08 in force 1 May 2025); and the authorising art. D.IV.1 para. 2 and D.IV.16 in the decree-part consolidation (update 13-08-2026). No other ACTIVE record states the same row; lk-9c7a8c67 is SPLIT and lk-b0d7f514 MERGED."
+    },
+    {
+      "propositionId": "lk-1f7ef859-1267-44f7-93d7-242f883fe524",
+      "inputSha256": "bb0489da6122907069333b430d57d7995da7c6dea00cfc3289f7d00de9ac2368",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f00fc74e5de31cc985321be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-476a163eb66cd3573d4934f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Gazette table of 29 April 2025 is image-only for text extraction; I compared rows A5-A13 by rendering Gazette pages 45482-45483 of the archived PDF, not by text quotation",
+        "Code wallon du Patrimoine (art. D.3, 45° and the regime for classified goods) not read",
+        "German-speaking Community version of art. R.IV.1-1 (only its heading paragraphs seen in context)",
+        "Amendments to art. R.IV.1-1 after the Justel update of 12 October 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "bb0489da6122907069333b430d57d7995da7c6dea00cfc3289f7d00de9ac2368",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon planning-permit and architect nomenclature for building-envelope works that construction companies carry out in the Walloon Region.",
+        "blind": true
+      },
+      "notes": "Row A12: limited impact and no architect, confirmed; dependency on A11 bound. I verified the row text and column marks against a pdftotext -layout extraction of the archived Wallex PDF pages 1-4 and against rendered images of the authentic Gazette pages 45482-45483 (archived PDF pages 40-41), which show the same marks; the opening paragraphs, exceptions, limited-impact paragraph and definitions of art. R.IV.1-1 against the Gazette text and the Justel consolidation of the regulatory part (update 12-10-2026, sole amendment note ARW 2025-04-10/08 in force 1 May 2025); and the authorising art. D.IV.1 para. 2 and D.IV.16 in the decree-part consolidation (update 13-08-2026). No other ACTIVE record states the same row; lk-9c7a8c67 is SPLIT and lk-b0d7f514 MERGED.",
+      "dependencyDigests": {
+        "lk-a7ea66da-3dc6-49fa-91ad-924e81639b5d": "81c03607e71423e111a3d42e46266f762e00a9dadb886266a3264fe0238f2811"
+      }
+    },
+    {
+      "propositionId": "lk-6de0073a-7a0a-4bf9-bea6-5fecdf8e241e",
+      "inputSha256": "a62bee54b4de70c838e4782996208be5588607cc6c5dc8f04ece60ee4512296f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The unnumbered flat-roof cell is stated as a second condition of row A8, but it describes a different act (openings in a flat roof) with its own conditions, an alternative rather than a cumulative condition of the roof-slope act; read with the action it can suggest that flat-roof openings are also marked exempt, while the limitations correctly say its marks are unknown. The authentic Gazette p. 45483 shows the same unnumbered, unmarked cell.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the flat-roof cell from conditions to limitations (or state it as a separate alternative act whose column marks are unknown), and note that the Gazette p. 45483 shows the same unnumbered, unmarked cell."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Gazette table of 29 April 2025 is image-only for text extraction; I compared rows A5-A13 by rendering Gazette pages 45482-45483 of the archived PDF, not by text quotation",
+        "Code wallon du Patrimoine (art. D.3, 45° and the regime for classified goods) not read",
+        "German-speaking Community version of art. R.IV.1-1 (only its heading paragraphs seen in context)",
+        "Amendments to art. R.IV.1-1 after the Justel update of 12 October 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "a62bee54b4de70c838e4782996208be5588607cc6c5dc8f04ece60ee4512296f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon planning-permit and architect nomenclature for building-envelope works that construction companies carry out in the Walloon Region.",
+        "blind": true
+      },
+      "notes": "Row A8 (roof-slope openings): exempt and no architect, confirmed; the following flat-roof cell has no number and no marks in both the Wallex and the Gazette table. I verified the row text and column marks against a pdftotext -layout extraction of the archived Wallex PDF pages 1-4 and against rendered images of the authentic Gazette pages 45482-45483 (archived PDF pages 40-41), which show the same marks; the opening paragraphs, exceptions, limited-impact paragraph and definitions of art. R.IV.1-1 against the Gazette text and the Justel consolidation of the regulatory part (update 12-10-2026, sole amendment note ARW 2025-04-10/08 in force 1 May 2025); and the authorising art. D.IV.1 para. 2 and D.IV.16 in the decree-part consolidation (update 13-08-2026). No other ACTIVE record states the same row; lk-9c7a8c67 is SPLIT and lk-b0d7f514 MERGED."
+    },
+    {
+      "propositionId": "lk-72317679-ee5d-440e-aa8c-78710e1f84cd",
+      "inputSha256": "aa3a90897f009e11496fdbf1942579f244ccd61bc4ef159b327e622d5f545387",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f00fc74e5de31cc985321be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Gazette table of 29 April 2025 is image-only for text extraction; I compared rows A5-A13 by rendering Gazette pages 45482-45483 of the archived PDF, not by text quotation",
+        "Code wallon du Patrimoine (art. D.3, 45° and the regime for classified goods) not read",
+        "German-speaking Community version of art. R.IV.1-1 (only its heading paragraphs seen in context)",
+        "Amendments to art. R.IV.1-1 after the Justel update of 12 October 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "aa3a90897f009e11496fdbf1942579f244ccd61bc4ef159b327e622d5f545387",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon planning-permit and architect nomenclature for building-envelope works that construction companies carry out in the Walloon Region.",
+        "blind": true
+      },
+      "notes": "Row A10: limited impact and no architect, confirmed; dependencies on A7, A8, A9 bound. I verified the row text and column marks against a pdftotext -layout extraction of the archived Wallex PDF pages 1-4 and against rendered images of the authentic Gazette pages 45482-45483 (archived PDF pages 40-41), which show the same marks; the opening paragraphs, exceptions, limited-impact paragraph and definitions of art. R.IV.1-1 against the Gazette text and the Justel consolidation of the regulatory part (update 12-10-2026, sole amendment note ARW 2025-04-10/08 in force 1 May 2025); and the authorising art. D.IV.1 para. 2 and D.IV.16 in the decree-part consolidation (update 13-08-2026). No other ACTIVE record states the same row; lk-9c7a8c67 is SPLIT and lk-b0d7f514 MERGED.",
+      "dependencyDigests": {
+        "lk-1c0b15d0-01b1-429e-9070-8eb6c2e55ac7": "db63cb062776f3cd3fe727209e7cba3c23f09ba35b2f6c7bbe2bb7a02776d7ec",
+        "lk-6de0073a-7a0a-4bf9-bea6-5fecdf8e241e": "a62bee54b4de70c838e4782996208be5588607cc6c5dc8f04ece60ee4512296f",
+        "lk-f7c57ee7-5875-49a5-a179-440aaedcd9a9": "6000e9bcb925197ae17afd3901c8c775cd1ae78fab6b24cced228c9e9206a929"
+      }
+    },
+    {
+      "propositionId": "lk-861357aa-03ee-4ca5-a954-f1dec81f01e8",
+      "inputSha256": "d3423c2b1f1ad5f0c00f9f635ab65856f34529ec2559137db5b81621058d991b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f00fc74e5de31cc985321be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-476a163eb66cd3573d4934f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53a059af109fff713db0722b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Gazette table of 29 April 2025 is image-only for text extraction; I compared rows A5-A13 by rendering Gazette pages 45482-45483 of the archived PDF, not by text quotation",
+        "Code wallon du Patrimoine (art. D.3, 45° and the regime for classified goods) not read",
+        "German-speaking Community version of art. R.IV.1-1 (only its heading paragraphs seen in context)",
+        "Amendments to art. R.IV.1-1 after the Justel update of 12 October 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "d3423c2b1f1ad5f0c00f9f635ab65856f34529ec2559137db5b81621058d991b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon planning-permit and architect nomenclature for building-envelope works that construction companies carry out in the Walloon Region.",
+        "blind": true
+      },
+      "notes": "Row A13: exempt and no architect, confirmed (Wallex p. 67, Gazette p. 45483); dependencies on A11 and A12 bound. I verified the row text and column marks against a pdftotext -layout extraction of the archived Wallex PDF pages 1-4 and against rendered images of the authentic Gazette pages 45482-45483 (archived PDF pages 40-41), which show the same marks; the opening paragraphs, exceptions, limited-impact paragraph and definitions of art. R.IV.1-1 against the Gazette text and the Justel consolidation of the regulatory part (update 12-10-2026, sole amendment note ARW 2025-04-10/08 in force 1 May 2025); and the authorising art. D.IV.1 para. 2 and D.IV.16 in the decree-part consolidation (update 13-08-2026). No other ACTIVE record states the same row; lk-9c7a8c67 is SPLIT and lk-b0d7f514 MERGED.",
+      "dependencyDigests": {
+        "lk-1f7ef859-1267-44f7-93d7-242f883fe524": "bb0489da6122907069333b430d57d7995da7c6dea00cfc3289f7d00de9ac2368",
+        "lk-a7ea66da-3dc6-49fa-91ad-924e81639b5d": "81c03607e71423e111a3d42e46266f762e00a9dadb886266a3264fe0238f2811"
+      }
+    },
+    {
+      "propositionId": "lk-a7ea66da-3dc6-49fa-91ad-924e81639b5d",
+      "inputSha256": "81c03607e71423e111a3d42e46266f762e00a9dadb886266a3264fe0238f2811",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f00fc74e5de31cc985321be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-476a163eb66cd3573d4934f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Gazette table of 29 April 2025 is image-only for text extraction; I compared rows A5-A13 by rendering Gazette pages 45482-45483 of the archived PDF, not by text quotation",
+        "Code wallon du Patrimoine (art. D.3, 45° and the regime for classified goods) not read",
+        "German-speaking Community version of art. R.IV.1-1 (only its heading paragraphs seen in context)",
+        "Amendments to art. R.IV.1-1 after the Justel update of 12 October 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "81c03607e71423e111a3d42e46266f762e00a9dadb886266a3264fe0238f2811",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon planning-permit and architect nomenclature for building-envelope works that construction companies carry out in the Walloon Region.",
+        "blind": true
+      },
+      "notes": "Row A11: exempt and no architect, confirmed. I verified the row text and column marks against a pdftotext -layout extraction of the archived Wallex PDF pages 1-4 and against rendered images of the authentic Gazette pages 45482-45483 (archived PDF pages 40-41), which show the same marks; the opening paragraphs, exceptions, limited-impact paragraph and definitions of art. R.IV.1-1 against the Gazette text and the Justel consolidation of the regulatory part (update 12-10-2026, sole amendment note ARW 2025-04-10/08 in force 1 May 2025); and the authorising art. D.IV.1 para. 2 and D.IV.16 in the decree-part consolidation (update 13-08-2026). No other ACTIVE record states the same row; lk-9c7a8c67 is SPLIT and lk-b0d7f514 MERGED."
+    },
+    {
+      "propositionId": "lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b",
+      "inputSha256": "7388d59fd209380a37fdc88fa484b203c705c8cdc4742f82db8ecab20741eaa3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-059d433647db1230c24c0343",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070a53675a7bf6ae7552407b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7078c24e26ff3a89f14faaf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38cdee08379e3c52bce4be27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e693efaac58e58cf22b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d091fbc5ecbbbad776e35a8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e27dcb0ecfa6fc4664e45d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ae36c76a22aa3c19693cc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8875a5526389ddeb131e82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51fd0ba4617bd5628b303c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea986bb1b8baed4349586721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3091697348cc6a913acca4c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df2333e24d397afd71b646c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 1 December 1975 determining the characteristics of certain discs, signals and plates (not archived)",
+        "Successor traffic codes in force from 1 June 2027 (Flemish traffic regulation, Brussels code of the public road, Walloon decree) not verified for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "7388d59fd209380a37fdc88fa484b203c705c8cdc4742f82db8ecab20741eaa3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian road-traffic rule on site supervisors of works on the public road, relevant to construction companies working on public roads.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Gazette of 21 May 1999 (RD 7 May 1999 arts. 2 and 4, recitals, both languages) and the consolidated Road Code (text update 16-10-2026): art. 41.3.1, 2°, d) and 41.3.2 still hold the 1999 wording, no regional variant of art. 41. One amending article, consistent with kind amendment; no other ACTIVE record states the same amendment (lk-4a088aa2 is SPLIT; the Brussels and federal 2027 codes are distinct future rules). Attested non-blind: listed in knownReviewExposure and the record's limitations cite earlier review outcomes."
+    },
+    {
+      "propositionId": "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873",
+      "inputSha256": "ce32f3bacc81a5545b00d2fc53cd8b5cb176b921bce25a404069f640805de544",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The only condition is the ministerial decree's recital (the royal decree empowers site supervisors and the disc's characteristics must be fixed immediately); a recital is not a condition of art. 1. The sibling record lk-b89e0523 moved the equivalent recital to its limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Move the recital text from conditions to limitations, leaving conditions empty."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de8cfa0e5451e499a3567f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3330610e7c3435e8e8bf56fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af27bb28aad58c5b5bf51d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ea0f2769bf9db3863bb059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54296e676f09d4a8ced7b778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 1 December 1975 determining the characteristics of certain discs, signals and plates (not archived)",
+        "Successor traffic codes in force from 1 June 2027 (Flemish traffic regulation, Brussels code of the public road, Walloon decree) not verified for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "ce32f3bacc81a5545b00d2fc53cd8b5cb176b921bce25a404069f640805de544",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian road-traffic rule on site supervisors of works on the public road, relevant to construction companies working on public roads.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Gazette of 21 May 1999 (MD 7 May 1999, recitals, arts. 1 and 2, both languages). The 1975 ministerial decree is not archived and the record keeps its content unknown. No other ACTIVE record states the same amendment. Attested non-blind: listed in knownReviewExposure and the record's limitations cite earlier review outcomes."
+    },
+    {
+      "propositionId": "lk-f7c57ee7-5875-49a5-a179-440aaedcd9a9",
+      "inputSha256": "6000e9bcb925197ae17afd3901c8c775cd1ae78fab6b24cced228c9e9206a929",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f00fc74e5de31cc985321be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Gazette table of 29 April 2025 is image-only for text extraction; I compared rows A5-A13 by rendering Gazette pages 45482-45483 of the archived PDF, not by text quotation",
+        "Code wallon du Patrimoine (art. D.3, 45° and the regime for classified goods) not read",
+        "German-speaking Community version of art. R.IV.1-1 (only its heading paragraphs seen in context)",
+        "Amendments to art. R.IV.1-1 after the Justel update of 12 October 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "6000e9bcb925197ae17afd3901c8c775cd1ae78fab6b24cced228c9e9206a929",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon planning-permit and architect nomenclature for building-envelope works that construction companies carry out in the Walloon Region.",
+        "blind": true
+      },
+      "notes": "Row A9 with cumulative conditions a) to d): exempt and no architect, confirmed. I verified the row text and column marks against a pdftotext -layout extraction of the archived Wallex PDF pages 1-4 and against rendered images of the authentic Gazette pages 45482-45483 (archived PDF pages 40-41), which show the same marks; the opening paragraphs, exceptions, limited-impact paragraph and definitions of art. R.IV.1-1 against the Gazette text and the Justel consolidation of the regulatory part (update 12-10-2026, sole amendment note ARW 2025-04-10/08 in force 1 May 2025); and the authorising art. D.IV.1 para. 2 and D.IV.16 in the decree-part consolidation (update 13-08-2026). No other ACTIVE record states the same row; lk-9c7a8c67 is SPLIT and lk-b0d7f514 MERGED."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.9
+    }
+  ],
+  "effort": {
+    "toolCalls": 70
+  }
+}

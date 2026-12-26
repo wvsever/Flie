@@ -1,0 +1,693 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-b10d8115623de41defcb2ba0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rq1732a"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-25T08:54:45Z",
+  "completedAt": "2026-12-25T09:00:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "breyne-act-1971-recopy-2026-12",
+      "sourceSha256": "4ef78c9ae5dfc66e6e98cf50336c49ec829e285962455d012be1996bbc1dfa9d"
+    },
+    {
+      "sourceId": "breyne-royal-decree-1971",
+      "sourceSha256": "9aa6d3838c429792d332828c3a2b88e0a36d40bbf75a8159c5bf56f0e3a0d551"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    }
+  ],
+  "assigned": [
+    "lk-09315409-b113-43c5-93b0-08f956935e67",
+    "lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a",
+    "lk-48877c17-fa55-471f-bbfa-3c541f2f693c",
+    "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+    "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97",
+    "lk-c7fe3326-293b-4ecb-ac18-7124884bcd87",
+    "lk-d327f658-515f-40f3-8f82-f7eba75946a6",
+    "lk-e6d42f63-9898-4129-a8eb-027323d5c810"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09315409-b113-43c5-93b0-08f956935e67",
+      "inputSha256": "9d9a86f8c7e065712975aa1ec94e6fb1219cb73c43eb7c1d638546e5d90da743",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The title says the sentence was inserted by the royal decree of 21 September 1993. The Justel mark shows an amendment by that decree, not whether the sentence itself is new.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write \"as amended by\" instead of \"inserted by\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687f84aa9f6989ab684064c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0451ba77d4bcd1e09949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640548dd46225966650d524c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88ee44b41c34e55da8e270e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97": "c8e6f0a16bbf61119c386dfb3731fd89eab901af8c921aabaaa6f008eacdb02b"
+      },
+      "attestation": {
+        "propositionSha256": "9d9a86f8c7e065712975aa1ec94e6fb1219cb73c43eb7c1d638546e5d90da743",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms that sell, build or renovate dwellings under a contract within art. 1 of the Breyne Act. Start date 1993-10-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a",
+      "inputSha256": "ae3bfe1b412774c40f9a88c4d43ecbece3661887ad36c1a40f9e10b73cb1f68d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The words \"that does not otherwise meet the access criteria\" are not in the text: under art. 6 § 1 all motor vehicles qualify for a day pass. In practice only vehicles without access need one, but that is an inference.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write \"Driver or keeper of any motor vehicle\" and leave the practical remark to the limitations.",
+          "evidenceIds": ["e5"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The validity, the yearly maximum, the time of purchase and the price of the day pass are in one record. They describe one permission and its terms, so this is not raised as a reason to split.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none."
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2d2913cc3af35b2a46166a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ae3bfe1b412774c40f9a88c4d43ecbece3661887ad36c1a40f9e10b73cb1f68d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms whose vehicles use the Brussels low-emission zone. The archived copy is consolidated to 9 July 2026; the record has no structured start date. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-48877c17-fa55-471f-bbfa-3c541f2f693c",
+      "inputSha256": "9baf1f9151d87a1871d1922fd096683db8bdaff24cd6a180296c9989c38b4d79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687f84aa9f6989ab684064c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0451ba77d4bcd1e09949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640548dd46225966650d524c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88ee44b41c34e55da8e270e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9baf1f9151d87a1871d1922fd096683db8bdaff24cd6a180296c9989c38b4d79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms that sell, build or renovate dwellings under a contract within art. 1 of the Breyne Act. Start date 1993-10-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-5c88221f-c2d8-413e-9a3f-b36ed2ee36ee",
+      "inputSha256": "216e43f4715540229ededff97632b910105fcfb836e392120492ebb3135778a0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record presents the request procedure as the way to every derogation. Art. 8, first paragraph, limits it to the vehicles of art. 5 § 2, 1° (if not registered in Belgium), 2°, 2°/1, 3°, 4° and 7° to 14°. For 1° (if registered in Belgium), 5°, 6° and 15° to 18° Brussel Fiscaliteit grants the derogation itself from the data of art. 17, 1° and 5°, and publishes the derogations on its website. The record does not state this limit, so a keeper in those groups would wrongly be told to apply.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the request, decision period and renewal to the listed points of art. 5 § 2, and state the derogations granted without a request as a separate rule.",
+          "evidenceIds": ["e3", "e9"],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins separate rules with their own actor, trigger and period: the prior request with documents; the decision of Brussel Fiscaliteit within 62 days and refusal by silence; the risk of a fine until the decision; the appeal within 30 days; the five-year validity and the renewal three months before expiry; and the duty to report at once when the conditions are no longer met. They cannot be reviewed or used separately, and the single actor (the applicant) does not fit the authority's decision period.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into records for request and decision, appeal, validity and renewal, and the reporting duty, each with its own actor and period.",
+          "evidenceIds": ["e3", "e5", "e7", "e9"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "\"Filed beforehand\" rests on the first sentence of art. 8, which is not quoted. The electronic form, with paper only when electronic communication fails, is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the first two sentences of art. 8 and state the form."
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record says arts. 3.2.16, 3.2.23 and 3.4.1/1 of the Code were not read, although they are archived in brussels-air-climate-energy-code-2013. Art. 3.2.23 § 2 requires the appeal to state reasons, on the same 30-day period.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Read these articles and add the duty to give reasons to the appeal rule.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none."
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97",
+      "inputSha256": "c8e6f0a16bbf61119c386dfb3731fd89eab901af8c921aabaaa6f008eacdb02b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Only the presumptions of § 2 are named as exceptions. Under § 3 the court decides on the acceptance as far as an absent co-owner is concerned (record lk-c7fe3326), so for common parts acceptance can also rest on a decision instead of a jointly signed deed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the § 3 court decision and link lk-c7fe3326-293b-4ecb-ac18-7124884bcd87.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fccc21731258f763920d9e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddd278bbf6187d02d4d15aad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9885887c4591d43141767aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687f84aa9f6989ab684064c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0451ba77d4bcd1e09949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640548dd46225966650d524c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88ee44b41c34e55da8e270e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c8e6f0a16bbf61119c386dfb3731fd89eab901af8c921aabaaa6f008eacdb02b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms that sell, build or renovate dwellings under a contract within art. 1 of the Breyne Act. Start date 1993-10-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-c7fe3326-293b-4ecb-ac18-7124884bcd87",
+      "inputSha256": "5f47601f2f3c701ed2fab40596513ea43ffe8030346aec01340e5cdb6e67d4d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687f84aa9f6989ab684064c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0451ba77d4bcd1e09949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640548dd46225966650d524c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88ee44b41c34e55da8e270e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97": "c8e6f0a16bbf61119c386dfb3731fd89eab901af8c921aabaaa6f008eacdb02b"
+      },
+      "attestation": {
+        "propositionSha256": "5f47601f2f3c701ed2fab40596513ea43ffe8030346aec01340e5cdb6e67d4d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms that sell, build or renovate dwellings under a contract within art. 1 of the Breyne Act. Start date 1993-10-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-d327f658-515f-40f3-8f82-f7eba75946a6",
+      "inputSha256": "31fd1ae22f85f7ffafbdedd761c83a773c80c5511de5a629c2683b0ce020f9ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687f84aa9f6989ab684064c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0451ba77d4bcd1e09949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640548dd46225966650d524c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88ee44b41c34e55da8e270e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97": "c8e6f0a16bbf61119c386dfb3731fd89eab901af8c921aabaaa6f008eacdb02b"
+      },
+      "attestation": {
+        "propositionSha256": "31fd1ae22f85f7ffafbdedd761c83a773c80c5511de5a629c2683b0ce020f9ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms that sell, build or renovate dwellings under a contract within art. 1 of the Breyne Act. Start date 1993-10-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-e6d42f63-9898-4129-a8eb-027323d5c810",
+      "inputSha256": "c038071fb042dfc5be4d2c0c546149049d38685bcf74ea399f75d531a91293e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The start of 31 March 2024 comes from the art. 14/6 fine, the latest part of the record. The one-year rule itself is older. The note says so, but a reader of the date alone could think otherwise.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9885887c4591d43141767aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3de74f20f5cd28e9248f588f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0526cf7ed461abd518340a83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1e5a6eb73e958b405790d79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f93db70be4e8ea70836b4574",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47e57df884db7788cfd8a59b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a4b69397468bf470416900d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38915a22cc35d17ab8509fd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2e7c5aa58ace85493a35a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687f84aa9f6989ab684064c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0451ba77d4bcd1e09949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640548dd46225966650d524c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88ee44b41c34e55da8e270e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c038071fb042dfc5be4d2c0c546149049d38685bcf74ea399f75d531a91293e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms that sell, build or renovate dwellings under a contract within art. 1 of the Breyne Act. Start date 2024-03-31 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.0
+    }
+  ]
+}

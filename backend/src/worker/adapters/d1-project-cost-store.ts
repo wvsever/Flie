@@ -1,0 +1,55 @@
+import type {
+  EstimatedKind,
+  ProjectCosts,
+  ProjectCostStore,
+} from '../../application/project-costs';
+
+/** The sums of BC10's cost comparison (ADR 0191), in one batch. Nothing is stored. */
+export class D1ProjectCostStore implements ProjectCostStore {
+  constructor(private readonly db: D1Database) {}
+
+  async read(projectId: string): Promise<ProjectCosts> {
+    const [estimated, recorded] = await this.db.batch([
+      // The current accepted version of each quotation, as the stop sheet reads it.
+      this.db
+        .prepare(
+          `SELECT l.kind, count(*) AS lines, sum(l.unit_cost_cents IS NULL) AS withoutCost,
+             CAST(COALESCE(sum(round(l.quantity_thousandths * l.unit_cost_cents / 1000.0)), 0)
+               AS INTEGER) AS costCents,
+             sum(CASE WHEN l.unit = 'hour' THEN l.quantity_thousandths ELSE 0 END) AS hoursThousandths
+           FROM quotation_lines l JOIN quotation_revisions r ON r.id = l.revision_id
+           JOIN quotations q ON q.id = r.quotation_id
+           WHERE q.project_id = ? AND r.state = 'accepted' AND r.number = (
+             SELECT max(n.number) FROM quotation_revisions n
+             WHERE n.quotation_id = q.id AND n.state = 'accepted')
+           GROUP BY l.kind`,
+        )
+        .bind(projectId),
+      this.db
+        .prepare(
+          `SELECT
+             (SELECT count(*) FROM supplier_invoices WHERE project_id = ?1) AS invoices,
+             (SELECT COALESCE(sum(CASE kind WHEN 'credit-note' THEN -net_cents ELSE net_cents END), 0)
+              FROM supplier_invoices WHERE project_id = ?1) AS invoicedCents,
+             (SELECT count(*) FROM expense_receipts e JOIN worksites s ON s.id = e.worksite_id
+              WHERE s.project_id = ?1 AND e.state = 'approved') AS receipts,
+             (SELECT COALESCE(sum(e.amount_cents), 0) FROM expense_receipts e
+              JOIN worksites s ON s.id = e.worksite_id
+              WHERE s.project_id = ?1 AND e.state = 'approved') AS receiptCents,
+             (SELECT count(*) FROM purchase_orders o JOIN worksites s ON s.id = o.worksite_id
+              WHERE s.project_id = ?1 AND o.state <> 'cancelled' AND NOT EXISTS (
+                SELECT 1 FROM supplier_invoice_orders m WHERE m.order_id = o.id)
+                AND NOT EXISTS (
+                SELECT 1 FROM supplier_invoice_more_lines m WHERE m.order_id = o.id)) AS orders`,
+        )
+        .bind(projectId),
+    ]);
+    const row = (recorded?.results[0] ?? {}) as Partial<Record<string, number>>;
+    return {
+      estimated: (estimated?.results ?? []) as EstimatedKind[],
+      invoices: { count: row['invoices'] ?? 0, netCents: row['invoicedCents'] ?? 0 },
+      receipts: { count: row['receipts'] ?? 0, amountCents: row['receiptCents'] ?? 0 },
+      ordersWithoutInvoice: row['orders'] ?? 0,
+    };
+  }
+}

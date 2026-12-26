@@ -13,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
+import { AccidentFollowUp } from './accident-follow-up';
 import {
   declareBy,
   FORM_ONLY,
@@ -63,7 +64,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-accidents',
-  imports: [RouterLink],
+  imports: [RouterLink, AccidentFollowUp],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -332,6 +333,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
               <span id="accident-handling-hint" class="muted small">{{
                 i18n.t('accidents.handlingHint')
               }}</span>
+              @if (draft().handling === 'first-aid') {
+                <p class="small" data-register>{{ i18n.t('accidents.firstAidRegister') }}</p>
+              }
             </div>
             @if (draft().handling === 'declare') {
               <div class="form-row">
@@ -342,11 +346,15 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                   <input
                     id="accident-worsened"
                     type="date"
+                    aria-describedby="accident-worsened-hint"
                     [min]="draft().happenedOn"
                     [max]="today()"
                     [value]="draft().worsenedOn"
                     (input)="set('worsenedOn', $any($event.target).value)"
                   />
+                  <span id="accident-worsened-hint" class="muted small">{{
+                    i18n.t('accidents.worsenedHint')
+                  }}</span>
                 </div>
                 <div class="field grow">
                   <label class="field-label" for="accident-declared">{{
@@ -411,6 +419,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                         <dd>{{ fact.value }}</dd>
                       }
                     </dl>
+                    <flie-accident-follow-up [accident]="accident" />
                     <p class="small">{{ i18n.t('accidents.formOnly') }}</p>
                     <ul class="small">
                       @for (item of formOnly; track item) {

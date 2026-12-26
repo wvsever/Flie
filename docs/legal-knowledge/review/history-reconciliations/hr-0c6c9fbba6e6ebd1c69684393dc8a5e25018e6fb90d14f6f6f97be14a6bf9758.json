@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-3e3113c2d6d1d83f797e79816833bd196a9042fdc17207a51143299118965a8a",
+        "assessmentSha256": "3e3113c2d6d1d83f797e79816833bd196a9042fdc17207a51143299118965a8a",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json"
+      },
+      {
+        "assessmentId": "qa-83185df8bd253052f3772e5be446ee247bf4e3d980b0045f65ef2e64eacc7b16",
+        "assessmentSha256": "83185df8bd253052f3772e5be446ee247bf4e3d980b0045f65ef2e64eacc7b16",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-b2bf232e3be2de60e495c734b7c6cf85f7c93faeed686b828583a80ed94fa284",
+        "assessmentSha256": "b2bf232e3be2de60e495c734b7c6cf85f7c93faeed686b828583a80ed94fa284",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "8842a73eaeabd940ba192668a985d25b0b75f3880690603a7ceb9a57f5f69153",
+    "propositionId": "lk-26d0bc62-32af-4f48-9ed4-b1fc95fef6b9",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:58:00Z",
+        "disposition": "REJECT",
+        "itemSha256": "c8bdc5e1cb85a5837641b96c170aa524d93b10836435f700da79f217590f1992",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c8f7d5fac997f3768ec28b00b4551fbd3e1de68a5f096d942276f7bab127a589",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T20:10:33Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "cdf416fcefaac3848a4a6d76dc855a7433fe13dd06d160b6c9540f35115da2dd",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "21e5cd5ca60365d5ea77c9eab7b3860738f4aecaf1f1cf4213c078e00b3b45fe",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-24T21:31:21Z",
+        "disposition": "PASS",
+        "itemSha256": "09baa955c26dc2d3886766527bb2fcd01a364d4c976bee1371da720189a05ac2",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json",
+        "resultSha256": "30924186772ef740a92c554e2e963096e8b1674b976d75206622ac82f86b3397",
+        "reviewerSession": "claude-20261224-rv365a"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-2132988e47dde934ed00257a",
+  "fence": 2493,
+  "reviewerSession": "claude-20261224-rc365a",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "VERIFIED_RECONCILIATION",
+  "differenceDimensions": ["SCOPE", "EVIDENCE_AVAILABILITY", "MATERIALITY"],
+  "scope": "Flemish Energy Decree (flemish-energy-decree-2009), article 12.6.1 §§2, 4, 5 and 6 (Codex version from 27 May 2024), and article 5 of the single-desk decree of 4 February 2022 (flemish-single-desk-premiums-decree-2022-02-04). Whether that article 5 is the complete procedure meant by §5 was not decided. Not assessed: authentic publication, the amending acts and legal force on any date; the version dates are Codex metadata.",
+  "conclusion": "The three reviews agree in substance. Article 12.6.1 §5 tells the Flemish Government to set the method by which the designated services, or the distribution network operator or its operating company, check that the personal data are correct and up to date. The record says exactly that and claims neither an existing procedure nor a duty for private companies. The oldest review warns against such a reading, but the record does not contain it, so this is a request for links and not an error. The second review asks for proof of current force. The third finds nothing to correct. One useful addition: the archive does hold a related rule. Article 5 of the single-desk decree of 4 February 2022 requires all reasonable measures to keep the data correct and to erase or correct wrong data at once. Whether this fully carries out §5 is not stated there. It does not change the meaning of the record. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It says the text supports a Government duty to prescribe a procedure, not a finished procedure or a private mandate. The text confirms this, and the record already says the same. Its request to link §§2, 3, 4 and 6 is a wish for context, rated minor; REJECT mainly keeps the earlier rejection.",
+    "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It reads §5 the same way and separates it from retention (§4) and the non-derogation rule (§6), which is right. Its only finding is unproven current force. INCOMPLETE is therefore an evidence label.",
+    "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json": "It passed the record without findings, and the wording of §5 supports that. It did not mention that the archive holds an accuracy rule in article 5 of the single-desk decree. That is missing context, not an error in the record."
+  },
+  "evidence": [
+    {
+      "passageId": "p-72ebf91a9bee1c6684437964",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504095",
+      "provision": "Article 12.6.1, paragraph 5: Government sets the method for accurate data",
+      "passageSha256": "6fb609265e590ce04533ef5354fbe5ffa6ad8f18348352c95c4d185f190a39bd"
+    },
+    {
+      "passageId": "p-5fe265e27ad2c0fee6a192e8",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504095",
+      "provision": "Article 12.6.1, paragraph 2: designated services and network operator",
+      "passageSha256": "4c0be1b680898aa79d9c392f8f969a786d59388ed19b2bfc1ed28599bbaecd03"
+    },
+    {
+      "passageId": "p-e7955457a2ab84643a42f642",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "versionId": "",
+      "provision": "Article 5 of the single-desk decree of 4 February 2022: accuracy of personal data",
+      "passageSha256": "965113550042ff28089c0b6dddd1ccb3ea37b3b4ca7c2ebc6b14f4e373872d6c"
+    }
+  ],
+  "blockers": []
+}

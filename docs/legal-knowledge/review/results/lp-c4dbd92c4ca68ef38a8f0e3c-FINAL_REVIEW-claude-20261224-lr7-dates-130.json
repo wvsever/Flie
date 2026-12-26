@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c4dbd92c4ca68ef38a8f0e3c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-130"
+  },
+  "baseCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+  "startedAt": "2026-12-24T20:40:34Z",
+  "completedAt": "2026-12-24T20:52:30Z",
+  "assigned": [
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+    "lk-267c0d4f-320c-4c56-b01f-44843e281977",
+    "lk-28ae2a09-0bc4-4a68-a529-b91cfe68cf72",
+    "lk-33da59a3-4f82-48a5-b687-7b995771d11a",
+    "lk-3a9b329e-89d8-4778-afec-8e8347b726ce",
+    "lk-61a6f066-cbbd-4876-9667-c2b5cd6088bf",
+    "lk-64b49540-c033-409d-b884-0088894ec8db",
+    "lk-68e8d040-21b7-464c-b9c0-e6c40f7a9f58",
+    "lk-7fd207e3-a390-4eb1-ae76-70f527cf98db",
+    "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+    "lk-b00f1931-0547-4f75-9e3d-87eb37df6710",
+    "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+    "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+    "lk-e3751165-e778-47a2-9358-f6c71dd9d46f",
+    "lk-e723b887-29ed-403b-a23e-b5db1349fd5f",
+    "lk-f17070ca-a6af-4c75-80d4-8355a94c6d34"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+      "inputSha256": "8b34423b1a0043cdf8469d5bdd6ce7de07a586c2ec691594933e05c65c0bdec9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2017-04-01 compared with the bracket markers and footnotes of the archived consolidated decree; no later marker changes the parts stated. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "8b34423b1a0043cdf8469d5bdd6ce7de07a586c2ec691594933e05c65c0bdec9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "6948734e643aab33361b7cf78036b4dd99e0b04d414ccb8aefe88366ac453045"
+      }
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+      "inputSha256": "e83b5911bc0303359787bb147562994862ccfce0b779f60f7387b1a30c8af2bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 1 July 2022 rests only on art. 40 of the Royal Decree of 20 May 2022, which corrects a Dutch spelling ('erkenningprocedure' to 'erkenningsprocedure') in point 5.4. The rule in substance is older; the latest change of substance among the parts stated is the scope in point 1.2, in force 1 April 2017. The date is later than necessary but does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 1 April 2017 with the scope marker (art. 91 of the Royal Decree of 7 December 2016), or say in the note that the 2022 change is only a spelling correction.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "e83b5911bc0303359787bb147562994862ccfce0b779f60f7387b1a30c8af2bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "6948734e643aab33361b7cf78036b4dd99e0b04d414ccb8aefe88366ac453045"
+      }
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+      "inputSha256": "41fa72b22c46d2729f132cd638003974abb92d1530dcc70aaeee8818e5651a83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb932ad25165e09fe3d178f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2017-04-01 compared with the bracket markers and footnotes of the archived consolidated decree; no later marker changes the parts stated. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "41fa72b22c46d2729f132cd638003974abb92d1530dcc70aaeee8818e5651a83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "6948734e643aab33361b7cf78036b4dd99e0b04d414ccb8aefe88366ac453045"
+      }
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+      "inputSha256": "64cd6211605f16232cae81bae55ba4b168d07cf0044582de78e3a883b91b8461",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2017-04-01 compared with the bracket markers and footnotes of the archived consolidated decree; no later marker changes the parts stated. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "64cd6211605f16232cae81bae55ba4b168d07cf0044582de78e3a883b91b8461",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "6948734e643aab33361b7cf78036b4dd99e0b04d414ccb8aefe88366ac453045"
+      }
+    },
+    {
+      "propositionId": "lk-267c0d4f-320c-4c56-b01f-44843e281977",
+      "inputSha256": "f9e14f91df075310c307ec55cefdc60fb2599953e9869b10ea2d9b1b887c8508",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db365f71a2b12d78682f68e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "f9e14f91df075310c307ec55cefdc60fb2599953e9869b10ea2d9b1b887c8508",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-28ae2a09-0bc4-4a68-a529-b91cfe68cf72",
+      "inputSha256": "492b8477f0ad1b80c29fec20e2d403997d2f8ba6c710ad41554139ce744d823b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "492b8477f0ad1b80c29fec20e2d403997d2f8ba6c710ad41554139ce744d823b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-33da59a3-4f82-48a5-b687-7b995771d11a",
+      "inputSha256": "76c7d65686001a6111c9fab24445ab055fdd7b3a6916310b8ccaac87361761bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "76c7d65686001a6111c9fab24445ab055fdd7b3a6916310b8ccaac87361761bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3a9b329e-89d8-4778-afec-8e8347b726ce",
+      "inputSha256": "56852af750b1884ae80c7f5db23181c0205f83339d1c4da8a0bfad6d534aabd6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2017-04-01 compared with the bracket markers and footnotes of the archived consolidated decree; no later marker changes the parts stated. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "56852af750b1884ae80c7f5db23181c0205f83339d1c4da8a0bfad6d534aabd6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "6948734e643aab33361b7cf78036b4dd99e0b04d414ccb8aefe88366ac453045"
+      }
+    },
+    {
+      "propositionId": "lk-61a6f066-cbbd-4876-9667-c2b5cd6088bf",
+      "inputSha256": "237165f3cdc563c304c41bb8dda3281ad676bb4eec214c5a9b09bb03e3eec1b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9e0d9e7c15c333cbc355a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7957e4052cbcde3a8e9c21c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c32fb329a34283647e0ab8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-629c0ca711e62f962f1efa17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed711ae820276c04beac6130",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2006-08-01 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "237165f3cdc563c304c41bb8dda3281ad676bb4eec214c5a9b09bb03e3eec1b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to employers of manual workers, including construction companies, that use temporary unemployment.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-64b49540-c033-409d-b884-0088894ec8db",
+      "inputSha256": "703e579aff5a756da66861f80a3c672893a15a23c8a737dd947f5c758c1f16ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "703e579aff5a756da66861f80a3c672893a15a23c8a737dd947f5c758c1f16ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-68e8d040-21b7-464c-b9c0-e6c40f7a9f58",
+      "inputSha256": "c0c6f9edafaa668f4a2e02dc76ff0426647511d0ad0d7462f12dfefd313e9c34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebcc86185fdf1645bbd7ddd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2012-01-01 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "c0c6f9edafaa668f4a2e02dc76ff0426647511d0ad0d7462f12dfefd313e9c34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to private employers that suspend contracts of white-collar employees for economic reasons, which can include construction companies in difficulty.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-23bf0453-8653-4058-b393-280b2ea1fd70": "ed354d6489531b84ad19a6de7ca8a8105cd9bc2b8b6ffc9254f38cef6137b6b3",
+        "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe": "75e9d9e0fb5c7941ea6fa9b9ed3c6b4f40ae1c07d17ee7ef2646deeab86e1f06"
+      }
+    },
+    {
+      "propositionId": "lk-7fd207e3-a390-4eb1-ae76-70f527cf98db",
+      "inputSha256": "865787ef09549d3ce62d9e034a20eacc5e6979638b8cabe0564d89b182a96ea9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6970cae28ef32fd25596e58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3402840c7199f4b1e01110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a01b3700fdaa97870e42bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d9747fe69ddd0976ce9f89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32cbec45529fd8e9af412372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9607fbe840456fc2f8e159e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-196dc0018b5d52c865b674d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68f45fba816c17bac0bfe17e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acfbb25dc46a4c863219571",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2011-10-01 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "865787ef09549d3ce62d9e034a20eacc5e6979638b8cabe0564d89b182a96ea9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to employers of manual workers, including construction companies, that use temporary unemployment.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+      "inputSha256": "5961d8f3faea93c6b3593bf43f93c955724df7e4771247a6a014ed94b371ba95",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8858110aa775d2c61cb167d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2012-01-01 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "5961d8f3faea93c6b3593bf43f93c955724df7e4771247a6a014ed94b371ba95",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to private employers that suspend contracts of white-collar employees for economic reasons, which can include construction companies in difficulty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b00f1931-0547-4f75-9e3d-87eb37df6710",
+      "inputSha256": "0749fdd09392b4890a3482ace5b1dc00d554a5788bc092cd96e19e50cc58d071",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35347c55252aeb07af5a9e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a720149dbb3562e262ba60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58d48e9283405b15862a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e13e692c4d79eb116b20ac5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e076038a353ee8d1ba96128b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b650332081dddd908632581",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2014-03-23 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "0749fdd09392b4890a3482ace5b1dc00d554a5788bc092cd96e19e50cc58d071",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to employers of manual workers, including construction companies, that use temporary unemployment.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+      "inputSha256": "952833730e1ef442e58c5f84c0ac86f8250b6854c31d97600e2b68d93d46fe81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8858110aa775d2c61cb167d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2012-01-01 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "952833730e1ef442e58c5f84c0ac86f8250b6854c31d97600e2b68d93d46fe81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to private employers that suspend contracts of white-collar employees for economic reasons, which can include construction companies in difficulty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+      "inputSha256": "50440c00c1f1f75381e0e37eacec9f60f119588c3a114f76cdcc688a165f6003",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2016-08-01 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "50440c00c1f1f75381e0e37eacec9f60f119588c3a114f76cdcc688a165f6003",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to private employers that suspend contracts of white-collar employees for economic reasons, which can include construction companies in difficulty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e3751165-e778-47a2-9358-f6c71dd9d46f",
+      "inputSha256": "1c93c547c355502737e238d5179003e2d95c7978bbb9c55b1f9b9e3c403d97f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74474ce5c59477fc2d4308b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2014-03-23 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "1c93c547c355502737e238d5179003e2d95c7978bbb9c55b1f9b9e3c403d97f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to employers of manual workers, including construction companies, that use temporary unemployment.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e723b887-29ed-403b-a23e-b5db1349fd5f",
+      "inputSha256": "e84e7d83e89429bc87bb724afcac037692a131a8e658fdd036b6630ed7bd704c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2012-10-01 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "e84e7d83e89429bc87bb724afcac037692a131a8e658fdd036b6630ed7bd704c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to private employers that suspend contracts of white-collar employees for economic reasons, which can include construction companies in difficulty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f17070ca-a6af-4c75-80d4-8355a94c6d34",
+      "inputSha256": "e6964845749be4c13bd175e6709e8a6bdbc4d0a60cd991329c9ea12747b35576",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f0efbc4df12e0456c37f51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74474ce5c59477fc2d4308b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-455845fada78637380d28b52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts and decrees themselves (read only through the consolidated text and its footnotes)"
+      ],
+      "notes": "Start date 2014-03-23 compared with the full cited articles and all their markers and footnotes in the archived consolidations. No later marker changes the parts stated. OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "e6964845749be4c13bd175e6709e8a6bdbc4d0a60cd991329c9ea12747b35576",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule applies to employers of manual workers, including construction companies, that use temporary unemployment.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run by the remote factory executor at 931d47493dffaf51f3b370867667dd8e27bf4a8d"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.8,
+      "detail": "run by the remote factory executor at 931d47493dffaf51f3b370867667dd8e27bf4a8d"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "sourceSha256": "4f6b1702b30aa1943e523de6dd3bd4256fc79bd451e995b4f9975ee1f7cfdc9f"
+    },
+    {
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    },
+    {
+      "sourceId": "normal-wage-bad-weather-royal-decree-1999-05-03",
+      "sourceSha256": "b544e1c6aaef146267d7200022002300be5ada4358d273c6521b477db5eaad6b"
+    },
+    {
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8"
+    },
+    {
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61"
+    },
+    {
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf"
+    },
+    {
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ]
+}

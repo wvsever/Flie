@@ -103,6 +103,9 @@ describe('Vehicles', () => {
       category: 'n1',
       euroStandard: 'euro-6d-temp',
       n1Class: 'ii',
+      n2Mass: null,
+      mobileCrane: false,
+      hybridCo2: null,
       firstRegisteredOn: '2020-10-01',
       version: 1,
     });
@@ -137,10 +140,10 @@ describe('Vehicles', () => {
     expect(inspection).toHaveLength(3);
     type('#paper-kind-v1', 'exceptional-transport');
     await settle(fixture);
-    // The Walloon on-board line, as help text only (ADR 0049 amendment of 7 December 2026).
-    expect(root.querySelector('[data-on-board]')?.textContent).toContain(
-      'Walloon decree of 4 April 2019, art. 8, § 2',
-    );
+    // The on-board line, as help text only (ADR 0049 amendment of 7 December 2026).
+    const onBoard = root.querySelector('[data-on-board]')?.textContent;
+    expect(onBoard).toContain('royal decree of 2 June 2010, art. 36');
+    expect(onBoard).toContain('decree of 4 April 2019 applies (art. 8, § 2)');
     expect(pages()).toHaveLength(3);
     expect(pages().some((url) => inspection.includes(url))).toBe(false);
     type('#paper-until-v1', '2027-04-05');

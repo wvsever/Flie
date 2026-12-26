@@ -83,6 +83,10 @@ it('adds up a month per worker and kind of weather (BC6)', async () => {
   http
     .expectOne('/api/v1/worksites')
     .flush({ worksites: [{ id: 's1', address: 'Harbour Lane 12, Exampletown' }] });
+  const stored = { id: 'n1', version: 1, workerId: 'w1', month: '2027-02', number: 'DEMO-0001' };
+  http
+    .expectOne('/api/v1/weather-notice-numbers')
+    .flush({ enabled: true, records: [{ ...stored, id: 'n0', month: '2027-01' }, stored] });
   for (const request of http.match(() => true))
     request.flush({ status: 503 }, { status: 503, statusText: 'Service Unavailable' });
   await settle(fixture);
@@ -90,6 +94,7 @@ it('adds up a month per worker and kind of weather (BC6)', async () => {
   expect(facts).toContain('Harbour Lane 12, Harbour Lane 12, Exampletown');
   expect(facts).toContain('by 4 Feb 2027 at the latest');
   expect(root.textContent).toContain('not everything could be checked');
+  expect(facts).toContain('RVA receipt number typed by the office: DEMO-0001');
 
   // The service year is read only when asked: five months, from October to the month shown.
   const count = [...root.querySelectorAll('button')].find((button) =>

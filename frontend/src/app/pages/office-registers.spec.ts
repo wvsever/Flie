@@ -7,9 +7,9 @@ import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { ApprenticesPage } from './apprentices';
 import { LeaveBalances } from './leave-balances';
+import { PeopleReminders } from './people-reminders';
 import { PlanApprentices } from './plan-apprentices';
 import { SickPayList } from './sick-pay-list';
-import { SickPayReminder } from './sick-pay-reminder';
 import { TrainingsPage } from './trainings';
 
 // The office's registers (ADRs 0141 to 0144); synthetic data only.
@@ -163,19 +163,21 @@ describe('SickPayList', () => {
   });
 
   it('reminds on the Overview with a number and a day, never a person', async () => {
-    create(SickPayReminder);
+    create(PeopleReminders);
+    http.expectOne('/api/v1/worker-requests/due').flush({ requests: [] });
     await answered('/sick-pay-claims/due', {
       certificates: [{ firstDay: today, kind: 'certificate' }],
     });
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(text('[data-sick-pay-reminder]')).toContain('Sick notes still to send: 1.');
+      expect(text('[data-reminder]')).toContain('Sick notes still to send: 1.');
     });
     expect(root.querySelector('a')?.getAttribute('href')).toBe('/plan/sick-pay-list');
   });
 
   it('shows nothing on the Overview when there is nothing to send', async () => {
-    create(SickPayReminder);
+    create(PeopleReminders);
+    http.expectOne('/api/v1/worker-requests/due').flush({ requests: [] });
     await answered('/sick-pay-claims/due', { certificates: [] });
     expect(root.textContent.trim()).toBe('');
   });
@@ -283,6 +285,77 @@ describe('TrainingsPage', () => {
     fixture.detectChanges();
     expect(root.querySelector('.printing')).toBeNull();
     print.mockRestore();
+  });
+});
+
+describe('TrainingsPage beside the safety qualifications (ADR 0180)', () => {
+  const day = shiftDays(today, -10);
+  const training = {
+    id: ID,
+    version: 1,
+    title: 'Forklift course (demo)',
+    provider: null,
+    kind: 'other',
+    formal: true,
+    startsOn: day,
+    endsOn: day,
+    plannedPeople: null,
+    planSentOn: null,
+    planApprovedOn: null,
+    proof: null,
+    askedOn: null,
+    outcome: null,
+    outcomeOn: null,
+    attendance: [
+      { workerId: LEE, date: day, minutes: 480 },
+      { workerId: MIA, date: day, minutes: 480 },
+    ],
+  };
+
+  it('records a qualification only for who is ticked, and nobody is at first', async () => {
+    await open(TrainingsPage, '/trainings', { enabled: true, records: [training] });
+    press('Record qualifications from Forklift course (demo)');
+    await answered('/safety', { qualifications: [] });
+    const ticks = [...root.querySelectorAll<HTMLInputElement>('[data-attendee] input')];
+    expect(ticks.map(({ checked }) => checked)).toEqual([false, false]);
+    fill(`qualify-kind-${ID}`, 'forklift');
+    ticks[0]?.click();
+    fixture.detectChanges();
+    press('Save the qualifications');
+    expect(await sent('POST', '/safety-qualifications')).toMatchObject({
+      workerId: LEE,
+      kind: 'forklift',
+      obtainedOn: day,
+    });
+    await answered('/safety', {
+      qualifications: [
+        { workerId: LEE, kind: 'forklift', label: null, obtainedOn: day, exemptionReason: null },
+      ],
+    });
+    expect(root.textContent).toContain('Qualifications saved: 1.');
+    expect(root.querySelector<HTMLInputElement>(`[data-attendee="${LEE}"] input`)?.disabled).toBe(
+      true,
+    );
+  });
+
+  it('lists what ends soon when asked, and starts a training from it', async () => {
+    await open(TrainingsPage, '/trainings', { enabled: true, records: [] });
+    press('Show the list');
+    await answered('/safety', {
+      qualifications: [
+        {
+          workerId: MIA,
+          kind: 'forklift',
+          label: null,
+          obtainedOn: shiftDays(today, -1800),
+          validUntil: shiftDays(today, 20),
+          exemptionReason: null,
+        },
+      ],
+    });
+    expect(text('[data-needs]')).toContain('Mia Example (demo): ends on');
+    press('Plan a training: Forklift');
+    expect(root.querySelector<HTMLInputElement>('#training-title')?.value).toBe('Forklift');
   });
 });
 

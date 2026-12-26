@@ -66,6 +66,11 @@ export interface Env {
   readonly MAIL_FROM?: string;
   /** Secret. */
   readonly MAIL_API_KEY?: string;
+  /**
+   * Handing structured invoices to a Peppol provider (ADR 0184): "mock" sends nothing and answers
+   * on a loopback host only. No real provider is supported yet; any other value is off.
+   */
+  readonly EINVOICE_PROVIDER?: string;
   /** Material rows the nightly retention run deletes, 1 to 1000; 12 when unset. */
   readonly MATERIAL_ROWS_PER_NIGHT?: string;
   /**
@@ -81,7 +86,7 @@ export interface Env {
   /** Secret. */
   readonly CIAO_PRIVATE_KEY?: string;
   /**
-   * RSZ's Catena, reading only (ADR 0043): off unless "enabled", with the same kind of settings as
+   * RSZ's Catena, reading only (ADR 0043, ADR 0187): off unless "enabled", with the same kind of settings as
    * CIaO: CATENA_ENVIRONMENT, CATENA_CLIENT_ID, CATENA_KEY_ALGORITHM and the secret
    * CATENA_PRIVATE_KEY. No configuration in the repository sets any of them.
    */

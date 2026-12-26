@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-61c3cedb-5334-49ef-b6d4-6223e6204843",
+  "kind": "exception",
+  "title": "Flexi-job pay above the maximum exempt amount is excluded from the separate taxation of art. 171, from assessment year 2025 (CIT 92, art. 171/1)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-ebda1d4317709782a200a747",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"Art. 171/1. Artikel 171 is niet van toepassing op de bezoldigingen die worden betaald of toegekend in uitvoering van de flexi-jobarbeidsovereenkomst als bedoeld in artikel 3, 4°, van de wet van 16 november 2015 houdende diverse bepalingen inzake sociale zaken maar die niet worden vrijgesteld bij toepassing van artikel 38, § 1, eerste lid, 29°, omwille van het overschrijden van het in diezelfde bepaling vermelde maximumbedrag.\""
+    },
+    {
+      "id": "e2",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-c0ba53a7668c085e2d24e8d8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 7, 3°, 8, 9 en 10 zijn van toepassing vanaf aanslagjaar 2025."
+    },
+    {
+      "id": "e3",
+      "sourceId": "circular-2026-c-40-overtime-road-rail-works",
+      "sourceSha256": "972c55af279d12d7daf5200e38826afa3e171f9cb6dc8dcfdc9ad1a2dee84dfe",
+      "passageId": "p-0aed704a21af0181cc9f28b5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor het inkomstenjaar 2024, aanslagjaar 2025"
+    }
+  ],
+  "actor": {
+    "text": "Workers paid under a flexi-job employment contract within the meaning of art. 3, 4°, of the Act of 16 November 2015 (and their employers' payroll).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Art. 171 (separate taxation) does not apply to flexi-job pay that is not exempt because it exceeds the maximum amount of art. 38, § 1, first paragraph, 29°.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Only pay that is not exempt because the maximum amount is exceeded.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "From assessment year 2025 (income year 2024).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "LR5 improvement 2026-12-24: split from lk-f492871d-6a9e-4376-95d2-131ee1a3cf58, which joined rules with different periods. This record holds the exclusion of the excess from art. 171. The original keeps its text and history.",
+    "The original record quoted the committee text of the bill (DOC 55 3697/016, preparatory); this record quotes the adopted Programme Act of 22 December 2023, whose wording matches. The consolidated text of art. 38 CIT 92 is not archived.",
+    "The maximum amount is held by lk-106ac531-4d5f-4e2d-8e25-9d2ad005d7a6 (income year 2024) and lk-1432d764-b871-4951-bc0c-cfbbad39655a (from income year 2025). The text of art. 171 is not archived.",
+    "Flie does not compute income tax. Which sectors, PC 124 included, may use flexi-jobs is held by lk-da1ed738-1dc5-438b-9676-17b76ec29844.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "MIXED",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-f492871d-6a9e-4376-95d2-131ee1a3cf58",
+      "evidenceIds": ["e1"],
+      "note": "This record holds the exclusion of the excess from art. 171."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-01-01",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Applies from assessment year 2025, that is income year 2024 (the correspondence is quoted from a circular of the FPS Finance)."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

@@ -50,7 +50,14 @@ function sleep(ms: number): void {
 function wrangler(args: readonly string[], target: string): void {
   const run = spawnSync(wranglerBin, [...args, '--local', '--persist-to', target], {
     cwd: backend,
-    env: { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_COLOR: '1' },
+    // Without the look-up of location data on the internet, which local tests don't use and which
+    // was tried again for every migration where the network refuses it.
+    env: {
+      ...process.env,
+      WRANGLER_SEND_METRICS: 'false',
+      CLOUDFLARE_CF_FETCH_ENABLED: 'false',
+      NO_COLOR: '1',
+    },
     encoding: 'utf8',
     // Applying every migration prints a table per step, about 1 MiB from 64 migrations on: the
     // default buffer would cut wrangler off and fail the build.

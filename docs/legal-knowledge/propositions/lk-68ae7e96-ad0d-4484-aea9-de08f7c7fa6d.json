@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-68ae7e96-ad0d-4484-aea9-de08f7c7fa6d",
   "kind": "reference",
-  "title": "Regulation (EC) 883/2004 art. 87 bis(1) (historical): a person whose applicable legislation under Title II changed because of the entry into force of Regulation (EU) No 465/2012 stayed under the former legislation while the situation continued, for at most ten years, unless he or she applied to end the transitional period",
+  "title": "Regulation (EC) 883/2004 art. 87 bis(1) (historical; ended at the latest in June 2022): a person whose applicable legislation under Title II changed because of the entry into force of Regulation (EU) No 465/2012 stayed under the former legislation while the situation continued, for at most ten years, unless he or she applied to end the transitional period",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-780d9ef1-f339-41fe-8732-1c158757b304"],
   "evidence": [
@@ -215,6 +215,16 @@
       "versionEnd": "",
       "quote": "Aanvragen die zijn ingediend na 29 september 2012 worden van kracht op de eerste dag van de maand die volgt op de indiening van die aanvragen.",
       "id": "e21"
+    },
+    {
+      "id": "e22",
+      "sourceId": "regulation-883-2004",
+      "sourceSha256": "3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb",
+      "passageId": "p-a55b713b1e9a227bea60fd52",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "VERORDENING (EU) Nr. 465/2012 VAN HET EUROPEES PARLEMENT EN DE RAAD van 22 mei 2012\nL 149\n4\n8.6.2012"
     }
   ],
   "actor": {
@@ -248,8 +258,8 @@
   ],
   "quantities": [
     {
-      "text": "Transitional period of at most ten years after the entry into force of Regulation (EU) No 465/2012.",
-      "evidenceIds": ["e2"]
+      "text": "Transitional period of at most ten years after the entry into force of Regulation (EU) No 465/2012, so until June 2022 at the latest.",
+      "evidenceIds": ["e2", "e4"]
     }
   ],
   "limitations": [
@@ -257,7 +267,7 @@
     "Historical: Regulation (EU) No 465/2012 is not archived; its entry into force on 28 June 2012 is inferred from the deemed effective date in art. 87 bis(1), and the end of the ten-year period (28 June 2022) is derived, not stated in the text; the transitional period has ended and no longer applies to current situations.",
     "Source: EUR-Lex consolidated Dutch text of Regulation (EC) No 883/2004 (CELEX 02004R0883, consolidation of 31.07.2019, regulation-883-2004); the archived copy states it is for information only and that only the Official Journal texts are authentic. The only later amending act is Regulation (EU) 2026/2359 (regulation-2026-2359, published 27 October 2026, in force 1 November 2026), most of whose changes apply only from 2 November 2028 under the new art. 91. The archived consolidation of 1 November 2026 (regulation-883-2004-consolidated-2026-11-01) already prints wording that applies only from 2 November 2028 without marking it, so it is not cited as current law. EU regulation, directly applicable in Belgium; no national transposition, collective agreement or guidance is involved.",
     "For Flie: historical; no current behaviour.",
-    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w13-df7a-fix): split from lk-ebad491e-7dbe-44f6-a6c5-5e1332613565 after the blind Opus final reviews run-lr5-opus-w13-df7a-fa and -fb found it joined two independently amendable transitional rules; this successor states only art. 87 bis(1), with its request procedure now including the verbatim rule for requests after 29 September 2012, and the deletion of art. 87 bis(2).",
+    "LR5 improvement 2026-12-16: split from lk-ebad491e-7dbe-44f6-a6c5-5e1332613565, which joined two independently amendable transitional rules; this successor states only art. 87 bis(1), with its request procedure now including the verbatim rule for requests after 29 September 2012, and the deletion of art. 87 bis(2).",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "relationships": [
@@ -268,5 +278,20 @@
       "note": "Atomic successor for art. 87 bis(1), from the same archived text."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2012-06-28",
+      "evidenceIds": ["e4", "e1", "e22"],
+      "note": "Entry into force of Regulation (EU) No 465/2012, read from art. 87 bis(1): requests made by 29 September 2012 took effect on 28 June 2012. That is also the twentieth day after its publication on 8 June 2012. The regulation itself is not archived, so its own start clause was not read."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2022-06-28",
+      "evidenceIds": ["e2", "e4"],
+      "note": "Exclusive end, calculated: at most ten years after the entry into force on 28 June 2012. The text gives no calendar date; counted differently, 28 June 2022 itself could still be included. For a person whose situation changed, or who asked for it, the period ended earlier."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

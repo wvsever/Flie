@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-e8b14ca5-8aef-462d-a002-d201a7c49b18",
   "kind": "prohibition",
-  "title": "Garden and park composting feedstock restriction",
+  "title": "VLAREM II art. 5.2.2.3.6 (facilities that compost only green waste, rubric 2.2.3, a)): only compostable waste from the maintenance of gardens and parks may be accepted",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,22 +15,77 @@
       "versionStart": "2009-03-01",
       "versionEnd": "",
       "quote": "In de inrichtingen vermeld in de subrubriek 2.2.3, a) mogen uitsluitend composteerbare afvalstoffen afkomstig van het onderhoud van tuinen en plantsoenen worden aanvaard."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e8b14ca58aef362d6002d201",
+      "versionId": "",
+      "versionStart": "2009-03-01",
+      "versionEnd": "",
+      "quote": "ART. 5.2.2.3.6. (vanaf 2009-03-01)"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd",
+      "passageId": "p-c9e0fb7c6da089eb59498de1",
+      "versionId": "1553161",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "2.2.3. | a) | | compostering van uitsluitend groenafval met:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd",
+      "passageId": "p-c9e0fb7c6da089eb59498de1",
+      "versionId": "1553161",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "2.2.3. | opslag en biologische behandeling van: plantaardig materiaal dat vrijkomt bij een particulier of op een boerderij en dat wordt gecomposteerd bij respectievelijk die particulier of op die boerderij, is geen afvalstof als de geproduceerde compost uitsluitend bestemd is voor gebruik op de eigen percelen"
     }
   ],
   "actor": {
-    "text": "Facility under subheading 2.2.3(a)",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a facility that composts only green waste (rubric 2.2.3, a) of the classification list). The article names the facility, not the operator.",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
     "text": "Accept only compostable waste from maintenance of gardens and parks.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "The facility falls under rubric 2.2.3, a): composting of green waste only (annex 1 of VLAREM II, version from 3 November 2026). Facilities for other waste streams, under b) to e) of the rubric, are not covered by this article.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Plant material that arises at a private person's home or on a farm and is composted there is not waste if the compost is only used on their own plots, so rubric 2.2.3 does not cover it (introduction of rubric 2.2.3).",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule."
+    "Source: archived Codex Vlaanderen consolidation of VLAREM II; the archived copy with the versions in force on 13 December 2026 shows the same version of art. 5.2.2.3.6. Later amendments and the Belgian Official Gazette text were not checked.",
+    "Whether a facility is classified under rubric 2.2.3, a) and what its permit says must be checked first.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-11-03",
+      "evidenceIds": ["e3", "e4", "e2", "e1"],
+      "note": "Later than strictly necessary. Start of the archived version of rubric 2.2.3 of the classification list, whose content the record states. Art. 5.2.2.3.6 itself is archived in its version from 1 March 2009, so the restriction applied earlier with an older version of the list."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex text shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

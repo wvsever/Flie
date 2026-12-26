@@ -1,0 +1,482 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c610580d9c222682fc6d6dcc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T06:39:08Z",
+  "completedAt": "2026-12-25T06:54:41Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "assigned": [
+    "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
+    "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
+    "lk-f765182f-6f7b-4930-b588-161199192f4a",
+    "lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f614f379-7ba4-4fec-a9f3-a280855a309d",
+      "inputSha256": "b432820897180e889441c02bd8610355ef48bd55823dbbbd6ef89b1ca65ecdaa",
+      "outputSha256": "536971f2920d3bcff0e25e50446d3bc45e7b37b710467275ebe7b610c79c9f12",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the bund obligation of art. 4.1.7.2 §§ 1-2 (placement in a resistant bund, wall seals, ladders, clearances and minimum capacity) with the separate repair duty of § 3, which has its own trigger (repair of one tank in a shared bund) and its own content (a temporary liquid-tight wall as high as the bund edge); they are separately applicable and amendable rules.",
+          "proposedCorrection": "Split: keep §§ 1-2 (bund placement, construction conditions and capacity) in one record and state § 3 (temporary liquid-tight wall around a tank under repair in a shared bund) in its own record; consider § 4 (no incompatible liquids in one bund) separately if wanted.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4.1.7.2 (version from 23 February 2017, read in full) has four paragraphs with their own content: § 1 bund placement and construction (with the >220 l clearances), § 2 capacity, § 3 a liquid-tight wall around a tank under repair (own trigger) and § 4 the liquids allowed in one bund. The record is SPLIT into lk-a89dab3c-4541-4595-8624-7d51518c6f44 (§ 1), lk-594059e4-3e46-4f47-a442-169ed56ec68f (§ 2), lk-c31d4114-cce0-466c-b7dd-a759c315cf58 (§ 3) and lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1 (§ 4); each successor quotes its paragraph and carries SPLIT_FROM, and lk-594059e4-3e46-4f47-a442-169ed56ec68f DEPENDS_ON lk-a89dab3c-4541-4595-8624-7d51518c6f44 because § 2 governs 'De in § 1 bedoelde inkuiping'.",
+          "resolutionEvidence": [
+            "p-c0690100b031bffcc5725bad",
+            "p-613c0deed116cd01a5462207",
+            "p-c073426029fb4a785714986b",
+            "p-0029e68bef9e4282fe1655f4",
+            "p-57b59c5a77873b7803c82c72"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 3.2.3.3 (same archived copy) made art. 4.1.7.2 §§ 1 and 2 applicable to existing storage only from 1 June 2018 where running conditions were less strict; the transition is past but could be noted for historical validity.",
+          "proposedCorrection": "Add a short note that for existing storage §§ 1-2 applied from 1 June 2018 under art. 3.2.3.3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 3.2.3.3 (version from 5 September 2016) makes, where running conditions were less strict, 'artikel 4.1.7.1, 4.1.7.2, §§1 en 2' applicable to existing storage of dangerous products and flammable liquids from 1 June 2018. The § 1 and § 2 successors (lk-a89dab3c-4541-4595-8624-7d51518c6f44, lk-594059e4-3e46-4f47-a442-169ed56ec68f) quote this and state it in timing as a past transition, with a cross-reference to the ACTIVE record on art. 3.2.3.3 (lk-529e9ceb-240d-444e-a6df-5309e187cd00); the § 3 and § 4 successors note that art. 3.2.3.3 does not name those paragraphs.",
+          "resolutionEvidence": ["p-893ab63fd4143c759914c6dc"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three separately amendable duties of art. 4.1.7.2 with different triggers: § 1 (placing above-ground tanks/drums in a bund with resistant floors and walls, sealed pipe passages, ladders every 50 m, and clearance/passage for tanks over 220 l), § 2 (minimum bund capacity) and § 3 (a liquid-tight wall around a tank during repair, triggered only by a repair). The repair duty has its own trigger and consequence.",
+          "proposedCorrection": "Split into atomic successors: (a) § 1 bund placement and construction conditions; (b) § 2 bund capacity; (c) § 3 liquid-tight wall during repair. Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4.1.7.2 (version from 23 February 2017, read in full) has four paragraphs with their own content: § 1 bund placement and construction (with the >220 l clearances), § 2 capacity, § 3 a liquid-tight wall around a tank under repair (own trigger) and § 4 the liquids allowed in one bund. The record is SPLIT into lk-a89dab3c-4541-4595-8624-7d51518c6f44 (§ 1), lk-594059e4-3e46-4f47-a442-169ed56ec68f (§ 2), lk-c31d4114-cce0-466c-b7dd-a759c315cf58 (§ 3) and lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1 (§ 4); each successor quotes its paragraph and carries SPLIT_FROM, and lk-594059e4-3e46-4f47-a442-169ed56ec68f DEPENDS_ON lk-a89dab3c-4541-4595-8624-7d51518c6f44 because § 2 governs 'De in § 1 bedoelde inkuiping'.",
+          "resolutionEvidence": [
+            "p-c0690100b031bffcc5725bad",
+            "p-613c0deed116cd01a5462207",
+            "p-c073426029fb4a785714986b",
+            "p-0029e68bef9e4282fe1655f4",
+            "p-57b59c5a77873b7803c82c72"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f2] § 2 lists 1° and 2° under one 'gelijk aan of groter dan' without 'of', so the natural reading is that the capacity must meet both values (i.e. the larger of them), with 3° a permitted reduction to 10% for drums and cans under 220 l. The record calls this ambiguous; it should at least state the cumulative reading as the literal one while keeping the uncertainty, and present 3° as a permission ('mag beperkt worden'), not a third minimum.",
+          "proposedCorrection": "In the capacity successor, state: capacity at least half the total and at least the largest tank plus 25% of the others (literal cumulative reading, interpretation not confirmed by other sources); for drums and cans under 220 l the capacity may be limited to 10% of their total.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after checking the text, against the earlier merge note that the text does not say the values are cumulative: § 2 reads 'gelijk is aan of groter dan: 1° ...; 2° ...; 3° ... mag ... worden beperkt tot 10 %', with neither 'en' nor 'of' between 1° and 2°. The capacity successor lk-594059e4-3e46-4f47-a442-169ed56ec68f now states the literal reading (both are minimums, so the larger governs) while saying the text does not state it expressly, that no archived source settles it and that the alternative reading is not excluded; 3° is stated as a permitted reduction in exceptions, not a third minimum.",
+          "resolutionEvidence": ["p-c073426029fb4a785714986b"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f3] § 4 (only liquids that cannot react dangerously when mixed may share a bund, passage p-57b59c5a77873b7803c82c72) is neither stated nor mentioned as left out; no other active record states it.",
+          "proposedCorrection": "Add a limitation naming § 4 as not covered, or create a separate record for it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. § 4 ('In éénzelfde inkuiping mogen enkel vloeistoffen worden opgeslagen die bij vermenging hetzij geen, hetzij uitsluitend een chemische reactie kunnen doen ontstaan ...') is now its own record lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1 with an exact quotation.",
+          "resolutionEvidence": ["p-57b59c5a77873b7803c82c72"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261221-ctx-7a2c91 f1] Article 4.1.7.2 paragraph 4 restricts liquids in the same containment bund to those whose mixing either produces no chemical reaction or excludes formation of hazardous substances of a different kind. The proposition describes bund requirements but omits this material compatibility condition.",
+          "proposedCorrection": "Add the paragraph 4 restriction with its exact original passage; keep the paragraph 2 capacity ambiguity and sector/permit derogations explicit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in substance, implemented as a separate record rather than a condition of the compound record: § 4 restricts which liquids may share a bund and is a separately applicable rule, so it is stated in lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1 with its exact passage. The § 2 reading uncertainty is kept explicit in lk-594059e4-3e46-4f47-a442-169ed56ec68f; the 'unless otherwise provided in the applicable regulation or permit' reservation is kept in the § 1 record and the other successors say the text does not state whether it extends to them; sectoral chapters that may provide otherwise were not read for these records.",
+          "resolutionEvidence": [
+            "p-57b59c5a77873b7803c82c72",
+            "p-613c0deed116cd01a5462207",
+            "p-c073426029fb4a785714986b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0690100b031bffcc5725bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-613c0deed116cd01a5462207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c073426029fb4a785714986b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0029e68bef9e4282fe1655f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57b59c5a77873b7803c82c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-a89dab3c-4541-4595-8624-7d51518c6f44",
+        "lk-594059e4-3e46-4f47-a442-169ed56ec68f",
+        "lk-c31d4114-cce0-466c-b7dd-a759c315cf58",
+        "lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations were used (flemish-vlarem-ii-1995; table of contents of flemish-vlarem-ii-1995-codex-2026-12-13 lists art. 4.1.7.2 as '23/02/2017 - ...' and art. 3.2.3.3 as '05/09/2016 - ...').",
+        "Sectoral chapters (for example 5.6 and 5.17) that may provide otherwise than art. 4.1.7.2: not read for these records."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-a89dab3c-4541-4595-8624-7d51518c6f44, lk-594059e4-3e46-4f47-a442-169ed56ec68f, lk-c31d4114-cce0-466c-b7dd-a759c315cf58, lk-65b5844b-7e18-45c1-96d5-7c91dc3fe2c1 (§§ 1, 2, 3 and 4); new records carry review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-f6491bee-c879-4e17-a4c8-298de71c1978",
+      "inputSha256": "8938fd882beaec1ff4c700d8929479e22c610f22af1e60d1ce588d8181a40c82",
+      "outputSha256": "fa0b97291aed9fffa50d134e9961b60ef05cc2a951ba3f026d8e02be9ba98bba",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.5.5.4 contains three separate duties with different triggers: a standing maintenance and marking-plate duty (first paragraph), a response to pollution or a found or suspected leak including taking out of use and immediate warning of the supervisor and drinking-water company (second paragraph), and a reuse condition after professional repair requiring a recognised technician's certificate and, for directly buried tanks, a tightness test (third and fourth paragraphs); the record states all three as one obligation.",
+          "proposedCorrection": "Split into (1) maintenance and legible marking plate; (2) leak or pollution response, taking out of use, cleaning and emptying and immediate warning; (3) no reuse after repair before a recognised technician's certificate (and a passed tightness test under art. 6.5.5.1 § 2, 8° for directly buried tanks).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.5.5.4 (version from 1 January 2025, read in full with the scope rule art. 6.5.1.1) has three duties with different triggers: the continuing upkeep and marking-plate duty (first paragraph), the response to pollution or a found or suspected leak (second paragraph) and reuse only after a recognised technician's certificate, with a tightness test for directly buried tanks (third and fourth paragraphs). The record is SPLIT into lk-d2a01470-0c92-4018-870b-32f6f757d15f, lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f and lk-543c2d7f-43ca-46a1-9eb7-2d0abeafbb82, each with SPLIT_FROM.",
+          "resolutionEvidence": ["p-b8f16aefaeada2b9395b98f4", "p-0f774482b41e248fe316019b"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6.5.5.4 contains three duties with different triggers that are separately amendable: (1) a continuing duty to keep the installation in good order, prevent pollution and keep the marking plate legible; (2) on pollution or a found or suspected leak, immediate damage-limiting measures and, if pollution cannot be stopped, taking out of use, cleaning and emptying, and immediate warning of the supervisor and, in catchment/protection zones, the drinking-water company; (3) after repair, reuse only after a recognised technician's certificate and, for directly buried tanks, a passed tightness test. The record joins all three in one action.",
+          "proposedCorrection": "Split into: (a) continuing maintenance and marking-plate duty (first paragraph); (b) leak/pollution response, decommissioning and notification (second paragraph); (c) reuse after repair only with a recognised technician's certificate and, for buried tanks, a passed tightness test under art. 6.5.5.1 § 2, 8° (third and fourth paragraphs). Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.5.5.4 (version from 1 January 2025, read in full with the scope rule art. 6.5.1.1) has three duties with different triggers: the continuing upkeep and marking-plate duty (first paragraph), the response to pollution or a found or suspected leak (second paragraph) and reuse only after a recognised technician's certificate, with a tightness test for directly buried tanks (third and fourth paragraphs). The record is SPLIT into lk-d2a01470-0c92-4018-870b-32f6f757d15f, lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f and lk-543c2d7f-43ca-46a1-9eb7-2d0abeafbb82, each with SPLIT_FROM.",
+          "resolutionEvidence": ["p-b8f16aefaeada2b9395b98f4", "p-0f774482b41e248fe316019b"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261221-ctx-7a2c91 f1] The condition requiring notification of the drinking-water company omits that the groundwater extraction concerned is intended for public water supply. The quoted provision expressly includes this qualifier; a generic protected zone is insufficient to express the statutory trigger.",
+          "proposedCorrection": "Restore the public-water-supply groundwater extraction qualifier, the type I/II/III zone limitation and the preceding inability to stop further contamination immediately.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The second paragraph reads 'als het gaat om houders die zich bevinden in waterwingebied of een beschermingszone van type I, II of III van grondwaterwinningen die bestemd is voor de openbare watervoorziening'. The leak-response successor lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f states the trigger (pollution, or a leak found or suspected), the step 'if further pollution of soil and groundwater cannot be stopped immediately', and the warning of the drinking-water company for tanks in a water-catchment area or a protection zone of type I, II or III of groundwater extractions intended for public water supply, with the full quote.",
+          "resolutionEvidence": ["p-b8f16aefaeada2b9395b98f4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48ead7d927e1c88ddc1ddafc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-d2a01470-0c92-4018-870b-32f6f757d15f",
+        "lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f",
+        "lk-543c2d7f-43ca-46a1-9eb7-2d0abeafbb82"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) text of the decree that introduced the chapter 6.5 version from 1 January 2025: not read; the archived Codex consolidation was used (table of contents of flemish-vlarem-ii-1995-codex-2026-12-13 lists arts. 6.5.5.4 and 6.5.1.1 as '01/01/2025 - ...').",
+        "Soil Decree notification or remediation duties: not read.",
+        "Whether a directly buried tank with a permanent leak-detection system needs the art. 6.5.5.1, § 2, 8° tightness test before reuse (8° describes the test for tanks without such a system): not settled by the archived texts, kept as unknown in the reuse successor."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-d2a01470-0c92-4018-870b-32f6f757d15f, lk-d747507c-9bd9-4515-9ff9-ae5ab367f32f, lk-543c2d7f-43ca-46a1-9eb7-2d0abeafbb82 (first paragraph; second paragraph with the public-water-supply qualifier restored; third and fourth paragraphs); new records carry review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-f765182f-6f7b-4930-b588-161199192f4a",
+      "inputSha256": "c0b8884c3caa118b423ed00d0eeb8554ff3a4b8c6e81b89fef7d4653a1781305",
+      "outputSha256": "e88fdeac3fc0561a873750e43694e4988eece1c8c7c28b889b29da1067ef8be3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins rules from two articles in different chapters (art. 5.16.1.5 for rubric 16 gas installations and art. 5.17.3.1.5 for stores of dangerous gases) and four different duties: electrical conformity with the Codex and AREI (§ 1), conformity with the royal decree of 26 March 2003 (§ 2), equipotential bonding for GHS02 gases with an expert-approved alternative (§ 3) and keeping inspection certificates and the zoning plan available (§ 4); these have different conditions and are separately amendable.",
+          "proposedCorrection": "Split per duty (and per article or with each article's scope stated): §§ 1-2 electrical/ATEX conformity, § 3 equipotential bonding for GHS02 (group 1) gases with its alternative, § 4 retention of inspection certificates and zoning plan; cite art. 5.17.3.1.5 §§ 1, 3 and 4 directly where the store rule is meant.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted, split per paragraph with both articles cited for each. Arts. 5.16.1.5 (chapter 5.16, rubric 16 per art. 5.16.1.1 § 1) and 5.17.3.1.5 (section 5.17.3, rubric 17.1.2 per art. 5.17.3.1.1 § 1), both version from 1 June 2015, have the same four paragraphs: § 1 Codex/AREI conformity, § 2 the royal decree of 26 March 2003, § 3 equipotential bonding with GHS02 gases and the expert's equivalence option, § 4 keeping inspection certificates and zoning plan. §§ 1 and 2 refer to different instruments and objects (the electrical installations, the installation as a whole), so they are separate too. Successors: lk-f51d4aae-173d-469a-9f58-68b2b561dcc1 (§ 1), lk-a20e0bcc-f28f-4382-961a-133198557bbd (§ 2), lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246 (§ 3), lk-968f587f-38f2-4304-9bf1-ee3089524766 (§ 4), each with SPLIT_FROM and the scope rule of both articles quoted.",
+          "resolutionEvidence": [
+            "p-42346bc451cc6d84066dafe1",
+            "p-8b8d94daf02c3fa770fadd97",
+            "p-fe7223c8d77071559d2b125a",
+            "p-604229024e4224915f19692b",
+            "p-a732b6a0e8dee6ec7d6c2189",
+            "p-e34df77c3fc8ae915b09fe24",
+            "p-ddf0de2f9790279597933031",
+            "p-fee501086fc19440841a13c0",
+            "p-b0f51fcce82edca127be4d14",
+            "p-099eb7ec7d377d3a1f246522"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The title cites 'art. 5.16.1.5 §§ 1-3 and 5.17.3.1.5 § 2' but also states the § 4 retention duty, and the identical wording of art. 5.17.3.1.5 §§ 1, 3 and 4 is not cited although the actor includes stores under section 5.17.3.",
+          "proposedCorrection": "Align the cited paragraphs with the content after the split.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Each successor cites the paragraph it states in both articles directly: art. 5.17.3.1.5 §§ 1, 3 and 4 are now quoted from their own passages (p-ddf0de2f9790279597933031, p-b0f51fcce82edca127be4d14, p-099eb7ec7d377d3a1f246522) next to art. 5.16.1.5, and the titles name only the paragraph stated.",
+          "resolutionEvidence": [
+            "p-ddf0de2f9790279597933031",
+            "p-b0f51fcce82edca127be4d14",
+            "p-099eb7ec7d377d3a1f246522"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two articles of different chapters with different scopes (art. 5.16.1.5, chapter 5.16, rubric 16 installations per art. 5.16.1.1 § 1; art. 5.17.3.1.5, section 5.17.3 stores of dangerous gases) and, within them, four separately amendable duties: § 1 conformity of electrical installations with the Code of Well-being at Work and the AREI; § 2 conformity with the royal decree of 26 March 2003; § 3 equipotential bonding only for GHS02 gases, with the environmental expert's equivalence option; § 4 keeping inspection certificates and the zoning plan until the second following inspection certificate. § 3 has its own trigger (GHS02 gas) and § 4 is a record-keeping duty with its own timing.",
+          "proposedCorrection": "Split per article and per duty: at least separate records for (a) electrical/explosive-atmosphere conformity (§§ 1-2), (b) GHS02 equipotential bonding with the equivalence exception (§ 3) and (c) keeping certificates and zoning plan (§ 4), each for chapter 5.16 and section 5.17.3 separately or with both articles cited for each paragraph.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted, split per paragraph with both articles cited for each. Arts. 5.16.1.5 (chapter 5.16, rubric 16 per art. 5.16.1.1 § 1) and 5.17.3.1.5 (section 5.17.3, rubric 17.1.2 per art. 5.17.3.1.1 § 1), both version from 1 June 2015, have the same four paragraphs: § 1 Codex/AREI conformity, § 2 the royal decree of 26 March 2003, § 3 equipotential bonding with GHS02 gases and the expert's equivalence option, § 4 keeping inspection certificates and zoning plan. §§ 1 and 2 refer to different instruments and objects (the electrical installations, the installation as a whole), so they are separate too. Successors: lk-f51d4aae-173d-469a-9f58-68b2b561dcc1 (§ 1), lk-a20e0bcc-f28f-4382-961a-133198557bbd (§ 2), lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246 (§ 3), lk-968f587f-38f2-4304-9bf1-ee3089524766 (§ 4), each with SPLIT_FROM and the scope rule of both articles quoted.",
+          "resolutionEvidence": [
+            "p-42346bc451cc6d84066dafe1",
+            "p-8b8d94daf02c3fa770fadd97",
+            "p-fe7223c8d77071559d2b125a",
+            "p-604229024e4224915f19692b",
+            "p-a732b6a0e8dee6ec7d6c2189",
+            "p-e34df77c3fc8ae915b09fe24",
+            "p-ddf0de2f9790279597933031",
+            "p-fee501086fc19440841a13c0",
+            "p-b0f51fcce82edca127be4d14",
+            "p-099eb7ec7d377d3a1f246522"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The actor and title extend §§ 3 and 4 to stores of section 5.17.3, but the record cites art. 5.17.3.1.5 only for § 2. The archived art. 5.17.3.1.5 §§ 1, 3 and 4 have the same substance (passages p-ddf0de2f9790279597933031 and p-b0f51fcce82edca127be4d14 read; § 4 read in the source file), so the claim is right but not evidenced for that article.",
+          "proposedCorrection": "Cite art. 5.17.3.1.5 §§ 1, 3 and 4 directly in the successors for section 5.17.3.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The section 5.17.3 successors quote art. 5.17.3.1.5 §§ 1, 3 and 4 directly; the § 3 successor also records that art. 5.17.3.1.5 § 3 says 'GHS02 (groep 1)' and that art. 5.17.3.1.1 § 4 defines group 1 as gases marked GHS02.",
+          "resolutionEvidence": [
+            "p-ddf0de2f9790279597933031",
+            "p-b0f51fcce82edca127be4d14",
+            "p-099eb7ec7d377d3a1f246522",
+            "p-8a613ed7a2e04360c2a3b4c6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42346bc451cc6d84066dafe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8d94daf02c3fa770fadd97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7223c8d77071559d2b125a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604229024e4224915f19692b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a732b6a0e8dee6ec7d6c2189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e34df77c3fc8ae915b09fe24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddf0de2f9790279597933031",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee501086fc19440841a13c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f51fcce82edca127be4d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-099eb7ec7d377d3a1f246522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-f51d4aae-173d-469a-9f58-68b2b561dcc1",
+        "lk-a20e0bcc-f28f-4382-961a-133198557bbd",
+        "lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246",
+        "lk-968f587f-38f2-4304-9bf1-ee3089524766"
+      ],
+      "unreadSources": [
+        "Royal decree of 26 March 2003 on the well-being of workers who may be endangered by explosive atmospheres: not archived, not read; whether it is still in force or was replaced (the archived Code of Well-being at Work contains Book III, title 4, on explosive atmospheres) stays unknown and is stated so in the § 2 successor.",
+        "AREI (General Regulation on Electrical Installations) and the Code of Well-being at Work provisions referred to in § 1: not read for these records.",
+        "Belgian Official Gazette (Belgisch Staatsblad) amending decrees of VLAREM II: not read; the archived Codex consolidation was used (table of contents of flemish-vlarem-ii-1995-codex-2026-12-13 lists arts. 5.16.1.5, 5.17.3.1.5, 5.16.1.1 and 5.17.3.1.1 as '01/06/2015 - ...')."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-f51d4aae-173d-469a-9f58-68b2b561dcc1, lk-a20e0bcc-f28f-4382-961a-133198557bbd, lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246, lk-968f587f-38f2-4304-9bf1-ee3089524766 (§§ 1, 2, 3 and 4 of both articles); new records carry review null and no secondOpinions. The GPT-6.2 review (chatgpt-lr7c-20261221-ctx-7a2c91) left this record BLOCKED on the current status of the royal decree of 26 March 2003 and the AREI/Codex provisions; that status was not established from archived texts and is kept as an explicit unknown in lk-a20e0bcc-f28f-4382-961a-133198557bbd instead of being presumed."
+    },
+    {
+      "propositionId": "lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3",
+      "inputSha256": "5e351f26e1379841a98e0d3ae73c277393b79a96c4eef87bc85626084633e04e",
+      "outputSha256": "567b08886d723a2d9d27b1d7b69176b45e006cb602052f3886aa1e8bc74eb528",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-a f1] The record is typed as an exception but its action states the general duty of art. 4.5.1.1 § 1 (limit noise at the source and its transmission) and its exception field states the § 2 carve-out of sections 4.5.2-4.5.5 during the actual building, demolition or road works; § 2 is not an exception to the § 1 duty, so the structured fields read as if the § 1 duty lapsed during construction works, which contradicts the title and the text. Two rules with different content are joined in one record.",
+          "proposedCorrection": "Split: state § 1 (general duty to limit noise at source and transmission, using BAT measures) as its own obligation; state § 2 as a scope exception whose subject is sections 4.5.2, 4.5.3, 4.5.4 and 4.5.5 (not applicable during the actual building, demolition or road works, unless other provisions apply to certain categories of installations).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (rev-a SPLIT; rev-b asked for the same correction as a MINOR finding, and the text supports it). Art. 4.5.1.1 (version from 26 November 2022) has only two paragraphs: § 1 the operator's general duty to limit noise at the source and its transmission, using BAT means; § 2 'zijn de bepalingen, vermeld in afdeling 4.5.2, 4.5.3, 4.5.4 en 4.5.5 ... van toepassing, uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken', which does not name § 1. The record is SPLIT into lk-8c0c6658-07a0-4680-8eb0-39532428a2df (§ 1, obligation, with both sentences quoted and the reading that § 2 does not exclude it marked as a reading) and lk-5280a753-5a7d-4ad3-89f5-a24605298174 (§ 2, exception, whose action now states the effect: sections 4.5.2 to 4.5.5 are not applied during the actual works).",
+          "resolutionEvidence": ["p-0b061f507b0a41faca9eaf0c", "p-6d9444f521eefa692a5278f7"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record is an exception record for art. 4.5.1.1 § 2, but its action restates the general duty of § 1. That § 1 still applies during construction works is a sound reading (the exception names only sections 4.5.2-4.5.5), but it is an inference and the action should describe the exception's effect.",
+          "proposedCorrection": "Make the action 'Sections 4.5.2-4.5.5 are not applied during the actual building, demolition or road works' and keep the continuing § 1 duty as a marked inference or a separate record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (rev-a SPLIT; rev-b asked for the same correction as a MINOR finding, and the text supports it). Art. 4.5.1.1 (version from 26 November 2022) has only two paragraphs: § 1 the operator's general duty to limit noise at the source and its transmission, using BAT means; § 2 'zijn de bepalingen, vermeld in afdeling 4.5.2, 4.5.3, 4.5.4 en 4.5.5 ... van toepassing, uitgezonderd tijdens de eigenlijke bouw-, sloop- of wegenwerken', which does not name § 1. The record is SPLIT into lk-8c0c6658-07a0-4680-8eb0-39532428a2df (§ 1, obligation, with both sentences quoted and the reading that § 2 does not exclude it marked as a reading) and lk-5280a753-5a7d-4ad3-89f5-a24605298174 (§ 2, exception, whose action now states the effect: sections 4.5.2 to 4.5.5 are not applied during the actual works).",
+          "resolutionEvidence": ["p-0b061f507b0a41faca9eaf0c", "p-6d9444f521eefa692a5278f7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22a96af34aa7779253a26a02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-8c0c6658-07a0-4680-8eb0-39532428a2df",
+        "lk-5280a753-5a7d-4ad3-89f5-a24605298174"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) amending decree of the art. 4.5.1.1 version from 26 November 2022: not read; the archived Codex consolidation was used (table of contents of flemish-vlarem-ii-1995-codex-2026-12-13 lists art. 4.5.1.1 as '26/11/2022 - ...' and art. 6.13.1.4 as '12/12/2022 - ...').",
+        "Other construction-site noise rules (mobile machinery, municipal police regulations, permit conditions): not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-8c0c6658-07a0-4680-8eb0-39532428a2df, lk-5280a753-5a7d-4ad3-89f5-a24605298174 (§ 1 duty; § 2 scope exception); new records carry review null and no secondOpinions. The GPT-6.2 review (chatgpt-lr7c-20261221-ctx-7a2c91) left this record BLOCKED on the amendment chain of art. 4.5.1.1 and the art. 6.13.1.4 site-transformer question: the Codex consolidation of 13 December 2026 lists the 26 November 2022 version as current, the Gazette chain was not read, and the art. 6.13.1.4 question is left open with a cross-reference to lk-248e436c-62af-413f-951b-9d93ac05ef40, which holds both readings."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10064 propositions, worktree at main 908d450c673e with the 4 split originals and 13 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10064 records, 4387 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-08666ba5-9777-42bc-9a74-baba778c275b and validate.history fr-f315086d-3a42-4cab-80c7-26089266925b",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 17 records at main d0d5e2a87802, 0 errors, 0 warnings in validate.proposition, all evidence valid; expectedDigests matched; history requires the 4 IMPROVEMENT chains, successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-c610580d9c222682fc6d6dcc, fence 2741 (scope improvement:lp-5fed78d81b16cb4a460c9bd2), routed by improvement.plan fr-b4682819-6276-41f9-9520-3a8f4fcfb2df. Findings handled: the published Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (package lp-5fed78d81b16cb4a460c9bd2) and the GPT-6.2 INITIAL_REVIEW chatgpt-lr7c-20261221-ctx-7a2c91 (package lp-b3d6ce0f71f58c413eee6e85, two MAJOR findings and two BLOCKED entries for records of this package); all findings resolved, none dismissed. Splits: lk-f614f379 into 4, lk-f6491bee into 3, lk-f765182f into 4, lk-fae62dbf into 2 records. No record has a typed edge to any of the split originals; lk-248e436c-62af-413f-951b-9d93ac05ef40 (art. 6.13.1.4, outside the package) names lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3 in its exception text only (not edited). No ACTIVE duplicate of any successor was found by a corpus search of the quoted wording."
+}

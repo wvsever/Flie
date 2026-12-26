@@ -134,21 +134,30 @@ export function kilo(units: number | null): string {
   return `${String(Math.floor(units / 1000))}${rest === '' ? '' : `,${rest}`}`;
 }
 
-/** The list the company itself sends for a device, or null when the texts read name none. */
-export type NoticeList = 'fluvius' | 'veka';
+/**
+ * Where a device is notified: Fluvius's month and VEKA's quarter in Flanders, one notice per job to
+ * Sibelga in Brussels (Brugel's regulation, art. 2.5, names the installer), and in Wallonia the
+ * customer's own declaration to the network operator, which the office only follows up (CWaPE's
+ * regulation, art. I.15 § 1). Null when the texts read name none.
+ */
+export type NoticeList = 'fluvius' | 'veka' | 'sibelga' | 'wallonia';
 export function noticeList(
   device: Device,
   place: Pick<DevicePlace, 'region' | 'country'>,
 ): NoticeList | null {
-  if (place.country !== 'BE' || place.region !== 'flanders') return null;
+  if (place.country !== 'BE' || place.region === null) return null;
+  if (place.region !== 'flanders') {
+    if (device === 'oil-boiler') return null;
+    return place.region === 'brussels' ? 'sibelga' : 'wallonia';
+  }
   if (device === 'solar' || device === 'battery') return 'fluvius';
   return device === 'oil-boiler' ? 'veka' : null;
 }
 
-/** "2026-11" for the monthly list, "2026-Q4" for the quarterly one. */
+/** "2026-Q4" for VEKA's quarterly list, "2026-11" for the others. */
 export function noticePeriod(list: NoticeList, day: string): string {
   const month = day.slice(0, 7);
-  return list === 'fluvius'
+  return list !== 'veka'
     ? month
     : `${day.slice(0, 4)}-Q${String(Math.ceil(Number(day.slice(5, 7)) / 3))}`;
 }
@@ -158,14 +167,19 @@ export function deviceGaps(device: NoticeDevice): MessageKey[] {
   const list = noticeList(device.device, device);
   if (list === null) return [];
   const gaps: MessageKey[] = [];
-  if (device.installedOn === null) gaps.push('installed.gap.installedOn');
+  // Brussels asks its notice before the placing, so no day is waited for there.
+  const dated = list !== 'sibelga';
+  if (dated && device.installedOn === null) gaps.push('installed.gap.installedOn');
   if (device.address.trim() === '') gaps.push('installed.gap.address');
   if (list === 'veka') return gaps;
   if (device.ean === null) gaps.push('installed.gap.ean');
   else if (device.ean.length !== 18) gaps.push('installed.gap.eanLength');
-  if (device.placement === null) gaps.push('installed.gap.placement');
-  if (device.inServiceOn === null) gaps.push('installed.gap.inServiceOn');
-  if (device.inverterVa === null) gaps.push('installed.gap.inverter');
+  if (list === 'fluvius' && device.placement === null) gaps.push('installed.gap.placement');
+  if (dated && device.inServiceOn === null) gaps.push('installed.gap.inServiceOn');
+  if (DEVICE_AMOUNTS[device.device].includes('powerW') && device.powerW === null)
+    gaps.push('installed.gap.power');
+  if (DEVICE_AMOUNTS[device.device].includes('inverterVa') && device.inverterVa === null)
+    gaps.push('installed.gap.inverter');
   if (device.device === 'solar' && device.panelsWp === null) gaps.push('installed.gap.panels');
   if (device.device === 'battery' && device.capacityWh === null)
     gaps.push('installed.gap.capacity');
@@ -175,6 +189,17 @@ export function deviceGaps(device: NoticeDevice): MessageKey[] {
     gaps.push('installed.gap.contact');
   return gaps;
 }
+
+/**
+ * Whether the Overview names a list: a month or quarter that is over, and in Brussels at once, also
+ * without a day, because each job is told by itself and before the placing. Never Wallonia, where the customer declares.
+ */
+export const isDue = (group: NoticeGroup): boolean =>
+  group.open > 0 && (group.list === 'sibelga' || (group.list !== 'wallonia' && group.ended));
+
+/** Whether a list can be copied and marked: all but those that wait for a day of installation. */
+export const isReady = (group: NoticeGroup): boolean =>
+  group.period !== null || group.list === 'sibelga';
 
 export const isOpen = (device: InstalledDevice): boolean =>
   device.sentOn === null || device.changedAfterSent;
@@ -288,10 +313,11 @@ export type CustomerDuty =
   | 'flanders-heat-pump'
   | 'flanders-boiler'
   | 'brussels-power'
+  | 'brussels-other'
   | 'wallonia-charger'
   | 'wallonia-power'
   | 'wallonia-heat-pump'
-  | 'not-recorded';
+  | 'boiler-limits';
 
 export function customerDuty(
   device: Pick<DeviceFields, 'device' | 'route'>,
@@ -305,8 +331,10 @@ export function customerDuty(
     if (device.device === 'charging-point') return 'flanders-charger';
     return device.device === 'heat-pump' ? 'flanders-heat-pump' : 'flanders-boiler';
   }
-  if (device.device === 'oil-boiler') return 'not-recorded';
-  if (place.region === 'brussels') return 'brussels-power';
+  if (device.device === 'oil-boiler') return 'boiler-limits';
+  // Charging points too: art. 3.71, § 3, in French; the Dutch text names a storage point there.
+  if (place.region === 'brussels')
+    return device.device === 'heat-pump' ? 'brussels-other' : 'brussels-power';
   if (power) return 'wallonia-power';
   return device.device === 'charging-point' ? 'wallonia-charger' : 'wallonia-heat-pump';
 }

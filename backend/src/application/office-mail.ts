@@ -6,24 +6,46 @@
  */
 import type { CompanySettings } from '../domain/company';
 import { localDateIn, type LocalDate } from '../domain/dates';
-import { composeOfficeMail, officeTotal, type OfficeCounts } from '../domain/office-mail';
+import {
+  composeOfficeMail,
+  officeTotal,
+  paperworkCounts,
+  type OfficeCounts,
+} from '../domain/office-mail';
+import { letterWaits, tenderDatesDue } from '../domain/office-dates';
 import { mailLanguage } from '../domain/signature-mail';
-import type { CompanyChoicesStore } from './company-choices';
+import type { TenderFields } from '../domain/tenders';
+import { addDays } from '../domain/timesheets';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Clock, Random } from './identity-ports';
+import { openVisitsDue, type OpenVisits } from './inspection-visits';
 import type { MailSender } from './mail-ports';
+import { CLAIM_WITHIN_DAYS, pumpingSeason } from './office-reminders';
+import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
 import { mailReminders, type LoggedReminder, type ReminderMailLog } from './reminder-mail';
+
+export type WaitingLetter = Parameters<typeof letterWaits>[0];
+
+export interface OfficeMailOpen {
+  readonly before: LoggedReminder | null;
+  readonly counts: OfficeCounts;
+  readonly paperwork: PaperworkFound;
+  readonly tenders: readonly TenderFields[];
+  /** Letters about vehicle fines that are open or contested. */
+  readonly letters: readonly WaitingLetter[];
+  /** The open visits by an inspectorate; stored encrypted, so read only when they count. */
+  readonly visits: OpenVisits;
+}
 
 /** The log, by the Monday of the week. */
 export interface OfficeMailLog extends ReminderMailLog<LocalDate, LoggedReminder> {
   /** The week's e-mail, when there is one, and what asks for a look today, in one read. */
-  open(
-    week: LocalDate,
-    today: LocalDate,
-  ): Promise<{ readonly before: LoggedReminder | null; readonly counts: OfficeCounts }>;
+  open(week: LocalDate, today: LocalDate): Promise<OfficeMailOpen>;
 }
 
 export interface OfficeMailDeps {
   readonly choices: Pick<CompanyChoicesStore, 'get'>;
+  readonly paperworkSources: PaperworkSources;
   readonly log: OfficeMailLog;
   readonly mail: MailSender | null;
   readonly company: () => Promise<CompanySettings | null>;
@@ -46,14 +68,28 @@ export function weekStart(day: LocalDate): LocalDate {
 
 /** Counts only, so the log names nothing. */
 export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRun> {
-  if ((await deps.choices.get())?.officeMail !== true) return { run: 'off' };
+  const choices = await currentChoices(deps.choices);
+  if (!choices.officeMail) return { run: 'off' };
   const { mail } = deps;
   if (mail === null) return { run: 'no-mail' };
   const company = await deps.company();
   const today = localDateIn(new Date(deps.clock.now()), company?.timezone ?? 'Europe/Brussels');
   const week = weekStart(today);
-  const { before, counts } = await deps.log.open(week, today);
+  const found = await deps.log.open(week, today);
+  const { before } = found;
   if (before?.state === 'sent') return { run: 'sent-this-week' };
+  const counts: OfficeCounts = {
+    ...found.counts,
+    ...paperworkCounts(await openPaperwork(found.paperwork, choices, deps.paperworkSources)),
+    pumping: choices.pumpingLog && pumpingSeason(today) ? found.counts.pumping : 0,
+    tenders: found.tenders.reduce((sum, tender) => sum + tenderDatesDue(tender, today), 0),
+    letters: choices.vehicleLetters
+      ? found.letters.filter((letter) => letterWaits(letter, today)).length
+      : 0,
+    visits: choices.inspectionVisits
+      ? await openVisitsDue(found.visits, addDays(today, CLAIM_WITHIN_DAYS))
+      : 0,
+  };
   if (officeTotal(counts) === 0) return { run: 'nothing-due' };
   const result = await mailReminders({
     due: [week],

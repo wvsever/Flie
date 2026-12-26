@@ -1,0 +1,630 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2a3e7145715741b087a6114e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "be6efde4e6906af6590863556d500dfc65443519",
+  "startedAt": "2026-12-25T08:10:04Z",
+  "completedAt": "2026-12-25T08:15:37Z",
+  "assigned": [
+    "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+    "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+    "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+    "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+      "inputSha256": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "Active record lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 states the same five-year bar (art. 6.4.1/6, § 3, third paragraph) from version 1527401 with applicationUntil OPEN_ENDED, and lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 states it in the 2022 wording with an UNKNOWN end, so from 1 January 2027 more than one active record carries this rule. This record is the version successor for version 1545978 and is correct on its own; the overlap comes from the predecessor's open end, which its own limitation already hands over to this successor from that date. Not a true duplicate of this record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In a package holding lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684, bound its applicationUntil to 2026-12-31 (version 1527401 end date, wording continued here) so that the version records partition time; no change to this record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7b806b5c9da7a25684c2b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcf9f3166849e51f554d76b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d80fe10190fb0e8ebef65d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Flemish Government decree of 29 May 2026: the archived file flemish-energy-climate-amending-decree-2026-05-29 was read (arts. 17, 18, 26, 66, 69), its authenticity against the Gazette PDF not checked",
+        "Network-operator and single-desk practice for co-owner applications from 1 March 2026: not archived; record keeps it UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that owns or holds a real right in an eligible Flemish building can be the investor subject to the bar, and the bar affects premium-based renovation offers to clients.",
+        "blind": true
+      },
+      "notes": "Verified e1 against Codex version 1545978 (from 2027-01-01) in flemish-energy-decree-2010 and in the later consolidation valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07): § 3 third paragraph identical; diff of versions 1527401 and 1545978 shows only § 5 first paragraph changed, matching art. 18 of the decree of 29 May 2026 (in force 1 January 2027 by art. 69). Arts. 6.4.1/1, 6.4.1/2 and 6.4.1/5 have only the 1 January 2026 version in both archives; 28 February 2026 deadline (art. 6.4.1/5), amount periods (art. 6.4.1/1) and the art. 6.4.1/2 § 2 third paragraph 1° co-owner route confirmed. Art. 66 transition correctly placed as context, not exception."
+    },
+    {
+      "propositionId": "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+      "inputSha256": "ca6efbc7c459b4ee901feef31d00491f0c37d100a3675820adce43d2f73c4c82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d059c3ee5c305f964402c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204f9c963b228cb7009ace00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-902f0ae6dbff0e427b1b9c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f817d48803f735081ed02fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acf7b4fc243fe828eb0d9b4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dab5007acdd555dfc8cf9560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22e3b59151beee3b2beeb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Nature Conservation Decree of 21 October 1997 (annexes I-IV, art. 36bis, art. 25): not archived",
+        "Authentic Belgian Official Gazette texts of the decrees amending DABM title XVI: not archived; Codex Vlaanderen consolidation used",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023: archived, searched only for Criminal Code references and the alternative-fine default, not read in full"
+      ],
+      "attestation": {
+        "propositionSha256": "ca6efbc7c459b4ee901feef31d00491f0c37d100a3675820adce43d2f73c4c82",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works in or near a special protection area can cause significant damage to protected habitats, so a Belgian construction company and its staff can commit this offence.",
+        "blind": true
+      },
+      "notes": "Verified every quotation against the archived DABM Codex text (art. 16.6.3quater, first and second paragraphs version from 12 July 2018, arts. 16.6.5 and 16.6.6 from 1 April 2026, title XVI chapter VI section I scope); no future version of these articles under TOEKOMSTIGE ARTIKELVERSIES; the archived decree of 10 July 2026 amending DABM and the decree of 5 June 2026 (second Kaderdecreet implementation) do not amend them. Art. 78 reading checked against the archived Criminal Code text: max 5 years -> 6° level 3, max 3 years -> 7° level 2, fines x8 (arithmetic correct), § 6 cap; Act of 5 March 1952 art. 1, third paragraph (from 1 September 2026) sends no-level special laws to art. 78 § 1 second paragraph, consistent with open question 49 (x8). Administrative fine left unconverted, correctly. No active duplicate found (lk-22013a5e states art. 16.6.5 generally, lk-1015fa80 the general offence of art. 16.6.1)."
+    },
+    {
+      "propositionId": "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+      "inputSha256": "0d16d70a3b81646b309f7ae96e720900ccbd847e4382d48a83df7f98c7c30256",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-86e1c847afb4b2e13937c2aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9295eb383e02ba79cbfd7613",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02d59f5e8d7291bcbd58ad9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-902f0ae6dbff0e427b1b9c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f817d48803f735081ed02fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acf7b4fc243fe828eb0d9b4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dab5007acdd555dfc8cf9560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22e3b59151beee3b2beeb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Nature Conservation Decree of 21 October 1997 (annexes I-IV, art. 36bis, art. 25): not archived",
+        "Authentic Belgian Official Gazette texts of the decrees amending DABM title XVI: not archived; Codex Vlaanderen consolidation used",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023: archived, searched only for Criminal Code references and the alternative-fine default, not read in full",
+        "New Municipality Act art. 119bis: not read"
+      ],
+      "attestation": {
+        "propositionSha256": "0d16d70a3b81646b309f7ae96e720900ccbd847e4382d48a83df7f98c7c30256",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sites emit dust, noise, vibration and discharges into water, soil or air, so the emission offence applies to Belgian construction companies working in Flanders.",
+        "blind": true
+      },
+      "notes": "Verified every quotation against the archived DABM Codex text (art. 16.6.2 version from 12 July 2018, arts. 16.6.5 and 16.6.6 from 1 April 2026, title XVI chapter VI section I scope); no future version of these articles under TOEKOMSTIGE ARTIKELVERSIES; the archived decree of 10 July 2026 amending DABM and the decree of 5 June 2026 (second Kaderdecreet implementation) do not amend them. Art. 78 reading checked against the archived Criminal Code text: max 5 years -> 6° level 3, max 3 years -> 7° level 2, fines x8 (arithmetic correct), § 6 cap; Act of 5 March 1952 art. 1, third paragraph (from 1 September 2026) sends no-level special laws to art. 78 § 1 second paragraph, consistent with open question 49 (x8). Administrative fine left unconverted, correctly. No active duplicate found (lk-22013a5e states art. 16.6.5 generally, lk-1015fa80 the general offence of art. 16.6.1)."
+    },
+    {
+      "propositionId": "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+      "inputSha256": "618f4e5d6cf491fd2610d91049204a8f5808be19121d708e303240af5dfc41b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-310b6b5506feeefdaa265982",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-102d255d77c45089769cc6e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-902f0ae6dbff0e427b1b9c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f817d48803f735081ed02fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acf7b4fc243fe828eb0d9b4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dab5007acdd555dfc8cf9560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22e3b59151beee3b2beeb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Nature Conservation Decree of 21 October 1997 (annexes I-IV, art. 36bis, art. 25): not archived",
+        "Authentic Belgian Official Gazette texts of the decrees amending DABM title XVI: not archived; Codex Vlaanderen consolidation used",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023: archived, searched only for Criminal Code references and the alternative-fine default, not read in full"
+      ],
+      "attestation": {
+        "propositionSha256": "618f4e5d6cf491fd2610d91049204a8f5808be19121d708e303240af5dfc41b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site clearance and demolition can kill or damage protected species or their nests and breeding places, so a construction company can commit this offence.",
+        "blind": true
+      },
+      "notes": "Verified every quotation against the archived DABM Codex text (art. 16.6.3ter version from 12 July 2018, arts. 16.6.5 and 16.6.6 from 1 April 2026, title XVI chapter VI section I scope); no future version of these articles under TOEKOMSTIGE ARTIKELVERSIES; the archived decree of 10 July 2026 amending DABM and the decree of 5 June 2026 (second Kaderdecreet implementation) do not amend them. Art. 78 reading checked against the archived Criminal Code text: max 5 years -> 6° level 3, max 3 years -> 7° level 2, fines x8 (arithmetic correct), § 6 cap; Act of 5 March 1952 art. 1, third paragraph (from 1 September 2026) sends no-level special laws to art. 78 § 1 second paragraph, consistent with open question 49 (x8). Administrative fine left unconverted, correctly. No active duplicate found (lk-22013a5e states art. 16.6.5 generally, lk-1015fa80 the general offence of art. 16.6.1)."
+    },
+    {
+      "propositionId": "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f",
+      "inputSha256": "86562b207bcbfcca012152a930ea459dc1966e535dccff963f669f249a5d81f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d59f5e8d7291bcbd58ad9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22c0d7744f0220cf24670c7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d059c3ee5c305f964402c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-902f0ae6dbff0e427b1b9c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f817d48803f735081ed02fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acf7b4fc243fe828eb0d9b4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dab5007acdd555dfc8cf9560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22e3b59151beee3b2beeb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99df833b74d2e002d6d4276e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Nature Conservation Decree of 21 October 1997 (annexes I-IV, art. 36bis, art. 25): not archived",
+        "Authentic Belgian Official Gazette texts of the decrees amending DABM title XVI: not archived; Codex Vlaanderen consolidation used",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023: archived, searched only for Criminal Code references and the alternative-fine default, not read in full",
+        "New Municipality Act art. 119bis: not read"
+      ],
+      "attestation": {
+        "propositionSha256": "86562b207bcbfcca012152a930ea459dc1966e535dccff963f669f249a5d81f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies abandon, manage or transfer construction waste and excavated soil, so the waste offence applies to them in Flanders.",
+        "blind": true
+      },
+      "notes": "Verified every quotation against the archived DABM Codex text (art. 16.6.3 version from 12 July 2018, arts. 16.6.5 and 16.6.6 from 1 April 2026, title XVI chapter VI section I scope); no future version of these articles under TOEKOMSTIGE ARTIKELVERSIES; the archived decree of 10 July 2026 amending DABM and the decree of 5 June 2026 (second Kaderdecreet implementation) do not amend them. Art. 78 reading checked against the archived Criminal Code text: max 5 years -> 6° level 3, max 3 years -> 7° level 2, fines x8 (arithmetic correct), § 6 cap; Act of 5 March 1952 art. 1, third paragraph (from 1 September 2026) sends no-level special laws to art. 78 § 1 second paragraph, consistent with open question 49 (x8). Administrative fine left unconverted, correctly. No active duplicate found (lk-22013a5e states art. 16.6.5 generally, lk-1015fa80 the general offence of art. 16.6.1)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.7
+    }
+  ],
+  "notes": "Blind final review of the changed revisions; review and secondOpinions fields and review results were not read. Binding text read locally from legal-sources at origin/main be6efde4."
+}

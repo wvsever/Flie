@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
   "kind": "obligation",
-  "title": "Promoter-builder EPB declaration responsibility and transfer",
+  "title": "Promoter-builder (and Housing Construction Act contract) EPB declaration responsibility and transfer",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -45,37 +45,63 @@
       "versionStart": "2023-04-01",
       "versionEnd": "",
       "quote": "3° de promotor-bouwheer stelt na de beëindiging van de werken de nodige gegevens van de door hem of in zijn opdracht uitgevoerde werken, ter beschikking van de aangifteplichtige met het oog op het opstellen van de definitieve EPB-aangifte."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3d8f30a5d798ef5271921ad0",
+      "versionId": "1462758",
+      "versionStart": "2023-04-01",
+      "versionEnd": "",
+      "quote": "Het eerste lid is ook van toepassing op elke overeenkomst waarbij de Woningbouwwet van toepassing is of contractueel van toepassing is gemaakt."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3d8f30a5d798ef5271921ad0",
+      "versionId": "1462758",
+      "versionStart": "2023-04-01",
+      "versionEnd": "",
+      "quote": "De Vlaamse Regering kan nadere regels bepalen met betrekking tot de vaststelling van de vorm en de inhoud van het tussentijdse verslag, vermeld in het eerste lid, 2°."
     }
   ],
   "actor": {
-    "text": "Promoter-builder in a contract to sell, build or renovate a building.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "text": "Promoter-builder in a contract with a natural or legal person to sell, build or renovate a building; under art. 11.1.9 § 2, second paragraph, the same rule also applies to every contract to which the Woningbouwwet (Housing Construction Act) applies or has been made applicable by contract.",
+    "evidenceIds": ["e1", "e5"]
   },
   "action": {
-    "text": "Remains EPB declarant unless all three transfer conditions are satisfied.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "text": "Remains EPB declarant unless all three transfer conditions are satisfied; this also applies to every contract governed by, or contractually made subject to, the Woningbouwwet.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
   },
   "conditions": [],
   "exceptions": [
     {
       "text": "All three conditions: authentic deed identifies transfer and transferee; interim report drawn up by appointed reporter is transferred with the deed and signed by reporter, promoter-builder and new declarant; after completion promoter-builder provides data for the final EPB declaration.",
-      "evidenceIds": ["e1", "e2", "e3", "e4"]
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e6"]
     }
   ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Article 11.1.9 §2; interim report must also enumerate completed/required EPB measures and responsible parties; verify full report form and Housing Construction Act applicability.",
+    "Article 11.1.9 §2; interim report must also enumerate completed/required EPB measures and responsible parties. The Flemish Government may set further rules on the form and content of the interim report (§ 2, third paragraph); those implementing rules were not checked.",
+    "Art. 11.1.9 § 2, second paragraph, does not name which party of a Woningbouwwet contract takes the promoter-builder's place; the Woningbouwwet itself was not analysed for this record, so that allocation is UNKNOWN. A contractor under such a contract must not read itself as outside the rule merely because it is not a promoter-builder.",
+    "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) (rev-a f1 MAJOR SCOPE, rev-b f1 MINOR) found the record limited the actor to promoter-builders and left the Woningbouwwet extension to verification; quoted § 2, second paragraph, and stated the extension.",
     "Archived source wording only. Verify authentic publication, later amendments, effective dates, related provisions and actual applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
-    "propositionSha256": "92559ba9503fa886fa64ddd41eeb262fa9dd2dd5c4b013e55cb7795d318741df",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 11.1.9 §§ 1 and 2 of the Energy Decree were read and § 2 is quoted and stated correctly, including its application to contracts under the Housing Construction Act. It applies to a company running Flie that acts as promoter-builder, and fits the EPB entry on declarations."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-04-01",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 11.1.9 of the Energy Decree. The date is the one the Codex shows; the act that made this version is not archived. Nearly the same § 2 came earlier from art. 15 of the decree of 17 February 2017, in force on 1 July 2017 (art. 31); then the interim report had to be \"gevoegd\" (attached) to the deed, now \"overgedragen\" (transferred) with it. For deeds from before July 2017 the older text stays in force (art. 32). Whether the change of 2023 has its own transitional rule is not known."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

@@ -1,14 +1,14 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b8a1565d-56d8-401f-b010-ab69549d513a",
   "kind": "financial",
-  "title": "PC 124 scale B from 1 February 2026: daily mobility allowance for passenger, driver alone and driver of personnel",
+  "title": "PC 124 scale B from 1 February 2026: daily mobility allowance for passenger, driver alone and driver of personnel; not for cyclists, who receive a bicycle allowance instead",
   "actor": {
-    "text": "PC 124 employer of manual workers travelling by other means (scale B), for a worker who is a passenger, a driver alone, or a driver transporting personnel, as those categories are defined in art. 5 of the travel CAO of 30 September 2019 (see conditions).",
-    "evidenceIds": ["e1", "e2", "e14", "e15", "e19", "e18"]
+    "text": "PC 124 employer of manual workers, or of young people employed under a contract in a dual learning scheme (art. 1 of the travel CAO), travelling by other means (scale B), for a worker who is a passenger, a driver alone, or a driver transporting personnel, as those categories are defined in art. 5 of the travel CAO of 30 September 2019 (see conditions). Not for a worker who travels by bicycle (see exceptions).",
+    "evidenceIds": ["e1", "e2", "e14", "e15", "e19", "e18", "e22", "e24"]
   },
   "action": {
-    "text": "Scale B columns 3-5 give a daily mobility allowance (montant par jour / bedrag per dag) for passenger, driver alone and driver of personnel, by actual total daily distance.",
+    "text": "Scale B columns 3-5 give a daily mobility allowance (montant par jour / bedrag per dag) for passenger, driver alone and driver of personnel, by actual total daily distance, subject to the exceptions below.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
@@ -31,9 +31,34 @@
     {
       "text": "The mobility allowance is due for all kilometres actually travelled only where the actual total daily distance is at least 10 km (art. 5 § 1).",
       "evidenceIds": ["e21"]
+    },
+    {
+      "text": "The provisions on the mobility allowance also apply to young people employed under a contract in a dual learning scheme (art. 1, third paragraph, of the 2019 agreement). The text extends only the mobility allowance to them, not the reimbursement of travel costs.",
+      "evidenceIds": ["e22"]
+    },
+    {
+      "text": "The \"passenger\" amounts are those of art. 5, § 3: they also apply to workers who travel by their own means other than the train, except cyclists (see exceptions).",
+      "evidenceIds": ["e23"]
+    },
+    {
+      "text": "Where the employer provides a vehicle for the journeys, the mobility allowance is due over the whole route, including any journey between the home and the pick-up point (art. 2, § 2).",
+      "evidenceIds": ["e28"]
+    },
+    {
+      "text": "A driver who, on the employer's instruction, carries staff to and/or from the workplace in a vehicle of the employer receives the \"driver of personnel\" amount for the whole ride, also for the part driven alone. Existing expense allowances that are at least equivalent remain in force (art. 5, § 5).",
+      "evidenceIds": ["e29", "e30"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "A worker who travels by bicycle receives a bicycle allowance instead of this mobility allowance and of the refund of travel costs (art. 6, in the wording in force from 1 September 2023; the replacement of art. 6 from 1 October 2026 by the agreement of 5 February 2026, for which no binding royal decree is archived, keeps this rule). The amounts are in lk-1983b488-67dc-458e-af80-61a4e74a59df.",
+      "evidenceIds": ["e24", "e25", "e26", "e27"]
+    },
+    {
+      "text": "Travel by train: the daily mobility allowance is EUR 0.0870 per km (art. 5, § 2; scale A, lk-5309b0e4-be5c-462b-ac73-1713538c8623), not an amount of this scale. When a worker uses several means of transport, the part by train is calculated under scale A and the part by other means under scale B, and the two amounts are added (art. 4).",
+      "evidenceIds": ["e31", "e32"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
@@ -48,7 +73,7 @@
   "limitations": [
     "Research package rq-fc08fc50331fdc1912458ccf324efcfe; row 9 and row 10 (e4, e13) are from context passage p-79957891e2a623ed46d076e8. The source is a copy published by a signatory union (ABVV Algemene Centrale), authority SECONDARY; the underlying deposit and any royal decree making the scales binding are not in this source. The source page states the scales are issued under the PC 124 travel CAO of 30 September 2019 (made generally binding by the royal decree of 6 September 2020, Gazette of 7 October 2020, archived as source pc124-travel-cao-2019-binding-2020-09-06); conditions for entitlement (who receives which allowance, driver categories, 10 km rules, mode of transport) are in that CAO, not in the table.",
     "Table geometry checked against pdftotext -layout output (five columns, see the scale B refund proposition). The meaning of the asterisk on rows 1-9 (passenger and driver alone) is not explained in the archived file; the file has no footnote. Art. 5, § 1, of the travel CAO of 30 September 2019 (archived in the binding royal decree, source pc124-travel-cao-2019-binding-2020-09-06, passage p-64c733c503a868bb4f127292) makes the mobility allowance due for all kilometres only where the actual total daily distance is at least 10 km, so the asterisked amounts for 1-9 km are probably not owed; that the asterisk means this is an inference, not stated in the source; the scale B annexed to the earlier travel CAO of 12 June 2014 (pc124-cao-2014-06-12-travel-costs, passage p-c36141a460258fe6960ebc1a) explains the same asterisk on the passenger amounts for 1-9 km as 'not applicable if the actual total distance per day is less than 10 km'. The driver-of-personnel amounts carry no asterisk, and art. 5, § 5, sets them from the first kilometre; how that relates to § 1 is not stated.",
-    "Which allowance a worker receives is governed by art. 5 of the travel CAO (see conditions), not by this table; in art. 5 the amending CAO of 26 June 2023 replaces only the § 4 table, and that of 5 February 2026 changes nothing. Amounts valid from 1 February 2026 in a secondary-source copy; later indexation not verified. Flie computes no pay. No executable rule; empty collections do not imply absence."
+    "Which allowance a worker receives is governed by art. 5 of the travel CAO (see conditions), not by this table; in art. 5 the amending CAO of 26 June 2023 replaces only the § 4 table, and that of 5 February 2026 changes nothing. The deposited text of the agreement of 5 February 2026 (pc124-cao-2026-02-05-travel, arts. 3 and 6) adds to art. 1 that, from 1 January 2026, journeys to and from the place where planned winter training is given also give rise to the travel interventions, including this mobility allowance (see lk-3d1e5e0a-e48b-4dbd-bf2b-07c8f33c3a47); no royal decree making that agreement generally binding is archived. Amounts valid from 1 February 2026 in a secondary-source copy; later indexation not verified. Flie computes no pay. No executable rule; empty collections do not imply absence."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
@@ -262,6 +287,126 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Voor zover de werkelijke totale afstand die per dag wordt afgelegd minstens 10 kilometers bedraagt, is de mobiliteitsvergoeding verschuldigd voor alle werkelijk afgelegde kilometers."
+    },
+    {
+      "id": "e22",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-e039303bf87e4359f6a75525",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze collectieve arbeidsovereenkomst betreffende de toekenning van een mobiliteitsvergoeding zijn eveneens van toepassing op de jongeren tewerkgesteld met een overeenkomst in een stelsel van duaal leren."
+    },
+    {
+      "id": "e23",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-d7f0a0db5d684e3ca911dec5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 3. Voor de arbeiders die zich op eigen kracht met een ander vervoermiddel dan de trein verplaatsen, is het basisbedrag van de mobiliteitsvergoeding vastgesteld in functie van de werkelijke totale afstand die per dag wordt afgelegd"
+    },
+    {
+      "id": "e24",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "sourceSha256": "c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31",
+      "passageId": "p-c9161992e2d90cd627b15edb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De arbeider die zich met de fiets verplaatst, ontvangt een fietsvergoeding in plaats van de terugbetaling van de reiskosten en de mobiliteitsvergoeding bedoeld in de artikelen 4 en 5 van deze collectieve arbeidsovereenkomst."
+    },
+    {
+      "id": "e25",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "sourceSha256": "c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31",
+      "passageId": "p-ec08af7588c73f51f927e13e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze collectieve arbeidsovereenkomst treedt in werking op 1 september 2023."
+    },
+    {
+      "id": "e26",
+      "sourceId": "pc124-cao-2026-02-05-travel",
+      "sourceSha256": "b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a",
+      "passageId": "p-06bbf511c15d67ac256e6d15",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "verplaatst, ontvangt een fietsvergoeding in reçoit une indemnité de déplacement à\nplaats van de terugbetaling van de reiskosten en bicyclette au lieu d'un remboursement des frais\nde mobiliteitsvergoeding bedoeld in de artikelen de déplacement et de l'indemnité de mobilité"
+    },
+    {
+      "id": "e27",
+      "sourceId": "pc124-cao-2026-02-05-travel",
+      "sourceSha256": "b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a",
+      "passageId": "p-d8aa833bce7307c9268be136",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "werking op 1 oktober 2026."
+    },
+    {
+      "id": "e28",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-b89727b6d49ff2e7e3191202",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de werkgever voor de verplaatsingen een voertuig ter beschikking stelt, genieten de arbeiders van een terugbetaling van de reiskosten zoals hierna bepaald voor de eventuele verplaatsing tussen hun woonplaats en de opstapplaats en van de mobiliteitsvergoeding over het ganse traject."
+    },
+    {
+      "id": "e29",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-4aea565dda6372420894a8dd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ontvangt de mobiliteitsvergoeding \"chauffeur\" voor de volledige rit, dus ook voor het traject dat hij alleen rijdt."
+    },
+    {
+      "id": "e30",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-4aea565dda6372420894a8dd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bestaande onkostenvergoedingen die minstens gelijkwaardig zijn blijven van kracht."
+    },
+    {
+      "id": "e31",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-954001785c527da755c820e5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. Voor de arbeiders die zich met de trein verplaatsen, is het dagbedrag van de mobiliteitsvergoeding gelijk aan 0,0870 EUR vermenigvuldigd met het aantal kilometers vermeld op de treinkaart of op de website van de NMBS."
+    },
+    {
+      "id": "e32",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-85a59317d3973ab6969be3e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet de tegemoetkoming afzonderlijk berekend worden voor het traject dat de arbeider per trein aflegt (barema A) en voor het traject dat hij met andere vervoermiddelen aflegt (barema B), en worden de aldus bekomen bedragen opgeteld."
+    },
+    {
+      "id": "e33",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Nieuw barema geldig vanaf 1 februari 2026"
     }
   ],
   "review": null,
@@ -272,5 +417,18 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-02-01",
+      "evidenceIds": ["e33"],
+      "note": "The PC 124 scale sheet says that scale B applies from 1 February 2026. The sheet is a secondary copy, not the agreement itself. The rules of the travel agreement are older: 1 December 2019 for most and 1 September 2023 for the driver-alone table and the bicycle rule. Art. 6 on the bicycle allowance is replaced from 1 October 2026, but the rule stated here stays the same."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No end date in the archived text; a later scale was not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

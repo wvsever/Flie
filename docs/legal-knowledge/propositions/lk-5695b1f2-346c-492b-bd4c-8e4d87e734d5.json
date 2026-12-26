@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5",
   "kind": "prohibition",
-  "title": "Child labour is prohibited: no work by children under 15 or still in full-time compulsory schooling",
+  "title": "Child labour is prohibited: no work by children under 15 or still in full-time compulsory schooling; exception for light work by 15-year-olds since 9 January 2026 (art. 7.15)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -45,6 +45,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "<W 1992-08-05/42, art. 1, 008; Inwerkingtreding : 01-02-1993>"
+    },
+    {
+      "id": "e5",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-a456173ae86363327de67984",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 7.1.1 mogen minderjarigen van vijftien jaar die nog onderworpen zijn aan de voltijdse leerplicht, lichte arbeid verrichten. De Koning bepaalt welke arbeid als zodanig kan worden aangemerkt."
+    },
+    {
+      "id": "e6",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-a456173ae86363327de67984",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2025-12-18/06, art. 122, 049; Inwerkingtreding : 09-01-2026>"
+    },
+    {
+      "id": "e7",
+      "sourceId": "light-work-royal-decree-2026-04-19",
+      "sourceSha256": "3fbb04f54594aa3fbd2c6290227b727d11536de911e18c5dd8d14b19db271bf5",
+      "passageId": "p-adf9046920cdebdadacfcb51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onder lichte arbeid in de zin van artikel 7.15 van de arbeidswet van 16 maart 1971 moet worden verstaan: niet-industriële arbeid van lichte aard."
+    },
+    {
+      "id": "e8",
+      "sourceId": "light-work-royal-decree-2026-04-19",
+      "sourceSha256": "3fbb04f54594aa3fbd2c6290227b727d11536de911e18c5dd8d14b19db271bf5",
+      "passageId": "p-8a097108aae40bdc02e324af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 14 mei 2026"
+    },
+    {
+      "id": "e9",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "minderjarige werknemers die 15 jaar of ouder zijn en die niet meer onderworpen zijn aan de voltijdse leerplicht."
     }
   ],
   "actor": {
@@ -52,23 +102,28 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Must not have children work or perform any activity outside their education or training, and in any case no activity that may harm the child's development or endanger its integrity or well-being.",
+    "text": "Except in the cases under exceptions, must not have children work or perform any activity outside their education or training, and in any case no activity that may harm the child's development or endanger its integrity or well-being.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
-      "text": "'Children' are minors under 15 or still subject to full-time compulsory schooling (art. 6).",
-      "evidenceIds": ["e3"]
+      "text": "'Children' are minors under 15 or still subject to full-time compulsory schooling (art. 6). Minor workers aged 15 or over who are no longer subject to full-time compulsory schooling are 'young workers' (art. 2), not children.",
+      "evidenceIds": ["e3", "e9"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Light work: minors aged 15 who are still subject to full-time compulsory schooling may do light work, by derogation from art. 7.1, point 1 (art. 7.15, in force since 9 January 2026), within strict limits on hours, rest, and night, Sunday and holiday work. The royal decree of 19 April 2026, in force since 14 May 2026, defines light work as listed non-industrial work of a light nature; construction site work is not on its list. The conditions are recorded in lk-719ccdda-fc9b-43f4-aa45-481e4d84f753 and lk-2aac1156-e69c-45af-b1bc-4f62f3c7cfce.",
+      "evidenceIds": ["e5", "e6", "e7", "e8"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Research package rq-20e643e5175f2231c924e4357ca54307; reading of the Labour Act of 16 March 1971 (numac 1971031602), Justel consolidated text updated to 1 June 2026 (archived copy saved from Chrome).",
     "The consolidation is dated 1 June 2026; amendments after that date (for example any further changes by the Act of 18 May 2026 or later acts) were not checked. The effective date of each quoted wording is only as shown in the inline Justel amendment notes; current applicability is unverified.",
-    "Individual derogations for artistic, media and modelling activities (art. 7.2 ff.) and light work by 15-year-olds (art. 7.15) are covered by separate propositions.",
-    "Students over 15 no longer in full-time compulsory schooling are 'young workers', not children; their rules are in arts. 8 to 10 and royal decrees not read here.",
+    "Individual derogations from the ban for artistic, media and modelling activities (art. 7.2 ff.) are possible and are covered by separate propositions.",
+    "The rules for young workers are in arts. 8 to 10 and the following articles of the Labour Act and in royal decrees; they are not stated here.",
     "The archived Justel HTML contains legacy-encoded characters (for example § and °) rendered as U+FFFD by the current extractor; evidence quotes keep the extracted characters exactly. Consult the original before review.",
     "No executable rule; empty collections do not imply absence of further conditions or exceptions."
   ],

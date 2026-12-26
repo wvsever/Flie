@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
   "kind": "exception",
-  "title": "Flemish rooftop PV statutory demolition and roof replacement deferral conditions",
+  "title": "Energiedecreet art. 7.7.3, § 1 (version from 21 March 2026) with Energiebesluit art. 6.7.5, § 1 and the parallel art. 6.7.10, § 1 for public organisations (versions from 16 April 2026): on application, VEKA may grant a five-year deferral of the rooftop PV duty for the roof area of buildings to be wholly or partly demolished and rebuilt or whose roof will be wholly or partly replaced, which lapses under the decree's three-, two- and five-year conditions",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -235,11 +235,31 @@
       "versionStart": "2026-04-16",
       "versionEnd": "",
       "quote": "Binnen zestig dagen na de dag waarop het VEKA de voormelde aanvraag heeft ontvangen, brengt het VEKA de eigenaar, erfpachter of opstalhouder van de gebouwen op de hoogte van de beslissing over de vraag tot uitstel."
+    },
+    {
+      "id": "e24",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-24b2e2bc79c2d47c91312df3",
+      "versionId": "1536387",
+      "versionStart": "2026-04-16",
+      "versionEnd": "",
+      "quote": "De eigenaar, erfpachter of opstalhouder van de gebouwen, als vermeld in artikel 6.7.2,"
+    },
+    {
+      "id": "e25",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-94ef88f7259fac125f3fa6fb",
+      "versionId": "1536395",
+      "versionStart": "2026-04-16",
+      "versionEnd": "",
+      "quote": "legt de publieke organisatie die eigenaar, erfpachter of opstalhouder is van het gebouw"
     }
   ],
   "actor": {
-    "text": "Owner, superficies holder or emphyteutic lessee applying to VEKA for the PV deferral; the contractor's signed offer is evidence, not proof that the contractor is the statutory applicant.",
-    "evidenceIds": ["e5", "e10", "e3"]
+    "text": "Owner, building-right holder (opstalhouder) or long leaseholder (erfpachter) applying to VEKA for the PV deferral: under art. 6.7.5 for the buildings of the general regime (art. 6.7.2), under the identically worded art. 6.7.10 for the buildings of public organisations (art. 6.7.7). The contractor's signed offer is evidence, not proof that the contractor is the applicant.",
+    "evidenceIds": ["e5", "e10", "e3", "e24", "e25"]
   },
   "action": {
     "text": "For approved total or partial demolition with rebuilding or roof replacement, VEKA may grant a five-year deferral of the PV obligation for the affected roof area. It lapses under the statutory evidence and completion conditions.",
@@ -253,8 +273,8 @@
   ],
   "exceptions": [
     {
-      "text": "An appeal to an administrative court concerning the demolition permit, if required, suspends the periods expressly identified in §1 of the relevant implementing article. The exact effect on the statutory lapse condition must be checked before computing an extended completion date.",
-      "evidenceIds": ["e9", "e13"]
+      "text": "An appeal to an administrative court about the demolition permit, where such a permit is required, suspends the terms of art. 6.7.5, § 1 (and 6.7.10, § 1), first paragraph, fifth sentence (the five-year deferral from notification of the decision), second paragraph (three years to present the demolition permit) and third paragraph (two years to present the signed roof-replacement offer). Art. 7.7.3, § 1 of the decree, as archived, says that a deferral can never exceed five years from its start and that a demolition or roof-replacement deferral lapses if the permit is not presented within three years, the offer within two years, or the building is not demolished or the roof not replaced within five years after the start; it states no suspension. Whether the suspension can carry the deferral or its lapse dates beyond the decree's five-year limit is not settled by the archived texts and stays unknown: do not compute an extended end date from this record.",
+      "evidenceIds": ["e9", "e13", "e7", "e11", "e16", "e17", "e2", "e3", "e4"]
     },
     {
       "text": "Demolition without rebuilding is a separate exemption/notification route under §2, not this approved deferral.",
@@ -263,12 +283,12 @@
   ],
   "timing": [
     {
-      "text": "Five years from notification of the deferral decision, subject to statutory lapse and the expressly stated suspension provisions.",
+      "text": "The deferral starts on notification (betekening) of the decision and lasts five years; the decree caps any deferral at five years from its start. During an administrative-court appeal about a required demolition permit the implementing articles suspend the five-year term; its interaction with the decree's cap is unknown (see exceptions).",
       "evidenceIds": ["e7", "e11", "e2", "e9", "e13"]
     },
     {
-      "text": "Present to VEKA the required demolition permit within three years (if a permit is required), or contractor-signed roof-replacement offer within two years, from notification of the deferral decision. Complete demolition or replacement within five years from commencement of the deferral under the statutory lapse rule, subject to the express suspension provisions; merely obtaining the permit or signing the offer is not presentation.",
-      "evidenceIds": ["e3", "e4", "e7", "e11", "e16", "e17", "e20", "e21"]
+      "text": "Present to VEKA the demolition permit within three years (if a permit is required), or a contractor-signed roof-replacement offer within two years, from notification of the deferral decision; both terms are suspended during such an appeal. Under the decree the deferral also lapses if the building is not demolished or the roof not replaced within five years after the start of the deferral. Merely obtaining the permit or signing the offer is not presentation.",
+      "evidenceIds": ["e3", "e4", "e7", "e11", "e16", "e17", "e20", "e21", "e9", "e13"]
     }
   ],
   "quantities": [],
@@ -276,7 +296,43 @@
     "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026, as indexed. Verify authentic, current version and special implementing provisions.",
     "No automatic right to deferral: VEKA grant and notification are necessary. Check the applicable public/general regime (Energiebesluit arts. 6.7.5 and 6.7.10) and the separate notification requirements for demolition without rebuilding, other deferral grounds, the exact application deadline, and appeal effects; do not treat guidance as binding law. Neither a filed application nor an offer by itself authorizes starting work. This record does not decide the disputed public-sector consumption exemption in art. 6.7.10/1.",
     "Independent review required. No executable rule; empty collections do not imply absence.",
-    "Presentation to VEKA and decision notification period are explicit; the effect of administrative appeal on the statutory lapse condition is not automatically inferred."
+    "Presentation to VEKA and the decision notification period are explicit. The implementing articles expressly suspend the five-year deferral and the three- and two-year terms during an appeal about a required demolition permit; whether that suspension can extend the deferral or its lapse beyond the decree's five-year limit is not settled and is not inferred.",
+    "LR5 improvement 2026-12-24: the appeal-suspension rule now names the suspended terms as the implementing article does (first paragraph, fifth sentence: the five-year deferral; second and third paragraphs: the three- and two-year terms), with the decree's five-year cap and lapse rules beside it and their interaction kept unknown (GPT-6.2 review chatgpt-p1-011-20261214-review f1); the title now names the instruments and articles and the actor names the general (art. 6.7.5) and public-organisation (art. 6.7.10) regimes (Opus reviews claude-w25-rev-a and -b f1). Quotations re-checked against the archived text."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-04-16",
+      "evidenceIds": [
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25"
+      ],
+      "note": "Latest start among the parts: the archived Codex Vlaanderen versions of arts. 6.7.5 and 6.7.10 of the Energiebesluit. Art. 7.7.3 of the Energy Decree has its present version since 21 March 2026. The deferral rules of § 1 are older: arts. 48 and 52 of the decree of 12 December 2025 only added there that works may not start before the decision is notified; the change of 16 April 2026 seems to concern the new §§ 2/1 to 2/3, whose start was left to the minister. Deferrals granted before may have followed an earlier wording."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived versions show no end date, and the Codex text of the Energiebesluit valid on 7 January 2027 repeats the quoted sentences. Later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

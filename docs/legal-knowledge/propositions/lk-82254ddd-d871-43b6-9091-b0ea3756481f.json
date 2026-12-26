@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
   "kind": "financial",
   "title": "Tax credit for employers that raise their contribution to employees' train season tickets to at least 79.3% of the price, for contributions paid from 1 January 2024 to 31 December 2027 (Act of 12 May 2024, arts. 56 to 61)",
@@ -165,6 +165,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "het percentage gelijk aan het verschil tussen de referentietussenkomst van de werkgever, met een minimum van 59,57 pct., en de verhoogde tussenkomst van de werkgever"
+    },
+    {
+      "id": "e17",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-586c458d4878a2334fd74dd4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tussenkomst van de werkgever: de tussenkomst in een treinabonnement die bij toepassing van artikel 38, § 1, eerste lid, 9°, a, van het Wetboek is vrijgesteld van inkomstenbelastingen, desgevallend beperkt tot de tussenkomst die zou verschuldigd zijn voor een treinabonnement voor dezelfde periode/duur en dezelfde afstand in tweede klasse;"
+    },
+    {
+      "id": "e18",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-586c458d4878a2334fd74dd4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "verhoogde tussenkomst van de werkgever: het percentage dat de verhouding weergeeft tussen, enerzijds, de tussenkomst van de werkgever in een treinabonnement zoals opgelegd door een collectieve of individuele arbeidsovereenkomst op de datum van de betaling of toekenning van de tussenkomst van de werkgever en, anderzijds, de prijs van het referentie-abonnement voor dezelfde afstand op diezelfde datum"
+    },
+    {
+      "id": "e19",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-e30bd877c4550155cdeee4b9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wat de aan de belasting van niet-inwoners onderworpen belastingplichtigen betreft, enkel verleend voor de tussenkomst van de werkgever die, de toepassing van paragraaf 4 buiten beschouwing gelaten, drukt op de in België behaalde of verkregen inkomsten"
     }
   ],
   "actor": {
@@ -177,8 +207,8 @@
   },
   "conditions": [
     {
-      "text": "The increased employer contribution reaches at least 79.3% of the price and is laid down without time limit in a collective agreement, work rules or individual employment contract.",
-      "evidenceIds": ["e4", "e6"]
+      "text": "The increased employer contribution reaches at least 79.3% of the price of the reference season ticket (one year, second class) for the same distance, both taken on the date the contribution is paid or granted, and is laid down without time limit in a collective agreement, work rules or individual employment contract.",
+      "evidenceIds": ["e4", "e6", "e18"]
     },
     {
       "text": "The King may set how the employer proves that the conditions are met.",
@@ -187,20 +217,20 @@
   ],
   "exceptions": [
     {
-      "text": "No credit for contributions to employees who receive a mobility budget from the same employer, for contributions borne by a foreign establishment, for season tickets under the third-party payer scheme of the public service contract with the railway operator, or to the extent the contribution is reimbursed by third parties.",
-      "evidenceIds": ["e5", "e12", "e13", "e14"]
+      "text": "For a taxpayer subject to the non-resident income tax, the credit is given only for contributions borne by its income obtained in Belgium that is subject to one of the Belgian income taxes named in art. 57. No credit for contributions to employees who receive a mobility budget from the same employer, for contributions borne by a foreign establishment, for season tickets under the third-party payer scheme of the public service contract with the railway operator, or to the extent the contribution is reimbursed by third parties.",
+      "evidenceIds": ["e5", "e12", "e13", "e14", "e19"]
     }
   ],
   "timing": [
     {
-      "text": "Contributions paid or granted from 1 January 2024 to 31 December 2027.",
+      "text": "Contributions paid or granted from 1 January 2024 to 31 December 2027. The archived chapter gives no credit for contributions paid or granted from 1 January 2028.",
       "evidenceIds": ["e11"]
     }
   ],
   "quantities": [
     {
-      "text": "Credit = contribution paid in the period divided by the increased contribution percentage, times the increase percentage (the increased contribution percentage minus the reference contribution percentage, capped at 7.5 points). The reference contribution is the share of the price of the reference season ticket (one year, second class) that a collective or individual agreement or the work rules imposed on the employer on 31 December 2023, at the price of that date, counted as at least 59.57%. The credited part of the contribution is not deductible as a business expense.",
-      "evidenceIds": ["e1", "e2", "e7", "e8", "e15", "e16"]
+      "text": "Credit = contribution paid in the period divided by the increased contribution percentage, times the increase percentage (the increased contribution percentage minus the reference contribution percentage, capped at 7.5 points). The contribution counts only in so far as it is exempt from income tax under art. 38, § 1, first paragraph, 9°, a, of the Income Tax Code 1992 and, where applicable, only up to the contribution that would be due for a second-class season ticket for the same period and distance (art. 56, 3°); the part of a contribution to a first-class ticket above that limit gives no credit. The reference contribution is the share of the price of the reference season ticket (one year, second class) that a collective or individual agreement or the work rules imposed on the employer on 31 December 2023, at the price of that date, counted as at least 59.57%. The credited part of the contribution is not deductible as a business expense.",
+      "evidenceIds": ["e1", "e2", "e7", "e8", "e15", "e16", "e17"]
     }
   ],
   "limitations": [
@@ -225,5 +255,20 @@
       "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-01-01",
+      "evidenceIds": ["e11"],
+      "note": "Art. 61: contributions paid or granted from 1 January 2024."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2028-01-01",
+      "evidenceIds": ["e11"],
+      "note": "Exclusive: art. 61 covers contributions paid or granted up to and including 31 December 2027."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

@@ -1,8 +1,10 @@
 /**
  * A stand-in for RSZ's Catena, for tests and local development only (BC33, ADR 0043). It answers
- * the adapter's searches with invented data in the published contract's shape and sends nothing
- * anywhere. The company searched for takes part in two declarations.
+ * the adapter's requests with invented data in the published contract's shape and sends nothing
+ * anywhere. The company searched for takes part in two declarations. A subcontractor declared here
+ * is remembered until the process ends; the activity chosen can pick another answer (ADR 0187).
  */
+import { CatenaSubcontractors } from '../catena/catena-declarer';
 import { CatenaProvider } from '../catena/catena-provider';
 
 export const MOCK_REFERENCE = '1Y1SYNTHCAT01';
@@ -38,8 +40,59 @@ const page = (items: readonly unknown[]): unknown => ({
   items,
 });
 
+/** Activities of the mock, each named after what it does when a subcontractor is declared. */
+export const MOCK_ACTIVITY = 'maintenance';
+export const MOCK_REFUSED = 'mock_refused';
+/** The answer is lost, and Catena has the subcontractor. */
+export const MOCK_LOST_ANSWER = 'mock_lost_answer';
+/** The request is lost, and Catena does not have it. */
+export const MOCK_LOST_REQUEST = 'mock_lost_request';
+
+const code = (value: string, label: string): unknown => ({
+  code: value,
+  label: { nl: label, fr: label, de: label, en: label },
+});
+const ACTIVITIES = {
+  items: [
+    code(MOCK_ACTIVITY, 'Maintenance (test)'),
+    code(MOCK_REFUSED, 'Test: RSZ refuses'),
+    code(MOCK_LOST_ANSWER, 'Test: the answer is lost'),
+    code(MOCK_LOST_REQUEST, 'Test: the request is lost'),
+  ],
+};
+const RISKS = { items: [code('asbestos', 'Asbestos (test)')] };
+
+interface Relationship {
+  readonly id: string;
+  readonly contractId: string;
+  readonly parent?: { readonly id: string };
+  readonly subContractor: unknown;
+  readonly startDate?: string;
+  readonly endDate?: string;
+}
+const numberOf = (actor: unknown): string | undefined =>
+  (actor as { identifier?: { value?: string } } | undefined)?.identifier?.value;
+
+const CONTRACT = `${MOCK_REFERENCE}/1`;
+const under = { parent: { id: 'mock1' }, contractId: CONTRACT };
+const FIXED: readonly Relationship[] = [
+  { id: 'mock1', contractId: CONTRACT, subContractor: BUILDER, startDate: '2026-11-02' },
+  { ...under, id: 'mock1.a', subContractor: ROOFER, startDate: '2026-11-16' },
+  { ...under, id: 'mock1.b', subContractor: UNKNOWN, startDate: '2026-11-09' },
+];
+/** Declared since the process started. */
+const declared: Relationship[] = [];
+
+interface Criteria {
+  readonly id?: string;
+  readonly declaration?: { readonly id?: string };
+  readonly contract?: { readonly id?: string };
+  readonly parent?: { readonly id?: string };
+  readonly actor?: readonly unknown[];
+}
+
 function answerTo(path: string, body: unknown): unknown {
-  const criteria = (body as { criteria?: { id?: string; declaration?: { id?: string } } }).criteria;
+  const criteria = (body as { criteria?: Criteria }).criteria;
   if (path.endsWith('/declarations/search')) {
     const all = [
       { id: MOCK_REFERENCE, street: 'Harbour Lane' },
@@ -47,35 +100,69 @@ function answerTo(path: string, body: unknown): unknown {
     ].filter((item) => criteria?.id === undefined || criteria.id === item.id);
     return page(all.map((item) => declaration(item.id, item.street)));
   }
-  if (criteria?.declaration?.id !== MOCK_REFERENCE) return page([]);
   if (path.endsWith('/contracts/search'))
-    return page([
-      {
-        id: `${MOCK_REFERENCE}/1`,
-        status: 'active',
-        contractor: BUILDER,
-        workStartDate: '2026-11-02',
-        workEndDate: '2027-03-31',
-        amount: 165_000_000,
-      },
-    ]);
-  const under = { parent: { id: 'mock1' }, contractId: `${MOCK_REFERENCE}/1` };
-  return page([
-    { id: 'mock1', contractId: under.contractId, subContractor: BUILDER, startDate: '2026-11-02' },
-    { ...under, id: 'mock1.a', subContractor: ROOFER, startDate: '2026-11-16' },
-    { ...under, id: 'mock1.b', subContractor: UNKNOWN, startDate: '2026-11-09' },
-  ]);
+    return page(
+      criteria?.id === CONTRACT || criteria?.declaration?.id === MOCK_REFERENCE
+        ? [
+            {
+              id: CONTRACT,
+              status: 'active',
+              contractor: BUILDER,
+              workStartDate: '2026-11-02',
+              workEndDate: '2027-03-31',
+              amount: 165_000_000,
+            },
+          ]
+        : [],
+    );
+  const { id, contract, parent, actor } = criteria ?? {};
+  const wanted = numberOf(actor?.[0]);
+  return page(
+    [...FIXED, ...declared].filter((item) =>
+      id !== undefined
+        ? item.id === id
+        : contract !== undefined
+          ? item.contractId === contract.id &&
+            item.parent?.id === parent?.id &&
+            numberOf(item.subContractor) === wanted
+          : criteria?.declaration?.id === MOCK_REFERENCE,
+    ),
+  );
 }
 
-export function mockCatena(): CatenaProvider {
-  return new CatenaProvider({
-    environment: 'simulation',
-    mode: 'mock',
-    accessToken: () => Promise.resolve('mock'),
-    fetch: (input, init) => {
-      const url = new URL(input instanceof Request ? input.url : input);
-      const body = JSON.parse(typeof init?.body === 'string' ? init.body : '{}') as unknown;
-      return Promise.resolve(Response.json(answerTo(url.pathname, body)));
-    },
-  });
+function declareIn(contractId: string, body: unknown): Response {
+  const sent = body as Omit<Relationship, 'id' | 'contractId'> & {
+    subcontractorActivities: readonly string[];
+  };
+  const chosen = sent.subcontractorActivities;
+  if (chosen.includes(MOCK_REFUSED))
+    return Response.json({ type: 'urn:problem-type:belgif:badRequest' }, { status: 400 });
+  if (chosen.includes(MOCK_LOST_REQUEST)) return new Response(null, { status: 504 });
+  const made = { ...sent, id: `${sent.parent?.id ?? ''}.m${String(declared.length)}`, contractId };
+  declared.push(made);
+  return chosen.includes(MOCK_LOST_ANSWER)
+    ? new Response(null, { status: 504 })
+    : Response.json(made, { status: 201 });
 }
+
+const deps = {
+  accessToken: () => Promise.resolve('mock'),
+  fetch: (input: RequestInfo | URL, init?: RequestInit) => {
+    const { pathname } = new URL(input instanceof Request ? input.url : input);
+    if (pathname.endsWith('/refData/subcontractorActivities'))
+      return Promise.resolve(Response.json(ACTIVITIES));
+    if (pathname.endsWith('/refData/workRisks')) return Promise.resolve(Response.json(RISKS));
+    const body = JSON.parse(typeof init?.body === 'string' ? init.body : '{}') as unknown;
+    const contract = /\/contracts\/([^/]+)\/subcontractingRelationships$/.exec(pathname)?.[1];
+    return Promise.resolve(
+      contract === undefined
+        ? Response.json(answerTo(pathname, body))
+        : declareIn(decodeURIComponent(contract), body),
+    );
+  },
+};
+
+export const mockCatena = (): CatenaProvider =>
+  new CatenaProvider({ ...deps, environment: 'simulation', mode: 'mock' });
+
+export const mockCatenaDeclarer = (): CatenaSubcontractors => new CatenaSubcontractors(deps);

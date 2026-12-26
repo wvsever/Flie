@@ -1,5 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
+import { addDays } from '../../src/domain/timesheets';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // BC24, ADR 0087: contract checks per quotation and the company's ten-year insurance.
@@ -72,6 +74,11 @@ describe('contract checks', () => {
       firstReleaseOn: '2027-09-02',
       finalOn: '2028-09-01',
       secondReleaseOn: '2028-09-02',
+      urgentRepair: 'no',
+      withdrawalInfoOn: '2027-03-01',
+      earlyStartAskedOn: '2027-03-01',
+      withdrawnOn: '2027-03-10',
+      donePercent: 25,
     };
     const saved = await put({ version: 0, ...facts });
     expect(saved.status, await saved.clone().text()).toBe(200);
@@ -96,6 +103,9 @@ describe('contract checks', () => {
     const bad = await put({ version: 0, signedOn: '1 March' });
     expect(bad.status).toBe(422);
     expect(await json(bad)).toMatchObject({ field: 'signedOn' });
+    expect(await json(await put({ version: 0, donePercent: 101 }))).toMatchObject({
+      field: 'donePercent',
+    });
     expect((await put({ breyne: 'yes' })).status).toBe(422);
     expect((await put({ version: 0 }, admin, UNKNOWN)).status).toBe(404);
     expect((await call(path(UNKNOWN), { cookie: admin })).status).toBe(404);
@@ -196,5 +206,53 @@ describe('contract checks', () => {
         value: 1,
       },
     ]);
+  });
+
+  it('lists the contracts a customer may still withdraw from, for administrators (BC79)', async () => {
+    const today = localDateIn(new Date(), 'Europe/Brussels');
+    const open = {
+      offPremises: 'yes',
+      newOrConverted: 'no',
+      signedOn: today,
+      withdrawalInfoOn: today,
+      earlyStartAskedOn: null,
+    };
+    const list = async (cookie = admin) => call('/api/v1/open-withdrawals', { cookie });
+    let version = 0;
+    const listed = async (facts: Record<string, unknown>) => {
+      const saved = await put({ version, ...facts });
+      expect(saved.status, await saved.clone().text()).toBe(200);
+      version += 1;
+      return (await json<{ contracts: Record<string, unknown>[] }>(await list())).contracts;
+    };
+    const [contract] = await listed(open);
+    expect(contract).toMatchObject({
+      quotationId: quotation,
+      signedOn: today,
+      withdrawalInfoOn: today,
+      earlyStartAskedOn: null,
+    });
+    expect(contract?.['worksiteIds']).toContain('8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01');
+
+    const old = addDays(today, -22);
+    expect(await listed({ ...open, urgentRepair: 'yes' })).toEqual([]);
+    expect(await listed({ ...open, newOrConverted: 'yes' })).toEqual([]);
+    expect(await listed({ ...open, offPremises: 'no' })).toEqual([]);
+    expect(await listed({ ...open, withdrawnOn: today })).toEqual([]);
+    expect(await listed({ ...open, signedOn: old, withdrawalInfoOn: old })).toEqual([]);
+    // Never informed: the customer keeps twelve months more.
+    const uninformed = (days: number) =>
+      listed({ ...open, signedOn: addDays(today, -days), withdrawalInfoOn: null });
+    expect(await uninformed(22)).toHaveLength(1);
+    expect(await uninformed(387)).toHaveLength(1);
+    expect(await uninformed(388)).toEqual([]);
+    // Information given late starts the fourteen days again.
+    expect(await listed({ ...open, signedOn: old })).toHaveLength(1);
+
+    expect((await list(supervisor)).status).toBe(
+      (await call(path(), { cookie: supervisor })).status,
+    );
+    expect((await list(supervisor)).status).not.toBe(200);
+    expect((await list(employee)).status).not.toBe(200);
   });
 });

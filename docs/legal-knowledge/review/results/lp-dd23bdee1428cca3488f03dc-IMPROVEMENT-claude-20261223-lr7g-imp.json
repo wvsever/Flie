@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dd23bdee1428cca3488f03dc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "9331bc71c901ef463cc6a2976f5c1e221b38e4e8",
+  "startedAt": "2026-12-24T21:23:33Z",
+  "completedAt": "2026-12-24T21:23:33Z",
+  "assigned": ["lk-ae0c4bc8-a025-4702-8470-fcfec68322f5"],
+  "items": [
+    {
+      "propositionId": "lk-ae0c4bc8-a025-4702-8470-fcfec68322f5",
+      "inputSha256": "1cc0aaea6b2e92260ff0bb3628c47d281c57d6bc9be64905a1804879c93d428f",
+      "outputSha256": "5bc78c64421270315beba21bada4125eab183976d432fea61f848be0ffac135c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Entry into force of the royal decree of 12 May 2024 as shown by Justel. Earlier wording of the Code on well-being at work may have applied before.",
+          "resolutionEvidence": ["p-8998b17a9ba5eba30a82f93c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-29855c41-0e36-48c8-8dca-4f41a3ca2e3d and validate.history fr-62bf53a7-b2a8-4d47-b7f8-1324db086798",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

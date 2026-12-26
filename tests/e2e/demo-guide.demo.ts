@@ -563,6 +563,9 @@ test('Kevin Vermeulen reads which planned workers belong to another company (BC2
 }) => {
   await signInAs(page, 'Kevin Vermeulen');
   await page.goto('/plan');
+  // The roofers come from Tuesday to Thursday and the demo plans from today, so from Friday on
+  // only next week's plan has them.
+  await page.getByRole('button', { name: 'Volgende week' }).click();
   const section = page.getByRole('region', {
     name: 'Werknemers van een andere onderneming in deze planning',
   });
@@ -622,6 +625,25 @@ test('Kevin Vermeulen finds an agency invoice two hours over the approved week',
   // The week before matched and was accepted.
   await page.getByRole('button', { name: /Vorige week/ }).click();
   await expect(agency.getByRole('row', { name: 'Arne Verhaegen' })).toContainText('Aanvaard');
+});
+
+test('Kevin Vermeulen reads the week given to payroll and an agency’s statement (BC53, BC51)', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  const monday = (weeks: number): string =>
+    brusselsDate(1 - isoWeekday(brusselsDate(0)) - 7 * weeks);
+  await page.goto(`/payroll?week=${monday(2)}`);
+  await expect(page.getByRole('button', { name: 'Markering weghalen' })).toBeVisible();
+  await page.goto(`/payroll?week=${monday(1)}`);
+  await expect(page.locator('[data-given]')).toContainText(/^\s*0 van de/);
+
+  // The agency worker's two weeks can lie in two months: the statement is in the first of them.
+  await page.goto('/payroll/team-work');
+  await page.locator('#team-month').fill(monday(2).slice(0, 7));
+  const paper = page.locator('flie-team-work-statement .paper-doc');
+  await expect(paper).toContainText('Interim Voorbeeld');
+  await expect(paper).toContainText('Arne Verhaegen');
 });
 
 test('Kevin Vermeulen sees a permit ending before planned work, and Tom Wouters reads it', async ({

@@ -4,6 +4,7 @@ import type {
   Fuel,
   LezRegion,
   N1Class,
+  N2Mass,
   VehicleCategory,
   ZoneCriterion,
 } from '../api/models';
@@ -19,7 +20,11 @@ export const regionKey = (region: LezRegion): MessageKey => `region.${region}`;
 
 /** "Euro 6d-TEMP": a standard's own name, the same in every language. */
 export function euroLabel(standard: EuroStandard): string {
-  return standard.replace('euro-', 'Euro ').replace('-temp', '-TEMP');
+  return standard
+    .replace('euro-vi-', 'Euro VI-')
+    .replace('euro-', 'Euro ')
+    .replace('-temp', '-TEMP')
+    .replace(/-([de])$/, (letter) => letter.toUpperCase());
 }
 
 /** "I", "II" or "III": a weight class's own name, the same in every language. */
@@ -35,6 +40,11 @@ export function emissionSummary(i18n: I18n, facts: EmissionFacts): string {
     facts.category !== 'n1' || facts.n1Class === null
       ? null
       : i18n.t('emissions.classShort', { n1Class: n1ClassLabel(facts.n1Class) }),
+    facts.category !== 'n2' || (facts.n2Mass ?? null) === null
+      ? null
+      : i18n.t(`emissions.n2Mass.${facts.n2Mass as N2Mass}`),
+    facts.mobileCrane === true ? i18n.t('emissions.crane') : null,
+    facts.hybridCo2 == null ? null : i18n.t('emissions.hybridShort', { co2: facts.hybridCo2 }),
     facts.euroStandard === null ? null : euroLabel(facts.euroStandard),
     facts.firstRegisteredOn === null
       ? null
@@ -51,9 +61,19 @@ export function criterionText(i18n: I18n, criterion: ZoneCriterion): string {
     criterion.n1Classes === undefined
       ? ''
       : ` ${i18n.t('zones.classes', { classes: criterion.n1Classes.map(n1ClassLabel).join(', ') })}`;
+  const about = [
+    ...(criterion.n2Masses ?? []).map((mass) => i18n.t(`emissions.n2Mass.${mass}`)),
+    ...(criterion.kind === undefined ? [] : [i18n.t('emissions.crane')]),
+    ...(criterion.hybridMaxCo2 === undefined
+      ? []
+      : [i18n.t('zones.hybridUpTo', { co2: criterion.hybridMaxCo2 })]),
+  ];
   const params = {
     fuel: i18n.t(fuelKey(criterion.fuel)),
-    categories: criterion.categories.map((c) => i18n.t(categoryKey(c))).join(', ') + classes,
+    categories:
+      criterion.categories.map((c) => i18n.t(categoryKey(c))).join(', ') +
+      classes +
+      about.map((part) => `, ${part}`).join(''),
     euro: criterion.minimumEuro === null ? '' : euroLabel(criterion.minimumEuro),
   };
   return i18n.t(`zones.rule.${criterion.access}`, params);

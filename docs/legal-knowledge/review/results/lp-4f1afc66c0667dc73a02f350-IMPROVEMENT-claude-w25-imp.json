@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4f1afc66c0667dc73a02f350",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:16:55Z",
+  "completedAt": "2026-12-25T04:24:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": ["lk-c3ff1747-3904-4137-9f02-09acd500b88f"],
+  "items": [
+    {
+      "propositionId": "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+      "inputSha256": "b564efb520ab52f546ab446c63055f84aeebf841adc9d951aa7d147a43b195e0",
+      "outputSha256": "4b3ff759da02e495c67159002ab8659d55c92575856636290eaca86f8e1b1ab8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 states the same 24-month invoice rule for the same premiums with applicationUntil OPEN_ENDED, because the version from 1 January 2027 repeats its words. lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37 also states this rule, OPEN_ENDED, in its timing. So from 1 January 2027 several records state one rule. I compared version 1527401 with version 1545978 of art. 6.4.1/6: art. 18 of the decree of 29 May 2026 changes only the first sentence of § 5, so the second sentence is the same rule in both versions.",
+          "proposedCorrection": "Merge into lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 and keep that record: add the version 1545978 evidence (p-340f1787b5a6bce02506ad24) and the art. 18/69 commencement to it, then retire this record with a merge edge. Have lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37 point to the kept record instead of restating the 24-month rule. If the owner prefers one record per version, bound lk-b1db21a5 to 2026-12-31 instead and keep this record; either way only one active record may state the rule for a given date.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN",
+          "resolutionNote": "Confirmed, not resolved here. lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 quotes the same sentence from version 1527401 with applicationUntil OPEN_ENDED, and lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37 states it (e2) with applicationUntil OPEN_ENDED; the sentence in version 1545978 (e1) is word for word the same, and art. 18 of the decree of 29 May 2026 changes only the phrase '6.4.1/5/2, § 1,' (p-cb907779d5159db7e3920032). The proposed merge would need a MERGED_FROM back-edge and evidence on lk-b1db21a5, and the alternative needs lk-b1db21a5 bounded to 2026-12-31; both records are outside this improvement, so neither was edited. The overlap is now stated in a limitation. Needs an improvement of lk-b1db21a5 (or lk-b1d68f6f) together with this record."
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 66 of the decree of 29 May 2026 keeps the old art. 6.4.1/6 only for applications under art. 6.4.1/5/2, §§ 1, 2 and 4. The 24-month rule does not cover the art. 6.4.1/5/2 premiums, and its wording is the same in both versions, so art. 66 makes no exception to this rule. Listing it as an exception is misleading.",
+          "proposedCorrection": "Move the art. 66 sentence to limitations as context, and say that it does not change this sentence.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 66 (e3) keeps arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 only for applications under art. 6.4.1/5/2, §§ 1, 2 and 4; the 24-month sentence (e1) does not name art. 6.4.1/5/2, and art. 18 (p-cb907779d5159db7e3920032) replaces only '6.4.1/5/2, § 1,' in the final-invoice sentence. The exception was removed and the art. 66 point is now a dated limitation; e3 stays cited in legalValidity.applicationFrom, whose note already mentions art. 66.",
+          "resolutionEvidence": ["e3", "e1", "p-cb907779d5159db7e3920032"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f3] The archived arts. 6.4.1/5 and 6.4.1/5/1 (versions from 2026-01-01) say their premiums can be applied for only until 28 February 2026. The art. 6.4.1/1 tables run only to applications made by 28 February 2026, while some art. 6.4.1/1/1 rows run to 31 December 2027. From 1 January 2027 the rule therefore works mainly for the premiums that are still open. The record does not say so.",
+          "proposedCorrection": "Add a limitation: several of the listed premiums are closed to new applications, and this record does not say that any premium can still be applied for.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Arts. 6.4.1/5 and 6.4.1/5/1 (versions 1536097 and 1536098, from 1 January 2026) each say 'De premies, vermeld in dit artikel, kunnen uiterlijk tot 28 februari 2026 worden aangevraagd.' These are added as e4 and e5 with a timing item; a dated limitation says the record does not state that any premium can still be applied for and refers to lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e for the premiums of arts. 6.4.1/1 and 6.4.1/1/1, which were not restated here.",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 66 of the decree of 29 May 2026 keeps the 31 December 2026 text only for applications under art. 6.4.1/5/2, which the 24-month lookback (art. 6.4.1/6, § 5, second paragraph) never covered; art. 18 of that decree changes only § 5, first paragraph. So art. 66 is not an exception to this rule, and the second paragraph is the same in both versions.",
+          "proposedCorrection": "Move the art. 66 entry to limitations: it governs which version applies to certain 6.4.1/5/2 applications, and art. 18 changed only § 5, first paragraph, so the lookback wording is the same in both versions.",
+          "rootCause": "OTHER",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 66 (e3) keeps arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 only for applications under art. 6.4.1/5/2, §§ 1, 2 and 4; the 24-month sentence (e1) does not name art. 6.4.1/5/2, and art. 18 (p-cb907779d5159db7e3920032) replaces only '6.4.1/5/2, § 1,' in the final-invoice sentence. The exception was removed and the art. 66 point is now a dated limitation; e3 stays cited in legalValidity.applicationFrom, whose note already mentions art. 66.",
+          "resolutionEvidence": ["e3", "e1", "p-cb907779d5159db7e3920032"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Context missing: under the archived versions the art. 6.4.1/5 and 6.4.1/5/1 premiums can be applied for only until 28 February 2026, so from 1 January 2027 the lookback matters in practice for arts. 6.4.1/1 and 6.4.1/1/1. In addition, § 4 applies the substantive premium conditions correspondingly to premiums that DSOs grant to investors on closed or private distribution networks.",
+          "proposedCorrection": "Add a limitation noting the 28 February 2026 application end in arts. 6.4.1/5 and 6.4.1/5/1 and the corresponding application under § 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The 28 February 2026 application end of arts. 6.4.1/5 and 6.4.1/5/1 is added (e4, e5, timing). § 4 of art. 6.4.1/6, version 1545978 (p-340f1787b5a6bce02506ad24), has the distribution system operators grant some of these premiums to investors in buildings on closed or private distribution networks and says 'De inhoudelijke premievoorwaarden zijn van overeenkomstige toepassing'; the limitation records this without deciding whether the 24-month rule is such a substantive condition, which the text does not say.",
+          "resolutionEvidence": ["e4", "e5", "p-340f1787b5a6bce02506ad24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3519dac65fe6aacaac2e171b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Journal text of the decree of 29 May 2026 beyond the archived HTML; amendments of art. 6.4.1/6 after the archived versions: not read."
+      ],
+      "notes": "Exception moved to limitations, closure of arts. 6.4.1/5 and 6.4.1/5/1 and the § 4 context added; duplicate with lk-b1db21a5 and lk-b1d68f6f stays OPEN because the survivor is outside this improvement."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10029 propositions, worktree at main a96b335ee128 with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10029 records, 4347 edges, 0 errors, 0 dependency cycles, 62 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-5d5ee89a-9e03-4ab9-9f19-350871a59251 and validate.history fr-295e6e5c-d005-4b9f-8aa4-a6e137903b67",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 4127be30033a, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain b564efb520ab -> 4b3ff759da02"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-4f1afc66c0667dc73a02f350, fence 2676 (scope improvement:lp-d7466bf37bbc5520512b9cd9), routed by improvement.plan fr-2b475333-2ef1-453f-bf10-357b2c3eeb61. Findings handled: the blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b. Four MINOR findings resolved; the MAJOR duplicate finding (rev-a f1) is confirmed and left OPEN because the merge survivor lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 and the overlapping lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37 are unassigned. Reviewer disagreement on the duplicate: rev-b called lk-b1db21a5 bounded to 31 December 2026, but its applicationUntil is OPEN_ENDED, so rev-a's reading is followed. No split; no typed edges point to this record."
+}

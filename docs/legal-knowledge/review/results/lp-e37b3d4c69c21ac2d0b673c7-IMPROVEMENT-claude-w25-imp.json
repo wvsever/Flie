@@ -1,0 +1,620 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e37b3d4c69c21ac2d0b673c7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:00:19Z",
+  "completedAt": "2026-12-24T23:16:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-nonresidential-energy-guidance",
+      "sourceSha256": "fff81793bac4c06199f9ae054882b5888e59787fbcd2a2b04aec3e87241d217c"
+    },
+    {
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0"
+    }
+  ],
+  "assigned": [
+    "lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32",
+    "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+    "lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff",
+    "lk-eec69988-3e9b-4ad1-81b9-2e0d25cd83c8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32",
+      "inputSha256": "1a25303e501e1ff840751db455147e78aa2b366904b31fd152521d42c1ce8749",
+      "outputSha256": "0ad05d96c6f2ef1d334ddafa8a144e8c29539de2d5ddc2973be383df6ad13d24",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The binding Energiebesluit art. 9.2.6/2 (archived flemish-energy-decree-2010, version 1483079 from 7 September 2023, same text in the 7 January 2027 consolidation) imposes the 1 January 2024 step only on large non-residential units in public and government-used buildings, and places the duty on the owner, holder of a real right, erfpachter or opstalhouder. The record states the broader guidance wording ('all public and government buildings', owners only) as the timeline although the binding text is archived and the renovation-obligation page itself says 'grote niet-residentiële gebouweenheden'. The renovation page also gives an EPC duty on sale, erfpacht, opstal and new leases from 1 January 2023, so the '1 May 2023' start for letting is not supported.",
+          "proposedCorrection": "Read the duty from Energiebesluit arts. 9.2.6/2, 9.2.6/3, 9.2.8, 9.2.8/1 and 9.2.9 and state it as law; keep the guidance page only as context.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Energiebesluit art. 9.2.6/2 (version 1483079 from 7 September 2023; same text in the consolidation dated 7 January 2027) sets the 1 January 2024 step for large non-residential units in public buildings and in buildings used by the listed authorities, and its second paragraph puts the duty on the owner, the holder of a real right or the erfpachter or opstalhouder. The successor lk-fa710dd1-de81-4f31-94ea-a18eec06d186 states the duty from that article as law (e1-e5) and keeps the guidance as context only. The successor states no start date for letting or transfer; those duties are held by the binding-text records lk-570153cb (art. 9.2.9), lk-3ed6e565 (art. 9.2.8) and lk-d8333f01 (art. 9.2.8/1). In the archived renovation-obligation page I found no 1 January 2023 start for sale or letting (it speaks only of 'puntje 2023'), so that part of the finding was not used.",
+          "resolutionEvidence": [
+            "p-5c69255d59a4c361b4c4bcc3",
+            "p-e0a9d0797067bf081011ca16",
+            "p-a9214ca26b4ce482ab2913d6"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] The record leaves out the statutory demolition exemption from the general EPC and label duties (art. 9.2.6/2, third and fourth paragraphs; art. 9.2.6/3, fourth and fifth paragraphs) and the use of a valid EPC bouw covering the whole unit (art. 9.2.6/2, last paragraph; art. 9.2.6/3, last paragraph; art. 9.2.10). Both change who must hold an EPC NR or show label E.",
+          "proposedCorrection": "Add these exceptions, or link the existing record lk-c8fc7cc6-3b58-4232-8088-fde52a529511 for demolition, in the law-based successor records.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The successor's exceptions state the demolition exemption of art. 9.2.6/2, third and fourth paragraphs (e6-e10, cross-referring lk-c8fc7cc6-3b58-4232-8088-fde52a529511) and the use of a valid EPC at construction covering the whole unit, last paragraph (e11). Art. 9.2.10 derogates from arts. 9.2.6/3, 9.2.8, 9.2.8/1 and 9.2.9 but not from art. 9.2.6/2, so it is not cited for the general duty; the label-duty exemptions of art. 9.2.6/3 and art. 9.2.10 are already held in lk-25e7344b-1f73-48fa-a24c-fd4d617273ec.",
+          "resolutionEvidence": [
+            "p-5c69255d59a4c361b4c4bcc3",
+            "p-250ccb99a9311fb47c8e0214",
+            "p-e172165596d972044ecf078b"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f3] One record joins the EPC duty on transfer and letting, the general EPC duty in three dated steps and the minimum label E duty in two steps: distinct triggers and consequences with separately amended articles. Binding-text records already cover parts: lk-25e7344b-1f73-48fa-a24c-fd4d617273ec (art. 9.2.6/3 label E), lk-570153cb-6230-44ab-94e7-357d9dad9bc7 (art. 9.2.9 letting), lk-3ed6e565-9afb-42a1-b521-72f1701a990e (art. 9.2.8 transfer) and lk-d8333f01-10dd-4800-859e-9ecf77fd8965 (art. 9.2.8/1 opstal and erfpacht).",
+          "proposedCorrection": "Supersede this guidance summary with those binding-text records plus one new record for art. 9.2.6/2 (general EPC duty for large non-residential units: 1 January 2024 public buildings, 1 January 2025 at least 1000 m², 1 January 2026 below 1000 m²).",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as proposed. This record is marked SUPERSEDED with successor lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (art. 9.2.6/2: 2024, 2025 and 2026 steps, with SUPERSEDES back-edge); the letting, transfer and label parts are held by the existing ACTIVE binding-text records named by the reviewer (lk-570153cb, lk-3ed6e565, lk-d8333f01, lk-25e7344b), which were not edited. The record keeps its text and history; review set to null.",
+          "resolutionEvidence": ["p-5c69255d59a4c361b4c4bcc3", "p-250ccb99a9311fb47c8e0214"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines at least three separate rules: the EPC NR duty on letting and notarial transfer (Energiebesluit arts. 9.2.8-9.2.9, already stated from the binding text by lk-3ed6e565-9afb-42a1-b521-72f1701a990e and lk-570153cb-6230-44ab-94e7-357d9dad9bc7), the general continuous EPC NR duty for large units from 2024/2025/2026 (art. 9.2.6/2) and the minimum label E duty from 2028/2030 (art. 9.2.6/3, already stated by lk-25e7344b-1f73-48fa-a24c-fd4d617273ec).",
+          "proposedCorrection": "Split: keep one rule, the general EPC NR timeline, re-based on Energiebesluit art. 9.2.6/2 (version from 7 September 2023); drop the transfer/letting and label parts in favour of lk-3ed6e565, lk-570153cb and lk-25e7344b.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in substance. The general EPC NR timeline is re-based on art. 9.2.6/2 (version 1483079 from 7 September 2023) in the new record lk-fa710dd1-de81-4f31-94ea-a18eec06d186, and the transfer, letting and label parts are left to lk-3ed6e565, lk-570153cb and lk-25e7344b. Because only one new record is needed and a SPLIT requires at least two successors, the original is marked SUPERSEDED (as the other blind review proposed) rather than SPLIT; the existing records were not duplicated.",
+          "resolutionEvidence": ["p-5c69255d59a4c361b4c4bcc3", "p-250ccb99a9311fb47c8e0214"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The binding Energiebesluit art. 9.2.6/2 is archived and differs from the guidance wording the record quotes: the 1 January 2024 step applies to large non-residential units in public buildings and buildings used by the listed authorities, not to 'all building units of public and government buildings'; the duty rests on the owner, the holder of a real right, or the erfpachter/opstalhouder, not only on owners; a demolition exemption (demolition permit, notice to VEKA one month ahead, proof of completion within five years) and the use of a valid EPC bouw apply. Guidance must not lead when the binding text is available.",
+          "proposedCorrection": "Re-base on art. 9.2.6/2: all large non-residential units continuously hold a valid EPC NR from 1 January 2024 (public buildings and buildings used by the listed authorities), 1 January 2025 (other units of at least 1000 m²) and 1 January 2026 (other units below 1000 m²); actor owner, real-right holder, erfpachter or opstalhouder; exceptions: demolition and EPC bouw. Keep the guidance only as context.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in art. 9.2.6/2: 1 January 2024 for large non-residential units in public buildings and buildings used by the listed authorities (e2), 1 January 2025 for other large units of at least 1000 m2 (e3), 1 January 2026 for other large units below 1000 m2 (e4); actor owner, real-right holder, erfpachter or opstalhouder (e5); demolition exemption (e6-e10) and EPC at construction (e11). The successor also gives the definitions of large and small non-residential unit, non-residential unit and public building from art. 1.1.1, § 2 (47°/1, 60°/1, 72°/0/1, 83°).",
+          "resolutionEvidence": [
+            "p-5c69255d59a4c361b4c4bcc3",
+            "p-fefdee3c1a89aaa44de7fa6c",
+            "p-00fe90f3698c193dcca0fcde",
+            "p-529d425bbe28251596643a74",
+            "p-1a55164cf8b94935d4cb9031",
+            "p-88287c8ca7f8844a161b441e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a080dff007baf40de1a3cb0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "guidance page, EPC duty steps"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "guidance page, 2025-2030 steps"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "renovation-obligation page"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 9.2.6/2, version 1483079"
+        },
+        {
+          "passageId": "p-e0a9d0797067bf081011ca16",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9.2.6/2 in the consolidation dated 7 January 2027, same text"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9.2.6/3, held in lk-25e7344b"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9.2.10, does not derogate from art. 9.2.6/2"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 1.1.1, § 2 definitions"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 1.1.1, § 2 definitions"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 1.1.1, § 2 definitions"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 1.1.1, § 2 definitions"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 1.1.1, § 2 definitions"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited Energiebesluit and ministerial decree provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Ministerial rules on the form and content of the demolition notice (art. 9.2.6/2, fourth paragraph): not identified or read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: superseded by lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (Energiebesluit art. 9.2.6/2); original marked SUPERSEDED, review set to null, text and history kept.",
+      "successorIds": ["lk-fa710dd1-de81-4f31-94ea-a18eec06d186"]
+    },
+    {
+      "propositionId": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+      "inputSha256": "69464350318b7572fac2e2f179527d48cbe8e2867df5bde5e96bcc339a0ac317",
+      "outputSha256": "e66755397a80f6182933b24371bf5628bd92b4f30f26f32b971df999fce37e55",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 53 of the same decree (version from 1 January 2019) exempts rooms for keeping animals and rooms for energy-intensive storage or production of plant products from the ventilation requirements of Energiebesluit annex X. The record states that ventilation follows annex X for exactly these buildings (pig and poultry stables, energy-intensive storage and production of plant products) without that exemption, so it overstates the ventilation duty for the main rooms.",
+          "proposedCorrection": "Add an exception citing art. 53 (passage p-e5522f5806fd40bcf597620a) and link record lk-412d894f-cb25-4ef8-962b-2ed92f30262d with EXCEPTION_TO; state that annex X applies only to rooms not exempted by art. 53.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 53 (version from 1 January 2019, same chapter 'Algemene methodiek' as arts. 58-60) exempts from the annex X ventilation requirements rooms where animals stay, rooms for energy-intensive storage and rooms for energy-intensive production of plant products. Quoted as e11-e15; a new exception states it (noting that primary-processing rooms are not listed), the ventilation condition now reads 'except in the rooms exempted by art. 53', and the title says so. Art. 54 is added as a separate scope exception (e16). The proposed EXCEPTION_TO edge would have to be stored on lk-412d894f-cb25-4ef8-962b-2ed92f30262d, which is outside this package; it is named as a text cross-reference instead.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-e5522f5806fd40bcf597620a",
+            "p-f769ea18e0e9b6bf410e5858"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 53 of the same ministerial decree (version from 1 January 2019), just before arts. 58-60, exempts from the ventilation requirements of Energiebesluit annex X 1° rooms where animals stay, 2° rooms for energy-intensive storage of plant products and 3° rooms for energy-intensive production of plant products. The record states without qualification that ventilation follows annex X for these buildings and stables, which does not hold for those rooms.",
+          "proposedCorrection": "Add an exception (art. 53, passage p-e5522f5806fd40bcf597620a): rooms where animals stay and rooms for energy-intensive storage or production of plant products are exempt from the annex X ventilation requirements. Mention art. 54 (agricultural buildings with a low energy need are exempt from all EPB requirements) as scope context.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same resolution as the other review: art. 53 exception added (e11-e15) with the ventilation condition limited accordingly, and art. 54 (agricultural buildings with a low energy need) added as scope context with its unresolved relation to arts. 58-60 (e16).",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-e5522f5806fd40bcf597620a",
+            "p-f769ea18e0e9b6bf410e5858"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Arts. 58, 59 and 60 have distinct triggers (new building, renovation, change of use after which energy is used for an indoor temperature) and differ in the elements covered (art. 58: all roofs, ceilings and walls; arts. 59-60: new and renewed elements plus post-insulated roofs and ceilings). The joint record is defensible because the requirements match, but the title's 'new, renewed or post-insulated' blurs the art. 58 scope.",
+          "proposedCorrection": "Keep the joint record with a per-article breakdown of the covered elements, or split by trigger.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted, joint record kept: the three articles set the same requirements, so the conditions now give the covered elements per trigger: art. 58 all roofs and ceilings, walls not in contact with the ground, transparent elements and doors and gates (e3, e4, e17, e10); arts. 59 and 60 only new and renewed ones plus post-insulated roofs and ceilings (e18, e7, e21, e19, e9, e20). The title no longer blurs the art. 58 scope.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e17",
+            "e10",
+            "e18",
+            "e7",
+            "e21",
+            "e19",
+            "e9",
+            "e20",
+            "p-503b44fc6324cf9e92905a5b",
+            "p-9fcdb1d390e4827c85426efc",
+            "p-801bc5ef002ea227b49da7af"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Three articles (new build, renovation, change of use) are combined; their requirements are parallel, so this is tolerable, but arts. 59-60 cover only new, renewed or post-insulated elements while art. 58 covers all elements.",
+          "proposedCorrection": "Split per article or state per trigger which elements the requirements cover.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same resolution: per-trigger statement of the covered elements in the conditions and the title instead of a split, since the requirements are parallel.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e18",
+            "e7",
+            "e21",
+            "e19",
+            "p-503b44fc6324cf9e92905a5b",
+            "p-9fcdb1d390e4827c85426efc",
+            "p-801bc5ef002ea227b49da7af"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 58"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 59"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 60"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 53 ventilation exemption"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 54 low-energy agricultural buildings"
+        },
+        {
+          "passageId": "p-a00565a6330a6f753b1e3658",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 52"
+        },
+        {
+          "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 55"
+        },
+        {
+          "passageId": "p-15ef61010a63f2ed1f3f9182",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 57 greenhouses, separate regime"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited Energiebesluit and ministerial decree provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Energiebesluit annexes VII and X and the annexes of the ministerial decree: not in the archived source, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 53 ventilation exemption and art. 54 scope exception added; covered elements stated per trigger."
+    },
+    {
+      "propositionId": "lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff",
+      "inputSha256": "27eb6c974f0f8828c41d4ff8598f30869bcff802f8fb6f97f450a7c7683e9606",
+      "outputSha256": "7a0553beaf704573ea838a915c279b6969e97e009ea085c08bcb13d5b50766af",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The guidance says every non-residential EPC is valid for at most five years. The binding Energiebesluit sets five years for the EPC niet-residentiële gebouwen (art. 9.2.6, § 4, version from 8 January 2026), but ten years for the EPC kleine niet-residentiële gebouwen that small non-residential units may use (art. 9.2.7/1, § 4, version from 8 January 2026). The record states the guidance limit as a general rule.",
+          "proposedCorrection": "State the validity from arts. 9.2.6, § 4 and 9.2.7/1, § 4, with the early lapse on a new EPC or change of function.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Energiebesluit art. 9.2.6, § 4 (version 1536414 from 8 January 2026, the only archived version; same in the consolidation dated 7 January 2027) gives the EPC for non-residential buildings a validity of five years from the date it is drawn up, lapsing early on a new EPC for the same building or unit or a change of function; this is now the successor lk-f74b7d65-ac71-43b7-b744-d7ac449a9895, which names the ten-year validity of the EPC for small non-residential buildings (art. 9.2.7/1, § 4) held in lk-4084abca-a8a8-4b7d-a185-d121e5313972.",
+          "resolutionEvidence": [
+            "p-974cd1eed331f1ce55f05175",
+            "p-f47b4dbd2a5d8bec3d05d7ff",
+            "p-6df54e1ef4e62e035f3994f9"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The record says a valid EPC bouw cannot be used for the minimum label. Energiebesluit art. 9.2.6/3, last paragraph, exempts the holder of a valid EPC bouw that covers the whole large unit and shows the E-level requirement is met from the label duties while the EPC bouw is valid, and art. 9.2.10 lets an EPC bouw be used to meet art. 9.2.6/3. The guidance remark contradicts or at least omits binding law.",
+          "proposedCorrection": "Replace the guidance statement with the art. 9.2.6/2 last paragraph, art. 9.2.6/3 last paragraph and art. 9.2.10 rules.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 9.2.6/3, last paragraph, exempts the holder of a valid EPC at construction that shows the E-level requirement is met and covers the whole large unit from the label duties during its validity, and art. 9.2.10 lets an EPC at construction be used for art. 9.2.6/3; both are already stated in the ACTIVE record lk-25e7344b-1f73-48fa-a24c-fd4d617273ec (not edited). The use of an EPC at construction for the general EPC duty (art. 9.2.6/2, last paragraph) is now in the successor lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (e11). The contrary guidance remark is no longer stated by an active record of this package.",
+          "resolutionEvidence": [
+            "p-250ccb99a9311fb47c8e0214",
+            "p-e172165596d972044ecf078b",
+            "p-5c69255d59a4c361b4c4bcc3"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f3] The record joins three distinct rules (EPC validity and lapse, no heritage exemption from the general EPC duty, use of an EPC bouw), each with its own provision.",
+          "proposedCorrection": "Supersede with binding-text records per rule; keep the guidance only as context.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Split into lk-f74b7d65-ac71-43b7-b744-d7ac449a9895 (validity, art. 9.2.6, § 4) and lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (general duty with the EPC-at-construction use, art. 9.2.6/2); both carry SPLIT_FROM. The heritage remark is kept, as guidance, in a limitation of lk-fa710dd1: art. 9.2.6/2 names only the demolition and EPC-at-construction derogations and no archived passage of arts. 9.2.x contains 'beschermd'; that no other provision exempts protected buildings was not established.",
+          "resolutionEvidence": ["p-974cd1eed331f1ce55f05175", "p-5c69255d59a4c361b4c4bcc3"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states, from guidance, that meeting new-build requirements does not show the minimum label. The binding Energiebesluit art. 9.2.6/3, last paragraph (version from 5 July 2024), exempts the holder of a valid EPC bouw that shows compliance with the E-level requirement and covers the whole large unit from the label obligations during that EPC's validity. As recorded, the guidance statement contradicts the binding exemption.",
+          "proposedCorrection": "Replace the label sentence with the binding rule of art. 9.2.6/3, last paragraph, and base the EPC-bouw use for the EPC duty on art. 9.2.6/2, last paragraph.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same resolution as the other review's EXCEPTIONS finding: the label exemption of art. 9.2.6/3, last paragraph, is held in lk-25e7344b-1f73-48fa-a24c-fd4d617273ec, and the use of the EPC at construction for the general duty (art. 9.2.6/2, last paragraph) is in lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (e11).",
+          "resolutionEvidence": ["p-250ccb99a9311fb47c8e0214", "p-5c69255d59a4c361b4c4bcc3"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] Three unrelated rules are combined: EPC validity and lapse, the absence of a heritage exemption, and the use of an EPC bouw.",
+          "proposedCorrection": "Split into: validity (Energiebesluit art. 9.2.6, § 4); EPC bouw use and exemption (arts. 9.2.6/2 and 9.2.6/3, last paragraphs); the heritage point kept as guidance only.",
+          "rootCause": "COMPOUND",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as proposed: validity in lk-f74b7d65-ac71-43b7-b744-d7ac449a9895 (art. 9.2.6, § 4); EPC-at-construction use in lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (art. 9.2.6/2, last paragraph) with the label exemption left to lk-25e7344b; the heritage point kept as guidance in a limitation of lk-fa710dd1. Original marked SPLIT, review set to null.",
+          "resolutionEvidence": [
+            "p-974cd1eed331f1ce55f05175",
+            "p-5c69255d59a4c361b4c4bcc3",
+            "p-250ccb99a9311fb47c8e0214"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f3] Energiebesluit art. 9.2.6, § 4 (version from 8 January 2026) gives the EPC NR a validity of five years from the date it is drawn up (not 'at most'), lapsing on a new EPC or a change of function; the small non-residential EPC is valid ten years (art. 9.2.7/1, § 4), so 'an EPC of a non-residential unit is valid for at most five years' overgeneralises.",
+          "proposedCorrection": "State the binding five-year validity of the EPC NR and the ten-year validity of the small non-residential EPC.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The successor lk-f74b7d65-ac71-43b7-b744-d7ac449a9895 states 'een geldigheidsduur van vijf jaar' from the date of drawing up (e1) with the early lapse (e2), not 'at most', and limits it to the EPC for non-residential buildings; the ten-year EPC for small non-residential buildings is named and held in lk-4084abca.",
+          "resolutionEvidence": ["p-974cd1eed331f1ce55f05175", "p-6df54e1ef4e62e035f3994f9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "guidance page, validity, heritage and EPC Bouw remarks"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 9.2.6, § 4, version 1536414"
+        },
+        {
+          "passageId": "p-f47b4dbd2a5d8bec3d05d7ff",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9.2.6, § 4 in the consolidation dated 7 January 2027, same text"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9.2.7/1, § 4, held in lk-4084abca"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 9.2.6/2, last paragraph"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9.2.6/3, last paragraph, held in lk-25e7344b"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9.2.10"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited Energiebesluit and ministerial decree provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Energiebesluit art. 9.2.6, § 4 before 8 January 2026: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-f74b7d65-ac71-43b7-b744-d7ac449a9895 (art. 9.2.6, § 4) and lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (art. 9.2.6/2, also the successor of lk-7af73e5f); original marked SPLIT, review set to null, text and history kept.",
+      "successorIds": [
+        "lk-f74b7d65-ac71-43b7-b744-d7ac449a9895",
+        "lk-fa710dd1-de81-4f31-94ea-a18eec06d186"
+      ]
+    },
+    {
+      "propositionId": "lk-eec69988-3e9b-4ad1-81b9-2e0d25cd83c8",
+      "inputSha256": "f6ab15fba8c2e1a0cbff7f2d1e730439295ba352833c588e10a4b37f8ba7327a",
+      "outputSha256": "3ba02ba9daf8c171229d78933769cc05595612b25d87ad7b75e97ce6f84ee1dc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 86 gives the municipality a right to consult the start date of the works. That is a separate rule with a different actor, and the record lists it as a 'condition' of the reporter's filing duty, which it is not.",
+          "proposedCorrection": "Remove art. 86 from this record (a separate record if needed) and keep arts. 84-85 (electronic filing, software, signatures, keeping the paper version).",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 86 gives the municipality a right to consult the start date and is not a condition of the reporter's filing duty. Split into lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380 (arts. 84-85: filing, software, paper version, signatures, keeping) and lk-49324934-92cf-4fdf-8be2-054ec2a3570b (art. 86, stated as the municipality's entitlement, not a duty), both with SPLIT_FROM; original marked SPLIT.",
+          "resolutionEvidence": [
+            "p-d748eb329fde70352c3500d9",
+            "p-fc560f665a0aab5a9c861216",
+            "p-cf1ea0df0dcd6c7939833004"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 86 (the municipality may consult the start date of the works) is a separate data-access rule recorded here as a 'condition' of the reporter's filing duty; the filing duty of art. 84 does not depend on it. Arts. 84, 85 and 86 are three distinct rules (filing; signature and paper copy; municipal consultation).",
+          "proposedCorrection": "Keep arts. 84-85 (filing and signing) and move art. 86 into a separate record; do not present it as a condition.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as proposed: arts. 84-85 kept together in lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380 and art. 86 moved to lk-49324934-92cf-4fdf-8be2-054ec2a3570b, not presented as a condition.",
+          "resolutionEvidence": [
+            "p-d748eb329fde70352c3500d9",
+            "p-fc560f665a0aab5a9c861216",
+            "p-cf1ea0df0dcd6c7939833004"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 84, third paragraph, also lets the reporter choose between 'EPB-software Vlaanderen' and 'EPB-Software 3 Gewesten' for files notified or applied for from 1 January 2012 to 31 December 2013. The fifth paragraph provides an alternative procedure for reporters without an eID or federal token, and the fourth requires printing the electronic file as the paper version. The record omits all three.",
+          "proposedCorrection": "Add the 2012-2013 choice, the alternative procedure and the paper-print step.",
+          "rootCause": "EXTRACTION",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The successor lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380 adds from art. 84 the 1 January 2012 to 31 December 2013 software choice (e5), the duty to print the electronic file received as the paper version with the model in annex 19 (e7, e11) and the alternative procedure set by the administration for reporters without an eID or federal token (e8).",
+          "resolutionEvidence": ["p-d748eb329fde70352c3500d9"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 84 also lets the reporter choose between 'EPB-software Vlaanderen' and 'EPB-Software 3 Gewesten' for files notified or applied for from 1 January 2012 to 31 December 2013, requires printing the received electronic file as the paper version, and provides an alternative procedure for reporters without eID; these are omitted.",
+          "proposedCorrection": "Add the 2012-2013 choice and the alternative procedure.",
+          "rootCause": "EXTRACTION",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same resolution: the 2012-2013 choice (e5), the paper print (e7) and the alternative procedure (e8) are in lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380.",
+          "resolutionEvidence": ["p-d748eb329fde70352c3500d9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-667c8a72e8e5c2b4b3945fce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 2 heading, start declaration"
+        },
+        {
+          "passageId": "p-d748eb329fde70352c3500d9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 84"
+        },
+        {
+          "passageId": "p-fc560f665a0aab5a9c861216",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 85"
+        },
+        {
+          "passageId": "p-cf1ea0df0dcd6c7939833004",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 86"
+        },
+        {
+          "passageId": "p-91330a729ba6ed24c1b4e87f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2, target of art. 85's reference; concerns training institutions"
+        },
+        {
+          "passageId": "p-1d2a8a3bb8f43b0e0220e92d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 3 heading"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited Energiebesluit and ministerial decree provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Annex 19 (model start declaration) of the ministerial decree: not acquired, not read.",
+        "The alternative procedure for reporters without an eID or federal token set by the administration: not identified or read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380 (arts. 84-85) and lk-49324934-92cf-4fdf-8be2-054ec2a3570b (art. 86); original marked SPLIT, text and history kept.",
+      "successorIds": [
+        "lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380",
+        "lk-49324934-92cf-4fdf-8be2-054ec2a3570b"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9850 propositions, worktree at main ea13c6262a79 with the four corrections and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9850 records, 4115 edges, 0 errors, 0 dependency cycles, 60 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-8309d30e-60e0-4d87-b4be-c01a61fe5bb2 and validate.history fr-4698f821-65b4-4d11-9d97-62d78bdd05c9",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 8 records, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; the 4 successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-e37b3d4c69c21ac2d0b673c7, fence 2393 (scope improvement:lp-064b84e099103c11a888727f), routed by improvement.plan fr-e697a9aa-1752-4c0c-bc0f-ba391d67632f. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-064b84e099103c11a888727f; all MAJOR and MINOR findings resolved, none dismissed. lk-7af73e5f superseded by lk-fa710dd1-de81-4f31-94ea-a18eec06d186; lk-ebabdffb split into lk-f74b7d65-ac71-43b7-b744-d7ac449a9895 and lk-fa710dd1; lk-eec69988 split into lk-4f07c0a3-6d08-48ec-ab37-77bd0b395380 and lk-49324934-92cf-4fdf-8be2-054ec2a3570b; lk-b7fd46e5 corrected in place. Successors carry review null and no secondOpinions. No typed edge in the corpus points to the four originals; lk-3ed6e565, lk-2575867d, lk-4ea6d8d6, lk-ad7ce7d2 and lk-ee0fc065 name lk-7af73e5f in a limitation, and lk-d182e25c and lk-fd82c7a6 name lk-b7fd46e5 in a limitation (text only). Not edited (outside the package): the EXCEPTION_TO edge proposed for art. 53 belongs on lk-412d894f-cb25-4ef8-962b-2ed92f30262d."
+}

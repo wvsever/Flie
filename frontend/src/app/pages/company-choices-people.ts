@@ -11,26 +11,41 @@ import { I18n } from '../i18n/i18n.service';
 import { TextField } from '../shared/text-field';
 import type { CompanyChoices } from './company-choices';
 
-/** The office's registers about workers (ADRs 0141 to 0144), as the page saves them. */
+/** The office's registers about workers (ADRs 0141 to 0144 and 0154 to 0156), as the page saves them. */
 export interface PeopleChoices {
   readonly sickPayList: boolean;
   readonly sickPayListYears: number;
   readonly leaveBalance: boolean;
+  /** Workers see their own catch-up rest on Today (BC22, ADR 0044). */
+  readonly workerCatchUp: boolean;
+  /** Workers read once on Today to fill in the control card after bad weather (BC6, ADR 0091). */
+  readonly weatherReturn: boolean;
   readonly trainingRecords: boolean;
   readonly apprentices: boolean;
+  /** Supervisors see the day's notes at their own sites (ADR 0144 amendment). */
+  readonly apprenticeSiteNotes: boolean;
+  readonly flexiJobs: boolean;
+  readonly studentContracts: boolean;
+  readonly workerRequests: boolean;
 }
 export type PeopleChoiceCard = Exclude<keyof PeopleChoices, 'sickPayListYears'>;
 
 const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }[] = [
   { card: 'sickPayList', link: '/plan/sick-pay-list' },
   { card: 'leaveBalance', link: '/plan/leave-balances' },
+  { card: 'workerCatchUp', link: '/plan/catch-up-rest' },
+  { card: 'weatherReturn', link: '/payroll/weather-stops' },
   { card: 'trainingRecords', link: '/plan/trainings' },
   { card: 'apprentices', link: '/plan/apprentices' },
+  { card: 'apprenticeSiteNotes', link: '/plan/apprentices' },
+  { card: 'flexiJobs', link: '/plan/flexi-jobs' },
+  { card: 'studentContracts', link: '/plan/student-contracts' },
+  { card: 'workerRequests', link: '/plan/worker-requests' },
 ];
 
 /**
- * Four cards of Company choices (ADR 0045), each off until an administrator turns it on: the
- * sick-pay list, yearly leave, trainings, and apprentices. The page reads `values()` when it saves.
+ * Cards of Company choices (ADR 0045), each off until an administrator turns it on: the sick-pay
+ * list, yearly leave, catch-up rest and the control card on Today, trainings, apprentices, flexi-jobs, student contracts and written requests. The page reads `values()` when it saves.
  */
 @Component({
   selector: 'flie-company-choices-people',
@@ -139,8 +154,14 @@ export class CompanyChoicesPeople {
     return {
       sickPayList: stored.sickPayList ?? false,
       leaveBalance: stored.leaveBalance ?? false,
+      workerCatchUp: stored.workerCatchUp ?? false,
+      weatherReturn: stored.weatherReturn ?? false,
       trainingRecords: stored.trainingRecords ?? false,
       apprentices: stored.apprentices ?? false,
+      apprenticeSiteNotes: stored.apprenticeSiteNotes ?? false,
+      flexiJobs: stored.flexiJobs ?? false,
+      studentContracts: stored.studentContracts ?? false,
+      workerRequests: stored.workerRequests ?? false,
     };
   });
   protected readonly years = linkedSignal(() => String(this.stored().sickPayListYears ?? 2));

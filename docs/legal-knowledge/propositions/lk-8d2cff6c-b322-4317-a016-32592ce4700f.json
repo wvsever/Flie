@@ -125,6 +125,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "1.2.2. Les travaux ne peuvent commencer que si la signalisation a été"
+    },
+    {
+      "id": "e13",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 73. Dit besluit treedt in werking op 1 maart 2021."
+    },
+    {
+      "id": "e14",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-f70259084ced33af36e87607",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het ministerieel besluit van 7 mei 1999 betreffende het signaleren van werken en verkeersbelemmeringen op de openbare weg wordt opgeheven."
+    },
+    {
+      "id": "e15",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c",
+      "passageId": "p-a5189d61b69a91c56a96fb0a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 13. Dit besluit treedt in werking de eerste dag van de tweede maand na die waarin het is bekendgemaakt in het Belgisch Staatsblad, met uitzondering van de artikelen 3 tot en met 7, die in werking treden de eerste dag van de vijfde maand na die waarin zij zijn bekendgemaakt in het Belgisch Staatsblad."
     }
   ],
   "actor": {
@@ -137,7 +167,7 @@
   },
   "conditions": [
     {
-      "text": "The art. 78.1.1 authorisation may, to ensure traffic safety, prescribe road signs in addition to the measures the decree imposes.",
+      "text": "Context rather than a prerequisite of the duty: under art. 1.2.1, first paragraph, the art. 78.1.1 authorisation (a power of the authorising authority) may, to ensure traffic safety, prescribe road signs in addition to the measures the decree imposes; such signs then form part of the signalling to be placed.",
       "evidenceIds": ["e9", "e10", "e11"]
     }
   ],
@@ -167,6 +197,7 @@
     "For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.",
     "Keeping the art. 78.1.1 authorisation on the site and showing it on request (art. 1.2.1, second paragraph) is stated in lk-d22dd017-de8a-4e51-ab53-33ee3842a95f.",
     "LR5 improvement 2026-12-24: split from the compound record lk-8ad904c6-a2db-4486-bce6-1b96cabdb844, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-da3b7a633a032ff694971f8c) found joined independently amendable rules with their own triggers; this record states the placing and upkeep duty of art. 1.1, the start condition of art. 1.2.2 and the authority's power to prescribe additional signs of art. 1.2.1, first paragraph. Quotations re-checked against the archived Gazette text.",
+    "LR5 improvement 2026-12-24: the art. 1.2.1, first paragraph, claim is restated as context, being a power of the authorising authority rather than a condition of the duty (claude-w25-rev-a f1, claude-w25-rev-b f1).",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "review": null,
@@ -177,5 +208,18 @@
       "evidenceIds": ["e6", "e12"],
       "note": "Atomic successor: art. 1.1 placing and upkeep of the signalling, with the art. 1.2.2 start condition and the art. 1.2.1, first paragraph, power to prescribe additional signs."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2021-03-01",
+      "evidenceIds": ["e13", "e14", "e15"],
+      "note": "Latest start among the parts stated: the repeal of the ministerial decree of 7 May 1999 for the Walloon Region, which the record states, applies from 1 March 2021 (arts. 72 and 73 of the Walloon government decree of 16 December 2020). The signalling rule itself is older: art. 1 applied from 1 July 1999 (art. 13: first day of the second month after publication on 21 May 1999) in the archived copies, which show no amendment of its wording, so it already applied before this date, then also in the Walloon Region. Whether the decree is still in force in the Flemish and Brussels-Capital Regions was not verified. The Road Code art. 78.1.1 is read in the consolidation updated to 16 October 2026, which shows no amendment mark on the text used."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No end date in the archived text for the Flemish and Brussels-Capital Regions; repealed for the Walloon Region from 1 March 2021, save the transitional rule. The Justel copy stops at 11 February 2021; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

@@ -16,6 +16,7 @@ import {
   deviceProblems,
   FLUVIUS_COLUMNS,
   fluviusCsv,
+  isDue,
   kilo,
   NO_DEVICE,
   noticeGroups,
@@ -63,14 +64,19 @@ describe('installer notice rules', () => {
     expect([4600, 9750, 10_000, 5, null].map(kilo)).toEqual(['4,6', '9,75', '10', '0,005', '']);
   });
 
-  it('puts only Flemish solar panels, batteries and oil boilers on a list', () => {
+  it('puts each device on the list its region has, or on none', () => {
     const flanders = { region: 'flanders', country: 'BE' } as const;
     expect(noticeList('solar', flanders)).toBe('fluvius');
     expect(noticeList('battery', flanders)).toBe('fluvius');
     expect(noticeList('oil-boiler', flanders)).toBe('veka');
     expect(noticeList('heat-pump', flanders)).toBeNull();
     expect(noticeList('charging-point', flanders)).toBeNull();
-    expect(noticeList('solar', { region: 'brussels', country: 'BE' })).toBeNull();
+    for (const kind of ['solar', 'battery', 'heat-pump', 'charging-point'] as const) {
+      expect(noticeList(kind, { region: 'brussels', country: 'BE' })).toBe('sibelga');
+      expect(noticeList(kind, { region: 'wallonia', country: 'BE' })).toBe('wallonia');
+    }
+    expect(noticeList('oil-boiler', { region: 'brussels', country: 'BE' })).toBeNull();
+    expect(noticeList('oil-boiler', { region: 'wallonia', country: 'BE' })).toBeNull();
     expect(noticeList('solar', { region: null, country: 'BE' })).toBeNull();
     expect(noticeList('solar', { region: 'flanders', country: 'NL' })).toBeNull();
   });
@@ -87,14 +93,24 @@ describe('installer notice rules', () => {
         device({ id: 'c', device: 'oil-boiler', installedOn: '2026-09-30' }),
         device({ id: 'd', installedOn: null }),
         device({ id: 'e', region: 'wallonia' }),
+        device({ id: 'f', region: 'brussels', device: 'heat-pump', installedOn: '2026-12-01' }),
+        device({ id: 'g', region: 'wallonia', device: 'oil-boiler' }),
       ],
       '2026-12-01',
     );
     expect(groups.map(({ key, ended, open }) => [key, ended, open])).toEqual([
       ['fluvius-none', false, 1],
       ['fluvius-2026-12', false, 1],
+      ['sibelga-2026-12', false, 1],
       ['fluvius-2026-11', true, 1],
+      ['wallonia-2026-11', true, 1],
       ['veka-2026-Q3', true, 1],
+    ]);
+    // A Brussels job is told by itself; the Walloon customer declares, so the office is not reminded.
+    expect(groups.filter(isDue).map(({ key }) => key)).toEqual([
+      'sibelga-2026-12',
+      'fluvius-2026-11',
+      'veka-2026-Q3',
     ]);
   });
 
@@ -112,7 +128,22 @@ describe('installer notice rules', () => {
     expect(deviceGaps(device({ ...NO_DEVICE, device: 'oil-boiler', installedOn: null }))).toEqual([
       'installed.gap.installedOn',
     ]);
-    expect(deviceGaps(device({ region: 'brussels', ean: null }))).toEqual([]);
+    expect(deviceGaps(device({ region: 'brussels', ean: null, placement: null }))).toEqual([
+      'installed.gap.ean',
+    ]);
+    const heatPump = { device: 'heat-pump', inverterVa: null, panelsWp: null } as const;
+    expect(deviceGaps(device({ ...heatPump, region: 'wallonia' }))).toEqual([
+      'installed.gap.power',
+    ]);
+    expect(deviceGaps(device({ ...heatPump, region: 'brussels', powerW: 8000 }))).toEqual([]);
+    // Brussels asks its notice before the placing, so no day is missing there.
+    const undated = { installedOn: null, inServiceOn: null } as const;
+    expect(deviceGaps(device({ ...undated, region: 'brussels' }))).toEqual([]);
+    expect(
+      noticeGroups([device({ ...undated, region: 'brussels' })], '2026-12-01').map(isDue),
+    ).toEqual([true]);
+    expect(noticeGroups([device(undated)], '2026-12-01').map(isDue)).toEqual([false]);
+    expect(deviceGaps(device({ region: null, ean: null }))).toEqual([]);
   });
 
   it('writes solar panels only, with EAN as text and the national number empty', () => {
@@ -156,10 +187,12 @@ describe('installer notice rules', () => {
     expect(duty('solar', 'flanders', 'own-list')).toBe('flanders-power');
     expect(duty('battery', 'flanders', 'in-customer-name')).toBe('flanders-done');
     expect(duty('charging-point', 'flanders')).toBe('flanders-charger');
-    expect(duty('heat-pump', 'brussels')).toBe('brussels-power');
+    expect(duty('heat-pump', 'brussels')).toBe('brussels-other');
+    expect(duty('charging-point', 'brussels')).toBe('brussels-power');
+    expect(duty('battery', 'brussels')).toBe('brussels-power');
     expect(duty('solar', 'wallonia', 'in-customer-name')).toBe('wallonia-power');
     expect(duty('charging-point', 'wallonia')).toBe('wallonia-charger');
-    expect(duty('oil-boiler', 'wallonia')).toBe('not-recorded');
+    expect(duty('oil-boiler', 'wallonia')).toBe('boiler-limits');
     expect(duty('solar', null)).toBe('no-region');
     expect(customerDuty(device(), { region: null, country: 'FR' })).toBe('abroad');
   });
@@ -323,6 +356,30 @@ describe('installer notice pages', () => {
     http.expectOne(LIST).flush({ enabled: true, years: 5, devices: [] });
     await settle(fixture);
     expect(root().querySelector('[role=alert]')?.textContent).toContain('nothing is marked');
+  });
+
+  it('shows Brussels jobs for Sibelga and Walloon customers who declare themselves', async () => {
+    await open(InstallerNoticesPage);
+    http.expectOne(LIST).flush({
+      enabled: true,
+      years: 5,
+      devices: [
+        device({ region: 'brussels', device: 'heat-pump', powerW: 8000 }),
+        device({ id: 'd2', region: 'wallonia' }),
+      ],
+    });
+    await settle(fixture);
+    const [brussels, wallonia, ...rest] = [...root().querySelectorAll('[data-notice-list]')];
+    expect(rest).toEqual([]);
+    expect(must(brussels).querySelector('h2')?.textContent).toContain('to tell Sibelga');
+    expect(must(brussels).textContent).toContain('8 kW');
+    expect(must(brussels).querySelector('a[target="_blank"]')?.getAttribute('href')).toContain(
+      'sibelga.be',
+    );
+    expect(must(wallonia).querySelector('h2')?.textContent).toContain('the customer declares');
+    expect(must(wallonia).querySelector('form')?.textContent).toContain('Declared by the customer');
+    expect(must(wallonia).querySelector('a[target="_blank"]')).toBeNull();
+    expect(root().textContent).not.toContain('Download the file');
   });
 
   it('reminds of months that are over, and stays away otherwise', async () => {

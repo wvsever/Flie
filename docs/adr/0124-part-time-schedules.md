@@ -14,7 +14,7 @@ Status: the owner accepted the ticket on 24 December 2026; everything else here 
 - **When notice was given** is read from the published plans: the first that named the shift and each that changed its hours. A move to another site at the same hours is no new notice. When older plans were deleted, the page says so.
 - **Whether publishing in Flie is the notice** depends on the work rules, so it is a setting: yes, no or not known. The page prints a dated notice for signature.
 - **Deviations** compare the recorded start, breaks and end, to the minute, with the plan as published before that day. An entry counts as recorded at the moment itself when it reached the server within five minutes; later entries and a reviewer's corrections are marked.
-- **Printouts:** the dated notice, a file per worker and period, and an empty control form. The page says the time record *may* replace the form only if five conditions hold, and warns when time records are kept for less than six years.
+- **Printouts:** the dated notice, a file per worker and period, and an empty control form. The page says the time record *may* replace the form only if five conditions hold, and warns when time records, or the plans the deviations are read from, are kept for less than six years.
 - **Administrators only.** The audit names the engagement, not the hours. The terms are in the worker's data export, cleared on erasure and deleted with the engagement.
 
 ## Consequences

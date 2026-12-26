@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2e5efb75-96bb-480c-8066-0756152ae4c4",
   "kind": "deadline",
   "title": "Ghent NINF regulation, arts. 37.2-37.4 (repair terms): the client starts the definitive repair of the public domain immediately and at the latest within five working days after the works in the trench or pit (extendable with thorough reasons, such as weather, after consultation); where provisional repair applies it is carried out by the utility company or client within five working days after the end of the trench work; after a City warning about poor repair, which also counts as formal notice, the improved repair is done within ten working days unless agreed otherwise, and the client reports when it is done; the client may request a deviation from that term with thorough reasons; where the City orders the definitive repair at the client's cost (in the cases listed in art. 37.4), it starts within ten working days after the trench works end, extendable with thorough reasons after consultation",
@@ -306,6 +306,7 @@
     "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
     "For Flie: a Ghent work order could carry the date the trench work ended and an office-visible due date for repair; dated photos already supported by work orders could document it.",
     "LR5 improvement 2026-12-24: after two blind Opus initial reviews (claude-w25-rev-a and -b), the client's request for a deviation from the ten-working-day improved-repair term (art. 37.3), the extension of the ten-working-day start term for City-ordered repair (art. 37.4) and the art. 37.4 cases in which the City may order the repair are added. Quotations re-checked against the archived text.",
+    "LR5 improvement 2026-12-24: split into four atomic successors: lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87 (art. 37.2 provisional repair), lk-a881ccb4-35c4-40cc-923a-174bb6babe71 (art. 37.3, para. 1 client's definitive-repair start term), lk-3706cf84-71bc-4398-9874-adf8414df3b9 (art. 37.3 improved repair after a City warning, with the art. 37.5 limit in the blocking period) and lk-4c57eaa2-ec63-4149-9a2d-a48388f03a57 (art. 37.4 definitive repair ordered by the City at the client's cost). This record keeps its text, evidence and history otherwise unchanged; read the successors for the current rules.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -316,5 +317,15 @@
       "report": "docs/legal-knowledge/research-results/p1-122-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining independent repair rules of art. 37 with different triggers and actors (provisional repair, the client's definitive-repair start term, improved repair after a City warning and the art. 37.4 City power to order the definitive repair at the client's cost); a blind Opus review (claude-w25-rev-a, package lp-3f6b52756dbd965ce46023d8, ATOMICITY, MAJOR) found it compound. Original text and evidence kept.",
+    "successorIds": [
+      "lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87",
+      "lk-a881ccb4-35c4-40cc-923a-174bb6babe71",
+      "lk-3706cf84-71bc-4398-9874-adf8414df3b9",
+      "lk-4c57eaa2-ec63-4149-9a2d-a48388f03a57"
+    ]
+  }
 }

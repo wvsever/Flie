@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b2b28f6c-66dd-4ec8-a73c-0edced40ec29",
   "kind": "exception",
   "title": "Royal decree no. 7 on imports, art. 19 (unofficial FisconetPlus coordination): investment goods and equipment of a business that definitively stops its activity outside the EU to carry on a similar activity in the EU, and has declared its start, can be imported free of VAT if used in the business for at least twelve months before, used for the same purposes, suited to the business, and imported within twelve months; non-productive vehicles, fuel and stocks are excluded, and so are transfers that are only a merger or absorption",
@@ -95,6 +95,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "sont destinés à l'exercice d'une activité non exonérée"
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-7da88ede51fe167636aec589",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(Le texte de l’AR n° 7, article 19, est remplacé à partir du 24.07.2015"
     }
   ],
   "actor": {
@@ -139,14 +149,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "6abce0bac493a8bfd73cb09d3a36fe922b67943a54dd9d00a7bd2554bb4f8106",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read royal decree no. 7 art. 19 §§ 1 and 3 to 6; the twelve-month use and import periods, the same-use and non-exempt-activity conditions and the exclusions are quoted as written; it applies only to a business that moves its equipment from outside the EU, which is rare. Not legal advice."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2015-07-24",
+      "evidenceIds": ["e10"],
+      "note": "Art. 19 of royal decree no. 7 was replaced from 24 July 2015 by the royal decree of 29 June 2015. The date is the publisher's own note in the FisconetPlus collection (unofficial, updated to the royal decree of 14 February 2026). An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

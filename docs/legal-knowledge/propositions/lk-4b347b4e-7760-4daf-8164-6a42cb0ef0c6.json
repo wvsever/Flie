@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-4b347b4e-7760-4daf-8164-6a42cb0ef0c6",
   "kind": "financial",
-  "title": "PC 124: Constructiv recovers legal indemnities from the employer above 24 days of bad-weather or economic temporary unemployment, frost periods excluded (CAO 5 February 2026 art. 15)",
+  "title": "PC 124: once more than 24 days of bad-weather or economic temporary unemployment are paid, Constructiv recovers the legal indemnities from the employer, including those for the first 24 days; frost periods excluded (CAO 5 February 2026 art. 15)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
@@ -315,11 +315,31 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "1. de organisaties die ze hebben aangegaan en de werkgevers die lid van die organisaties zijn of de overeenkomst hebben aangegaan, vanaf de datum van inwerkingtreding;"
+    },
+    {
+      "id": "e32",
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30",
+      "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het koninklijk besluit tot algemeen verbindend verklaring van een overeenkomst voor bepaalde tijd houdt op uitwerking te hebben bij het verstrijken van die tijd."
+    },
+    {
+      "id": "e33",
+      "sourceId": "pc124-supplementary-unemployment-cao-binding-2026-10-22",
+      "sourceSha256": "d20a33ec7df8c64ff7e1e91b90cbc96fff6ece6f9aed82f9335ded53ac4abb22",
+      "passageId": "p-f9861c850f8b55981cd291d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze collectieve arbeidsovereenkomst is eveneens van toepassing op de uitzendkrachten tewerkgesteld bij een onderneming bedoeld in § 1, 1ste lid, en op het uitzendkantoor dat hen ter beschikking stelt."
     }
   ],
   "actor": {
-    "text": "PC 124 employer that put workers on temporary unemployment during the current service year.",
-    "evidenceIds": ["e1"]
+    "text": "PC 124 employer that put workers on temporary unemployment during the current service year. The agreement also applies to agency workers placed with such an undertaking and to the agency that places them (art. 1, § 2).",
+    "evidenceIds": ["e1", "e33"]
   },
   "action": {
     "text": "Must reimburse Constructiv the legal indemnities (art. 13; paid alone or as part of the construction allowance) paid by the payment institutions, once one or both 24-day thresholds are exceeded.",
@@ -377,5 +397,20 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-11-12",
+      "evidenceIds": ["e27", "e25", "e28", "e29"],
+      "note": "Safe start for every PC 124 employer. The agreement itself is in force from 1 October 2025 and bound the signatory organisations and their member employers from that day. The royal decree that makes it generally binding was published on 12 November 2026 and can work back at most one year (art. 32 of the Act of 5 December 1968), so it binds the other employers from 12 November 2025. The date is derived from these texts."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-10-01",
+      "evidenceIds": ["e27", "e32"],
+      "note": "Exclusive. The agreement ends on 30 September 2027, and the binding royal decree ends with it (art. 33 of the Act of 5 December 1968)."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

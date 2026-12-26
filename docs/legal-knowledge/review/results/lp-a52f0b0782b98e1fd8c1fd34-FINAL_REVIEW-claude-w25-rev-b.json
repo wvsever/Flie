@@ -1,0 +1,646 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a52f0b0782b98e1fd8c1fd34",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "665f4de9ae1b2ffc6bd8267ea9f9a68f3dc72d3a",
+  "startedAt": "2026-12-25T06:15:21Z",
+  "completedAt": "2026-12-25T06:23:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    }
+  ],
+  "assigned": [
+    "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+    "lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64",
+    "lk-c3ff1747-3904-4137-9f02-09acd500b88f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "03383918d84c96f600a248fdf6f474823b05832205124286fc66338597f505da",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "explanation": "True duplicate: lk-8048817a-c9b4-48ef-9994-c50111bec685 states the same rule (same actor, trigger, consequence) from the word-for-word identical third paragraph of art. 6.4.1/6, § 3 in version 1545978 (p-ca73309b2420e30882c78401; also the Codex text of 7 January 2027, p-0eeb44d2aa0563c8fc981842) with the same three timing items. This record is OPEN_ENDED and itself says the 2027 version repeats the words, so from 1 January 2027 two active records state one rule. Art. 18 of the decree of 29 May 2026 changes only § 5, first paragraph, and art. 66 concerns art. 6.4.1/5/2 applications, which the five-year bar (premiums of arts. 6.4.1/1 and 6.4.1/5) does not name, so the version split has no legal content. lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 (outside this package) also states the same five-year bar from the 2022 wording (art. 23 of the decree of 4 February 2022), together with the ten-year bar and the grouping rule.",
+          "proposedCorrection": "Keep this record (lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684) as the single record of the five-year bar: add the version 1545978 quotation (p-ca73309b2420e30882c78401) and art. 69 of the decree of 29 May 2026 as evidence that the wording continues unchanged from 1 January 2027, and mark lk-8048817a-c9b4-48ef-9994-c50111bec685 as merged into it (history kept, MERGED_INTO/successor edge). Either drop the five-year sentence from lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 or link it explicitly as the 2022 origin of the same rule, so that only one active record states it."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "explanation": "applicationFrom 2026-01-01 is the latest version start of the context articles (6.4.1/1, 6.4.1/2, 6.4.1/5), not the start of the rule: the same sentence is in art. 6.4.1/6, § 3 as replaced by art. 23 of the decree of 4 February 2022, in force from 1 July 2022 (art. 50, p-e8e046a2d64c8cee7989f67d), and in the version from 1 July 2025.",
+          "proposedCorrection": "When merging, set applicationFrom to 2022-07-01 with the 2022 decree evidence (art. 23 and art. 50), or to 2025-07-01 for the quoted version with a note that the wording dates from 1 July 2022."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eeb44d2aa0563c8fc981842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7b806b5c9da7a25684c2b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcf9f3166849e51f554d76b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7a0b9896860f2767e4af8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Codex Vlaanderen versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)",
+        "Network-operator and single-desk practice and agency guidance (not read; not law)",
+        "p-88d80fe10190fb0e8ebef65d: bundle excerpt is only an ellipsis (context passage, not material)"
+      ],
+      "attestation": {
+        "propositionSha256": "03383918d84c96f600a248fdf6f474823b05832205124286fc66338597f505da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish energy premium rule binding the investor who applies; relevant to a Belgian construction company only indirectly, as issuer of the invoices the applicant relies on.",
+        "blind": true
+      },
+      "notes": "Quotes, closing dates of arts. 6.4.1/5 (28 Feb 2026) and the art. 6.4.1/1 amount periods, and the open co-owner route of art. 6.4.1/2, § 2 verified. Keep this record in the merge."
+    },
+    {
+      "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+      "inputSha256": "c137efdb01235c476e74834c02feabcb8bd5ef18a0ce05e9787e862e4b8ce8b9",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "explanation": "True duplicate of lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684: the quoted third paragraph of art. 6.4.1/6, § 3 (version 1545978) is word for word the same as in version 1527401, the actor, action and all three timing items are the same, and the earlier record is OPEN_ENDED and already covers the period from 1 January 2027. Nothing in the decree of 29 May 2026 changes § 3.",
+          "proposedCorrection": "Merge into lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (the record to keep): move e1 (version 1545978) and e2 (art. 69) there as continuity evidence, then mark this record as merged, keeping its history."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e3"],
+          "resolution": "OPEN",
+          "explanation": "Art. 66 of the decree of 29 May 2026 is listed as an exception, but it only keeps the old arts. 6.4.1/5/2 and 6.4.1/6 for applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027; the five-year bar concerns premiums of arts. 6.4.1/1 and 6.4.1/5 and § 3 is unchanged, so art. 66 changes nothing in this rule.",
+          "proposedCorrection": "Do not carry the art. 66 'exception' into the kept record; at most a limitation noting that art. 66 does not affect § 3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eeb44d2aa0563c8fc981842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7b806b5c9da7a25684c2b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcf9f3166849e51f554d76b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Codex Vlaanderen versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)",
+        "Network-operator and single-desk practice and agency guidance (not read; not law)",
+        "p-88d80fe10190fb0e8ebef65d: bundle excerpt is only an ellipsis (context passage, not material)"
+      ],
+      "attestation": {
+        "propositionSha256": "c137efdb01235c476e74834c02feabcb8bd5ef18a0ce05e9787e862e4b8ce8b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish energy premium rule binding the investor who applies; relevant to a Belgian construction company only indirectly, as issuer of the invoices the applicant relies on.",
+        "blind": true
+      },
+      "notes": "Content correct against version 1545978 and art. 69; disposition is MERGE only because it duplicates lk-9f291f8a."
+    },
+    {
+      "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+      "inputSha256": "d304e47d18e70ca113207595687391216e45928312c1cb6ebce76c792ae89c42",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e2", "e1", "e4"],
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "explanation": "Most of this record duplicates active atomic records: the 24-month invoice window (e2) is stated by lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 and lk-c3ff1747-3904-4137-9f02-09acd500b88f; the final-invoice rule (e1, e11) by lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d (until 31 December 2026) and lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e (from 1 January 2027); the EUR 1,000 minimum (e4) by lk-d3df466e-e3fd-41a2-8536-1e756708fdf2 and lk-29ff227e-c759-4435-8bee-9bc7834be3a9. All are OPEN_ENDED or overlapping with this record, so the same rules are stated two or three times. Only the invoice-amount cap (e3) and the ventilation notification window (e5) are not recorded elsewhere.",
+          "proposedCorrection": "Remove the duplicated rules from this record and rely on the existing records (keep lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 for the 24-month window, lk-c9514efe/lk-51506d46 for the final-invoice rule, lk-d3df466e/lk-29ff227e for the EUR 1,000 minimum), moving the 2022 commencement evidence (art. 23 and art. 50 of the decree of 4 February 2022) to the kept records where it extends their start date. Keep this record only for the rules not recorded elsewhere, or mark it as merged/split with successor edges and history kept."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "explanation": "The record joins five independently amendable sentences of § 5 with different premium lists and triggers: final invoice before application, 24-month window for payment, 24-month window for notifying a ventilation system, cap at the invoice amount, and the EUR 1,000 minimum per category. Art. 18 of the decree of 29 May 2026 amends only the first of them, which shows they change separately.",
+          "proposedCorrection": "After removing the duplicates (f1), keep the invoice-amount cap and the ventilation notification window as separate atomic records."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "evidenceIds": ["e2", "e6", "e7"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states the 24-month window from 1 July 2022 without the transitional derogation that art. 33 of the same decree of 4 February 2022 inserted as Energiebesluit art. 12.3.8: 'In afwijking van artikel 6.4.1/6, § 5 ... kunnen de premies die voor 1 januari 2023 worden aangevraagd, worden uitbetaald voor facturen die zijn gedateerd in de periode van 27 maanden die voorafgaan aan de aanvraagdatum' (p-98d317152e7839fe62291aa9). For applications from 1 July to 31 December 2022 the window was 27 months, so the record is wrong for part of its stated validity period. Art. 12.3.8 has had no text since 1 July 2025 (version 1527413).",
+          "proposedCorrection": "Wherever the 24-month window is kept with a start before 2023, add the art. 12.3.8 derogation (27 months for applications before 1 January 2023) as a historical exception, or start the record's validity on 1 January 2023."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d317152e7839fe62291aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f4848c2cc4d55170fd4bb4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6478303d359629789875e008",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c980329a70519675c352cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09d24244780d49baf595ce7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cf9410b2980835166b6f08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Codex Vlaanderen versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)",
+        "Network-operator and single-desk practice and agency guidance (not read; not law)"
+      ],
+      "attestation": {
+        "propositionSha256": "d304e47d18e70ca113207595687391216e45928312c1cb6ebce76c792ae89c42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish energy premium rule binding the investor who applies; relevant to a Belgian construction company only indirectly, as issuer of the invoices the applicant relies on.",
+        "blind": true
+      },
+      "notes": "Quotations match art. 23 of the 2022 decree, the 2025 and 2027 Energiebesluit versions and art. 18/69 of the 2026 decree. Art. 33 (art. 12.3.8) read in the archived 2022 decree HTML."
+    },
+    {
+      "propositionId": "lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64",
+      "inputSha256": "2fcba6e43330bd94476323578309275b82b80e40466bb864d8c7a791a775fb9f",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "explanation": "True duplicate: lk-c3ff1747-3904-4137-9f02-09acd500b88f states the same 24-month invoice window from the word-for-word identical sentence of art. 6.4.1/6, § 5, second paragraph, in version 1545978 (p-340f1787b5a6bce02506ad24; Codex of 7 January 2027, p-09d24244780d49baf595ce7c), with the same actor and action; this record is OPEN_ENDED and says the 2027 version repeats the words, so from 1 January 2027 both are active for one rule. lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37 states it a third time. Art. 18 of the decree of 29 May 2026 changes only the first paragraph and art. 66 does not touch this sentence, which does not name art. 6.4.1/5/2.",
+          "proposedCorrection": "Keep this record (lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64) as the single record of the 24-month window: add the version 1545978 quotation and art. 69 as continuity evidence and the closing of new applications for arts. 6.4.1/5 and 6.4.1/5/1 after 28 February 2026 from lk-c3ff1747; mark lk-c3ff1747-3904-4137-9f02-09acd500b88f as merged into it, and remove the sentence from lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "explanation": "The same sentence is in art. 6.4.1/6, § 5 as replaced by art. 23 of the decree of 4 February 2022 (in force 1 July 2022), with the 27-month transitional window of art. 12.3.8 for applications before 1 January 2023 (art. 33 of that decree); the start 2025-07-01 is only the quoted version's start.",
+          "proposedCorrection": "When merging, either keep 2025-07-01 with a note that the rule applies unchanged since 1 January 2023 (24 months) and with 27 months for applications from 1 July to 31 December 2022, or extend applicationFrom with that evidence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09d24244780d49baf595ce7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d317152e7839fe62291aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Codex Vlaanderen versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)",
+        "Network-operator and single-desk practice and agency guidance (not read; not law)"
+      ],
+      "attestation": {
+        "propositionSha256": "2fcba6e43330bd94476323578309275b82b80e40466bb864d8c7a791a775fb9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish energy premium rule binding the investor who applies; relevant to a Belgian construction company only indirectly, as issuer of the invoices the applicant relies on.",
+        "blind": true
+      },
+      "notes": "Quote and version metadata correct. Keep this record in the merge."
+    },
+    {
+      "propositionId": "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+      "inputSha256": "4b3ff759da02e495c67159002ab8659d55c92575856636290eaca86f8e1b1ab8",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "explanation": "True duplicate of lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 (and of the second sentence of lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37): same sentence word for word in versions 1527401 and 1545978, same actor and action, and the earlier record is OPEN_ENDED. The record's own limitation acknowledges the unresolved overlap. Art. 66 and art. 18 of the decree of 29 May 2026 do not change this sentence.",
+          "proposedCorrection": "Merge into lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64 (the record to keep): move e1 (version 1545978), e2 (art. 69) and the closing-date timing (e4, e5) and the § 4 limitation there, then mark this record as merged with history kept."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09d24244780d49baf595ce7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7b806b5c9da7a25684c2b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcf9f3166849e51f554d76b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99fe2fa32788d88b11a7d188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3519dac65fe6aacaac2e171b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0307b6c0903f1b4851a35497",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Codex Vlaanderen versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)",
+        "Network-operator and single-desk practice and agency guidance (not read; not law)"
+      ],
+      "attestation": {
+        "propositionSha256": "4b3ff759da02e495c67159002ab8659d55c92575856636290eaca86f8e1b1ab8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish energy premium rule binding the investor who applies; relevant to a Belgian construction company only indirectly, as issuer of the invoices the applicant relies on.",
+        "blind": true
+      },
+      "notes": "Content correct; closing dates of arts. 6.4.1/5 and 6.4.1/5/1 confirmed also in the Codex text of 7 January 2027."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 665f4de9ae1b2ffc6bd8267ea9f9a68f3dc72d3a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 665f4de9ae1b2ffc6bd8267ea9f9a68f3dc72d3a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.2
+    }
+  ],
+  "notes": "Package of suspected duplicates: two version pairs with unchanged wording (five-year bar; 24-month invoice window) and a compound § 5 record. MERGE proposed, keeping lk-9f291f8a and lk-b1db21a5."
+}

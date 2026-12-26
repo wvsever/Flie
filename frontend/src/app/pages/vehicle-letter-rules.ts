@@ -1,6 +1,7 @@
 /**
  * The last day to answer a letter about a vehicle's fine, worked out in the browser (BC60, ADR
- * 0128). Each period runs from another day: sending (Road Traffic Act, art. 67ter), receipt
+ * 0128). Each period runs from another day: sending (Road Traffic Act, art. 67ter, also for a company
+ * asked about a Flemish municipality's fine, which itself is for a natural person), receipt
  * (Walloon decree of 4 April 2019, art. 38), notification (Flemish decree of 27 November 2015,
  * art. 10; Road Traffic Act, art. 29quater) or the seventh day after sending (Brussels Code of
  * 2 May 2013, arts. 3.2.21 and 3.2.23). No rule read moves a last day off a weekend, so none is
@@ -78,12 +79,27 @@ const PERIODS: Readonly<Partial<Record<Sender, { from: RunsFrom; days: number }>
   'municipal-parking': { from: 'notifiedOn', days: 30 },
 };
 
+type About = Pick<DueLetter, 'sender' | 'holder'>;
+
+/**
+ * A fine of a Flemish municipality is for a natural person (Road Traffic Act, art. 29quater, § 2,
+ * 4°); a plate of a company or leasing company brings the question who drove (art. 67ter).
+ */
+export const asksCompany = ({ sender, holder }: About): boolean =>
+  sender === 'flemish-municipal' && holder !== 'own-name';
+const periodOf = (letter: About): (typeof PERIODS)[Sender] =>
+  PERIODS[asksCompany(letter) ? 'federal' : letter.sender];
+
 /** Whether the period of this kind of letter runs from its notification. */
-export const runsFromNotification = (sender: Sender): boolean =>
-  PERIODS[sender]?.from === 'notifiedOn';
+export const runsFromNotification = (letter: About): boolean =>
+  periodOf(letter)?.from === 'notifiedOn';
+
+/** Where art. 67ter applies, a registered usual driver answers instead of the company. */
+export const usualDriverAnswers = (letter: About): boolean =>
+  asksCompany(letter) || (letter.sender === 'federal' && letter.holder !== 'own-name');
 
 /** The rules read are about a plate registered to a company; a person's own plate has others. */
-export const ownPlate = ({ sender, holder }: Pick<DueLetter, 'sender' | 'holder'>): boolean =>
+export const ownPlate = ({ sender, holder }: About): boolean =>
   holder === 'own-name' && (sender === 'federal' || sender === 'wallonia');
 
 /** Two months from `date`, that day included: the day before the same day two months later. */
@@ -96,7 +112,7 @@ function twoMonthsFrom(date: string): string {
 }
 
 export function letterDays(letter: DueLetter): LetterDays {
-  const period = PERIODS[letter.sender];
+  const period = periodOf(letter);
   if (period === undefined || ownPlate(letter))
     return { answerBy: null, missing: null, payBy: null };
   const from = letter[period.from];

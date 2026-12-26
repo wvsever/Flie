@@ -4,6 +4,7 @@
  * and never sent; only the facts the office confirms are. Reading one is not validating it: Flie
  * does not check the file against the format's rules.
  */
+import { readIban } from './e-invoice-rules';
 import { readCompanyNumber } from './withholding-check-rules';
 
 export interface SupplierInvoiceFile {
@@ -26,6 +27,10 @@ export interface SupplierInvoiceFile {
   readonly totalsDiffer: boolean;
   /** The amount asked is not the total, for example after an advance; in euro cents. */
   readonly payableCents: number | null;
+  /** The account to pay to, for a payment file (ADR 0179); shown and never recorded. */
+  readonly iban: string | null;
+  /** The reference the supplier asks to pay with; empty when the file has none. */
+  readonly paymentReference: string;
 }
 
 export type MissingParticular =
@@ -127,6 +132,10 @@ export function readInvoiceFile(
       .map((amount) => cents(amount.textContent.trim()))
       .find((amount) => amount !== null) ?? null;
   const lines = children(root, CAC, kind === 'invoice' ? 'InvoiceLine' : 'CreditNoteLine');
+  // The first way to pay that names an account; a file may list several.
+  const means = children(root, CAC, 'PaymentMeans');
+  const paid =
+    means.find((one) => readIban(text(at(one, 'PayeeFinancialAccount'), 'ID')) !== null) ?? null;
   const number = text(root, 'ID');
   const issuedOn = day(text(root, 'IssueDate'));
   const described = lines.every((line) => {
@@ -167,6 +176,8 @@ export function readInvoiceFile(
         totalCents !== null &&
         netCents + vatCents !== totalCents,
       payableCents: payableCents !== null && payableCents !== totalCents ? payableCents : null,
+      iban: readIban(text(at(paid, 'PayeeFinancialAccount'), 'ID')),
+      paymentReference: text(paid, 'PaymentID'),
     },
   };
 }

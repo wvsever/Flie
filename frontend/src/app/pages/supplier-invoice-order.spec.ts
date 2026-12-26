@@ -26,19 +26,27 @@ const VIEW: InvoiceMatch = {
     netCents: 12_500,
   },
   match: null,
-  order: null,
+  orders: [],
+  amount: null,
+  needsReason: false,
+};
+const PART = {
+  order: ORDER,
+  lines: [{ orderLine: 1, quantityThousandths: 10_000 }],
+  excess: [{ orderLine: 1, invoicedThousandths: 10_000, receivedThousandths: 8_000 }],
   others: [],
-  comparison: null,
 };
 const MATCHED: InvoiceMatch = {
   ...VIEW,
   match: orderInvoice(),
-  order: ORDER,
-  comparison: {
-    lines: [{ orderLine: 1, invoicedThousandths: 10_000, receivedThousandths: 8_000 }],
-    expectedCents: 12_500,
-    amountDiffers: false,
-  },
+  orders: [PART],
+  amount: { expectedCents: 12_500, differs: false },
+  needsReason: true,
+};
+const AS_ORDERED: InvoiceMatch = {
+  ...MATCHED,
+  orders: [{ ...PART, excess: [] }],
+  needsReason: false,
 };
 
 describe('SupplierInvoiceOrder (BC13)', () => {
@@ -109,9 +117,8 @@ describe('SupplierInvoiceOrder (BC13)', () => {
     await submit(0);
     const sent = http.expectOne({ method: 'PUT', url: `${PATH}/order` });
     expect(sent.request.body).toEqual({
-      orderId: 'o1',
       version: 0,
-      lines: [{ orderLine: 1, quantityThousandths: 10_000 }],
+      orders: [{ orderId: 'o1', lines: [{ orderLine: 1, quantityThousandths: 10_000 }] }],
     });
     sent.flush(MATCHED);
     await settle(fixture);
@@ -147,10 +154,7 @@ describe('SupplierInvoiceOrder (BC13)', () => {
   });
 
   it('reads the comparison again when it changed since the page was opened', async () => {
-    await render({
-      ...MATCHED,
-      comparison: { lines: [], expectedCents: 12_500, amountDiffers: false },
-    });
+    await render(AS_ORDERED);
     expect(root.textContent).toContain('The quantities and the amount match.');
     expect(root.querySelector('#invoice-reason')).toBeNull();
     await submit(1);
@@ -166,10 +170,58 @@ describe('SupplierInvoiceOrder (BC13)', () => {
     expect(root.textContent).toContain('Something differs.');
   });
 
+  it('takes the other orders of a monthly invoice, each once', async () => {
+    await render(AS_ORDERED);
+    must(root.querySelector<HTMLButtonElement>('#invoice-order-add')).click();
+    await settle(fixture);
+    const second = must(root.querySelector<HTMLSelectElement>('#invoice-order-2'));
+    expect([...second.options].map((option) => option.value)).toEqual(['', 'o2']);
+    expect(root.querySelector('#invoice-order-add')).toBeNull();
+    second.value = 'o2';
+    second.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    type('#invoice-order-2-line-0', '2,5');
+    await submit(0);
+    const sent = http.expectOne({ method: 'PUT', url: `${PATH}/order` });
+    expect(sent.request.body).toEqual({
+      version: 1,
+      orders: [
+        { orderId: 'o1', lines: [{ orderLine: 1, quantityThousandths: 10_000 }] },
+        { orderId: 'o2', lines: [{ orderLine: 1, quantityThousandths: 2_500 }] },
+      ],
+    });
+    const other = purchaseOrder({ id: 'o2', supplierName: 'Another (demo)' });
+    sent.flush({
+      ...AS_ORDERED,
+      orders: [
+        { ...PART, excess: [] },
+        { ...PART, order: other },
+      ],
+      needsReason: true,
+    });
+    await settle(fixture);
+    const compared = must(root.querySelector('[aria-labelledby="invoice-compare-heading"]'));
+    expect([...compared.querySelectorAll('h3')].map((each) => each.textContent)).toEqual([
+      expect.stringContaining('PO-7'),
+      expect.stringContaining('Another (demo)'),
+    ]);
+    expect([...compared.querySelectorAll('li')].map((each) => each.textContent.trim())).toEqual([
+      'No more was invoiced than arrived.',
+      expect.stringContaining('10 pieces invoiced in all, 8 pieces arrived'),
+    ]);
+    expect(compared.textContent).toContain('The amount matches the prices ordered.');
+    [...root.querySelectorAll('button')]
+      .find((button) => button.textContent.includes('Leave out order 1'))
+      ?.click();
+    fixture.detectChanges();
+    expect(must(root.querySelector<HTMLSelectElement>('#invoice-order')).value).toBe('o2');
+    expect(root.querySelector('#invoice-order-2')).toBeNull();
+  });
+
   it('says when a price is missing instead of calling the amount right', async () => {
     await render({
-      ...MATCHED,
-      comparison: { lines: [], expectedCents: null, amountDiffers: false },
+      ...AS_ORDERED,
+      amount: { expectedCents: null, differs: false },
     });
     expect(root.textContent).toContain('the amount was not compared');
     expect(root.textContent).not.toContain('The quantities and the amount match.');

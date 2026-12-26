@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-c2aa8b65-c10e-4897-920d-812c06035795",
   "kind": "financial",
-  "title": "Flemish EPC-related statutory notification default",
+  "title": "VEKA notice and EUR 100/day coercive fine for a network operator that does not make the art. 11.2.1 § 4 notifications (Flemish Energy Decree art. 13.4.18)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -35,24 +35,81 @@
       "versionStart": "2026-03-21",
       "versionEnd": "",
       "quote": "De procedure, vermeld in artikel 13.4.8, is van overeenkomstige toepassing."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-d1c469c6587af2b12a81e5a4",
+      "versionId": "1540860",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§4. De Vlaamse Regering kan, in het kader van de handhaving van de kwaliteit van het energieprestatiecertificaat voor niet-residentiële gebouwen, aan de volgende rechtspersonen een meldingsplicht opleggen voor het jaarlijkse energieverbruik met betrekking tot de EAN-codes van de gebouwen van ondernemingen, niet-commerciële instellingen en publiekrechtelijke rechtspersonen:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-d1c469c6587af2b12a81e5a4",
+      "versionId": "1540860",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "Die meldingsplicht omvat de identificatie van de bijbehorende afnemers, met het oog op de handhaving van de krachtens artikel 10.1.2 opgelegde verplichtingen voor de opmaak van het energieprestatiecertificaat voor niet-residentiële gebouwen."
     }
   ],
   "actor": {
-    "text": "Legal person subject to the notification duty referenced in article 11.2.1.",
-    "evidenceIds": ["e1"]
+    "text": "Legal person that has the notification duty of art. 11.2.1: in the archived text the only notification duty (meldingsplicht) in art. 11.2.1 is the one of § 4, which the Flemish Government may impose on the legal persons listed there (distribution network operators, local electricity transport and transmission network operators, closed distribution network operators, the network operators referred to in the federal Electricity and Gas Acts, heat or cold network operators, the gas transport network operator, and hydrogen pipeline, network and small storage operators). Construction companies, EPC holders and building owners are not addressees.",
+    "evidenceIds": ["e1", "e4"]
   },
   "action": {
     "text": "Article 13.4.18 requires VEKA notice to comply within a set period; continued default after that period results in EUR 100/day coercive payment, derogating from the specified article 13.4.11 provision. Article 13.4.8 procedure applies by analogy.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The art. 11.2.1 § 4 notification duty (annual energy consumption per EAN code of buildings of enterprises, non-commercial institutions and public-law legal persons, including identification of the customers) exists only once the Flemish Government has imposed it on the legal person concerned; whether and on whom it has been imposed was not established (UNKNOWN).",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "VEKA finds that the notifications were not made and gives notice to comply within a period it sets.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The legal person stays in default and the period set by VEKA has expired.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
-  "quantities": [],
+  "timing": [
+    {
+      "text": "The coercive fine runs per day by which the period set by VEKA is exceeded.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "EUR 100 per day of exceeding the period set by VEKA.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "limitations": [
     "P1-011 package rq-fa5b756d52c7318f0a36359912d42929. Archived Codex versions beginning 21 March 2026; verify authentic current text and commencement.",
-    "Identify the exact underlying notification obligation and liable entity. Do not infer this applies to every EPC holder.",
+    "The implementing decision imposing the art. 11.2.1 § 4 duty was not identified: a search of the archived Energiebesluit (flemish-energy-decree-2010) for EAN-code reporting and for references to art. 11.2.1 § 4 found none. Do not infer this applies to every EPC holder or enterprise.",
+    "LR5 improvement 2026-12-24: GPT-6.2 review chatgpt-p1-011-20261214-review (f1 ACTOR, f2 CONDITIONS, both MAJOR) and two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) (f1 MINOR in both) found the liable entity and the conditional nature of the underlying duty missing; named the art. 11.2.1 § 4 operators with quotes, stated that the duty depends on a Government decision, and listed the notice, default and amount.",
     "Independent review required. No executable rule; empty collections do not imply absence."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+      "note": "Start of the archived Codex Vlaanderen versions of art. 13.4.18 (notice and payment of 100 euro per day) and art. 11.2.1, § 4 (reporting duty) of the Energy Decree. The date is the one the Codex shows; the act that made this version is not archived. The payment can only follow once the Government has imposed the reporting duty; no such decision is archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

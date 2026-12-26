@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b88f2eb9394531726e861e5c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+  "startedAt": "2026-12-24T19:31:15Z",
+  "completedAt": "2026-12-24T19:36:42Z",
+  "assigned": [
+    "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+    "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+    "lk-3ef57c36-b542-4608-9bf0-152fc2bd957e",
+    "lk-475150f1-969f-4aa3-ada2-b80bf0590587",
+    "lk-4840d547-abd7-4423-a4f6-516a830ed56d",
+    "lk-49c28c76-fae4-4862-aa8d-89324d7898d5",
+    "lk-4c18fbe1-300a-40b7-a59f-87df4672f489",
+    "lk-4e675b1d-8572-4dd7-8fd3-af64a7d7a924",
+    "lk-d22ccca8-cf49-43d4-b073-6b73af54f764",
+    "lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+      "inputSha256": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "explanation": "The record joins at least five independently amendable rules of art. 11.2/2.1 § 1 (Codex version 1540861, from 1 September 2026) with different actors and triggers: (a) the Flemish Government's enabling power to set a minimum energy-performance level, minimum renovation works and group compliance after a covered transaction (first paragraph); (b) the allocation of the duty to the owner, building-right holder or long lessee (second paragraph, first sentence); (c) the passing of a running duty to the heir or legatee on inheritance (1°) and to the new owner/lessee/building-right holder on a further transfer, with an additional duty if the level was tightened (2°); (d) the rule that a split, merger or takeover of a legal person creates no new duty but the legal successor carries an existing one (third paragraph); (e) four separate no-duty cases (divorce/end of cohabitation between existing co-owners, transfers between existing co-owners of one residential building, transfers between spouses/legal cohabitants of a shared main residence, expropriation by the named services). Kind 'reference' does not justify joining distinct actors, triggers and exceptions in one record, and the record gives no reason for not splitting.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep this record as SPLIT history and create atomic successors: (1) Government enabling power (§ 1, first paragraph); (2) duty-bearer allocation and transfer of a running duty to heir/legatee (1°) and to a new owner or right holder, including the additional duty after tightening (2°), split further if the improver judges 1° and 2° independently amendable; (3) legal-person split/merger/takeover rule; (4) each no-duty case as an EXCEPTION_TO record linked to the relevant successor. Re-point the DEPENDS_ON edges of lk-4c18fbe1, lk-d22ccca8 and lk-d8bb8f66 to the successor for the § 1 obligations."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "explanation": "The actor names only owners, building-right holders and long lessees, but the action also binds heirs/legatees, new owners and legal successors, and the first paragraph is a power of the Flemish Government.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Give each successor its own actor (Flemish Government; owner/opstalhouder/erfpachter; heir or legatee; new owner or right holder; legal successor)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 11.2/2.1 § 1 read in full in Codex version 1540861 (from 2026-09-01), the only archived version; no future version listed."
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 mention duties, held in other records."
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 11.2.1 § 4, network operators' reporting; not relevant."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read.",
+        "Earlier versions of art. 11.2/2.1 before 1 September 2026 are not archived; the current text was read."
+      ],
+      "notes": "Quotations e1-e9 match the archived text verbatim; content is correct but compound. Checked the Energiebesluit (flemish-energy-decree-2010) arts. 9.3.1 and 9.3.4 (versions from 2026-09-01) as implementing measures; art. 13.4.9/1 sanctions non-compliance. No ACTIVE record found stating the same compound rule; lk-4160b06e covers non-residential qualifying transfers from guidance and Energiebesluit, not the same rule."
+    },
+    {
+      "propositionId": "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+      "inputSha256": "4f4c16429b88b842ec6a99a7781045691e804f90efa910c8cf5fb4b852b143ce",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "The record joins separately amendable rules of art. 12.5.1 (Codex version 1540864, from 21 March 2026) with different actors: the general access list (§ 2, first paragraph); the different access list for data processed for the 8°/1 purpose (VEKA, Vlaamse Belastingdienst, owner, real-right holder; second paragraph); a real-right holder's power to authorise a third party to consult and supplement data; the Government's powers on access conditions, safeguards and personal-data categories (third and fourth paragraphs); VEKA as GDPR controller (fifth paragraph); and VEKA's § 3 power to release anonymised data for statistical and scientific purposes. These are distinct actors and consequences, so they need separate records.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Keep as SPLIT history; create successors for (1) the § 2 first-paragraph access restriction, (2) the 8°/1 derogating access list, (3) the real-right holder's third-party authorisation entitlement, (4) the Government's enabling powers on access conditions, safeguards and data categories, (5) VEKA's controller designation, (6) VEKA's § 3 anonymised-data release power. Merge (1) and (3) only if the improver gives a reason."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation asks to verify commencement 'including 1 September 2026 for article 11.2/2.1', which concerns a different article. Art. 12.5.1 is archived in version 1540864 from 21 March 2026.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "State the article's own archived version and start date (12.5.1, version 1540864, from 21 March 2026)."
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Calling the 8°/1 group 'narrower' is inexact: it adds the Vlaamse Belastingdienst and names VEKA, and it drops the municipality and the Flemish government services in general.",
+          "resolution": "OPEN",
+          "proposedCorrection": "List the 8°/1 access group as the text does instead of calling it narrower."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-915fff20ce85f1ea509c6954",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb020533096177daaadc3140",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf65eddd6ef23384d538859",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 1 purposes incl. 8°/1 read to check the derogation."
+        },
+        {
+          "passageId": "p-7aa588bc5ffbf8b49bffbcea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 4 retention, held in lk-b4597a03."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read.",
+        "Implementing Government decisions on access conditions and personal-data categories for the energy database (not located in the archive)."
+      ],
+      "notes": "Quotations match art. 12.5.1 version 1540864 verbatim. No duplicate ACTIVE record of § 2/§ 3; lk-b4597a03 covers § 4 and lk-07a7556d a derogation in art. 7.7.3."
+    },
+    {
+      "propositionId": "lk-3ef57c36-b542-4608-9bf0-152fc2bd957e",
+      "inputSha256": "135c63e8b333107da832eebc0312d64479820c0475820518dafaa3def19f6098",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e0688b13ba2a1b6b3934277",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 10.1.6, version 1356275 from 2018-12-24, current; no future version."
+        },
+        {
+          "passageId": "p-553a7ed8152b28d177ff3e60",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Municipal/OCMW cooperation with energy houses."
+        },
+        {
+          "passageId": "p-8f6f6c633dc94ef6445b7321",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Regulatory-sandbox reporting."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read.",
+        "Implementing Government decisions setting contractor quality requirements under art. 10.1.6 were not identified; the record correctly limits itself to the power."
+      ],
+      "attestation": {
+        "propositionSha256": "135c63e8b333107da832eebc0312d64479820c0475820518dafaa3def19f6098",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The enabling power targets contractors of works and services carrying out obligations under the Energy Decree, which includes construction contractors in Flanders, but it creates no duty until the Government uses it."
+      },
+      "notes": "One actor (Flemish Government) and one enabling power with two linked subpowers on the same subject; not split. Distinct from lk-d3b6a51c (ministerial power in Energiebesluit art. 9.1.32/1)."
+    },
+    {
+      "propositionId": "lk-475150f1-969f-4aa3-ada2-b80bf0590587",
+      "inputSha256": "ee9bb27e1c0be50263b66fe142739f7f5aba3d9b439bdc066923acdd3a644c9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03db8e089df0b72a85c6dd32",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 13.4.2/1 § 1, version 1462769 from 2023-01-08."
+        },
+        {
+          "passageId": "p-a59fa9b37008724f03ca598a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VEKA control powers."
+        },
+        {
+          "passageId": "p-a81f547cec85b2756faee42a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2, a separate record (lk-be7dc6d8); §§ 3-4 also read in the archived article."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read."
+      ],
+      "attestation": {
+        "propositionSha256": "ee9bb27e1c0be50263b66fe142739f7f5aba3d9b439bdc066923acdd3a644c9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to a construction company only where it owns, or is designated for, a production installation receiving green-power or CHP certificate support; otherwise not relevant."
+      },
+      "notes": "Discretionary ('kan') fine of 100-130% of unduly received support, computed as unduly granted certificates times banding divisor; the banding factor lapses and is recalculated. Checked the art. 1.1.3, 113°/2 definition of start date. § 4 (EUR 500-500,000 without undue support) is separate. Not a duplicate of lk-73373899 (§ 3) or lk-be7dc6d8 (§ 2)."
+    },
+    {
+      "propositionId": "lk-4840d547-abd7-4423-a4f6-516a830ed56d",
+      "inputSha256": "22dafa8ac03a11fd4e80bd340b1cd5af79d7afdb6ba1a0cc5ec7377dfbf4c751",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 12.3.1 itself sets the annual open-data and database-entry duty (§ 0: public administrations with legal personality; buildings of at least 250 m2; Defence exclusion in § 2), while art. 13.4.16 refers to the duty 'set by the Flemish Government'. The record could state this scope.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the limitations that art. 12.3.1 (version 1542375 from 7 May 2026) applies to public administrations with legal personality for buildings of at least 250 m2, with the Defence exclusion and possible exemptions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c62be3865430a1f96ce48a88",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 13.4.16 § 1, version 1540886 from 2026-03-21."
+        },
+        {
+          "passageId": "p-f8e4841e26f61d692e7076e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2: procedure of art. 13.4.8 applies."
+        },
+        {
+          "passageId": "p-6fc34a970760033eaa13d604",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Bundle text empty."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read."
+      ],
+      "attestation": {
+        "propositionSha256": "22dafa8ac03a11fd4e80bd340b1cd5af79d7afdb6ba1a0cc5ec7377dfbf4c751",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The fine applies only to public administrations under art. 12.3.1; a private construction company is not the duty-bearer."
+      },
+      "notes": "Fine EUR 500-50,000 ('kan'), optional new deadline, and EUR 50/day coercive fine after continued default: one sanction regime for one actor and trigger. Art. 12.3.1 read in full. No duplicate found."
+    },
+    {
+      "propositionId": "lk-49c28c76-fae4-4862-aa8d-89324d7898d5",
+      "inputSha256": "a77356e4b59cfd1df869d4b57d7d61b0bedb36e2512b461b8e109197f420adb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e11"],
+          "explanation": "The actor cites e1 (§ 3, failure to transfer an EPC to a buyer), which does not support the § 3/1/1 actor; the supporting quotations are e6-e7. The action also cites e1-e5 and e11 (§§ 3, 3/1, 3/2), which belong to lk-59d74758, not to the § 3/1/1 claim.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Bind the actor to e6/e7 and limit the action evidence to e6-e10, or drop the unrelated quotations."
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e7", "e9"],
+          "explanation": "The first fine is mandatory ('legt het VEKA ... op'); repeat fines after the new deadline are discretionary ('kan'). The action says 'specifies' and does not show the difference.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that VEKA imposes the first fine (EUR 500-200,000, after hearing or proper summons) and sets a new term, and may impose repeat fines until compliance; add that the procedure of art. 13.4.8 applies (§ 4)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 13.4.10 §§ 3-3/2, version 1540880 from 2026-03-21; the whole article was read."
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2, the non-cumulation target; held in lk-93e64d05."
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 4 procedure."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read.",
+        "Implementing measures setting a minimum EPC label under art. 11.2.1 § 1, fourth paragraph, were not read; the record flags this."
+      ],
+      "attestation": {
+        "propositionSha256": "a77356e4b59cfd1df869d4b57d7d61b0bedb36e2512b461b8e109197f420adb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Binds an owner, real-right holder or user of a building subject to a minimum EPC label, which may be a construction company holding such a building."
+      },
+      "notes": "§ 3/1/1 content (EUR 500-200,000, hearing condition, new term, repetition, non-cumulation with § 2 and art. 13.4.9/1) is correct. Not a duplicate: lk-59d74758 covers §§ 3, 3/1, 3/2 and lk-93e64d05 covers § 2."
+    },
+    {
+      "propositionId": "lk-4c18fbe1-300a-40b7-a59f-87df4672f489",
+      "inputSha256": "4b914fb03df6785493cfafa7af57ac3702d02318db35cf0f1ffc92e72313c06a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 11.2/2.1 § 2, second paragraph, version 1540861 from 2026-09-01."
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 1 first paragraph supports the condition describing the § 1 obligations."
+        },
+        {
+          "passageId": "p-16da8dfe6a2187ba8f4ebe7b",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Energy-data reporting power."
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 11.2.1 § 4."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read.",
+        "Earlier versions of art. 11.2/2.1 before 1 September 2026 are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "4b914fb03df6785493cfafa7af57ac3702d02318db35cf0f1ffc92e72313c06a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company that drafts a private sale or other covered agreement for a Flemish building, for instance as developer-seller, bears the mention duty."
+      },
+      "notes": "Atomic private-agreement drafter duty; quotations verbatim. Limitations about Energiebesluit arts. 9.3.1 and 9.3.4 checked against flemish-energy-decree-2010 (versions from 2026-09-01). No specific Energy Decree fine for the § 2 mention duties was found. UNKNOWN on exempt cases is justified. The dependency target lk-37c6c3a9 is compound (SPLIT in this result); re-point the edge to its § 1 successor once created. No duplicate: lk-0b4e14e1 is SPLIT and lk-95728c1e is the separate fourth-paragraph power."
+    },
+    {
+      "propositionId": "lk-d22ccca8-cf49-43d4-b073-6b73af54f764",
+      "inputSha256": "0a9a46e2fbb971deb08f813728bd36d1e77ba5ddec443251f540b55eb9c0c611",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 11.2/2.1 § 2, third paragraph, version 1540861 from 2026-09-01."
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 1 first paragraph supports the condition describing the § 1 obligations."
+        },
+        {
+          "passageId": "p-16da8dfe6a2187ba8f4ebe7b",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Energy-data reporting power."
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 11.2.1 § 4."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read.",
+        "Earlier versions of art. 11.2/2.1 before 1 September 2026 are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "0a9a46e2fbb971deb08f813728bd36d1e77ba5ddec443251f540b55eb9c0c611",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The duty is the instrumenting official's (notary's); a construction company is concerned only as a party to the deed."
+      },
+      "notes": "Atomic instrumenting official duty; quotations verbatim. Limitations about Energiebesluit arts. 9.3.1 and 9.3.4 checked against flemish-energy-decree-2010 (versions from 2026-09-01). No specific Energy Decree fine for the § 2 mention duties was found. UNKNOWN on exempt cases is justified. The dependency target lk-37c6c3a9 is compound (SPLIT in this result); re-point the edge to its § 1 successor once created. No duplicate: lk-0b4e14e1 is SPLIT and lk-95728c1e is the separate fourth-paragraph power."
+    },
+    {
+      "propositionId": "lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171",
+      "inputSha256": "af7c382c5676ba17c2d764cb0a6b638989eb5f154119df40829c67048e3b4280",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 11.2/2.1 § 2, first paragraph, version 1540861 from 2026-09-01."
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 1 first paragraph supports the condition describing the § 1 obligations."
+        },
+        {
+          "passageId": "p-16da8dfe6a2187ba8f4ebe7b",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Energy-data reporting power."
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 11.2.1 § 4."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read.",
+        "Earlier versions of art. 11.2/2.1 before 1 September 2026 are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "af7c382c5676ba17c2d764cb0a6b638989eb5f154119df40829c67048e3b4280",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company that sells or otherwise transfers a Flemish building in full ownership, or grants a building right or long lease on it, must include the mention in the related advertising."
+      },
+      "notes": "Atomic transferor advertising duty; quotations verbatim. Limitations about Energiebesluit arts. 9.3.1 and 9.3.4 checked against flemish-energy-decree-2010 (versions from 2026-09-01). No specific Energy Decree fine for the § 2 mention duties was found. UNKNOWN on exempt cases is justified. The dependency target lk-37c6c3a9 is compound (SPLIT in this result); re-point the edge to its § 1 successor once created. No duplicate: lk-0b4e14e1 is SPLIT and lk-95728c1e is the separate fourth-paragraph power."
+    },
+    {
+      "propositionId": "lk-4e675b1d-8572-4dd7-8fd3-af64a7d7a924",
+      "inputSha256": "484d9bd5b8ff5eeecf4a0daa12df1343921ceca01cf1fa99a69026362cf3956a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The text reads 'bij bestaande residentiële gebouwen en bij niet-residentiële gebouwen'; the repeated 'bij' allows the reading that 'bestaande' qualifies only residential buildings. The title and condition say 'existing buildings' for both.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the scope as written ('existing residential buildings and non-residential buildings') or note the ambiguity."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee8bcc74ff7873c4df4fdd11",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 11.1/1.3, version 1490032 from 2023-12-17; no future version."
+        },
+        {
+          "passageId": "p-e193d2346025027068b11802",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Personal data for grants."
+        },
+        {
+          "passageId": "p-fb6a1a2525d03ee23247fc14",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "EPB fines; the oil-boiler fine is in lk-0a0a13c1."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publications of the Energiedecreet and its amending decrees: not archived; only the Codex Vlaanderen consolidation in legal-sources/flemish-energy-decree-2009.json was read."
+      ],
+      "attestation": {
+        "propositionSha256": "484d9bd5b8ff5eeecf4a0daa12df1343921ceca01cf1fa99a69026362cf3956a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Heating installers and construction companies that replace boilers in Flemish buildings carry out the replacement this rule restricts."
+      },
+      "notes": "Conditional permission (no gas network in the street, or no connection by boring under the street) correctly framed, 'without prejudice' to the first-paragraph ban (lk-c842127b). Not a duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run by the remote factory executor at b9e05b99d7e3bacb348e29dbc25243de4fa3db5d"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.9,
+      "detail": "run by the remote factory executor at b9e05b99d7e3bacb348e29dbc25243de4fa3db5d"
+    }
+  ],
+  "notes": "Blind initial review; law read from legal-sources/flemish-energy-decree-2009.json (Codex consolidation, current and future article versions) and flemish-energy-decree-2010.json for Energiebesluit arts. 9.3.1 and 9.3.4."
+}

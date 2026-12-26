@@ -1,0 +1,866 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cf959c57e449f11b8c552f8c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-flemish-improver-20261224-6",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1831c9a4daa430968cac15e88a7da9e301ddb65b",
+  "startedAt": "2026-12-24T19:35:33Z",
+  "completedAt": "2026-12-24T19:39:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "sourceSha256": "42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f"
+    },
+    {
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+      "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5"
+    },
+    {
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2024-04-15",
+      "sourceSha256": "57af1f125b288b23c0c5944376955cdc947b1e62b702bfd1745d2494e429a754"
+    },
+    {
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20-last-version",
+      "sourceSha256": "ebda88fcfd0615e448b80530b068bf641b902379490c0b601969a694655f3fcd"
+    },
+    {
+      "sourceId": "flemish-housing-code-decree-amendment-2026-09-04",
+      "sourceSha256": "a08a8b8b7695785308da6ed9f17518aa5dae19dcb518f4c6387ff3d1180fc90e"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-lez-amendment-decree-2019-09-06",
+      "sourceSha256": "cf7cfd93a7e69c78492f13abd0902c4bbe463f9967caae0ea2fd33192f756314"
+    },
+    {
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366"
+    },
+    {
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4"
+    },
+    {
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53"
+    },
+    {
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1"
+    }
+  ],
+  "assigned": [
+    "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+    "lk-9eb6bc73-e24c-4948-9d94-9935a9c51d33",
+    "lk-b901365a-3103-4107-96ce-9992eaeef073",
+    "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3",
+    "lk-7a052e0b-d4e8-496a-9ef6-0f27d2407033",
+    "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
+    "lk-c8998190-acc5-4661-b8b3-2aec8c54432b",
+    "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+    "lk-8573a605-2360-453e-92a8-30007df87feb",
+    "lk-b7616abd-bde4-4090-8b31-91a596875963",
+    "lk-67011b2d-b791-44e3-a830-19af9a184999"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+      "inputSha256": "27953a21a8660f6c934fbad3f8ad893ff93158483d9d0340011a78b264ac3fd2",
+      "outputSha256": "fa47e4fe2443630ffbe32a99ecde8c325de9657628e150826d2f1fbaba35c84b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round5-20261224-b f1] The transitional rule is missing. Flemish Government decree of 4 September 2026, art. 20 (archived as flemish-housing-code-decree-amendment-2026-09-04, passage p-acb582ff4037c2ca3df403d2): for a premium the housing company applied for before the entry into force of its arts. 5 and 7 to 9 (10 October 2026), arts. 5.49, 5.51, 5.53 and 5.54 as in force the day before continue to apply. The 75% rate for rebuilding and the limitation of the increases to deep energy renovation were introduced by art. 7 of that decree, so the amounts stated do not govern applications filed before 10 October 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e12"],
+          "proposedCorrection": "Add a timing entry and a limitation: this version applies to premiums applied for from 10 October 2026; earlier applications stay under the version in force on 9 October 2026. Cite art. 20 of the amending decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule, the conditions of arts. 5.49 and 5.51 § 4 and the definitions of art. 5.48 are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round5-20261224-b f2] The general eligibility condition for every art. 5.51 premium is not mentioned: under art. 5.49 the dwelling must have at least an EPC with label C, or an EPC-bouw with label A, after the works, shown by a valid certificate within one year, and grants are made only within the available budget. As written, any deep energy renovation, dismantling or rebuilding earns the amounts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 5.49, first and second paragraph, conditions (or an explicit reference to lk-6a42d6e9-2f06-4aa0-a2ec-3ab98b960d82) and move the art. 5.51 § 4 loan, cap and no-cumulation conditions from the limitations to the conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule, the conditions of arts. 5.49 and 5.51 § 4 and the definitions of art. 5.48 are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-b f3] The title gives EUR 900 to 1,500 'for projects of 20 or more dwellings'. Items 8° to 10° grant it per single-family dwelling or non-stacked room or basiskot dwelling, so apartments do not get it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e13"],
+          "proposedCorrection": "Write 'by EUR 900 to 1,500 per single-family dwelling in projects of 20 or more dwellings'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule, the conditions of arts. 5.49 and 5.51 § 4 and the definitions of art. 5.48 are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-opus-round5-20261224-b f4] The limitation looks for the definitions of ontmanteling, herbouw and ingrijpende energetische renovatie in art. 1.2 or the Energiebesluit. They are in art. 5.48, 5°, 7° and 11° of this decree. 'Dismantling' there means converting a building of more than 3,000 m³ while keeping its load-bearing structure and replacing the installations and at least 75% of the envelope, not demolition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to art. 5.48 (version from 15 October 2023) and state the three definitions briefly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule, the conditions of arts. 5.49 and 5.51 § 4 and the definitions of art. 5.48 are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-round5-20261224-b f5] The limitation dates the Besluit Vlaamse Codex Wonen van 2021 to 16 July 2021. The archived Codex metadata give 11 September 2020 (Belgian Official Gazette 8 December 2020, in force 1 January 2021).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'Flemish government decree of 16 July 2021' by 'Flemish government decree of 11 September 2020'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule, the conditions of arts. 5.49 and 5.51 § 4 and the definitions of art. 5.48 are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17", "e18", "e19", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d5a84e15f9e4cf7077ac81",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9eb6bc73-e24c-4948-9d94-9935a9c51d33",
+      "inputSha256": "344058064e4c029568152d1e49c7a6ff6e2b21139dfa5b2c18e229be4b4a9ea4",
+      "outputSha256": "69f89234b231655ba3a16b6af952ecc5f62276f9909af4934bfadce11d98375e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round5-20261224-b f1] The transitional rule is missing. Flemish Government decree of 4 September 2026, art. 20 (archived as flemish-housing-code-decree-amendment-2026-09-04, passage p-acb582ff4037c2ca3df403d2): for a premium the housing company applied for before the entry into force of its arts. 5 and 7 to 9 (10 October 2026), arts. 5.49, 5.51, 5.53 and 5.54 as in force the day before continue to apply. Art. 10 of that decree added the declarations 5° to 8° and replaced the paragraph on the first progress statement, so these duties do not govern files applied for before 10 October 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add that this document list applies to premiums applied for from 10 October 2026 and that earlier applications follow the version in force on 9 October 2026. Cite art. 20 of the amending decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule and the second overheating declaration are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus run-opus-round5-20261224-b f2] The overheating declaration is cited only from item 7° (rebuilding, dismantling, deep energy renovation). Item 8° requires a different declaration, on the VMSW template, for other renovations and works not requiring a permit: that measures were taken to keep the indicator within the limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a quote of item 8° and distinguish the two declarations in the first condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule and the second overheating declaration are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e8", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-round5-20261224-b f3] The limitation dates the Besluit Vlaamse Codex Wonen van 2021 to 16 July 2021. The archived Codex metadata give 11 September 2020 (Belgian Official Gazette 8 December 2020, in force 1 January 2021).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'Flemish government decree of 16 July 2021' by 'Flemish government decree of 11 September 2020'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule and the second overheating declaration are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d2ae7fe732847dfac63479e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b901365a-3103-4107-96ce-9992eaeef073",
+      "inputSha256": "1a56e3d6f30b5f98d8cf29ad4fccbcb605dcdcd982f91a054b2a2a2a276e901a",
+      "outputSha256": "ef7e403529ee552b04e2568e051f30b96bbc44e5c51423b149d62164f91e2f3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "[Opus run-opus-round5-20261224-b f1] 'Heat network from EUR 3,000 per unit' (title and quantities) is wrong for buildings with a collective boiler room. Item 21°, c) gives EUR 3,000 + 1,500 x (units - 1) for 2 to 10 units and d) EUR 16,500 + 900 x (units - 10) for 11 to 30 units, so a building of 10 units gets 16,500, or 1,650 per unit. The fourth limitation says b) to d) are covered by the range, but they fall below it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "State all rules: EUR 3,000 per unit for single-family units and for apartments with individual boilers; for a collective boiler room the formulas of c), d) and e).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The formulas for heat networks, the conditions of arts. 5.49 and 5.51 § 4 and the transitional rule are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round5-20261224-b f2] The general eligibility conditions are absent: art. 5.49 (available budget; at least EPC label C within one year after the works, except for items 23° and 27°) and art. 5.51 § 4 (no cumulation with § 1, reduction to the invoiced cost excluding VAT, remaining investment financed by a market-conform loan of at least twice the premiums).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add these conditions, or refer to lk-6a42d6e9-2f06-4aa0-a2ec-3ab98b960d82 for art. 5.49 and quote art. 5.51 § 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The formulas for heat networks, the conditions of arts. 5.49 and 5.51 § 4 and the transitional rule are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round5-20261224-b f3] The transitional rule is missing. Flemish Government decree of 4 September 2026, art. 20 (archived as flemish-housing-code-decree-amendment-2026-09-04, passage p-acb582ff4037c2ca3df403d2): for a premium the housing company applied for before the entry into force of its arts. 5 and 7 to 9 (10 October 2026), arts. 5.49, 5.51, 5.53 and 5.54 as in force the day before continue to apply. The amounts listed here were not changed by art. 7, but items 18° to 20° were repealed and § 4 was replaced.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that applications filed before 10 October 2026 follow the earlier version.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The formulas for heat networks, the conditions of arts. 5.49 and 5.51 § 4 and the transitional rule are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-b f4] The title grants EUR 1,620 for the heat-pump boiler only when it replaces electric or oil systems; the increase also applies when the dwelling lies in an area without a gas grid.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add 'or the dwelling has no gas grid'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The formulas for heat networks, the conditions of arts. 5.49 and 5.51 § 4 and the transitional rule are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-round5-20261224-b f5] The limitation dates the Besluit Vlaamse Codex Wonen van 2021 to 16 July 2021. The archived Codex metadata give 11 September 2020 (Belgian Official Gazette 8 December 2020, in force 1 January 2021).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'Flemish government decree of 16 July 2021' by 'Flemish government decree of 11 September 2020'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The formulas for heat networks, the conditions of arts. 5.49 and 5.51 § 4 and the transitional rule are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "e19", "e20", "e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6633d980500b69e86fff6b70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f86b5523aa86580114ad792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3",
+      "inputSha256": "88b215a77736d86bcc54c717e1bff1b435dd13c7a68e9e12d6c84da0fb57097e",
+      "outputSha256": "ea972f8fc0a894f7b4dc4d2f7d2cfd1749c42bd38cc110274b83cb62a3bf8b4f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round5-20261224-b f1] The transitional rule is missing. Flemish Government decree of 4 September 2026, art. 20 (archived as flemish-housing-code-decree-amendment-2026-09-04, passage p-acb582ff4037c2ca3df403d2): for a premium the housing company applied for before the entry into force of its arts. 5 and 7 to 9 (10 October 2026), arts. 5.49, 5.51, 5.53 and 5.54 as in force the day before continue to apply. Art. 9 of that decree shortened the § 3 deadline from 24 to 12 months and moved payment of the 80% advance from proof of the order to the first progress statement. Projects applied for before 10 October 2026 therefore keep the 24-month deadline, while the record gives 12 months without distinction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Add that the 12-month deadline and the advance rule apply to premiums applied for from 10 October 2026; for earlier applications the deadline is 24 months and the advance follows proof of the order. Cite arts. 9 and 20 of the amending decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule and the earlier deadline of 24 months are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-opus-round5-20261224-b f2] The limitation dates the Besluit Vlaamse Codex Wonen van 2021 to 16 July 2021. The archived Codex metadata give 11 September 2020 (Belgian Official Gazette 8 December 2020, in force 1 January 2021).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'Flemish government decree of 16 July 2021' by 'Flemish government decree of 11 September 2020'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The transitional rule and the earlier deadline of 24 months are added, and the date of the housing decree is corrected.",
+          "resolutionEvidence": ["e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50586b24aecd4a95a3122414",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89594eb7f6b7aa1a980a9fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1141bf3c0f7f27933d212429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8d2cb15caeacab7a30df5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3d18feaef619b73658aef0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7a052e0b-d4e8-496a-9ef6-0f27d2407033",
+      "inputSha256": "070b64bb43ea6f95d1410dd7f84031d74d4dd28c0d9a23f57c7e9724268ad6f0",
+      "outputSha256": "cb555206465b77748972a3ebc5ddd2afab603a7baff813b2f5e641902f470d7e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-b f1] The title, action and quantities give 50% to 'a landlord' without limit. In this chapter verhuurder means only the adult private person or company that lets the premium dwelling for at least nine years to a housing company for subletting (art. 5.186, first paragraph, 8°). An ordinary private landlord gets nothing under this rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Write 'a landlord letting the dwelling for at least nine years to a housing company (art. 5.186, 8°)' in the title, action and quantities, and cite passage p-0022a405b68319ea46e11655.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The landlord is limited to the definition of art. 5.186, the applicant is named as actor, and the rule on common parts is mentioned.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus run-opus-round5-20261224-b f2] The cited sentence is passive ('wordt berekend') and does not name the single window as the calculating body.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the applicant as the beneficiary, or cite the single-desk decree for the body that calculates.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The landlord is limited to the definition of art. 5.186, the applicant is named as actor, and the rule on common parts is mentioned.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round5-20261224-b f3] Art. 5.191 § 5 departs from this calculation for works on the common parts of an apartment building: a proportional share, reduced by the corresponding Energiebesluit premiums. The record does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception referring to lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The landlord is limited to the definition of art. 5.186, the applicant is named as actor, and the rule on common parts is mentioned.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
+      "inputSha256": "9a363bdabaa486aba6810195e9a9319bfe9c755f21444c57d044b405eb50f241",
+      "outputSha256": "b32019bedee6321c4857da6945934085a09a29fa7caa5aa7a56a623cb21440b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus run-opus-round5-20261224-b f1] The second-stage application is reserved to 'each (qualifying) occupant' in the title, actor, action, exceptions and timing. Art. 5.191 § 5 says 'de aanvrager', which under art. 5.186, first paragraph, 2° is the applicant for the occupant or the landlord who lets to a housing company. The record excludes that landlord from the common-parts allowance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Replace 'occupant' by 'applicant (for the occupant, or the landlord letting for at least nine years to a housing company)' throughout, citing art. 5.186, 2° and 8°.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. 'occupant' is replaced by 'applicant', which includes the landlord of art. 5.186, 8°, and the single investor is named.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "[Opus run-opus-round5-20261224-b f2] The deduction is limited to Energiebesluit premiums granted to the association. The text also names the investor who applied where no association exists.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write 'granted to the association or to the single investor'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. 'occupant' is replaced by 'applicant', which includes the landlord of art. 5.186, 8°, and the single investor is named.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35edb1bf69889c5331b2f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e39156c5bd160310b87cdaa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c8998190-acc5-4661-b8b3-2aec8c54432b",
+      "inputSha256": "4b21d628cf89d871db32f64f0d823cd394c111c3a91716c29ce7f5284be08565",
+      "outputSha256": "3d0c9e4c7d6a6a64766d0f8f3d7421ff469cee47c30304b1c948aae7e7a10f07",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-b f1] The title gives category 3 as '59,270 euro otherwise plus 4,320 euro per dependant'. For a single person with one dependant the limit is 59,270 euro without any addition; the 4,320 euro starts from the second dependant. The title therefore overstates that limit by 4,320 euro. It also gives no dependant addition for category 4 (36,340 euro), where the same rule applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Write for both categories: single person; single person with one dependant (59,270 / 36,340), plus 4,320 from the second dependant; other persons (59,270 / 36,340), plus 4,320 per dependant.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The income limits for a single person with a dependant are corrected, and the yearly adaptation is stated.",
+          "resolutionEvidence": ["e8"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "[Opus run-opus-round5-20261224-b f2] The amounts are tied to the health index of October 2024 and are adapted every 1 January (art. 5.187, fifth paragraph). They are base amounts, so applications in 2026 fall under adapted amounts that the record does not give; the limitation says only that they 'may differ'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Label the amounts as base amounts and state the yearly adaptation as a claim, citing passage p-ea8475f82e7225f793621610.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The income limits for a single person with a dependant are corrected, and the yearly adaptation is stated.",
+          "resolutionEvidence": ["e8"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-b f3] 'All categories in one application' reads as a duty. The text allows it ('kunnen').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write 'all categories may be requested in one application'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The income limits for a single person with a dependant are corrected, and the yearly adaptation is stated.",
+          "resolutionEvidence": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a123eb0f3464e53b694472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dead1df2975673193cba4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4d86e37b7d97d1567f5533e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a47cd623258fffe94d045b07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8475f82e7225f793621610",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+      "inputSha256": "06cc63b980d48569535bb900561faf050e7df9943732c70958d7a5921251faba",
+      "outputSha256": "4fad68dc3e2373b8391387fbcedb1a5f78f7327e500bda7f4d7aa6df1b0e3015",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-b f1] The record describes a text that was never in force. The ministerial decree of 20 May 2022 entered into force on 1 July 2022; on that same day arts. 3 to 5 and 7 of the ministerial decree of 29 June 2022 replaced art. 3, 2° and both annexes. The applicable text adds a hybrid air-to-water category (package label of at least 110%), and applies the annex 1 requirements to residential and collective residential buildings as well as premium dwellings. The decree of 15 April 2024 then replaced the annex 1 table with requirements by capacity (for example air-to-air 137% above 12 kW; above 70 kW geothermal 150% and air-to-water 123%). The label list given as the rule for applications before 1 July 2025 is therefore incomplete and partly wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Rewrite the record from flemish-energy-premiums-amendment-ministerial-decree-2022-06-29 (arts. 3 and 4, annex 1) and flemish-energy-premiums-amendment-ministerial-decree-2024-04-15 (arts. 4 and 7), or from the archived last version, with both periods. Check the start of the 2024 table: art. 8 puts only arts. 1, 2, 5 and 6 at 1 January 2025 and the header gives 3 May 2024, while the consolidation annotates 1 January 2025.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted after reading the archived text. The record described the original text of 20 May 2022, which was replaced on the day it took effect; it is rewritten from the amending decrees, and the open start date of the 2024 table is recorded as unknown.",
+          "resolutionEvidence": ["e11", "e12", "e13", "e14", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-opus-round5-20261224-b f2] The limitation says the two amending decrees are not archived. Both are in legal-sources/, as is the last consolidated version.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Remove the statement and replace the comparison with 2025 by one based on the amended text.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The record described the original text of 20 May 2022, which was replaced on the day it took effect; it is rewritten from the amending decrees, and the open start date of the 2024 table is recorded as unknown.",
+          "resolutionEvidence": ["e11", "e12", "e13", "e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d1089a366c1b0afc842a037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953f616ce88b177c22846374",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-308926deec9f2c2b40dc6607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fcb11d03e76e14679ede163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84b6c25ce6ec732945340123",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51d83118986700a1b6a16f0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0c198f84288a15582527614",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8573a605-2360-453e-92a8-30007df87feb",
+      "inputSha256": "d27781a0b00587b3c3d09cf021b672cddd621fc31116fc57d16629da6185e8c7",
+      "outputSha256": "5d9c3329778972876de17ce71c8ed0b85af3f3ff4311786f38574b6a2abca9a0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round5-20261224-c f1] The record presents the Euro 5 and later Euro 6 windows as operative and says that on 9 December 2026 an N-category diesel van with Euro 5 falls in the window ending 31 December 2027. Art. 4.1 § 1 opens a permission only to vehicles that are not already admitted. Since 15 December 2025 every M or N diesel of at least Euro 5 or V is admitted from 1 January 2020 without an end date (Flemish order of 26 February 2016, art. 2 § 1, 2°, b), as replaced from 15 December 2025 (sources flemish-lez-government-decree-2016 and flemish-lez-government-decree-2025-11-28)), so a Euro 5 van needs no permission. Of the current diesel windows only the special Euro 4 or IV vehicles still matter, which matches art. 4 of the Antwerp price regulation 2026-2027; an ordinary Euro 4 diesel has only the day pass since 1 January 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Add that the Euro 5 and Euro 6 windows have no current effect because those vehicles are admitted under the Flemish order since 15 December 2025, and quote that order. Delete the Euro 5 van example and replace it by the special Euro 4 vehicles (until 31 December 2027). Mention that an action for annulment of the order of 28 November 2025 is recorded as pending, so the windows could matter again.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The effect of the Flemish admission rules in force since 15 December 2025 is stated, and the example of a Euro 5 van is removed.",
+          "resolutionEvidence": ["e10"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/timing/4",
+          "explanation": "[Opus run-opus-round5-20261224-c f2] From 1 January 2031 the text names Euronorm 6d or VI. The title and the timing say only Euro 6d. This differs from the other windows, where one number stands for both series, so a reader would leave out heavy vehicles with Euro VI.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Write \"Euro 6d or VI\" in the title and in the timing entry for 2031.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The effect of the Flemish admission rules in force since 15 December 2025 is stated, and the example of a Euro 5 van is removed.",
+          "resolutionEvidence": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad9a08bd98f2cbf3bf19d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca4c649b13ea736c84b7dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b7616abd-bde4-4090-8b31-91a596875963",
+      "inputSha256": "d935cff1ecb9a70522f4de3a14488ee67428da9768b10667d581ecc2a321f893",
+      "outputSha256": "5dc21af483d4be840824e23251c7b169acfa1ddedf923e9305827f41443ccb17",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round5-20261224-c f1] The record gives the 2031 and 2035 windows as the future rule for petrol vehicles and leaves the Flemish rule \"not verified\". Since 15 December 2025 every M or N petrol vehicle of at least Euro 2 or II is admitted from 1 January 2020 without an end date (Flemish order of 26 February 2016, art. 2 § 1, 2°, b), as replaced from 15 December 2025 (sources flemish-lez-government-decree-2016 and flemish-lez-government-decree-2025-11-28)). Art. 4.1 § 1 opens a permission only to vehicles not already admitted, so on the current texts a Euro 5 or 6 petrol vehicle needs no permission in 2031 or 2035 and these windows have no effect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Say so in the title or limitations and quote the Flemish order. Replace the \"not verified\" limitation by: petrol from Euro 2 is admitted; petrol below Euro 2 has only the day pass (or § 3 for ceremonial vehicles). Mention the action for annulment recorded as pending.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The effect of the Flemish admission rules and the ceremonial vehicles of art. 4.1 § 3 are stated.",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round5-20261224-c f2] \"Only available in the listed windows\" leaves out art. 4.1 § 3, which since 27 April 2024 opens a permission to ceremonial vehicles of categories M and N whatever the engine.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: apart from ceremonial vehicles under art. 4.1 § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The effect of the Flemish admission rules and the ceremonial vehicles of art. 4.1 § 3 are stated.",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4f5487d786496df1bbb203f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c922ed41020a8c584fa75d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-67011b2d-b791-44e3-a830-19af9a184999",
+      "inputSha256": "5565cc271adb4014ec90543730a2a6ea36cfe53414e0c7dba20b2f2277aadb53",
+      "outputSha256": "c82fb4df3e9e8742acb4c8b22260504264236a156b4d6f99faa784d50cfb32bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-c f1] The title gives wrong dates. N1 class I does not have \"the same steps\" as M1 from 1 October 1994: its euro 1 runs to 31 December 1997 and euro 2 starts on 1 January 1998, against 1 January 1997 for M1. M2 and N1 classes II and III are not \"one year later\" throughout: euro 1 starts on 1 October 1994 and euro 2 on 1 January 1998, the same dates as N1 class I; only from euro 3 on are they one year later (2002, 2007, 2012, 1 September 2016, 1 September 2020, 1 January 2022). Euro 2 is the admission threshold for petrol from 1 January 2020, so the wrong year changes the result for vehicles first registered in 1997.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e11", "e12"],
+          "proposedCorrection": "Write: N1 class I euro 1 from 1 October 1994 and euro 2 from 1 January 1998, then the M1 dates from euro 3 on; M2 and N1 classes II and III euro 1 from 1 October 1994 and euro 2 from 1 January 1998, then one year later than M1 from euro 3 on. Quote the euro 2 and euro 3 rows of tables 2° and 3°.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The euro 1, 2 and 3 dates of N1 and M2 are corrected and the second difference in the French text is added.",
+          "resolutionEvidence": ["e26", "e27", "e28", "e29", "e30", "e31"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus run-opus-round5-20261224-c f2] The record gives the euro 6d-temp row as the only difference in the French text. The French tables for M1 and for N1 class I also start euro 6 on 1 January 2015 instead of 1 September 2015, which overlaps their euro 5 row.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e18"],
+          "proposedCorrection": "Add this second difference to the timing entry and the limitation, and quote the French row \"du 1er janvier 2015 au 31 août 2019 euro 6\".",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The euro 1, 2 and 3 dates of N1 and M2 are corrected and the second difference in the French text is added.",
+          "resolutionEvidence": ["e26", "e27", "e28", "e29", "e30", "e31"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecef4e10eb0f8029cdd110a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447299839f12a3c70496ef7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4f74cdff26d9c7fd103325e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8987b8c47e4de0e88d823278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82af69c9dfc664b803a7de29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24b375cdb741f61fcd9cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}

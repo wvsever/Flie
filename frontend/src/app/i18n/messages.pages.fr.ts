@@ -316,11 +316,11 @@ export const pagesFr: PageMessages = {
   'catchUp.owedSundayFull':
     'Si le travail du dimanche était permis, une journée entière de repos compensatoire au plus tard le {date} (loi sur le travail, art. 16).',
   'catchUp.owedSundayHalf':
-    'Si le travail du dimanche était permis, au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur le travail, art. 16).',
+    'Si le travail du dimanche était permis, au moins une demi-journée de repos compensatoire au plus tard le {date}, avant ou après 13 heures, avec au plus cinq heures de travail ce jour-là (loi sur le travail, art. 16).',
   'catchUp.owedHolidayFull':
     'Si le travail du jour férié était permis, une journée entière de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
   'catchUp.owedHolidayHalf':
-    'Si le travail du jour férié était permis, au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
+    'Si le travail du jour férié était permis, au moins une demi-journée de repos compensatoire au plus tard le {date}, avant ou après 13 heures, avec au plus cinq heures de travail ce jour-là (loi sur les jours fériés, art. 11).',
   'catchUp.next':
     'Planifiez une absence sur la page Planning et cochez Jour de repos compensatoire, ou approuvez la demande de repos compensatoire du travailleur.',
   'catchUp.open': 'Ouvert',
@@ -400,7 +400,7 @@ export const pagesFr: PageMessages = {
   'workingTime.next.sundayFull':
     'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, une journée entière de repos compensatoire est due au plus tard le {date} (art. 16).',
   'workingTime.next.sundayHalf':
-    'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, au moins une demi-journée de repos compensatoire est due au plus tard le {date} (art. 16).',
+    'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, au moins une demi-journée de repos compensatoire est due au plus tard le {date}, avant ou après 13 heures, avec au plus cinq heures de travail ce jour-là (art. 16).',
   'workingTime.next.holiday':
     'Le travail un jour férié n’est permis que là où le travail du dimanche l’est (loi sur les jours fériés, art. 4 et 10) ; si c’était le cas, un repos compensatoire est dû dans les six semaines, au plus tard le {date} (art. 11). L’employeur avertit le fonctionnaire désigné par le Roi au plus tard huit jours après le jour férié, et avant que le repos soit accordé (art. 13 § 3).',
   'workingTime.next.holidayReplaced':
@@ -1026,6 +1026,12 @@ export const pagesFr: PageMessages = {
   'taxCodes.added': 'Code TVA {name} ajouté.',
   'taxCodes.archivedDone': 'Code TVA {name} archivé.',
   'taxCodes.restored': 'Code TVA {name} rétabli.',
+  'taxCodes.editNote': 'Modifier la mention',
+  'taxCodes.editNoteOne': 'Modifier la mention de {name}',
+  'taxCodes.noteOf': 'Mention sur les factures avec {name}',
+  'taxCodes.noteHint':
+    '2.000 caractères au maximum. Les lignes de facture ajoutées à partir de maintenant portent la nouvelle mention ; celles qui ont déjà l’ancienne la gardent.',
+  'taxCodes.noteSaved': 'Mention de {name} enregistrée.',
   'quotes.versionState': 'Version {number} : {state}',
   'quotes.state.draft': 'brouillon',
   'quotes.state.in-review': 'envoyée pour examen',
@@ -1086,6 +1092,7 @@ export const pagesFr: PageMessages = {
   'quotes.costsPrivate':
     'Les coûts et marges ne sont visibles que par les administrateurs, jamais sur l’exemplaire du client.',
   'quotes.copyTitle': 'Devis',
+  'quotes.holdsHint': 'Figure sur cet exemplaire. Un jour vide n’est pas imprimé.',
   'quotes.print': 'Imprimer l’exemplaire du client',
   'quotes.saved': 'Brouillon enregistré.',
   'quotes.moved.in-review': 'Envoyée pour examen.',
@@ -1120,6 +1127,14 @@ export const pagesFr: PageMessages = {
   'quotes.plan.tooLong':
     'Ensemble, les textes dépassent 4 000 caractères. Raccourcissez d’abord le vôtre.',
   'quotes.plan.prevention': 'Mesure de prévention du plan de sécurité',
+  'quotes.premium.title': 'Données pour une prime à la rénovation',
+  'quotes.premium.open': 'Encore ouvert pour la fiche de prime : {fields}.',
+  'quotes.premium.low':
+    '{field} est inférieure à {limit}, la valeur minimale acceptée par la région selon les règles actuelles dans Flie.',
+  'quotes.premium.high':
+    '{field} est supérieure à {limit}, la valeur maximale acceptée par la région selon les règles actuelles dans Flie.',
+  'quotes.premium.hint':
+    'Facultatif. La fiche de prime de la facture les reprend. Elles ne figurent pas sur l’exemplaire du client.',
   'quotes.plan.tag': 'prévention',
   'quotes.plan.total': 'Mesures de prévention : {amount} hors TVA, comprises dans le total',
   'quotes.plan.noLines':
@@ -1141,6 +1156,18 @@ export const pagesFr: PageMessages = {
   'quotes.plan.coordinatorFailed':
     'L’entreprise du coordinateur n’a pas pu être lue. Rechargez la page avant d’imprimer.',
   'quotes.plan.print': 'Imprimer les deux pièces',
+  'extras.measure': 'Commande davantage de la mesure de prévention « {description} » dans',
+  'measures.title': 'Mesures de prévention commandées plus tard',
+  'measures.intro':
+    'Si le client commande davantage d’une mesure marquée, commencez ici le travail supplémentaire. Il devient un devis distinct au prix de la ligne, que le client peut approuver. La version acceptée ne change pas.',
+  'measures.quoted': 'Dans cette version : {amount} hors TVA',
+  'measures.quantity': 'Commandé plus tard ({unit})',
+  'measures.start': 'Commencer un travail supplémentaire',
+  'measures.startNamed': 'Commencer un travail supplémentaire : {description}',
+  'measures.newTitle': 'Supplément : {description}',
+  'measures.noQuantity': 'Indiquez la quantité commandée.',
+  'measures.noTaxCode':
+    'Le code TVA de cette ligne est désactivé et aucun autre n’a son taux. Ajoutez-en un d’abord.',
   'contract.title': 'Client particulier : contrôle du contrat',
   'contract.intro':
     'Pour un contrat avec un client particulier. Conseils tirés des textes de loi cités ci-dessous, non vérifiés par un juriste. Rien ici ne bloque le devis ni une facture.',
@@ -1166,7 +1193,7 @@ export const pagesFr: PageMessages = {
     'Construire ou fournir une habitation que le client commence à payer avant l’achèvement. Transformation ou agrandissement seulement si le contrat transfère aussi la propriété et si les travaux coûtent au moins 80 % du prix de vente et plus de 18 600 € (arrêté royal du 21 octobre 1971, art. 1er, § 5).',
   'contract.fact.offPremises': 'Signé en dehors de votre établissement',
   'contract.hint.offPremises':
-    'Par exemple au domicile du client, ou convenu là et signé juste après.',
+    'Par exemple au domicile du client, ou convenu là et signé juste après. Accepté par e-mail, téléphone ou en ligne ? Choisissez alors « Demander au conseiller » : le client peut aussi avoir 14 jours (Code de droit économique, art. VI.47).',
   'contract.fact.newOrConverted': 'Construction neuve ou transformation importante',
   'contract.hint.newOrConverted':
     'Le Code ne dit pas quand une transformation est importante. En cas de doute, demandez à votre conseiller.',
@@ -1269,7 +1296,7 @@ export const pagesFr: PageMessages = {
   'contract.note.premises-ask':
     'On ne sait pas où le contrat est signé, ni donc si le client peut se rétracter. En cas de doute, demandez à votre conseiller.',
   'contract.note.premises-no':
-    'Signé dans votre établissement : le droit de rétractation des contrats signés ailleurs ne joue pas.',
+    'Signé dans votre établissement : le droit de rétractation des contrats signés ailleurs ne joue pas. Accepté par e-mail, téléphone ou en ligne ? Le client peut alors quand même avoir 14 jours (art. VI.47) : demandez à votre conseiller.',
   'contract.note.withdrawal-ask':
     'On ne sait pas s’il s’agit d’une construction neuve ou d’une transformation importante, ni donc si le client peut se rétracter. Demandez à votre conseiller avant la signature.',
   'contract.note.withdrawal-none':
@@ -1358,7 +1385,7 @@ export const pagesFr: PageMessages = {
   'copy.error.unavailable': 'Le service de messagerie est injoignable ; réessayez plus tard.',
   'catena.title': 'Comparer avec Catena (ONSS)',
   'catena.hint':
-    'Lit les déclarations de votre entreprise auprès de l’ONSS et les compare avec la chaîne ci-dessus. Rien n’est conservé, et rien n’est déclaré ni modifié auprès de l’ONSS.',
+    'Récupère les déclarations de votre entreprise auprès de l’ONSS et les compare avec la chaîne ci-dessus. Cela ne conserve rien et ne modifie rien auprès de l’ONSS.',
   'catena.mock': 'Données de test : rien ne vient de l’ONSS',
   'catena.simulation': 'Simulation de l’ONSS',
   'catena.fetch': 'Récupérer de Catena',
@@ -1397,6 +1424,64 @@ export const pagesFr: PageMessages = {
     '{flie} hors TVA dans Flie, {catena} dans Catena, qui ne dit pas si la TVA est comprise.',
   'catena.differs.hiredBy':
     'Engagée par {flie} dans Flie, par le numéro d’entreprise {catena} dans Catena.',
+  'catenaDeclare.sent': 'Envoyé à Catena',
+  'catenaDeclare.title': 'Déclarer comme sous-traitant dans Catena',
+  'catenaDeclare.start': 'Déclarer dans Catena',
+  'catenaDeclare.startFor': 'Déclarer {name} dans Catena',
+  'catenaDeclare.hirerFirst':
+    'l’entreprise qui l’a engagée n’est pas dans cette déclaration ; déclarez-la d’abord.',
+  'catenaDeclare.notContractor':
+    'Seul l’entrepreneur qui a déclaré ces travaux peut ajouter des sous-traitants. Signalez-lui les vôtres avant qu’ils commencent.',
+  'catenaDeclare.under': 'Engagée par {hirer} sous',
+  'catenaDeclare.startsOn': 'Premier jour de son travail',
+  'catenaDeclare.endsOn': 'Dernier jour de son travail (obligatoire si les travaux ont une fin)',
+  'catenaDeclare.activities': 'Ce qu’elle fait (au moins une activité, de la liste de l’ONSS)',
+  'catenaDeclare.risks': 'Risques de son travail (de la liste de l’ONSS)',
+  'catenaDeclare.check': 'Vérifier avant l’envoi',
+  'catenaDeclare.period': 'du {from} au {to}',
+  'catenaDeclare.confirm':
+    'Signaler à l’ONSS que {hirer} a engagé {name} ({number}) pour les travaux déclarés sous {reference} ?',
+  'catenaDeclare.noUndo':
+    'Flie l’envoie une seule fois et ne peut pas le reprendre. Vous le modifiez ou le supprimez dans le service de l’ONSS.',
+  'catenaDeclare.yes': 'Oui, déclarer',
+  'catenaDeclare.change': 'Modifier',
+  'catenaDeclare.state.declared': 'déclarée, contrat {reference}.',
+  'catenaDeclare.state.unconfirmed':
+    'pas de réponse claire de l’ONSS : elle est peut-être déclarée, peut-être pas. Recherchez-la avant toute autre chose.',
+  'catenaDeclare.state.refused': 'l’ONSS l’a refusée ({code}). Rien n’a été déclaré.',
+  'catenaDeclare.state.noToken': 'l’ONSS n’a pas donné accès : rien n’a été envoyé.',
+  'catenaDeclare.state.absent': 'vous l’avez recherchée et Catena ne l’avait pas.',
+  'catenaDeclare.lookUp': 'Rechercher',
+  'catenaDeclare.lookUpFor': 'Rechercher {name} dans Catena',
+  'catenaDeclare.foundLine': 'Catena a cette entreprise, {period}.',
+  'catenaDeclare.thisOne': 'C’est celle-ci',
+  'catenaDeclare.notFound':
+    'Catena ne la montre pas maintenant. Une demande peut arriver en retard : ne confirmez qu’après dix minutes.',
+  'catenaDeclare.absent': 'Elle n’y est pas',
+  'catenaDeclare.error.notInCatena': 'Catena ne montre plus cela. Récupérez-le à nouveau.',
+  'catenaDeclare.error.hirer':
+    'Dans Catena, une autre entreprise est à la place de celle qui l’a engagée. Récupérez la déclaration et corrigez d’abord la chaîne.',
+  'catenaDeclare.error.alreadyThere':
+    'Catena a déjà cette entreprise ici. Récupérez la déclaration à nouveau.',
+  'catenaDeclare.error.alreadySent':
+    'Cette entreprise a déjà été envoyée. Recherchez d’abord cet envoi.',
+  'catenaDeclare.error.otherReference':
+    'Selon la chaîne, cette entreprise est déclarée sous une autre référence. Corrigez cela d’abord.',
+  'catenaDeclare.error.delivery':
+    'Flie ne déclare pas les livraisons de béton. Utilisez le service de l’ONSS.',
+  'catenaDeclare.error.tooSoon':
+    'L’envoi date de moins de dix minutes. Regardez à nouveau plus tard.',
+  'catenaDeclare.error.outside':
+    'Ces jours sont hors de la période que Catena a pour l’entreprise qui l’a engagée.',
+  'catenaDeclare.error.start': 'Indiquez le premier jour.',
+  'catenaDeclare.error.end': 'Ces travaux ont une fin : l’ONSS demande le dernier jour.',
+  'catenaDeclare.error.order': 'Le dernier jour précède le premier.',
+  'catenaDeclare.error.activity': 'Choisissez au moins une activité.',
+  'catenaDeclare.error.refused': 'L’ONSS a refusé la demande ({code}). Rien n’a été envoyé.',
+  'catenaDeclare.error.unavailable':
+    'Catena n’a pas pu être lue : rien n’a été envoyé. Vous pouvez réessayer.',
+  'catenaDeclare.error.unread':
+    'Les envois précédents à Catena n’ont pas pu être lus. Rechargez la page.',
   'handover.back': 'Projets & chantiers',
   'handover.title': 'Dossier de réception',
   'handover.loading': 'Lecture des listes du projet…',
@@ -1414,10 +1499,25 @@ export const pagesFr: PageMessages = {
   'handover.gone': 'Ne figure plus dans le dossier. Avant : {before}',
   'handover.changed': 'Avant : {before}. Maintenant : {now}',
   'handover.none': 'Rien d’enregistré.',
+  'handover.bundle': 'Tout en un seul téléchargement',
+  'handover.bundleHint':
+    'Un fichier ZIP avec le dossier, une liste de ses fichiers et ce que vous cochez ici. Des personnes peuvent apparaître sur les photos et une signature contient un nom : vérifiez-les avant de transmettre le fichier.',
+  'handover.bundleWith': 'À mettre dans le fichier',
+  'customerHandover.bundleHint':
+    'Ou tout dans un seul fichier ZIP, avec les documents que vous pouvez ouvrir : {count}.',
+  'bundle.download': 'Télécharger en un seul fichier (ZIP)',
+  'bundle.working': 'Lecture du fichier {done} sur {total}…',
+  'bundle.done': '{name} est enregistré. Fichiers inclus, outre les listes : {count}.',
+  'bundle.missing': '{count} fichiers ne sont plus dans Flie. files.csv les nomme aussi :',
+  'bundle.tooLarge':
+    'Les fichiers dépassent ensemble {max} Mo, plus que ce que cet appareil met dans un fichier.',
+  'bundle.offline': 'Rien n’a été enregistré : pas de connexion. Réessayez une fois en ligne.',
+  'bundle.failed': 'Rien n’a été enregistré, car un fichier n’a pas pu être lu. Réessayez.',
   'handover.notHeld':
-    'Absents de Flie : les plans et dessins as-built, les documents des produits et le dossier d’intervention ultérieure du coordinateur. Ajoutez-les vous-même.',
+    'Absents de Flie : les plans que personne n’a ajoutés ci-dessus et tout ce qui n’a pas de fichier ici. Ajoutez-les vous-même.',
   'handover.open': 'Ouvrir le dossier de réception',
   'handover.photos': 'Photos : {count}',
+  'handover.proofs': 'Livraisons, matériaux et photos liés : {count}',
   'handover.file.not-a-dossier': 'Ce n’est pas un fichier de réception de Flie.',
   'handover.file.other-project': 'Ce fichier concerne un autre projet.',
   'handover.section.certificates': 'Certificats et garanties',
@@ -1425,6 +1525,8 @@ export const pagesFr: PageMessages = {
   'handover.section.signatures': 'Signature du client sur les travaux acceptés',
   'handover.section.photos': 'Photos des travaux',
   'handover.section.materials': 'Matériaux utilisés',
+  'handover.section.energy': 'Preuves pour la déclaration de performance énergétique',
+  'handover.section.documents': 'Documents des produits, as-built et d’entretien',
   'handover.section.snags': 'Réserves',
   'handover.state.present': 'Présent',
   'handover.state.not-applicable': 'Sans objet',
@@ -1506,6 +1608,15 @@ export const pagesFr: PageMessages = {
   'certificates.kind.demolition': 'Attestation de démolition',
   'certificates.kind.warranty': 'Garantie',
   'certificates.kind.other': 'Autre document',
+  'worksCopy.title': 'Copie de la déclaration de travaux',
+  'worksCopy.own':
+    'Votre entreprise a déclaré les travaux. Gardez une copie sur le chantier, à un endroit facilement accessible au personnel et aux autres personnes intéressées, du premier au dernier jour.',
+  'worksCopy.other':
+    '{name} a déclaré les travaux. Si la déclaration mentionne votre entreprise comme première entreprise de construction (commission paritaire 124) à travailler ici, vous recevez une copie et la gardez sur le chantier, à un endroit facilement accessible au personnel et aux autres personnes intéressées.',
+  'worksCopy.reference': 'Référence : {reference}.',
+  'worksCopy.day': 'Déclaré le {day}.',
+  'worksCopy.source':
+    'Convention du 4 décembre 2014 de la commission paritaire 124, art. 4, obligatoire par arrêté royal du 2 juillet 2015. Pour les entreprises de cette commission. Une IA a lu ce texte ; aucun juriste ne l’a vérifié. Flie n’enregistre pas si la copie s’y trouve.',
   'claimStatement.open': 'État détaillé',
   'claimStatement.openOne': 'État détaillé : {name}',
   'claimStatement.back': 'Projets et chantiers',
@@ -1522,11 +1633,29 @@ export const pagesFr: PageMessages = {
   'claimStatement.quantity': 'Quantité dans cette déclaration ({unit})',
   'claimStatement.toDate': 'À ce jour : {quantity} · cette déclaration : {amount}',
   'claimStatement.above': 'Au-delà de la quantité présumée : {quantity}',
+  'claimStatement.recorded': 'Enregistré sur les bons de travail',
+  'claimStatement.recordedNone': 'Choisissez un matériau',
+  'claimStatement.recordedLeft':
+    'Enregistré à ce jour : {total}. Pas dans les déclarations précédentes : {left}.',
+  'claimStatement.recordedUse': 'Reprendre {quantity}',
+  'claimStatement.recordedHint':
+    'Vos équipes ont enregistré des matériaux sur les bons de travail de ce projet. Ce qu’elles ont utilisé n’est pas toujours ce qui a été exécuté : vérifiez une quantité avant de la reprendre.',
+  'claimStatement.recordedCut':
+    'Seuls les 500 enregistrements les plus récents comptent ici. Ajoutez vous-même les plus anciens.',
   'claimStatement.others': 'Autres lignes',
   'claimStatement.kind': 'Type de ligne',
   'claimStatement.kind.item': 'Poste du métré',
   'claimStatement.kind.order': 'Travaux supplémentaires sur ordre écrit',
   'claimStatement.kind.proposed': 'Travaux à un prix proposé, pas encore accepté',
+  'claimStatement.kind.revision': 'Révision des prix',
+  'claimStatement.revisionHint':
+    'Uniquement si votre marché contient une clause de révision. Indiquez le coefficient p que donne sa formule ; Flie n’a pas d’indices et ne vérifie pas si une révision est due.',
+  'claimStatement.revisionFactor': 'Coefficient de révision (par exemple 1,0345)',
+  'claimStatement.revisionBase':
+    'Montant concerné (€), si ce n’est pas le total des lignes ci-dessus',
+  'claimStatement.revisionCalculator':
+    'Ouvrir le calculateur de révision des prix dans un nouvel onglet',
+  'claimStatement.revisionLine': 'Révision des prix de {base} au coefficient {factor}',
   'claimStatement.description': 'Description',
   'claimStatement.unit': 'Unité',
   'claimStatement.price': 'Prix unitaire hors TVA (€)',
@@ -1552,6 +1681,7 @@ export const pagesFr: PageMessages = {
   'claimStatement.document': 'Déclaration de créance avec état détaillé',
   'claimStatement.saveFirst': 'Enregistrez vos modifications pour imprimer l’état.',
   'claimStatement.print': 'Imprimer',
+  'claimStatement.download': 'Télécharger en CSV',
   'claimStatement.to': 'À : {authority}',
   'claimStatement.reference': 'Référence du marché : {reference}',
   'claimStatement.column.listed': 'Prévu',
@@ -1564,6 +1694,19 @@ export const pagesFr: PageMessages = {
   'claimStatement.signature': 'Nom et signature de l’entrepreneur :',
   'claimStatement.source':
     'Arrêté royal du 14 janvier 2013, art. 95, § 1er ; aucun spécialiste n’a vérifié ceci. L’autorité vérifie l’état et peut le corriger. Vos documents du marché peuvent demander une autre forme.',
+  'claimAccepted.title': 'Ce que l’autorité a accepté',
+  'claimAccepted.hint':
+    'L’autorité peut corriger votre état. Son procès-verbal mentionne les travaux qu’elle accepte et le montant qu’elle estime dû ; elle vous demande une facture de ce montant (arrêté royal du 14 janvier 2013, art. 95, § 2). Indiquez seulement les lignes corrigées, hors TVA. Votre déclaration et son document restent inchangés.',
+  'claimAccepted.line': '{name} : demandé {amount}, accepté (€)',
+  'claimAccepted.bad': 'Indiquez un montant, par exemple 1250,00.',
+  'claimAccepted.less': '{amount} de moins que demandé',
+  'claimAccepted.more': '{amount} de plus que demandé',
+  'claimAccepted.same': 'autant que demandé',
+  'claimAccepted.none': 'Aucune correction notée.',
+  'claimAccepted.total':
+    'Avec les autres lignes telles que demandées, {amount} est accepté : {difference}. Comparez avec le montant du procès-verbal.',
+  'claimAccepted.save': 'Enregistrer les corrections',
+  'claimAccepted.saved': 'Corrections enregistrées ; la déclaration elle-même reste à {amount}.',
   'tender.title': 'Marché public : la soumission',
   'tender.intro':
     'Pour un devis que vous remettez à une autorité publique. Recopiez les jours de l’invitation et des lettres, et Flie calcule le dernier jour pour chaque étape. Flie ne dépose aucune offre, n’envoie rien et ne dit d’aucun prix qu’il est normal.',
@@ -1582,11 +1725,13 @@ export const pagesFr: PageMessages = {
   'tender.field.authority': 'Autorité',
   'tender.field.reference': 'Sa référence (facultatif)',
   'tender.field.procedure': 'Procédure',
+  'tender.field.specialSectors':
+    'Secteurs spéciaux (eau, énergie, transports, poste) ? Voir l’avis',
   'tender.field.closesOn': 'Dernier jour pour remettre l’offre',
   'tender.field.estimateCents': 'Valeur estimée hors TVA (€)',
   'tender.field.bindingDays': 'Jours pendant lesquels votre prix vous engage',
   'tender.field.priceCheck':
-    'Les documents appliquent-ils l’article 36 sur les questions de prix ?',
+    'Les documents appliquent-ils l’article 36 (secteurs spéciaux : 44) sur les questions de prix ?',
   'tender.field.priceQuestionOn': 'Date de la lettre qui interroge un prix',
   'tender.field.priceAnswerDays': 'Jours que cette lettre vous donne',
   'tender.field.priceAnsweredOn': 'Répondu le',
@@ -1596,7 +1741,8 @@ export const pagesFr: PageMessages = {
   'tender.field.reasonsSentOn': 'Date de la lettre avec les motifs',
   'tender.procedure.open': 'Procédure ouverte',
   'tender.procedure.restricted': 'Procédure restreinte',
-  'tender.procedure.competitive-negotiated': 'Procédure concurrentielle avec négociation',
+  'tender.procedure.competitive-negotiated':
+    'Procédure concurrentielle avec négociation (secteurs spéciaux : négociée avec appel préalable)',
   'tender.procedure.simplified-negotiated': 'Procédure négociée directe avec publication préalable',
   'tender.procedure.negotiated-without-notice': 'Procédure négociée sans publication préalable',
   'tender.procedure.unknown': 'Inconnue',
@@ -1609,29 +1755,31 @@ export const pagesFr: PageMessages = {
   'tender.date.reasons': 'Demandez les motifs au plus tard le',
   'tender.date.suspension': 'Demandez la suspension au juge au plus tard le',
   'tender.source.errors':
-    'Arrêté royal du 18 avril 2017, art. 81. Signalez une erreur dès que vous la trouvez.',
+    'Arrêté royal du 18 avril 2017, art. 81 ; secteurs spéciaux : du 18 juin 2017, art. 79. Signalez une erreur dès que vous la trouvez.',
   'tender.source.bound':
-    'Arrêté royal du 18 avril 2017, art. 58. Le délai peut s’arrêter un temps pendant l’attente avant la conclusion du marché.',
+    'Arrêté royal du 18 avril 2017, art. 58 ; secteurs spéciaux : du 18 juin 2017, art. 64. Le délai peut s’arrêter un temps pendant l’attente avant la conclusion du marché.',
   'tender.source.price':
-    'Arrêté royal du 18 avril 2017, art. 36, § 2, compté à partir de la date de la lettre. Vous devez pouvoir prouver l’envoi de votre réponse.',
+    'Arrêté royal du 18 avril 2017, art. 36, § 2 ; secteurs spéciaux : du 18 juin 2017, art. 44, § 2. Compté à partir de la date de la lettre. Vous devez pouvoir prouver l’envoi de votre réponse.',
   'tender.source.reasons':
     'Loi du 17 juin 2013, art. 29/1, § 1er, compté à partir du jour où l’autorité a envoyé sa lettre.',
   'tender.source.suspension':
-    'Loi du 17 juin 2013, art. 23, compté à partir de la dernière lettre envoyée, une fois les motifs donnés.',
+    'Loi du 17 juin 2013, art. 23, compté à partir de la dernière lettre envoyée, une fois les motifs donnés. N’attendez pas ce jour : sans délai d’attente, l’autorité peut conclure le marché tout de suite, et le juge ne peut alors en règle générale plus le suspendre (art. 30). Pour des travaux jusqu’à 2.702.000 € inclus, aucun délai d’attente n’est obligatoire en 2026 et 2027.',
   'tender.other.workingDay':
     'Ce jour n’est pas ouvrable ; le dernier jour ouvrable avant lui est le {date}.',
   'tender.other.short': 'Dans certains cas (art. 18) le délai est de dix jours : {date}.',
   'tender.missing.procedure-unknown': 'inconnu ; choisissez la procédure.',
+  'tender.missing.sector-unknown':
+    'inconnu ; indiquez si ce marché relève des secteurs spéciaux, où le montant légal est différent.',
   'tender.missing.negotiated': 'pas de date légale pour cette procédure ; lisez les documents.',
   'tender.missing.documents':
-    'pas de date légale pour cette procédure et cette valeur, sauf si les documents appliquent l’article 36. Répondez dans les jours de la lettre.',
+    'pas de date légale pour cette procédure et cette valeur, sauf si les documents appliquent l’article 36 (secteurs spéciaux : 44). Répondez dans les jours de la lettre.',
   'tender.missing.estimate-unknown': 'inconnu ; indiquez la valeur estimée.',
   'tender.missing.award-unknown': 'inconnu ; indiquez le montant attribué.',
   'tender.missing.amounts-unknown':
     'inconnu ; les montants légaux de cette année ne sont pas dans Flie.',
   'tender.missing.low-value': 'pas de date légale, car l’estimation est inférieure à 30.000 €.',
   'tender.missing.comes-with-letter':
-    'rien à demander. Au-dessus de 140.000 €, l’autorité envoie elle-même ses motifs.',
+    'rien à demander. Au-dessus de 140.000 €, ou de 432.000 € dans les secteurs spéciaux, l’autorité envoie elle-même ses motifs.',
   'tender.missing.no-reasons': 'le délai commence quand l’autorité a donné ses motifs.',
   'tender.contest':
     'Voulez-vous contester la décision ? Appelez un avocat maintenant. Les délais sont courts et Flie ne connaît pas votre dossier.',
@@ -1639,15 +1787,21 @@ export const pagesFr: PageMessages = {
   'tender.before.recognition':
     'Agréation : {own}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
   'tender.before.recognitionClass':
-    'Agréation : {own}. Une estimation de cette taille demande la classe {class}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
+    'Agréation : {own}. C’est le montant de votre offre qui détermine la classe, pas l’estimation ; une offre égale à l’estimation demande la classe {class}. Vous devez avoir l’agréation à la conclusion du marché. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
   'tender.before.noRecognition': 'aucune enregistrée pour ce jour',
   'tender.before.debts':
     'Sous-traitants que vous citez : regardez leur dernier contrôle des dettes.',
   'tender.before.debtsLink': 'Ouvrir les contrôles des dettes',
+  'tender.before.ownDebts':
+    'Votre propre entreprise : vérifiez qu’aucune dette de plus de 3 000 € n’est ouverte pour la sécurité sociale, ni pour les impôts, sauf délai de paiement strictement respecté. L’autorité le consulte elle-même ; après son avis, vous avez une seule fois cinq jours ouvrables pour régulariser (loi du 17 juin 2016, art. 68 ; arrêté royal du 18 avril 2017, art. 62 et 63).',
+  'tender.before.special':
+    'Secteurs spéciaux : un pouvoir public doit vous écarter pour de telles dettes ; un autre acheteur le peut, si ses documents le prévoient. Une entreprise privée avec des droits spéciaux ou exclusifs ne relève pas de l’article sur l’agréation (arrêté royal du 18 juin 2017, art. 71, § 5).',
   'tender.before.safety':
     'Plan de sécurité et de santé : regardez si les documents demandent des pièces avec votre prix.',
   'tender.counting':
     'Le jour de la lettre ne compte pas. Un dernier jour qui tombe un samedi, un dimanche ou un jour férié passe au jour ouvrable suivant ; un jour compté à rebours ne bouge pas. Aucun spécialiste n’a vérifié ces dates.',
+  'tender.special.buyer':
+    'Secteurs spéciaux : ces dates valent si l’acheteur est un pouvoir public, ou une entreprise publique qui achète pour son service public. Pour une entreprise privée avec des droits spéciaux ou exclusifs, les autres marchés d’une entreprise publique et la production d’électricité, la loi ne les impose qu’à partir de 5.404.000 €. En dessous, suivez les documents.',
   'tender.letters': 'Lettres à imprimer',
   'tender.letter.errors': 'Erreurs dans les documents du marché',
   'tender.letter.price': 'Justification des prix',
@@ -1660,8 +1814,12 @@ export const pagesFr: PageMessages = {
   'tender.letter.sign': 'Nom et signature :',
   'tender.opening.errors':
     'Dans les documents du marché dont les offres sont attendues pour le {date}, nous avons trouvé les erreurs ou omissions ci-dessous. Elles rendent impossible le calcul d’un prix ou la comparaison des offres (arrêté royal du 18 avril 2017, art. 81).',
+  'tender.opening.errors.special':
+    'Dans les documents du marché dont les offres sont attendues pour le {date}, nous avons trouvé les erreurs ou omissions ci-dessous. Elles rendent impossible le calcul d’un prix ou la comparaison des offres (arrêté royal du 18 juin 2017, art. 79).',
   'tender.opening.price':
     'Par votre lettre du {date}, vous nous avez interrogés sur nos prix. Voici notre justification (arrêté royal du 18 avril 2017, art. 36, § 2).',
+  'tender.opening.price.special':
+    'Par votre lettre du {date}, vous nous avez interrogés sur nos prix. Voici notre justification (arrêté royal du 18 juin 2017, art. 44, § 2).',
   'tender.opening.reasons':
     'Par votre lettre du {date}, vous nous avez dit que notre offre n’était pas choisie. Nous vous demandons la décision motivée ou, si notre offre a été écartée, les motifs de cette décision (loi du 17 juin 2013, art. 29/1, § 1er). La loi vous donne quinze jours à partir de la réception de cette demande.',
   'tender.price.choose': 'Postes sur lesquels l’autorité pose des questions',
@@ -1715,7 +1873,7 @@ export const pagesFr: PageMessages = {
   'siteCondition.why':
     'Des photos prises avant les travaux montrent plus tard ce qui était déjà fissuré ou usé. À côté de voisins particuliers, aucun texte lu ne les demande : c’est votre propre preuve. Flie ne dit jamais qui a causé un dégât.',
   'siteCondition.road.flanders':
-    'Travaux d’infrastructure à Gand : le client ou l’entreprise d’utilité publique peut faire dresser un état des lieux avant le début, avec des photos datées. Invitez la ville au moins une semaine à l’avance. Sans constat accepté par tous, le lieu est présumé avoir été en bon état (règlement communal de 2021, art. 27). Les autres villes n’ont pas été lues.',
+    'Travaux d’infrastructure à Gand : le client ou l’entreprise d’utilité publique peut faire dresser un état des lieux avant le début, avec des photos datées. Si vous invitez la ville, faites-le au moins une semaine à l’avance. Sans constat accepté par tous, le lieu est présumé avoir été en bon état ; pour les travaux de catégorie 3, dans le même état que les alentours (règlement communal de 2021, art. 27). Les autres villes n’ont pas été lues.',
   'siteCondition.road.brussels':
     'Travaux sur la voie publique à Bruxelles : celui qui introduit l’avis de démarrage place d’abord des photos des dégâts existants dans le système de l’administration. Sans elles, le lieu est présumé en bon état (ordonnance du 3 mai 2018, art. 90). Des photos dans Flie ne suffisent pas : téléchargez-les ici et déposez-les là-bas.',
   'siteCondition.road.wallonia':
@@ -1920,11 +2078,13 @@ export const pagesFr: PageMessages = {
   'vehicleLetters.why.wallonia':
     'Désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours de la réception de la lettre (décret wallon du 4 avril 2019, art. 38).',
   'vehicleLetters.why.flemish-zone':
-    'Payez ou envoyez une défense écrite dans les 30 jours de la notification ; une entreprise désigne le conducteur (décret flamand du 27 novembre 2015, art. 8/1 et 10).',
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification ; une entreprise désigne le conducteur (décret flamand du 27 novembre 2015, art. 8/1 et 10). Envoyez la défense par recommandé ou remettez-la contre récépissé : une lettre ordinaire ne suffit pas (art. 10, § 3).',
   'vehicleLetters.why.brussels-zone':
-    'Introduisez une réclamation écrite et motivée dans les 30 jours à compter du septième jour après l’envoi (Code bruxellois du 2 mai 2013, art. 3.2.23). Flie compte le septième jour lui-même : c’est la lecture prudente.',
+    'Introduisez une réclamation écrite et motivée dans les 30 jours à compter du septième jour après l’envoi (Code bruxellois du 2 mai 2013, art. 3.2.23). Flie compte le septième jour lui-même : c’est la lecture prudente. Une entreprise qui conteste doit désigner le conducteur, ou la personne responsable du véhicule si elle ne le connaît pas (art. 3.2.18, § 3). Une amende impayée augmente de 20 % plus intérêts, et le titulaire de la plaque reste alors aussi redevable (art. 3.2.18 et 3.2.22).',
   'vehicleLetters.why.flemish-municipal':
-    'Payez ou envoyez une défense écrite dans les 30 jours de la notification (loi sur la circulation routière, art. 29quater). Cette amende vise une personne physique : une entreprise reçoit normalement d’abord la demande de désigner le conducteur.',
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification (loi sur la circulation routière, art. 29quater).',
+  'vehicleLetters.why.flemish-municipal-company':
+    'Une entreprise reçoit la question de savoir qui conduisait : désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours à compter de l’envoi de la lettre (loi sur la circulation routière, art. 67ter). Répondez un jour plus tôt par sécurité. L’amende elle-même va à cette personne, qui a 30 jours à partir de la notification (art. 29quater).',
   'vehicleLetters.why.municipal-parking':
     'Payez ou envoyez une défense écrite dans les 30 jours de la notification. Nous l’avons lu dans un arrêt et dans le règlement d’une commune, pas dans la loi du 24 juin 2013 elle-même. Suivez la lettre si elle dit autre chose.',
   'vehicleLetters.why.parking-charge':
@@ -1939,7 +2099,9 @@ export const pagesFr: PageMessages = {
   'vehicleLetters.missing.notifiedOn':
     'Indiquez le jour de la notification pour voir le dernier jour.',
   'vehicleLetters.lessor':
-    'La société de leasing reçoit la première lettre. Pour une lettre transmise, prenez le jour d’envoi de l’original. Si un conducteur habituel est enregistré pour le véhicule, c’est lui qui répond.',
+    'La société de leasing reçoit la première lettre. Pour une lettre transmise, prenez le jour d’envoi de l’original.',
+  'vehicleLetters.usualDriver':
+    'Si un conducteur habituel est enregistré pour le véhicule dans la Banque-Carrefour des véhicules, c’est lui qui répond (loi sur la circulation routière, art. 67ter).',
   'vehicleLetters.zoneLink':
     'Données du véhicule et pass d’un jour pour les zones de basses émissions',
   'vehicleLetters.justonweb':
@@ -2012,6 +2174,10 @@ export const pagesFr: PageMessages = {
   'publicEvents.intro':
     'Notez ce qui coûte du temps ou de l’argent, ou ce que l’autorité vous reproche. Flie indique jusqu’à quand le signaler et prépare la lettre. Vous la vérifiez et l’envoyez vous-même. Ne nommez personne.',
   'publicEvents.none': 'Rien de noté.',
+  'publicEvents.exemptBuyer':
+    'Pour cet acheteur, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office (art. 6, § 1er, 7°) : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
+  'publicEvents.belowDecree':
+    'La valeur estimée est inférieure à 30 000 €. L’arrêté royal du 14 janvier 2013 ne s’applique alors pas d’office : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
   'publicEvents.add': 'Noter un événement',
   'publicEvents.kind': 'Ce qui s’est passé',
   'publicEvents.kind.circumstance': 'Circonstance imprévue',
@@ -2035,16 +2201,26 @@ export const pagesFr: PageMessages = {
     'Signalez-le par écrit au plus tard le {day}, avec l’influence sur le délai et le coût. Ensuite, le droit est perdu.',
   'publicEvents.by.authority':
     'Signalez-le par écrit au plus tard le {day}, avec l’influence sur le délai et le coût. Ensuite, le droit est perdu.',
-  'publicEvents.by.oral-order': 'Confirmez l’ordre par écrit, au plus tard le {day}.',
+  'publicEvents.by.oral-order':
+    'Confirmez l’ordre au fonctionnaire dirigeant, par recommandé ou par un envoi électronique qui prouve la date, au plus tard le {day}.',
   'publicEvents.by.failure-record':
     'Envoyez votre défense au plus tard le {day}. Ensuite, le silence vaut reconnaissance des faits.',
   'publicEvents.by.diary-entry':
     'Envoyez vos remarques au plus tard le {day}. Ensuite, vous êtes réputé d’accord avec la mention.',
-  'publicEvents.byTime': 'Confirmez l’ordre par écrit au plus tard le {day} à {time} (48 heures).',
+  'publicEvents.byTime':
+    'Confirmez l’ordre au fonctionnaire dirigeant, par recommandé ou par un envoi électronique qui prouve la date, au plus tard le {day} à {time} (48 heures).',
   'publicEvents.noTime':
     'L’heure de l’ordre n’est pas notée ; Flie compte donc depuis le début de ce jour.',
+  'publicEvents.newPrices':
+    'Vous voulez d’autres prix unitaires parce que les quantités changent fortement (art. 80, § 2) ? Dites-le de la même manière au plus tard le {day}, 30 jours après l’ordre.',
+  'publicEvents.orderEffect':
+    'Signalez l’influence sur le délai et le coût dès que vous la connaissez ou devriez la connaître (art. 38/15).',
+  'publicEvents.runsOn':
+    'Ce jour n’est pas un jour ouvrable. Selon les règles de calcul, le délai court jusqu’au {day}, mais n’attendez pas ce jour.',
   'publicEvents.sent': 'Envoyée le {day}.',
   'publicEvents.sentLate': 'Envoyée le {day}, après ce délai.',
+  'publicEvents.refute':
+    'L’autorité peut réfuter l’ordre dans les trois jours ouvrables après la réception de votre lettre : jusqu’au {day} si c’était le {sent}, plus tard si elle est arrivée plus tard. Sans réfutation, votre lettre vaut ordre écrit (art. 80, § 1).',
   'publicEvents.passed': 'Délai dépassé',
   'publicEvents.figures.acceptance':
     'Envoyez les chiffres pour une indemnisation au plus tard le {day} : 90 jours après la notification de la réception provisoire. Flie compte depuis le jour de réception que vous avez noté.',
@@ -2060,9 +2236,18 @@ export const pagesFr: PageMessages = {
     'Un projet. Complétez-le, faites-le vérifier si l’enjeu est important, et envoyez-le vous-même par recommandé ou par un envoi électronique qui prouve la date.',
   'publicEvents.removed': 'L’événement est supprimé.',
   'publicEvents.badOrder': 'Un jour précède le jour des faits.',
-  'publicEvents.keepsMarking': 'Supprimez d’abord les déclarations de créance et les événements.',
+  'publicEvents.keepsMarking':
+    'Supprimez d’abord les déclarations de créance, les événements et l’avance.',
+  'publicEvents.fromSite': 'Noté sur le chantier : {site}',
+  'publicEvents.site.title': 'Noter ce qui peut coûter du temps ou de l’argent',
+  'publicEvents.site.hint':
+    'Pour ce marché public. Notez-le le jour même : le bureau doit écrire à temps à l’autorité. Flie n’envoie rien.',
+  'publicEvents.site.description': 'Ce qui s’est passé',
+  'publicEvents.site.noNames': 'Ne nommez personne. Le bureau peut lire et corriger ceci.',
+  'publicEvents.site.noContract':
+    'Ce chantier n’a pas de marché public dans Flie. Le bureau l’indique sur le projet.',
   'publicEvents.source':
-    'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez un délai qui se termine un week-end ou un jour férié. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. L’arrêté ne s’applique qu’en partie aux petits marchés.',
+    'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Un délai qui se termine un samedi, un dimanche ou un jour férié court jusqu’au jour ouvrable suivant, sauf les 48 heures (art. 4 et règlement européen 1182/71). Faites-le vérifier pour un délai de déchéance. Pour vos propres délais, Flie montre le jour le plus tôt : n’attendez pas plus longtemps. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. Sous une estimation de 30 000 €, l’arrêté ne s’applique pas, sauf si vos documents du marché le rendent applicable (art. 5 et 6).',
   'wageNotices.title': 'Notifications de salaires impayés',
   'wageNotices.intro':
     'Pour une notification écrite de l’inspection sociale selon laquelle une entreprise qui travaille pour vous, directement ou plus bas dans la chaîne, manque gravement au paiement des salaires. Conservez la notification ailleurs : Flie n’en garde ni noms ni salaires.',
@@ -2081,14 +2266,20 @@ export const pagesFr: PageMessages = {
   'wageNotices.receivedReference': 'Reçue le {day}, référence {reference}.',
   'wageNotices.from': 'Selon la notification, la responsabilité solidaire commence le {day}.',
   'wageNotices.starts':
-    'La responsabilité solidaire commence après 14 jours ouvrables : le {earliest} si le samedi compte, le {latest} sinon. La loi lue ne le précise pas ; retenez la première date.',
+    'Si elle travaille pour vous plus loin dans la chaîne, la responsabilité solidaire commence après 14 jours ouvrables : le {earliest} si le samedi compte, le {latest} sinon. La loi lue ne le précise pas ; retenez la première date.',
   'wageNotices.longest':
     'Elle dure un an au plus, donc jusqu’au {day} au plus tard. La notification indique la période exacte.',
+  'wageNotices.directRule':
+    'Si votre entreprise a elle-même engagé cette entreprise, une autre règle s’applique. Sans déclaration sur les salaires dus signée par les deux, vous pouvez déjà être responsable des salaires pour vos travaux. Avec cette déclaration, vous pouvez l’être pour le travail effectué à partir de 14 jours ouvrables après avoir eu connaissance des salaires impayés ; la notification prouve que vous le savez. Cette règle ne prévoit pas de limite d’un an.',
   'wageNotices.until': 'Selon la notification, elle prend fin le {day}.',
   'wageNotices.adviserBefore':
     'Parlez à votre conseiller avant le {day}, et avant de payer, de retenir une somme ou de mettre fin à un contrat.',
   'wageNotices.adviserNow':
     'Ce jour est atteint. Parlez à votre conseiller avant de payer, de retenir une somme ou de mettre fin à un contrat.',
+  'wageNotices.adviserDirect':
+    'Parlez-en maintenant à votre conseiller, avant de payer, de retenir de l’argent ou de mettre fin à un contrat.',
+  'wageNotices.demand':
+    'Si un travailleur ou l’inspection vous demande de payer par lettre recommandée, réagissez tout de suite : les intérêts courent dès le cinquième jour ouvrable après l’envoi.',
   'wageNotices.toPost': 'Affichez une copie de la notification là où les travaux sont exécutés.',
   'wageNotices.posted': 'Copie affichée le {day}.',
   'wageNotices.projects': 'Projets où elle est notée',
@@ -2110,19 +2301,29 @@ export const pagesFr: PageMessages = {
   'wageNotices.named':
     'Votre propre entreprise est citée dans une notification ? Affichez alors une copie à chaque endroit où vos travailleurs travaillent.',
   'wageNotices.source':
-    'Loi du 12 avril 1965 sur la protection de la rémunération, art. 35/1 à 35/6 ; Code pénal social, art. 49/1. Aucun spécialiste ne l’a vérifié. Flie ne décide pas si votre entreprise est responsable, ne paie rien et ne met fin à aucun contrat.',
+    'Loi du 12 avril 1965 sur la protection de la rémunération, art. 35/1 à 35/6/4 ; Code pénal social, art. 49/1 et 49/3. Aucun spécialiste ne l’a vérifié. Flie ne décide pas si votre entreprise est responsable, ne paie rien et ne met fin à aucun contrat.',
   'publicContract.source':
-    'Arrêté royal du 14 janvier 2013, art. 25, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez si un délai qui se termine un week-end ou un jour férié est prolongé. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
+    'Arrêté royal du 14 janvier 2013, art. 25 à 33, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Un délai qui se termine un samedi, un dimanche ou un jour férié court jusqu’au jour ouvrable suivant (art. 4 et règlement européen 1182/71). Pour vos propres délais, Flie montre le jour le plus tôt : n’attendez pas plus longtemps. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
   'publicContract.noGuarantee': 'Aucun cautionnement enregistré.',
+  'publicContract.belowDecree':
+    'La valeur estimée est inférieure à 30 000 €. L’arrêté royal du 14 janvier 2013 ne s’applique alors pas d’office : seuls vos documents du marché comptent. Sans accord, l’autorité paie dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.estimateMissing':
+    'Indiquez la valeur estimée : sous 30 000 €, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office (art. 5).',
   'publicContract.guaranteeNoValue':
     'Cautionnement de {percentage}. Indiquez la valeur du contrat dans l’étendue du projet pour voir les montants.',
   'publicContract.guaranteeOf': 'Cautionnement de {percentage} de la valeur du contrat : {amount}.',
   'publicContract.guaranteeBelow':
     'Sous un montant d’attribution de 50 000 €, l’autorité ne peut pas exiger de cautionnement.',
+  'publicContract.guaranteePost':
+    'Constituez le cautionnement dans les 30 jours de la conclusion du marché, sauf si les documents du marché donnent plus de temps. La fermeture annuelle de votre entreprise ne compte pas (art. 27). Si vous ne le faites pas, même dans les 15 jours d’une mise en demeure, l’autorité peut retenir le montant avec une pénalité de 2 % du montant du marché, ou prendre une mesure plus sévère (art. 29).',
   'publicContract.dueFirst':
     'Cautionnement à libérer après la réception provisoire : {first} ; après la réception définitive : {second}. Moins ce que vous devez éventuellement à l’autorité.',
   'publicContract.dueAll':
     'Cautionnement à libérer en totalité : {amount}, moins ce que vous devez éventuellement à l’autorité.',
+  'publicContract.releaseBy':
+    'L’autorité libère le cautionnement dû après cette réception au plus tard le {day}, même sans demande de votre part. Ensuite, vous avez droit à des intérêts ou aux frais du cautionnement (art. 33). Si vous avez versé de l’argent, demandez-le quand même : cette demande vaut déclaration de créance pour les intérêts.',
+  'publicContract.askAcceptance':
+    'Terminé avant ou après le jour fixé ? Signalez-le par recommandé, ou par un envoi électronique qui prouve la date, au fonctionnaire dirigeant et demandez en même temps la réception provisoire. Les 15 jours courent alors dès la réception de votre demande (art. 92, § 2).',
   'publicContract.provisionalBy':
     'Procès-verbal de réception provisoire, ou de refus, au plus tard le {day}, dès que les résultats des essais sont connus.',
   'publicContract.provisional': 'Réception provisoire le {day}.',
@@ -2147,8 +2348,44 @@ export const pagesFr: PageMessages = {
   'publicContract.paid': 'Payée le {day}.',
   'publicContract.lateBy':
     'En retard (jours) : {count}. Si vous avez rempli vos propres obligations, un intérêt et 40 € sont dus sans mise en demeure (art. 69, §§ 1 et 2).',
+  'publicContract.lateCount': 'En retard (jours) : {count}.',
   'publicContract.processing.30': '30 jours',
-  'publicContract.processing.60': '60 jours, pour une autorité reconnue pour les soins de santé',
+  'publicContract.processing.60':
+    '60 jours, pour les soins de santé ou si les documents du marché le prévoient avec motivation',
+  'publicContract.careTerm':
+    'Si vos documents du marché prévoient un délai de vérification distinct, de 30 jours au plus, indiquez-le. Les 60 jours de paiement commencent alors après la vérification. Seule une autorité reconnue pour les soins de santé peut le faire, pour cette activité (art. 9, § 3/1).',
+  'publicContract.careTermSet':
+    'L’autorité a son propre délai pour vérifier une déclaration de créance, en jours : {count}. Ensuite, elle a 60 jours pour payer. Si la vérification dure plus longtemps, le délai de paiement est réduit d’autant de jours (art. 9, § 3/1).',
+  'publicContract.checkBy':
+    'L’autorité vérifie la déclaration de créance au plus tard le {day} ; ensuite commencent ses 60 jours de paiement.',
+  'publicContract.badCheck':
+    'Un délai de vérification distinct n’est possible qu’avec un délai de paiement de 60 jours.',
+  'publicContract.field.buyer': 'Type d’acheteur',
+  'publicContract.buyer.unknown': 'Non enregistré',
+  'publicContract.buyer.authority': 'Autorité publique, comme une commune ou l’État',
+  'publicContract.buyer.undertaking':
+    'Entreprise publique dans l’eau, l’énergie, les transports ou les services postaux',
+  'publicContract.buyer.exempt':
+    'Entreprise avec des droits spéciaux ou exclusifs dans ces secteurs, ou entreprise publique hors de son service public',
+  'publicContract.buyerMissing':
+    'Choisissez le type d’acheteur : pour certains acheteurs de l’eau, de l’énergie, des transports et des services postaux, une partie de l’arrêté royal du 14 janvier 2013 ne s’applique pas (art. 6).',
+  'publicContract.undertaking':
+    'Pour une entreprise publique dans l’eau, l’énergie, les transports ou les services postaux, les règles de l’arrêté royal du 14 janvier 2013 sur les créances, le paiement et les intérêts ne s’appliquent pas (art. 6, § 4). Les jours de paiement ci-dessous ne comptent que si vos documents du marché les prévoient. Sans accord, le paiement est dû dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.exemptBuyer':
+    'Pour cet acheteur, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office, sauf quelques règles sur les modifications, les sous-traitants et la résiliation du marché (art. 6, § 1er, 7°, et § 2). Les délais ci-dessous ne comptent que si vos documents du marché les prévoient. Sans accord, le paiement est dû dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.siteUndertaking':
+    'Pour cet acheteur, les jours de paiement ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
+  'publicContract.siteNoDecree':
+    'L’arrêté royal du 14 janvier 2013 ne s’applique pas d’office à ce marché. Les délais ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
+  'publicContract.postBy':
+    'Constituez le cautionnement au plus tard le {day}, trente jours après la conclusion du marché.',
+  'publicContract.postPassed':
+    'Les trente jours pour constituer le cautionnement ont pris fin le {day}. S’il est constitué, indiquez ce jour. Sinon, faites-le maintenant.',
+  'publicContract.guaranteePosted': 'Cautionnement constitué le {day}.',
+  'publicContract.field.verificationDays':
+    'Délai de vérification distinct, en jours (soins de santé uniquement, 30 au plus, facultatif)',
+  'publicContract.field.concludedOn': 'Marché conclu le (facultatif)',
+  'publicContract.field.guaranteePostedOn': 'Cautionnement constitué le (facultatif)',
   'publicContract.field.label': 'Numéro ou nom de la déclaration de créance',
   'publicContract.field.amount': 'Montant hors TVA (€)',
   'publicContract.field.receivedOn': 'Reçue par l’autorité, avec l’état détaillé',
@@ -2204,7 +2441,7 @@ export const pagesFr: PageMessages = {
   'publicChain.print': 'Imprimer la liste des sous-traitants',
   'publicChain.noSubcontractors': 'Aucun sous-traitant dans la chaîne d’entreprises de ce projet.',
   'publicChain.source':
-    'Loi du 20 mars 1991, art. 3 ; arrêté royal du 26 septembre 1991, art. 2 à 5 ; arrêté royal du 14 janvier 2013, art. 12/1, 12/3 et 78/1. La limite des niveaux vaut pour les marchés dans un secteur sensible à la fraude passés par un pouvoir adjudicateur. Les fournisseurs sans installation, les organismes de contrôle et les agences d’intérim n’y comptent pas comme sous-traitants. Aucun spécialiste ne l’a vérifié.',
+    'Loi du 20 mars 1991, art. 3 ; arrêté royal du 26 septembre 1991, art. 2 à 5 ; arrêté royal du 14 janvier 2013, art. 12/1, 12/3 et 78/1. La limite des niveaux vaut pour les marchés dans un secteur sensible à la fraude passés par un pouvoir adjudicateur. Les fournisseurs sans installation, les organismes de contrôle et les agences d’intérim n’y comptent pas comme sous-traitants. Flie regarde les agréations valables aujourd’hui ; c’est le jour de la conclusion du marché qui compte. Une société momentanée suit une règle propre (loi, art. 11). Aucun spécialiste ne l’a vérifié.',
   'publicChain.together':
     'Travaux simultanés : la classe {held} permet {max} hors TVA. Les valeurs de contrat enregistrées de vos projets actifs totalisent {total} ({count} comptés).',
   'publicChain.together.withoutValue': 'Projets actifs sans valeur enregistrée : {count}.',
@@ -2241,7 +2478,7 @@ export const pagesFr: PageMessages = {
   'publicChain.class.older':
     'Flie ne connaît que les montants des classes depuis le 1er juin 2024. Vérifiez vous-même la classe de ce marché plus ancien.',
   'publicChain.class.below':
-    'Pas d’agréation nécessaire en {category} jusqu’à une valeur estimée de {amount}.',
+    'Pas d’agréation nécessaire en {category} jusqu’à une valeur estimée de {amount}. Certaines conditions restent valables à la conclusion du marché, comme l’absence d’exclusion et de dettes sociales ou fiscales impayées (loi du 20 mars 1991, art. 3).',
   'publicChain.class.covered':
     'Classe {needed} ou plus nécessaire en {category} pour {amount} ; enregistrée : classe {held}.',
   'publicChain.class.not-covered':
@@ -2318,10 +2555,10 @@ export const pagesFr: PageMessages = {
   'chain.statement.edit': 'Modifier les jours',
   'chain.statement.editFor': 'Modifier les jours pour {name}',
   'chain.statement.hint':
-    'Flandre : une entreprise qui fait appel à un entrepreneur a besoin de sa déclaration écrite qu’il n’occupe pas de ressortissants de pays tiers en séjour illégal. Si les travaux de cet entrepreneur relèvent de la déclaration de travaux, l’entreprise demande aussi des documents et signale les documents manquants à l’Inspection sociale flamande (loi du 30 avril 1999, art. 12/4, § 1er flamand ; arrêté du 7 décembre 2018, art. 79/1 à 79/3). N’enregistrez que les jours : Flie ne conserve aucun document, nom ou nationalité, ne signale rien et ne décide pas de ce qui s’applique. Les autorités flamandes conseillent de conserver les documents cinq ans ; la loi permet dix ans au plus. Non validé par un spécialiste.',
+    'Flandre : une entreprise qui fait appel à un entrepreneur a besoin de sa déclaration écrite qu’il n’occupe pas et n’occupera pas de ressortissants de pays tiers en séjour illégal, et n’exerce pas lui-même d’activité indépendante sans droit de séjour. Si les travaux de cet entrepreneur relèvent de la déclaration de travaux, l’entreprise demande aussi des documents et signale les documents manquants à l’Inspection sociale flamande (loi du 30 avril 1999, art. 12/4, § 1er flamand ; arrêté du 7 décembre 2018, art. 79/1 à 79/3). N’enregistrez que les jours : Flie ne conserve aucun document, nom ou nationalité, ne signale rien et ne décide pas de ce qui s’applique. Les autorités flamandes conseillent de conserver les documents cinq ans ; la loi permet dix ans au plus. Non validé par un spécialiste.',
   'chainWages.title': 'Déclaration sur la rémunération due : {count} sur {total} non notée(s)',
   'chainWages.intro':
-    'Pour des travaux de construction, votre entreprise peut être tenue de payer la rémunération qu’une entreprise que vous avez engagée doit à ses travailleurs pour vos travaux. Une déclaration écrite signée par vous deux l’évite. Elle indique à l’autre entreprise où la rémunération due est publiée, et l’autre entreprise confirme qu’elle la paie.',
+    'Pour des travaux de construction, votre entreprise peut être tenue de payer la rémunération qu’une entreprise que vous avez engagée doit à ses travailleurs pour vos travaux. Une déclaration écrite signée par vous deux l’évite. Elle indique à l’autre entreprise où la rémunération due est publiée, et l’autre entreprise confirme qu’elle la paie. Si l’entreprise que vous avez engagée en engage d’autres à son tour, demandez à votre conseiller quelle règle s’applique à vous.',
   'chainWages.none': 'aucune déclaration signée n’est notée.',
   'chainWages.signed': 'signée le {date}.',
   'chainWages.signedKept': 'signée le {date}, conservée sous {reference}.',
@@ -2333,8 +2570,35 @@ export const pagesFr: PageMessages = {
   'chainWages.openFor': 'Déclaration à signer avec {name}',
   'chainWages.limit':
     'La déclaration ne couvre pas tout. Dès que votre entreprise sait que la rémunération n’est pas payée entièrement, elle peut être tenue de payer pour le travail effectué à partir de 14 jours ouvrables plus tard. Flie ne décide pas si vos travaux relèvent de cette règle et ne connaît aucune rémunération impayée.',
+  'chainWages.illegal':
+    'Partout en Belgique, un entrepreneur peut aussi être tenu de payer la rémunération due par son sous-traitant direct, sauf si celui-ci a confirmé par écrit qu’il n’occupe pas et n’occupera pas de ressortissants de pays tiers en séjour illégal. C’est une autre déclaration que celle-ci, et elle ne vous protège plus dès que vous savez qu’elle est fausse (même loi, art. 35/9 à 35/11). Demandez à votre conseiller comment cela s’applique à votre chaîne.',
   'chainWages.source':
     'Loi du 12 avril 1965 concernant la protection de la rémunération, art. 35/6/1 à 35/6/3. Non validé par un spécialiste.',
+  'chainClauses.title':
+    'Clauses des contrats de sous-traitance : {count} contrats sur {total} avec une clause non enregistrée',
+  'chainClauses.intro':
+    'La loi demande ces clauses dans le contrat avec chaque sous-traitant. Cochez ce que vous avez trouvé dans le contrat signé. Flie ne lit ni ne conserve le contrat.',
+  'chainClauses.none': 'aucune clause enregistrée',
+  'chainClauses.all': 'les quatre clauses sont enregistrées',
+  'chainClauses.some': 'non enregistré : {clauses}',
+  'chainClauses.record': 'Enregistrer les clauses',
+  'chainClauses.recordFor': 'Enregistrer les clauses du contrat avec {name}',
+  'chainClauses.safety-duties':
+    'Le sous-traitant s’engage à respecter ses obligations de sécurité et de santé sur le chantier',
+  'chainClauses.safety-own-measures':
+    'À défaut, l’autre partie peut prendre les mesures de sécurité à ses frais, dans les cas prévus par le contrat',
+  'chainClauses.attendance-duty':
+    'Les présences doivent être enregistrées correctement et envoyées à la base de données publique, avec mention des articles 28 et 32 du RGPD, et l’entreprise qui fait appel au sous-traitant s’engage à faire de même',
+  'chainClauses.attendance-means':
+    'Quels moyens d’enregistrement peuvent être utilisés sur le chantier',
+  'chainClauses.short.safety-duties': 'obligations de sécurité',
+  'chainClauses.short.safety-own-measures': 'mesures à ses frais',
+  'chainClauses.short.attendance-duty': 'enregistrement des présences',
+  'chainClauses.short.attendance-means': 'moyens d’enregistrement',
+  'chainClauses.threshold':
+    'Les deux clauses sur les présences ne sont obligatoires que si le chantier est assez important pour l’enregistrement des présences.',
+  'chainClauses.source':
+    'Loi du 4 août 1996 relative au bien-être au travail, art. 29, 2° ; arrêté royal du 11 février 2014, art. 12 et 16. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'chain.request.open': 'Lettre pour les demander',
   'chain.request.openFor': 'Lettre pour demander la déclaration et les documents à {name}',
   'chain.request.language': 'Langue de la lettre',
@@ -2485,6 +2749,8 @@ export const pagesFr: PageMessages = {
     "Postes de cette semaine sur un jour de congé de l'entreprise : {n}. Ils restent planifiés ; vérifiez que chacun est voulu.",
   'plan.dayOffWarning':
     "Le {date} est un jour de congé de l'entreprise ({names}). Vous pouvez quand même planifier un poste.",
+  'plan.restDayWarning':
+    'Est-ce un jour de repos de la construction (commission paritaire 124) ? Alors les ouvriers ne peuvent travailler que dans quelques cas, avec un repos compensatoire dans les six semaines, ou sept mois si la CCT admet une période d’intense activité habituelle. La page Jours de congé cite ces cas ; Flie ne suit pas ce repos.',
   'plan.dayOffReason': 'Motif pour travailler le jour de congé (facultatif)',
   'plan.dayOffShift': 'Jour de congé : {reason}',
   'plan.dayOffNoReason': 'Un jour de congé ({names})',
@@ -2516,18 +2782,34 @@ export const pagesFr: PageMessages = {
     'Jours de repos de la construction en {year} selon l’arrêté royal n° 213, pas encore encodés : {dates}.',
   'calendar.restDays.decree.hint':
     'Pour les ouvriers de la commission paritaire 124 (construction), fixés par l’arrêté royal du 4 octobre 2026. Vérifiez qu’ils s’appliquent à votre entreprise avant de les ajouter.',
+  'calendar.restDays.decree.hint2026':
+    'Pour les ouvriers de la commission paritaire 124 (construction), fixés par l’arrêté royal du 18 mai 2022, art. 5, remplacé par l’arrêté royal du 19 décembre 2025. Vérifiez qu’ils s’appliquent à votre entreprise avant de les ajouter.',
   'calendar.restDays.decree.add': 'Ajouter les {n} jours de repos de {year} (arrêté royal)',
   'calendar.restDays.decree.source':
     'Arrêté royal du 4 octobre 2026 fixant les jours de repos des ouvriers de la commission paritaire 124 en vertu de l’arrêté royal n° 213 (Moniteur belge 13 octobre 2026), art. 2 et 3',
+  'calendar.restDays.decree.source2026':
+    'Arrêté royal du 18 mai 2022 sur les jours de repos de la commission paritaire 124, art. 5, remplacé par l’arrêté royal du 19 décembre 2025 (Moniteur belge 31 décembre 2025)',
   'calendar.restDays.decree.name': 'Jour de repos (arrêté royal n° 213)',
   'calendar.restDays.agreement.offer':
-    'Jours de repos supplémentaires de {year} dans la CCT du 2 juillet 2026 du secteur, pas encore encodés : {dates}.',
+    'Jours de repos supplémentaires de {year} dans la CCT du secteur, pas encore encodés : {dates}.',
   'calendar.restDays.agreement.hint':
     'Une CCT conclue au sein de la commission paritaire 124 lie les employeurs membres d’une organisation signataire dès son entrée en vigueur (loi du 5 décembre 1968, art. 19). Elle lie les autres employeurs de la CP 124 quinze jours après sa publication au Moniteur belge, sauf si un contrat individuel écrit y déroge (art. 25 et 26). L’avis de la CCT du 2 juillet 2026 a paru au Moniteur du 17 août 2026 et la CCT entre en vigueur le 1er novembre 2026 (son art. 19) ; elle les lie donc depuis le 1er novembre 2026. Aucun arrêté royal la rendant obligatoire n’est conservé.',
+  'calendar.restDays.agreement.hint2026':
+    'CCT du 10 février 2022 (n° 172954/CO/124), art. 2, modifiée par la CCT du 28 octobre 2025 (n° 196413/CO/124). L’arrêté royal du 5 mars 2026 rend cette modification obligatoire : elle vaut pour tous les employeurs de la commission paritaire 124.',
   'calendar.restDays.agreement.add': 'Ajouter les {n} jours de repos de la CCT en {year}',
   'calendar.restDays.agreement.source':
-    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; avis au Moniteur du 17 août 2026, en vigueur le 1er novembre 2026',
+    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 3 et 6 ; avis au Moniteur du 17 août 2026, en vigueur le 1er novembre 2026',
+  'calendar.restDays.agreement.source2026':
+    'CCT du 10 février 2022 sur les jours de repos (n° 172954/CO/124), art. 2, modifiée par la CCT n° 196413/CO/124, rendue obligatoire par l’arrêté royal du 5 mars 2026 (Moniteur belge 17 mars 2026)',
   'calendar.restDays.agreement.name': 'Jour de repos (CCT du 2 juillet 2026)',
+  'calendar.restDays.agreement.name2026': 'Jour de repos (CCT du 28 octobre 2025)',
+  'calendar.restDays.regime.hint':
+    'La CCT donne en plus deux jours de repos en {year} selon un régime. A vaut pour les unités d’établissement en Région flamande et dans les communes de la Communauté germanophone, B pour les autres unités en Région wallonne. L’entreprise pouvait choisir l’autre régime avant le 1er décembre {before}. Pour une unité à Bruxelles, l’entreprise devait choisir elle-même A ou B, avant le 15 décembre {before} (CCT, art. {articles}). Si aucun choix n’a été fait, demandez conseil à votre secrétariat social.',
+  'calendar.restDays.regime.one':
+    'Ajoutez seulement le régime qui vaut pour votre entreprise. Si vos unités suivent des régimes différents, n’ajoutez pas les jours ici : ils vaudraient pour toute l’entreprise.',
+  'calendar.restDays.regime.add': 'Ajouter le régime {regime} : {dates}',
+  'calendar.restDays.work':
+    'Les ouvriers ne peuvent pas travailler ces jours-là. Exceptions : là où le travail du dimanche est permis (loi sur le travail, art. 12), le service à la clientèle chez les négociants en matériaux et, seulement pour les jours de la CCT, une période d’intense activité habituelle. Celui qui travaille reçoit un repos compensatoire dans les six semaines, ou dans les sept mois pour une telle période (arrêté royal n° 213, art. 3 et 4 ; CCT 172954, art. 3 et 4, pour 2026 ; CCT 200903, art. 7 et 8, dès 2027).',
   'calendar.restDaysAdded': 'Jours de repos ajoutés : {n}.',
   'replacement.jointCommittee':
     'Une commission paritaire peut fixer les jours de remplacement ; ils s’appliquent dès qu’un arrêté royal les rend obligatoires (art. 7), et priment alors sur le premier jour habituel d’activité après le jour férié. Pour la construction (CP 124), l’arrêté royal du 7 septembre 2026 fixe les jours de 2027 et 2028. Flie ne connaît pas de tel arrêté pour d’autres secteurs.',
@@ -2686,7 +2968,7 @@ export const pagesFr: PageMessages = {
   'settings.recordUnsetHint':
     "Hormis les notes de frais et le lien du coordinateur d'un chantier vers une personne, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
   'settings.recordHint':
-    "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail.",
+    "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail. Les documents sociaux se conservent cinq ans (arrêté royal du 8 août 1980, art. 25), les écarts des horaires à temps partiel cinq ans et jusqu’à quatre mois (loi du 22 décembre 1989, art. 167) : six ans couvrent les deux. Demandez à votre secrétariat social quelles données comptent.",
   'settings.planYears': 'Conserver les plannings passés',
   'settings.planHint':
     'Services et absences plus anciens, et plannings publiés plus anciens. Les deux plannings les plus récents sont toujours conservés.',
@@ -2696,7 +2978,7 @@ export const pagesFr: PageMessages = {
   'settings.endedRecordYears':
     'Conserver les affectations terminées, chantiers archivés et anciens travailleurs',
   'settings.endedRecordHint':
-    'Compté depuis la fin d’un engagement ou d’une affectation, l’archivage d’un chantier ou d’un projet, ou la désactivation d’un travailleur sans connexion ou d’un client. Chacun n’est supprimé que lorsque plus aucune heure, planification ou ordre de travail conservé n’y fait référence. Les passages chez le client partent avec leur chantier archivé.',
+    'Compté depuis la fin d’un engagement ou d’une affectation, l’archivage d’un chantier ou d’un projet, ou la désactivation d’un travailleur sans connexion ou d’un client. Chacun n’est supprimé que lorsque plus aucune heure, planification ou ordre de travail conservé n’y fait référence. Les passages chez le client partent avec leur chantier archivé. Si des travailleurs ont été formés pour les marchandises dangereuses sur la route, conservez cet historique de formation au moins cinq ans (arrêté royal du 28 juin 2009, art. 16).',
   'settings.auditYears': "Conserver l'historique d'audit",
   'settings.auditHint':
     "Connexions plus anciennes et historique de données qui n'existent plus. L'historique des données encore conservées reste.",
@@ -2773,6 +3055,111 @@ export const pagesFr: PageMessages = {
   'workers.eraseConfirm': 'Effacer définitivement',
   'workers.erased': 'Effacé',
   'workers.eraseDone': 'Effacé. La fiche s’appelle maintenant {label}.',
+  'ninePoints.title': 'Indépendant dans votre équipe : les neuf critères',
+  'ninePoints.link': 'Indépendant ? Les neuf critères',
+  'ninePoints.linkFor': 'Indépendant ? Les neuf critères pour {name}',
+  'ninePoints.notFound':
+    'Cette page concerne uniquement une personne enregistrée auprès d’une autre entreprise, pas vos propres travailleurs ni les intérimaires.',
+  'ninePoints.intro':
+    'Dans la construction, la loi présume un contrat de travail lorsqu’au moins cinq critères sur neuf sont remplis. Répondez-y avec la personne, puis adaptez la collaboration ou demandez conseil.',
+  'ninePoints.notStored':
+    'Flie n’enregistre pas les réponses. Elles disparaissent quand vous quittez cette page : imprimez d’abord la fiche.',
+  'ninePoints.first': 'D’abord quatre questions',
+  'ninePoints.through': 'Comment cette personne travaille-t-elle pour {company} ?',
+  'ninePoints.through.self': 'Comme indépendant, en son nom propre',
+  'ninePoints.through.company': 'Comme indépendant, via sa propre société',
+  'ninePoints.through.employee': 'Comme salarié de cette entreprise',
+  'ninePoints.first.ownEmployee':
+    'La personne est-elle aussi votre salariée, pour un travail similaire ?',
+  'ninePoints.first.family':
+    'La personne est-elle parente ou alliée jusqu’au troisième degré, ou cohabitante légale, avec vous ou avec qui détient plus de la moitié des parts ?',
+  'ninePoints.first.sector':
+    'S’agit-il de travaux à un bâtiment ou un terrain relevant de la commission paritaire 124, 126, 111 ou 149.01 ?',
+  'ninePoints.start': 'Collaboration depuis le',
+  'ninePoints.startHint': 'Repris de Flie. Modifiez-le si la collaboration a commencé plus tôt.',
+  'ninePoints.points': 'Les neuf critères',
+  'ninePoints.pointsHint':
+    '« Oui » indique toujours un contrat de travail. Les critères a, b et c sont posés deux fois, car la commission officielle les a lus des deux façons. Choisissez « inconnu » plutôt que de deviner.',
+  'ninePoints.answer.yes': 'oui',
+  'ninePoints.answer.no': 'non',
+  'ninePoints.answer.unknown': 'inconnu',
+  'ninePoints.q.aCompany':
+    'Dans votre entreprise : la personne ne supporte-t-elle aucun risque financier ou économique, par exemple pas d’investissement substantiel propre ou pas de participation aux bénéfices et pertes ?',
+  'ninePoints.q.aPerson':
+    'Dans la propre affaire de la personne : ne supporte-t-elle aucun risque de ce type, par exemple aucune responsabilité pour le travail livré ?',
+  'ninePoints.q.bCompany':
+    'Dans votre entreprise : la personne n’a-t-elle aucun pouvoir de décision sur les moyens financiers ?',
+  'ninePoints.q.bPerson':
+    'Dans la propre affaire de la personne : n’a-t-elle aucun pouvoir de décision sur les moyens financiers ?',
+  'ninePoints.q.cCompany':
+    'Dans votre entreprise : la personne n’a-t-elle aucun pouvoir de décision sur les achats et les prix, ou aucune liberté de chercher des clients et de conclure des contrats ?',
+  'ninePoints.q.cPerson':
+    'Dans la propre affaire de la personne : n’a-t-elle aucun pouvoir de décision sur les achats et les prix, ou aucune liberté de chercher des clients et de conclure des contrats ?',
+  'ninePoints.q.d':
+    'Une rémunération fixe est-elle garantie, quels que soient les résultats ou l’ampleur du travail ? Ne comptez pas les avances fixes pour les matériaux.',
+  'ninePoints.q.e':
+    'La personne ne peut-elle ni engager du personnel ni se faire remplacer pour ce travail ?',
+  'ninePoints.q.f':
+    'La personne ne se présente-t-elle pas comme une entreprise, par exemple sans logo, lettrage sur une camionnette ou publicité ?',
+  'ninePoints.q.gFact': 'La moitié ou plus des chantiers de la personne viennent-ils de vous ?',
+  'ninePoints.q.gFreedom': 'La personne n’est-elle pas libre de travailler pour d’autres ?',
+  'ninePoints.q.h':
+    'La personne travaille-t-elle avec des véhicules, du matériel ou des outils dont elle n’est ni propriétaire ni locataire, ou dans un entrepôt ou atelier de ce type ?',
+  'ninePoints.q.i': 'La personne ne travaille-t-elle pas de façon indépendante de vos équipes ?',
+  'ninePoints.rentedLegend':
+    'Cochez ce que la personne vous loue. Le reste est indiqué comme prêté.',
+  'ninePoints.sheet': 'Les neuf critères de l’arrêté royal du 7 juin 2013',
+  'ninePoints.filledIn': 'Complété le {date}',
+  'ninePoints.notTheQuestion': 'Les neuf critères ne sont pas la question ici.',
+  'ninePoints.reason.employee':
+    'Cette personne est salariée d’une autre entreprise : il n’y a donc pas de fiche à compléter. La mise à disposition de travailleurs a ses propres règles : demandez conseil.',
+  'ninePoints.reason.ownEmployee':
+    'Un travail complémentaire similaire pour le même employeur est réputé effectué sous contrat de travail, sans preuve contraire possible (loi relative aux contrats de travail, art. 5bis).',
+  'ninePoints.reason.family':
+    'La présomption ne vise pas la famille (loi-programme (I) du 27 décembre 2006, art. 337/1, § 3). Les critères généraux restent d’application : ce qui a été convenu, la liberté d’organiser le temps et le travail, et la possibilité d’un contrôle hiérarchique (art. 333).',
+  'ninePoints.reason.sector':
+    'Ces neuf critères ne valent que pour les travaux immobiliers relevant de ces quatre commissions paritaires. Pour d’autres travaux immobiliers, la loi-programme (I) du 27 décembre 2006 prévoit neuf critères généraux (art. 337/2) ; pour le reste, ses critères généraux s’appliquent (art. 333). Demandez conseil.',
+  'ninePoints.firstOpen':
+    'Les quatre premières questions n’ont pas toutes une réponse. Les neuf critères ne s’appliquent peut-être pas.',
+  'ninePoints.throughCompany':
+    'Entre deux sociétés, il n’y a en principe pas de contrat de travail, mais la commission regarde au-delà de la société s’il s’agit en réalité du travail de cette seule personne. Une société unipersonnelle ne protège pas.',
+  'ninePoints.point': 'Critère',
+  'ninePoints.answer': 'Réponse',
+  'ninePoints.count': 'Le décompte',
+  'ninePoints.readCompany': 'a, b et c pour votre entreprise',
+  'ninePoints.readPerson': 'a, b et c pour sa propre affaire',
+  'ninePoints.read.gFact': 'g comme part des chantiers',
+  'ninePoints.read.gFreedom': 'g comme liberté de travailler pour d’autres',
+  'ninePoints.counted': 'oui {yes}, non {no}, inconnu {open}.',
+  'ninePoints.presumption.employment': 'Cinq oui ou plus : la loi présume un contrat de travail.',
+  'ninePoints.presumption.selfEmployed':
+    'Cinq non ou plus : la loi présume un contrat d’indépendant.',
+  'ninePoints.presumption.neither':
+    'Moins de cinq de chaque côté : aucune des deux présomptions n’est établie.',
+  'ninePoints.differs':
+    'Les façons de lire donnent des résultats différents. On ne sait pas laquelle un tribunal suivrait.',
+  'ninePoints.rebut':
+    'Chaque présomption peut être renversée par la façon dont le travail se déroule réellement. Ce décompte n’est pas une constatation.',
+  'ninePoints.facts': 'Ce que Flie sait pour les critères g, h et i',
+  'ninePoints.factDays': 'g) Jours planifiés chez vous du {from} au {to} : {count}.',
+  'ninePoints.factDaysLimit': 'Flie ne connaît pas les autres travaux de la personne.',
+  'ninePoints.factLent': 'h) Prêté par vous : {name}.',
+  'ninePoints.factRented': 'h) Loué chez vous : {name}.',
+  'ninePoints.factNothingLent':
+    'h) Flie n’a aucun véhicule ni objet à vous chez cette personne pour cette période.',
+  'ninePoints.factItemsOff':
+    'h) La liste des objets remis est désactivée : Flie n’a regardé que les véhicules.',
+  'ninePoints.factCrew':
+    'i) Jours planifiés sur le même chantier que vos propres travailleurs : {count} sur {total}.',
+  'ninePoints.unread': 'N’a pas pu être lu : {parts}.',
+  'ninePoints.commission': 'Demander à la commission officielle',
+  'ninePoints.commissionUntil': 'Commission : jusqu’au {date} inclus.',
+  'ninePoints.commissionPassed': 'Commission : l’année suivant le début s’est terminée le {date}.',
+  'ninePoints.commissionText':
+    'Vous ou la personne pouvez saisir la commission des relations de travail avant le début, dans l’année qui suit, ou dans l’année d’un nouvel élément justifiant un réexamen. La loi ne dit pas comment compter le dernier jour : Flie indique le plus tôt. Ce n’est pas possible tant qu’une enquête est ouverte, ni dès qu’un tribunal du travail est saisi.',
+  'ninePoints.inspector': 'Un inspecteur peut demander cette fiche, même sur papier.',
+  'ninePoints.source':
+    'Loi-programme (I) du 27 décembre 2006, art. 333 à 338, et arrêté royal du 7 juin 2013. Pas un avis juridique ; aucun juriste n’a vérifié cette fiche.',
   'leaving.title': 'Quand un travailleur part',
   'leaving.link': 'Départ : dates et points ouverts',
   'leaving.linkFor': 'Départ : dates et points ouverts pour {name}',
@@ -2780,7 +3167,7 @@ export const pagesFr: PageMessages = {
   'leaving.notFound': 'Ceci n’est pas un engagement terminé de votre propre entreprise.',
   'leaving.dates': 'Documents et dates',
   'leaving.c4':
-    'Certificat de chômage (C4) : au plus tard le dernier jour de travail, le {date} si c’est le dernier jour presté.',
+    'Certificat de chômage (C4) : au plus tard le dernier jour de travail, le {date} si c’est le dernier jour presté. Indiquez-y aussi les jours de repos compensatoire encore dus pour du travail un jour de repos du secteur (CCT 172954, art. 4 ; dès 2027 CCT 200903, art. 8).',
   'leaving.employment': 'Certificat de travail : à la fin du contrat, le {date}.',
   'leaving.dimona':
     'Dimona de sortie : au plus tard le {date}, premier jour ouvrable après la fin.',
@@ -2801,12 +3188,15 @@ export const pagesFr: PageMessages = {
   'leaving.absences': 'Absences planifiées après le dernier jour : {days}.',
   'leaving.weeks': 'Semaines avec des heures non approuvées, commençant le : {days}.',
   'leaving.rest': 'Repos compensatoire pas encore accordé, pour le travail du : {days}.',
+  'leaving.notGiven':
+    'Semaines approuvées non marquées comme transmises au service de paie, commençant le : {days}.',
+  'leaving.givenPart': 'semaines transmises au service de paie',
   'leaving.restPart': 'repos compensatoire',
   'leaving.vehicle': 'Véhicule encore attribué : {vehicle}.',
   'leaving.login': 'Le travailleur peut encore se connecter.',
   'leaving.unread': 'N’a pas pu être lu : {parts}.',
   'leaving.openHint':
-    'Flie examine le planning des deux mois suivant le dernier jour, les six dernières semaines d’heures et le repos compensatoire pour le travail des six dernières semaines.',
+    'Flie examine le planning des deux mois suivant le dernier jour, les six dernières semaines d’heures et le repos compensatoire pour le travail des six dernières semaines. Les semaines non transmises au service de paie n’apparaissent qu’à partir de la première semaine marquée dans Export de paie.',
   'leaving.printFacts': 'Imprimer cette page',
   'leaving.certificate': 'Certificat de travail',
   'leaving.certificateHint':
@@ -3093,7 +3483,7 @@ export const pagesFr: PageMessages = {
     'Totaux différents des chiffres approuvés : {count}. Le fichier ne peut pas encore être téléchargé. Rechargez la page ; si un total diffère encore, ouvrez la semaine dans Heures et vérifiez les lignes en gras.',
   'payroll.download': 'Télécharger le fichier de paie',
   'payroll.downloadHint':
-    'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne. Pour les heures travaillées, les dernières colonnes donnent les minutes au-delà de 8 et de 9 heures par jour, les minutes après 40 heures dans la semaine, et si le jour est un samedi, un dimanche ou un jour férié de votre calendrier. Ce sont des faits : votre service de paie décide s’il s’agit d’heures supplémentaires.',
+    'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne. Pour les heures travaillées, les dernières colonnes donnent les minutes au-delà de 8 et de 9 heures par jour, les minutes après 40 heures dans la semaine, si le jour est un samedi, un dimanche ou un jour férié de votre calendrier, et les minutes travaillées entre 20 h et 22 h et entre 22 h et 6 h. Le travail après minuit compte le jour où il a commencé. Les minutes de nuit sont vides pour les semaines approuvées avant que Flie les conserve. Ce sont des faits : votre service de paie décide s’il s’agit d’heures supplémentaires ou si un supplément est dû.',
   'payroll.daysOffHint':
     'Un jour de vacances approuvées que le calendrier de l’entreprise indique comme jour férié reçoit une ligne jour férié, et un jour de repos collectif une ligne jour de repos pour un travailleur indiqué comme ouvrier d’un employeur de la CP 124, avec les mêmes minutes ; la colonne day_off nomme le jour. Un jour des congés du bâtiment reste une ligne de vacances. Les minutes sont le temps demandé, pas des jours de vacances comptés.',
   'payroll.restDaysKept':
@@ -3171,6 +3561,12 @@ export const pagesFr: PageMessages = {
   'agency.noEmployers':
     'Il n’y a pas encore d’autre employeur. Ajoutez l’agence sous Travailleurs.',
   'agency.limits': 'Avant de demander des intérimaires',
+  'agency.limits.cases':
+    'Dans la construction, l’intérim n’est permis que dans trois cas : remplacer un ouvrier permanent en incapacité de travail, un surcroît temporaire de travail et un poste vacant (CCT CP 124 du 4 décembre 2014, art. 3).',
+  'agency.limits.union':
+    'Associez d’abord la délégation syndicale. Un surcroît de travail demande l’accord de sa majorité ; pour un poste vacant, elle est informée et consultée ; pour un remplacement, elle est informée. Sans délégation, l’agence signale un surcroît de travail au fonds social du travail intérimaire (CCT, art. 4 à 6).',
+  'agency.limits.agency':
+    'Ne faites appel qu’à une agence agréée pour la construction, et seulement si aucune obligation de retenue ne s’applique à votre entreprise (CCT, art. 7 et 8).',
   'agency.limits.unemployment':
     'En cas de chômage temporaire par manque de travail ou intempéries, des intérimaires ne peuvent pas faire le travail que font normalement vos ouvriers en chômage temporaire (loi du 24 juillet 1987, art. 1er, § 2, 1° ; CCT CP 124 du 4 décembre 2014, art. 12).',
   'agency.limits.dismissal':
@@ -3181,6 +3577,8 @@ export const pagesFr: PageMessages = {
     'Un contrat d’une seule journée n’est pas permis. Pour un surcroît temporaire de travail, un intérimaire peut rester 6 mois au maximum, et une entreprise de plus de 10 ouvriers peut utiliser au maximum 10 % des jours ouvrables de l’année précédente (CCT, art. 10 et 11).',
   'agency.limits.user':
     'Tant qu’un intérimaire travaille chez vous, votre entreprise répond des règles du travail sur le lieu de travail, comme la durée du travail, les jours fériés et le règlement de travail (loi du 24 juillet 1987, art. 19).',
+  'agency.limits.sanction':
+    'Si ces règles ne sont pas respectées, l’intérimaire peut être considéré comme engagé à durée indéterminée par votre entreprise, qui ne peut alors pas recourir à l’intérim pendant 12 mois (CCT, art. 15).',
   'agency.limits.source':
     'Des rappels pour la construction (CP 124), pas des contrôles : Flie n’enregistre pas pourquoi vous demandez un intérimaire. Il n’a pas été vérifié si la CCT a changé après 2015. Non validé par un spécialiste.',
   'agency.notes':
@@ -3208,6 +3606,49 @@ export const pagesFr: PageMessages = {
   'payroll.kind.rest-day': 'Jour de repos pendant des vacances (CP 124)',
   'payroll.kind.construction-catch-up-rest': 'Repos compensatoire construction (CP 124)',
   'payroll.kind.weather-stop': 'Arrêt pour intempéries après le début du travail (construction)',
+  'payrollGiven.title': 'Transmis au service de paie',
+  'payrollGiven.count':
+    '{given} des {total} semaines approuvées de ce fichier sont marquées comme transmises au service de paie.',
+  'payrollGiven.open': 'Non marquées : {names}.',
+  'payrollGiven.changed':
+    'Rouverte après transmission au service de paie : {names}. Le service de paie a peut-être encore les heures précédentes ; signalez ce qui a changé.',
+  'payrollGiven.mark': 'Marquer cette semaine comme transmise',
+  'payrollGiven.markPeriod':
+    'Marquer comme transmises au service de paie : {count} semaines approuvées',
+  'payrollGiven.unmark': 'Retirer la marque',
+  'payrollGiven.marked': 'Marqué comme transmis au service de paie.',
+  'payrollGiven.unmarked': 'La marque est retirée.',
+  'payrollGiven.weekChanged':
+    'Une semaine a été rouverte ou approuvée à nouveau entre-temps ; rien n’a donc été marqué. Rechargez la page et téléchargez à nouveau le fichier.',
+  'payrollGiven.hint':
+    'Appuyez ici après avoir transmis le fichier ; le téléchargement ne marque rien. La page pour un travailleur qui part montre alors les semaines sans marque.',
+  'payrollGiven.periodHint':
+    'Appuyez ici après avoir transmis le fichier. Chaque semaine qui se termine dans cette période est marquée. Une semaine qui continue après est marquée avec le fichier suivant.',
+  'payrollCheck.title': 'Essayer les codes avec un exemple',
+  'payrollCheck.intro':
+    'Flie crée un fichier d’une semaine inventée, avec trois personnes qui n’existent pas et chaque type d’heures. Faites-le lire comme test par votre logiciel ou service de paie, sans payer personne, avant d’envoyer de vraies heures.',
+  'payrollCheck.which': 'Quels codes ?',
+  'payrollCheck.form': 'Les codes du formulaire ci-dessus, pas encore enregistrés',
+  'payrollCheck.broken':
+    'L’exemple de Flie lui-même ne correspond pas. N’utilisez pas ce fichier et signalez l’erreur.',
+  'payrollCheck.shared':
+    'Un seul code pour plusieurs types : {codes}. Le service de paie ne peut pas distinguer ces heures par le code.',
+  'payrollCheck.without':
+    'Sans code : {kinds}. Ces lignes sont dans le fichier avec un code vide. Laissez-les ainsi si vous ne les utilisez jamais.',
+  'payrollCheck.download': 'Télécharger le fichier d’exemple',
+  'payrollCheck.type':
+    'Saisissez ensuite les heures lues par le service de paie pour chaque code, par exemple 36:32 ou 36,53. Flie les compare et ne conserve rien.',
+  'payrollCheck.row': '{code} : {hours} attendues',
+  'payrollCheck.same': 'Identique.',
+  'payrollCheck.different': 'Différent. Vérifiez ce code avec votre service de paie.',
+  'payrollCheck.unreadable': 'Saisissez des heures comme 36:32 ou 36,53.',
+  'payrollCheck.differs': 'Codes avec d’autres heures que l’exemple : {count}.',
+  'payrollCheck.allSame': 'Le service de paie a lu chaque code comme dans l’exemple.',
+  'payrollCheck.progress': '{done} sur {total} comparés et identiques.',
+  'payrollCheck.wholeDay':
+    'Une journée entière de congé vaut 24:00 dans le fichier, avec « yes » dans la colonne whole_day. Si le service de paie y lit 24 heures à payer, demandez-lui comment il veut recevoir les journées entières.',
+  'payrollCheck.limits':
+    'L’exemple montre si les codes et les heures arrivent. Il ne montre pas si la paie est correcte.',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
     'Saisissez le code que votre prestataire de paie utilise pour chaque type d’heures ; Flie ne connaît les codes d’aucun prestataire. Une version enregistrée ne change jamais : pour modifier un code, enregistrez une nouvelle version à partir d’un lundi ultérieur.',
@@ -3576,7 +4017,7 @@ export const pagesFr: PageMessages = {
   'emissions.summary': 'Émissions : {facts}',
   'emissions.notRecorded': 'non renseignées',
   'emissions.hint':
-    'D’après le certificat d’immatriculation. Encodez un hybride selon son carburant thermique, comme la Flandre et Bruxelles le jugent. Le décret wallon admet un hybride émettant au maximum 50 g de CO2 par km, quel que soit son moteur ; Flie n’enregistre pas le CO2, vérifiez-le vous-même.',
+    'D’après le certificat d’immatriculation. Encodez un hybride selon son carburant thermique, comme la Flandre et Bruxelles le jugent. Le décret wallon admet un hybride émettant au maximum 50 g de CO2 par km, quel que soit son moteur ; indiquez le CO₂ pour cela.',
   'emissions.fuel': 'Carburant',
   'emissions.category': 'Catégorie',
   'emissions.euro': 'Norme Euro',
@@ -3723,6 +4164,29 @@ export const pagesFr: PageMessages = {
   'planZones.dayPassDone': 'Pass journalier enregistré.',
   'planZones.why.n1-class':
     'la règle de {zone} distingue les camionnettes par classe de poids et la classe du véhicule n’est pas renseignée',
+  'planZones.why.n2-mass':
+    'la règle de {zone} distingue les camions N2 à 2 610 kg et la masse de référence du véhicule n’est pas enregistrée',
+  'planZones.why.derogation':
+    'La règle du {date} n’admet une grue mobile qu’avec une dérogation, et aucune n’est enregistrée pour ce jour.',
+  'emissions.n2Mass': 'Masse de référence (camion N2)',
+  'emissions.n2Mass.light': 'jusqu’à 2 610 kg',
+  'emissions.n2Mass.heavy': 'plus de 2 610 kg',
+  'emissions.crane': 'Grue mobile',
+  'emissions.craneHint':
+    'Uniquement un véhicule de catégorie N3 non équipé pour le transport de marchandises et muni d’une grue d’un moment de levage d’au moins 400 kNm. Un camion avec une grue de chargement n’en est pas une.',
+  'emissions.lettersHint':
+    'Sur le certificat de conformité, rubrique 47, l’Euro VI d’un camion porte une lettre. Choisissez Euro VI-D ou VI-E si elle est D ou E, et Euro 6 pour A, B ou C.',
+  'emissions.hybridCo2': 'CO₂ en g/km (hybrides uniquement)',
+  'emissions.hybridShort': 'hybride, {co2} g CO₂/km',
+  'zones.hybridUpTo': 'hybrides jusqu’à {co2} g CO₂/km',
+  'zones.hybridMaxCo2':
+    'Uniquement les hybrides jusqu’à ce CO₂ en g/km (laisser vide pour tous les véhicules)',
+  'zones.onlyCranes': 'Uniquement les grues mobiles',
+  'zones.access.derogation': 'Uniquement avec une dérogation',
+  'zones.rule.derogation': '{fuel} — {categories} : uniquement avec une dérogation',
+  'zones.error.accessForKind':
+    'Une grue mobile peut entrer, ne peut pas entrer, ou uniquement avec une dérogation.',
+  'zones.error.hybrid': 'Saisissez le CO₂ en nombre entier de 0 à 999.',
   'planZones.why.no-estimate':
     'la norme Euro n’est pas renseignée et ne peut pas être estimée pour {zone} d’après la date de première immatriculation ; lisez-la sur le certificat d’immatriculation',
   'planZones.why.estimated':
@@ -3736,8 +4200,23 @@ export const pagesFr: PageMessages = {
   'planZones.withdrawReason': 'Raison (facultatif)',
   'planZones.withdrawSave': 'Retirer',
   'planZones.withdrawDone': 'Pass journalier retiré.',
-  'planZones.error.withdrawn': 'Ce pass journalier est déjà retiré.',
+  'planZones.error.withdrawn': 'C’est déjà retiré.',
   'planZones.error.withdrawReason': 'Limitez la raison à 200 caractères.',
+  'planZones.recordDerogation': 'Enregistrer une dérogation ou une autorisation',
+  'planZones.derogationHint':
+    'Enregistrez-la seulement quand l’autorité l’a accordée, avec le premier et le dernier jour de la décision. Une demande encore en cours ne compte pas. Flie ne vérifie pas la décision.',
+  'planZones.firstDay': 'Premier jour',
+  'planZones.lastDay': 'Dernier jour',
+  'planZones.derogationSave': 'Enregistrer',
+  'planZones.derogation': 'Dérogation ou autorisation enregistrée du {from} au {to} inclus.',
+  'planZones.derogationRef':
+    'Dérogation ou autorisation enregistrée du {from} au {to} inclus : {reference}',
+  'planZones.derogationDone': 'Dérogation ou autorisation enregistrée.',
+  'planZones.derogationWithdraw': 'Retirer la dérogation ou l’autorisation',
+  'planZones.derogationWithdrawHint':
+    'Retirez-la si elle a été enregistrée par erreur. L’avertissement réapparaît alors. Flie la garde dans l’historique d’audit.',
+  'planZones.derogationWithdrawn': 'Dérogation ou autorisation retirée.',
+  'planZones.error.lastDay': 'Le dernier jour ne peut pas précéder le premier jour.',
   'crewMessages.title': 'Messages pour l’équipe',
   'crewMessages.waiting': '{count} à confirmer',
   'crewMessages.offline': 'Pas de connexion : voici les messages de votre dernière visite.',
@@ -3779,6 +4258,8 @@ export const pagesFr: PageMessages = {
     'Destinataires qui travaillent ce jour-là pour une autre entreprise : {count} ({employers}). Aucun contrat de la chaîne du projet de ce chantier auquel votre entreprise est partie n’indique qu’il détermine les instructions que vous pouvez leur donner. Les instructions aux travailleurs d’un autre employeur ne sont permises que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Un administrateur peut enregistrer la clause dans la chaîne du projet sous Chantiers. Vous pouvez quand même envoyer le message ; Flie ne décide rien, et ceci n’a pas été vérifié par un spécialiste.',
   'crewMessages.translateHint':
     'Tapez ou collez chaque version vous-même, ou faites-la vérifier par quelqu’un qui parle la langue. Si ce navigateur a un traducteur intégré, il peut proposer une version sur cet appareil ; relisez-la et corrigez-la avant l’envoi. Un message envoyé ne peut plus être modifié.',
+  'crewMessages.dutch':
+    'Votre entreprise a-t-elle un siège d’exploitation dans la région de langue néerlandaise ? Alors les consignes écrites au personnel doivent être en néerlandais (décret flamand du 19 juillet 1973, art. 2, 4 et 5) : ajoutez une version néerlandaise à côté de celles que votre équipe lit. Pour Bruxelles, la Wallonie et les communes à régime linguistique spécial, demandez à votre conseiller.',
   'crewMessages.duplicateLanguage': 'Chaque langue ne peut avoir qu’une version.',
   'crewMessages.emptyTranslation': 'Remplissez chaque version, ou retirez celle qui est vide.',
   'crewMessages.askConfirmation': 'Demander à chacun de confirmer la lecture',
@@ -3880,7 +4361,13 @@ export const pagesFr: PageMessages = {
   'installed.powerW': 'Puissance (kW)',
   'installed.customer': 'Client',
   'installed.customerHint':
-    'Un nom ou un numéro de TVA, et une adresse e-mail ou un numéro de téléphone.',
+    'Pour un particulier : prénom et nom. Pour une entreprise : un nom ou un numéro de TVA. Aussi une adresse e-mail ou un numéro de téléphone.',
+  'installed.boiler.flanders':
+    'Flandre : pas de chaudière au mazout dans une construction neuve ou une rénovation énergétique lourde dont le permis est demandé à partir du 1er janvier 2022. Dans les autres bâtiments, seulement si le réseau de gaz n’est pas dans la rue ou ne peut pas être raccordé (décret flamand sur l’énergie, art. 11.1/1.3).',
+  'installed.boiler.brussels':
+    'Bruxelles : depuis le 1er juin 2025, une nouvelle chaudière à combustible liquide ne peut fonctionner qu’avec un combustible liquide renouvelable, avec un rendement et des émissions de particules équivalents à une chaudière gaz à condensation. Une construction neuve dont le permis est demandé à partir du 1er janvier 2025 se chauffe uniquement à l’électricité ou aux énergies renouvelables. Des dérogations existent : demandez à Bruxelles Environnement (code bruxellois de l’air, du climat et de l’énergie, art. 2.2.28).',
+  'installed.boiler.wallonia':
+    'Wallonie : à partir du 1er janvier 2031, une chaudière au mazout ne peut plus être placée dans un bâtiment existant (décret sur la performance énergétique des bâtiments, art. 71/1, inséré par le décret du 2 juillet 2026). Demandez à la région les règles pour les constructions neuves.',
   'installed.customerName': 'Nom ou entreprise',
   'installed.customerFirstName': 'Prénom',
   'installed.customerEmail': 'E-mail',
@@ -3912,6 +4399,7 @@ export const pagesFr: PageMessages = {
   'installed.gap.inverter': 'puissance de l’onduleur',
   'installed.gap.panels': 'puissance des panneaux',
   'installed.gap.capacity': 'capacité utilisable',
+  'installed.gap.power': 'puissance',
   'installed.gap.customer': 'nom ou numéro de TVA du client',
   'installed.gap.contact': 'e-mail ou téléphone du client',
   'installed.error.stale':
@@ -3926,11 +4414,13 @@ export const pagesFr: PageMessages = {
   'installed.error.customerEmail': 'L’adresse e-mail du client n’est pas correcte.',
   'notices.title': 'Déclarations de l’installateur',
   'notices.hint':
-    'Ce que vous avez placé en Flandre, par mois pour Fluvius et par trimestre pour l’agence de l’énergie VEKA. Vous envoyez chaque liste vous-même ; Flie n’envoie rien.',
+    'Ce que vous avez placé : en Flandre par mois pour Fluvius et par trimestre pour l’agence de l’énergie VEKA, à Bruxelles par chantier pour Sibelga. Pour la Wallonie, vous voyez qui doit encore déclarer. Vous envoyez tout vous-même ; Flie n’envoie rien.',
   'notices.elsewhere':
-    'Les pompes à chaleur, les points de recharge et les appareils à Bruxelles et en Wallonie ne figurent sur aucune liste ici. La feuille du client, sur le bon de travail, dit ce qui est connu. Les appareils sont conservés {years} ans.',
+    'Les pompes à chaleur et points de recharge flamands n’y figurent pas, ni les chaudières au mazout hors de Flandre. La feuille du client, sur l’ordre de travail, dit ce qui est connu. Les appareils sont conservés {years} ans.',
   'notices.list.fluvius': 'Panneaux solaires et batteries pour Fluvius : {period}',
   'notices.list.veka': 'Chaudières au mazout pour VEKA : {period}',
+  'notices.list.sibelga': 'Bruxelles, à annoncer à Sibelga : {period}',
+  'notices.list.wallonia': 'Wallonie, le client déclare lui-même : {period}',
   'notices.period.none': 'pas encore de jour',
   'notices.period.quarter': 'trimestre {quarter} de {year}',
   'notices.noDay': 'Notez le jour du placement pour les mettre sur une liste.',
@@ -3944,6 +4434,10 @@ export const pagesFr: PageMessages = {
     'Comparez d’abord le fichier avec la liste d’exemple du portail : Fluvius ne publie pas les noms exacts des colonnes, la forme des dates ni le séparateur. Le numéro de registre national reste vide, car Flie ne le conserve jamais. N’enregistrez pas le fichier dans Excel : cela peut modifier les codes EAN.',
   'notices.veka':
     'VEKA demande la date, le lieu et l’installateur. Les chaudières d’occasion et les corps de chaudière comptent aussi.',
+  'notices.sibelga':
+    'Sibelga demande une annonce par chantier, pas une liste. Le règlement bruxellois cite l’installateur avec le client : panneaux solaires, points de recharge et, par prudence, batteries avant le placement (art. 3.25, § 7, et 3.71, § 3), et tout avant la mise en service (art. 2.5). Ce même article cite aussi trente jours après ; lequel prévaut n’est pas clair. Si rien n’est encore annoncé, faites-le tout de suite. Des panneaux de plus de 10,8 kW, une batterie plus grande, et des points de recharge de plus de 25 kVA au total ou qui réinjectent demandent d’abord une demande de travaux.',
+  'notices.wallonia':
+    'En Wallonie, le règlement technique demande l’annonce au client (art. I.15, § 1), avant la mise en service : panneaux solaires, batteries, points de recharge, et pompes à chaleur à partir de 4 kW de chaleur. Au-delà de 10 kVA, le gestionnaire de réseau doit d’abord autoriser le raccordement. Nous n’avons trouvé aucune obligation pour l’installateur. Donnez au client la feuille de l’ordre de travail, et notez ici le jour où il l’a déclaré. Selon la CWaPE, ce texte s’applique depuis le 30 novembre 2026.',
   'notices.installer': 'Installateur : {name}',
   'notices.copy': 'Copier la liste',
   'notices.copied': 'Copié.',
@@ -3952,16 +4446,19 @@ export const pagesFr: PageMessages = {
   'notices.download': 'Télécharger le fichier pour Fluvius (panneaux solaires : {count})',
   'notices.linkFluvius': 'Ouvrir la page de Fluvius (nouvel onglet)',
   'notices.linkVeka': 'Ouvrir la page de VEKA (nouvel onglet)',
+  'notices.linkSibelga': 'Ouvrir la page de Sibelga (nouvel onglet)',
   'notices.sentOn': 'Envoyé le',
+  'notices.declaredOn': 'Déclaré par le client le',
   'notices.reference': 'Référence (facultatif)',
   'notices.markSent': 'Marquer comme envoyé ({count})',
   'notices.marked': 'Marqué comme envoyé : {count}.',
   'notices.stale':
     'Quelqu’un a modifié un appareil entre-temps. Rien n’est donc marqué. Vérifiez la liste et réessayez.',
   'notices.none':
-    'Pas encore de panneaux solaires, de batteries ni de chaudières au mazout en Flandre. Ajoutez-les à un bon de travail, depuis la page du chantier.',
+    'Aucun appareil à placer sur une liste pour l’instant. Ajoutez-les sur un ordre de travail, depuis la page du chantier.',
   'notices.due.fluvius': '{period}, pour Fluvius : liste pas marquée comme envoyée ({count})',
   'notices.due.veka': '{period}, pour VEKA : liste pas marquée comme envoyée ({count})',
+  'notices.due.sibelga': '{period}, pour Sibelga : pas noté comme annoncé ({count})',
   'notices.openPage': 'Ouvrir les listes',
   'fire.back': 'Retour au chantier',
   'fire.title': 'Travaux dans l’entreprise d’un client',
@@ -4002,6 +4499,10 @@ export const pagesFr: PageMessages = {
   'fire.risksSentOn': 'Nos risques transmis au client le',
   'fire.informationReceivedOn': 'Informations de sécurité du client reçues le',
   'fire.crewToldOn': 'Transmises à l’équipe le',
+  'fire.tellCrew': 'L’écrire à l’équipe',
+  'fire.tellCrewHint':
+    'Ouvre les messages d’équipe du chantier avec une première ligne. Ajoutez-y les instructions du client, envoyez le message, puis indiquez le jour ci-dessus. Enregistrez d’abord cette page.',
+  'fire.crewMessage': '{work} : consignes de sécurité et d’incendie du client :\n',
   'fire.signedOn': 'Permis de feu signé reçu le',
   'fire.signedInfoOn': 'Fiche signée reçue le',
   'fire.validFrom': 'Valable du',
@@ -4021,6 +4522,8 @@ export const pagesFr: PageMessages = {
   'fire.sheet.language.nl': 'Néerlandais',
   'fire.sheet.language.fr': 'Français',
   'fire.sheet.language.en': 'Anglais',
+  'fire.sheet.letter':
+    'Avec une lettre d’accompagnement qui demande au client de remplir sa partie',
   'fire.sheet.print': 'Imprimer',
   'fire.error.stale':
     'Quelqu’un d’autre a enregistré avant vous. Voici sa version ; refaites votre modification.',
@@ -4082,6 +4585,8 @@ export const pagesFr: PageMessages = {
     'Flie a reçu ce constat le {date}. Les 24 heures courent à partir de la découverte, que Flie ne connaît pas.',
   'groundWorks.early':
     'Demande faite plus de 40 jours ouvrables avant le jour prévu ; le décret KLIP demande d’introduire la demande au plus tôt 40 jours ouvrables à l’avance (art. 8). Non validé par un spécialiste.',
+  'groundWorks.registration':
+    'Ne pas demander les plans, ou les demander trop tard, peut aussi entraîner la suspension ou la suppression de l’enregistrement KLIP d’un demandeur professionnel (arrêté du Gouvernement flamand du 20 mars 2009, art. 4, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'snags.title': 'Réserves',
   'snags.titleFor': 'Réserves sur {site}',
   'snags.cardTitle': 'Réserves',
@@ -4188,6 +4693,12 @@ export const pagesFr: PageMessages = {
   'dossier.cancel': 'Annuler',
   'dossier.askAdviser':
     'Détaché en Belgique, sans {kinds} valable renseigné. Une déclaration Limosa est due avant le début du travail d’un travailleur détaché, sauf dispense, et votre entreprise doit signaler un travailleur qui ne peut pas montrer l’accusé de réception (le formulaire L-1). Pour un A1, demandez à votre conseiller.',
+  'dossier.longPosting':
+    'À partir du {from}, quand ce détachement dépasse douze mois, davantage de conditions belges de salaire et de travail s’appliquent. Si l’employeur qui détache envoie une notification motivée au plus tard le {notice}, ce sera à partir du {later}. Demandez-lui ce qu’il prévoit.',
+  'dossier.longPostingPassed':
+    'Ce détachement dépasse douze mois : davantage de conditions belges de salaire et de travail s’appliquent depuis le {from}, ou à partir du {later} si l’employeur qui détache a envoyé une notification motivée au plus tard le {notice}. Demandez-lui ce qu’il en est.',
+  'dossier.longPostingLimit':
+    'Compté depuis le début enregistré ici. Un détachement antérieur compte aussi, tout comme les mois d’un collègue détaché que cette personne remplace pour la même tâche au même endroit (loi du 5 mars 2002, art. 5, § 2).',
   'dossier.limosaSeen': 'Récépissé Limosa vu le',
   'dossier.limosaToday': 'Vu aujourd’hui',
   'dossier.limosaOf': 'Récépissé Limosa de {name}',
@@ -4409,13 +4920,13 @@ export const pagesFr: PageMessages = {
     'Conseil tiré de l’arrêté royal du 25 janvier 2001 concernant les chantiers temporaires ou mobiles, calculé à partir des faits enregistrés ici. Les jours sont des jours calendrier. Flie ne dépose rien, ne décide rien et ne bloque rien, et aucun spécialiste n’a vérifié cette lecture.',
   'coordination.notice.title': 'Avis préalable à l’inspection du travail',
   'coordination.notice.likelyRisk':
-    'Un avis préalable semble nécessaire : une activité à risque sur un chantier de plus de cinq jours ouvrables (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+    'Un avis préalable semble nécessaire : une activité à risque sur un chantier de plus de cinq jours ouvrables (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46). Le maître d’œuvre chargé de l’exécution, comme l’entrepreneur, l’envoie ; s’il y en a plusieurs, chacun qui commence en premier (art. 45).',
   'coordination.notice.likelyRiskDays':
-    'Un avis préalable semble nécessaire : les activités à risque durent ensemble {days} jours ouvrables, soit plus de cinq (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+    'Un avis préalable semble nécessaire : les activités à risque durent ensemble {days} jours ouvrables, soit plus de cinq (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46). Le maître d’œuvre chargé de l’exécution, comme l’entrepreneur, l’envoie ; s’il y en a plusieurs, chacun qui commence en premier (art. 45).',
   'coordination.notice.readings':
     'Les activités à risque enregistrées durent ensemble {days} jours ouvrables, soit cinq au plus, mais le chantier dure plus longtemps. L’art. 45, 1° peut viser l’une ou l’autre durée : vérifiez auprès de votre conseiller en prévention ou de l’inspection du travail.',
   'coordination.notice.likelySize':
-    'Un avis préalable semble nécessaire : l’importance présumée de l’art. 26, § 2 (art. 45, 2°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+    'Un avis préalable semble nécessaire : l’importance présumée de l’art. 26, § 2 (art. 45, 2°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46). Le maître d’œuvre chargé de l’exécution, comme l’entrepreneur, l’envoie ; s’il y en a plusieurs, chacun qui commence en premier (art. 45).',
   'coordination.notice.notIndicated':
     'D’après les faits enregistrés, le chantier ne remplit aucun des deux motifs de l’art. 45 pour un avis préalable.',
   'coordination.notice.unknown':
@@ -4590,8 +5101,10 @@ export const pagesFr: PageMessages = {
     'Les pompes sont commandées automatiquement, pour que la nappe ne baisse pas plus que chaque phase ne l’exige.',
   'siteWater.cascade':
     'Dans cet ordre : pomper moins ou rendre l’eau au sol, l’utiliser, la rejeter dans une eau de surface ou une évacuation d’eau de pluie, et seulement ensuite à l’égout.',
+  'siteWater.return':
+    'De l’eau est-elle pompée d’une fouille pendant plus de 30 jours, et est-elle assez propre ? Alors une partie au moins retourne au sol si c’est possible à moins de 200 m de conduite (500 m pour la classe 1 de plus de six mois). Si la nappe est aussi rabattue à plus de 6 m sous le sol : au moins 75 %. Le permis peut en décider autrement. Pas pour des travaux autorisés ou notifiés avant le 1er juillet 2025 et commencés au plus tard le 31 décembre 2026.',
   'siteWater.sewer':
-    'Plus de 10 m³ par heure à l’égout public exige l’autorisation expresse de l’exploitant de la station d’épuration à laquelle il est raccordé.',
+    'Pas de rejet à l’égout public si une eau de surface ou une évacuation d’eau de pluie se trouve à moins de 200 m. Plus de 10 m³ par heure à l’égout public exige l’autorisation expresse de l’exploitant de la station d’épuration à laquelle il est raccordé.',
   'siteWater.stop':
     'Ne rabattez pas la nappe plus longtemps que la phase ne l’exige. Si le projet s’arrête plus de quatre semaines, adaptez le rabattement selon un plan approuvé par un expert.',
   'siteWater.sample':
@@ -4666,6 +5179,78 @@ export const pagesFr: PageMessages = {
     'Pour ce stockage classé : un panneau lisible à l’entrée, une personne responsable désignée, un plan de travail, et un registre ou la collection des bons, conservés jusqu’à trois ans au moins après la fin du chantier.',
   'siteWaste.wallonia.source':
     'Décret wallon du 9 mars 2023 relatif aux déchets et arrêté du Gouvernement wallon du 27 mai 2004 sur le stockage sur chantier (coordination officieuse), lus dans le texte conservé pour Flie. Une sélection : la quantité à partir de laquelle le stockage est classé et les règles de tri détaillées n’ont pas été lues. Non validé par un spécialiste.',
+  'siteRules.office': 'Ce que le bureau organise',
+  'siteAsbestosFlanders.title': 'Enlever de l’amiante (Flandre)',
+  'siteAsbestosFlanders.release':
+    'Aucune fibre ni poussière d’amiante ne peut se libérer pendant le transport, le chargement ou le déchargement des déchets. Emballez-les ou couvrez-les.',
+  'siteAsbestosFlanders.method':
+    'Mouillez ou fixez d’abord le matériau. Enlevez les éléments un par un, de préférence à la main avec des outils manuels, et seulement en dernier recours avec des outils à rotation lente. Ne les jetez pas, ne les cassez pas et stockez-les dans un emballage fermé. Portez un masque antipoussière P3 ou équivalent. Aucun mineur ne peut être présent.',
+  'siteAsbestosFlanders.tools':
+    'N’utilisez jamais sur l’amiante des outils rapides comme des disques à poncer, meuleuses ou foreuses, ni un nettoyeur à haute pression ou un compresseur d’air.',
+  'siteAsbestosFlanders.apart':
+    'Stockez l’amiante à part et ne le mélangez jamais avec d’autres déchets de démolition.',
+  'siteAsbestosFlanders.who':
+    'Sans entreprise spécialisée, vous ne pouvez enlever que ce qui se détache par des gestes simples, comme dévisser : l’amiante lié qui n’est pas abîmé ou qui ne montre pas de fibres libres ; l’amiante lié abîmé dans une application extérieure, sans tiers présents ; et les cordons, joints, garnitures et garnitures de frein. L’état de l’amiante lié ne peut pas changer pendant l’enlèvement. Une entreprise spécialisée fait tout le reste.',
+  'siteAsbestosFlanders.federal':
+    'Les règles fédérales sur la sécurité des travailleurs, comme l’inventaire, la notification et la formation, s’appliquent aussi. Elles peuvent être plus strictes.',
+  'siteAsbestosFlanders.source':
+    'VLAREM II, art. 6.4.0.1, lu le 24 décembre 2026. Les règles sur les déchets d’amiante et l’inventaire amiante ne figurent pas ici. Non validé par un spécialiste. Flie ne notifie rien et n’arrête aucun travail.',
+  'siteDischarge.title': 'Rejeter l’eau pompée (Flandre)',
+  'siteDischarge.order':
+    'Ne rejetez que ce que vous ne pouvez ni pomper en moins, ni rendre au sol, ni utiliser. N’utilisez pas l’eau pompée sur ou près d’une parcelle peut-être polluée. Pas d’égout si une eau de surface ou un égout pluvial est accessible par le domaine public avec une conduite d’au plus 200 m, sauf si le permis en dispose autrement.',
+  'siteDischarge.surface':
+    'Tout rejet non classé, même vers un égout, et tout rejet classé sauf vers un égout relié à une station d’épuration : un pH de 6,5 à 9, ou le pH naturel de l’eau souterraine, au plus 60 mg/l de matières en suspension et une DBO d’au plus 25 mg/l. Un tel rejet classé contient aussi au plus 0,5 ml/l de matières décantables, 5 mg/l d’huiles et substances semblables et 3 mg/l de détergents. Le permis peut fixer d’autres valeurs.',
+  'siteDischarge.sewer':
+    'Classé, vers un égout public relié à une station d’épuration : un pH de 6 à 9,5, au plus 1 g/l de matières en suspension et 0,5 g/l de graisses et d’huiles, et rien qui mette en danger le personnel des égouts, bouche ou abîme les conduites, ou gêne les pompes et l’épuration.',
+  'siteDischarge.flow':
+    'Pour rejeter plus de 10 m³ par heure dans un égout public relié à une station d’épuration, il faut d’abord l’accord exprès de l’exploitant de la station.',
+  'siteDischarge.measure': 'Pour un rejet classé, le volume et la qualité de l’eau sont mesurés.',
+  'siteDischarge.class':
+    'Le rejet a sa propre classe, en plus du pompage lui-même (rubrique 3.8). S’il faut une notification ou un permis dépend entre autres des substances dangereuses, du volume par jour et de la durée.',
+  'siteDischarge.hazardous':
+    'Les substances dangereuses (annexe 2C) ne peuvent être rejetées que dans les limites du permis, ou sous la valeur de contrôle de l’annexe 2.3.1, article 3. Faites analyser l’eau près d’une parcelle polluée.',
+  'siteDischarge.source':
+    'VLAREM II, art. 4.2.9.1 (depuis le 8 avril 2025), art. 5.53.6.1.3 et 6.2.2.1.2, § 5, et annexe 1, rubrique 3.8 (version du 3 novembre 2026), lus le 24 décembre 2026. Une sélection. Non validé par un spécialiste. Flie ne mesure et ne notifie rien.',
+  'siteHours.title': 'Horaires d’un chantier (Bruxelles)',
+  'siteHours.hours':
+    'Travaillez seulement du lundi au vendredi entre 7 h et 19 h, et pas les jours fériés. Cela vaut aussi pour les livraisons et la mise en marche du chantier.',
+  'siteHours.loud':
+    'Battre des pieux ou des palplanches, concasser des débris et utiliser des marteaux-piqueurs : seulement entre 7 h et 16 h.',
+  'siteHours.posted':
+    'Si d’autres horaires s’appliquent, la décision ou la demande est affichée sur le chantier.',
+  'siteHours.trees':
+    'Arbres et haies à conserver à l’intérieur de l’îlot : ne stockez pas de matériaux, ne manœuvrez pas et n’installez pas de baraques au-dessus des racines, et protégez les racines, le tronc et la couronne.',
+  'siteHours.scope':
+    'Ces horaires ne valent pas pour les particuliers qui travaillent à leur propre habitation avec des nuisances normales, pour les voies de chemin de fer, de métro et de tram, ni pour les travaux soumis aux règles des chantiers en voirie.',
+  'siteHours.other':
+    'D’autres horaires sont possibles pour un chantier hors des zones habitées, pour un travail sans nuisance sonore, et pour un travail qui ne peut pas être interrompu pour des raisons techniques, de sécurité ou de trafic. Si le chantier a un permis d’environnement, consultez ce permis.',
+  'siteHours.request':
+    'Le maître de l’ouvrage demande d’autres horaires au bourgmestre par lettre recommandée, au moins dix jours ouvrables avant. Sans décision dans les sept jours ouvrables, les horaires demandés ne s’appliquent que si le travail est réellement un de ces cas.',
+  'siteHours.permit':
+    'Certains chantiers demandent aussi une déclaration environnementale à la commune avant le début (classe 3) : entre autres avec plus de 50 kW de puissance installée, ou si plus de 500 m² sont transformés ou démolis dans un bâtiment, un ouvrage d’art ou une conduite autorisés avant le 1er octobre 1998. Voir la rubrique 28-1 de la liste bruxelloise.',
+  'siteHours.source':
+    'Règlement régional d’urbanisme du 21 novembre 2006, titre III, lu le 24 décembre 2026. La Région prépare un nouveau règlement : vérifiez s’il s’applique déjà. La commune ou le permis peut demander plus. Non validé par un spécialiste. Flie n’envoie rien.',
+  'siteWaterBrussels.title': 'Rabattre la nappe (Bruxelles)',
+  'siteWaterBrussels.before':
+    'Ne démarrez pas de pompe à moteur pour rabattre la nappe pour des travaux avant que la déclaration ou le permis soit en ordre. Il n’y a pas de volume minimal.',
+  'siteWaterBrussels.follow':
+    'Suivez le permis : le volume maximal par jour, les relevés du compteur, la destination de l’eau, la durée et ce qu’il faut faire à la fin. Surveillez les puits, conduites et bâtiments proches.',
+  'siteWaterBrussels.meter':
+    'Pompez à travers un compteur conforme et conservez ses relevés. Un compteur mobile est vérifié chaque année par un organisme agréé.',
+  'siteWaterBrussels.which':
+    'Le dossier va toujours à Bruxelles Environnement, pas à la commune : une déclaration (classe 1C), ou un permis (classe 1D) dans un site Natura 2000 ou une réserve naturelle ou forestière. Le volume ne change rien (rubrique 62-1).',
+  'siteWaterBrussels.outside':
+    'Hors de ces règles : pomper sans moteur, traiter une eau souterraine polluée, et les pompes qui gardent au sec la cave d’un bâtiment qui existait déjà le 1er avril 2019. L’eau souterraine polluée a ses propres règles : un expert en pollution du sol doit d’abord préparer le dossier.',
+  'siteWaterBrussels.file':
+    'Le dossier contient entre autres un plan avec les points exacts, le nombre et la profondeur des puits, le niveau de la nappe mesuré sur le chantier, l’abaissement attendu, le volume maximal par jour avec son calcul, l’analyse du sous-sol par un géologue, la pollution connue à proximité, la destination de l’eau, les mesures pour les environs et le planning.',
+  'siteWaterBrussels.consent':
+    'Si la pompe se trouve sur la parcelle d’autrui, joignez l’accord écrit du propriétaire.',
+  'siteWaterBrussels.polluted':
+    'Si la parcelle est en catégorie 3 ou 4 de l’inventaire de l’état du sol, consultez d’abord un expert en pollution du sol.',
+  'siteWaterBrussels.driller':
+    'Une entreprise de forage agréée ne devient obligatoire qu’à partir d’une date que le ministre doit encore fixer, selon les explications lues.',
+  'siteWaterBrussels.source':
+    'Arrêté bruxellois du 8 novembre 2018 sur les captages d’eau souterraine (en vigueur depuis le 1er avril 2019, la liste des classes et explications de Bruxelles Environnement, lus le 24 décembre 2026. Les modifications ultérieures n’ont pas été vérifiées. Non validé par un spécialiste. Flie n’enregistre et n’introduit rien.',
   'siteFinds.jump': 'Découvertes archéologiques',
   'siteFinds.stop':
     'Vous avez trouvé dans le sol quelque chose qui peut être archéologique, comme un vieux mur, une tombe, de la poterie ou des monnaies ? Arrêtez à cet endroit et prévenez tout de suite votre chef de chantier. Ce conseil et ces exemples viennent de Flie ; les lignes ci-dessous viennent du texte.',
@@ -4720,10 +5305,10 @@ export const pagesFr: PageMessages = {
   'siteAsbestos.close':
     'Signalez et délimitez ces zones et tenez à l’écart les personnes non autorisées.',
   'siteAsbestos.resume':
-    'Ne reprenez que lorsque le matériau est analysé, l’inventaire à jour et vos travailleurs protégés.',
+    'Ne reprenez que lorsque le matériau est analysé, l’inventaire et le programme de gestion à jour, le plan de travail adapté si nécessaire et vos travailleurs protégés.',
   'siteAsbestos.works': 'Si les travaux mêmes concernent l’amiante',
   'siteAsbestos.who':
-    'Seules des entreprises agréées peuvent démolir ou enlever de l’amiante. Une entreprise reprise sur la liste du SPF Emploi peut aussi effectuer les « traitements simples » de l’annexe VI.3-2.',
+    'Seules des entreprises agréées peuvent démolir ou enlever de l’amiante. Une entreprise reprise sur la liste du SPF Emploi peut aussi effectuer les « traitements simples » de l’annexe VI.3-2. Cette liste indique les matériaux ou applications autorisés pour l’entreprise : vérifiez que le vôtre y figure.',
   'siteAsbestos.notify':
     'Avant le début, notifiez les travaux à la direction locale du Contrôle du bien-être au travail (CBE) et à votre médecin du travail ; pour la démolition et l’enlèvement, au moins 15 jours civils à l’avance. Transmettez aussi la notification à l’employeur chez qui vous travaillez. Des travaux urgents demandent l’accord écrit de la direction.',
   'siteAsbestos.plan':
@@ -4795,15 +5380,15 @@ export const pagesFr: PageMessages = {
   'asbestos.notice.stopped':
     'Le travail doit s’arrêter partout où il peut y en avoir d’autre et dans chaque zone peut-être contaminée. Ces zones doivent être signalées et délimitées, et les personnes non autorisées tenues à l’écart.',
   'asbestos.notice.ask':
-    'Dites-nous qui fait analyser le matériau et qui met l’inventaire à jour. Le travail ne peut y reprendre qu’après cela et avec des travailleurs protégés.',
+    'Dites-nous qui fait analyser le matériau et qui met à jour l’inventaire et le programme de gestion. Le travail ne peut y reprendre qu’après cela, avec un plan de travail adapté si nécessaire et des travailleurs protégés.',
   'asbestos.notice.law': 'Code du bien-être au travail, art. VI.3-10, § 2.',
   'asbestos.source':
     'Code du bien-être au travail, art. VI.3-10, tel qu’en vigueur depuis le 22 décembre 2025. On ne sait pas s’il s’applique de la même façon à un indépendant sans personnel. Les régions ont leurs propres règles, qui ne figurent pas ici. Non validé par un spécialiste. Flie n’envoie rien et n’arrête aucun travail.',
   'quoteAsbestos.title': 'Amiante sur le toit ou la façade ?',
   'quoteAsbestos.question':
-    'Avant de proposer des travaux sur un toit ou une façade en Flandre, demandez si le revêtement contient de l’amiante.',
+    'Avant de proposer des travaux sur un toit ou une façade en Flandre, demandez si le revêtement, ou une couche en dessous, contient de l’amiante.',
   'quoteAsbestos.fix':
-    'Il est interdit de fixer quelque chose sur ou par-dessus un revêtement contenant de l’amiante, par exemple des panneaux solaires, une surtoiture ou un panneau publicitaire (décret matériaux, art. 33/1).',
+    'Il est interdit de fixer quelque chose sur ou par-dessus un revêtement contenant de l’amiante, par exemple des panneaux solaires, une surtoiture ou un panneau publicitaire. C’est aussi interdit sur un autre revêtement si cela abîme de l’amiante en dessous, tout comme enfermer ou couvrir un revêtement de toit ou de façade contenant de l’amiante (décret matériaux, art. 33/1).',
   'quoteAsbestos.clean':
     'Il est interdit de nettoyer ou de démousser un revêtement en amiante-ciment (art. 33/2).',
   'quoteAsbestos.source':
@@ -4964,6 +5549,10 @@ export const pagesFr: PageMessages = {
     "Planifié à {site} : {days} jours, du {from} au {to} ; la chaîne d'entreprises enregistrée pour son projet ne comprend pas votre entreprise.",
   'planLending.hint':
     "Mettre vos propres travailleurs à la disposition d'une autre entreprise demande l'autorisation préalable du fonctionnaire désigné par le Roi ou, dans deux cas limités, un avertissement de l'utilisateur au moins 24 heures à l'avance, et un écrit signé avant le début de la mise à disposition (loi du 24 juillet 1987, art. 32). Si votre entreprise travaille sur ce projet, ajoutez-la à la chaîne ; si le travailleur est mis à disposition, enregistrez une note de mise à disposition. Flie ne décide rien, ne déclare rien et ne bloque jamais le planning ; ceci n'a pas été vérifié par un spécialiste.",
+  'planLending.sector':
+    'Dans la construction (CP 124), la CCT sectorielle obligatoire du 12 juin 2014 ajoute des conditions. La mise à disposition n’est possible qu’entre entreprises de la CP 124 pour lesquelles aucune obligation de retenue ne s’applique, seulement pour un surcroît temporaire de travail ou une assistance technique, et pour trois mois au maximum. La demande passe par l’organisation patronale locale, sur le modèle de la CCT, que signent aussi le travailleur et la délégation syndicale de l’utilisateur (à défaut, les syndicats locaux). Elle ne commence qu’après l’autorisation de l’inspection du travail (art. 4 à 6 et 10 à 13). Demandez à l’inspection si l’avertissement de 24 heures suffit encore dans la construction. Le travailleur ne peut pas recevoir moins que ceux qui font le même travail chez l’utilisateur, et l’utilisateur répond aussi du salaire (loi, art. 32, § 4). Si les règles ne sont pas suivies, le travailleur peut être considéré comme engagé à durée indéterminée par l’utilisateur, et les deux entreprises répondent du salaire (loi, art. 31, § 3 et § 4).',
+  'planLending.long':
+    'C’est plus que trois mois, le maximum de la CCT de la construction du 12 juin 2014 (art. 6). Demandez à votre conseiller avant de continuer.',
   'planLending.answered': 'Répondu : une note de mise à disposition couvre chaque jour planifié.',
   'planLending.partly':
     '{open} des {days} jours planifiés ne sont pas couverts par une note de mise à disposition.',
@@ -5028,19 +5617,19 @@ export const pagesFr: PageMessages = {
   'ready.readySites': 'Chantiers prêts : {names}.',
   'startNotices.title': 'Avis avant le début d’un chantier',
   'startNotices.hint':
-    'Pour les chantiers dont le premier jour planifié tombe dans les 60 jours. Le dernier jour est compté en jours calendrier à rebours de ce premier jour du planning, et bouge donc avec lui. Flie n’envoie rien et ne décide pas si l’avis s’applique à vos travaux. Non validé par un spécialiste.',
+    'Pour les chantiers dont le premier jour planifié tombe dans les 60 jours. Le dernier jour est compté en jours calendrier à rebours de ce premier jour du planning, et bouge donc avec lui. Non compté ici : à Bruxelles, le titulaire d’une autorisation d’exécution de chantier en voirie annonce le début, ou l’abandon du chantier, au moins cinq jours ouvrables avant (ordonnance du 3 mai 2018, art. 56). Flie n’envoie rien et ne décide pas si l’avis s’applique à vos travaux. Non validé par un spécialiste.',
   'startNotices.due': 'Au plus tard le {date}',
   'startNotices.late': 'Devait être fait le {date} au plus tard',
   'startNotices.doneOn': 'Fait le {date}',
   'startNotices.done': 'Fait aujourd’hui',
   'startNotices.rule.gipod-entered':
-    'encodez les travaux dans GIPOD, pour « {permit} ». Début prévu le {start}. Quatre semaines avant, pour des travaux de plus d’un jour qui occupent une bande de circulation ou ferment une rue, ou qui ouvrent plus de 3 m² ou 10 mètres de voirie (arrêté du 9 décembre 2016, art. 3/1 et 3/4). Les terrassements plus petits ou urgents ont des délais plus courts, les plus grands des délais plus longs.',
+    'encodez les travaux dans GIPOD, pour « {permit} ». Début prévu le {start}. Quatre semaines avant, pour des travaux de plus d’un jour qui occupent une bande de circulation ou ferment une rue, ou qui ouvrent plus de 3 m² ou 10 mètres de voirie (arrêté du 9 décembre 2016, art. 3/1 et 3/4). Les plus grands travaux : deux mois avant, ou six si d’autres conduites doivent peut-être être déplacées. Terrassements plus petits : le jour ouvrable précédent ; les urgents ont leurs propres délais. Pour des travaux de plus de 50 m², aussi une demande de projet 60 jours avant, sauf si une réunion de coordination a eu lieu six mois avant (décret GIPOD, art. 11/1).',
   'startNotices.rule.brussels-notice':
     'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant l’ouverture du chantier (arrêté du 8 septembre 2011, art. 4).',
   'startNotices.rule.brussels-letter':
     'envoyez la lettre de début par recommandé, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant (CoBAT, art. 194/2).',
   'startNotices.rule.wallonia-letter':
-    'le titulaire du permis avertit le collège communal et le fonctionnaire délégué du début, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Quinze jours avant (CoDT, art. D.IV.71).',
+    'le titulaire du permis avertit le collège communal et le fonctionnaire délégué du début, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Quinze jours avant (CoDT, art. D.IV.71). Pour une construction nouvelle ou une emprise au sol plus grande, le collège communal valide aussi l’implantation indiquée sur place, avant le jour du début (art. D.IV.72) ; en Communauté germanophone, la commune l’indique elle-même.',
   'startNotices.rule.wallonia-notice':
     'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Avant l’ouverture du chantier (CoDT, art. D.IV.70).',
   'ready.noClaim':
@@ -5123,7 +5712,7 @@ export const pagesFr: PageMessages = {
   // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Autorisations',
   'sitePermits.hint':
-    'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, pas le document, et ne demande aucune autorisation.',
+    'Autorisations délivrées pour ce chantier par une commune ou un gestionnaire de voirie, par exemple pour occuper la voie publique avec un conteneur, un échafaudage ou une grue. Flie garde la référence et les dates, et l’autorisation en PDF si vous l’ajoutez. Il ne demande aucune autorisation.',
   'sitePermits.none': 'Aucune autorisation renseignée pour ce chantier.',
   'sitePermits.kind.container': 'Conteneur sur la voie publique',
   'sitePermits.kind.scaffold': 'Échafaudage sur la voie publique',
@@ -5159,7 +5748,7 @@ export const pagesFr: PageMessages = {
   'sitePermits.remove': 'Supprimer',
   'sitePermits.removeOne': 'Supprimer « {name} »',
   'sitePermits.confirmRemove':
-    'Supprimer « {name} » ? Ne supprimez qu’une autorisation renseignée par erreur ; prolongez celle qui a été renouvelée.',
+    'Supprimer « {name} » ? Ne supprimez qu’une autorisation renseignée par erreur ; prolongez celle qui a été renouvelée. Son PDF est supprimé aussi.',
   'sitePermits.removed': 'Autorisation supprimée.',
   'sitePermits.siteArchived':
     'Ce chantier est archivé : aucune autorisation ne peut y être renseignée.',
@@ -5197,7 +5786,7 @@ export const pagesFr: PageMessages = {
     'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
-    'En Wallonie, l’autorisation et ses annexes éventuelles sont conservées à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un (décret wallon du 4 avril 2019, art. 8, § 2). Flie ne le vérifie pas. Non vérifié par un spécialiste.',
+    'L’autorisation et ses annexes éventuelles doivent être à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un. En Flandre, ce doit être l’original (arrêté royal du 2 juin 2010, art. 36) ; en Wallonie, le décret du 4 avril 2019 s’applique (art. 8, § 2). Pour Bruxelles, demandez à l’autorité qui a délivré l’autorisation. Flie ne le vérifie pas. Non vérifié par un spécialiste.',
   'vehiclePapers.regionalPages': 'Pages officielles des Régions sur ce document :',
   'vehiclePapers.item': '{name}, jusqu’au {date}',
   'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
@@ -5221,6 +5810,7 @@ export const pagesFr: PageMessages = {
     'Ce véhicule a déjà 50 documents enregistrés. Supprimez d’abord les anciens.',
   'vehiclePapers.reminder': 'Documents de véhicules qui expirent dans les {days} jours : {count}.',
   'vehiclePapers.reminderItem': '{name} de {vehicle} expire le {date}.',
+  'vehiclePapers.derogation': 'Dérogation ou autorisation pour la zone de basses émissions {zone}',
   'vehiclePapers.openVehicles': 'Ouvrir Véhicules',
   'vehiclePapers.notesTitle':
     'Véhicules planifiés après l’expiration de leur certificat de contrôle',
@@ -5331,7 +5921,7 @@ export const pagesFr: PageMessages = {
   'ready.code.sheet-unknown':
     'intérimaire : aucune fiche de poste de travail renseignée, et l’application de la surveillance de santé au poste n’est pas renseignée. L’utilisateur établit une fiche pour l’intérimaire occupé à un poste ou une fonction soumis à une surveillance de santé obligatoire (code, art. X.2-3, § 2) ; les postes concernés découlent de votre analyse des risques. Demandez à l’agence ou à votre conseiller en prévention, puis renseignez la fiche ci-dessous ; Flie ne le décide pas.',
   'ready.code.sheet-due':
-    'intérimaire : la surveillance de santé s’applique au poste et aucun numéro de fiche de poste de travail n’est enregistré. L’utilisateur établit la fiche avant le début du travail (Code, art. X.2-3, § 2) ; enregistrez son numéro ci-dessous. La planification et l’enregistrement du temps continuent sans elle.',
+    'intérimaire : la surveillance de santé s’applique au poste et aucun numéro de fiche de poste de travail n’est enregistré. L’utilisateur établit la fiche avant le début du travail (Code, art. X.2-3, § 2) ; enregistrez son numéro ci-dessous. Sans fiche, l’intérimaire ne peut pas travailler à ce poste, ni à un autre poste avec d’autres risques (art. X.2-17 et X.2-18). L’utilisateur vérifie aussi que l’intérimaire a été déclaré apte pour le poste (art. X.2-10). Flie ne bloque pas la planification.',
   'ready.code.health-surveillance-unknown':
     'intérimaire : l’application de la surveillance de santé est renseignée comme inconnue. Demandez à l’agence ou à votre conseiller en prévention ; Flie ne le décide pas.',
   'welcome.title': 'Accueil des nouveaux travailleurs',
@@ -5377,11 +5967,15 @@ export const pagesFr: PageMessages = {
   'welcome.stale': 'Quelqu’un a modifié ceci entre-temps. Rouvrez le contrôle et réessayez.',
   'welcome.notAgency': 'Cet engagement n’est pas auprès d’une agence d’intérim.',
   'ready.code.prior-notice-missing':
-    'd’après les données de ce chantier, un avis préalable à l’inspection du travail semble nécessaire (arrêté royal du 25 janvier 2001, art. 45), et aucun n’est enregistré. Vérifiez les données sur la page du chantier, envoyez l’avis s’il s’applique et enregistrez-en le jour. Si 15 jours n’étaient pas possibles, l’art. 47 demande une communication avec les mêmes données au plus tard le premier jour.',
+    'd’après les données de ce chantier, un avis préalable à l’inspection du travail semble nécessaire (arrêté royal du 25 janvier 2001, art. 45), et aucun n’est enregistré. Vérifiez les données sur la page du chantier, envoyez l’avis s’il s’applique au moins 15 jours calendrier avant le début (art. 46) et enregistrez-en le jour. Si 15 jours n’étaient pas possibles, l’art. 47 demande une communication avec les mêmes données au plus tard le premier jour.',
   'ready.code.coordinator-missing':
     'deux entrepreneurs ou plus sont enregistrés pour ce chantier : un coordinateur-réalisation semble donc nécessaire avant le début des travaux (art. 4undecies et 16), et aucune désignation n’est enregistrée. Enregistrez la désignation sur la page du chantier.',
   'ready.abroad':
     'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
+  'ready.abroad.host':
+    'Ce pays peut demander à votre entreprise de déclarer le détachement avant le début du travail, d’y tenir des documents à disposition et de désigner une personne de contact (directive 2014/67/UE, art. 9). Demandez à l’autorité de ce pays. Un A1 ne règle pas cela.',
+  'ready.abroad.document':
+    'Un travailleur travaille-t-il à l’étranger plus de quatre semaines consécutives ? Remettez-lui avant le départ un document avec, entre autres, le pays, la durée, la monnaie du salaire et le retour (loi du 7 octobre 2022, art. 6). Un détachement au sein de l’UE demande davantage de données.',
   'ready.months.title': 'Mois sur des chantiers à l’étranger',
   'ready.months.line':
     '{name} ({country}) : mois avec un jour planifié ou travaillé dans ce pays depuis {from} : {count} (encore à venir : {ahead}).',
@@ -5397,7 +5991,7 @@ export const pagesFr: PageMessages = {
   'ready.replace.rule':
     'S’il s’agit d’un remplacement, demandez conseil à votre secrétariat social ou à votre conseiller avant le début du travail : selon l’art. 12 du règlement (CE) n° 883/2004, tel qu’il s’applique aux détachements commencés avant le 2 novembre 2028, un travailleur envoyé en remplacement d’une autre personne détachée ne reste pas soumis à la sécurité sociale du pays d’envoi. Le planning ne dit pas qui remplace qui ; Flie compare seulement ces jours et ne décide rien. Non vérifié par un spécialiste.',
   'ready.a1.request':
-    'Un employeur demande une attestation A1 à l’ONSS via le service en ligne de l’ONSS, avec une connexion sécurisée. Flie ne demande rien.',
+    'Un employeur demande une attestation A1 à l’ONSS via le service en ligne de l’ONSS, avec une connexion sécurisée. Flie ne demande rien. Faites-le si possible avant le début du travail (règlement (CE) n° 987/2009, art. 15). Vérifiez aussi qu’un A1 enregistré couvre ce pays : Flie ne le voit pas.',
   'ready.a1.link': 'ONSS : travailler à l’étranger',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Achats',
@@ -5498,10 +6092,14 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.openNamed': 'Lier {number} à une commande',
   'invoiceOrder.title': 'Facture et commande',
   'invoiceOrder.hint':
-    'Choisissez la commande de ce document et ce qu’il facture. Flie le compare avec ce qui est arrivé et avec les prix de la commande. Approuver ne paie et ne comptabilise rien.',
+    'Choisissez la commande de ce document et ce qu’il facture. Pour une facture mensuelle, ajoutez les autres commandes. Flie le compare avec ce qui est arrivé et avec les prix commandés. Approuver ne paie et ne comptabilise rien.',
   'invoiceOrder.back': 'Retour aux factures de fournisseurs',
   'invoiceOrder.toPurchases': 'Achats',
   'invoiceOrder.choose': 'Commande',
+  'invoiceOrder.chooseNext': 'Commande {number}',
+  'invoiceOrder.add': 'Ajouter une commande',
+  'invoiceOrder.remove': 'Retirer la commande {number}',
+  'invoiceOrder.amountMatches': 'Le montant correspond aux prix commandés.',
   'invoiceOrder.none': 'Choisissez une commande',
   'invoiceOrder.sameSupplier': 'Commandes à ce fournisseur',
   'invoiceOrder.others': 'Autres commandes',
@@ -5519,9 +6117,9 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.approvedBy': 'Approuvée par {name}, {date}',
   'invoiceOrder.excess': '{item} : {invoiced} facturés au total, {received} livrés',
   'invoiceOrder.amount':
-    'Le document demande {asked} hors TVA ; ces quantités coûtent {expected} aux prix de la commande.',
+    'Le document demande {asked} hors TVA ; ces quantités coûtent {expected} aux prix commandés.',
   'invoiceOrder.noPrice':
-    'La commande n’a pas de prix pour chaque ligne ; le montant n’a donc pas été comparé.',
+    'Chaque ligne n’a pas un prix sur sa commande ; le montant n’a donc pas été comparé.',
   'invoiceOrder.matches': 'Les quantités et le montant correspondent.',
   'invoiceOrder.quantitiesMatch': 'On n’a pas facturé plus que ce qui est arrivé.',
   'invoiceOrder.otherDocuments': 'Autres documents de cette commande',
@@ -5529,7 +6127,7 @@ export const pagesFr: PageMessages = {
   'invoiceOrder.reasonNeeded': 'Il y a une différence. Dites pourquoi vous l’approuvez quand même.',
   'invoiceOrder.approve': 'Approuver',
   'invoiceOrder.reopen': 'Retirer l’approbation',
-  'invoiceOrder.clear': 'Détacher de cette commande',
+  'invoiceOrder.clear': 'Détacher des commandes',
   'invoiceOrder.saved': 'Enregistré.',
   'deliveries.title': 'Livraisons',
   'deliveries.cardHint':
@@ -5656,19 +6254,28 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.reject': 'Refuser',
   'expenseReceipts.nothingToDecide': 'Rien à décider.',
   'expenseReceipts.repaidOn': 'Remboursé le {date}',
-  'expenseReceipts.repay.title': 'À rembourser sur cette période',
+  'expenseReceipts.repay.title': 'À rembourser',
   'expenseReceipts.repay.intro':
-    'Tickets approuvés sans remboursement enregistré, par personne. Flie ne paie rien et ne sait pas comment un ticket a été payé : décochez ceux payés avec la carte de l’entreprise.',
+    'Tickets approuvés de toute période pour lesquels rien n’est enregistré sur un remboursement, par personne. Flie ne paie rien et ne sait pas comment un ticket a été payé : décochez ce qui n’est pas concerné et choisissez Aucun remboursement nécessaire pour ce que l’entreprise a payé elle-même, par exemple avec sa carte.',
   'expenseReceipts.repay.day': 'Remboursé le',
   'expenseReceipts.repay.record': 'Enregistrer comme remboursé',
   'expenseReceipts.repay.recordFor': 'Enregistrer comme remboursé à {name} : {amount}',
-  'expenseReceipts.repay.none': 'Rien à rembourser sur cette période.',
-  'expenseReceipts.repay.done': 'Remboursés sur cette période ({count})',
+  'expenseReceipts.repay.none': 'Rien à rembourser.',
+  'expenseReceipts.repay.done':
+    'Remboursés ou sans remboursement, pour les dépenses de cette période ({count})',
   'expenseReceipts.repay.line': '{name} : {amount} du {spent}, remboursé le {date}',
+  'expenseReceipts.repay.notNeeded': 'Aucun remboursement nécessaire',
+  'expenseReceipts.repay.notNeededFor': 'Aucun remboursement nécessaire pour {name} : {amount}',
+  'expenseReceipts.repay.lineNotNeeded':
+    '{name} : {amount} du {spent}, aucun remboursement nécessaire',
+  'expenseReceipts.repay.skipped':
+    'Enregistré qu’aucun remboursement n’est nécessaire pour {name} : {amount}.',
+  'expenseReceipts.repay.more':
+    'Il y a plus de tickets que cette liste ne peut en montrer. Les plus anciens viennent en premier.',
   'expenseReceipts.repay.undo': 'Annuler',
   'expenseReceipts.repay.undoFor': 'Annuler : {receipt}',
   'expenseReceipts.repay.recorded': 'Enregistré comme remboursé à {name} : {amount}.',
-  'expenseReceipts.repay.undone': 'Le remboursement est effacé.',
+  'expenseReceipts.repay.undone': 'Effacé : le ticket est de nouveau à rembourser.',
   'expenseReceipts.repay.dayMissing': 'Indiquez le jour du remboursement.',
   'expenseReceipts.repay.beforeExpense':
     'Ce jour précède une des dépenses. Choisissez un jour ultérieur.',
@@ -5683,6 +6290,12 @@ export const pagesFr: PageMessages = {
   // Correcting a rejected receipt and other days (BC14, ADR 0037 amendment).
   'expenseReceipts.noSiteThatDay':
     'Vous n’étiez sur aucun chantier ce jour-là. Choisissez le jour où vous avez payé.',
+  'expenseReceipts.withdraw': 'Retirer',
+  'expenseReceipts.withdrawConfirm':
+    'Retirer le ticket du {receipt} ? Il est supprimé avec sa photo.',
+  'expenseReceipts.withdrawn': 'Ticket retiré. Il a été supprimé avec sa photo.',
+  'expenseReceipts.withdrawLate':
+    'Ce ticket n’a pas été retiré. Regardez ci-dessous : une décision est peut-être tombée entre-temps.',
   'expenseReceipts.correct': 'Corriger et renvoyer',
   'expenseReceipts.correctTitle': 'Corriger un ticket refusé',
   'expenseReceipts.correctHint':
@@ -5722,6 +6335,8 @@ export const pagesFr: PageMessages = {
   'wageCategories.none': 'Aucune catégorie indiquée',
   'wageCategories.crewLeader':
     'Est chef d’équipe : aidé de plusieurs ouvriers, il participe au travail',
+  'wageCategories.crewLeaderPay':
+    'Le chef d’équipe a droit à au moins 10 % de plus que le salaire horaire de sa propre qualification. Si les ouvriers de l’équipe ont des qualifications différentes, il a aussi droit au moins au salaire conventionnel de l’ouvrier le plus qualifié, plus 10 % (art. 14).',
   'wageCategories.from': 'À partir du',
   'wageCategories.add': 'Enregistrer',
   'wageCategories.listTitle': 'Enregistré',
@@ -5756,9 +6371,9 @@ export const pagesFr: PageMessages = {
   'wageCategories.hint.II':
     'Connaissance incomplète d’un des métiers des catégories III et IV, ou une certaine habileté dans le travail habituel (art. 6).',
   'wageCategories.hint.II-A':
-    'Travail de catégorie II avec une aptitude supérieure à la moyenne ; aussi les chauffeurs de véhicules de moins de 18 tonnes de charge utile (art. 7).',
+    'Travail de catégorie II avec une aptitude supérieure à la moyenne ; aussi les chauffeurs de véhicules de moins de 18 tonnes de charge utile (art. 7), sauf les chauffeurs de camion qui ont au moins trois ans d’expérience : ils relèvent de la catégorie III (art. 8).',
   'wageCategories.hint.III':
-    'Connaissance approfondie d’un métier, exercé depuis au moins trois ans avec une habileté et un rendement normaux (art. 8).',
+    'Connaissance approfondie d’un métier, exercé depuis au moins trois ans avec une habileté et un rendement normaux ; aussi les chauffeurs de véhicules de 18 tonnes et plus de charge utile, et les autres chauffeurs de camion ayant au moins trois ans d’expérience (art. 8).',
   'wageCategories.hint.IV':
     'Aptitudes nettement supérieures à la catégorie III ; aussi certains conducteurs d’engins avec deux ans de pratique (art. 9).',
   'wageCategories.hint.foreman':
@@ -5786,6 +6401,8 @@ export const pagesFr: PageMessages = {
   'travelDays.on': '{value}, le {date}',
   'travelDays.empty': 'Aucun déplacement enregistré pour ce mois.',
   'travelDays.download': 'Télécharger ce mois (CSV)',
+  'travelDays.crewHint':
+    'Ne cochez que ceux qui se sont déplacés de la même façon et sur la même distance.',
   'travelDays.roleTaken':
     'Ce travailleur a déjà des kilomètres pour ce jour et ce mode de déplacement. Supprimez-les d’abord pour les corriger.',
   'travelDays.future':
@@ -5800,7 +6417,7 @@ export const pagesFr: PageMessages = {
     'Selon ces kilomètres, l’ouvrier a droit à un jour de mobilité, à prendre en accord avec vous au plus tard le 31 mars {next}.',
   'travelYear.empty': 'Aucun kilomètre qui compte cette année.',
   'travelYear.limits':
-    'Seuls les jours enregistrés dans Flie et encore conservés comptent : les jours de transport de personnel en entier, les autres à partir de 10 km, le vélo jamais. Source : CCT de la CP 124 du 5 février 2026 (201204/CO/124), art. 5, et du 30 septembre 2019, art. 10. Flie ne sait pas si la CCT de 2026 est rendue obligatoire, et aucun spécialiste n’a vérifié ceci.',
+    'Seuls les jours enregistrés dans Flie et encore conservés comptent : les jours de transport de personnel en entier, les autres à partir de 10 km, le vélo jamais. Source : CCT de la CP 124 du 5 février 2026 (198496/CO/124), art. 5, et du 30 septembre 2019, art. 10. Selon le registre du SPF Emploi du 24 décembre 2026, aucun arrêté royal ne rend la CCT de 2026 obligatoire. Elle lie les membres des organisations signataires et, depuis le 16 avril 2026, les autres employeurs de la CP 124, sauf si un contrat individuel écrit y déroge (loi du 5 décembre 1968, art. 19 et 26). Aucun spécialiste n’a vérifié ceci.',
   'travelDays.role.passenger': 'Passager d’un véhicule de l’entreprise',
   'travelDays.role.driver-staff': 'A conduit du personnel avec un véhicule de l’entreprise',
   'travelDays.role.driver-alone': 'A conduit seul à la demande de l’employeur',
@@ -6046,12 +6663,22 @@ export const pagesFr: PageMessages = {
   'equipment.inspectedOn': 'Contrôlé le',
   'equipment.nextOn': 'Prochain contrôle au plus tard le (facultatif)',
   'equipment.nextHint': 'Le jour indiqué par le rapport. Flie n’en calcule aucun.',
+  'equipment.liftingHint':
+    'Engins qui lèvent des personnes, ou des charges au-dessus ou près de personnes : un contrôle par un organisme agréé avant la première utilisation et après une modification qui compte pour la sécurité, et un examen complet au moins tous les 12 mois. Câbles, chaînes, crochets et accessoires semblables au moins tous les trois mois. Cet organisme peut accepter une période plus longue, de 12 mois au plus, pour des engins pour marchandises peu utilisés (RGPT, art. 280 et 281).',
   'equipment.inspectedBy': 'Contrôlé par',
   'equipment.inspectedByHint': 'L’entreprise ou le service, pas le nom d’une personne.',
   'equipment.result': 'Ce que dit le rapport',
   'equipment.result.clear': 'Sans remarque',
   'equipment.result.remarks': 'Remarques à traiter',
   'equipment.result.out-of-use': 'À ne pas utiliser',
+  'equipment.tool': 'Depuis la liste des outils (facultatif)',
+  'equipment.noTool': 'Pas dans la liste',
+  'equipment.toolHint':
+    'Remplit le nom, le numéro et le chantier. Le prochain jour du rapport va alors aussi dans la liste des outils.',
+  'equipment.savedTool':
+    'Contrôle noté. La liste des outils reprend le prochain jour du rapport, sauf s’il existe un rapport plus récent.',
+  'equipment.savedToolFailed':
+    'Contrôle noté, mais la liste des outils n’a pas pu être modifiée. Changez-y vous-même le prochain contrôle.',
   'equipment.site': 'Chantier (facultatif)',
   'equipment.noSite': 'Aucun chantier',
   'equipment.reference': 'Où le rapport est conservé (facultatif)',
@@ -6104,7 +6731,7 @@ export const pagesFr: PageMessages = {
   'accidents.off':
     'L’entreprise ne tient pas ce journal dans Flie. Un administrateur peut l’activer.',
   'accidents.serious':
-    'Après un accident grave, consultez tout de suite votre service de prévention : certains doivent être signalés immédiatement à l’inspection du travail. Flie ne juge pas de la gravité d’un accident.',
+    'Après un accident grave, consultez tout de suite votre service de prévention : certains doivent être signalés immédiatement à l’inspection du travail. Flie ne juge pas de la gravité d’un accident. Un rapport circonstancié sur un accident grave doit parvenir à l’inspection dans les dix jours qui suivent l’accident (loi bien-être, art. 94ter).',
   'accidents.add': 'Noter un accident ou des premiers secours',
   'accidents.change': 'Modifier cette ligne',
   'accidents.worker': 'Travailleur',
@@ -6150,7 +6777,12 @@ export const pagesFr: PageMessages = {
   'accidents.handling.declare': 'À déclarer à l’assureur',
   'accidents.handlingHint':
     'Un accident léger inscrit au registre des premiers secours n’est pas déclaré : pas de perte de salaire, pas d’incapacité, et des soins seulement sur le lieu de travail sans médecin (arrêté royal du 12 mars 2003, art. 1 et 2).',
-  'accidents.worsened': 'Appris plus tard qu’il faut le déclarer, le (facultatif)',
+  'accidents.firstAidRegister':
+    'Notez-le aussi dans votre registre des premiers secours (Code du bien-être au travail, art. I.5-6, § 3). Ce journal n’est pas ce registre.',
+  'accidents.worsened':
+    'Accident léger du registre des premiers secours qui s’est aggravé : appris le (facultatif)',
+  'accidents.worsenedHint':
+    'Uniquement pour un accident noté d’abord comme léger. Dans tous les autres cas, les huit jours courent à partir de l’accident, même si vous l’avez appris plus tard (même arrêté, art. 2).',
   'accidents.declaredOn': 'Déclaré le (facultatif)',
   'accidents.reference': 'Référence de l’assureur (facultatif)',
   'accidents.save': 'Noter',
@@ -6185,7 +6817,6 @@ export const pagesFr: PageMessages = {
   'accidents.formOnly.employer': 'numéros, adresse et compte bancaire de l’entreprise',
   'accidents.formOnly.person':
     'numéro national, adresse, langue, profession et contrat du travailleur',
-  'accidents.formOnly.hours': 'les heures de travail de ce jour',
   'accidents.formOnly.injury': 'la lésion, les soins et les conséquences',
   'accidents.formOnly.witnesses': 'noms et adresses des témoins et d’un tiers responsable',
   'accidents.formOnly.pay': 'salaire',
@@ -6201,6 +6832,71 @@ export const pagesFr: PageMessages = {
   'accidents.future': 'Choisissez aujourd’hui ou un jour antérieur.',
   'accidents.before': 'Ce jour ne peut pas précéder l’accident.',
   'accidents.stale': 'Quelqu’un a modifié cette ligne entre-temps. Rouvrez-la.',
+  'accidentNext.look': 'Chercher les heures de ce jour',
+  'accidentNext.planned': 'Heures prévues ce jour-là',
+  'accidentNext.recorded': 'Temps enregistré ce jour-là',
+  'accidentNext.committee': 'Commission paritaire',
+  'accidentNext.time.start': 'début',
+  'accidentNext.time.break': 'pause',
+  'accidentNext.time.resume': 'reprise',
+  'accidentNext.time.stop': 'fin',
+  'accidentNext.title': 'Que demande encore la loi ?',
+  'accidentNext.hint':
+    'Vos réponses restent sur cet écran. Flie ne les enregistre pas et ne les envoie pas.',
+  'accidentNext.outcome': 'Ce que l’accident a causé',
+  'accidentNext.outcome.unknown': 'Pas encore connu',
+  'accidentNext.outcome.death': 'Le travailleur est décédé',
+  'accidentNext.outcome.permanent': 'Une lésion permanente',
+  'accidentNext.outcome.listed': 'Une lésion temporaire de la liste ci-dessous',
+  'accidentNext.outcome.other': 'Une autre lésion temporaire, ou aucune',
+  'accidentNext.injuries': 'Lésions temporaires de la liste',
+  'accidentNext.injury.wound': 'une plaie avec perte de tissu et plusieurs jours d’incapacité',
+  'accidentNext.injury.fracture': 'une fracture',
+  'accidentNext.injury.amputation': 'une amputation',
+  'accidentNext.injury.internal':
+    'une commotion ou lésion interne qui peut menacer la vie sans traitement',
+  'accidentNext.injury.electricity':
+    'un effet nocif de l’électricité et plusieurs jours d’incapacité',
+  'accidentNext.injury.burn':
+    'une brûlure avec plusieurs jours d’incapacité, une brûlure chimique ou interne, ou une gelure',
+  'accidentNext.injury.poisoning': 'une intoxication aiguë',
+  'accidentNext.injury.suffocation': 'une asphyxie ou une noyade',
+  'accidentNext.injury.radiation':
+    'un rayonnement autre que la chaleur et plusieurs jours d’incapacité',
+  'accidentNext.onList': 'Ce qui s’est passé, ou un objet concerné, figure-t-il sur la liste ?',
+  'accidentNext.lists': 'Les événements et objets de la liste',
+  'accidentNext.event.electric': 'une panne électrique, une explosion ou un incendie',
+  'accidentNext.event.spill': 'un débordement, un renversement, une fuite ou un dégagement',
+  'accidentNext.event.collapse': 'un objet qui s’est rompu, a glissé, est tombé ou s’est effondré',
+  'accidentNext.event.control':
+    'la perte de contrôle d’une machine, d’un véhicule, d’un outil à main ou d’un objet',
+  'accidentNext.event.height': 'une chute de hauteur',
+  'accidentNext.event.caught': 'le fait d’être happé ou entraîné par un objet',
+  'accidentNext.object.scaffold': 'un échafaudage ou une construction en surface',
+  'accidentNext.object.trench': 'une excavation, une tranchée, un puits ou un tunnel',
+  'accidentNext.object.installation': 'une installation',
+  'accidentNext.object.machine': 'une machine ou un appareil',
+  'accidentNext.object.conveyor': 'un dispositif de convoyage, de transport et de stockage',
+  'accidentNext.object.vehicle': 'un véhicule de transport terrestre',
+  'accidentNext.object.substance': 'une substance chimique, explosive, radioactive ou biologique',
+  'accidentNext.object.safety': 'des dispositifs ou équipements de sécurité',
+  'accidentNext.object.weapon': 'une arme',
+  'accidentNext.object.animal': 'un animal, un micro-organisme ou un virus',
+  'accidentNext.fourDays': 'Le travailleur est ou était en incapacité quatre jours ou plus',
+  'accidentNext.step.inspection-now':
+    'Signalez-le maintenant à l’inspection Contrôle du bien-être au travail : nom et numéro d’entreprise de la société, nom du travailleur, jour et lieu, conséquences probables et, brièvement, ce qui s’est passé (Code, art. I.6-3).',
+  'accidentNext.step.report-ten-days':
+    'Faites-le examiner tout de suite par votre service de prévention. Le rapport circonstancié doit parvenir à l’inspection au plus tard le {date} (loi bien-être, art. 94ter). Cela vaut pour tout accident grave.',
+  'accidentNext.step.inspection-maybe':
+    'Pas encore clair. Appelez votre service de prévention aujourd’hui : un décès, ou une lésion permanente avec un événement ou un objet de la liste, doit être signalé immédiatement à l’inspection.',
+  'accidentNext.step.sheet':
+    'Quatre jours ou plus : le service de prévention établit une fiche d’accident. Un formulaire de l’assureur entièrement rempli peut la remplacer. Conservez-la au moins dix ans au siège d’exploitation concerné (Code, art. I.6-12).',
+  'accidentNext.step.not-serious':
+    'Avec ces réponses, ce n’est pas un accident grave au sens du Code (art. I.6-2). Votre service de prévention peut le confirmer.',
+  'accidentNext.step.commuting':
+    'Les règles sur les accidents graves visent le lieu de travail même, pas le chemin du travail (loi bien-être, art. 94bis). La déclaration à l’assureur reste due.',
+  'accidentNext.source':
+    'Code du bien-être au travail, art. I.6-2, I.6-3 et I.6-12 et annexes I.6-1 à I.6-3. La page de Fedris, qui n’est pas une loi, dit de signaler immédiatement tout accident grave. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.workerFields.title': 'Tickets : fournisseur et numéro de facture par les travailleurs',
   'choices.workerFields.question':
     'Le formulaire de ticket sur le téléphone d’un travailleur demande-t-il le fournisseur et le numéro de facture ?',
@@ -6227,6 +6923,10 @@ export const pagesFr: PageMessages = {
   'choices.regional.flemishWaste': 'Flandre : déchets de construction',
   'choices.regional.walloonWaste': 'Wallonie : déchets de construction',
   'choices.regional.finds': 'Chaque région : une découverte archéologique pendant les travaux',
+  'choices.regional.flemishAsbestos': 'Flandre : enlever soi-même de l’amiante',
+  'choices.regional.flemishDischarge': 'Flandre : rejeter l’eau pompée',
+  'choices.regional.brusselsHours': 'Bruxelles : horaires d’un chantier',
+  'choices.regional.brusselsDewatering': 'Bruxelles : rabattre la nappe',
   'choices.regional.gasProof':
     'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
   'choices.regional.energyPapers': 'Performance énergétique : ce que l’entrepreneur transmet',
@@ -6282,8 +6982,16 @@ export const pagesFr: PageMessages = {
   'choices.workerScreens.deliveries': 'Les travailleurs notent les livraisons de matériel',
   'choices.workerScreens.vehiclePapers':
     'Les conducteurs voient jusqu’à quand le certificat de contrôle de leur véhicule est valable (sur la carte des trajets)',
+  'choices.workerScreens.serviceJobs':
+    'Les travailleurs ouvrent l’appareil ou la plainte de leur bon de travail, et notent la visite ou la réparation',
+  'choices.workerScreens.ownItems':
+    'Les travailleurs voient ce que l’entreprise leur a remis, dès que le bureau le note',
+  'choices.workerScreens.ownTravel':
+    'Les travailleurs voient les kilomètres de trajet que le bureau a notés pour eux',
+  'choices.workerScreens.signRounds':
+    'Les travailleurs notent le contrôle de la signalisation sur leur propre chantier, dès que des tournées sont notées',
   'choices.workerScreens.productSheets':
-    'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour',
+    'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour et de ce qui est noté dans la camionnette qu’ils conduisent',
   'choices.workerScreens.note':
     'Chaque choix est désactivé par défaut. Le désactiver le masque sur le téléphone et ne refuse rien : un ticket, trajet, demande ou réserve déjà sur un téléphone est toujours accepté, et les tickets d’un travailleur en attente de décision ou refusés ainsi que ses demandes de congé récentes restent visibles. Les superviseurs et administrateurs gardent toutes les cartes.',
   'crewPermits.until': 'jusqu’au {date}',
@@ -6386,7 +7094,7 @@ export const pagesFr: PageMessages = {
   'withholdingProposal.note.before-start':
     'Cette retenue n’avait pas encore commencé le jour du paiement.',
   'withholdingProposal.refusal.advance':
-    'Aucun montant proposé : les textes lus par le projet ne disent rien des acomptes. Demandez à votre comptable.',
+    'Aucun montant proposé. La loi demande une retenue à chaque paiement d’une partie du prix, et un acompte semble en faire partie. Demandez à votre comptable avant de payer.',
   'withholdingProposal.refusal.credit-note':
     'Aucun montant proposé : les textes lus par le projet ne disent rien des notes de crédit. Demandez à votre comptable.',
   'withholdingProposal.refusal.bad-amount':
@@ -6426,6 +7134,10 @@ export const pagesFr: PageMessages = {
     'Successeur inconnu : vérifiez auprès de votre secrétariat social.',
   'agreements.binds.decree':
     'Lie tous les employeurs de la CP 124 à partir du {from} : arrêté royal du {signed}, Moniteur belge du {published}.',
+  'agreements.checkMonth':
+    'Si vous n’appliquiez pas encore cette convention avant la publication de l’arrêté, demandez à votre service de paie de vérifier les salaires de {month}.',
+  'agreements.checkMonths':
+    'Si vous n’appliquiez pas encore cette convention avant la publication de l’arrêté, demandez à votre service de paie de vérifier les salaires de {from} à {to}.',
   'agreements.binds.noDecree': 'Arrêté royal la rendant obligatoire pour tous : inconnu.',
   'agreements.binds.notice':
     'Sans cet arrêté, elle lie les employeurs non membres des organisations signataires à partir du {from}, sauf clause contraire écrite d’un contrat individuel : avis au Moniteur belge du {published}.',
@@ -6496,7 +7208,7 @@ export const pagesFr: PageMessages = {
   'allowances.meals.employer':
     'Si l’entreprise n’accordait pas de chèques avant le 1er avril 2026 : l’employeur paie 1,50 € par chèque dès ce jour et 2,00 € dès le 1er juillet 2026 ; l’ouvrier au moins 1,09 €.',
   'allowances.meals.already':
-    'Si elle en accordait déjà : la part patronale augmente des mêmes montants, jusqu’au maximum légal. Il existe des exceptions pour les entreprises qui les ont instaurés ou augmentés en 2026 ou qui avaient remplacé les écochèques.',
+    'Si elle en accordait déjà : la part patronale augmente des mêmes montants, jusqu’au maximum légal. Des exceptions valent pour les entreprises qui les ont instaurés ou augmentés en 2026 avant le 1er avril (art. 10). Celle qui avait converti les écochèques en un avantage équivalent et le maintient intégralement peut limiter l’instauration ou l’augmentation du 1er avril 2026 à 1,00 € par chèque (art. 20).',
   'allowances.meals.when':
     'Crédités chaque mois. Le nombre est corrigé au plus tard le dernier jour du mois qui suit le trimestre.',
   'allowances.meals.note':
@@ -6513,9 +7225,9 @@ export const pagesFr: PageMessages = {
   'allowances.kit.clothing':
     'L’employeur fournit des vêtements contre la pluie et le froid aux ouvriers qui y sont exposés.',
   'allowances.kit.lodging':
-    'Un ouvrier qui ne peut pas rentrer chaque jour chez lui reçoit la nourriture et le logement, ou par jour de travail 16,9503 € pour le logement et 35,4838 € pour la nourriture (montants dès le 1er octobre 2026, indexés chaque trimestre).',
+    'Un ouvrier qui ne peut pas rentrer chaque jour chez lui reçoit la nourriture et le logement, ou par jour de travail 16,9503 € pour le logement et 35,4838 € pour la nourriture. Ce sont les montants d’octobre à décembre 2026, adaptés au début de chaque trimestre. Pour 2027, consultez minimumlonen.be.',
   'allowances.kit.note':
-    'Convention du 12 juin 2014. Les montants pour la nourriture et le logement viennent de la base de données des salaires du SPF Emploi, modifiée le 8 octobre 2026. Les listes d’outils du secteur et l’arrêté royal de cette convention n’ont pas été lus. Lu le 23 décembre 2026.',
+    'Convention du 12 juin 2014, rendue obligatoire par l’arrêté royal du 10 avril 2015. Les montants pour la nourriture et le logement viennent de la base de données des salaires du SPF Emploi, modifiée le 8 octobre 2026. Les listes d’outils du secteur n’ont pas été lues. Lu le 23 décembre 2026.',
   'payRecords.hoursLink': 'Heures avec supplément',
   'payRecords.toolsLink': 'Outils personnels',
   'payRecords.hoursTitle': 'Heures avec un supplément sectoriel',
@@ -6534,6 +7246,9 @@ export const pagesFr: PageMessages = {
   'payRecords.badTime': 'Indiquez le temps en heures, comme 1:30 ou 1,5, 24 au maximum.',
   'payRecords.future':
     'Choisissez aujourd’hui ou un jour passé : seul le temps réellement presté compte.',
+  'payRecords.crew': 'Idem pour d’autres de l’équipe ({count} choisis)',
+  'payRecords.crewHint': 'Ne cochez que ceux qui ont fait le même travail pendant le même temps.',
+  'payRecords.crewTaken': 'Pas enregistré pour {names} : il y a déjà quelque chose pour ce jour.',
   'payRecords.kindTaken':
     'Cet ouvrier a déjà un temps pour ce travail ce jour-là. Supprimez-le d’abord pour le corriger.',
   'payRecords.value': '{time} heures, {percent} : {work}',
@@ -6542,6 +7257,10 @@ export const pagesFr: PageMessages = {
     'Deux types de travail du même article. Pour le même temps, un seul supplément compte (art. 4).',
   'payRecords.note.over-half':
     'Plus de 50 % ensemble. Pour le même temps, les suppléments pour travaux spéciaux s’arrêtent à 50 % du salaire normal (art. 4).',
+  'payRecords.note.longer-than-approved':
+    'Plus long que le temps approuvé commencé ce jour-là. Vérifiez les deux.',
+  'payRecords.note.none-approved':
+    'Aucun temps approuvé n’a commencé ce jour-là. Approuvez d’abord la semaine, ou vérifiez le jour.',
   'payRecords.hoursSource':
     'CCT du 12 juin 2014 (n° 123049/CO/124), lue le 23 décembre 2026. Flie ne calcule pas de salaire et ne compare pas ces heures avec le temps approuvé. Non validé par un spécialiste : demandez à votre secrétariat social.',
   'payRecords.toolsTitle': 'Outils personnels',
@@ -6581,7 +7300,7 @@ export const pagesFr: PageMessages = {
   'privacyPapers.linkHint':
     'Projets de registre des traitements et de déclarations de confidentialité, selon vos paramètres',
   'privacyPapers.intro':
-    'Flie prépare un projet de registre des traitements et deux déclarations de confidentialité à partir de ce que cette installation conserve. Vous complétez, vérifiez, approuvez et distribuez vous-même.',
+    'Flie prépare un projet de registre des traitements et des déclarations de confidentialité pour les travailleurs, les clients et d’autres personnes à partir de ce que cette installation conserve. Vous complétez, vérifiez, approuvez et distribuez vous-même.',
   'privacyPapers.changed': 'Paramètres modifiés depuis votre projet',
   'privacyPapers.change': '{name} : de {before} à {after}',
   'privacyPapers.changeOther': 'Un autre paramètre',
@@ -6597,6 +7316,8 @@ export const pagesFr: PageMessages = {
   'privacyPapers.transfers': 'Transferts hors de l’Espace économique européen, avec les garanties',
   'privacyPapers.duty':
     'Si les travailleurs doivent donner leurs données, et ce qui se passe sinon',
+  'privacyPapers.customerDuty':
+    'Si les clients doivent donner leurs données, et ce qui se passe sinon',
   'privacyPapers.measures': 'Vos propres mesures de sécurité',
   'privacyPapers.bases': 'Base juridique par type de données',
   'privacyPapers.basesHint': 'Demandez à votre conseiller. Flie n’en propose aucune.',
@@ -6607,6 +7328,7 @@ export const pagesFr: PageMessages = {
   'privacyPapers.paper.record': 'Registre des traitements',
   'privacyPapers.paper.workers': 'Déclaration pour vos propres travailleurs',
   'privacyPapers.paper.others': 'Déclaration pour les personnes dont les données viennent d’autres',
+  'privacyPapers.paper.customers': 'Déclaration pour vos clients',
   'privacyPapers.language': 'Langue du document',
   'privacyPapers.language.nl': 'Néerlandais',
   'privacyPapers.language.fr': 'Français',
@@ -6955,6 +7677,8 @@ export const pagesFr: PageMessages = {
   'inspection.time.partly': 'Un temps de travail qui n’a pas été arrêté',
   'inspection.exempt': 'dispense renseignée',
   'inspection.item.declaration': 'Déclaration de travaux',
+  'inspection.copyOnSite':
+    'Vérifiez qu’une copie se trouve sur le chantier, lisible par tous (CCT de la CP 124 du 4 décembre 2014, art. 4). Flie ne l’enregistre pas.',
   'inspection.item.engagement': 'Employeur',
   'inspection.item.posting': 'Détachement en Belgique ou non',
   'inspection.item.time': 'Temps de travail',
@@ -7030,10 +7754,12 @@ export const pagesFr: PageMessages = {
     'Chauffage aux lieux de travail en plein air, du 1er novembre au 31 mars (art. V.1-6)',
   'diary.measure.cold.heating-on': 'Chauffage allumé (art. V.1-6)',
   'diary.measure.cold.clothing': 'Vêtements protégeant du froid (art. V.1-4)',
-  'diary.measure.cold.warm-drinks': 'Boissons chaudes, gratuites (art. V.1-4)',
+  'diary.measure.cold.warm-drinks':
+    'Boissons chaudes, gratuites (art. V.1-4 ; CCT du 10 mars 2016 de la commission paritaire 124, art. 32)',
   'diary.measure.cold.less-exposure':
     'Exposition plus courte ou autres méthodes de travail (art. V.1-4)',
-  'diary.measure.hot.cool-drinks': 'Boissons rafraîchissantes, gratuites (art. V.1-11)',
+  'diary.measure.hot.cool-drinks':
+    'Boissons rafraîchissantes, gratuites (art. V.1-11 ; CCT du 10 mars 2016 de la commission paritaire 124, art. 32)',
   'diary.measure.hot.rest': 'Travail alterné avec des temps de repos (art. V.1-11)',
   'diary.measure.hot.sun-shelter': 'Abri contre le soleil ou travail adapté (art. V.1-12)',
   'diary.measure.hot.sun-gear': 'Équipements de protection contre le soleil direct (art. V.1-12)',
@@ -7129,6 +7855,8 @@ export const pagesFr: PageMessages = {
   'weatherStop.crewAbsent': 'Qui n’a pas travaillé',
   'weatherStop.recordAbsent': 'Enregistrer la journée',
   'weatherStop.absentWorked': 'du temps a été enregistré ce jour-là, à vérifier',
+  'timesheets.weatherDay':
+    'Enregistré comme non travaillé à cause des intempéries : {days}. Du temps est aussi enregistré ce jour-là. Vérifiez avant d’approuver.',
   'weatherStop.absentHint':
     'Un jour où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer est enregistré comme journée entière, sans heures perdues. Flie ne décide pas si ce jour est payé ou relève du chômage temporaire, et n’envoie aucune communication à l’ONEM.',
   'weatherStop.error.choiceOff':
@@ -7148,14 +7876,14 @@ export const pagesFr: PageMessages = {
   'weatherYear.none':
     'Aucun jour entier non travaillé n’est enregistré pour un ouvrier du secteur de la construction.',
   'weatherYear.above':
-    'Plus de 24 jours : Constructiv peut réclamer à l’employeur les indemnités payées pour les jours d’intempéries au-delà de 24, jusqu’au 60e jour.',
+    'Plus de 24 jours en semaine de six jours (plus de 20 jours enregistrés) : Constructiv peut réclamer à l’employeur les indemnités pour les jours d’intempéries au-delà de 24, jusqu’au 60e jour, et aussi l’indemnité légale de 2 € par jour des 24 premiers jours. Pour qui n’a pas de carte de légitimation valable, il s’agit de ces 2 € pour tous les jours d’intempéries et économiques. Les périodes de gel acceptées ne comptent pas.',
   'weatherYear.notCovered':
     'La convention lue par Flie va du 1er octobre 2025 au 30 septembre 2027. Ces jours ne sont donc pas comparés à ses 24 jours.',
   'weatherYear.unsure':
     'Les catégories des travailleurs n’ont pas pu être lues : des travailleurs hors CP 124 peuvent être inclus.',
   'weatherYear.failed': 'Les jours n’ont pas pu être lus. Réessayez.',
   'weatherYear.limits':
-    'Uniquement les jours enregistrés dans Flie : Flie ne sait pas quels jours étaient du chômage temporaire ni lesquels ont été acceptés. Les 24 jours se comptent en semaine de six jours ; Flie ne convertit pas. Convention 199120/CO/124 du 5 février 2026, art. 12. Non validé par un spécialiste.',
+    'Uniquement les jours enregistrés dans Flie : Flie ne sait pas quels jours étaient du chômage temporaire ni lesquels ont été acceptés. Les 24 jours se comptent en semaine de six jours ; Flie convertit de cinq à six jours. La convention ne dit pas comment arrondir. Convention 199120/CO/124 du 5 février 2026, art. 12, 14 et 15. Non validé par un spécialiste.',
   'weatherNotice.title': 'Pour la communication mensuelle à l’ONEM',
   'weatherNotice.intro':
     'Si votre entreprise met ces ouvriers en chômage temporaire pour intempéries, l’ONEM reçoit une communication électronique par ouvrier et par mois civil, sur le premier jour. Flie n’envoie rien et ne sait pas si vous le faites. Un jour où quelqu’un avait commencé n’est jamais un tel jour.',
@@ -7167,6 +7895,14 @@ export const pagesFr: PageMessages = {
   'weatherNotice.weather': 'Temps : {weather}',
   'weatherNotice.owed':
     'Repos compensatoire à accorder d’abord, pour le travail du : {days}. Le contrat ne peut être suspendu qu’après l’octroi des jours complets de repos dus (loi du 3 juillet 1978, art. 51bis).',
+  'weatherNotice.number': 'Numéro de l’accusé de réception de l’ONEM tapé par le bureau : {number}',
+  'weatherNotice.noNumber': 'Numéro de l’accusé de réception de l’ONEM : non tapé',
+  'weatherNotice.numberField': 'Numéro de l’accusé de réception de l’ONEM, {name}',
+  'weatherNotice.numberHint':
+    'Le numéro unique sur l’accusé de réception de la communication électronique (arrêté royal du 14 novembre 2011, art. 2). Flie ne le vérifie pas. Videz le champ et enregistrez pour le supprimer.',
+  'weatherNotice.saveOne': 'Enregistrer le numéro de l’accusé de réception de l’ONEM de {name}',
+  'weatherNotice.numbersFailed':
+    'Les numéros des accusés de réception de l’ONEM ne peuvent pas être affichés ou conservés pour le moment. Ils sont conservés chiffrés, et cette installation n’a peut-être pas de clé pour cela.',
   'weatherNotice.missing':
     'À ajouter vous-même : l’adresse et le numéro d’entreprise de l’employeur, le numéro de registre national de l’ouvrier, la nature du travail en cours et la raison pour laquelle ce temps le rendait impossible.',
   'weatherNotice.partial':
@@ -7203,6 +7939,17 @@ export const pagesFr: PageMessages = {
   'priceRevision.weights': 'Les deux poids dépassent 1 ensemble. Vérifiez-les dans votre contrat.',
   'priceRevision.incomplete':
     'Indiquez le prix, les deux poids et les valeurs des indices qui comptent.',
+  'priceRevision.line.link': 'Calculer une révision de prix pour cette facture',
+  'priceRevision.line.title': 'L’ajouter au projet de facture',
+  'priceRevision.line.notDraft': 'Ce n’est plus un projet de facture : rien ne peut y être ajouté.',
+  'priceRevision.line.nothing':
+    'Dès que le calcul donne une différence, vous pouvez l’ajouter ici.',
+  'priceRevision.line.amount': 'Ligne à ajouter : {amount}, hors TVA',
+  'priceRevision.line.hint':
+    'Ajoute une seule ligne avec la différence. Le prix lui-même doit déjà figurer sur cette facture ou sur une précédente. Vérifiez ensuite la TVA sur la facture.',
+  'priceRevision.line.add': 'Ajouter au projet',
+  'priceRevision.line.text': 'Révision de prix : {worked}',
+  'priceRevision.line.short': 'Révision de prix selon le contrat',
   'priceRevision.note.contract':
     'Seul votre contrat dit si le prix est révisé, avec quelle formule et à quelles dates. Une autre formule donne un autre résultat. Le prix révisé est arrondi une seule fois, au cent ; votre contrat peut arrondir autrement.',
   'priceRevision.note.public':
@@ -7230,6 +7977,7 @@ export const pagesFr: PageMessages = {
   'invoices.sellerBank': 'Compte bancaire pour le paiement',
   'invoices.saveSeller': 'Enregistrer vos coordonnées',
   'invoices.taxOn': '{label} ({rate}) sur {net}',
+  'invoices.taxShifted': '{statement} : {net}',
   'invoices.notSent':
     'Flie n’envoie pas de factures et ne dit pas si une facture respecte les règles applicables à votre client. Demandez à votre comptable comment elle doit lui parvenir.',
   'invoices.invoice': 'Facture',
@@ -7262,6 +8010,9 @@ export const pagesFr: PageMessages = {
   'premium.namedHint': 'En Flandre, un adulte qui habite avec cette personne convient aussi.',
   'premium.done': 'Travaux réalisés le',
   'premium.useOrder': 'Reprendre le {date} du bon de travail « {title} »',
+  'premium.takeOver': 'Reprendre du devis',
+  'premium.takenOver':
+    'Les données des produits viennent du devis. Comparez-les à ce qui a été placé, puis enregistrez la fiche.',
   'premium.kind': 'Catégorie de prime',
   'premium.kind.none': 'Pas pour une prime',
   'premium.kind.roof-insulation': 'Isolation du toit ou du plancher des combles',
@@ -7362,7 +8113,7 @@ export const pagesFr: PageMessages = {
   'premium.note.region-unknown':
     'La région de ce chantier n’est pas renseignée ; Flie n’affiche donc aucune règle de prime. Complétez-la sur la page du chantier.',
   'premium.note.wallonia':
-    'Non pris en charge : Flie ne dispose pas du texte des règles wallonnes applicables depuis le 1er octobre 2026. Utilisez les formulaires de la région.',
+    'Flie ne fait pas de fiche de prime pour la Wallonie. Depuis le 1er octobre 2026, la région accorde des prêts pour les nouveaux dossiers, plus des primes. Le client a-t-il commandé les travaux avant le 14 février 2025, avec un devis daté et signé ou une autre preuve de la commande ? Une ancienne prime reste alors peut-être possible : demande au plus tard le 30 septembre 2027. Dans le régime sans audit, les pompes à chaleur, le chauffage à la biomasse et les chauffe-eau solaires doivent être réalisés et facturés au plus tard le 31 décembre 2026. Demandez-le à la région.',
   'premium.note.no-lines': 'Aucune ligne de facture n’est encore indiquée pour une prime.',
   'premium.note.applied-unknown':
     'Les règles techniques ont changé le 1er mars 2026. Tant que vous n’indiquez pas quand le client introduit sa demande, la fiche applique les règles en vigueur depuis cette date.',
@@ -7384,6 +8135,8 @@ export const pagesFr: PageMessages = {
     'L’entrepreneur qui a réalisé les travaux complète et signe le formulaire de la région. En cas de sous-traitance, c’est le sous-traitant.',
   'premium.note.apply-by.flanders':
     'La facture peut avoir au maximum deux ans lors de la demande : jusqu’au {date}.',
+  'premium.note.pump-apply-by':
+    'Pour les pompes à chaleur et les chauffe-eau thermodynamiques, les investisseurs et les propriétaires occupants des catégories de revenus 1 et 2 demandent la prime au plus tard le 31 décembre 2027, même si la facture a moins de deux ans. Demandez au client à quel groupe il appartient.',
   'premium.note.apply-by.brussels':
     'S’il s’agit de la facture finale, le client introduit sa demande dans les 12 mois : au plus tard le {date}.',
   'premium.note.brussels-particulars': 'La facture doit aussi mentionner : {items}.',
@@ -7408,6 +8161,10 @@ export const pagesFr: PageMessages = {
     '{line} : on ne sait pas si la prime flamande d’adaptation accepte encore des demandes. La fiche mentionne seulement les travaux.',
   'premium.note.pump-statement':
     '{line} : les règles demandent aussi une déclaration que l’émission se fait à 55 °C au maximum. Le formulaire pour logements ne la prévoit pas ; mentionnez-la sur la facture.',
+  'premium.note.pump-only-heating':
+    '{line} : pour une pompe à chaleur air-eau, les règles demandent aussi une déclaration qu’elle est le seul chauffage central du bâtiment.',
+  'premium.note.asbestos-cost':
+    '{line} : les règles demandent aussi le coût de l’enlèvement de l’amiante. Indiquez ce montant séparément sur la facture.',
   'premium.note.together':
     '{line} : ceci ne compte qu’avec {kinds}, et aucune ligne de ce type n’est indiquée sur cette facture.',
   'premium.save': 'Enregistrer la fiche',
@@ -7477,18 +8234,76 @@ export const pagesFr: PageMessages = {
   'invoices.particular.zero-rate':
     'Une ligne à 0 % n’a pas de mention expliquant pourquoi aucune TVA n’est facturée. Ajoutez-la au code TVA',
   'invoices.particular.zero-rate-wording':
-    'La mention pour les lignes à 0 % : « Btw verlegd » (en néerlandais) si le client doit la TVA, « Bijzondere vrijstellingsregeling van belasting » (en néerlandais) pour le régime des petites entreprises, ou le motif de l’exemption. Demandez la mention française à votre comptable',
+    'La mention pour les lignes à 0 % : « Autoliquidation » si le client doit la TVA, « Régime particulier de la franchise de taxe » pour le régime des petites entreprises, ou le motif de l’exemption',
   'invoices.particular.earlier-documents':
     'Le numéro de la ou des factures antérieures pour les mêmes travaux',
   'invoices.particular.earlier-documents-unknown':
     'Les factures antérieures pour les mêmes travaux, s’il y en a : Flie ne trouve que les états d’avancement antérieurs',
   'invoices.particular.other-statements':
-    'Les mentions qu’exigent d’autres règles de TVA, par exemple pour le taux réduit de rénovation',
+    'Les mentions qu’exigent d’autres règles de TVA, par exemple pour l’autoliquidation de travaux immobiliers et le taux de 6 % pour la rénovation',
+  'inbox.title': 'De votre fournisseur Peppol',
+  'inbox.hint':
+    'Flie interroge votre fournisseur quand vous appuyez sur le bouton et ne garde pas de copie. Ouvrez une facture pour la lire dans le formulaire ci-dessous ; rien n’est noté avant l’enregistrement.',
+  'inbox.mock': 'Ceci est un fournisseur de test avec des factures inventées.',
+  'inbox.look': 'Chercher de nouvelles factures',
+  'inbox.none': 'Pas de nouvelles factures chez votre fournisseur.',
+  'inbox.more':
+    'Voici les {count} premières. Enregistrez-les ou mettez-les de côté pour voir la suite.',
+  'inbox.from': 'De l’entreprise {number}',
+  'inbox.unknownSender': 'Expéditeur inconnu',
+  'inbox.open': 'Ouvrir',
+  'inbox.openNamed': 'Ouvrir {reference}',
+  'inbox.aside': 'Mettre de côté',
+  'inbox.asideNamed': 'Mettre {reference} de côté',
+  'inbox.confirm':
+    'Mettre {reference} de côté ? Flie ne la montrera plus. Votre fournisseur la garde et l’expéditeur n’est pas averti.',
+  'inbox.error.unauthorized':
+    'Votre fournisseur n’a pas accepté l’accès de cette installation. Vérifiez les réglages avec la personne qui la gère.',
+  'inbox.error.rate-limited': 'Votre fournisseur demande d’attendre un moment.',
+  'inbox.error.unavailable':
+    'Votre fournisseur n’a pas répondu. De nouvelles factures peuvent vous y attendre.',
+  'inbox.error.switched-off': 'Cette installation n’a plus de fournisseur.',
   'eInvoice.title': 'Facture électronique structurée',
   'eInvoice.noVatNumber':
     'Cette facture n’indique pas de numéro de TVA du client, donc Flie ne propose pas de fichier structuré. Le numéro de TVA d’un client professionnel s’ajoute aux données du client avant l’émission de la facture.',
   'eInvoice.intro':
     'Pour un client professionnel en Belgique, la règle par défaut est une facture structurée envoyée par le réseau Peppol. Flie crée le fichier et ne l’envoie pas : chargez-le chez votre propre fournisseur Peppol ou dans votre outil de facturation.',
+  'eInvoice.introSend':
+    'Pour un client professionnel en Belgique, la règle par défaut est une facture structurée envoyée par le réseau Peppol. Flie crée le fichier et peut le remettre à votre fournisseur Peppol, ou vous le téléchargez et l’envoyez vous-même.',
+  'eInvoice.send.title': 'Envoyer par Peppol',
+  'eInvoice.send.mock': 'Ceci est un fournisseur de test : rien ne quitte cette installation.',
+  'eInvoice.send.start': 'Envoyer au client',
+  'eInvoice.send.confirm':
+    'Envoyer {number} à {customer} ? Vous ne pourrez pas revenir en arrière ; une erreur se corrige par une note de crédit.',
+  'eInvoice.send.yes': 'Oui, envoyer',
+  'eInvoice.send.retry': 'Réessayer',
+  'eInvoice.send.ask': 'Demander ce qu’il en est',
+  'eInvoice.send.file': 'Télécharger le fichier envoyé',
+  'eInvoice.send.state.unconfirmed':
+    'Non confirmé : pas encore de réponse, la facture est peut-être partie ou non.',
+  'eInvoice.send.state.sent': 'Votre fournisseur l’a prise en charge.',
+  'eInvoice.send.state.delivered': 'Remise au fournisseur du client.',
+  'eInvoice.send.state.refused': 'Refusée.',
+  'eInvoice.send.failure.rejected':
+    'Le fournisseur ou le côté du client ne l’a pas acceptée. Vérifiez le fichier avec votre fournisseur.',
+  'eInvoice.send.failure.unknown-receiver':
+    'Le client est introuvable sur le réseau Peppol. Envoyez la facture autrement ou demandez au client.',
+  'eInvoice.send.failure.unauthorized':
+    'Votre fournisseur n’a pas accepté l’accès de cette installation. Vérifiez les réglages avec la personne qui la gère.',
+  'eInvoice.send.failure.rate-limited': 'Votre fournisseur demande d’attendre un moment.',
+  'eInvoice.send.failure.unavailable': 'Votre fournisseur n’a pas répondu.',
+  'eInvoice.send.error.already-sent': 'Cette facture a déjà été remise à votre fournisseur.',
+  'eInvoice.send.error.switched-off': 'Cette installation n’a plus de fournisseur.',
+  'eInvoice.send.error.other-provider':
+    'Elle a été remise à un autre fournisseur que l’actuel. Vérifiez là-bas ce qu’il en est.',
+  'eInvoice.send.error.amounts':
+    'Les montants du fichier diffèrent de la facture émise. Rechargez la page et réessayez.',
+  'eInvoice.send.error.parties':
+    'Les numéros d’entreprise du fichier diffèrent de la facture émise. Rechargez la page et réessayez.',
+  'eInvoice.send.error.unread':
+    'Flie n’a pas pu lire si cette facture a été envoyée. Rechargez la page.',
+  'eInvoice.send.error.general':
+    'Cela n’a pas fonctionné. Regardez sous le titre ce qui est noté, puis réessayez.',
   'eInvoice.contract': 'Référence du marché public',
   'eInvoice.contractHint':
     'Reprise des données du marché du projet. Elle figure dans le fichier comme référence du marché ; laissez vide pour l’omettre. Vérifiez dans les documents du marché ce que l’autorité demande encore.',
@@ -7528,7 +8343,222 @@ export const pagesFr: PageMessages = {
   'eInvoice.hint':
     'Le fichier suit Peppol BIS Billing 3.0 tel que lu par Flie. Votre fournisseur Peppol le contrôle selon toutes les règles avant l’envoi ; Flie ne le fait pas. Il indique la Belgique comme pays des deux adresses et utilise les deux numéros d’entreprise comme adresses Peppol. La règle par défaut vient de l’arrêté royal n° 1 sur la TVA, art. 13ter ; il existe des exceptions, demandez donc à votre comptable.',
   'invoices.advice.no-due-date':
-    'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée.',
+    'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée. Entre entreprises, sans accord, c’est 30 jours après la réception de la facture (loi du 2 août 2002, art. 4).',
+  'invoices.advice.long-term':
+    'Entre entreprises, vous pouvez convenir de 60 jours au plus, sauf si un arrêté royal en permet davantage dans votre secteur. Un délai plus long ne compte pas (loi du 2 août 2002, art. 4).',
+  'invoices.advice.issue-by':
+    'Émettez la facture au plus tard le 15 du mois qui suit celui où les travaux ont été terminés ou un acompte payé. Si vous facturez par états d’avancement, c’est le mois qui suit chaque période (arrêté royal n° 1, art. 4).',
+  'invoices.advice.register':
+    'Inscrivez cette note de crédit dans le registre des documents rectificatifs. Si vous ne pouvez pas produire ce registre, vous reversez la TVA récupérée (arrêté royal n° 4, art. 4). Flie ne le tient pas ; demandez à votre comptable.',
+  'invoices.statement.reverse-charge':
+    'Travaux immobiliers en autoliquidation : ajoutez aussi ce texte à la facture si le client ne vous a pas signalé qu’il ne dépose pas de déclaration périodique à la TVA (arrêté royal n° 1, art. 20, § 3). S’il ne le conteste pas par écrit dans le mois, vous n’êtes pas responsable s’il ne devait finalement pas déposer de déclaration périodique, sauf collusion.',
+  'invoices.statement.renovation':
+    'Rénovation d’un logement à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXI, § 1er, 5°). Indiquez aussi pourquoi le taux s’applique. D’autres règles valent pour d’autres travaux à 6 %.',
+  'invoices.statement.heat-pump':
+    'Pompe à chaleur à 6 % dans un logement de moins de dix ans : ce texte sur la facture est une condition du taux (arrêté royal n° 20, art. 1quater/1, § 2, 5°). Indiquez aussi pourquoi le taux s’applique. Pour un logement encore jamais occupé, demandez à votre comptable quel texte utiliser.',
+  'invoices.statement.adapted-home':
+    'Logement adapté à une personne handicapée à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXII, § 1er, 4°). Indiquez aussi pourquoi le taux s’applique.',
+  'invoices.statement.disability-housing':
+    'Bâtiment d’hébergement pour personnes handicapées à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXIII, § 1er, 3°). Indiquez aussi pourquoi le taux s’applique.',
+  'invoices.statement.copy':
+    'Copiez le texte dans la remarque de la facture. En cas de doute, demandez à votre comptable.',
+  'invoiceVat.title': 'Régime de TVA par ligne',
+  'invoiceVat.before':
+    'Ce que montre la facture {number} du {date} à ce client est déjà rempli. Vérifiez que c’est toujours exact.',
+  'invoiceVat.intro':
+    'Répondez aux questions sur le client, le bâtiment et les travaux. Flie propose un régime par ligne ; vous le confirmez ou en choisissez un autre.',
+  'invoiceVat.choose': 'Choisir',
+  'invoiceVat.customer': 'Qui est le client ?',
+  'invoiceVat.customer.returns': 'Dépose des déclarations périodiques à la TVA en Belgique',
+  'invoiceVat.customer.end-user':
+    'Occupe, loue ou vend le logement et ne dépose pas de déclarations',
+  'invoiceVat.customer.other': 'Autre, par exemple une entreprise sans déclarations à la TVA',
+  'invoiceVat.customerHelp':
+    'Un indépendant qui ne fait faire des travaux que pour son propre logement privé relève du deuxième choix, même avec un numéro de TVA. Une association de copropriétaires aussi. Une petite entreprise sous le régime de la franchise ne dépose pas de déclarations périodiques. Un membre d’une unité TVA qui dépose des déclarations relève du premier choix. Celui qui y propose un hébergement hôtelier ou de vacances relève du troisième.',
+  'invoiceVat.job': 'Sur quoi portent les travaux ?',
+  'invoiceVat.job.existing-home': 'Un logement existant, ou un bâtiment qui en devient un',
+  'invoiceVat.job.rebuild': 'Un logement démoli et reconstruit, avec la déclaration du client',
+  'invoiceVat.job.rebuild-undeclared': 'Un logement démoli et reconstruit, sans cette déclaration',
+  'invoiceVat.job.new-home': 'Un logement neuf',
+  'invoiceVat.job.special':
+    'Une école, un internat, une maison de repos, un centre d’accueil, un logement social ou pour personnes handicapées',
+  'invoiceVat.job.other': 'Un autre bâtiment, comme un bureau ou un atelier',
+  'invoiceVat.special': 'De quel bâtiment s’agit-il ?',
+  'invoiceVat.special.school': 'Une école, une université ou un centre PMS',
+  'invoiceVat.special.social':
+    'Un logement d’une société de logement social ou d’un fonds du logement',
+  'invoiceVat.special.adapted': 'Un logement loué, adapté à une personne handicapée',
+  'invoiceVat.special.disability':
+    'Un bâtiment d’hébergement d’une institution pour personnes handicapées',
+  'invoiceVat.special.public':
+    'Un logement qu’une commune, une province ou un CPAS donne en location',
+  'invoiceVat.special.care':
+    'Une maison de repos, une résidence-services, un internat, un home pour jeunes, une maison d’accueil ou une maison de soins psychiatriques',
+  'invoiceVat.special.letting':
+    'Un logement d’un propriétaire privé, loué à une agence immobilière sociale ou à un pouvoir public',
+  'invoiceVat.special.let-care':
+    'Un bâtiment de soins d’un propriétaire privé, loué à celui qui le gère',
+  'invoiceVat.specialHelp':
+    'Chacun de ces bâtiments a ses propres conditions. Elles s’affichent ici après votre choix.',
+  'invoiceVat.specialHelp.school':
+    'Le bâtiment sert principalement à un enseignement exempté de TVA, quel que soit celui qui paie les travaux. Un internat qui dépend d’une école et est lui-même exempté au titre de l’enseignement en fait aussi partie. Demandez au client de confirmer par écrit la nature et l’usage du bâtiment : cela vous protège (circulaire 2018/C/6).',
+  'invoiceVat.specialHelp.social':
+    'Un logement privé destiné au logement dans le cadre de la politique sociale, que la société ou le fonds loue ou vend. Vous facturez à une société régionale de logement, à une société de logement social reconnue, au Vlaams Woningfonds ou au fonds du logement wallon ou bruxellois. Si elle loue seulement le logement à un propriétaire privé, choisissez le propriétaire privé. Demandez-lui de confirmer l’usage par écrit.',
+  'invoiceVat.specialHelp.adapted':
+    'Après les travaux, le logement est spécialement adapté. Une société de logement social, une province, une commune, un CPAS, une intercommunale, une ASBL reconnue, une fondation d’utilité publique ou une coopérative agréée comme entreprise sociale le loue à une personne handicapée aidée par un fonds ou une agence reconnus, et vous facturez à cet organisme. Pour le logement propre d’une personne, choisissez un logement existant ou neuf.',
+  'invoiceVat.specialHelp.disability':
+    'Vous facturez à l’institution. L’administration fiscale accepte aussi un propriétaire qui lui loue le bâtiment ; la mention fixe ne convient pas à un propriétaire, demandez donc à votre comptable. L’institution héberge durablement des personnes handicapées, de jour ou de nuit, et reçoit pour cela une aide d’un fonds ou d’une agence reconnus.',
+  'invoiceVat.specialHelp.public':
+    'Vous facturez à la province, à la commune, au CPAS, à l’intercommunale ou à une société holding mixte à majorité publique, qui loue le logement privé dans le cadre de la politique sociale, et non comme une location ordinaire : pour celle-ci, choisissez un logement existant ou neuf. Un CPAS peut aussi le vendre. Un logement d’au moins dix ans est à 6 %. Demandez au client de confirmer l’usage par écrit.',
+  'invoiceVat.specialHelp.care':
+    'Vous facturez à celui qui gère l’établissement. Une maison de repos, une résidence-services reconnue, un home pour jeunes, une maison d’accueil, une maison de soins psychiatriques ou une habitation protégée est reconnu par les autorités ; un internat dépend d’une école ou d’une université ; les chambres d’étudiants d’un propriétaire privé ne comptent pas. Si vous facturez à un propriétaire qui loue le bâtiment à ce gestionnaire, choisissez le bâtiment de soins d’un propriétaire privé. Un bâtiment d’au moins dix ans est à 6 %. Si un internat est lui-même exempté au titre de l’enseignement, choisissez l’école. Demandez au client de confirmer l’usage par écrit.',
+  'invoiceVat.specialHelp.letting':
+    'Vous facturez au propriétaire ou, pour de plus petits travaux, au locataire principal. Le propriétaire loue le logement, ou en confie la gestion, à une agence immobilière sociale, une société de logement social, une commune, un CPAS ou un autre organisme reconnu, qui le reloue. Le terme expire au plus tôt le 31 décembre de la quinzième année qui suit celle où le bail ou la gestion prend effet (circulaire 2022/C/73) et est fixé dès le début. Un logement d’au moins dix ans est à 6 %. Après démolition, le formulaire 111/2 peut donner 6 % : choisissez alors démoli et reconstruit.',
+  'invoiceVat.specialHelp.let-care':
+    'Vous facturez au propriétaire ou, pour de plus petits travaux, au locataire principal. Le propriétaire loue le bâtiment, ou en confie la gestion, à celui qui l’exploite : une maison de repos, une résidence-services, un home pour jeunes, une maison d’accueil, une maison de soins psychiatriques ou une habitation protégée, reconnus, ou un internat d’une école ou d’une université. Le terme expire au plus tôt le 31 décembre de la quinzième année qui suit celle où le bail ou la gestion prend effet (circulaire 2022/C/73) et est fixé dès le début. Un bâtiment d’au moins dix ans est à 6 %. Pour l’hébergement de personnes handicapées, choisissez leur institution.',
+  'invoiceVat.notOccupied': 'Personne n’y a encore habité, ou les travaux en font un bâtiment neuf',
+  'invoiceVat.existingHelp':
+    'Une extension ne compte comme logement existant que si l’ancienne partie reste supérieure à la moitié de la surface totale et si la nouvelle ne peut pas fonctionner seule. Reconstruire derrière une façade conservée, c’est un logement neuf. Lors d’une lourde transformation, les murs porteurs conservés doivent être ensemble nettement plus longs que les nouveaux ; sinon, c’est un logement neuf.',
+  'invoiceVat.rebuildHelp':
+    'Vérifiez votre copie : formulaire 111/1 (logement propre), 111/2 (location sociale) ou 111/5 (location), pas 111/3. Le client l’a envoyé avant que la TVA soit exigible, et celle-ci l’est au plus tard le 31 décembre de l’année de la première occupation. Le nouveau logement se trouve sur la même parcelle. Si l’un des maîtres d’ouvrage ne remplit pas les conditions, le montant est réparti. Indiquez les données de la déclaration sur la facture. La superficie habitable est de 200 m² au maximum (pas pour le 111/2). Avec le 111/1, c’est le seul logement propre du client.',
+  'invoiceVat.year': 'Année de la première occupation du logement',
+  'invoiceVat.yearHelp':
+    'Comparée à {year}, l’année de cette facture. La loi parle de la première facture des travaux ; les exemples de l’administration regardent chaque facture. Si cela fait une différence, demandez à votre comptable. Si un autre bâtiment devient un logement, prenez l’année de la première utilisation de ce bâtiment. Pour les parties communes d’un immeuble, c’est le premier appartement occupé qui compte.',
+  'invoiceVat.yearHelpQuotation':
+    'Comparée à {year}, l’année en cours. Le taux suit la facture : une autre année, il peut être différent. Si un autre bâtiment devient un logement, prenez l’année de la première utilisation de ce bâtiment. Pour les parties communes d’un immeuble, c’est le premier appartement occupé qui compte.',
+  'invoiceVat.use': 'Comment le logement est-il utilisé après les travaux ?',
+  'invoiceVat.use.private': 'Uniquement ou surtout pour y habiter',
+  'invoiceVat.use.mixed':
+    'Pour la moitié ou plus à titre professionnel, ou avec une unité séparée à cet usage, comme un magasin ou un bureau',
+  'invoiceVat.workAll': 'Sur quel travail portent les lignes ?',
+  'invoiceVat.work': 'Travail de cette ligne',
+  'invoiceVat.asAbove': 'Comme choisi ci-dessus',
+  'invoiceVat.work.works': 'Travaux au bâtiment',
+  'invoiceVat.work.private-part': 'Travaux à la seule partie privée',
+  'invoiceVat.work.business-rooms': 'Travaux aux seuls locaux professionnels',
+  'invoiceVat.work.heat-pump': 'Pompe à chaleur, fournie et placée',
+  'invoiceVat.work.fossil-heating':
+    'Chauffage au gaz, au mazout ou au charbon, nouveau ou remplacé',
+  'invoiceVat.work.outside': 'Jardin, clôture, parking, ou piscine ou sauna (même à l’intérieur)',
+  'invoiceVat.work.cleaning': 'Nettoyage courant, comme laver les vitres',
+  'invoiceVat.work.not-works':
+    'Pas de travaux immobiliers : simple livraison, appareils de cuisine, lampes, contrôle ou autre service',
+  'invoiceVat.workHelp': 'Quel travail va où ?',
+  'invoiceVat.workHelp.fossil':
+    'Chauffage au gaz, au mazout ou au charbon : la chaudière avec sa régulation, sa pompe intégrée et son ballon d’eau chaude, le brûleur, le conduit de fumée, la conduite de combustible, la citerne ou le poêle. Remplacer l’un de ces éléments ou enlever l’ancienne chaudière en fait aussi partie. Pour un poêle isolé dans un bâtiment à taux propre, choisissez « Pas de travaux immobiliers ». Réparations, entretien, radiateurs et conduites d’eau sont des travaux au bâtiment. Un prix unique pour le tout est à 21 %, donc séparez-le.',
+  'invoiceVat.workHelp.pump':
+    'Pompe à chaleur : vous la fournissez et la placez, elle ne partage pas son circuit d’eau avec un appareil qui utilise autre chose que l’électricité, elle ne sert pas seulement à chauffer une piscine ou à refroidir, et l’installateur confirme que son étiquette énergétique convient. Dans un logement de moins de dix ans, radiateurs, tuyaux et réparations sont des travaux au bâtiment.',
+  'invoiceVat.workHelp.outside':
+    'À l’extérieur : une terrasse contre le logement, l’allée de la rue à la porte et une véranda ou pergola fixée au logement peuvent compter comme travaux au bâtiment. Clôtures, portails, parkings et travaux de jardin, non. La façade, le toit, les fenêtres et la peinture extérieure sont des travaux au bâtiment ; un garage près du logement peut l’être aussi. Une pompe à chaleur ou des panneaux solaires destinés uniquement à une piscine vont avec la piscine.',
+  'invoiceVat.workHelp.mixed':
+    'Un logement avec une activité professionnelle : mettez la partie privée et les locaux professionnels sur des lignes séparées.',
+  'invoiceVat.workHelp.other':
+    'Mettre à disposition du personnel qui exécute des travaux compte comme travaux au bâtiment.',
+  'invoiceVat.suggested': 'Proposition : {treatment}.',
+  'invoiceVat.treatment': 'Régime de TVA',
+  'invoiceVat.treatment.normal': '21 %, le taux normal',
+  'invoiceVat.treatment.reverse-charge': 'Autoliquidation, le client doit la TVA',
+  'invoiceVat.treatment.renovation': '6 %, logement d’au moins dix ans',
+  'invoiceVat.treatment.rebuild': '6 %, démolition et reconstruction',
+  'invoiceVat.treatment.heat-pump': '6 %, pompe à chaleur',
+  'invoiceVat.treatment.education': '6 %, bâtiment d’enseignement',
+  'invoiceVat.treatment.social-housing': '6 %, logement d’une société de logement social',
+  'invoiceVat.treatment.adapted-home': '6 %, logement loué adapté à un handicap',
+  'invoiceVat.treatment.disability-housing': '6 %, institution pour personnes handicapées',
+  'invoiceVat.treatment.public-housing': '12 %, logement d’un pouvoir public ou d’un home',
+  'invoiceVat.treatment.social-letting':
+    '12 %, logement privé ou bâtiment de soins loué dans la politique sociale',
+  'invoiceVat.reason.missing':
+    'Répondez aux questions ci-dessus pour une proposition. Le taux normal est de 21 %.',
+  'invoiceVat.reason.not-works':
+    'L’autoliquidation et les taux réduits pour travaux ne s’y appliquent pas.',
+  'invoiceVat.reason.reverse-charge':
+    'Travaux immobiliers pour un client qui dépose des déclarations périodiques (arrêté royal n° 1, art. 20).',
+  'invoiceVat.reason.fossil-heating':
+    'Les taux réduits excluent le chauffage au gaz, au mazout ou au charbon, nouveau ou remplacé.',
+  'invoiceVat.reason.outside':
+    'Les taux réduits excluent jardins, clôtures, parkings, piscines et saunas.',
+  'invoiceVat.reason.cleaning': 'Les taux réduits excluent le nettoyage courant.',
+  'invoiceVat.reason.business-rooms': 'Les taux réduits ne valent que pour le logement.',
+  'invoiceVat.reason.rebuild':
+    'Démolition et reconstruction avec la déclaration du client (arrêté royal n° 20, tableau A, rubrique XXXVII).',
+  'invoiceVat.reason.customer-other':
+    'Les taux réduits pour un logement ne valent que pour le consommateur final.',
+  'invoiceVat.reason.job-other':
+    'Les taux réduits ne valent que pour un logement privé et pour les bâtiments à taux propre.',
+  'invoiceVat.reason.new-home':
+    'Un logement neuf n’a pas de taux réduit sans la déclaration de démolition et reconstruction, sauf s’il fait partie des bâtiments à taux propre.',
+  'invoiceVat.reason.heat-pump-new-home':
+    'Pour un logement neuf, cela repose sur une circulaire de l’administration (2026/C/19), pour un contrat d’entreprise et non une vente. Cela vaut jusqu’à fin 2030.',
+  'invoiceVat.reason.split':
+    'Seule la partie privée peut bénéficier d’un taux réduit. Séparez le prix : une ligne pour la partie privée, une pour les locaux professionnels.',
+  'invoiceVat.reason.renovation':
+    'Travaux à un logement privé occupé pour la première fois il y a au moins dix années civiles, pour le consommateur final (arrêté royal n° 20, tableau A, rubrique XXXI).',
+  'invoiceVat.reason.heat-pump':
+    'Une pompe à chaleur dans un logement de moins de dix ans, si la TVA est exigible de 2026 à 2030 (arrêté royal n° 20, art. 1quater/1).',
+  'invoiceVat.reason.young-home':
+    'Le logement a été occupé pour la première fois il y a moins de dix années civiles.',
+  'invoiceVat.reason.education':
+    'Travaux à un bâtiment destiné à l’enseignement ou à l’encadrement des élèves (arrêté royal n° 20, tableau A, rubrique XL).',
+  'invoiceVat.reason.social-housing':
+    'Travaux à un logement d’une société de logement social ou d’un fonds du logement, facturés à cet organisme (arrêté royal n° 20, tableau A, rubrique XXXVI).',
+  'invoiceVat.reason.adapted-home':
+    'Travaux à un logement loué adapté à une personne handicapée, facturés à l’organisme qui le loue (arrêté royal n° 20, tableau A, rubrique XXXII).',
+  'invoiceVat.reason.disability-housing':
+    'Travaux à un bâtiment d’hébergement pour personnes handicapées, facturés à l’institution (arrêté royal n° 20, tableau A, rubrique XXXIII).',
+  'invoiceVat.reason.public-housing':
+    'Logement dans le cadre de la politique sociale, facturé au pouvoir public ou au home (arrêté royal n° 20, tableau B, rubrique X).',
+  'invoiceVat.reason.social-letting':
+    'Un logement privé ou un bâtiment de soins loué dans le cadre de la politique sociale, avec les documents du client (arrêté royal n° 20, tableau B, rubrique XI).',
+  'invoiceVat.reason.school-outside':
+    'L’administration fiscale compte avec l’école son terrain et ce qui y est fixé, comme une cour de récréation, une clôture ou un parking (circulaire 2018/C/6). Une piscine ou une salle de sport exploitée par un tiers et où l’école n’a qu’un droit d’accès ne compte pas.',
+  'invoiceVat.reason.split-care':
+    'Seuls les locaux destinés au séjour des résidents peuvent bénéficier d’un taux réduit. Séparez le prix : une ligne pour ces locaux (choisissez « Travaux à la seule partie privée »), une pour l’accueil, les bureaux administratifs, les salles de réunion ou l’atelier (choisissez « Travaux aux seuls locaux professionnels »).',
+  'invoiceVat.careUse': 'À quoi servent les locaux du bâtiment après les travaux ?',
+  'invoiceVat.careUse.private':
+    'Tous au séjour des résidents, avec les cuisines, les réfectoires , les locaux de soins et ceux du personnel soignant',
+  'invoiceVat.careUse.mixed':
+    'Aussi à un accueil, des bureaux administratifs, des salles de réunion ou un atelier',
+  'invoiceVat.reason.split-heating':
+    'Seule la partie habitée peut bénéficier d’un taux réduit. Séparez le prix : le reste est à 21 %. Pour le taux de la partie habitée, répondez plus haut que tout le bâtiment sert à y habiter et voyez ce que Flie propose. Pour un chauffage, ne choisissez pas « Travaux à la seule partie privée » : cela masque ses règles propres.',
+  'invoiceVat.reason.special-fossil':
+    'Pour un poêle isolé, choisissez « Pas de travaux immobiliers » : il est à 21 %. La loi n’exclut le chauffage au gaz, au mazout ou au charbon que pour la rénovation et pour la démolition et reconstruction, pas pour ce bâtiment. L’administration ne l’explique que pour ces deux cas (circulaire 2025/C/47).',
+  'invoiceVat.reason.special-unclear':
+    'Les textes lus par Flie ne tranchent pas ce cas pour ce bâtiment. Le taux normal est de 21 % ; demandez à votre comptable si un taux réduit s’applique.',
+  'invoiceVat.noCode.normal': 'Vous n’avez pas de code TVA actif à 21 %.',
+  'invoiceVat.noCode.reverse-charge': 'Vous n’avez pas de code TVA actif à 0 %.',
+  'invoiceVat.noCode.reduced': 'Vous n’avez pas de code TVA actif à 6 %.',
+  'invoiceVat.noCode.twelve': 'Vous n’avez pas de code TVA actif à 12 %.',
+  'invoiceVat.addCode': 'Ajoutez-en un sur la page des factures',
+  'invoiceVat.confirmed': '{treatment}, confirmé le {date}',
+  'invoiceVat.confirm': 'Confirmer pour toutes les lignes',
+  'invoiceVat.notReady': 'Choisissez d’abord un régime et un code TVA pour chaque ligne.',
+  'invoiceVat.saved': 'Régime de TVA confirmé.',
+  'invoiceVat.notStored': 'Flie conserve le régime que vous confirmez, pas vos réponses.',
+  'invoiceVat.limits':
+    'Règles version {version}, lues par une IA et non vérifiées par un juriste. Elles valent pour un vendeur belge qui facture la TVA, pas pour le régime de la franchise ni pour un vendeur à l’étranger. En cas de doute, demandez à votre comptable. Elles ne valent que pour des travaux en Belgique.',
+  'invoiceVat.work.demolition': 'Démolition seule, sans transformation',
+  'invoiceVat.workHelp.appliances':
+    'Mettez les appareils de cuisine et les lampes sur une ligne séparée, même si vous les placez. Une lampe encastrée dans le plafond peut compter comme travail au bâtiment.',
+  'invoiceVat.workHelp.cleaning':
+    'Nettoyer une façade, ramoner une cheminée et déboucher des canalisations sont des travaux au bâtiment.',
+  'invoiceVat.reason.demolition':
+    'Le taux de 6 % pour la rénovation ne couvre pas la démolition seule.',
+  'invoiceVat.earlierYear':
+    'Confirmé une année précédente. Le taux peut dépendre de l’année de la facture : répondez aux questions et confirmez à nouveau.',
+  'invoiceVat.lettingDuty':
+    'Ce taux exige des documents du client. Pour un bâtiment neuf ou une lourde transformation : une copie de la déclaration 110/1, signée par le client et par celui qui loue ou gère le bâtiment, et déposée avant que la TVA soit exigible. Ne facturez pas à 12 % avant son dépôt. Pour d’autres travaux : une copie certifiée conforme du contrat de location. Indiquez sur la facture la date et le numéro de la déclaration, ou la date du contrat de location, ainsi que l’office TVA du client. Envoyez une copie de la facture à votre propre office TVA au plus tard le dernier jour ouvrable du mois qui suit celui de la facture.',
+  'invoiceVat.issueEarlierYear':
+    'Le régime de TVA a été confirmé une année précédente et a pu changer. Émettre quand même la facture ?',
+  'quoteVat.title': 'Taux de TVA par ligne',
+  'quoteVat.intro':
+    'Vous hésitez sur le taux à proposer ? Répondez à quelques questions et Flie propose un code TVA par ligne.',
+  'quoteVat.open': 'Afficher les questions',
+  'quoteVat.keep': 'Laisser la ligne telle quelle',
+  'quoteVat.apply': 'Mettre ces codes TVA sur les lignes',
+  'quoteVat.applied': 'Les lignes ont ces codes TVA. Enregistrez l’offre pour les conserver.',
+  'quoteVat.notStored':
+    'Flie ne conserve pas vos réponses. Le taux suit la facture : vous y confirmez à nouveau le régime de TVA.',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',
   'invoices.lines': 'Lignes',
   'invoices.noLines': 'Pas encore de lignes.',
@@ -7623,6 +8653,8 @@ export const pagesFr: PageMessages = {
   'invoices.quotedOtherUnit':
     'Une version antérieure de cette ligne a été facturée dans une autre unité. Cette quantité n’est pas comptée ici.',
   'invoices.quotedQuantityHint': 'Vide, la quantité non encore facturée est reprise.',
+  'invoices.billedBothWays':
+    'Ce projet facture à la fois une partie du montant du contrat et des lignes d’un devis. Vérifiez que le même travail n’est pas facturé deux fois.',
   'invoices.overQuoted':
     'C’est {over} de plus que le devis. Vous pouvez quand même le facturer ; vérifiez ce que vous avez convenu avec le client.',
   'invoices.quotedAllBilled':
@@ -7702,9 +8734,9 @@ export const pagesFr: PageMessages = {
     'Au moins sept jours calendrier avant, le jour de l’avertissement et le premier jour de chômage non compris (arrêté royal du 30 juillet 2010, art. 2 ; feuille info E21).',
   'economic.rvaTitle': 'La communication préalable à l’ONEM',
   'economic.rvaPrior':
-    'Envoyez-la le jour même de l’avertissement (loi sur les contrats de travail, art. 51, § 1 ; feuille info E21 : dans le même délai que l’avertissement), donc au plus tard le {date}. Flie n’envoie rien.',
+    'Envoyez-la le jour même de l’avertissement (loi sur les contrats de travail, art. 51, § 1 ; feuille info E21 : dans le même délai que l’avertissement), donc au plus tard le {date}. Mentionnez les dates de début et de fin, le régime prévu, les raisons économiques et soit le nom, les prénoms et le NISS des ouvriers, soit les départements concernés. Engagez-vous aussi à ne pas sous-traiter ce travail (art. 30quinquies). Flie n’envoie rien.',
   'economic.council':
-    'Le même jour, communiquez les raisons économiques au conseil d’entreprise ou, à défaut, à la délégation syndicale (feuille info E21).',
+    'Le même jour, communiquez les raisons économiques au conseil d’entreprise ou, à défaut, à la délégation syndicale (loi sur les contrats de travail, art. 51, § 2bis).',
   'economic.limitsTitle': 'Limites',
   'economic.fullDays': 'La période dure {days} jours calendrier.',
   'economic.fullOver':
@@ -7735,7 +8767,7 @@ export const pagesFr: PageMessages = {
     'Jours fériés et fermetures dans la période : la feuille info E21 dit que d’autres suspensions ne prolongent pas la période et qu’une fermeture collective peut être exclue expressément de la communication ; tout le reste est inconnu.',
   'economic.monthlyTitle': 'La communication mensuelle à l’ONEM',
   'economic.monthlyIntro':
-    'Chaque mois civil, communiquez à l’ONEM le premier jour effectif sans travail ce jour-là ou le jour ouvrable suivant, ou au plus tôt le cinquième jour ouvrable avant (arrêté royal du 14 novembre 2011, art. 1ter, modifié en 2014). L’envoyer le premier jour même est à temps, quels que soient les jours qui comptent.',
+    'Chaque mois civil, communiquez à l’ONEM le premier jour effectif sans travail ce jour-là ou le jour ouvrable suivant, ou au plus tôt le cinquième jour ouvrable avant (arrêté royal du 14 novembre 2011, art. 1ter, modifié en 2014). Ce n’est pas nécessaire si vous avez déjà communiqué ce mois-là des intempéries ou un accident technique pour le même travailleur (loi sur les contrats de travail, art. 51, § 3quater). L’envoyer le premier jour même est à temps, quels que soient les jours qui comptent.',
   'economic.monthlyLine': 'Premier jour {first} ; au plus tard {next} ; au plus tôt {earliest}.',
   'economic.noDays': 'Aucun jour sans travail dans la période.',
   'economic.monthlySource':
@@ -7824,7 +8856,7 @@ export const pagesFr: PageMessages = {
   'econDays.removeDay': 'Supprimer le {date} pour {name}',
   'econDays.countsTitle': 'Décomptes par ouvrier',
   'econDays.countLabel':
-    'Jours planifiés dans Flie ; Constructiv compte tous les employeurs et les périodes de gel acceptées.',
+    'Jours planifiés dans Flie, pas les jours pour lesquels Constructiv a payé une indemnité. Constructiv compte par employeur, en semaine de six jours ; Flie convertit de cinq à six jours. La convention ne dit pas comment arrondir.',
   'econDays.statutoryOnly':
     'Seuls les jours fériés légaux comptent ici comme jours de repos ; le calendrier de l’entreprise est réservé aux administrateurs.',
   'econDays.leftOut':
@@ -7835,12 +8867,13 @@ export const pagesFr: PageMessages = {
     '{days} jours économiques planifiés dans Flie pendant l’exercice {from} – {to}.',
   'econDays.band.within': 'Dans les 24 jours (convention 199120/CO/124).',
   'econDays.band.above-24':
-    'Au-delà de 24 jours : Constructiv récupère les indemnités auprès de l’employeur (convention 199120/CO/124, art. 12 et 15).',
-  'econDays.band.from-36': 'À partir du jour 36 : plus 15 € par jour (convention 199120/CO/124).',
+    'Au-delà de 24 jours en semaine de six jours (plus de 20 jours planifiés) : Constructiv récupère auprès de l’employeur les indemnités au-delà du jour 24, et aussi l’indemnité légale de 2 € par jour des 24 premiers jours. Pour qui n’a pas de carte de légitimation valable, il s’agit de ces 2 € pour tous les jours d’intempéries et économiques, jusqu’au jour 60 (convention 199120/CO/124, art. 12, 14 et 15).',
+  'econDays.band.from-36':
+    'À partir du jour 36 en semaine de six jours (30 jours planifiés) : plus 15 € par jour (convention 199120/CO/124).',
   'econDays.band.from-45':
-    'À partir du jour 45 : plus 30 € par jour, jusqu’au jour 60 (convention 199120/CO/124).',
+    'À partir du jour 45 en semaine de six jours (38 jours planifiés) : plus 30 € par jour, jusqu’au jour 60 (convention 199120/CO/124).',
   'econDays.band.above-60':
-    'Au-delà de 60 jours : ce qui s’applique après le jour 60 n’est pas calculé ici.',
+    'Au-delà de 60 jours en semaine de six jours (plus de 50 jours planifiés) : ce qui s’applique après le jour 60 n’est pas calculé ici.',
   'econDays.periodLine':
     '{first} – {last} : {count} jours sur {weeks} semaines consécutives, {days} jours calendrier',
   'econDays.period.full':
@@ -7957,8 +8990,14 @@ export const pagesFr: PageMessages = {
   'safety.level.advanced': 'Formation avancée',
   'safety.fiveYears':
     'Cette formation se renouvelle au moins tous les cinq ans : Flie remplit le dernier jour des cinq ans. Modifiez-le si l’attestation indique autre chose. Le niveau nécessaire pour une tâche relève de votre conseiller en prévention. Lecture de la règle par Flie, non vérifiée par un spécialiste.',
+  'safety.firstAidYear':
+    'Les secouristes suivent un recyclage chaque année, ou tous les deux ans si votre analyse des risques et votre service de prévention le permettent (Code du bien-être au travail, art. I.5-9). Indiquez le jour où le prochain est dû.',
+  'safety.basicSafetyWhere':
+    'Sur les chantiers où un coordinateur de sécurité est obligatoire, la sécurité de base signifie un diplôme VCA ou une formation équivalente dans un centre agréé par Constructiv. Ailleurs, au moins huit heures de formation dans l’entreprise peuvent suffire (CCT du 12 mai 2022 de la commission paritaire 124, art. 4 et 5 ; dispenses à l’art. 6).',
+  'safety.mayCount':
+    'Avant de prévoir la formation de huit heures : ce travailleur a-t-il un certificat VCA valable, cinq ans d’expérience dans la construction au cours des dix dernières années, ou une formation comparable suivie dans un autre pays de l’UE ? Cela peut en tenir lieu (CCT CP 124, art. 6 et 7). Cochez alors la dispense et gardez la preuve.',
   'ready.code.diisocyanate-training':
-    '{products} sur {site} contient des diisocyanates et aucune formation aux diisocyanates valable n’est enregistrée. Seule la personne qui l’utilise a besoin de la formation : vérifiez avant le travail ou confiez la tâche à une personne formée. Lecture de la règle par Flie, non vérifiée par un spécialiste.',
+    '{products} sur {site} contient des diisocyanates et aucune formation aux diisocyanates valable n’est enregistrée. La personne qui l’utilise ou qui surveille ce travail a besoin de la formation : vérifiez avant le travail ou confiez la tâche à une personne formée. Lecture de la règle par Flie, non vérifiée par un spécialiste.',
   'ready.code.diisocyanates-unknown':
     'personne n’a enregistré si {products} contient des diisocyanates. Vérifiez l’étiquette ou la fiche de données de sécurité et enregistrez la réponse.',
   'inspection.item.product-sheet': 'Fiche de données de sécurité',
@@ -7974,7 +9013,7 @@ export const pagesFr: PageMessages = {
   'products.diisocyanates.no': 'Non',
   'products.diisocyanates.unknown': 'Pas encore connu',
   'products.diisocyanatesHint':
-    'Fréquent dans les mousses PU, les colles à deux composants et les revêtements. Lisez-le sur l’étiquette ou à la section 3 de la fiche ; Flie ne déduit rien du nom.',
+    'Fréquent dans les mousses PU, les colles à deux composants et les revêtements. Lisez-le sur l’étiquette ou à la section 3 de la fiche ; Flie ne déduit rien du nom. La règle de formation s’applique à partir de 0,1 % en poids (REACH, annexe XVII, entrée 74).',
   'products.url': 'Lien vers la fiche du fournisseur (facultatif)',
   'products.dated': 'Date de la fiche (facultatif)',
   'products.language': 'Langue de la fiche',
@@ -8009,7 +9048,7 @@ export const pagesFr: PageMessages = {
   'products.note.unknown':
     'Vérifiez sur l’étiquette la présence de diisocyanates et enregistrez la réponse.',
   'products.note.training':
-    'Qui l’utilise a besoin d’une formation aux diisocyanates, enregistrée dans le Dossier.',
+    'Qui l’utilise ou surveille ce travail a besoin d’une formation aux diisocyanates, enregistrée dans le Dossier.',
   'products.unchecked':
     'Flie ne vérifie aucune fiche et ne donne aucun conseil de sécurité. Ce qu’il dit de la formation est sa propre lecture de la règle, non vérifiée par un spécialiste.',
   'products.refused.https':
@@ -8050,7 +9089,7 @@ export const pagesFr: PageMessages = {
   'siteProducts.delivered': 'Livré le {date}',
   'siteProducts.archived': 'Ce chantier est archivé : rien n’est ajouté.',
   'siteProducts.tooMany': 'Ce chantier a déjà le nombre maximal de produits.',
-  'mySheets.title': 'Fiches de données de sécurité de votre chantier',
+  'mySheets.title': 'Fiches de données de sécurité du jour',
   'mySheets.none': 'Aucune fiche enregistrée : demandez à votre chef avant de l’utiliser.',
   'waste.title': 'Évacuations de déchets',
   'waste.hint':
@@ -8142,7 +9181,7 @@ export const pagesFr: PageMessages = {
   'waste.note.brussels-own':
     'Plus de 500 kg avec votre propre transport à Bruxelles : conservez le document de traçabilité. Lecture de Brudalex, art. 1.5, par Flie, non vérifiée par un spécialiste.',
   'waste.note.flemish-2027':
-    'La liste flamande des déchets à trier peut différer à partir du 1er janvier 2027 ; Flie n’a que le texte jusqu’en 2026.',
+    'À partir du 1er janvier 2027, la Flandre demande aussi de trier la laine de verre, la laine de roche et les matériaux bitumineux de toiture ou d’étanchéité (VLAREMA, art. 4.3.2, 30° à 32°).',
   'waste.invoice': 'Facture de ces déchets',
   'waste.invoices': 'Factures de déchets de ce chantier',
   'waste.invoicesHint':
@@ -8247,7 +9286,7 @@ export const pagesFr: PageMessages = {
   'maintenance.todo': 'À faire',
   'maintenance.todo.none': 'Rien à faire pour les appareils notés.',
   'maintenance.task.service': 'Entretien complet',
-  'maintenance.task.report': 'Déclarer la visite à l’agence flamande de l’énergie',
+  'maintenance.task.report': 'Déclarer la visite à la région',
   'maintenance.task.leak-check': 'Contrôle d’étanchéité',
   'maintenance.task.recheck': 'Recontrôler après réparation d’une fuite',
   'maintenance.task.unknown': 'Prochain jour inconnu',
@@ -8299,15 +9338,19 @@ export const pagesFr: PageMessages = {
   'maintenance.facts': 'L’appareil',
   'maintenance.next': 'Ce qui découle des règles',
   'maintenance.service.no-rule':
-    'Flie ne contient pas de règle pour les chaudières de ce chantier : seule la règle flamande y est, et elle sert quand la région du chantier est notée comme Flandre.',
+    'Flie n’a pas de règle pour les chaudières sur ce chantier : il ne compte des jours que si la région du chantier est notée comme Flandre ou Bruxelles. Si la région manque, notez-la avec le chantier.',
+  'maintenance.service.brussels':
+    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. Une chaudière au gaz ou au mazout placée ou remplacée demande aussi une réception PEB dans le mois de la mise en service (art. 2.1.1). L’attestation va à Bruxelles Environnement dans les 30 jours. Le propriétaire fait faire le contrôle, ou le locataire si le bail écrit ne dit pas autre chose. Flie compte un entretien complet comme contrôle périodique et un contrôle avant la première mise en service comme réception PEB : ne les notez ainsi que s’il y a une attestation. Lu dans la version de novembre 2024 ; les modifications ultérieures n’ont pas été vérifiées.',
   'maintenance.service.unknown':
-    'Le délai dépend du combustible et de la puissance, et l’un des deux n’est pas noté.',
+    'Le délai dépend du combustible, et en Flandre aussi de la puissance. Ce qui décide ici n’est pas noté.',
   'maintenance.service.no-interval':
     'L’arrêté flamand ne prévoit pas de délai pour le gaz ou le combustible liquide sous 20 kW. La notice du fabricant peut en prévoir un.',
   'maintenance.service.no-visit':
     'Un entretien complet tous les {months} mois. Aucun entretien ni premier contrôle n’est noté ; le prochain jour n’est donc pas connu.',
   'maintenance.service.due':
     'Un entretien complet tous les {months} mois : le prochain le {due}, au plus tard le {latest}. Un jour plus tardif dans ces trois mois ne déplace pas le suivant.',
+  'maintenance.service.dueBrussels':
+    'Un contrôle périodique tous les {months} mois : le prochain au plus tard le {due}. Bruxelles n’accorde pas de mois supplémentaires.',
   'maintenance.service.fromInspection':
     'Compté à partir du premier contrôle, car aucun entretien complet n’est noté.',
   'maintenance.service.source':
@@ -8322,8 +9365,33 @@ export const pagesFr: PageMessages = {
     'Un contrôle d’étanchéité tous les {months} mois. Aucun contrôle ni installation n’est noté ; le prochain jour n’est donc pas connu.',
   'maintenance.leak.recheck':
     'Une fuite a été réparée : du personnel certifié recontrôle au plus tard le {date}, et pas avant 24 heures de fonctionnement.',
+  'maintenance.leak.flanders':
+    'La Flandre demande davantage (VLAREM II, art. 5.16.3.3 et 6.8.1.2) à partir de 5 tonnes d’équivalent CO₂ de gaz fluoré, ou 10 si l’appareil est étiqueté hermétiquement scellé. Mesures pour trouver et colmater une fuite dans les 14 jours ; pas d’appoint avant la réparation et un contrôle d’étanchéité ; un nouveau contrôle dans le mois, mais pas le jour de la réparation. Perte de 5 % au plus par année civile. Plus de 10 % deux années de suite : mise hors service dans les 12 mois, et avis écrit au service flamand de contrôle de l’environnement dans les 14 jours. L’entreprise de froid avertit le propriétaire par écrit si la perte est trop élevée (VLAREL, art. 53/7). Climatisation de plus de 70 kW : un contrôle tous les cinq ans. Ces textes flamands citent encore l’ancien règlement européen 517/2014.',
+  'maintenance.leak.brussels':
+    'Bruxelles demande davantage (arrêté du 29 novembre 2018) à partir de 5 tonnes d’équivalent CO₂ de gaz fluoré, à partir de 3 kg d’un fluide du groupe de sécurité A2L, A2, B2L, B2, A3 ou B3, comme le R-32, le propane ou l’ammoniac, ou avec plus de 10 kW de puissance de compresseur sur un même circuit. Un contrôle visuel chaque mois, un contrôle d’étanchéité et un entretien chaque année (art. 5). Réparez une fuite dès que possible, avec des HFC dans les 14 jours ; contrôlez juste après la réparation et, avec des HFC, encore une fois dans le mois, mais pas le jour de la réparation (art. 6). Perte de HFC de 5 % au plus par année civile. Plus de 10 % deux années de suite : mise hors service et démantèlement dans les 12 mois, sauf dérogation de Bruxelles Environnement (art. 4). Le permis peut exiger plus. Une nouvelle pompe à chaleur dans un système de chauffage demande aussi une réception PEB dans le mois de la mise en service (arrêté du 21 juin 2018, art. 2.1.1). Une climatisation de plus de 12 kW demande un diagnostic PEB au moins tous les 15 ans, au-delà de 100 kW tous les 5 ans (art. 3.1.1). Ces seuils sont ceux de 2018 ; les modifications ultérieures n’ont pas été vérifiées.',
+  'maintenance.leak.wallonia':
+    'La Wallonie peut demander plus que ce règlement européen. Flie ne contient pas les règles wallonnes sur le froid : demandez à l’administration wallonne.',
   'maintenance.leak.source':
     'Règlement (UE) 2024/573, art. 4 et 5. Les registres sont conservés cinq ans au moins (art. 7).',
+  'maintenance.loss.year':
+    'Perte relative en {year} : {percent} ({added} d’appoint pour une charge de {charge}).',
+  'maintenance.loss.atLeast':
+    'Perte relative en {year} : au moins {percent} ({added} d’appoint pour une charge de {charge}). Il manque la quantité d’un appoint.',
+  'maintenance.loss.noCharge':
+    'Il y a eu un appoint en {year}, mais la perte ne peut pas être calculée : la charge de l’appareil n’est pas notée.',
+  'maintenance.loss.perhaps':
+    'Plus de 5 % en {years}. Si cette limite s’applique ici dépend du type de fluide, de son équivalent CO₂ ou du scellement, et ce n’est pas noté ou pas certain.',
+  'maintenance.loss.over5':
+    'Plus de 5 % en {years}, la perte maximale par année civile. L’entreprise frigorifique en avertit le propriétaire ou l’exploitant par écrit et propose des mesures.',
+  'maintenance.loss.over5Brussels': 'Plus de 5 % en {years}, la perte maximale par année civile.',
+  'maintenance.loss.twice':
+    'Plus de 10 % en {years}, deux années civiles de suite : le propriétaire met l’installation hors service dans les 12 mois du constat, et l’annonce par écrit dans les 14 jours à la division flamande du maintien environnemental (afdeling milieuhandhaving). Cette division peut accorder une dérogation sur demande motivée.',
+  'maintenance.loss.twiceBrussels':
+    'Plus de 10 % en {years}, deux années civiles de suite : l’installation est mise hors service et démantelée dans les 12 mois, sauf dérogation de Bruxelles Environnement. Les 12 mois courent à partir de l’appoint qui a dépassé 10 % la deuxième année.',
+  'maintenance.loss.over100':
+    'Plus de 100 % de perte en {years} avec une charge de plus de 30 kg : le propriétaire l’annonce aussi par écrit dans les 14 jours à la division flamande du maintien environnemental.',
+  'maintenance.loss.source':
+    'Tous les appoints de l’année civile divisés par la charge nominale (VLAREM II, art. 1.1.2 ; guide de Bruxelles Environnement du 6 mars 2025). Ne compte que ce qui est noté dans Flie. Le fluide retiré pour une réparation puis remis n’est pas une fuite : ne le comptez pas. Si l’appareil a plusieurs circuits, calculez par circuit.',
   'maintenance.plan': 'Planifier un bon de travail',
   'maintenance.plan.title': '{task} : {name}',
   'maintenance.planned': 'Bon de travail créé pour le {date}.',
@@ -8357,8 +9425,11 @@ export const pagesFr: PageMessages = {
   'maintenance.visit.gasSource':
     'Nom, adresse et numéro de certificat de qui l’a recyclé ou régénéré',
   'maintenance.visit.findings': 'Ce qui a été contrôlé, constaté ou fait',
+  'maintenance.visit.parts': 'Pièces utilisées',
   'maintenance.visit.reportBy':
     'Qui a fait cette visite la déclare au plus tard le {date} à l’agence flamande de l’énergie, dans son application web. Flie ne l’envoie pas.',
+  'maintenance.visit.reportByBrussels':
+    'Envoyez l’attestation de cette visite à Bruxelles Environnement au plus tard le {date} : via EPB-Desk, ou par e-mail pour un combustible solide. Flie ne l’envoie pas.',
   'maintenance.visit.markReported': 'Déclarée aujourd’hui',
   'maintenance.visit.reported': 'Notée comme déclarée le {date}',
   'maintenance.visit.undoReported': 'Finalement pas déclarée',
@@ -8375,8 +9446,9 @@ export const pagesFr: PageMessages = {
   'maintenance.copy.title': 'Copie pour le propriétaire ou l’exploitant de l’installation',
   'maintenance.copy.company': 'Entreprise',
   'maintenance.copy.missing': 'Non noté : à remplir à la main',
+  'maintenance.copy.loss': 'Perte relative cette année civile, jusqu’à cette visite',
   'maintenance.copy.note':
-    'Établi à partir de ce que l’entreprise a noté. En Flandre, l’entreprise de froid calcule aussi le taux de fuite relatif après chaque appoint (VLAREL, art. 53/7) ; Flie ne le fait pas, il n’est donc pas indiqué ici.',
+    'Établi avec ce que l’entreprise a noté. La perte relative ne compte que les appoints notés dans Flie et se calcule sur la charge notée.',
   'maintenance.error.future': 'Choisissez aujourd’hui ou un jour antérieur.',
   'maintenance.error.kind':
     'Un appareil avec des visites reste une chaudière, ou reste du froid. Supprimez d’abord les visites.',
@@ -8438,8 +9510,11 @@ export const pagesFr: PageMessages = {
   'energy.notRecorded': 'non noté',
   'energy.noProduct': 'Produit non noté',
   'energy.sheetNote':
-    'Cette feuille reprend ce que l’entreprise a noté. Elle ne calcule pas de performance énergétique et ne prouve pas qu’une exigence est respectée. Les fiches techniques des produits sont jointes séparément.',
+    'Cette feuille reprend ce que l’entreprise a noté. Elle ne calcule pas de performance énergétique et ne prouve pas qu’une exigence est respectée. Les fiches techniques nommées ici sont des fichiers dans Flie ; envoyez-les séparément.',
   'energy.photoAlt': 'Photo de {name}, {date}',
+  'energy.siteHint':
+    'Ce que le bureau conserve pour tout le projet sur ce qui a vraiment été utilisé. Si rien n’est encore lié, photographiez le produit et son étiquette dans le bon de travail tant qu’ils sont visibles, et prévenez le bureau. Cette liste ne prouve pas qu’une exigence est respectée.',
+  'energy.siteNone': 'Le bureau ne tient pas de liste pour le projet de ce chantier.',
   'energy.photoTip':
     'Conseil : photographiez l’isolation et son étiquette avant qu’elle soit recouverte. Aucune règle dans Flie ne le demande, mais après, plus personne ne la voit.',
   'energy.workerPhoto':
@@ -8471,7 +9546,7 @@ export const pagesFr: PageMessages = {
   'sickPay.whyMonth':
     'Avec un tel certificat, le délai est d’un mois à partir du premier jour. Le jour sûr est la veille de la fin du mois.',
   'sickPay.oneDayNote':
-    'Depuis le 1er janvier 2026, un travailleur n’a pas besoin de certificat pour le premier jour de maladie deux fois par année civile (loi du 3 juillet 1978, art. 31). La convention parle encore de trois notifications par an, et le remboursement des absences d’un jour devait être réévalué en avril 2024. Vérifiez les deux auprès de votre office.',
+    'Depuis le 1er janvier 2026, un travailleur n’a pas besoin de certificat pour le premier jour de maladie deux fois par année civile (loi du 3 juillet 1978, art. 31). Une entreprise de moins de 50 travailleurs au 1er janvier peut y déroger par CCT ou par le règlement de travail. Qui tombe malade pendant ses vacances annuelles a toujours besoin d’un certificat (art. 31/2). En cas de rechute dans les huit semaines après la maladie précédente, le salaire garanti n’est pas dû à nouveau, sauf pour le reste des 14 jours ou si un certificat prouve une autre maladie ou un autre accident (art. 52, § 2). La convention parle encore de trois notifications par an, et le remboursement des absences d’un jour devait être réévalué en avril 2024. Vérifiez les deux auprès de votre office.',
   'sickPay.sizeBefore':
     'Votre classe de taille est enregistrée à partir du {date}, après ce premier jour. C’est la classe au premier jour de la maladie qui compte.',
   'sickPay.safeOver':
@@ -8644,7 +9719,7 @@ export const pagesFr: PageMessages = {
   'partTime.printPeriod': 'Imprimer le relevé de cette période',
   'partTime.form': 'Document papier ou enregistrement du temps ?',
   'partTime.formIntro':
-    'Chaque écart par rapport à l’horaire doit figurer sur un document de contrôle. Un enregistrement du temps peut le remplacer si tout ceci est vrai. Vérifiez-le avec votre conseiller.',
+    'Chaque écart par rapport à l’horaire doit figurer sur un document de contrôle. Un enregistrement du temps peut le remplacer si tout ceci est vrai. Depuis le 1er janvier 2024, un enregistrement des présences selon l’art. 24 de la loi-programme du 26 décembre 2022 peut aussi le remplacer, mais seulement si les données sont dans la base de données de l’ONSS. Vérifiez-le avec votre conseiller.',
   'partTime.condition.times':
     'Il identifie le travailleur et indique par jour le début, la fin et les pauses.',
   'partTime.condition.moment': 'Chaque enregistrement se fait au moment même.',
@@ -8656,6 +9731,8 @@ export const pagesFr: PageMessages = {
     'Aucune durée de conservation n’est fixée pour les heures dans Flie. Fixez au moins six ans pour dépasser la durée légale.',
   'partTime.keepShort':
     'Flie supprime les heures après {years} ans. Fixez au moins six ans pour dépasser la durée légale.',
+  'partTime.keepPlans':
+    'Flie supprime les anciens plannings après {years} ans et ne peut alors plus montrer les écarts. Fixez aussi au moins six ans pour les plannings, ou imprimez le dossier à temps.',
   'partTime.keepLink': 'Ouvrir Paramètres',
   'partTime.printBlank': 'Imprimer un document de contrôle vierge',
   'partTime.source':
@@ -8736,7 +9813,7 @@ export const pagesFr: PageMessages = {
   'teamWork.noTime': 'Un travailleur n’a pas de temps approuvé sur ce chantier ce jour-là.',
   'teamWork.list': 'La liste du mois',
   'teamWork.listHint':
-    'Seules les heures d’équipe confirmées comptent. Le critère : au moins un tiers du temps de travail du mois en équipe sur chantier.',
+    'Seules les heures d’équipe confirmées comptent. Le critère : au moins un tiers du temps de travail du mois en équipe sur chantier. La loi compte aussi les heures non travaillées dont vous payez le salaire ; Flie ne les connaît pas, et elles peuvent changer le résultat.',
   'teamWork.hours': 'Équipe sur chantier : {team} heures sur {total} heures enregistrées',
   'teamWork.third': 'Au moins un tiers des heures enregistrées.',
   'teamWork.belowThird': 'Moins d’un tiers des heures enregistrées.',
@@ -8747,15 +9824,50 @@ export const pagesFr: PageMessages = {
   'teamWork.noTimeMonth': 'Aucune heure enregistrée ce mois-ci.',
   'teamWork.download': 'Télécharger le projet de liste (CSV)',
   'teamWork.downloadNote':
-    'Les colonnes des heures payées sans travail, du salaire, du précompte et du salaire horaire restent vides pour votre service de paie.',
+    'Les colonnes des heures payées non travaillées, de la rémunération, du précompte et du salaire horaire sont vides pour votre secrétariat social. Les heures payées non travaillées ont deux colonnes : celles où le travailleur aurait travaillé sur un chantier, et le total. La liste demande aussi l’identité complète de chaque travailleur.',
   'teamWork.sites': 'Preuve par chantier',
   'teamWork.proof.declared': 'Déclaration de travaux : {reference}',
   'teamWork.proof.notRequired': 'Noté comme non requis : {reason}',
   'teamWork.proof.none': 'Aucune preuve notée. Ajoutez la déclaration sur la page du chantier.',
+  'teamWork.statement.title': 'Déclaration pour l’agence d’intérim',
+  'teamWork.statement.hint':
+    'L’agence demande elle-même la dispense pour ses intérimaires. Après le travail, elle a besoin d’une déclaration de votre part, avant d’appliquer la dispense dans sa déclaration fiscale. Elle ne contient que le travail en équipe confirmé ci-dessus. Décochez ce qui ne doit pas y figurer.',
+  'teamWork.statement.warning':
+    'Ne signez que ce que vous pouvez prouver, par exemple qui a travaillé avec qui et à quelle tâche, et conservez cette preuve. Il vous faut aussi une convention écrite avec l’agence sur la dispense. Elle doit fixer qui paie le dommage si vous avez déclaré un travail en équipe sans pouvoir le prouver. Flie ne vérifie pas si cette convention existe.',
+  'teamWork.statement.line': '{date}, {name}, {site} : {hours} heures, {task}',
+  'teamWork.statement.unclear':
+    'Non coché : sans l’intérimaire, cette équipe comptait moins de deux de vos propres personnes. Aucun texte ne dit si cela compte. Demandez à votre service de paie ou à l’agence avant de le cocher.',
+  'teamWork.statement.nothing':
+    'Pas de travail en équipe confirmé pour les intérimaires de cette agence ce mois-ci.',
+  'teamWork.statement.waiting':
+    'Les heures des semaines non approuvées n’y figurent pas : {names}.',
+  'teamWork.statement.noProof':
+    'Aucune déclaration de travaux, ni raison pour laquelle elle n’est pas requise, n’est enregistrée pour : {sites}. L’agence a besoin de cette preuve par chantier.',
+  'teamWork.statement.none': 'aucune déclaration de travaux mentionnée',
+  'teamWork.statement.paper':
+    'Déclaration relative aux travaux immobiliers effectués en équipe sur chantier',
+  'teamWork.statement.between': 'De {company} à {agency}, pour {month}.',
+  'teamWork.statement.declares':
+    '{company} constate que ces intérimaires ont effectivement effectué chez nous, en équipe, les travaux ci-dessous, en tant que travaux immobiliers sur chantier au sens de l’art. 275/5, § 5 du Code des impôts sur les revenus 1992. Les prestations ont été exécutées.',
+  'teamWork.statement.date': 'Date',
+  'teamWork.statement.worker': 'Intérimaire',
+  'teamWork.statement.site': 'Chantier',
+  'teamWork.statement.task': 'Tâche commune',
+  'teamWork.statement.hours': 'Heures',
+  'teamWork.statement.total':
+    '{name} : {team} heures en équipe sur chantier, sur {total} heures enregistrées ce mois-ci chez nous via cette agence.',
+  'teamWork.statement.totalWaiting':
+    'Une partie des heures de ce mois n’est pas encore approuvée et n’est pas comptée.',
+  'teamWork.statement.proof':
+    '{company} confirme être en mesure d’apporter la preuve que, pour ces prestations, les conditions d’application du travail immobilier en équipe sur chantier sont remplies.',
+  'teamWork.statement.made': 'Établie le {date}.',
+  'teamWork.statement.sign': 'Nom et signature pour {company} :',
+  'teamWork.statement.source':
+    'CIR 92, art. 275/5, § 5 ; AR/CIR 92, art. 95 4/2, pour les rémunérations à partir du 1er janvier 2025. L’arrêté n’impose aucune forme et ne mentionne pas de signature ; Flie en ajoute une. La circulaire fiscale de 2021 calcule le tiers des heures par entreprise où l’intérimaire travaille ; le total ne vaut donc ici que pour votre entreprise. Lecture par IA ; aucun juriste ne l’a vérifiée. Flie ne conserve ni n’envoie aucune déclaration.',
   'teamWork.agency':
-    'Pour les intérimaires, c’est l’agence qui demande la dispense. Ils ne figurent pas dans cette liste.',
+    'Pour les intérimaires, c’est l’agence qui demande la dispense. Ils ne figurent pas dans cette liste ; la déclaration dont l’agence a besoin apparaît sur cette page lorsqu’il y a des intérimaires dans le mois.',
   'teamWork.source':
-    'CIR 92, art. 275/5, § 5 ; AR/CIR 92, annexe IIIter, V/3 ; cour d’appel d’Anvers, 6 mai 2025, 2023/AR/1570. Non vérifié par un spécialiste. Le salaire horaire minimum pour 2027 n’est pas encore publié.',
+    'CIR 92, art. 275/5, § 5 ; AR/CIR 92, annexe IIIter, V/3 ; cour d’appel d’Anvers, 6 mai 2025, 2023/AR/1570. Non vérifié par un spécialiste. Le salaire horaire minimum de 17,64 € vaut pour 2026 et ne peut pas servir pour 2027 : ce montant est adapté le 1er janvier à l’indice santé de septembre et n’est pas encore publié.',
   'choices.customerPayments.title': 'Paiements des clients',
   'choices.customerPayments.question':
     'L’entreprise suit-elle dans Flie ce que les clients ont payé et les rappels envoyés ?',
@@ -8765,7 +9877,7 @@ export const pagesFr: PageMessages = {
   'choices.customerPayments.what':
     'Par facture envoyée, le jour et le montant de chaque paiement, les rappels, le type de client et une éventuelle contestation. Les paiements d’un particulier sont des données personnelles. Ils sont conservés aussi longtemps que les paiements aux sous-traitants. Le désactiver masque tout et ne supprime rien.',
   'choices.customerPayments.law':
-    'Un consommateur dispose, après un premier rappel gratuit, d’au moins quatorze jours calendrier avant que des frais puissent être réclamés (art. XIX.2 CDE). Flie montre ce délai et ne calcule jamais d’intérêts ni de frais. Aucun spécialiste n’a relu ceci.',
+    'Un consommateur dispose, après un premier rappel gratuit, d’au moins quatorze jours calendrier avant que des frais puissent être réclamés (art. XIX.2 CDE). Flie montre ce délai et ne calcule intérêts et frais que si vous le demandez. Aucun spécialiste n’a relu ceci.',
   'choices.customerPayments.link': 'Ouvrir les factures payées et en retard',
   'choices.bankruptcy.title': 'Dossiers en cas de faillite',
   'choices.bankruptcy.question':
@@ -8796,7 +9908,7 @@ export const pagesFr: PageMessages = {
   'customerPayments.off':
     'Cette entreprise ne suit pas les paiements des clients dans Flie. Un administrateur peut l’activer dans',
   'customerPayments.never':
-    'Vous notez vous-même ce qui est arrivé. Flie ne lit aucun compte bancaire, n’envoie aucun rappel et ne calcule ni intérêts ni frais.',
+    'Vous notez vous-même ce qui est arrivé, ou vous le confirmez à partir d’un fichier bancaire. Flie ne lit aucun compte bancaire et n’envoie aucun rappel. Il ne calcule intérêts et frais que si vous le demandez.',
   'customerPayments.truncated': 'Seules les 1 000 factures les plus récentes figurent ici.',
   'customerPayments.group.late-more': 'Plus de 60 jours de retard',
   'customerPayments.group.late-60': '31 à 60 jours de retard',
@@ -8804,10 +9916,14 @@ export const pagesFr: PageMessages = {
   'customerPayments.group.not-due': 'Pas encore échues',
   'customerPayments.group.no-day': 'Sans échéance',
   'customerPayments.group.disputed': 'Contestées par le client',
+  'customerPayments.group.held': 'Uniquement de l’argent retenu',
   'customerPayments.group.overpaid': 'Trop payées',
   'customerPayments.group.settled': 'Payées',
+  'customerPayments.noDayHint':
+    'Sans accord entre vous, une entreprise paie dans les 30 jours de la réception de la facture, ou de la livraison ou des travaux s’ils sont venus après. Un accord peut aller jusqu’à 60 jours (loi du 2 août 2002, art. 4).',
   'customerPayments.total': 'Total {amount}',
   'customerPayments.stillOpen': '{amount} à payer',
+  'customerPayments.held': '{amount} de ce montant est retenu jusqu’à la libération.',
   'customerPayments.over': '{amount} en trop',
   'customerPayments.settled': 'Payée',
   'customerPayments.issued': 'envoyée le {day}',
@@ -8849,7 +9965,10 @@ export const pagesFr: PageMessages = {
   'customerPayments.disputedSince': 'Contestée depuis',
   'customerPayments.letter': 'Texte du rappel',
   'customerPayments.letterHint':
-    'Relisez le texte et envoyez-le vous-même. Le délai suppose une lettre postée aujourd’hui. Notez ensuite ci-dessus que le rappel est envoyé.',
+    'Relisez le texte et envoyez-le vous-même. Le délai suppose une lettre postée aujourd’hui. Notez ensuite ci-dessus que le rappel est envoyé. Celui que vous envoyez par e-mail depuis Flie est noté pour vous.',
+  'customerPayments.clause': 'Clause pénale de vos conditions : montant et intérêts (facultatif)',
+  'customerPayments.clauseHint':
+    'Si vos conditions contiennent une clause pénale, le premier rappel à un particulier n’est complet qu’avec le montant que vous exigerez s’il ne paie pas à temps. Il décrit aussi les travaux et indique l’échéance : complétez ce qui manque (art. XIX.2, § 3). L’art. XIX.4 limite le montant ; en cas de doute, demandez à votre conseiller. Flie ne conserve pas ce que vous saisissez ici.',
   'customerPayments.letterUnknown':
     'Choisissez d’abord le type de client. D’ici là, le texte suit les règles pour un particulier.',
   'customerPayments.letterDisputed':
@@ -8858,7 +9977,7 @@ export const pagesFr: PageMessages = {
   'customerPayments.kept':
     'Les paiements et rappels disparaissent {years} ans après la facture et la dernière note. La facture elle-même reste.',
   'customerPayments.source':
-    'Code de droit économique, art. I.1, 9° et XIX.2. Non relu par un spécialiste.',
+    'Code de droit économique, art. I.1, 9° et XIX.2 à XIX.4 ; loi du 2 août 2002, art. 4. Non relu par un spécialiste.',
   'customerPayments.failed': 'Cela n’a pas fonctionné. Réessayez.',
   'customerPayments.error.switched-off':
     'Les paiements des clients sont désactivés dans les choix de l’entreprise.',
@@ -8876,10 +9995,13 @@ export const pagesFr: PageMessages = {
   'customerPayments.doc.due': 'Échéance : {day}',
   'customerPayments.doc.gross': 'Montant de la facture : {amount}',
   'customerPayments.doc.paid': 'Déjà payé ou crédité : {amount}',
+  'customerPayments.doc.held': 'Retenu jusqu’à la libération, non demandé maintenant : {amount}',
   'customerPayments.doc.left': 'Reste à payer : {amount}',
   'customerPayments.doc.reference': 'Votre référence : {reference}',
   'customerPayments.doc.earlier': 'Rappel précédent : {days}.',
   'customerPayments.doc.term': 'Vous avez jusqu’au {day} inclus pour payer.',
+  'customerPayments.doc.clause':
+    'Si vous ne payez pas dans ce délai, nous demanderons aussi, selon nos conditions : {clause}. Avant la fin de ce délai, nous ne réclamons ni frais, ni intérêts, ni indemnité.',
   'customerPayments.doc.now': 'Nous vous demandons de payer ce montant maintenant.',
   'customerPayments.doc.account': 'Compte : {account}, avec la mention {number}.',
   'customerPayments.doc.noCosts': 'Ce rappel est gratuit. Nous n’y réclamons ni intérêts ni frais.',
@@ -8903,6 +10025,9 @@ export const pagesFr: PageMessages = {
   'followUps.validUntil': 'Le prix vaut jusqu’au',
   'followUps.askAgainOn': 'Relancer le',
   'followUps.askIn': 'Dans {days} jours',
+  'followUps.holdsFor': 'Prix valable {days} jours après l’envoi',
+  'followUps.lostHint':
+    'Les montants sont TVA comprise et comptent la dernière version de chaque devis.',
   'followUps.reason': 'Pourquoi a-t-il été perdu ?',
   'followUps.reason.none': 'Aucune raison indiquée',
   'followUps.reason.price': 'Prix',
@@ -8915,7 +10040,8 @@ export const pagesFr: PageMessages = {
   'followUps.save': 'Enregistrer',
   'followUps.saved': 'Enregistré.',
   'followUps.message': 'Question au client',
-  'followUps.messageHint': 'Copiez le texte dans un e-mail ou un message. Flie n’envoie rien.',
+  'followUps.messageHint':
+    'Copiez le texte dans un e-mail ou un message. Flie n’envoie rien de lui-même.',
   'followUps.none': 'Aucun devis en attente de réponse.',
   'followUps.stale': 'Quelqu’un d’autre l’a modifié entre-temps. Ouvrez-le à nouveau.',
   'followUps.failed': 'Cela n’a pas fonctionné. Réessayez.',
@@ -8930,13 +10056,15 @@ export const pagesFr: PageMessages = {
   'toPay.title': 'Factures fournisseurs à payer',
   'toPay.hint': 'Ce qui reste à payer, par échéance, avec le dernier contrôle à côté.',
   'toPay.never':
-    'Flie ne paie rien, ne prépare aucun virement et ne dit jamais qu’un paiement est permis. Payez via votre banque et notez ici la facture payée.',
+    'Flie ne paie rien et ne dit jamais qu’un paiement est permis. Il peut créer un fichier de virements que vous signez auprès de votre banque. Notez ici quelle facture vous avez payée.',
   'toPay.group.overdue': 'Échues',
   'toPay.group.week': 'Cette semaine',
   'toPay.group.later': 'Plus tard',
   'toPay.group.no-day': 'Sans échéance',
   'toPay.group.credit': 'Notes de crédit à imputer',
   'toPay.group.settled': 'Payées',
+  'toPay.noDayHint':
+    'Pas d’accord sur le paiement ? Entre entreprises, vous payez alors dans les 30 jours de la réception de la facture, ou de la livraison ou des travaux s’ils sont venus après. Si vous payez plus tard, le fournisseur peut demander des intérêts et 40 €, même sans mise en demeure (loi du 2 août 2002, art. 4 à 6).',
   'toPay.total': 'Total {amount}',
   'toPay.stillOpen': '{amount} à payer',
   'toPay.gross': '{amount} TVA comprise',
@@ -8970,6 +10098,178 @@ export const pagesFr: PageMessages = {
   'toPay.error.already-settled': 'Quelqu’un d’autre l’a lié entre-temps. Rechargez la page.',
   'toPay.error.other-company': 'Cela concerne une autre entreprise.',
   'toPay.error.future': 'Le jour ne peut pas être après aujourd’hui.',
+  'interest.missing.commercial':
+    'Flie ne connaît pas encore le taux pour les paiements en retard entre entreprises à partir du {day}. Saisissez le taux officiel ; toute l’entreprise l’utilisera.',
+  'interest.missing.legal':
+    'Flie ne connaît pas encore le taux d’intérêt légal à partir du {day}. Saisissez le taux officiel ; toute l’entreprise l’utilisera.',
+  'interest.official': 'Le chercher auprès du SPF Finances',
+  'interest.rate': 'Taux à partir du {day}, en % par an',
+  'interest.save': 'Enregistrer le taux',
+  'interest.failed': 'Cela n’a pas fonctionné. Réessayez.',
+  'lateClaim.title': 'Intérêts et frais',
+  'lateClaim.open': 'Calculer les intérêts et les frais',
+  'lateClaim.lastDay': 'Dernier jour pour payer',
+  'lateClaim.lastDayHint':
+    'Cette facture n’a pas d’échéance. Sans accord, une entreprise ou une autorité publique paie dans les 30 jours de la réception de la facture, ou des travaux s’ils sont venus après. Flie ne conserve pas ce jour.',
+  'lateClaim.rate': 'Intérêts prévus par vos conditions, en % par an (facultatif)',
+  'lateClaim.rateHint.business': 'Laissez vide pour utiliser le taux officiel.',
+  'lateClaim.rateHint.consumer':
+    'Un particulier ne doit que ce que prévoient vos conditions, au plus le taux officiel entre entreprises.',
+  'lateClaim.compensation':
+    'Indemnité forfaitaire prévue par vos conditions, en euros (facultatif)',
+  'lateClaim.compensationHint':
+    'Au plus 20 € pour un solde jusqu’à 150 € ; 30 € plus 10 % de la partie entre 150 € et 500 € ; 65 € plus 5 % de la partie au-delà de 500 €, et jamais plus de 2 000 €. Flie réduit ce qui dépasse.',
+  'lateClaim.fromReminder':
+    'Notre entreprise est une PME et fait courir les intérêts dès le lendemain du rappel',
+  'lateClaim.wrong': 'Saisissez un montant ou un pourcentage, par exemple 100 ou 8,5.',
+  'lateClaim.failed': 'Les taux n’ont pas pu être chargés. Rechargez la page.',
+  'lateClaim.line': 'Intérêts de {rate} % sur {amount}, du {from} au {until} inclus ({days} jours)',
+  'lateClaim.line.one': 'Intérêts de {rate} % sur {amount}, le {from} (1 jour)',
+  'lateClaim.costs.business': 'Montant forfaitaire pour frais de recouvrement',
+  'lateClaim.costs.consumer': 'Indemnité forfaitaire selon nos conditions',
+  'lateClaim.total': '{extra} en plus, {total} au total aujourd’hui',
+  'lateClaim.rateLowered':
+    'Les intérêts prévus par vos conditions dépassent le maximum pour un particulier. Flie a utilisé le taux officiel.',
+  'lateClaim.costsLowered':
+    'L’indemnité prévue par vos conditions dépasse le maximum pour ce montant. Flie a utilisé le maximum.',
+  'lateClaim.check.business':
+    'Vérifiez d’abord que vous avez fait ce que demande le contrat et que le client n’a pas de raison valable pour ce retard. Une indemnité prévue par vos conditions et des frais plus élevés, comme ceux d’un avocat, ne sont pas comptés ici.',
+  'lateClaim.check.consumer':
+    'Vous ne pouvez le demander que si vos conditions le prévoient, si elles donnent au client un droit équivalent envers vous et si le premier rappel était complet. En cas de doute, demandez à votre conseiller.',
+  'lateClaim.check.authority':
+    'Pour les marchés publics, le délai de vérification de votre déclaration précède le délai de paiement. Le dernier jour pour payer peut donc être plus tardif que sur la facture.',
+  'lateClaim.counted':
+    'Intérêts simples, 365 jours par an, à partir du lendemain du dernier jour pour payer. Le jour d’un paiement compte encore. Un paiement réduit d’abord la facture ; l’argent retenu et les notes de crédit ne portent pas d’intérêts. La facture elle-même ne change pas et Flie n’en conserve rien.',
+  'lateClaim.source':
+    'Loi du 2 août 2002, art. 5 et 6 ; Code de droit économique, art. XIX.2 et XIX.4 ; taux publiés par le SPF Finances. Une lecture des textes officiels par une IA ; aucun juriste ne l’a vérifiée.',
+  'lateClaim.state.unknown-customer':
+    'Choisissez ci-dessus le type de client. Les règles diffèrent, Flie ne calcule donc encore rien.',
+  'lateClaim.state.disputed': 'Le client conteste cette facture. Réglez d’abord cela.',
+  'lateClaim.state.no-day': 'Saisissez le dernier jour pour payer.',
+  'lateClaim.state.not-late': 'Rien n’a été payé en retard ; il n’y a donc ni intérêts ni frais.',
+  'lateClaim.state.no-reminder':
+    'Envoyez après l’échéance un premier rappel gratuit et notez-le ci-dessus. Ce n’est qu’après son délai que vous pouvez demander des intérêts ou des frais à un particulier.',
+  'lateClaim.state.term-runs':
+    'Le délai du premier rappel court jusqu’au {day} inclus. D’ici là, vous ne pouvez demander ni intérêts ni frais.',
+  'lateClaim.state.no-terms':
+    'Saisissez ce que vos conditions prévoient en cas de retard. Si elles n’en disent rien, demandez à votre conseiller ce que vous pouvez réclamer.',
+  'lateClaim.letter': 'Texte de la lettre',
+  'lateClaim.doc.subject': 'Paiement tardif de la facture {number}',
+  'lateClaim.doc.open':
+    'La facture {number} devait être payée au plus tard le {day}. Il reste {amount} à payer.',
+  'lateClaim.doc.late':
+    'La facture {number} devait être payée au plus tard le {day}. Elle a été payée après ce jour.',
+  'lateClaim.doc.reminded':
+    'Nous vous avons envoyé un premier rappel le {day}, et son délai est écoulé.',
+  'lateClaim.doc.basis.business':
+    'Nous demandons donc des intérêts et un montant forfaitaire pour frais de recouvrement (loi du 2 août 2002, art. 5 et 6).',
+  'lateClaim.doc.basis.consumer':
+    'Nous demandons donc ce que nos conditions prévoient en cas de retard, dans les limites de l’art. XIX.4 du Code de droit économique.',
+  'lateClaim.doc.total': 'À payer le {day} : {amount}',
+  'lateClaim.doc.runs': 'Les intérêts continuent jusqu’au jour de votre paiement.',
+  'held.interest': '{amount} d’intérêts à {rate} %, du {from} au {until} inclus',
+  'held.doc.interest':
+    'Les quinze jours sont écoulés. Jusqu’au {day} inclus, {amount} d’intérêts au taux légal sont aussi dus, et ils continuent jusqu’à la libération.',
+  'bankFile.title': 'Paiements d’un fichier bancaire',
+  'bankFile.hint':
+    'Ouvrez le fichier d’extraits de votre banque et voyez à quelle facture correspond chaque paiement.',
+  'bankFile.choose': 'Fichier d’extraits de votre banque',
+  'bankFile.chooseHint':
+    'Un fichier CODA ou un fichier camt.053 (XML). Votre banque en ligne peut en créer un, ou demandez-le à votre banque. Un fichier CSV convient aussi, si vous vérifiez les colonnes.',
+  'bankFile.private':
+    'Le fichier reste sur cet appareil et disparaît quand vous quittez la page. Flie ne montre et ne conserve aucun numéro de compte. Seul un paiement que vous notez est conservé, avec son jour et son montant.',
+  'bankFile.payments': 'Argent reçu',
+  'bankFile.found': 'Paiements dans le fichier : {count}. Entièrement notés : {done}.',
+  'bankFile.skipped':
+    'Laissés de côté, car la banque ne les avait pas encore comptabilisés ou annulait un paiement : {count}.',
+  'bankFile.none': 'Selon ce fichier, aucun argent n’a été reçu.',
+  'bankFile.noName': 'sans nom',
+  'bankFile.noText': 'Sans communication',
+  'bankFile.invoice': 'Pour la facture',
+  'bankFile.pick': 'Pas pour une facture, ou choisissez-en une',
+  'bankFile.option': '{number} · {name} · {amount} à payer',
+  'bankFile.match.number': 'La communication mentionne cette facture.',
+  'bankFile.match.amount-and-name': 'Même montant et même nom. Vérifiez.',
+  'bankFile.match.amount': 'Seul le montant est le même. Vérifiez.',
+  'bankFile.match.name': 'Seul le nom est le même. Vérifiez.',
+  'bankFile.amount': 'Montant pour cette facture, en euros',
+  'bankFile.rest': '{amount} de ce paiement ne sont pas encore notés.',
+  'bankFile.record': 'Noter',
+  'bankFile.recordNamed': 'Noter le paiement {payment}',
+  'bankFile.recorded': '{amount} notés sur {number}',
+  'bankFile.typed': 'Quelqu’un a peut-être déjà saisi ce paiement : voir {number}.',
+  'bankFile.reused': 'Quelqu’un a noté ce paiement entre-temps. La liste est de nouveau à jour.',
+  'bankFile.problem.not-a-statement':
+    'Ce n’est pas un fichier CODA, camt.053 ou CSV avec des noms de colonnes. Demandez l’un d’eux à votre banque.',
+  'bankFile.problem.damaged':
+    'Le fichier est incomplet ou ses totaux sont faux. Téléchargez-le à nouveau auprès de votre banque.',
+  'bankFile.problem.not-euro': 'Le compte de ce fichier n’est pas en euros.',
+  'bankFile.problem.too-large': 'Le fichier dépasse 10 Mo. Téléchargez une période plus courte.',
+  'bankCsv.title': 'Quelle colonne contient quoi ?',
+  'bankCsv.hint':
+    'Chaque banque fait son fichier CSV à sa manière. Flie a choisi les colonnes d’après leur nom. Vérifiez-les avec les paiements ci-dessous.',
+  'bankCsv.column.day': 'Jour',
+  'bankCsv.column.amount': 'Montant reçu',
+  'bankCsv.column.payer': 'Nom du payeur',
+  'bankCsv.column.text': 'Communication',
+  'bankCsv.column.moreText': 'Deuxième communication',
+  'bankCsv.column.currency': 'Devise',
+  'bankCsv.column.status': 'Statut',
+  'bankCsv.noColumn': 'Pas dans le fichier',
+  'bankCsv.nameless': 'Colonne {number}',
+  'bankCsv.preview': 'Paiements reçus avec ces colonnes : {count}. Les premiers :',
+  'bankCsv.unsigned':
+    'Cette colonne n’a aucun montant négatif. Si elle contient aussi de l’argent sorti, ne continuez pas : choisissez la colonne avec uniquement l’argent reçu, ou utilisez un fichier CODA ou camt.053.',
+  'bankCsv.noCurrency': 'Sans colonne pour la devise, Flie lit chaque montant en euros.',
+  'bankCsv.confirm': 'Les colonnes sont correctes',
+  'bankCsv.problem.columns': 'Choisissez les colonnes avec le jour et le montant.',
+  'bankCsv.problem.csv-day':
+    'Flie ne peut pas lire « {value} » comme un jour. Choisissez une autre colonne.',
+  'bankCsv.problem.csv-amount':
+    'Flie ne sait pas quel montant est « {value} ». Choisissez une autre colonne, ou utilisez un fichier CODA ou camt.053.',
+  'paymentFile.title': 'Fichier de paiement pour la banque',
+  'paymentFile.hint':
+    'Cochez les factures à payer et créez un seul fichier avec tous les virements.',
+  'paymentFile.never':
+    'Flie ne paie rien et n’envoie rien. Vous chargez le fichier auprès de votre banque, vous le vérifiez et vous le signez. Flie ne dit pas qu’un paiement est permis.',
+  'paymentFile.from': 'Payé depuis',
+  'paymentFile.payerName': 'Nom de votre compte',
+  'paymentFile.payerIban': 'Votre numéro de compte (IBAN)',
+  'paymentFile.payOn': 'Payer le',
+  'paymentFile.invoices': 'Factures',
+  'paymentFile.read': 'Lire les numéros de compte dans les fichiers de facture des fournisseurs',
+  'paymentFile.readHint':
+    'Les fichiers XML reçus, par exemple via Peppol. Ils restent sur cet appareil. Vous pouvez aussi saisir les numéros.',
+  'paymentFile.readDone': 'Numéros de compte lus dans {found} fichiers sur {count}.',
+  'paymentFile.fraud':
+    'Flie ne conserve aucun numéro de compte. Un numéro est nouveau ou a changé ? Appelez le fournisseur à un numéro que vous connaissez déjà. Des escrocs envoient des factures avec leur propre compte.',
+  'paymentFile.iban': 'Numéro de compte du fournisseur (IBAN)',
+  'paymentFile.amount': 'Montant en euros',
+  'paymentFile.withhold':
+    'Le dernier contrôle signalait une obligation de retenue. Saisissez seulement ce qui va au fournisseur ; vous versez le reste vous-même à l’ONSS ou au fisc.',
+  'paymentFile.message': 'Communication',
+  'paymentFile.messageHint':
+    'Une communication structurée comme +++090/9337/55493+++, ou le numéro de la facture.',
+  'paymentFile.problem.name': 'Le fournisseur n’a pas de nom lisible par la banque.',
+  'paymentFile.problem.iban': 'Ce numéro de compte est incomplet ou incorrect.',
+  'paymentFile.problem.amount': 'Saisissez un montant supérieur à zéro et au plus le solde ouvert.',
+  'paymentFile.problem.message':
+    'Saisissez une communication. Une communication structurée doit être exactement celle de la facture.',
+  'paymentFile.none': 'Aucune facture fournisseur à payer.',
+  'paymentFile.total': 'Factures : {count}, total {amount}',
+  'paymentFile.make': 'Créer le fichier',
+  'paymentFile.after':
+    'Le fichier va dans vos téléchargements et contient des numéros de compte : supprimez-le dès que la banque l’a reçu. Quand la banque a payé, notez le paiement comme d’habitude. D’ici là, les factures restent ouvertes.',
+  'paymentFile.made':
+    'Fichier créé avec {count} virements. Chargez-le auprès de votre banque et signez-le là-bas.',
+  'paymentFile.failed': 'Le fichier n’a pas été créé. Vérifiez votre connexion et réessayez.',
+  'paymentFile.filed': 'Déjà dans un fichier de paiement pour le {day} : {amount}',
+  'paymentFile.forget': 'Ce fichier n’a pas été utilisé',
+  'paymentFile.confirmForget':
+    'Personne n’a remis ce fichier à la banque ? Flie l’oublie alors pour toutes les factures qu’il contient.',
+  'paymentFile.forgotten': 'Oublié. Les factures peuvent aller dans un nouveau fichier.',
+  'paymentFile.confirmTwice':
+    'Déjà dans un fichier précédent : {numbers}. Si la banque a ce fichier, vous payez deux fois. Créer quand même un nouveau fichier ?',
   'bankruptcy.title': 'Faillite d’un client ou d’un sous-traitant',
   'bankruptcy.hint': 'Ce qui reste dû et le dernier jour pour déclarer votre créance.',
   'bankruptcy.off':
@@ -9001,6 +10301,8 @@ export const pagesFr: PageMessages = {
   'bankruptcy.kind.work': 'Travaux non facturés',
   'bankruptcy.kind.material': 'Matériel à nous sur le chantier',
   'bankruptcy.kind.other': 'Autre chose',
+  'bankruptcy.ownGoods':
+    'Ce matériel est-il encore à vous ? Une déclaration de créance ne le fait pas revenir. L’action en revendication doit être intentée avant que le curateur dépose le premier procès-verbal de vérification des créances, sinon ce droit est perdu (art. XX.194). Ce jour figure dans le jugement et peut suivre de près la déclaration. Appelez votre avocat maintenant.',
   'bankruptcy.description': 'Description',
   'bankruptcy.amount': 'Montant en euros',
   'bankruptcy.removeLine': 'Supprimer la ligne',
@@ -9011,6 +10313,15 @@ export const pagesFr: PageMessages = {
   'bankruptcy.invoicesFull':
     'Avec le montant total : Flie ne suit pas ici les paiements des clients. Déduisez ce qui est déjà payé.',
   'bankruptcy.invoiceLine': 'Facture {number}',
+  'bankruptcy.addRemarks':
+    'Ajouter les plaintes ouvertes sur le travail de ce sous-traitant ({count})',
+  'bankruptcy.addRemarksHint':
+    'Elles sont ajoutées sans montant : indiquez ce que la réparation vous coûte, ou laissez vide.',
+  'bankruptcy.remarkLine': 'plainte du {day} : {text}',
+  'bankruptcy.remarks.subcontractor':
+    'Plaintes ouvertes sur le travail de ce sous-traitant : {count}. Modifiez le dossier pour les ajouter.',
+  'bankruptcy.remarks.customer':
+    'Plaintes ouvertes sur les projets de ce client : {count}. Elles ne sont pas dans la déclaration. Signalez-les à votre avocat.',
   'bankruptcy.save': 'Enregistrer',
   'bankruptcy.saved': 'Enregistré.',
   'bankruptcy.edit': 'Modifier',
@@ -9028,15 +10339,22 @@ export const pagesFr: PageMessages = {
   'bankruptcy.totalWithout': 'Total {amount}, lignes sans montant : {count}',
   'bankruptcy.noAmount': 'pas encore de montant',
   'bankruptcy.late':
-    'Une déclaration tardive ne donne droit qu’à ce qui n’est pas encore réparti, à vos frais. Ce droit prend fin un an après le jugement, vers le {day}. Appelez votre avocat.',
+    'Une déclaration tardive ne donne droit qu’à ce qui n’est pas encore réparti, à vos frais. Ce droit prend fin dès que les créanciers sont convoqués à l’assemblée de clôture, et en règle générale au plus tard un an après le jugement, vers le {day}. Appelez votre avocat maintenant.',
   'bankruptcy.lateOver':
-    'Le droit à une déclaration tardive prend fin un an après le jugement. C’était vers le {day}. Appelez votre avocat.',
+    'En règle générale, le droit à une déclaration tardive prend fin un an après le jugement. C’était vers le {day}. Il existe quelques exceptions, par exemple si un autre tribunal a statué sur votre créance. Appelez votre avocat.',
   'bankruptcy.source':
-    'Code de droit économique, art. XX.155, § 1er et XX.165, § 1er. Non relu par un spécialiste.',
+    'Code de droit économique, art. XX.155, § 1er, XX.156, XX.165, alinéas 2 à 4, et XX.194. Non relu par un spécialiste.',
+  'bankruptcy.vat':
+    'Vous pouvez parfois récupérer la TVA d’une facture que votre client ne paiera plus. En cas de faillite, ce droit naît le jour du jugement (arrêté royal n° 4, art. 3). Demandez à votre comptable ce qu’il faut faire.',
   'bankruptcy.doc.title': 'Créance dans la faillite de {name}',
   'bankruptcy.doc.creditor': 'Créancier',
+  'bankruptcy.doc.ownNumber': 'Numéro d’entreprise du créancier',
+  'bankruptcy.doc.partyNumber': 'Numéro d’entreprise du failli',
+  'bankruptcy.doc.toComplete': '[à compléter]',
   'bankruptcy.doc.attach':
     'À joindre à la déclaration : les factures, la commande ou le devis, et la preuve des travaux et livraisons.',
+  'bankruptcy.doc.state':
+    'Indiquez aussi dans la déclaration votre siège ou domicile, et tout privilège, hypothèque ou sûreté. Sans ces données, le curateur peut rejeter la créance ou la traiter comme ordinaire (art. XX.156). Si un particulier s’est porté garant, indiquez son nom et son adresse dans la déclaration ou dans les trois mois du jugement, sinon il est libéré.',
   'bankruptcy.failed': 'Cela n’a pas fonctionné. Vérifiez les champs et réessayez.',
   'bankruptcy.error.switched-off':
     'Les dossiers de faillite sont désactivés dans les choix de l’entreprise.',
@@ -9084,7 +10402,7 @@ export const pagesFr: PageMessages = {
   'acceptance.guaranteeHint': 'Reprenez-la du contrat. Flie ne la devine pas.',
   'acceptance.follows': 'Ce qui en découle',
   'acceptance.law':
-    'Sources : ancien Code civil, art. 1792 et 2270 ; Code civil, art. 7.4.56 et 7.4.57, pour les contrats conclus dès le 1er septembre 2027 ; loi Breyne, art. 9. Conseil non vérifié par un spécialiste.',
+    'Sources : ancien Code civil, art. 1792 et 2270 ; Code civil, art. 7.4.56 et 7.4.57, pour les contrats conclus dès le 1er septembre 2027 ; pour les marchés publics, l’arrêté royal du 14 janvier 2013, art. 84 ; loi Breyne, art. 9. Conseil non vérifié par un spécialiste.',
   'acceptance.paper': 'Procès-verbal de réception',
   'acceptance.paperHint':
     'Imprimez-le, complétez-le sur chantier et signez-le avec le client. Il reprend les réserves ouvertes du projet.',
@@ -9103,6 +10421,10 @@ export const pagesFr: PageMessages = {
     'Jusqu’au {until}, compté depuis {from} le {start}. L’ancien Code civil ne dit pas depuis quelle réception : demandez à votre conseiller.',
   'acceptance.ten.new':
     'Défauts qui apparaissent jusqu’au {until}, compté depuis {from} le {start}. Une action est possible jusqu’au {claim}.',
+  'acceptance.ten.public':
+    'Jusqu’au {until}, à compter de la réception provisoire du {start}, si l’arrêté royal du 14 janvier 2013 s’applique (art. 84, § 2) et si vos documents du marché ne prévoient rien d’autre.',
+  'acceptance.ten.publicNew':
+    'Le nouveau Code civil compte à partir de la réception définitive, l’arrêté royal à partir de la réception provisoire. Demandez à votre conseiller quel jour compte.',
   'acceptance.ten.from.provisional': 'la réception provisoire',
   'acceptance.ten.from.final': 'la réception définitive',
   'acceptance.ten.from.single': 'la réception',
@@ -9121,6 +10443,44 @@ export const pagesFr: PageMessages = {
   'acceptance.doc.repairBy': 'L’entrepreneur lève les réserves pour le : {date}',
   'acceptance.doc.signClient': 'Signature du maître de l’ouvrage',
   'acceptance.doc.signContractor': 'Signature de l’entrepreneur',
+  'acceptanceRecords.title': 'Procès-verbaux de réception',
+  'acceptanceRecords.hint':
+    'Pour l’ensemble des travaux, ou par phase ou bâtiment. Un procès-verbal ne change plus ensuite ; supprimez celui qui est erroné et faites-en un autre. Flie ne lui donne aucun effet juridique.',
+  'acceptanceRecords.none': 'Aucun procès-verbal pour l’instant.',
+  'acceptanceRecords.whole': 'L’ensemble des travaux',
+  'acceptanceRecords.record': 'Procès-verbal de réception conservé',
+  'acceptanceRecords.open': 'Afficher le procès-verbal',
+  'acceptanceRecords.use': 'Reprendre ce jour ci-dessus',
+  'acceptanceRecords.outcome': 'Résultat',
+  'acceptanceRecords.outcome.without': 'Acceptée',
+  'acceptanceRecords.outcome.with': 'Acceptée avec réserves',
+  'acceptanceRecords.outcome.refused': 'Refusée',
+  'acceptanceRecords.says.without': 'Le client accepte les travaux sans réserve.',
+  'acceptanceRecords.says.with': 'Le client accepte les travaux avec ces réserves :',
+  'acceptanceRecords.says.refused': 'Le client refuse la réception, parce que :',
+  'acceptanceRecords.paper': 'signé sur papier, tel que noté par le bureau',
+  'acceptanceRecords.screen': 'signé à l’écran',
+  'acceptanceRecords.signedAt': 'Signé le {time}.',
+  'acceptanceRecords.digest': 'Code de contrôle : {digest}',
+  'acceptanceRecords.day': 'Jour de la visite commune : {date}',
+  'acceptanceRecords.visit': 'Jour de la visite commune',
+  'acceptanceRecords.new': 'Faire un procès-verbal',
+  'acceptanceRecords.part': 'Phase ou bâtiment',
+  'acceptanceRecords.partHint': 'Laissez vide pour l’ensemble des travaux.',
+  'acceptanceRecords.reason': 'Motif du refus',
+  'acceptanceRecords.snags': 'Réserves ouvertes à mentionner',
+  'acceptanceRecords.toSign': 'Signer sur cet écran',
+  'acceptanceRecords.fromPaper': 'Enregistrer : signé sur papier',
+  'acceptanceRecords.noKey':
+    'Signer à l’écran exige la clé qui chiffre les données personnelles. L’administrateur de l’installation la configure.',
+  'acceptanceRecords.check': 'Lisez ceci ensemble, puis signez',
+  'acceptanceRecords.name': 'Nom',
+  'acceptanceRecords.privacy':
+    'L’entreprise conserve les deux noms et signatures, chiffrés, avec ce projet, comme preuve de la réception. Un administrateur peut les supprimer.',
+  'acceptanceRecords.missing': 'Les deux noms et les deux signatures sont nécessaires.',
+  'acceptanceRecords.back': 'Retour au formulaire',
+  'acceptanceRecords.confirmRemove':
+    'Supprimer ce procès-verbal avec ses signatures ? C’est irréversible.',
   'afterSales.title': 'Plaintes et réparations',
   'afterSales.hint': 'Ce que les clients signalent après la réception, la suite et pour quand.',
   'afterSales.off': 'L’entreprise ne tient pas les plaintes et réparations dans Flie.',
@@ -9249,11 +10609,16 @@ export const pagesFr: PageMessages = {
   'held.form.deposit': 'Somme déposée',
   'held.amount': 'Montant en euros',
   'held.amountWrong': 'Saisissez un montant comme 1250,50.',
+  'held.invoice': 'Retenu sur la facture',
+  'held.invoiceHint':
+    'La facture émise qui n’est pas payée en entier. Flie laisse alors ce montant hors du rappel.',
+  'held.invoice.none': 'Aucune facture',
+  'held.fromInvoice': 'Retenu sur la facture {number}',
   'held.rule': 'Quand il est libéré',
   'held.rule.contract': 'Comme le contrat le prévoit',
   'held.rule.breyne': 'Loi Breyne : la moitié à chaque réception',
   'held.ruleHint':
-    'La règle Breyne vaut pour un entrepreneur agréé qui construit ou vend un logement à un particulier.',
+    'Pour un entrepreneur qui répond aux exigences de l’agréation pour ces travaux et qui construit ou vend un logement à un particulier (loi Breyne, art. 12). Sinon, une garantie d’achèvement s’applique.',
   'held.condition': 'Condition du contrat',
   'held.conditionHint': 'Par exemple : la moitié à la réception provisoire.',
   'held.conditionIs': 'Condition : {text}',
@@ -9265,7 +10630,7 @@ export const pagesFr: PageMessages = {
   'held.left': 'Encore retenu : {left} sur {total}',
   'held.canAsk': 'Vous pouvez demander {amount} ({part}, notée le {date}).',
   'held.breyneHint':
-    'AR du 21 octobre 1971, art. 3 : l’acquéreur libère chaque moitié dans les quinze jours de la demande. Ensuite, des intérêts sont dus ; Flie ne les calcule pas. Non vérifié par un spécialiste.',
+    'AR du 21 octobre 1971, art. 3 : l’acquéreur libère chaque moitié dans les quinze jours de la demande. Ensuite, des intérêts sont dus ; le taux légal compte, et Flie les montre sous chaque demande en retard. Non vérifié par un spécialiste.',
   'held.releases': 'Demandes de libération',
   'held.releases.none': 'Aucune demande notée.',
   'held.part': 'Pour',
@@ -9291,13 +10656,14 @@ export const pagesFr: PageMessages = {
   'held.doc.to': 'À : {name}',
   'held.doc.works': 'Travaux : {name}',
   'held.doc.reference': 'Référence : {reference}',
+  'held.doc.invoice': 'Facture : {number}',
   'held.doc.ask': 'Nous vous demandons de libérer {amount} de la garantie.',
   'held.doc.ask.provisional':
     'La réception provisoire a eu lieu le {date}. Nous vous demandons de libérer {amount} de la garantie.',
   'held.doc.ask.final':
     'La réception définitive a eu lieu le {date}. Nous vous demandons de libérer {amount} de la garantie.',
   'held.doc.breyne':
-    'Selon l’article 3 de l’arrêté royal du 21 octobre 1971, vous le faites dans les quinze jours de cette demande.',
+    'Selon l’article 3 de l’arrêté royal du 21 octobre 1971, vous donnez cette mainlevée à la Caisse des Dépôts et Consignations dans les quinze jours de cette demande.',
   'held.doc.contract': 'Le contrat prévoit : {text}',
   'contracts.title': 'Contrats d’entretien',
   'contracts.hint':
@@ -9312,7 +10678,8 @@ export const pagesFr: PageMessages = {
   'contracts.reference': 'Numéro du contrat',
   'contracts.customer': 'Client',
   'contracts.kind': 'Type de client',
-  'contracts.kindHint': 'Les règles sur la reconduction tacite protègent les consommateurs.',
+  'contracts.kindHint':
+    'Les règles de rappel et de préavis de l’art. VI.91 (Code de droit économique) protègent les consommateurs. Entre entreprises, une clause de reconduction tacite sans préavis raisonnable est présumée abusive (art. VI.91/5, 2°). Pour une association de copropriétaires, demandez à votre conseiller quelles règles s’appliquent.',
   'contracts.kind.consumer': 'Consommateur',
   'contracts.kind.business': 'Entreprise',
   'contracts.startsOn': 'Commence le',
@@ -9326,6 +10693,30 @@ export const pagesFr: PageMessages = {
   'contracts.notice': 'Préavis après un renouvellement, en mois',
   'contracts.endedOn': 'Arrêté le',
   'contracts.endedOnHint': 'Seulement si le contrat est définitivement arrêté.',
+  'contracts.billingMonths': 'Facturé tous les … mois',
+  'contracts.billingHint':
+    'Compté depuis le début du contrat. Laissez vide si vous ne faites pas de factures ici.',
+  'contracts.price': 'Prix par période, hors TVA',
+  'contracts.invoices': 'Factures par période',
+  'contracts.invoices.noPrice':
+    'Indiquez ci-dessous la fréquence de facturation et le prix d’une période. Vous pourrez alors faire les factures ici.',
+  'contracts.invoices.hint':
+    'Les douze dernières périodes et la suivante. Flie fait un brouillon ; vous le vérifiez et l’émettez.',
+  'contracts.invoices.noProject':
+    'Une facture appartient à un projet. Placez d’abord ce chantier sous un projet.',
+  'contracts.invoices.noCustomer': 'Indiquez d’abord le client.',
+  'contracts.invoices.short':
+    'Le contrat s’arrête avant la fin de cette période : vérifiez le prix.',
+  'contracts.invoices.period': '{from} au {to} inclus',
+  'contracts.invoices.draft': 'Brouillon',
+  'contracts.invoices.open': 'Pas de facture',
+  'contracts.invoices.make': 'Faire un brouillon',
+  'contracts.invoices.makeFor': 'Faire un brouillon pour {period}',
+  'contracts.invoices.prepare': 'Faire une facture',
+  'contracts.invoices.taxHint': 'Une période coûte {price} hors TVA.',
+  'draftInvoice.tax': 'Taux de TVA',
+  'draftInvoice.chooseTax': 'Choisissez un taux de TVA',
+  'draftInvoice.customer': 'Client sur la facture',
   'contracts.next.none': 'Aucune date de fin notée',
   'contracts.next.remind': 'Prévenir le client pour le {date}',
   'contracts.next.object': 'Le client peut s’opposer jusqu’au {date}',
@@ -9465,6 +10856,14 @@ export const pagesFr: PageMessages = {
   'companyPapers.noticeShown': 'résilier au plus tard le {date}',
   'companyPapers.keptShown': 'se trouve : {place}',
   'companyPapers.sentShown': 'Copie envoyée à {to} le {date}',
+  'companyPapers.sentToHint': 'L’entreprise ou le bureau suffit ; pas d’adresse privée.',
+  'companyPapers.sentNoDay': 'Copie envoyée à {to}',
+  'companyPapers.hadOld':
+    'Avait le document précédent : {to}. Aucune copie de celui-ci n’est encore notée.',
+  'companyPapers.sentToday': 'Envoyée aujourd’hui',
+  'companyPapers.sentTodayTo': 'Copie envoyée aujourd’hui à {to}',
+  'companyPapers.addCopy': 'Noter une copie',
+  'companyPapers.removeCopy': 'Supprimer la copie envoyée à {to}',
   'companyPapers.copies': 'Qui demande une copie de votre assurance',
   'companyPapers.copies.tenYear':
     'Logements avec responsabilité décennale : l’attestation va au client et à l’architecte avant le début des travaux.',
@@ -9475,6 +10874,8 @@ export const pagesFr: PageMessages = {
   'officeYear.title': 'L’année du bureau',
   'officeYear.hint':
     'Ce qui revient chaque année. Cochez une ligne quand c’est fait, avec le jour et l’endroit de la preuve.',
+  'officeYear.early': '{count} de vos propres lignes pour {year} sont à faire bientôt.',
+  'officeYear.early.one': '1 de vos propres lignes pour {year} est à faire bientôt.',
   'officeYear.list': 'Lignes pour {year}',
   'officeYear.before': 'Retour à {year}',
   'officeYear.after': 'Vers {year}',
@@ -9567,6 +10968,20 @@ export const pagesFr: PageMessages = {
   'tools.hireSoon': 'La location se termine bientôt',
   'tools.inspectionPassed': 'Jour de contrôle passé',
   'tools.inspectionSoon': 'Contrôle proche',
+  'tools.siteClosed': 'Encore sur un chantier clôturé',
+  'tools.places': 'Où il était',
+  'tools.places.one': 'Où était {name}',
+  'tools.places.since': '{place}, depuis le {date}',
+  'tools.places.recorded': '{place}, saisi le {date}',
+  'tools.places.hint':
+    'Le plus récent d’abord, 50 lieux au plus. La liste montre les chantiers et véhicules saisis par le bureau, jamais qui l’a déplacé.',
+  'tools.check.title': 'Vérifier ce qui s’y trouve',
+  'tools.check.hint':
+    'Une liste par chantier ou véhicule à imprimer et à cocher sur place. Corrigez ensuite le registre ; ce que vous cochez sur papier ne change rien dans Flie.',
+  'tools.check.choose': 'Choisissez un lieu',
+  'tools.check.sheet': '{company} : {place}, {date}',
+  'tools.check.there': 'Présent',
+  'tools.check.remark': 'Remarque',
   'tools.hireShown': 'la location se termine le {date}',
   'tools.inspectionShown': 'contrôle au plus tard le {date}',
   'workerItems.title': 'Matériel remis aux travailleurs',
@@ -9603,6 +11018,22 @@ export const pagesFr: PageMessages = {
   'workerItems.sign': 'Date et signature : ……………………………',
   'workerItems.source':
     'L’employeur fournit gratuitement les équipements de protection, les entretient et les remplace (Code du bien-être au travail, art. IX.2-3 et IX.2-20). Flie ne calcule aucune retenue sur le salaire. Non vérifié par un spécialiste.',
+  'mySigns.title': 'Contrôle de la signalisation',
+  'mySigns.hint':
+    'Regardez les panneaux, lampes et barrières autour du travail, puis touchez ce que vous avez vu. Un danger ? Appelez tout de suite votre chef de chantier. Votre nom est conservé avec le contrôle, pas votre position.',
+  'mySigns.waiting': 'Conservé sur ce téléphone. Envoyé dès qu’il y a du réseau.',
+  'mySigns.at': '{answer} : {site}',
+  'myTravel.title': 'Vos kilomètres de trajet',
+  'myTravel.month': '{month} : {km} km',
+  'myTravel.year': 'Compte pour un jour de mobilité en {year} : {km} sur {limit} km.',
+  'myTravel.reached':
+    'Selon ces kilomètres, vous avez droit à un jour de mobilité. Convenez du jour avec votre employeur, au plus tard le 31 mars {next}.',
+  'myTravel.hint':
+    'Ce que le bureau a noté pour ce mois-ci et le mois dernier, aller et retour. Une erreur ou un oubli ? Dites-le au bureau.',
+  'myItems.title': 'Ce que vous avez reçu de l’entreprise',
+  'myItems.number': 'numéro {number}',
+  'myItems.hint':
+    'C’est ce que le bureau a noté. Une erreur, ou l’avez-vous déjà rendu ? Dites-le au bureau.',
   'damage.title': 'Dommages et vols',
   'damage.hint':
     'Un dossier par événement, avec ce que l’assureur demande : les faits, les montants et des photos.',
@@ -9638,12 +11069,17 @@ export const pagesFr: PageMessages = {
   'damage.paid': 'Payé par l’assureur',
   'damage.closedOn': 'Clôturé le',
   'damage.term': 'Compter le délai de votre police',
-  'damage.termDays': 'Jours dans la police',
+  'damage.termDays': 'Durée du délai dans la police',
   'damage.termFrom': 'Le jour où il commence',
   'damage.termEnds': 'Dernier jour : {date}',
   'damage.termUse': 'Mettre dans le formulaire',
+  'damage.termUnit': 'Compté en',
+  'damage.termUnit.days': 'Jours',
+  'damage.termUnit.hours': 'Heures',
+  'damage.termAt': 'L’heure où il commence',
+  'damage.termEndsAt': 'Se termine à {time} le {date}',
   'damage.termHint':
-    'Jours calendrier, le premier non compté. Votre police fixe la manière de compter, et certains délais sont en heures.',
+    'Un délai en jours compte les jours calendrier, le premier non compté. Un délai en heures compte chaque heure, aussi la nuit et les jours de repos. Le formulaire ne garde que le jour : retenez l’heure vous-même. La police fixe la manière de compter et le début du délai.',
   'damage.list': 'Dossiers',
   'damage.none': 'Aucun dossier.',
   'damage.noPolicy': 'pas de police',
@@ -9663,6 +11099,29 @@ export const pagesFr: PageMessages = {
   'damage.summary': 'Résumé pour l’assureur',
   'damage.summaryHint':
     'Établi d’après ce que le bureau a saisi. Vérifiez-le avant de l’envoyer : Flie n’envoie rien.',
+  'damage.letter.report': 'Lettre : déclaration à l’assureur',
+  'damage.letter.ask': 'Lettre : question sur le sinistre',
+  'damage.letterHint':
+    'Un projet établi d’après ce que vous avez saisi dans ce dossier. Complétez les pointillés et comparez avec votre police. Flie n’envoie rien.',
+  'damage.doc.to': 'À : {name}',
+  'damage.doc.policy': 'Numéro de police : {number}',
+  'damage.doc.claim': 'Numéro du sinistre : {number}',
+  'damage.doc.report': 'Nous vous déclarons ce qui suit. {what} : {happened}.',
+  'damage.doc.items': 'Sont concernés : {names}.',
+  'damage.doc.police': 'Numéro du procès-verbal : {number}.',
+  'damage.doc.estimated':
+    'Nous estimons les dommages à {amount}. Il s’agit d’une première estimation.',
+  'damage.doc.photos': 'Photos jointes : {count}.',
+  'damage.doc.confirm':
+    'Veuillez confirmer la réception de cette déclaration et nous communiquer le numéro du sinistre ainsi que ce qu’il vous faut encore de notre part.',
+  'damage.doc.told': 'Le {date}, nous vous avons déclaré ce qui suit. {what} : {happened}.',
+  'damage.doc.askNumber':
+    'Nous n’avons pas encore de numéro de sinistre. Veuillez nous le communiquer.',
+  'damage.doc.askDecision':
+    'Veuillez nous dire où en est le dossier, ce qu’il vous faut encore de notre part et quand nous pouvons attendre votre décision.',
+  'damage.doc.askRest':
+    'Vous avez payé {amount}. Veuillez nous dire comment vous avez calculé ce montant et si un autre paiement suivra.',
+  'damage.doc.sign': 'Pour l’entreprise :',
   'loads.title': 'Produits dangereux dans la camionnette',
   'loads.hint': 'Ce qui se trouve dans chaque véhicule, avec une liste à imprimer et à y garder.',
   'loads.never':
@@ -9700,7 +11159,7 @@ export const pagesFr: PageMessages = {
   'choices.workerItems.off': 'Non : le bureau le tient ailleurs',
   'choices.workerItems.on': 'Oui : le bureau le note par travailleur',
   'choices.workerItems.what':
-    'Par objet : le travailleur, le type, un nom et un numéro, combien, et les jours de remise et de retour. Seuls les administrateurs le voient. Cela fait partie de l’export et de l’effacement des données d’un travailleur. Si vous choisissez Non plus tard, les lignes sont masquées, pas supprimées.',
+    'Par objet : le travailleur, le type, un nom et un numéro, combien, et les jours de remise et de retour. Les administrateurs le voient ; les travailleurs ne voient leurs propres lignes que si vous l’activez aussi sous ce que montre le téléphone d’un travailleur. Cela fait partie de l’export et de l’effacement des données d’un travailleur. Si vous choisissez Non plus tard, les lignes sont masquées, pas supprimées.',
   'choices.workerItems.law':
     'L’employeur fournit gratuitement les équipements de protection, les entretient et les remplace (Code du bien-être au travail, art. IX.2-3 et IX.2-20). Nous n’avons trouvé aucun texte qui demande cette liste. Non vérifié par un spécialiste.',
   'choices.workerItems.link': 'Ouvrir la liste',
@@ -9710,7 +11169,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
@@ -9746,14 +11205,14 @@ export const pagesFr: PageMessages = {
     'Ce dix-huitième anniversaire est trop éloigné. Vérifiez l’année.',
   'sickList.title': 'Certificats de maladie et remboursement par travailleur',
   'sickList.intro':
-    'Quels certificats doivent encore partir à la caisse de compensation, et ce qui est déjà remboursé. Seuls les administrateurs voient cette liste, et chaque consultation est enregistrée.',
+    'Quels certificats doivent encore partir à l’office patronal de compensation, et ce qui est déjà remboursé. Seuls les administrateurs voient cette liste, et chaque consultation est enregistrée.',
   'sickList.open': 'Ouvrir la liste',
   'sickList.only':
     'Ce sont des données de santé. Flie ne demande ni maladie, ni durée, ni médecin, ni montant. Ne les notez nulle part ailleurs dans Flie.',
   'sickList.add': 'Ajouter un certificat',
   'sickList.change': 'Modifier une ligne',
   'sickList.firstHint':
-    'Une prolongation est une nouvelle ligne, avec le premier jour du nouveau certificat.',
+    'Une prolongation est une nouvelle ligne, avec le premier jour du nouveau certificat. En cas de rechute dans les huit semaines après la maladie précédente, le salaire garanti n’est pas dû à nouveau, sauf pour le reste des 14 jours ou si un certificat prouve une autre maladie ou un autre accident.',
   'sickList.kind': 'Type de certificat',
   'sickList.sentOn': 'Envoyé le',
   'sickList.confirmedOn': 'Réception confirmée le',
@@ -9771,12 +11230,13 @@ export const pagesFr: PageMessages = {
   'sickList.next.safeOver':
     'Le jour sûr ({safe}) est passé. Envoyez-le tout de suite, au plus tard le {latest}.',
   'sickList.next.latestOver':
-    'Le dernier jour ({latest}) est passé. Demandez à votre caisse de compensation si c’est encore possible.',
+    'Le dernier jour ({latest}) est passé. Demandez à votre office patronal de compensation si c’est encore possible.',
   'sickList.next.confirm': 'Envoyé le {date}. En attente de la confirmation de réception.',
   'sickList.next.refund': 'Réception confirmée le {date}. En attente du remboursement.',
-  'sickList.oneDay': 'Un jour sans certificat : {count} sur {most} en {year}.',
+  'sickList.oneDay':
+    'Un jour sans certificat : {count} sur {most} en {year}. Flie ne compte que ce qui est noté ici comme tel.',
   'sickList.oneDayMore':
-    'Un jour sans certificat : déjà {count} en {year}. La loi en permet {most} par an ; demandez à votre caisse de compensation ce que cela implique.',
+    'Un jour sans certificat : déjà {count} en {year}. La loi en permet {most} par an. Une entreprise de moins de 50 travailleurs au 1er janvier peut y déroger par CCT ou par le règlement de travail. Demandez à votre office patronal de compensation ce que cela implique.',
   'sickList.reminder':
     'Certificats encore à envoyer : {count}. Le premier est sans risque jusqu’au {date}.',
   'sickList.source':
@@ -9868,9 +11328,14 @@ export const pagesFr: PageMessages = {
   'trainings.remark.winter-dates':
     'Une formation d’hiver a lieu entre le 1er décembre et le 31 mars.',
   'trainings.remark.no-proof': 'L’endroit où se trouve la preuve de présence n’est pas indiqué.',
-  'trainings.remark.too-short': 'Moins de 4 heures, donc sans remboursement : {names}.',
+  'trainings.remark.too-short':
+    'Moins de 4 heures : {names}. Il n’y a alors en général pas de remboursement. Exceptions : une formation numérique dès 2 heures, et une formation d’au moins 8 heures en parties d’au moins 2 heures (CCT, art. 20, 28 et 34).',
   'trainings.remark.over-most':
-    'Plus de 140 heures entre le 1er septembre et le 31 août : {names}.',
+    'Plus de 140 heures en semaine et dans l’entreprise, entre le 1er septembre et le 31 août : {names}.',
+  'trainings.remark.over-winter':
+    'Plus de 160 heures de formation d’hiver cet hiver ; Constructiv en paie au plus 160 : {names}.',
+  'trainings.remark.over-evening':
+    'Plus de 40 heures de formation du soir entre le 1er septembre et le 31 août ; Constructiv en paie au plus 40 : {names}.',
   'trainings.printClaim': 'Imprimer la liste pour la demande',
   'trainings.printClaimOne': 'Imprimer la liste pour la demande de {title}',
   'trainings.claimTitle': 'Formation : liste pour le remboursement',
@@ -9886,7 +11351,7 @@ export const pagesFr: PageMessages = {
     'Jours de formation : {days}. Heures : {hours}, dont formelles {formal} et informelles {informal}.',
   'trainings.yearEmpty': 'Aucune heure de formation cette année.',
   'trainings.days':
-    'Flie compte 8 heures pour un jour. Si votre entreprise compte au moins 20 travailleurs, un travailleur à temps plein a droit à 5 jours par an ; de 10 à 19 travailleurs, c’est 1 jour. Demandez à votre secrétariat social ce qui s’applique.',
+    'Flie compte 8 heures pour un jour. Si votre entreprise compte au moins 20 travailleurs, un ouvrier à temps plein de la CP 124 a droit à 3 jours de formation en 2026, 3,5 en 2027, 4 en 2028, 4,5 en 2029 et 5 dès 2030 (CCT du 26 juin 2023, art. 17). À temps partiel ou pour une partie de l’année, c’est moins. De 10 à 19 travailleurs, c’est 1 jour. Demandez à votre secrétariat social ce qui s’applique à vous et à vos employés.',
   'trainings.plan': 'Projet de plan annuel',
   'trainings.planIntro':
     'À partir de 20 travailleurs, l’entreprise établit chaque année un plan de formation au plus tard le 31 mars, après avis du conseil d’entreprise ou de la délégation syndicale, ou à défaut des travailleurs. Le projet indique des nombres, pas de noms.',
@@ -9897,7 +11362,7 @@ export const pagesFr: PageMessages = {
   'trainings.planAdvice': 'Avis demandé à, et le :',
   'trainings.planNote': 'Projet établi avec Flie. Complétez les blancs et faites-le vérifier.',
   'trainings.source':
-    'CCT CP 124 du 26 juin 2023, art. 20, 21, 36 et 38 ; sites de Constructiv et du SPF Emploi, lus le 24 décembre 2026. Le délai pour demander le remboursement n’a pas été trouvé. Non vérifié par un spécialiste.',
+    'CCT CP 124 du 26 juin 2023, art. 17, 20, 21, 28, 34, 36, 38, 41 et 43 ; sites de Constructiv et du SPF Emploi, lus le 24 décembre 2026. Constructiv ne paie pas tant que votre entreprise a des dettes envers lui. Le tarif de 25 € ne vaut que si les heures restent sous le minimum du congé-éducation payé (art. 38). Pour une formation du soir ou du samedi, l’ouvrier doit aussi avoir droit à la prime : terminer toute la formation avec succès et, le soir, au moins 4 heures par séance (CCT 181720, art. 5 et 7). Soumettez d’abord le plan de formation à la délégation syndicale ; sans délégation, chaque ouvrier reçoit le projet et a 10 jours ouvrables pour ses remarques (CCT 181722). Le délai pour demander le remboursement n’a pas été trouvé. Non vérifié par un spécialiste.',
   'apprentices.title': 'Apprentis et jeunes travailleurs',
   'apprentices.intro':
     'Notez qui accompagne, quand il y a école et la durée du contrat. Le planning signale alors ce qui ne va pas.',
@@ -9925,13 +11390,13 @@ export const pagesFr: PageMessages = {
   'apprentices.endsSoon': 'Le contrat se termine le {date}. Convenez de la suite.',
   'apprentices.know': 'Bon à savoir',
   'apprentices.know.minor':
-    'Avant 18 ans : au plus 8 heures par jour et 40 heures par semaine, pas de travail le dimanche ni entre 20 h et 6 h, 12 heures de repos entre deux jours, et un jour de repos en plus du dimanche. Une pause suit 4 h 30 de travail. Des exceptions existent.',
+    'Avant 18 ans : au plus 8 heures par jour et 40 heures par semaine, pas de travail le dimanche, un jour férié ni entre 20 h et 6 h, 12 heures de repos entre deux jours, et le samedi ou le lundi libre en plus du dimanche. Une pause suit 4 h 30 de travail. Des exceptions existent. En alternance, les heures à l’école ou au centre de formation comptent aussi ; Flie ne les ajoute pas.',
   'apprentices.know.danger':
     'Les travaux dangereux sont en principe interdits aux jeunes, sauf exceptions sous conditions. Demandez à votre conseiller en prévention quels travaux sont permis.',
   'apprentices.know.mentor':
     'En Flandre, l’agrément demande un tuteur d’au moins 25 ans (23 avec une preuve d’aptitude) avec cinq ans d’expérience, un extrait de casier judiciaire vierge et une formation de tuteur. Flie ne conserve pas ces données.',
   'apprentices.know.regions':
-    'Les règles d’agrément de la Wallonie et de Bruxelles n’ont pas été lues. Demandez-les à l’IFAPME ou à l’efp.',
+    'Formation en alternance francophone (Wallonie et Bruxelles) : selon un guide officiel de 2017, l’entreprise doit exercer réellement le métier, être inscrite à la Banque-Carrefour des Entreprises, être en ordre d’obligations sociales et fiscales, n’avoir eu ni retrait ni refus d’agrément dans l’année écoulée, et désigner un tuteur. Avec du matériel à risque ou hors de l’entreprise, un tuteur suit au plus deux apprenants à la fois. Cela a pu changer : demandez à l’IFAPME ou à l’efp.',
   'apprentices.planNote': 'Ceci est une aide. Vous pouvez publier le planning quand même.',
   'apprentices.note.outside': '{name} : planning en dehors du contrat le {dates}.',
   'apprentices.note.school-day': '{name} : planning un jour d’école : {dates}.',
@@ -9942,6 +11407,9 @@ export const pagesFr: PageMessages = {
   'apprentices.note.week-hours':
     '{name}, mineur : plus de 40 heures cette semaine, à partir du {dates}.',
   'apprentices.note.sunday': '{name}, mineur : planning le dimanche {dates}.',
+  'apprentices.note.holiday': '{name}, mineur : planning un jour férié : {dates}.',
+  'apprentices.note.saturday':
+    '{name}, mineur : planning le samedi {dates}. Le lundi suivant doit alors être libre.',
   'apprentices.note.night': '{name}, mineur : planning avant 6 h ou après 20 h le {dates}.',
   'apprentices.note.rest': '{name}, mineur : moins de 12 heures de repos avant le {dates}.',
   'apprentices.source':
@@ -9957,7 +11425,7 @@ export const pagesFr: PageMessages = {
   'choices.sickPayList.what':
     'Le premier jour de maladie, le type de certificat, les dates d’envoi et de confirmation, et l’issue. Ni maladie, ni durée, ni médecin, ni montant. Seuls les administrateurs y ont accès et chaque lecture est enregistrée.',
   'choices.sickPayList.law':
-    'Le fait qu’une personne a été malade est une donnée de santé (RGPD, art. 9). Fixez d’abord avec votre conseiller la base légale, l’accès et la durée de conservation.',
+    'Le fait qu’une personne a été malade est une donnée de santé (RGPD, art. 9). Fixez d’abord avec votre conseiller la base légale, l’accès et la durée de conservation. Nous n’avons trouvé aucune loi qui fixe une durée pour votre entreprise. Les demandes contre le fonds sectoriel se prescrivent par trois ans (loi du 7 janvier 1958, art. 21) : demandez si cela vaut aussi pour ce remboursement.',
   'choices.sickPayList.link': 'Ouvrir les certificats de maladie',
   'choices.leaveBalance.title': 'Jours de congé par travailleur',
   'choices.leaveBalance.question': 'Voulez-vous voir dans Flie qui a encore des jours de congé ?',
@@ -9967,6 +11435,31 @@ export const pagesFr: PageMessages = {
   'choices.leaveBalance.law':
     'Les congés se prennent dans l’année (arrêté royal du 30 mars 1967, art. 64). Votre secrétariat social ou la caisse de vacances connaît le nombre de jours.',
   'choices.leaveBalance.link': 'Ouvrir l’aperçu des congés',
+  'choices.workerCatchUp.title': 'Repos compensatoire sur la page Aujourd’hui du travailleur',
+  'choices.workerCatchUp.question':
+    'Les travailleurs peuvent-ils voir leur propre repos compensatoire sur Aujourd’hui ?',
+  'choices.workerCatchUp.on': 'Oui, seulement le leur',
+  'choices.workerCatchUp.what':
+    'Rien. Flie le calcule à partir du temps enregistré et des jours de repos planifiés.',
+  'choices.workerCatchUp.law':
+    'Un jour de repos dans les six jours après un travail du dimanche, et dans les six semaines après un travail un jour férié ; une demi-journée pour quatre heures ou moins (loi sur le travail, art. 16 ; loi sur les jours fériés, art. 11). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.workerCatchUp.link': 'Ouvrir la liste des repos compensatoires',
+  'choices.weatherReturn.title': 'Carte de contrôle sur la page Aujourd’hui du travailleur',
+  'choices.weatherReturn.question':
+    'Après un jour non travaillé à cause du temps, les travailleurs peuvent-ils lire une fois sur Aujourd’hui qu’ils doivent remplir leur carte de contrôle ?',
+  'choices.weatherReturn.on': 'Oui, une fois après chaque période de ce type',
+  'choices.weatherReturn.what':
+    'Rien. La note utilise les jours non travaillés que l’entreprise enregistre sur la page météo du chantier ; sans ce choix, rien ne s’affiche. Le fait qu’un travailleur l’a lue reste sur son appareil.',
+  'choices.weatherReturn.law':
+    'Les ouvriers de la construction tiennent une carte de contrôle chaque mois, même sans chômage temporaire, et uniquement par voie électronique depuis le 1er janvier 2025 (arrêté royal du 25 novembre 1991, art. 71 et 71ter). L’ONEM dit d’indiquer chaque jour de travail avant le début du travail. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.weatherReturn.link': 'Ouvrir la liste météo',
+  'weatherReturn.title': 'Votre carte de contrôle',
+  'weatherReturn.text':
+    'Votre dernier jour non travaillé à cause du temps était le {date}. Quand vous retravaillez, indiquez « Travail » pour ce jour sur votre carte de contrôle électronique (eC3.2) avant de commencer. Le pointage dans Flie ne le fait pas.',
+  'weatherReturn.link': 'La page de l’ONEM sur la carte de contrôle (en néerlandais)',
+  'weatherReturn.read': 'Compris',
+  'myCatchUp.planned': 'Jour de repos prévu le {date}.',
+  'myCatchUp.hint': 'Calculé à partir de vos heures enregistrées. Une erreur ? Demandez au bureau.',
   'choices.trainingRecords.title': 'Formations',
   'choices.trainingRecords.question':
     'Voulez-vous suivre dans Flie les formations et le remboursement par Constructiv ?',
@@ -9985,4 +11478,1909 @@ export const pagesFr: PageMessages = {
   'choices.apprentices.law':
     'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Flie avertit seulement et ne bloque rien.',
   'choices.apprentices.link': 'Ouvrir les apprentis et jeunes travailleurs',
+  'officeRecords.error.other-employer':
+    'Cette occupation concerne une autre entreprise. Seules celles de votre entreprise conviennent.',
+  'officeRecords.error.unknown':
+    'Ce travailleur ou cette occupation n’existe plus. Choisissez à nouveau.',
+  'officeRecords.error.hours': 'Indiquez des heures entières par trimestre, de 1 à 650.',
+  'officeRecords.error.before-request': 'La réponse est antérieure au jour de la demande.',
+  'officeRecords.error.personal-data-key-missing':
+    'Cette installation n’a pas encore de clé pour chiffrer ces données. Demandez à la personne qui a installé Flie de la configurer. Rien n’a été enregistré.',
+  'officeRecords.error.personal-data-unreadable':
+    'Flie ne peut pas déchiffrer cette liste : la clé de l’installation n’est pas celle utilisée à l’enregistrement. Demandez à la personne qui a installé Flie.',
+  'workerContracts.engagement': 'Travailleur et période',
+  'workerContracts.ownOnly':
+    'Seulement les personnes occupées par votre entreprise. Enregistrez d’abord l’occupation auprès du travailleur.',
+  'workerContracts.choose': 'Choisissez un travailleur et une période',
+  'workerContracts.since': '{name}, à partir du {from}',
+  'workerContracts.period': '{name}, du {from} au {to}',
+  'workerContracts.quarter': 'Trimestre {number} de {year}',
+  'flexiJobs.title': 'Travailleurs en flexi-job',
+  'flexiJobs.intro':
+    'Notez quels documents sont prêts. Le contrôle avant démarrage signale alors ce qui manque et qui n’a pas encore commencé.',
+  'flexiJobs.add': 'Ajouter un flexi-job',
+  'flexiJobs.change': 'Modifier les données',
+  'flexiJobs.signedOn': 'Contrat-cadre signé le',
+  'flexiJobs.quarters': 'Conditions vérifiées avec le secrétariat social pour',
+  'flexiJobs.pensioner': 'Cette personne est-elle pensionnée ?',
+  'flexiJobs.pensioner.yes': 'Oui',
+  'flexiJobs.pensioner.no': 'Non',
+  'flexiJobs.pensioner.unknown': 'Pas connu',
+  'flexiJobs.pensionerIs': 'Pensionné : {answer}',
+  'flexiJobs.list': 'Personnes enregistrées',
+  'flexiJobs.empty': 'Personne n’est encore enregistré.',
+  'flexiJobs.signed': 'Contrat-cadre du {date}',
+  'flexiJobs.notSigned': 'Aucun contrat-cadre indiqué',
+  'flexiJobs.checked': 'Conditions vérifiées : {quarters}',
+  'flexiJobs.note.agreement-missing':
+    'Aucun contrat-cadre indiqué. Il doit exister avant le premier travail.',
+  'flexiJobs.note.agreement-late':
+    'Le contrat-cadre est postérieur au premier service. Demandez à votre secrétariat social ce que cela implique.',
+  'flexiJobs.note.quarter-unchecked':
+    'Les conditions ne sont pas cochées comme vérifiées pour ce trimestre. Demandez à votre secrétariat social.',
+  'flexiJobs.note.sector-site':
+    'Prévu sur un chantier. La convention sectorielle réserve le travail sur chantier aux pensionnés ayant une formation de base à la sécurité. Demandez à votre conseiller.',
+  'flexiJobs.note.sector-ended':
+    'Prévu sur un chantier. La convention sectorielle sur les flexi-jobs que Flie connaît a pris fin le 30 juin 2027. Demandez à votre conseiller ce qui s’applique maintenant.',
+  'flexiJobs.note.no-start': 'Travailleur en flexi-job prévu, aucun début enregistré.',
+  'flexiJobs.dayFailed': 'Les remarques sur les travailleurs en flexi-job n’ont pas pu être lues.',
+  'flexiJobs.open': 'Ouvrir les travailleurs en flexi-job',
+  'flexiJobs.times': 'Heures de début et de fin pour le secrétariat social',
+  'flexiJobs.timesIntro':
+    'Seulement les semaines dont les heures sont approuvées. Imprimez la feuille et transmettez-la vous-même.',
+  'flexiJobs.from': 'Du',
+  'flexiJobs.to': 'Au',
+  'flexiJobs.toHint': 'Au plus 92 jours.',
+  'flexiJobs.tooLong': 'Choisissez une période de 1 à 92 jours.',
+  'flexiJobs.show': 'Afficher les heures',
+  'flexiJobs.notApproved': 'Omis parce que la semaine n’est pas approuvée : {count}.',
+  'flexiJobs.sheet': 'Heures de début et de fin, flexi-job',
+  'flexiJobs.period': 'Du {from} au {to}',
+  'flexiJobs.day': 'Jour',
+  'flexiJobs.start': 'Début',
+  'flexiJobs.stop': 'Fin',
+  'flexiJobs.break': 'Pause',
+  'flexiJobs.minutes': '{count} min',
+  'flexiJobs.noTimes': 'Aucune heure approuvée pendant cette période.',
+  'flexiJobs.corrected': '* Ajouté ou corrigé ensuite par le bureau.',
+  'flexiJobs.sheetNote':
+    'Tiré des heures enregistrées dans Flie. Ceci ne prouve pas que le système de temps répond à la loi sur les flexi-jobs.',
+  'flexiJobs.know': 'Bon à savoir',
+  'flexiJobs.sector':
+    'Le secteur de la construction a convenu que le travail de construction sur chantier ne se fait pas en flexi-job, sauf pour les pensionnés ayant une formation de base à la sécurité. Cela vaut jusqu’au 30 juin 2027. Cet accord lie les membres des organisations qui l’ont signé. Depuis le 1er décembre 2026 environ, il lie aussi, en principe, les autres entreprises de la CP 124, sauf si un contrat individuel écrit s’en écarte. Flie n’a trouvé aucun arrêté qui le rende obligatoire pour toutes les entreprises : demandez à votre conseiller si vous voulez vous en écarter.',
+  'flexiJobs.ended':
+    'La convention sectorielle sur les flexi-jobs que Flie connaît a pris fin le 30 juin 2027. Demandez à votre conseiller ce qui s’applique maintenant.',
+  'flexiJobs.know.record':
+    'La loi demande un système électronique qui enregistre le début et la fin exacts pour chaque travailleur en flexi-job ; une liste sur papier ne suffit pas. Si quelqu’un est trouvé au travail sans ce système, un travail à temps plein est présumé pour ce trimestre, sauf preuve contraire. Demandez à votre secrétariat social si l’enregistrement du temps de Flie suffit.',
+  'flexiJobs.know.sector':
+    'La CCT sectorielle demande aussi d’informer la délégation syndicale s’il y en a une, et ne donne aux travailleurs en flexi-job ni titres-repas ni timbres du secteur (art. 5 à 7).',
+  'flexiJobs.know.person':
+    'Vous établissez vous-même le contrat, la Dimona et le salaire, et vérifiez l’autre emploi.',
+  'flexiJobs.source':
+    'Loi du 16 novembre 2015, art. 6, 12, 24 et 25 ; loi du 28 juin 2026, art. 5 et 9 ; loi du 5 décembre 1968, art. 19 et 26 ; CCT CP 124 du 15 octobre 2026 (202768/CO/124). Non vérifié par un spécialiste.',
+  'studentWork.title': 'Contrats d’étudiant',
+  'studentWork.intro':
+    'Voyez si le contrat était à temps, combien d’heures déclarées sont utilisées et ce que demande un samedi.',
+  'studentWork.year': 'Année',
+  'studentWork.add': 'Ajouter un étudiant',
+  'studentWork.change': 'Modifier les données',
+  'studentWork.signedOn': 'Contrat signé le',
+  'studentWork.declared': 'Heures déclarées en Dimona pour {year}',
+  'studentWork.quarterHours': 'Trimestre {number}',
+  'studentWork.letterOn': 'Lettre envoyée au président de la commission paritaire le',
+  'studentWork.riskOn': 'Analyse des risques signée par l’étudiant le',
+  'studentWork.saturdayOnly': 'Nécessaire seulement si l’étudiant travaille le samedi.',
+  'studentWork.list': 'Étudiants',
+  'studentWork.empty': 'Aucun étudiant n’est encore enregistré.',
+  'studentWork.signed': 'Contrat signé le {date}',
+  'studentWork.notSigned': 'Aucun contrat indiqué',
+  'studentWork.note.contract-missing':
+    'Aucun contrat indiqué. Il doit être signé avant que l’étudiant commence.',
+  'studentWork.note.contract-late':
+    'Le contrat a été signé après le premier jour. Demandez à votre secrétariat social ce que cela implique.',
+  'studentWork.noHours': 'Aucune heure déclarée pour {year}.',
+  'studentWork.lineDeclared': 'Trimestre {number} : déclaré {declared}',
+  'studentWork.line':
+    'Trimestre {number} : déclaré {declared}, approuvé {approved}, prévu {planned}',
+  'studentWork.lineOver':
+    'Trimestre {number} : déclaré {declared}, approuvé {approved}, prévu {planned} : {over} de trop',
+  'studentWork.counted':
+    'En heures. L’approuvé est sans les pauses. Le prévu compte chaque service dont la semaine n’est pas encore approuvée, pauses comprises ; le chiffre réel est donc souvent un peu plus bas.',
+  'studentWork.know': 'Bon à savoir',
+  'studentWork.know.year':
+    'Ceci compte seulement les heures dans votre entreprise. L’attestation de l’étudiant montre combien des 650 heures par an il reste.',
+  'studentWork.know.saturday':
+    'Le samedi, le secteur demande une lettre au président de la commission paritaire, avec une copie à la délégation syndicale s’il y en a une, et une analyse des risques signée avant le tout premier travail de l’étudiant. L’étudiant suit la formation de base à la sécurité dans les 5 jours ouvrables ; l’arrêté royal du 7 avril 2023 sur cette formation s’applique aussi. Pas de travail le samedi en cas de chômage économique cette semaine-là ou la suivante.',
+  'studentWork.know.person':
+    'Vous établissez vous-même le contrat et la Dimona, envoyez la lettre et vérifiez l’attestation. N’indiquez nulle part une date de naissance ou une école.',
+  'studentWork.source':
+    'Loi du 3 juillet 1978, art. 123 ; arrêté royal du 28 novembre 1969, art. 17bis ; CCT CP 124 du 11 septembre 2014, art. 4, 6 et 7, et du 26 juin 2023, art. 6 et 7. Non vérifié par un spécialiste.',
+  'studentWork.planNote': 'Ceci est une aide. Vous pouvez publier le planning quand même.',
+  'studentWork.plan.contract-missing':
+    '{name} : aucun contrat d’étudiant indiqué, planning le {dates}.',
+  'studentWork.plan.contract-late':
+    '{name} : le contrat d’étudiant a été signé après le premier jour ; planning le {dates}.',
+  'studentWork.plan.saturday-letter':
+    '{name}, samedi {dates} : aucune lettre au président de la commission paritaire indiquée.',
+  'studentWork.plan.saturday-risk-talk':
+    '{name}, samedi {dates} : aucune analyse des risques signée avant le premier travail indiquée.',
+  'studentWork.plan.saturday-safety':
+    '{name}, samedi {dates} : aucune formation de base à la sécurité valable vue.',
+  'studentWork.plan.saturday-unemployment':
+    '{name}, samedi {dates} : du chômage économique est enregistré cette semaine-là ou la suivante. Le secteur n’admet alors pas d’étudiant ce samedi.',
+  'workerRequests.title': 'Demandes écrites des travailleurs',
+  'workerRequests.intro':
+    'Une lettre sur le crédit-temps, un travail plus prévisible ou les motifs d’un licenciement demande une réponse avant un certain jour. Cette liste indique lequel.',
+  'workerRequests.add': 'Ajouter une demande',
+  'workerRequests.change': 'Modifier la demande',
+  'workerRequests.kind': 'Objet de la demande',
+  'workerRequests.kind.time-credit': 'Crédit-temps',
+  'workerRequests.kind.predictable-work': 'Travail plus prévisible',
+  'workerRequests.kind.dismissal-reasons': 'Motifs d’un licenciement',
+  'workerRequests.receivedOn': 'Reçue le',
+  'workerRequests.postedOn': 'Lettre recommandée postée le',
+  'workerRequests.size': 'Combien de travailleurs compte votre entreprise ?',
+  'workerRequests.sizeHint':
+    'Le jour en dépend. Pour le crédit-temps, comptez les travailleurs au 30 juin de l’année précédant la lettre. Si vous ne le savez pas, les deux jours s’affichent.',
+  'workerRequests.size.unknown': 'Pas connu',
+  'workerRequests.size.up-to-10': '10 ou moins',
+  'workerRequests.size.11-to-19': '11 à 19',
+  'workerRequests.size.20-plus': '20 ou plus',
+  'workerRequests.adviser':
+    'Notre conseiller a confirmé que cette règle s’applique à ce travailleur',
+  'workerRequests.given': 'Nous avons déjà donné les motifs par écrit',
+  'workerRequests.answeredOn': 'Répondue le',
+  'workerRequests.list': 'Demandes',
+  'workerRequests.empty': 'Aucune demande n’est enregistrée.',
+  'workerRequests.whatReceived': '{kind}, reçue le {date}',
+  'workerRequests.whatPosted': '{kind}, postée le {date}',
+  'workerRequests.answered': 'Répondue le {date}',
+  'workerRequests.givenLine': 'Clôturée : motifs déjà donnés par écrit',
+  'workerRequests.answerBy': 'Répondre au plus tard le {date}.',
+  'workerRequests.postponeBy': 'Reporter par écrit au plus tard le {date}.',
+  'workerRequests.past': 'Ce jour est passé. Demandez à votre conseiller que faire.',
+  'workerRequests.rule.credit-answer':
+    'Avec 10 travailleurs ou moins, vous devez accepter ou refuser : le dernier jour du mois qui suit la demande.',
+  'workerRequests.rule.credit-answer-small':
+    'Si vous avez 10 travailleurs ou moins : le dernier jour du mois qui suit la demande.',
+  'workerRequests.rule.credit-postpone':
+    'Seulement si vous voulez reporter le crédit-temps : dans le mois qui suit la demande.',
+  'workerRequests.rule.predictable':
+    'Avec les motifs, à partir du jour de réception : un mois, ou deux avec moins de 20 travailleurs.',
+  'workerRequests.rule.predictable-large':
+    'Si vous avez 20 travailleurs ou plus : un mois après la réception.',
+  'workerRequests.rule.predictable-small':
+    'Si vous avez moins de 20 travailleurs : deux mois après la réception.',
+  'workerRequests.rule.dismissal':
+    'Par lettre recommandée : deux mois à partir du troisième jour ouvrable après l’envoi. Flie compte du lundi au samedi sans les jours fériés. N’attendez pas le dernier jour : le calcul peut différer d’un jour.',
+  'workerRequests.askAdviser':
+    'Ce jour compte si la CCT n° 109 s’applique à ce travailleur. Demandez-le dès maintenant à votre conseiller et cochez-le ici une fois confirmé.',
+  'workerRequests.know': 'Bon à savoir',
+  'workerRequests.know.motive':
+    'N’indiquez pas pourquoi une personne demande quelque chose ou pourquoi elle a été licenciée. Flie n’a pas de place pour cela, ni pour un scan.',
+  'workerRequests.know.credit':
+    'Flie n’affiche aucun nombre de mois de crédit-temps : la convention sectorielle prend fin le 31 décembre 2026 et aucune plus récente n’a été trouvée.',
+  'workerRequests.know.share':
+    'Plus de 5 % des travailleurs en crédit-temps en même temps, ou une autre limite fixée par le secteur ou l’entreprise ? Un ordre de priorité s’applique alors et, à la fin du mois, vous indiquez aux travailleurs à partir de quel jour ils peuvent commencer (CCT n° 103, art. 16 et 20). Pour certains travailleurs de 55 ans ou plus occupant une fonction clé, le début peut être reporté de 12 mois au maximum, avec des motifs (art. 15).',
+  'workerRequests.know.dismissal':
+    'Ne pas répondre à temps au sujet d’un licenciement peut coûter deux semaines de salaire. La CCT n° 109 ne couvre pas tout le monde : par exemple pas les six premiers mois de travail, ni l’intérim ni les contrats d’étudiant (art. 2).',
+  'workerRequests.know.agency':
+    'Un intérimaire peut aussi demander à votre entreprise un travail plus prévisible : après six mois, et une fois par période de douze mois (loi du 7 octobre 2022, art. 23).',
+  'workerRequests.know.other':
+    'Le congé parental, palliatif et les autres congés pour soins ont leurs propres règles, que Flie ne connaît pas. Demandez à votre secrétariat social.',
+  'workerRequests.source':
+    'CCT n° 103, art. 11, 14 à 16 et 20 (texte coordonné plus ancien) ; loi du 7 octobre 2022, art. 23 ; CCT n° 109, art. 2 et 5 à 7. Non vérifié par un spécialiste.',
+  'workerRequests.reminder':
+    'Demandes écrites de travailleurs encore sans réponse : {count}. Le premier jour est le {date}.',
+  'workerRequests.open': 'Ouvrir les demandes',
+  'choices.flexiJobs.title': 'Travailleurs en flexi-job',
+  'choices.flexiJobs.question':
+    'Voulez-vous suivre les documents des travailleurs en flexi-job dans Flie et voir qui n’a pas encore commencé ?',
+  'choices.flexiJobs.on': 'Oui, par flexi-job',
+  'choices.flexiJobs.what':
+    'Le jour du contrat-cadre, les trimestres vérifiés et si la personne est pensionnée. Conservé chiffré. Seuls les administrateurs le voient.',
+  'choices.flexiJobs.law':
+    'Un contrat-cadre précède le premier travail, et chaque début et fin est enregistré (loi du 16 novembre 2015, art. 6 et 24). Flie avertit seulement et ne bloque rien.',
+  'choices.flexiJobs.link': 'Ouvrir les travailleurs en flexi-job',
+  'choices.studentContracts.title': 'Contrats d’étudiant',
+  'choices.studentContracts.question':
+    'Voulez-vous comparer les heures déclarées des étudiants avec les heures prestées et prévues ?',
+  'choices.studentContracts.on': 'Oui, par étudiant',
+  'choices.studentContracts.what':
+    'Le jour du contrat, les heures déclarées par trimestre et les jours de la lettre et de l’analyse des risques. Conservé chiffré. Ni date de naissance, ni école, ni attestation.',
+  'choices.studentContracts.law':
+    'Le contrat est signé avant que l’étudiant commence (loi du 3 juillet 1978, art. 123). Le secteur a ses propres règles pour les samedis. Flie avertit seulement et ne bloque rien.',
+  'choices.studentContracts.link': 'Ouvrir les contrats d’étudiant',
+  'choices.workerRequests.title': 'Demandes écrites des travailleurs',
+  'choices.workerRequests.question':
+    'Voulez-vous que Flie indique avant quel jour répondre à la lettre d’un travailleur ?',
+  'choices.workerRequests.on': 'Oui, une ligne par lettre',
+  'choices.workerRequests.what':
+    'Qui a demandé, lequel des trois types, le jour et quand vous avez répondu. Conservé chiffré. Ni motif, ni raison, ni scan. Seuls les administrateurs le voient et chaque consultation est notée.',
+  'choices.workerRequests.law':
+    'Le crédit-temps, un travail plus prévisible et les motifs d’un licenciement ont chacun leur propre délai de réponse (CCT n° 103 et 109 ; loi du 7 octobre 2022).',
+  'choices.workerRequests.link': 'Ouvrir les demandes écrites',
+  'contract.fact.urgentRepair':
+    'Réparation ou entretien urgent pour lequel le client vous a appelé',
+  'contract.hint.urgentRepair':
+    'Pour de tels travaux, il n’y a pas de droit de rétractation (Code de droit économique, art. VI.73, 8°). Il subsiste pour les autres travaux de la même visite et pour les biens autres que les pièces nécessaires. Flie ne juge pas ce qui est urgent.',
+  'contract.fact.withdrawalInfoOn': 'Information sur la rétractation remise le',
+  'contract.fact.earlyStartAskedOn': 'Le client a demandé par écrit de commencer plus tôt le',
+  'contract.fact.withdrawnOn': 'Le client vous a communiqué sa rétractation le',
+  'contract.fact.donePercent': 'Part des travaux réalisée ce jour-là (%)',
+  'contract.hint.donePercent':
+    'Votre propre estimation, par rapport à l’ensemble du contrat. Gardez ce qui le montre, comme des photos et des heures. Les travaux ont-ils commencé avant la demande du client ? Demandez à votre conseiller si cette partie compte.',
+  'contract.note.withdrawal-urgent':
+    'Enregistré comme réparation ou entretien urgent demandé par le client : pas de droit de rétractation pour ces travaux. Il subsiste pour les autres travaux de la même visite et pour les biens autres que les pièces nécessaires.',
+  'contract.note.withdrawal-urgent-ask':
+    'Demandez à votre conseiller si c’est une réparation ou un entretien urgent. D’ici là, traitez-le comme des travaux dont le client peut se rétracter.',
+  'contract.note.info-missing':
+    'Aucun jour n’est enregistré pour l’information sur la rétractation. Si le client ne l’a pas reçue, il peut se rétracter jusqu’au {until}, ou 14 jours après que vous la remettez.',
+  'contract.note.early-ask':
+    'Pour commencer avant la fin du {date}, faites d’abord demander cela par écrit au client. Sans cette demande, un client qui se rétracte ne paie rien pour les travaux réalisés.',
+  'contract.note.early-asked':
+    'Le client a demandé le {asked} de commencer avant la fin du délai. Gardez la page signée avec le contrat.',
+  'contract.note.early-asked-uninformed':
+    'Le client a demandé le {asked} de commencer avant la fin du délai, mais aucun jour n’est enregistré pour l’information sur la rétractation. Sans cette information, un client qui se rétracte ne paie rien pour les travaux réalisés pendant le délai.',
+  'contract.note.withdrawn':
+    'Le client s’est rétracté le {date}. Remboursez ce que vous avez reçu pour le {due}. La feuille ci-dessous calcule la part des travaux réalisés.',
+  'contract.note.withdrawn-done':
+    'Le client s’est rétracté le {date}, alors que les travaux étaient entièrement réalisés après sa propre demande de commencer plus tôt. Le droit de rétractation peut alors avoir pris fin (art. VI.73, 1°). Demandez conseil avant de refuser ou de rembourser.',
+  'contract.note.withdrawn-late':
+    'Vous avez appris la rétractation le {date}, après le dernier jour. Un client qui l’a envoyée avant la fin du délai est dans les temps (art. VI.69, § 2). Demandez conseil avant de refuser ou de rembourser.',
+  'early.title': 'Commencer pendant que le client peut se rétracter',
+  'early.hint':
+    'Imprimez cette page et faites-la signer par le client avec le contrat, avant le début des travaux. Notez ensuite le jour dans les contrôles ci-dessus.',
+  'early.request': 'Demande de commencer plus tôt',
+  'early.open': 'Ouvrir le devis',
+  'early.planLine':
+    '{site}, {days} : le client peut se rétracter jusqu’au {until} et aucune demande écrite de commencer n’est enregistrée.',
+  'early.planLine.information':
+    '{site}, {days} : le client peut se rétracter jusqu’au {until} ou plus tard, et aucun jour n’est enregistré pour l’information sur la rétractation. Sans elle, un client qui se rétracte ne paie rien pour ces travaux, même après avoir demandé de commencer plus tôt.',
+  'early.planLine.never-informed':
+    '{site}, {days} : aucun jour n’est enregistré pour l’information sur la rétractation, donc le client peut se rétracter jusqu’au {until}. S’il le fait, il ne paie rien pour ces travaux. Donnez l’information maintenant : il reste alors quatorze jours à partir de ce jour.',
+  'early.planNote':
+    'Vous pouvez planifier et travailler ces jours-là. Si le client se rétracte sans avoir demandé par écrit de commencer plus tôt, il ne paie rien pour ces travaux. La page à signer se trouve dans le devis.',
+  'ready.code.early-start':
+    'Le client peut se rétracter jusqu’au {until} et n’a pas demandé par écrit de commencer. Imprimez la demande (Code de droit économique, art. VI.65, § 2). Non vérifié par un spécialiste.',
+  'ready.code.early-start-uninformed':
+    'Le client peut se rétracter jusqu’au {until} ou plus tard, et aucun jour n’est enregistré pour l’information sur la rétractation. Sans elle, un client qui se rétracte ne paie rien pour ces travaux (Code de droit économique, art. VI.71, § 4). Non vérifié par un spécialiste.',
+  'ready.code.early-start-never-informed':
+    'Aucun jour n’est enregistré pour l’information sur la rétractation, donc le client peut se rétracter jusqu’au {until} et ne paie alors rien pour ces travaux. Donnez l’information maintenant : il reste quatorze jours à partir de ce jour (Code de droit économique, art. VI.68 et VI.71, § 4). Non vérifié par un spécialiste.',
+  'early.source':
+    'Code de droit économique, art. VI.65, § 2, et VI.68 à VI.73. Il n’existe pas de modèle officiel pour cette demande et aucun spécialiste n’a vérifié le texte.',
+  'early.paper.title': 'Demande de commencer pendant le délai de rétractation',
+  'early.paper.contract': 'Contrat : {subject}, signé le {date}.',
+  'early.paper.ask':
+    'Je demande expressément à l’entreprise de commencer les travaux avant la fin de mon délai de rétractation de 14 jours.',
+  'early.paper.done':
+    'Je reconnais que je n’ai plus de droit de rétractation une fois que l’entreprise a pleinement exécuté le contrat.',
+  'early.paper.share':
+    'Si je me rétracte avant, je paie une part du prix total pour les travaux réalisés jusqu’au jour où j’en informe l’entreprise.',
+  'early.paper.right': 'Je peux encore me rétracter jusqu’au {until} inclus, sans donner de motif.',
+  'early.paper.sign': 'Date, nom et signature du client :',
+  'early.sheet.title': 'Après la rétractation',
+  'early.sheet.withdrawn': 'Le client a communiqué sa rétractation à l’entreprise le {date}.',
+  'early.sheet.refund':
+    'Remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
+  'early.sheet.doubt.late':
+    'L’entreprise l’a appris après le dernier jour. Demandez d’abord à votre conseiller si la rétractation est encore valable. Si oui, remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
+  'early.sheet.doubt.done':
+    'Les travaux étaient entièrement réalisés après la demande du client de commencer plus tôt. Demandez d’abord à votre conseiller si le client peut encore se rétracter (art. VI.73, 1°). Si oui, remboursez ce que le client a payé pour le {due} au plus tard, par le même moyen de paiement.',
+  'early.sheet.price': 'Prix total du devis, TVA comprise : {price}.',
+  'early.sheet.amount':
+    'Part des travaux réalisée : {percent} %. Le montant proportionnel est de {amount}.',
+  'early.sheet.without.request':
+    'Aucune demande écrite de commencer plus tôt n’est enregistrée avant la rétractation ; Flie n’affiche donc aucun montant pour les travaux réalisés. Demandez conseil.',
+  'early.sheet.without.information':
+    'Aucun jour n’est enregistré pour l’information sur la rétractation ; Flie n’affiche donc aucun montant pour les travaux réalisés : un client qui ne l’a pas reçue ne supporte aucun coût. Demandez conseil.',
+  'early.sheet.without.share':
+    'Notez la part des travaux réalisée pour voir le montant proportionnel.',
+  'early.sheet.note':
+    'Si le prix total est excessif, la part est calculée sur la valeur du marché. Flie ne rembourse rien et ne juge pas la rétractation.',
+  'shortcoming.title': 'Travaux ou marchandises non livrés',
+  'shortcoming.hint':
+    'Un sous-traitant qui ne vient pas ou laisse des défauts, ou un fournisseur qui ne livre pas : ce qui était convenu, ce qui manque, et la mise en demeure.',
+  'shortcoming.list': 'Dossiers',
+  'shortcoming.none': 'Pas encore de dossier.',
+  'shortcoming.add': 'Ouvrir un dossier',
+  'shortcoming.site': 'Chantier',
+  'shortcoming.choose': 'Choisissez',
+  'shortcoming.party': 'Sous-traitant ou commande',
+  'shortcoming.partyHint': 'Les sous-traitants viennent d’Employeurs, les commandes d’Achats.',
+  'shortcoming.order': 'Commande : {name}',
+  'shortcoming.agreed': 'Ce qui était convenu',
+  'shortcoming.missing': 'Ce qui manque',
+  'shortcoming.missingHint':
+    'Décrivez les travaux ou les marchandises. Ne nommez pas de travailleurs.',
+  'shortcoming.since': 'Manque depuis',
+  'shortcoming.sinceMeta': 'depuis le {date}',
+  'shortcoming.proof': 'Ce que Flie contient et qui le montre',
+  'shortcoming.proofNone':
+    'Rien à choisir : ni jours planifiés, ni remarques ouvertes, ni marchandises non livrées pour cette partie sur ce chantier.',
+  'shortcoming.proofDay': '{date}, personnes prévues : {people}',
+  'shortcoming.proofSnag': '{text} (photos : {photos})',
+  'shortcoming.proofLine': '{item} : {quantity} {unit} non livrés',
+  'shortcoming.termOn': 'Délai : dernier jour pour livrer',
+  'shortcoming.termHint': 'Vous le choisissez. La loi ne donne pas de nombre de jours.',
+  'shortcoming.sentOn': 'Mise en demeure envoyée le',
+  'shortcoming.sentHow': 'Mode d’envoi',
+  'shortcoming.sentHowHint':
+    'Un e-mail non lu ne compte peut-être que si l’autre partie a accepté cette adresse au préalable.',
+  'shortcoming.sent.registered': 'Lettre recommandée',
+  'shortcoming.sent.email': 'E-mail',
+  'shortcoming.sent.hand': 'Remise en main propre',
+  'shortcoming.sent.other': 'Autrement',
+  'shortcoming.answer': 'Leur réponse',
+  'shortcoming.costs': 'Ce que la solution a coûté',
+  'shortcoming.cost': 'Coût {number} : pour quoi',
+  'shortcoming.costAmount': 'Montant en euros',
+  'shortcoming.costHours': 'Heures propres, par exemple 12 ou 7:30',
+  'shortcoming.costAdd': 'Ajouter un coût',
+  'shortcoming.costRemove': 'Supprimer le coût {number}',
+  'shortcoming.owed': 'Encore dû à cette partie, en euros',
+  'shortcoming.owedHint': 'Selon votre calcul d’après le contrat et les factures.',
+  'shortcoming.closedOn': 'Dossier clôturé le',
+  'shortcoming.wrongNumber':
+    'Vérifiez les montants et les heures : chaque coût demande l’un des deux.',
+  'shortcoming.state.draft': 'Mise en demeure non envoyée',
+  'shortcoming.state.sent': 'Envoyée, sans délai indiqué',
+  'shortcoming.state.running': 'Délai jusqu’au {date}',
+  'shortcoming.state.passed': 'Délai écoulé le {date}',
+  'shortcoming.state.closed': 'Clôturé le {date}',
+  'shortcoming.sentLocked':
+    'La mise en demeure a été envoyée. Demandez au bureau de modifier ce dossier.',
+  'shortcoming.confirmRemove': 'Supprimer le dossier sur {name} ?',
+  'shortcoming.facts':
+    'Coûts notés : {amount} et {hours} heures propres. Encore dû à cette partie : {owed}. Flie ne dit pas si vous pouvez compenser l’un par l’autre.',
+  'shortcoming.letters': 'Projets de lettre',
+  'shortcoming.letter.notice': 'Mise en demeure',
+  'shortcoming.letter.suspend': 'Suspendre le paiement',
+  'shortcoming.letter.replace': 'Remplacer cette partie',
+  'shortcoming.condition.notice':
+    'En règle, la loi demande une mise en demeure avant de réclamer des dommages, la résolution ou une réduction du prix (Code civil, art. 5.83). Elle doit dire clairement que vous exigez l’exécution (art. 5.231). Votre contrat peut prévoir autre chose.',
+  'shortcoming.condition.suspend':
+    'Vous ne pouvez suspendre votre propre prestation que de bonne foi, jusqu’à ce que l’autre partie exécute. Lorsqu’une notification est requise, elle est écrite et donne la raison et les circonstances (Code civil, art. 5.239). À vos risques : consultez d’abord votre conseiller.',
+  'shortcoming.condition.replace':
+    'Sans juge ni clause du contrat, le remplacement n’est possible qu’en cas d’urgence ou d’autres circonstances exceptionnelles, après avoir pris des mesures utiles pour constater le manquement, et par une notification écrite qui indique les manquements et ces circonstances (Code civil, art. 5.85). À vos risques : consultez d’abord votre conseiller.',
+  'shortcoming.reason': 'Raison et circonstances pour cette lettre',
+  'shortcoming.reasonHint': 'Sur le papier seulement. Flie ne le conserve pas.',
+  'shortcoming.doc.to': 'À : {name}',
+  'shortcoming.doc.notice': 'MISE EN DEMEURE. Chantier : {site}',
+  'shortcoming.doc.suspend': 'NOTIFICATION DE SUSPENSION DU PAIEMENT. Chantier : {site}',
+  'shortcoming.doc.replace': 'NOTIFICATION DE REMPLACEMENT. Chantier : {site}',
+  'shortcoming.doc.agreed': 'Nous avions convenu : {text}',
+  'shortcoming.doc.missing': 'Manque depuis le {date} : {text}',
+  'shortcoming.doc.days': 'Vous étiez prévu sur le chantier le :',
+  'shortcoming.doc.snags': 'Ces défauts sont ouverts :',
+  'shortcoming.doc.goods': 'Ces marchandises ne sont pas arrivées :',
+  'shortcoming.doc.demand':
+    'Par la présente, nous vous mettons en demeure et exigeons que vous exécutiez ce qui était convenu, au plus tard le {term}.',
+  'shortcoming.doc.rights':
+    'À défaut, nous conservons tous nos droits découlant du contrat et de la loi.',
+  'shortcoming.doc.noticed':
+    'Nous vous avons mis en demeure le {sent}, avec un délai jusqu’au {term}.',
+  'shortcoming.doc.suspendText':
+    'Nous suspendons le paiement de ce que nous vous devons encore jusqu’à ce que vous exécutiez ou offriez d’exécuter. Raison et circonstances : {reason}',
+  'shortcoming.doc.replaceText':
+    'Nous vous remplaçons par une autre partie pour ce qui manque. Circonstances qui le justifient : {reason}',
+  'shortcoming.doc.sign': 'Pour l’entreprise :',
+  'shortcoming.source':
+    'Règles lues dans le Code civil, livre 5 (en vigueur depuis le 1er janvier 2023) ; les contrats plus anciens peuvent suivre l’ancien Code. Non vérifié par un spécialiste. Flie n’envoie rien et ne dit pas qui est en faute.',
+  'stop.title': 'Travaux arrêtés',
+  'costs.title': 'Estimation et coûts',
+  'costs.back': 'Retour aux chantiers',
+  'costs.noEstimate':
+    'Aucun devis de ce projet n’est accepté ; il n’y a donc pas d’estimation à comparer.',
+  'costs.bought': 'Biens et travaux achetés',
+  'costs.planned.material': 'Estimé : matériel',
+  'costs.planned.machine': 'Estimé : machines',
+  'costs.planned.other': 'Estimé : autres',
+  'costs.plannedTotal': 'Estimé hors main-d’œuvre',
+  'costs.invoices': 'Factures de fournisseurs, hors TVA ({count})',
+  'costs.receipts': 'Reçus approuvés, TVA comprise ({count})',
+  'costs.recordedTotal': 'Enregistré jusqu’ici',
+  'costs.over': '{amount} de plus que l’estimation',
+  'costs.left': 'Il reste {amount} de l’estimation',
+  'costs.withoutCost': 'Lignes de devis sans coût, exclues de l’estimation : {count}',
+  'costs.orders':
+    'Commandes sur les chantiers du projet sans facture associée, absentes de ces chiffres : {count}',
+  'costs.boughtHint':
+    'L’estimation est le coût unitaire des devis acceptés. Seules les factures liées à ce projet comptent, y compris celles d’un sous-traitant, même si le devis reprend ce travail comme main-d’œuvre.',
+  'costs.hours': 'Heures',
+  'costs.plannedHours': 'Main-d’œuvre estimée en heures',
+  'costs.approvedHours': 'Heures approuvées sur les chantiers du projet',
+  'costs.hoursPart': 'Le chantier est long : seules les heures à partir du {date} comptent ici.',
+  'costs.hoursHint':
+    'La main-d’œuvre en jours ou au forfait n’est pas dans les heures estimées. Flie ne conserve aucun coût salarial ; les heures ne sont donc pas converties en euros.',
+  'stop.hint':
+    'Quand un client arrête les travaux : ce qui a été fait et acheté, ce qui est encore prévu, et une feuille pour le décompte.',
+  'stop.stopped': 'Les travaux ont été arrêtés le {date}.',
+  'stop.work': 'Ce que Flie contient',
+  'stop.hours': 'Heures approuvées sur les chantiers : {hours}',
+  'stop.hoursPart':
+    'Heures approuvées sur les chantiers depuis le {date} : {hours}. Les heures plus anciennes ne sont pas comptées.',
+  'stop.hoursUnknown': 'Heures approuvées : inconnues',
+  'stop.goods': 'Matériaux et livraisons',
+  'stop.goodsNone': 'Aucun matériau ni livraison enregistré.',
+  'stop.booked': 'Utilisé : {item}, {quantity} {unit}',
+  'stop.delivered': 'Livré : {item}, {quantity} {unit}',
+  'stop.shifts': 'Prestations encore planifiées',
+  'stop.shiftsNone': 'Aucune prestation ultérieure n’est planifiée sur ces chantiers.',
+  'stop.shift': '{date}, {site} : {people} prévus',
+  'stop.toPlan': 'Modifier le planning',
+  'stop.orders': 'Commandes que vous pouvez peut-être encore annuler',
+  'stop.ordersNone': 'Aucune commande ouverte.',
+  'stop.toPurchases': 'Aller aux achats',
+  'stop.facts': 'Comment les travaux se sont arrêtés',
+  'stop.choose': 'Choisissez',
+  'stop.reason': 'Pourquoi les travaux se sont arrêtés',
+  'stop.reasonHint': 'Flie ne prépare une feuille pour le client que pour le premier cas.',
+  'stop.reason.customer': 'Le client ne veut plus les travaux',
+  'stop.reason.withdrawal': 'Le client s’est rétracté dans les 14 jours',
+  'stop.reason.default': 'Un manquement grave, de l’entreprise ou du client',
+  'stop.reason.other': 'Autre chose, ou d’un commun accord',
+  'stop.stoppedOn': 'Arrêtés le',
+  'stop.told': 'Comment le client l’a fait savoir',
+  'stop.told.registered': 'Lettre recommandée',
+  'stop.told.email': 'E-mail',
+  'stop.told.spoken': 'Oralement',
+  'stop.told.other': 'Autrement',
+  'stop.contractOn': 'Date du contrat',
+  'stop.contractHint':
+    'Les contrats à partir du 1er septembre 2027 suivent un nouvel article du Code civil.',
+  'stop.fixedPrice': 'Travaux à prix fixe',
+  'stop.yes': 'Oui',
+  'stop.no': 'Non',
+  'stop.done': 'Part exécutée, en pour cent',
+  'stop.doneHint':
+    'Par ligne du devis accepté, hors TVA. Une ligne vide compte comme rien d’exécuté.',
+  'stop.linesNone':
+    'Ce projet n’a pas de devis accepté dans Flie : il n’y a donc pas de prix à répartir.',
+  'stop.materials': 'Acheté pour les travaux et non utilisé',
+  'stop.materialsHint':
+    'N’indiquez pas ce qui est déjà compris dans les travaux exécutés, pour ne rien compter deux fois. Montants hors TVA.',
+  'stop.material': 'Article {number}',
+  'stop.materialAmount': 'Coût en euros, hors TVA',
+  'stop.returnable': 'Peut-on le retourner ?',
+  'stop.materialRemove': 'Supprimer l’article {number}',
+  'stop.materialAdd': 'Ajouter un article',
+  'stop.takeDeliveries': 'Partir des livraisons',
+  'stop.received': 'Déjà reçu du client, en euros hors TVA',
+  'stop.receivedHint':
+    'Acomptes et factures payées ; ce montant est déduit. Facturé jusqu’ici : {amount}.',
+  'stop.wrongNumber':
+    'Vérifiez les nombres : des pourcentages entiers de 0 à 100, et un montant par article.',
+  'stop.confirmRemove': 'Supprimer ce qui a été noté sur l’arrêt de ces travaux ?',
+  'stop.sheet': 'Feuille pour le décompte',
+  'stop.law.old':
+    'Contrat avant le 1er septembre 2027 : ancien Code civil, art. 1794. Un client peut arrêter des travaux à prix fixe, en indemnisant l’entrepreneur de ses dépenses, de son travail et de ce qu’il aurait pu gagner.',
+  'stop.law.new':
+    'Contrat à partir du 1er septembre 2027 : Code civil, art. 7.4.32. Un client qui résilie le contrat rembourse les dépenses, les pertes, les prestations fournies et, sauf usages contraires, le bénéfice perdu.',
+  'stop.law.unknown': 'Notez la date du contrat : elle détermine l’article applicable.',
+  'stop.noClaim.reason':
+    'Flie ne prépare pas de feuille ici. Après une rétractation, un manquement grave ou un accord, d’autres règles s’appliquent : voyez les vérifications du contrat dans le devis, ou consultez votre conseiller.',
+  'stop.noClaim.public':
+    'Flie ne prépare pas de feuille pour un marché public : d’autres règles s’y appliquent. Si l’autorité retire du travail ou l’arrête un temps, voyez les art. 80, § 5, et 38/12 de l’arrêté royal du 14 janvier 2013 : vous pouvez avoir droit à une indemnité.',
+  'stop.noClaim.contract-day': 'Notez la date du contrat pour voir la feuille.',
+  'stop.noClaim.price':
+    'L’ancien article concerne les travaux à prix fixe. Notez que le prix est fixe pour voir la feuille, ou consultez votre conseiller.',
+  'stop.version.own': 'Pour l’entreprise',
+  'stop.version.customer': 'Pour le client',
+  'stop.doc.title': 'Décompte après l’arrêt des travaux : {project}',
+  'stop.doc.stopped': 'Le client a arrêté les travaux le {date}. Tous les montants sont hors TVA.',
+  'stop.doc.line': 'Travaux',
+  'stop.doc.price': 'Prix convenu',
+  'stop.doc.done': 'Exécuté',
+  'stop.doc.doneAmount': 'Montant exécuté',
+  'stop.doc.margin': 'Marge prévue non réalisée',
+  'stop.doc.marginUnknown': 'marge inconnue',
+  'stop.doc.workDone': 'Travaux exécutés : {amount}',
+  'stop.doc.kept': 'Acheté pour les travaux, ne peut être retourné : {amount}',
+  'stop.doc.keptLine': '{item} : {amount}',
+  'stop.doc.marginTotal': 'Bénéfice perdu sur les travaux non exécutés ({left}) : {amount}',
+  'stop.doc.marginPart': 'Certaines lignes n’ont pas de marge connue et ne sont pas comptées.',
+  'stop.doc.received': 'Déjà reçu, déduit : {amount}',
+  'stop.doc.total': 'Total : {amount}',
+  'stop.doc.invoiced':
+    'Facturé jusqu’ici : {amount}. Ce qui est facturé et non payé n’est pas déduit.',
+  'stop.doc.undecided': 'Articles sans réponse sur le retour, non comptés : {count}',
+  'stop.source':
+    'Non vérifié par un spécialiste. Une clause du contrat peut fixer un autre montant et, pour un consommateur, une telle clause peut être abusive. Ce que l’équipe gagne ailleurs pendant ce temps doit peut-être être déduit. Consultez votre conseiller avant d’envoyer ceci.',
+  'stop.invoice': 'Facture à partir de cette feuille',
+  'stop.invoice.hint':
+    'Flie fait un brouillon avec le travail exécuté, les marchandises que vous gardez et le bénéfice perdu, et déduit ce que vous avez déjà facturé. L’argent reçu sans facture n’est pas déduit. Vérifiez le brouillon avant de l’émettre.',
+  'stop.invoice.prepare': 'Préparer la facture',
+  'stop.invoice.make': 'Faire le brouillon',
+  'stop.invoice.draft': 'Un brouillon a été fait à partir de cette feuille',
+  'stop.invoice.made': 'La facture {number} a été faite à partir de cette feuille',
+  'stop.invoice.tax': 'Taux de TVA pour les marchandises et le bénéfice perdu',
+  'stop.invoice.taxHint': 'Le travail exécuté garde le taux du devis.',
+  'stop.invoice.vat':
+    'La Cour de justice européenne considère ce qu’un client doit après avoir arrêté des travaux commencés, que l’entrepreneur était prêt à terminer, comme le prix d’un service, donc avec TVA (C-622/23, 28 novembre 2024). Flie n’a trouvé aucune page de l’administration fiscale belge à ce sujet. Demandez à votre comptable quel taux s’applique.',
+  'stop.invoice.total': 'Total hors TVA : {amount}',
+  'stop.invoice.nothing':
+    'Il ne reste rien à facturer. Si vous avez trop facturé, faites une note de crédit sur cette facture.',
+  'stop.invoice.tooMany': 'Une facture compte au plus {max} lignes. Faites celle-ci à la main.',
+  'stop.invoice.done': '{line} ({percent} % exécuté)',
+  'stop.invoice.margin': 'Bénéfice perdu sur la partie non exécutée',
+  'stop.invoice.before': 'Déjà facturé',
+  'choices.renovationLoans.title': 'Prêts à la rénovation des clients',
+  'choices.renovationLoans.question':
+    'Le bureau note-t-il sur un devis qu’un client particulier demande un prêt à la rénovation ?',
+  'choices.renovationLoans.off': 'Non : le bureau le suit ailleurs',
+  'choices.renovationLoans.on':
+    'Oui : les administrateurs notent le prêteur et au plus quatre dates',
+  'choices.renovationLoans.what':
+    'Le prêteur, les dates de demande, d’accord et de signature, et le jour d’un acompte reçu sans facture : cela dit quelque chose des finances d’un client. Jamais un revenu ni un montant. C’est conservé chiffré et supprimé après trois années civiles complètes sans modification, quand le client est effacé, ou quand vous le supprimez. Le désactiver masque tout et ne supprime rien.',
+  'choices.renovationLoans.law':
+    'Certains prêteurs refusent des travaux signés, payés, facturés ou commencés trop tôt. Flie montre leur règle et les dates, ne bloque rien et ne dit jamais qu’un prêt est assuré. Aucun spécialiste n’a relu ceci.',
+  'choices.renovationLoans.link': 'Ouvrir les devis',
+  'loan.title': 'Le client demande un prêt à la rénovation',
+  'loan.intro':
+    'Uniquement pour un client particulier qui vous le dit. Ne notez ni revenu ni montant.',
+  'loan.lender': 'Prêteur',
+  'loan.lender.none': 'Aucun prêt à la rénovation noté',
+  'loan.lender.swcs': 'Wallonie : SWCS (Rénopack, Rénoprêt)',
+  'loan.lender.flw': 'Wallonie : Fonds du Logement',
+  'loan.lender.flanders': 'Flandre : Mijn VerbouwLening',
+  'loan.lender.other': 'Un autre prêteur',
+  'loan.appliedOn': 'Prêt demandé le',
+  'loan.approvedOn': 'Projet approuvé par le prêteur le',
+  'loan.signedOn': 'Prêt signé le',
+  'loan.depositOn': 'Acompte reçu sans facture le',
+  'loan.depositHint':
+    'Uniquement le jour, jamais le montant. Un acompte doit être facturé au plus tard le 15 du mois suivant (arrêté royal n° 1, art. 4).',
+  'loan.rule.swcs':
+    'La SWCS l’indique sur son site : avant la signature du prêt, les travaux ne peuvent pas débuter et aucun acompte ne peut être versé (30 septembre 2026 ; consigne du prêteur, pas une loi). Son règlement demande aussi qu’aucun engagement contractuel n’ait été pris, sans dire jusqu’à quel jour : demandez à la SWCS quand le contrat d’entreprise peut être signé. Tous les travaux sont réalisés dans les deux ans de la signature du prêt. Les documents fournis avec la demande datent de moins de six mois. Source : règlements des crédits SWCS, arrêté du 8 octobre 2026 : règlement général, art. III-5, III-9 et IV-5 ; règlement spécifique, art. III-7.',
+  'loan.rule.flw':
+    'Le client introduit sa demande avant le contrat, et les travaux ne commencent pas tant que le Fonds n’a pas validé le projet technique. Tous les travaux sont réalisés dans les deux ans de la signature du prêt ; le Fonds peut ajouter un an. Source : Fonds du Logement de Wallonie, règlement spécifique des crédits du 8 octobre 2026, art. 3 et 22.',
+  'loan.rule.flanders':
+    'Le prêt repose sur des devis de 6 mois au plus à la demande, ou de 12 mois pour une association de copropriétaires. Il est versé sur des factures datées à partir de la demande, et prélevé au plus tard 36 mois après la signature. Source : arrêté flamand relatif à l’énergie du 19 novembre 2010, art. 7.9.2/0/15 et 7.9.2/0/16. Une modification du 12 décembre 2025 n’a pas été lue.',
+  'loan.rule.other':
+    'Flie ne connaît pas les règles de ce prêteur. Demandez-lui ce qui peut être signé, payé ou commencé avant l’octroi du prêt.',
+  'loan.event.accepted': 'devis accepté le {day}',
+  'loan.event.signed': 'contrat signé le {day}',
+  'loan.event.paid': 'acompte reçu sans facture le {day}',
+  'loan.event.invoiced': 'première facture du projet datée du {day}',
+  'loan.event.planned': 'première prestation sur les chantiers du projet le {day}',
+  'loan.note.before-application':
+    'Signé, payé, facturé ou planifié avant la demande de prêt : {events}. Demandez au prêteur ce que cela implique pour le prêt avant de continuer.',
+  'loan.note.before-approval':
+    'Planifié avant l’accord du prêteur sur le projet : {events}. Demandez au prêteur quand les travaux peuvent commencer.',
+  'loan.note.before-signature':
+    'Payé, facturé ou planifié avant la signature du prêt, ou aucune signature n’est notée : {events}. La SWCS ne veut ni acompte ni travaux avant ce jour. Demandez à la SWCS avant de continuer.',
+  'loan.note.apply-first':
+    'Aucune date de demande n’est encore notée. Demandez au client si la demande est introduite avant de faire signer, d’accepter un acompte, de facturer ou de planifier les travaux.',
+  'loan.note.old-6':
+    'Le devis envoyé le {day} avait plus de 6 mois à la demande. Cela n’est admis que pour une association de copropriétaires. Demandez au prêteur s’il faut un nouveau devis.',
+  'loan.note.old-12':
+    'Le devis envoyé le {day} avait plus de 12 mois à la demande. Demandez au prêteur s’il faut un nouveau devis.',
+  'loan.note.done-by':
+    'Tous les travaux sont réalisés pour le {day}, deux ans après la signature du prêt.',
+  'loan.kept':
+    'Conservé chiffré. Supprimé après trois années civiles complètes sans modification, ou quand le client est effacé.',
+  'loan.off':
+    'Un prêt à la rénovation est noté ici. L’entreprise a désactivé cette fonction, il est donc masqué. Vous pouvez le supprimer.',
+  'loan.remove': 'Supprimer le prêt à la rénovation',
+  'loan.confirmRemove': 'Supprimer ce qui est noté sur le prêt à la rénovation de ce client ?',
+  'loan.saved': 'Enregistré.',
+  'loan.removed': 'Supprimé.',
+  'loan.personal-data-key-missing':
+    'Cette installation n’a pas de clé pour chiffrer les données personnelles : rien ne peut être noté ni lu sur un prêt à la rénovation. La personne qui gère l’installation peut configurer la clé.',
+  'loan.personal-data-unreadable':
+    'Ce qui est noté ici ne peut pas être ouvert avec la clé de cette installation. Vous pouvez le supprimer et le noter à nouveau.',
+  'publicAdvance.title': 'Avance',
+  'publicAdvance.open': 'Avance : données, montant et demande',
+  'publicAdvance.hint':
+    'Depuis 2024, beaucoup de pouvoirs publics doivent payer une avance à une petite ou moyenne entreprise. Indiquez ce que disent les documents du marché. Flie montre ce que dit la loi et imprime la demande ; vous vérifiez, envoyez et comptabilisez.',
+  'publicAdvance.answer': 'Une avance est-elle due ?',
+  'publicAdvance.none': 'Rien n’est encore rempli.',
+  'publicAdvance.answer.due': 'La loi impose une avance.',
+  'publicAdvance.answer.documents': 'Seulement si les documents du marché le prévoient.',
+  'publicAdvance.answer.missing': 'Pas encore connu : une donnée manque.',
+  'publicAdvance.answer.higher': 'L’autorité vous a accordé une avance plus élevée.',
+  'publicAdvance.notDue.authority':
+    'L’obligation vaut pour l’État, les régions, les communautés et les autorités locales, et pour les organismes qu’ils financent principalement et contrôlent (art. 12/1).',
+  'publicAdvance.notDue.kind':
+    'L’obligation ne vaut pas pour le financement, le leasing, la location, l’assurance ou les abonnements (art. 12/1).',
+  'publicAdvance.notDue.procedure':
+    'Sans publication préalable, l’obligation n’existe que pour les motifs cités à l’art. 12/1.',
+  'publicAdvance.notDue.short': 'Le marché dure moins de deux mois (art. 12/1).',
+  'publicAdvance.notDue.small-value':
+    'La valeur estimée est inférieure à 30 000 €, ces articles ne s’appliquent donc pas (art. 92).',
+  'publicAdvance.notDue.size':
+    'Votre entreprise est grande ; l’obligation vaut pour les petites et moyennes entreprises (art. 12/1).',
+  'publicAdvance.missing.authority': 'Manque : le type d’autorité.',
+  'publicAdvance.missing.procedure': 'Manque : la procédure de passation.',
+  'publicAdvance.missing.duration': 'Manque : la durée du marché en mois.',
+  'publicAdvance.missing.size': 'Manque : la taille de votre entreprise.',
+  'publicAdvance.missing.estimate':
+    'Manque : la valeur estimée par l’autorité, dans le marché public.',
+  'publicAdvance.missing.value': 'Manque : la valeur du marché, dans l’étendue du projet.',
+  'publicAdvance.amount':
+    '{percentage} de la valeur de référence de {reference} : {amount} (art. 12/2, 12/3 et 12/5).',
+  'publicAdvance.amountWithoutVat': 'Hors TVA : {percentage} de {reference} font {amount}.',
+  'publicAdvance.amountWithVat': 'Avec {rate} de TVA : {percentage} de {reference} font {amount}.',
+  'publicAdvance.reverse':
+    'La loi compte toutes les taxes. On ne sait pas comment cela s’applique quand l’autorité déclare elle-même la TVA ; demandez-le-lui.',
+  'publicAdvance.capped':
+    'Plafonné à 225 000 € (art. 12/1), sauf si l’autorité accorde une avance plus élevée pour de grands investissements.',
+  'publicAdvance.noAmount':
+    '{percentage} s’applique. Remplissez la valeur et la durée pour voir le montant.',
+  'publicAdvance.documentsNone': 'Aucun pourcentage des documents n’est rempli.',
+  'publicAdvance.checkEstimate':
+    'L’estimation de l’autorité n’est pas remplie. Vérifiez qu’elle atteint 30 000 €.',
+  'publicAdvance.chooseSize':
+    'Choisissez la taille de votre entreprise dans les choix de l’entreprise',
+  'publicAdvance.law':
+    'Loi du 17 juin 2016 relative aux marchés publics, art. 12/1 à 12/8. Les tranches conditionnelles et les reconductions ne comptent pas, et les documents peuvent lier l’avance à un permis (art. 12/5 et 12/6). Aucun délai de paiement n’a été trouvé, Flie n’affiche donc pas d’échéance. Simple conseil ; aucun spécialiste ne l’a vérifié.',
+  'publicAdvance.facts': 'D’après les documents du marché',
+  'publicAdvance.value': 'Valeur hors TVA : {amount}. Modifiez-la dans l’étendue du projet.',
+  'publicAdvance.valueNone': 'Pas encore de valeur. Remplissez-la dans l’étendue du projet.',
+  'publicAdvance.authority': 'Type d’autorité',
+  'publicAdvance.authority.public':
+    'État, région, communauté, autorité locale, ou organisme qu’ils financent principalement et contrôlent',
+  'publicAdvance.authority.other': 'Un autre adjudicateur',
+  'publicAdvance.procedure': 'Procédure de passation',
+  'publicAdvance.procedureHint':
+    'Les motifs de l’art. 12/1 : une valeur sous le montant de l’arrêté, ou aucune offre appropriée lors d’une procédure antérieure (art. 42, § 1er, 1°, a) et c)), et des produits pour la recherche (4°, a)). La décision d’attribution cite le motif ; en cas de doute, demandez à l’autorité.',
+  'publicAdvance.procedure.published': 'Avec publication',
+  'publicAdvance.procedure.unpublished':
+    'Négociée sans publication préalable, pour un motif cité à l’art. 12/1',
+  'publicAdvance.procedure.unpublishedOther':
+    'Négociée sans publication préalable, pour un autre motif',
+  'publicAdvance.duration': 'Durée en mois',
+  'publicAdvance.durationHint':
+    'Une décimale est permise, comme 1,5. Sans les tranches conditionnelles ni les reconductions.',
+  'publicAdvance.documents': 'Pourcentage dans les documents (facultatif)',
+  'publicAdvance.documentsHint':
+    'Au maximum 20 %. Laissez vide si les documents n’en citent pas ; une avance plus élevée s’indique plus bas.',
+  'publicAdvance.vat': 'TVA sur le marché',
+  'publicAdvance.vat.21': '21 %',
+  'publicAdvance.vat.12': '12 %',
+  'publicAdvance.vat.6': '6 %',
+  'publicAdvance.vat.0': 'Sans TVA',
+  'publicAdvance.vat.reverse': 'Autoliquidation par l’autorité',
+  'publicAdvance.excluded': 'Financement, leasing, location, assurance ou abonnement ?',
+  'publicAdvance.ownSetOff': 'Les documents fixent-ils eux-mêmes la récupération de l’avance ?',
+  'publicAdvance.higher':
+    'L’autorité a-t-elle accordé une avance plus élevée pour de grands investissements ?',
+  'publicAdvance.higherHint':
+    'Seulement pour des investissements préalables très importants, destinés uniquement à ce marché (art. 12/4, § 2). L’autorité peut l’accorder mais n’y est pas tenue. Consultez les documents du marché, ou demandez-le avant de remettre votre prix.',
+  'publicAdvance.higherRate': 'Pourcentage de l’avance plus élevée (facultatif)',
+  'publicAdvance.higherRateHint': 'Du montant initial du marché, au maximum 50 %.',
+  'publicAdvance.higher.law':
+    'Elle sert à des investissements préalables très importants, uniquement pour ce marché. La taille de votre entreprise et la durée ne jouent aucun rôle (art. 12/4, § 2, 4°).',
+  'publicAdvance.higher.granted': '{percentage} du montant initial du marché, hors TVA : {amount}.',
+  'publicAdvance.higher.limit':
+    'Au maximum la moitié de ce montant : {amount}. Le plafond de 225 000 € ne s’applique pas. Nous lisons la loi comme un montant hors TVA ; demandez à l’autorité de le confirmer.',
+  'publicAdvance.higher.noValue':
+    'Au maximum la moitié du montant initial du marché. Indiquez la valeur du marché pour voir le montant.',
+  'publicAdvance.no': 'Non',
+  'publicAdvance.yes': 'Oui',
+  'publicAdvance.askedOn': 'Demandée le',
+  'publicAdvance.askedHint': 'La date de votre demande écrite.',
+  'publicAdvance.receivedOn': 'Reçue le',
+  'publicAdvance.received': 'Montant reçu (€)',
+  'publicAdvance.badValue':
+    'Vérifiez la durée (une décimale au plus), les pourcentages (20 au plus, ou 50 pour une avance plus élevée) et le montant.',
+  'publicAdvance.confirmRemove': 'Supprimer les données sur cette avance ?',
+  'publicAdvance.setOff': 'Quand elle est récupérée',
+  'publicAdvance.setOff.hint':
+    'Une créance payée moins pour cette raison n’est pas impayée. Flie prend vos créances comme travaux exécutés (art. 12/8).',
+  'publicAdvance.setOff.ahead':
+    'À partir de {at} de travaux exécutés ({percent} du marché), {half} est récupérée.',
+  'publicAdvance.setOff.reached':
+    'Vos créances dépassent {at} ({percent} du marché) : {half} est récupérée, un paiement peut donc être plus bas.',
+  'publicAdvance.setOff.half': 'la moitié de l’avance',
+  'publicAdvance.claimSetOff':
+    'Pour la déclaration de créance {label}, attendez environ {left} au lieu de {amount}, TVA comprise : {taken} de l’avance est récupéré.',
+  'publicAdvance.claimSetOff.noVat':
+    'Pour la déclaration de créance {label}, attendez environ {left} au lieu de {amount}, hors TVA : {taken} de l’avance est récupéré.',
+  'publicAdvance.setOff.own':
+    'Les documents du marché fixent leur propre rythme. Consultez-les avant de réclamer un paiement plus bas.',
+  'publicAdvance.setOff.higher':
+    'Les étapes habituelles à 30 % et 60 % ne sont pas écrites pour une avance plus élevée. Les conditions de l’autorité disent quand elle est récupérée ; si elles se taisent, demandez-le par écrit avant de planifier votre trésorerie.',
+  'publicAdvance.setOff.noValue':
+    'Remplissez la valeur dans l’étendue du projet pour voir les montants.',
+  'publicAdvance.letter': 'La demande',
+  'publicAdvance.letterHint':
+    'L’autorité paie après une demande écrite et datée (AR du 14 janvier 2013, art. 67, § 2). Vérifiez, complétez et envoyez-la vous-même ; rien n’est conservé ici.',
+  'publicAdvance.language': 'Langue de la lettre',
+  'choices.outside.off': 'Non',
+  'choices.outside.years': 'Années de conservation après clôture',
+  'choices.outside.yearsHint':
+    'De 1 à 10 ans après la clôture. Ensuite Flie supprime, même si ceci est désactivé. Chacun a aussi un bouton Supprimer.',
+  'choices.companySize.title': 'Taille de votre entreprise',
+  'choices.companySize.question':
+    'Quelle est la taille de votre entreprise pour les marchés publics ?',
+  'choices.companySize.none': 'Non choisi',
+  'choices.companySize.micro':
+    'Moins de 10 personnes et au plus 2 millions € de chiffre d’affaires ou de bilan',
+  'choices.companySize.small':
+    'Moins de 50 personnes et au plus 10 millions € de chiffre d’affaires ou de bilan',
+  'choices.companySize.medium':
+    'Moins de 250 personnes et au plus 50 millions € de chiffre d’affaires ou 43 millions € de bilan',
+  'choices.companySize.large': 'Plus grande',
+  'choices.companySize.law':
+    'Elle détermine l’avance sur un marché public (loi du 17 juin 2016, art. 12/3). On ne sait pas ici si les entreprises liées comptent ; demandez à votre comptable.',
+  'choices.paymentHolds.title': 'Lettres d’un créancier qui saisit ce que vous devez',
+  'choices.paymentHolds.question': 'Voulez-vous suivre ces lettres et être averti avant de payer ?',
+  'choices.paymentHolds.on': 'Oui, chiffrées',
+  'choices.paymentHolds.what':
+    'L’entreprise visée, qui saisit, la référence, le montant et les jours. Conservé chiffré ; seuls les administrateurs y ont accès et chaque lecture est enregistrée. Pas de saisie sur salaire.',
+  'choices.paymentHolds.law':
+    'Après une telle lettre, vous ne pouvez plus payer ce que vous devez et devez le déclarer dans les quinze jours (Code judiciaire, art. 1451 et 1452). La durée de conservation est votre choix ; demandez à votre conseiller.',
+  'choices.paymentHolds.link': 'Ouvrir les lettres',
+  'choices.inspectionVisits.title': 'Visites d’un inspecteur',
+  'choices.inspectionVisits.question':
+    'Voulez-vous suivre ce qu’un inspecteur a demandé, les lettres et un ordre d’arrêt ?',
+  'choices.inspectionVisits.on': 'Oui, chiffré',
+  'choices.inspectionVisits.what':
+    'La visite, ce qu’il faut envoyer ou réparer, les lettres à l’entreprise et leurs jours, un ordre d’arrêt. Texte et photos sont conservés chiffrés. Ni noms de travailleurs ni infraction en toutes lettres. Un chef de chantier ne voit que ce qui est à réparer sur son chantier.',
+  'choices.inspectionVisits.law':
+    'Les données relatives aux infractions exigent une attention particulière (RGPD, art. 10 ; loi du 30 juillet 2018, art. 10). Fixez d’abord avec votre conseiller la base, l’accès et la durée.',
+  'choices.inspectionVisits.link': 'Ouvrir les visites',
+  'holds.title': 'Saisies sur ce que vous devez',
+  'holds.hint':
+    'Un huissier ou le fisc peut saisir l’argent que vous devez à un fournisseur ou un sous-traitant. Conservez chaque lettre ici.',
+  'holds.never':
+    'Flie ne bloque aucun paiement et n’envoie aucune déclaration. Vérifiez la lettre et demandez à un avocat qui payer, et dans quel ordre.',
+  'holds.off': 'Votre entreprise ne conserve pas ces lettres.',
+  'holds.offLeft': 'Ce qui reste ici peut seulement être lu ou supprimé.',
+  'holds.list': 'Lettres',
+  'holds.none': 'Pas encore de lettres.',
+  'holds.kept': 'Flie supprime une lettre {years} ans après sa clôture. Une lettre ouverte reste.',
+  'holds.add': 'Ajouter une lettre',
+  'holds.change': 'Modifier la lettre',
+  'holds.edit': 'Modifier',
+  'holds.sheet': 'Données pour la déclaration',
+  'holds.partyName': 'Entreprise à qui vous devez de l’argent',
+  'holds.partyHint':
+    'Entreprises seulement. N’inscrivez pas ici une saisie sur le salaire d’un travailleur.',
+  'holds.companyNumber': 'Son numéro d’entreprise',
+  'holds.claimantKind': 'Qui a envoyé la lettre',
+  'holds.claimantKind.bailiff': 'Un huissier de justice',
+  'holds.claimantKind.tax': 'Le fisc',
+  'holds.claimantKind.other': 'Quelqu’un d’autre',
+  'holds.claimant': 'Nom de l’expéditeur',
+  'holds.reference': 'Référence sur la lettre',
+  'holds.receivedOn': 'Jour de réception',
+  'holds.kind': 'Ce que demande la lettre',
+  'holds.kind.hold': 'Retenir l’argent',
+  'holds.kind.pay-over': 'Payer l’argent à l’expéditeur',
+  'holds.kind.other': 'Autre chose, comme un règlement collectif de dettes',
+  'holds.amount': 'Montant réclamé en euros',
+  'holds.declaredOn': 'Déclaration envoyée le',
+  'holds.closedOn': 'Clôturée le',
+  'holds.closedHint':
+    'À remplir quand la saisie est levée ou réglée. L’avertissement avant un paiement s’arrête alors.',
+  'holds.state.open': 'Déclarer au plus tard le {day} (estimation)',
+  'holds.state.passed': 'Déclaration attendue pour le {day} (estimation)',
+  'holds.state.no-day': 'Règles propres : demandez à un avocat',
+  'holds.state.declared': 'Déclaré le {day}',
+  'holds.state.closed': 'Clôturée le {day}',
+  'holds.received': 'reçue le {day}',
+  'holds.counted':
+    'Le dernier jour est compté depuis la réception de la lettre : quinze jours, reportés au jour ouvrable suivant (Code judiciaire, art. 52, 53 et 1452). Pour un recommandé, un autre premier jour peut compter ; déclarez donc tôt.',
+  'holds.law':
+    'Une entreprise qui paie quand même, ou qui déclare tard ou mal, peut être tenue responsable (Code judiciaire, art. 1451, 1456, 1540 et 1542). Après une saisie-arrêt-exécution, vous ne remettez l’argent que si l’expéditeur montre que le débiteur a été averti, au plus tôt deux jours après les quinze jours qui suivent cet avertissement. Si le débiteur s’oppose, attendez et demandez à votre conseiller (art. 1543). Les retenues ONSS, INASTI et fiscales sur travaux restent dues. Non vérifié par un juriste.',
+  'holds.badValue': 'Vérifiez le numéro d’entreprise et le montant.',
+  'holds.confirmRemove': 'Supprimer cette lettre concernant {name} ? C’est irréversible.',
+  'holds.doc.title': 'Données pour la déclaration concernant {name}',
+  'holds.doc.to':
+    'Envoyez la déclaration à l’expéditeur et à {name}, par recommandé ou contre récépissé.',
+  'holds.doc.by': 'Notre entreprise',
+  'holds.doc.asOf': 'Données dans Flie au {day}',
+  'holds.doc.owed': 'Ce que nous devons, selon nos données',
+  'holds.doc.invoice': 'Facture {number} du {issued} : {amount} ouverts, échéance {due}',
+  'holds.doc.credit': 'Note de crédit {number} du {issued} : {amount} en notre faveur',
+  'holds.doc.noDue': 'jour inconnu',
+  'holds.doc.notApproved': 'pas encore approuvée ou contestée',
+  'holds.doc.total': 'Total ouvert : {amount}',
+  'holds.doc.nothing':
+    'Aucune facture ouverte de cette entreprise dans Flie. La déclaration reste obligatoire, même si vous ne devez rien.',
+  'holds.doc.paid': 'Paiements enregistrés depuis la lettre',
+  'holds.doc.paidLine': '{day} : {amount}',
+  'holds.doc.paidNone': 'Aucun.',
+  'holds.doc.earlier': 'Saisies ouvertes antérieures sur cette entreprise',
+  'holds.doc.earlierLine': '{claimant}, reçue le {day}, référence {reference}',
+  'holds.doc.noReference': 'aucune',
+  'holds.doc.check':
+    'Ajoutez ce que Flie ignore : travaux non facturés, montants retenus, conditions et contestations. Indiquez la cause de chaque dette. Joignez pour l’expéditeur des copies des pièces justificatives (Code judiciaire, art. 1453).',
+  'holds.doc.cut':
+    'La liste n’est pas complète : il y a trop de factures ou de paiements à afficher.',
+  'holds.sheetFailed': 'Les factures ou paiements n’ont pas pu être lus. Réessayez.',
+  'holds.warning': 'Une saisie est en cours : ne payez pas avant d’avoir vérifié.',
+  'holds.warningMany': '{count} saisies sont en cours : ne payez pas avant d’avoir vérifié.',
+  'holds.warningFailed': 'Flie n’a pas pu vérifier si un créancier saisit cet argent.',
+  'holds.open': 'Ouvrir les lettres',
+  'records.error.noKey':
+    'Votre administrateur doit d’abord configurer la clé qui chiffre les données personnelles.',
+  'records.error.unreadable': 'Ceci ne peut pas être lu avec la clé de chiffrement actuelle.',
+  'visitsBy.title': 'Inspections et arrêts de travaux',
+  'visitsBy.hint':
+    'Après une visite d’une inspection : ce qui est demandé, pour quand et ce qui est fait.',
+  'visitsBy.never':
+    'Flie n’envoie rien à une inspection et ne dit jamais que le travail peut reprendre. Les jours sont des estimations : vérifiez la lettre et demandez à votre conseiller.',
+  'visitsBy.off': 'Votre entreprise ne conserve pas les inspections.',
+  'visitsBy.offLeft': 'Ce qui reste ici peut seulement être lu ou supprimé.',
+  'visitsBy.list': 'Visites',
+  'visitsBy.none': 'Pas encore de visites.',
+  'visitsBy.kept':
+    'Flie supprime une visite et ses photos {years} ans après sa clôture, ou après l’archivage du chantier.',
+  'visitsBy.add': 'Ajouter une visite',
+  'visitsBy.change': 'Modifier la visite',
+  'visitsBy.edit': 'Modifier',
+  'visitsBy.site': 'Chantier',
+  'visitsBy.chooseSite': 'Choisissez un chantier',
+  'visitsBy.visitedOn': 'Jour de la visite',
+  'visitsBy.authority': 'Qui est venu',
+  'visitsBy.authority.labour': 'Inspection du travail ou sociale (fédérale)',
+  'visitsBy.authority.flanders': 'Inspection flamande',
+  'visitsBy.authority.wallonia': 'Inspection wallonne',
+  'visitsBy.authority.brussels': 'Inspection bruxelloise',
+  'visitsBy.authority.other': 'Quelqu’un d’autre, comme la commune',
+  'visitsBy.authorityName': 'Nom du service',
+  'visitsBy.authorityHint': 'Le service, pas l’inspecteur.',
+  'visitsBy.reference': 'Référence',
+  'visitsBy.lines': 'Ce qui est demandé',
+  'visitsBy.linesHint': 'Ne nommez pas de travailleurs et ne décrivez pas d’infraction.',
+  'visitsBy.line': 'Point {number}',
+  'visitsBy.addLine': 'Ajouter un point',
+  'visitsBy.dropLine': 'Supprimer le point {number}',
+  'visitsBy.lineKind': 'Type',
+  'visitsBy.lineKind.papers': 'Documents à envoyer',
+  'visitsBy.lineKind.repair': 'Quelque chose à réparer ; le chef de chantier le voit',
+  'visitsBy.lineKind.other': 'Autre chose',
+  'visitsBy.text': 'Quoi',
+  'visitsBy.ordered': 'Demandé ou ordonné',
+  'visitsBy.ordered.no': 'Demandé',
+  'visitsBy.ordered.yes': 'Ordonné',
+  'visitsBy.when': 'Pour quand',
+  'visitsBy.when.none': 'Pas de jour donné',
+  'visitsBy.when.once': 'Immédiatement',
+  'visitsBy.when.day': 'Un jour fixé',
+  'visitsBy.dueOn': 'Dernier jour',
+  'visitsBy.doneOn': 'Fait le',
+  'visitsBy.place': 'Où se trouve la preuve dans Flie',
+  'visitsBy.item.snags': 'Quelle réserve',
+  'visitsBy.item.equipment': 'Quel contrôle',
+  'visitsBy.item.none': 'Aucune en particulier',
+  'visitsBy.place.none': 'Nulle part',
+  'visitsBy.place.dossier': 'Le dossier d’inspection du chantier',
+  'visitsBy.place.equipment': 'Contrôles du matériel',
+  'visitsBy.place.snags': 'Les réserves du chantier',
+  'visitsBy.letters': 'Lettres concernant une amende',
+  'visitsBy.letter': 'Lettre {number}',
+  'visitsBy.lettersHint': 'Seulement les lettres à l’entreprise, pas à une personne.',
+  'visitsBy.addLetter': 'Ajouter une lettre',
+  'visitsBy.dropLetter': 'Supprimer la lettre {number}',
+  'visitsBy.letterKind': 'Type de lettre',
+  'visitsBy.letterKind.proposal': 'Une amende est envisagée',
+  'visitsBy.letterKind.decision': 'Une décision avec amende',
+  'visitsBy.letterKind.other': 'Une autre lettre',
+  'visitsBy.presentedOn': 'Jour de présentation',
+  'visitsBy.presentedHint': 'La première fois que le facteur l’a présentée, même en votre absence.',
+  'visitsBy.remindedOn': 'Deuxième lettre le',
+  'visitsBy.letterDueOn': 'Dernier jour selon la lettre',
+  'visitsBy.letterDueHint':
+    'Pour les régions, Flie ne connaît pas de délai : indiquez le jour de la lettre.',
+  'visitsBy.answeredOn': 'Défense ou recours envoyé le',
+  'visitsBy.paidOn': 'Payé le',
+  'visitsBy.stop': 'Ordre d’arrêter le travail',
+  'visitsBy.stop.no': 'Non',
+  'visitsBy.stop.oral': 'Oui, oral',
+  'visitsBy.stop.written': 'Oui, par écrit',
+  'visitsBy.stopOn': 'Jour de l’ordre',
+  'visitsBy.part': 'Quelle partie du chantier',
+  'visitsBy.writtenOn': 'Papier reçu le',
+  'visitsBy.liftedOn': 'Levé le',
+  'visitsBy.liftedHint': 'Seulement ce que l’inspection vous a dit. Flie ne le calcule jamais.',
+  'visitsBy.closedOn': 'Clôturée le',
+  'visitsBy.closedHint': 'Un arrêt des travaux doit d’abord être levé.',
+  'visitsBy.status.closed': 'Clôturée le {day}',
+  'visitsBy.status.stopped': 'Travail arrêté',
+  'visitsBy.status.overdue': 'En retard',
+  'visitsBy.status.open': 'Ouverte',
+  'visitsBy.status.done': 'Tout est fait',
+  'visitsBy.due.done': 'fait le {day}',
+  'visitsBy.due.once': 'immédiatement',
+  'visitsBy.due.day': 'pour le {day}',
+  'visitsBy.due.overdue': 'en retard, attendu pour le {day}',
+  'visitsBy.due.none': 'pas de jour donné',
+  'visitsBy.day.presented': '{kind} : présentée le {day}',
+  'visitsBy.day.defence': 'Défense au plus tard le {day} (estimation)',
+  'visitsBy.day.second': 'Une deuxième lettre n’ouvre pas de nouveau délai.',
+  'visitsBy.day.pay': 'Payer au plus tard le {day} (estimation)',
+  'visitsBy.day.appeal': 'Recours au plus tard le {day} (estimation)',
+  'visitsBy.day.typed': 'Dernier jour selon la lettre : {day}',
+  'visitsBy.day.unknown': 'Flie ne connaît pas de dernier jour pour cette lettre : lisez-la.',
+  'visitsBy.day.suspended':
+    'Si vous avez introduit un recours au tribunal du travail, il suspend le paiement (loi du 2 juin 2010, art. 3). Si c’était une autre réponse, payez dans les trois mois.',
+  'visitsBy.day.answered': 'Défense ou recours envoyé le {day}',
+  'visitsBy.day.paid': 'Payé le {day}',
+  'visitsBy.stopLine.oral': 'Travail arrêté par ordre oral le {day} : {part}',
+  'visitsBy.stopLine.written': 'Travail arrêté par ordre le {day} : {part}',
+  'visitsBy.stopLine.whole': 'partie non précisée',
+  'visitsBy.stopLine.confirm': 'Une confirmation écrite est attendue pour le {day} (estimation).',
+  'visitsBy.stopLine.missing':
+    'Rien d’enregistré au {day} : demandez à votre conseiller. Ne reprenez pas le travail de vous-même.',
+  'visitsBy.stopLine.ratify':
+    'Un ordre d’un contrôleur doit en général aussi être ratifié dans les 14 jours (décret du 14 juillet 2023, art. 67, § 2), et les 45 jours pour un recours peuvent alors courir à partir de la lettre à ce sujet (art. 102/2). Demandez à votre conseiller si elle est arrivée. Ne reprenez pas le travail de vous-même.',
+  'visitsBy.stopLine.noDate':
+    'Flie ne connaît pas ici de jour pour une confirmation : demandez à l’inspection.',
+  'visitsBy.stopLine.paper': 'Papier reçu le {day}.',
+  'visitsBy.stopLine.lifted': 'Levé le {day}, selon votre note.',
+  'visitsBy.shifts': 'Services encore prévus là-bas',
+  'visitsBy.shiftsNone': 'Aucun service n’est prévu sur ce chantier à partir d’aujourd’hui.',
+  'visitsBy.shiftsHint': 'Flie n’en supprime aucun. Adaptez vous-même le planning.',
+  'visitsBy.shiftLine': '{day}, {from} à {to} : {name}',
+  'visitsBy.photo': 'Photo {number}',
+  'visitsBy.addPhoto': 'Ajouter une photo du papier',
+  'visitsBy.photoPrivacy':
+    'Évitez les visages et les noms sur une photo. Les photos sont privées et conservées chiffrées.',
+  'visitsBy.confirmRemove': 'Supprimer la visite de {name} et ses photos ? C’est irréversible.',
+  'visitsBy.confirmPhoto': 'Supprimer cette photo ?',
+  'visitsBy.law':
+    'Amendes des autorités du travail : trente jours pour une défense et trois mois pour payer ou introduire un recours (Code pénal social, art. 77 et 88 ; loi du 2 juin 2010, art. 3), à partir du jour de présentation. Arrêt flamand : confirmation écrite dans les cinq jours ouvrables, recours dans les 45 jours (décret du 14 juillet 2023, art. 67 et 102/2). Non vérifié par un juriste.',
+  'visitsBy.repairs': 'À réparer après une inspection',
+  'visitsBy.repairsHint':
+    'Ajoutez une photo de la réparation, puis indiquez que c’est fait. Le bureau voit les deux.',
+  'visitsBy.finish': 'Fait',
+  'visitsBy.finishNamed': 'Fait : {text}',
+  'visitsBy.addPhotoNamed': 'Ajouter une photo : {text}',
+  'records.error.notLifted': 'Notez d’abord quand l’arrêt des travaux a été levé.',
+  'officeReminder.declaration':
+    'Saisie entre vos mains : le dernier jour pour votre déclaration est le {day}',
+  'officeReminder.declarationPassed':
+    'Saisie entre vos mains : le dernier jour pour votre déclaration était le {day}',
+  'officeReminder.maintenance':
+    'Entretien : {count} tâches à faire, la première au plus tard le {day}',
+  'officeReminder.maintenance.one': 'Entretien : 1 tâche à faire au plus tard le {day}',
+  'officeReminder.inspection': 'Inspection : une échéance le {day}',
+  'officeReminder.inspectionPassed': 'Inspection : une échéance est passée le {day}',
+  'visitsBy.confirmOpen':
+    'Un dernier jour est encore ouvert : {day}. Supprimer quand même la visite de {name} et ses photos ? C’est irréversible.',
+  // On site without a signal (ADR 0175), and the technician's page (ADR 0176).
+  'serviceJob.open': 'Ouvrir l’appareil ou la plainte',
+  'serviceJob.title': 'Intervention sur place',
+  'serviceJob.hint': 'Ce que le bureau sait de cette intervention, et ce que vous avez fait.',
+  'serviceJob.off':
+    'Rien à afficher ici : votre entreprise n’utilise pas cette page, ou le bon de travail est clôturé.',
+  'serviceJob.visit': 'Enregistrer cette visite',
+  'serviceJob.complaint': 'Le problème',
+  'serviceJob.reported': 'Signalé le {date}',
+  'serviceJob.nextStep': 'Étape suivante, selon le bureau : {step}',
+  'serviceJob.repairs': 'Ce que les techniciens ont noté',
+  'serviceJob.noRepairs': 'Rien de noté pour l’instant.',
+  'serviceJob.repair': 'Qu’avez-vous fait ?',
+  'serviceJob.day': 'Jour',
+  'serviceJob.outcome': 'Dans quel état l’avez-vous laissé ?',
+  'serviceJob.outcome.repaired': 'Réparé',
+  'serviceJob.outcome.come-back': 'Quelqu’un doit revenir',
+  'serviceJob.outcome.not-done': 'Pas réparé',
+  'serviceJob.note': 'Ce que vous avez constaté et fait',
+  'serviceJob.noteHint':
+    'Uniquement des faits sur le travail, rien sur les personnes qui y habitent.',
+  'serviceJob.office': 'Une erreur ? Le bureau peut la corriger ou la supprimer.',
+  'diary.offline':
+    'Pas de réseau. Vous pouvez écrire la météo et la note ; ce téléphone les enverra plus tard. Les heures, le travail et les photos reviennent avec le réseau.',
+  'diary.offlineUnknown':
+    'Ce téléphone n’a pas lu ce jour. Si quelqu’un a déjà écrit quelque chose, vous choisirez plus tard quel texte garder.',
+  'diary.waiting': 'Gardé sur ce téléphone. Envoi dès qu’il y a du réseau.',
+  'diary.otherDays': 'Notes d’autres jours pas encore envoyées :',
+  'diary.notSent': 'Votre note n’a pas été enregistrée. {reason} Voici ce que vous avez écrit :',
+  'diary.useMine': 'Mettre mon texte dans le formulaire',
+  'diary.throwAway': 'Jeter mon texte',
+  'mySheets.kept': 'sur ce téléphone',
+  'mySheets.offline':
+    'Pas de réseau. Les fiches « sur ce téléphone » s’ouvrent ; un lien demande du réseau.',
+  'waste.waiting': 'Gardé sur ce téléphone. Envoi dès qu’il y a du réseau.',
+  'waste.notSent': '{name} n’a pas été enregistré : {reason}',
+  'waste.correct': 'Corriger',
+  'sites.offline': 'Pas de réseau. Voici les chantiers que ce téléphone a lus en dernier.',
+  'sites.offlineSite':
+    'Pas de réseau. Voici ce que vous pouvez encore noter ; le reste de cette page demande du réseau.',
+  'siteTools.title': 'Outils sur ce chantier',
+  'siteTools.hint':
+    'Ce que le bureau a noté sur ce chantier. Prévenez le bureau s’il manque quelque chose, ou si quelque chose est ici sans être dans la liste.',
+  'siteTools.none': 'Le bureau n’a noté aucun outil sur ce chantier.',
+  'siteTools.hireEnds': 'Fin de location proche',
+  'siteTools.hireEnded': 'Fin de location dépassée',
+  'siteTools.inspection': 'Contrôle proche',
+  'siteTools.inspections': 'Ce que disent les rapports de contrôle',
+  'siteTools.inspectionsHint':
+    'Le dernier rapport noté par le bureau pour ce qui a été contrôlé sur ce chantier. N’utilisez pas ce qui est marqué comme à ne pas utiliser. Un équipement sans rapport ici peut quand même devoir être contrôlé.',
+  'siteTools.inspectionPast': 'Jour du contrôle dépassé',
+  'siteLog.onSite': 'Ce qui est noté sur ce chantier',
+  'siteLog.offline':
+    'Pas de réseau. Vous voyez ce que ce téléphone a gardé ; vos ajouts seront envoyés une seule fois plus tard.',
+  'siteLog.refused': 'Non enregistré : {reason}',
+  'siteLog.confirmRemove': 'Supprimer ceci ? C’est irréversible.',
+  'siteLog.time': 'Heure, si connue',
+  'siteLog.error.photos': 'Il n’y a plus de place pour une photo ici.',
+  'pollution.title': 'Pollution sur le chantier',
+  'pollution.hint':
+    'Une fuite de carburant ou d’huile, ou un sol suspect en creusant : ce qui s’est passé et qui est prévenu. Arrêtez d’abord la fuite. Flie ne prévient personne à votre place.',
+  'pollution.add': 'Noter une pollution',
+  'pollution.change': 'Modifier ce qui est noté',
+  'pollution.cause': 'Ce qui s’est passé',
+  'pollution.cause.caused': 'Causée par notre travail',
+  'pollution.cause.found': 'Trouvée dans le sol',
+  'pollution.day': 'Jour',
+  'pollution.place': 'Endroit sur le chantier',
+  'pollution.placeHint': 'Par exemple : derrière le hangar, à côté de la pelleteuse.',
+  'pollution.product': 'Produit, si connu',
+  'pollution.litres': 'Environ combien de litres',
+  'pollution.about': 'environ {litres} litres',
+  'pollution.measures': 'Premières mesures',
+  'pollution.decision': 'Décision de l’autorité reçue le',
+  'pollution.decisionHint': 'En Flandre, l’assainissement dure alors 180 jours au maximum.',
+  'pollution.told': 'Qui a été prévenu',
+  'pollution.toldNobody': 'Personne n’est encore noté.',
+  'pollution.tellAdd': 'Noter qui a été prévenu',
+  'pollution.party': 'Qui',
+  'pollution.party.authority': 'Autorité',
+  'pollution.party.client': 'Client',
+  'pollution.party.operator': 'Exploitant ou propriétaire du terrain',
+  'pollution.party.insurer': 'Assureur',
+  'pollution.party.soil-expert': 'Expert en sols',
+  'pollution.party.other': 'Quelqu’un d’autre',
+  'pollution.whom': 'Organisation',
+  'pollution.whomHint': 'Par exemple la commune. Le nom d’une personne n’est pas nécessaire.',
+  'pollution.toldOn': 'Prévenu le',
+  'pollution.how': 'Comment',
+  'pollution.how.phone': 'Par téléphone',
+  'pollution.how.email': 'Par e-mail',
+  'pollution.how.in-person': 'En personne',
+  'pollution.how.form': 'Avec un formulaire officiel',
+  'pollution.how.other': 'Autrement',
+  'pollution.tell.flanders.caused':
+    'Flandre : l’exploitant, l’utilisateur ou le propriétaire du terrain prévient tout de suite l’autorité. C’est le bourgmestre, ou l’OVAM pour un terrain communal, un établissement de classe 1 ou une étude de sol en cours. Convenez avec le client de qui fait la déclaration.',
+  'pollution.tell.flanders.found':
+    'Flandre : prévenez le client et convenez de qui demande à la commune ou à l’OVAM ce qu’il faut faire.',
+  'pollution.tell.brussels.caused':
+    'Bruxelles : la personne qui l’a causée prévient au plus vite trois parties : Bruxelles Environnement, l’exploitant, et le propriétaire ou autre titulaire d’un droit réel sur le terrain, s’il est connu.',
+  'pollution.tell.brussels.found':
+    'Bruxelles : prévenez au plus vite à la fois le propriétaire (ou autre titulaire d’un droit réel) et l’exploitant du terrain. Si vous ne pouvez pas les identifier, prévenez Bruxelles Environnement. Dès qu’ils le savent, ils doivent eux-mêmes le déclarer à Bruxelles Environnement.',
+  'pollution.tell.wallonia.caused':
+    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain. Demandez qui appelle l’autorité. Si la pollution dépasse les valeurs légales, l’exploitant ou le gardien du terrain prévient aussitôt le fonctionnaire chargé de la surveillance et le collège communal (décret du 1er mars 2018, art. 6). Demandez à votre conseiller si vous êtes le gardien pendant les travaux.',
+  'pollution.tell.wallonia.found':
+    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain. Si la pollution dépasse les valeurs légales, l’exploitant ou le gardien du terrain prévient aussitôt le fonctionnaire chargé de la surveillance et le collège communal (décret du 1er mars 2018, art. 6). Demandez à votre conseiller si vous êtes le gardien pendant les travaux.',
+  'pollution.reportBy':
+    'Flandre : déclarez tout de suite, n’attendez pas ce jour. Le {date} est le 30e jour, le dernier pour la procédure courte.',
+  'pollution.askAuthority':
+    'Flandre : le 30e jour était le {date} et aucune autorité n’est notée comme prévenue. Déclarez maintenant et demandez à l’autorité quelle procédure s’applique.',
+  'pollution.cleanBy':
+    'Flandre : le 180e jour après la décision, pour l’assainissement en procédure courte, est le {date}.',
+  'pollution.paper': 'Faits sur une page',
+  'pollution.paperTitle': 'Pollution sur le chantier : les faits',
+  'pollution.none': 'Aucune pollution notée sur ce chantier.',
+  'pollution.law':
+    'Sources : décret flamand sur le sol du 27 octobre 2006 (cas de dommages), ordonnance bruxelloise du 5 mars 2009, art. 4, décret wallon sur les sols du 1er mars 2018, art. 6, et arrêté du 5 juillet 2018, art. 28. Flie ne décide pas s’il faut déclarer. Aucun spécialiste n’a vérifié cette lecture.',
+  'signs.title': 'Signalisation autour de notre travail',
+  'signs.hint':
+    'Qui répond de la signalisation, les tournées de contrôle et les appels. Flie ne demande aucune localisation et ne dit jamais que la signalisation est conforme.',
+  'signs.error.noPermit':
+    'Ceci vaut pour un chantier avec une autorisation sur la voie publique. Notez-la d’abord sur la page du chantier.',
+  'signs.round': 'Tournée',
+  'signs.madeToday': 'Une tournée est notée aujourd’hui.',
+  'signs.noneToday': 'Aucune tournée notée aujourd’hui.',
+  'signs.missing':
+    'Signalisation sur {site} : aucune tournée notée aujourd’hui. Dernière tournée : {day}.',
+  'signs.missingFirst':
+    'Signalisation sur {site} : aucune tournée notée jusqu’ici, ni aujourd’hui.',
+  'signs.missingMore': 'Et encore {count} chantiers sans tournée aujourd’hui.',
+  'signs.noPermitToday': 'Aucune autorisation ne couvre ce jour : aucune tournée n’est demandée.',
+  'signs.reason': 'Pourquoi',
+  'signs.reason.daily': 'Tournée quotidienne',
+  'signs.reason.weather': 'Après des intempéries',
+  'signs.reason.weekend': 'Avant le week-end',
+  'signs.remark': 'Remarque',
+  'signs.remarkHint':
+    'Dites ce qui n’était pas en ordre et ce que vous avez fait. Pas de noms de personnes.',
+  'signs.inOrder': 'En ordre',
+  'signs.notInOrder': 'Pas en ordre',
+  'signs.law.daily':
+    'Wallonie : la loi demande un contrôle quotidien de la signalisation, et après des intempéries (arrêté du 16 décembre 2020, art. 4). Elle ne demande pas de trace écrite.',
+  'signs.law.decree':
+    'Hors de la Wallonie : la signalisation reste propre et en place pendant toute la durée des travaux, et celle qui est inutile hors des heures est couverte ou enlevée (arrêté ministériel du 7 mai 1999). Flie n’a pas trouvé de règle sur un contrôle quotidien.',
+  'signs.law.after-code':
+    'Hors de la Wallonie : le code de la route derrière l’arrêté du 7 mai 1999 a pris fin le 1er juin 2027. Demandez au gestionnaire de la voirie quelles règles s’appliquent.',
+  'signs.law.ghent':
+    'À Gand, pour les travaux d’infrastructure : un nom et un numéro joignables jour et nuit, et une réparation dans l’heure si la sécurité est en jeu, sinon dans les 24 heures (règlement de 2021, art. 21). Lisez votre autorisation pour les autres communes.',
+  'signs.contacts': 'Qui répond de la signalisation',
+  'signs.noContact': 'Personne n’est encore noté.',
+  'signs.worker': 'Un de nos travailleurs',
+  'signs.outside': 'Une personne extérieure à l’entreprise',
+  'signs.name': 'Nom',
+  'signs.phone': 'Numéro de téléphone',
+  'signs.phoneHint': 'Un numéro professionnel, joignable tant que la signalisation est en place.',
+  'signs.firm': 'Entreprise de signalisation',
+  'signs.addContact': 'Ajouter cette personne',
+  'signs.rounds': 'Tournées',
+  'signs.noRounds': 'Aucune tournée notée.',
+  'signs.calls': 'Appels au sujet de la signalisation',
+  'signs.noCalls': 'Aucun appel noté.',
+  'signs.addCall': 'Noter cet appel',
+  'signs.call.received': 'Appel reçu',
+  'signs.call.onSite': 'Quelqu’un sur place',
+  'signs.call.repaired': 'Réparé',
+  'signs.caller': 'Qui a appelé',
+  'signs.caller.police': 'Police',
+  'signs.caller.city': 'Commune ou gestionnaire de voirie',
+  'signs.caller.client': 'Client',
+  'signs.caller.other': 'Quelqu’un d’autre',
+  'signs.callRemark': 'De quoi il s’agissait',
+  'signs.callRemarkHint': 'Pas de noms de personnes.',
+  'signs.sheet': 'Feuille à imprimer',
+  'signs.sheetHint':
+    'Uniquement les jours couverts par une autorisation. Un jour sans tournée reste vide.',
+  'signs.sheetTitle': 'Signalisation autour des travaux : tournées',
+  'signs.day': 'Jour',
+  'signs.keep': 'Durée de conservation',
+  'signs.keepText':
+    'Les noms, numéros, tournées et appels sont conservés chiffrés et effacés après {years} ans, ou plus tôt si quelqu’un les supprime. Les photos aussi ; n’y montrez pourtant personne.',
+  'signs.removeAll': 'Supprimer tout ce qui concerne la signalisation de ce chantier',
+  'pumping.title': 'Rabattement de nappe',
+  'pumping.hint':
+    'La notification, les pompes, la destination de l’eau et les relevés du compteur. Flie ne calcule aucune taxe et n’introduit rien.',
+  'pumping.otherRegion':
+    'Ce sont les règles flamandes. Flie n’a pas lu les règles bruxelloises et wallonnes : demandez à la Région.',
+  'pumping.regionUnknown':
+    'La région de ce chantier n’est pas notée. Les conseils ci-dessous concernent la Flandre.',
+  'pumping.yearLink': 'Volumes par année sur tous les chantiers',
+  'pumping.readings': 'Relevés du compteur',
+  'pumping.noReadings': 'Aucun relevé.',
+  'pumping.lower':
+    'Ce relevé est plus bas que le précédent. Est-il correct, ou le compteur a-t-il été remplacé ? Donnez alors son propre numéro au nouveau compteur.',
+  'pumping.meter': 'Numéro du compteur',
+  'pumping.meterHint': 'Un nouveau compteur reçoit son propre numéro.',
+  'pumping.readOn': 'Relevé le',
+  'pumping.volume': 'Relevé en m³',
+  'pumping.addReading': 'Ajouter un relevé',
+  'pumping.none': 'Aucun pompage noté sur ce chantier.',
+  'pumping.add': 'Noter un pompage',
+  'pumping.change': 'Modifier le pompage',
+  'pumping.formHint': 'Laissez vide ce que vous ne savez pas encore.',
+  'pumping.label': 'Nom, comme la cave',
+  'pumping.reference': 'Référence de la notification ou du permis',
+  'pumping.holder': 'Titulaire',
+  'pumping.driller': 'Entreprise de forage',
+  'pumping.capacity': 'Capacité de toutes les pompes ensemble, m³ par heure',
+  'pumping.capacityHint': 'La capacité maximale indiquée sur les plaques des pompes.',
+  'pumping.perHour': '{volume} m³ par heure',
+  'pumping.route': 'Destination de l’eau',
+  'pumping.route.sewer-plant': 'Égout public vers une station d’épuration',
+  'pumping.route.sewer': 'Égout public, autre ou inconnu',
+  'pumping.route.surface': 'Fossé ou cours d’eau',
+  'pumping.route.soil': 'Retour dans le sol',
+  'pumping.route.reuse': 'Réutilisée',
+  'pumping.route.other': 'Ailleurs',
+  'pumping.consentReference': 'Référence de l’accord de déversement',
+  'pumping.acknowledgedOn': 'Acte ou permis du',
+  'pumping.startedOn': 'Pompage commencé le',
+  'pumping.stoppedOn': 'Pompage arrêté le',
+  'pumping.consentOn': 'Accord de déversement donné le',
+  'pumping.asked.today':
+    'Pas de relevé aujourd’hui. Il en faut un à chacun des cinq premiers jours ouvrables après le début.',
+  'pumping.asked.week':
+    'Pas de relevé cette semaine. Après les cinq premiers jours ouvrables, il en faut un chaque semaine.',
+  'pumping.firstDays': 'Relevez le compteur les {days}, puis chaque semaine.',
+  'pumping.outsideRhythm':
+    'Acte d’avant le 1er juillet 2025 et début au plus tard le 31 décembre 2026 : ce rythme de relevés ne s’applique pas. Lisez les conditions de votre permis.',
+  'pumping.consentMissing':
+    'Plus de 10 m³ par heure dans un égout avec station d’épuration : uniquement avec l’accord exprès de l’exploitant de la station. Aucun n’est noté.',
+  'pumping.consentOf': 'Accord de déversement du {date}, référence {reference}.',
+  'pumping.return':
+    'Plus de 10 m³ par heure dans l’égout public : une déclaration à la Vlaamse Milieumaatschappij peut être due avant le 15 mars de l’année suivante. Vérifiez qui l’introduit.',
+  'pumping.capacityUnknown':
+    'Le débit de la pompe n’est pas noté. Au-delà de 10 m³ par heure à l’égout public, l’exploitant de la station d’épuration doit donner son accord et une déclaration peut être due avant le 15 mars de l’année suivante. Notez le débit.',
+  'pumping.law':
+    'Sources : VLAREM II, art. 5.53.6.1.2 et 5.53.6.1.3, et le décret flamand sur la politique intégrée de l’eau, art. 4.2.1.1.6 et 4.2.4.1. Aucun spécialiste n’a vérifié cette lecture.',
+  'pumping.error.number': 'Tapez un nombre en m³, comme 12,5.',
+  'pumping.yearTitle': 'Eau pompée par année',
+  'pumping.yearHint': 'Volume par pompage et destination de l’eau, calculés à partir des relevés.',
+  'pumping.year': 'Année civile',
+  'pumping.yearNone': 'Aucun pompage noté cette année.',
+  'pumping.yearEndMissing':
+    'Le relevé de fin d’année manque : le volume autour du Nouvel An ne peut être réparti et n’est pas compté.',
+  'pumping.single':
+    'Un compteur avec un seul relevé ne mesure encore rien. Ajoutez le relevé du début et de la fin.',
+  'pumping.returnBefore':
+    'Une déclaration peut être due avant le {date}. Vérifiez qui l’introduit.',
+  'pumping.returnChecked': 'Quelqu’un a vérifié la déclaration pour cette année.',
+  'pumping.markChecked': 'Déclaration vérifiée : {site}, {job}',
+  'facilities.title': 'Toilettes, lavabos, réfectoire et premiers secours',
+  'facilities.hint':
+    'Ce que la convention du secteur demande pour les personnes planifiées ensemble, et qui le fournit. Planifier reste possible, quoi qu’il manque.',
+  'facilities.supervisorHint':
+    'Qui fournit quoi sur ce chantier, comme le bureau l’a noté. Si quelque chose est faux ou manque, demandez au bureau.',
+  'facilities.numbers': 'Les nombres',
+  'facilities.otherCommittee':
+    'Vos ouvriers ne relèvent pas de la commission paritaire 124. L’arrêté royal du 25 janvier 2001 demande des toilettes, des lavabos et un endroit pour manger, sans nombres. Consultez la convention de votre secteur.',
+  'facilities.committeeUnknown':
+    'Ces nombres valent pour la commission paritaire 124. Votre commission n’est pas encore notée.',
+  'facilities.notCounted':
+    'Non compté : personne n’est planifié sur ce chantier à partir d’aujourd’hui.',
+  'facilities.from': 'À partir du',
+  'facilities.people': 'Personnes ensemble',
+  'facilities.canteenArea': 'Surface du réfectoire',
+  'facilities.othersMissing':
+    'Les personnes d’autres entreprises ne sont pas encore comptées. Indiquez leur nombre ci-dessous.',
+  'facilities.small':
+    'Très exceptionnellement, un autre arrangement est possible pour des travaux très courts et de petits chantiers (5 ouvriers), si l’activité est brève et l’arrangement normal matériellement impossible. Demandez d’abord au médecin du travail (art. 30). D’ici là, les nombres restent.',
+  'facilities.urinals': 'Des toilettes peuvent remplacer les urinoirs.',
+  'facilities.washbasins': 'Un lavabo par 4 toilettes ou urinoirs (art. 27).',
+  'facilities.chemical':
+    'Toilettes chimiques : seulement en complément, pour des travaux routiers et de grands chantiers où des toilettes normales sont impossibles près du travail, une pour 10 personnes (art. 31).',
+  'facilities.showersFor':
+    'Les douches sont comptées parce que vous avez répondu que le travail les exige.',
+  'facilities.showersUnknown':
+    'Les douches ne sont exigées que pour les travaux cités à l’art. 24. Répondez ci-dessous.',
+  'facilities.moving':
+    'Exceptionnellement, sur des chantiers mobiles ou très étendus, une petite unité combinée avec vestiaire et réfectoire peut suffire, après avis du médecin du travail. Toilettes et douches restent obligatoires, à proximité ou à un endroit central (art. 30bis).',
+  'facilities.changing':
+    'Les vestiaires doivent être séparés pour hommes et femmes, avec des armoires (art. 2, 14 et 15).',
+  'facilities.law':
+    'Sources : CCT du 10 mars 2016 de la commission paritaire 124 (art. 2, 3, 14, 15, 17, 23, 24, 27, 30 et 31), modifiée le 9 novembre 2017, et arrêté royal du 25 janvier 2001. Aucun spécialiste n’a vérifié cette lecture.',
+  'facilities.who': 'Qui fournit quoi',
+  'facilities.copy': 'Reprendre de {site}',
+  'facilities.others': 'Personnes d’autres entreprises présentes en même temps',
+  'facilities.othersHint': 'Laissez vide tant que personne ne les a comptées.',
+  'facilities.showerWork': 'Ce travail exige-t-il des douches ?',
+  'facilities.showerWorkHint': 'L’art. 24 de la convention cite les types de travaux.',
+  'facilities.item.toilets': 'Toilettes',
+  'facilities.item.urinals': 'Urinoirs',
+  'facilities.item.taps': 'Robinets',
+  'facilities.item.showers': 'Douches',
+  'facilities.item.canteen': 'Réfectoire',
+  'facilities.item.changing': 'Vestiaires',
+  'facilities.item.firstAid': 'Premiers secours',
+  'facilities.by': 'Fourni par',
+  'facilities.by.nobody': 'Pas encore convenu',
+  'facilities.by.own': 'Notre entreprise',
+  'facilities.by.main-contractor': 'Entrepreneur principal',
+  'facilities.by.subcontractor': 'Sous-traitant',
+  'facilities.by.client': 'Client',
+  'facilities.by.other': 'Quelqu’un d’autre',
+  'facilities.kept': 'Où l’accord écrit est conservé',
+  'facilities.firstAidNote':
+    'Si aucune personne planifiée n’a d’attestation de premiers secours valable, le contrôle avant démarrage demande qui les donne. Indiquer ici une autre entreprise y répond.',
+  'facilities.paper': 'Accord avec un sous-traitant',
+  'facilities.paperHint':
+    'Imprimez-le et faites signer les deux parties. Flie ne garde pas le nom tapé ici.',
+  'facilities.subcontractor': 'Nom du sous-traitant',
+  'facilities.doc.title': 'Accord sur les installations du chantier',
+  'facilities.doc.site': 'Chantier : {site}',
+  'facilities.doc.main': 'Entrepreneur : {name}',
+  'facilities.doc.sub': 'Sous-traitant : {name}',
+  'facilities.doc.cleaning': '(nettoyé par : {name})',
+  'facilities.doc.terms':
+    'Les deux parties peuvent utiliser les installations, les gardent propres et en bon état, et se préviennent si quelque chose manque ou est cassé. Si le sous-traitant ne fournit pas ce qui est convenu, l’entrepreneur le fait aux frais du sous-traitant.',
+  'facilities.doc.signMain': 'Date, nom et signature pour l’entrepreneur :',
+  'facilities.doc.signSub': 'Date, nom et signature pour le sous-traitant :',
+  'ready.code.first-aid-open':
+    '{site} : qui donne les premiers secours ici ? Aucune personne planifiée n’a d’attestation encore valable ou, sans date de fin, datant de l’année écoulée (un recyclage est en principe demandé chaque année : Code du bien-être au travail, art. I.5-9). Si une autre entreprise s’en charge, notez-le sur la page des toilettes, du réfectoire et des premiers secours.',
+  'ready.code.operator-before-placing':
+    '{devices} à {site} : vous et le client devez informer ensemble le gestionnaire de réseau avant le placement (règlement technique électricité de Bruxelles, art. 3.25, § 7, et art. 3.71, § 3). Aucun jour n’est noté. Remplissez « Envoyé le » auprès des appareils placés dès que c’est fait.',
+  'ready.code.operator-before-service':
+    '{devices} à {site} : informez le gestionnaire de réseau, avec le client, avant la mise en service. Le règlement bruxellois cite aussi trente jours après (art. 2.5) ; le gestionnaire de réseau peut dire ce qui s’applique. Aucun jour n’est noté. Remplissez « Envoyé le » auprès des appareils placés dès que c’est fait.',
+  'ready.code.operator-region-unknown':
+    '{devices} à {site} : la région du chantier n’est pas notée, donc Flie ne sait pas s’il faut d’abord informer le gestionnaire de réseau.',
+  'ready.openDevices': 'Ouvrir les appareils placés',
+  'officeReminder.incident':
+    'Incident de données : décidez avant le {at} si vous informez l’autorité',
+  'officeReminder.incidentPassed':
+    'Incident de données : le moment d’informer l’autorité était le {at}, et aucune décision n’est notée',
+  'officeReminder.request': 'Demande sur les données : répondez au plus tard le {day}',
+  'officeReminder.requestPassed':
+    'Demande sur les données : le dernier jour pour répondre était le {day}',
+  'officeReminder.privacyPapers':
+    'Des paramètres ont changé depuis votre projet de documents de confidentialité',
+  'officeReminder.term': '{count} délais donnés à un sous-traitant ou fournisseur sont dépassés',
+  'officeReminder.term.one': '1 délai donné à un sous-traitant ou fournisseur est dépassé',
+  'officeReminder.contract':
+    '{count} contrats avec des clients particuliers ont un dernier jour à respecter',
+  'officeReminder.contract.one':
+    '1 contrat avec un client particulier a un dernier jour à respecter',
+  'officeReminder.toilets':
+    '{site} : {people} personnes prévues ensemble le {day}. La CCT sectorielle en demande alors plus : toilettes {toilets}, urinoirs {urinals}',
+  'officeReminder.review': '{site} : {count} analyses des risques à revoir',
+  'officeReminder.review.one': '{site} : 1 analyse des risques à revoir',
+  'officeReminder.reviewMore': '{count} autres chantiers avec une analyse des risques à revoir',
+  'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
+  'officeReminder.pollution':
+    '{site} : pollution causée par nous le {day}, sans signalement noté à l’autorité ou au client. Signalez-la tout de suite ; cette page dit à qui.',
+  'officeReminder.notSent':
+    '{count} factures ont été refusées par le prestataire Peppol ou ne sont pas encore confirmées',
+  'officeReminder.notSent.one':
+    '1 facture a été refusée par le prestataire Peppol ou n’est pas encore confirmée',
+  'officeReminder.certificate':
+    '{count} autres attestations de sécurité de travailleurs se terminent bientôt ou viennent d’expirer',
+  'officeReminder.certificate.one':
+    '1 autre attestation de sécurité d’un travailleur se termine bientôt ou vient d’expirer',
+  'officeReminder.training':
+    '{count} travailleurs dont la formation aux diisocyanates se termine bientôt ou est expirée',
+  'officeReminder.training.one':
+    '1 travailleur dont la formation aux diisocyanates se termine bientôt ou est expirée',
+  'officeReminder.products':
+    '{count} produits dangereux utilisés sans fiche de données de sécurité, ou sans réponse sur les diisocyanates',
+  'officeReminder.products.one':
+    '1 produit dangereux utilisé sans fiche de données de sécurité, ou sans réponse sur les diisocyanates',
+  'officeReminder.register':
+    '{site} : {count} évacuations de déchets d’un mois précédent avec des colonnes vides dans le registre flamand',
+  'officeReminder.register.one':
+    '{site} : 1 évacuation de déchets d’un mois précédent avec des colonnes vides dans le registre flamand',
+  'officeReminder.registerMore':
+    'Évacuations de déchets avec des colonnes vides dans le registre, sur d’autres chantiers : {count}',
+  'officeReminder.receipts.one': '{site} : 1 évacuation de déchets sans reçu enregistré',
+  'officeReminder.receiptsMore':
+    'Évacuations de déchets sans reçu enregistré sur d’autres chantiers : {count}',
+  'officeReminder.repay': '{count} tickets approuvés sans remboursement enregistré',
+  'officeReminder.repay.one': '1 ticket approuvé sans remboursement enregistré',
+  'officeReminder.starter':
+    '{count} dates sur la catégorie salariale d’un travailleur, s’il débute dans le métier. La première : {day}.',
+  'officeReminder.starter.one':
+    '1 date sur la catégorie salariale d’un travailleur, s’il débute dans le métier : {day}.',
+  'officeReminder.pumping':
+    '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
+  'officeReminder.pumping.one':
+    '1 pompage de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
+  'officeReminder.publicAdvances':
+    '{count} avances sur des marchés publics ont été demandées il y a 30 jours ou plus et ne sont pas reçues',
+  'officeReminder.publicAdvances.one':
+    '1 avance sur un marché public a été demandée il y a 30 jours ou plus et n’est pas reçue',
+  'officeReminder.publicLetters':
+    '{count} lettres pour des marchés publics doivent partir bientôt, ou sont en retard',
+  'officeReminder.publicLetters.one':
+    '1 lettre pour un marché public doit partir bientôt, ou est en retard',
+  'safety.kind.road-signs': 'Pose de signalisation',
+  'choices.pollutionLog.title': 'Pollution sur le chantier',
+  'choices.pollutionLog.question': 'Notez-vous une fuite ou un sol pollué dans Flie ?',
+  'choices.pollutionLog.on': 'Oui, le bureau et les chefs de chantier le notent par chantier.',
+  'choices.pollutionLog.what':
+    'Ce qui s’est passé, des photos, et qui a été prévenu et quand. Aucun nom de personne n’est nécessaire.',
+  'choices.pollutionLog.law':
+    'Chaque Région dit qui prévenir et dans quel délai. Aucune règle lue n’exige cette liste.',
+  'choices.signRounds.title': 'Tournées de la signalisation',
+  'choices.signRounds.question':
+    'Notez-vous les tournées et appels sur la signalisation dans Flie ?',
+  'choices.signRounds.on': 'Oui, sur les chantiers avec une autorisation sur la voie publique.',
+  'choices.signRounds.years': 'Années de conservation',
+  'choices.signRounds.yearsHint':
+    'De 1 à 10. Flie efface les plus anciens la nuit, même si ceci est désactivé. Aucune loi lue ne donne de délai : demandez à votre assureur.',
+  'choices.signRounds.what':
+    'Le nom et le numéro de la personne responsable, qui a fait une tournée, et les appels. Conservés chiffrés. Aucune localisation.',
+  'choices.signRounds.law':
+    'Seules les règles wallonnes exigent un contrôle quotidien, sans demander de trace écrite.',
+  'choices.pumpingLog.title': 'Rabattement de nappe',
+  'choices.pumpingLog.question': 'Gardez-vous les relevés de pompage dans Flie ?',
+  'choices.pumpingLog.on': 'Oui, par chantier, avec une liste par année.',
+  'choices.pumpingLog.what':
+    'La notification, les pompes, la destination de l’eau et les relevés. Aucune taxe n’est calculée.',
+  'choices.pumpingLog.law':
+    'VLAREM II demande en Flandre des relevés les cinq premiers jours ouvrables, puis chaque semaine. Les autres Régions n’ont pas été lues.',
+  'extras.title': 'Travaux supplémentaires à approuver par le client',
+  'extras.intro':
+    'Marquez ce devis comme travaux supplémentaires pour demander au client d’approuver le prix et garder cette approbation avec son jour et sa version.',
+  'extras.mark': 'Ce sont des travaux supplémentaires',
+  'extras.unmark': 'Ce ne sont pas des travaux supplémentaires',
+  'extras.customer': 'Client qui voit le prix et peut approuver',
+  'extras.customerHint':
+    'Uniquement les clients qui ont accès à ce projet. Une version envoyée apparaît dans leur espace, sans vos coûts. Choisissez la personne qui a signé le contrat.',
+  'extras.nobody': 'Personne : approbation sur papier',
+  'extras.noAccess': 'Un client sans accès à ce projet aujourd’hui',
+  'extras.saved': 'Enregistré.',
+  'extras.notShown':
+    'Envoyé, mais aucun client ne le voit dans Flie. Notez l’approbation sur papier ci-dessous.',
+  'extras.waiting': 'En attente de la réponse de {name}.',
+  'extras.missing':
+    'La version {version} est acceptée, mais aucune approbation du client n’est notée.',
+  'extras.approved':
+    '{name} a approuvé la version {version} pour {amount} taxes comprises, dans l’espace client le {day}.',
+  'extras.refused': '{name} a refusé la version {version} dans l’espace client le {day}.',
+  'extras.approvedOnPaper':
+    'La version {version} a été approuvée sur papier le {day}, pour {amount} taxes comprises. Papier : {reference}.',
+  'extras.noReference': 'emplacement non noté',
+  'extras.formerCustomer': 'Un ancien client',
+  'extras.paper': 'Approbation de la version {version} sur papier',
+  'extras.day': 'Jour où le client a signé',
+  'extras.reference': 'Où le papier signé est conservé',
+  'extras.record': 'Noter l’approbation',
+  'extras.correct': 'Corriger l’approbation',
+  'extras.recorded': 'L’approbation est notée et la version est acceptée.',
+  'extras.law':
+    'Pour un bâtiment à prix fixe selon un plan convenu, la loi demande l’approbation écrite du propriétaire pour les travaux supplémentaires et leur prix (ancien Code civil, art. 1793, pour les contrats d’avant le 1er septembre 2027). Flie ne dit pas si une approbation dans l’espace client vaut écrit : demandez un papier signé si c’est important.',
+  'extras.error.changed': 'Ceci a changé depuis l’affichage. Relisez ci-dessous.',
+  'extras.error.answered': 'Le client a déjà répondu à cette version.',
+  'customerExtras.title': 'Travaux supplémentaires',
+  'customerExtras.name': '{title}, version {version}',
+  'customerExtras.hint':
+    '{company} demande votre approbation avant de faire ces travaux. Des questions ? Contactez d’abord le bureau.',
+  'customerExtras.approve': 'Approuver…',
+  'customerExtras.refuse': 'Refuser…',
+  'customerExtras.askApprove':
+    'Vous approuvez ces travaux supplémentaires, version {version}, pour {amount} taxes comprises. Vous ne pourrez plus modifier votre réponse ici.',
+  'customerExtras.askRefuse':
+    'Vous refusez ces travaux supplémentaires, version {version}. Vous ne pourrez plus modifier votre réponse ici.',
+  'customerExtras.confirmApprove': 'Oui, j’approuve',
+  'customerExtras.confirmRefuse': 'Oui, je refuse',
+  'customerExtras.sent': 'Votre réponse est enregistrée.',
+  'customerExtras.approved': 'Vous avez approuvé ceci le {day}.',
+  'customerExtras.refused': 'Vous avez refusé ceci le {day}.',
+  'handoverShare.title': 'Partager avec le client',
+  'handoverShare.intro':
+    'Chaque client ayant accès à ce projet lit les parties cochées, telles qu’elles figurent maintenant sur cette page. Une modification ultérieure ne lui parvient que si vous partagez une nouvelle version.',
+  'handoverShare.parts': 'Parties à partager',
+  'handoverShare.names':
+    'Vérifiez d’abord les titres et les textes : quelqu’un peut y avoir tapé le nom d’une personne.',
+  'handoverShare.share': 'Partager cette version',
+  'handoverShare.shared':
+    'Partagé. Prévenez le client que c’est prêt : Flie n’envoie pas de message.',
+  'handoverShare.versions': 'Versions partagées',
+  'handoverShare.version': 'Version {version}, partagée le {day}. Lignes: {count}',
+  'handoverShare.notReceived': 'Aucun client n’a encore confirmé la réception.',
+  'handoverShare.received': '{name} l’a reçu le {day}',
+  'handoverShare.withdrawn': 'Retirée le {day}. Ses lignes sont supprimées.',
+  'handoverShare.withdraw': 'Retirer et supprimer',
+  'handoverShare.withdrawOne': 'Retirer et supprimer : version {version}',
+  'handoverShare.error.size': 'C’est trop pour un seul fichier. Décochez une partie et réessayez.',
+  'customerHandover.title': 'Dossier de réception, version {version} du {day}',
+  'customerHandover.intro':
+    'Ce que {company} a noté pour la réception de ce projet. Une partie marquée « Non enregistré » est encore ouverte ou conservée ailleurs.',
+  'customerHandover.changes': 'Modifié depuis la version {version} : {count}',
+  'customerHandover.receive': 'J’ai reçu ce dossier',
+  'customerHandover.received': 'Vous avez confirmé le {day} avoir reçu cette version.',
+  'customerHandover.receiveHint':
+    'Cela dit seulement que vous avez reçu le dossier. Vous n’acceptez pas les travaux par là.',
+  'invoices.extra': 'travaux supplémentaires',
+  'invoices.extraApproved':
+    'Travaux supplémentaires : le client a approuvé la version {version} le {day}.',
+  'invoices.extraMissing':
+    'Travaux supplémentaires : aucune approbation du client n’est notée pour la version {version}. Vous pouvez quand même facturer.',
+  'invoices.addWhole': 'Ajouter les {count} lignes non facturées de « {title} »',
+  'sitePermits.file.add': 'Ajouter l’autorisation en PDF (5 Mo maximum)',
+  'sitePermits.file.replace': 'Remplacer le PDF',
+  'sitePermits.file.of': 'PDF de « {name} »',
+  'sitePermits.file.open': 'Télécharger l’autorisation (PDF)',
+  'sitePermits.file.openOne': 'Télécharger « {name} » (PDF)',
+  'sitePermits.file.saved': 'PDF enregistré et chiffré.',
+  'sitePermits.file.remove': 'Supprimer le PDF',
+  'sitePermits.file.removeOne': 'Supprimer le PDF de « {name} »',
+  'sitePermits.file.confirmRemove':
+    'Supprimer le PDF de « {name} » ? Les dates et les conditions de l’autorisation restent.',
+  'sitePermits.file.removed': 'PDF supprimé.',
+  'sitePermits.file.noStorage':
+    'Cette installation n’a pas de stockage de fichiers : l’autorisation ne peut pas être conservée ici.',
+  'sitePermits.file.stale':
+    'Quelqu’un a modifié cette autorisation entre-temps. Rechargez la page et réessayez.',
+  'sitePermits.file.copy':
+    'Le PDF est une copie à lire. Pour une autorisation d’exécution bruxelloise de chantier en voirie, une version numérique ou une copie papier suffit sur demande, avec ses modifications, ses conditions particulières et l’avis de démarrage. Pour les autres autorisations, nous n’avons trouvé aucune règle disant qu’une version numérique suffit : gardez l’autorisation elle-même sur le lieu des travaux. Pour un permis d’urbanisme à Bruxelles ou en Wallonie, le permis avec son dossier, ou une copie certifiée conforme, doit s’y trouver. Flie ne vérifie pas si ce fichier est complet. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'guiding.open': 'Liste de contrôle pour la personne qui règle la circulation',
+  'guiding.title.until': 'Régler la circulation près de notre chantier (surveillant de chantier)',
+  'guiding.title.from': 'Régler la circulation près de notre chantier (signaleur)',
+  'guiding.law': 'règle',
+  'guiding.advice': 'conseil',
+  'guiding.named':
+    'Seule la personne désignée par l’entreprise pour cette tâche règle la circulation. Un doute ? Demandez d’abord au bureau.',
+  'guiding.task':
+    'Vous réglez la circulation uniquement ici, pour la sécurité des personnes qui travaillent sur ce chantier. Vous n’êtes ni la police ni un surveillant habilité près d’une école.',
+  'guiding.instructed': 'Commencez seulement quand quelqu’un vous a expliqué cette tâche.',
+  'guiding.age18': 'Vous devez avoir au moins 18 ans.',
+  'guiding.young': 'Moins de 18 ans ? Demandez d’abord au bureau.',
+  'guiding.disc.until':
+    'Arrêtez la circulation avec le disque portant le signal C3 sur les deux faces : au moins 15 cm de diamètre, réfléchissant ou éclairé.',
+  'guiding.disc.from':
+    'Utilisez le disque portant le signal C3, ou un feu rouge que vous balancez de gauche à droite. Demandez au bureau quel disque les nouvelles règles demandent.',
+  'guiding.vest.until':
+    'Portez votre veste de sécurité rétroréfléchissante. Toute personne qui travaille sur la route ou à côté en porte une aussi.',
+  'guiding.vest.flanders':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaalgever » à l’avant et au dos.',
+  'guiding.vest.brussels':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaalgever » ou « signaleur » à l’avant et au dos.',
+  'guiding.vest.wallonia':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaleur » à l’avant et au dos.',
+  'guiding.vest.unknown':
+    'Portez une veste de sécurité rétroréfléchissante avec « signaalgever » (Flandre, Bruxelles) ou « signaleur » (Wallonie, Bruxelles) à l’avant et au dos.',
+  'guiding.powers.until':
+    'Vous pouvez arrêter la circulation avec le disque et donner des indications pour la sécurité des personnes qui travaillent sur le chantier. Vous ne contrôlez pas de papiers et ne faites pas déplacer de voitures garées : appelez la police pour cela.',
+  'guiding.powers.from':
+    'Vous pouvez arrêter ou dévier la circulation. Vous ne contrôlez pas de papiers et ne faites pas déplacer de voitures garées : appelez la police pour cela.',
+  'guiding.police': 'Les ordres de la police passent toujours en premier.',
+  'guiding.lights':
+    'Ne réglez pas la circulation là où des feux fonctionnent, ni sur une autoroute, une route pour automobiles ou leurs accès et sorties.',
+  'guiding.stand':
+    'Ne vous tenez pas sur une bande ouverte à la circulation. Placez-vous là où les conducteurs vous voient à temps et où vous pouvez vous écarter.',
+  'guiding.bothSides':
+    'Des engins ou des charges gênent les usagers ? Alors des signaleurs se tiennent de part et d’autre de chaque endroit dangereux, sauf si l’autorisation prévoit autre chose.',
+  'guiding.signsFirst': 'Le travail commence seulement quand la signalisation est en place.',
+  'guiding.permitKept':
+    'Si la signalisation demande une autorisation, celle-ci se trouve sur le lieu des travaux.',
+  'guiding.permitShown':
+    'Montrez cette autorisation quand la police ou le gestionnaire de la voirie la demande.',
+  'guiding.check':
+    'Vérifiez la signalisation chaque jour, et après une tempête ou de la neige. Réparez ce qui est tombé, sale ou manquant, ou appelez le bureau.',
+  'guiding.endOfDay':
+    'Quand vous partez : couvrez ou enlevez les panneaux inutiles. S’il y a des lampes, allumez-les pour la nuit. S’il y a un panneau avec un nom et un numéro de téléphone, laissez-le lisible.',
+  'guiding.footer':
+    'Une lecture des règles par IA, pas un avis juridique ; aucun juriste ne l’a vérifiée. Votre autorisation peut demander davantage. Flie ne garde aucune réponse.',
+  'choices.signalChecklist.title': 'Liste de contrôle pour régler la circulation',
+  'choices.signalChecklist.question':
+    'Montrez-vous aux équipes une liste de contrôle pour la personne qui règle la circulation ?',
+  'choices.signalChecklist.on':
+    'Oui, à côté d’une autorisation pour la rue, et à imprimer sur la page du chantier.',
+  'choices.signalChecklist.what': 'Rien. La liste est un texte à lire ; il n’y a rien à cocher.',
+  'choices.signalChecklist.law':
+    'Le code de la route permet au surveillant de chantier d’arrêter la circulation avec un disque. De nouvelles règles régionales commencent le 1er juin 2027 ; la liste suit la Région du chantier et la date. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'attached.noKey':
+    'Votre administrateur doit d’abord configurer la clé qui chiffre les fichiers. D’ici là, rien ne peut être ajouté ici.',
+  'documents.none': 'Pas encore de documents.',
+  'documents.hint':
+    'Fiches techniques des produits, plans as-built, notices d’entretien et dossier d’intervention ultérieure du coordinateur de sécurité. Seuls les administrateurs les voient, et un client seulement ceux que vous partagez.',
+  'documents.kind': 'De quoi il s’agit',
+  'documents.kind.product': 'Document de produit',
+  'documents.kind.as-built': 'Document as-built',
+  'documents.kind.manual': 'Document d’entretien',
+  'documents.kind.other': 'Autre document',
+  'documents.part': 'Pour quelle partie',
+  'documents.noPart': 'Aucune partie précise',
+  'documents.name': 'Nom du document',
+  'documents.nameHint': 'Par exemple le produit, ou ce que montre le plan.',
+  'documents.file': 'Fichier',
+  'documents.fileHint':
+    'Un PDF ou une photo, 5 Mo au plus. Il est conservé chiffré. Ajoutez un fichier plus lourd en plusieurs parties.',
+  'documents.photo': 'Photo',
+  'documents.add': 'Ajouter un document',
+  'documents.added': 'Document ajouté.',
+  'documents.wrongType': 'Choisissez un PDF ou une photo.',
+  'documents.confirmRemove':
+    'Retirer « {name} » ? Le fichier est supprimé pour de bon, aussi pour un client avec qui vous l’avez partagé.',
+  'documents.choose': 'Documents à partager',
+  'documents.shareHint':
+    'Le client peut ouvrir ces fichiers. Vérifiez d’abord s’ils contiennent des prix ou des noms de personnes.',
+  'documents.gone': 'N’est plus disponible. Demandez-le à l’entreprise.',
+  'energy.documents': 'Fiches techniques des produits',
+  'energy.documentsHint':
+    'Gardez la fiche technique de ce qui a été utilisé. Elles figurent aussi dans le dossier de réception.',
+  'energy.dataSheet': 'Fiche technique : {name}',
+  'fire.copy.title': 'Photo du document signé',
+  'fire.copy.hint':
+    'Pour le bureau et le responsable du chantier. Elle est conservée chiffrée et supprimée plus tard avec les anciennes données de l’entreprise, ou après cinq ans.',
+  'fire.copy.saveFirst':
+    'Enregistrez d’abord le permis de feu. Vous pourrez ensuite ajouter une photo.',
+  'choices.signedPaperPhotos.title': 'Photos d’un permis de feu signé',
+  'choices.signedPaperPhotos.question': 'Gardez-vous une photo du document signé dans Flie ?',
+  'choices.signedPaperPhotos.on':
+    'Oui, quatre au plus par bon de travail, pour le bureau et le responsable du chantier.',
+  'choices.signedPaperPhotos.what':
+    'Les photos, avec le nom et la signature du document. Elles sont conservées chiffrées, et supprimées avec vos anciennes données ou après cinq ans. Si vous désactivez ceci, personne ne peut plus les ouvrir et elles ne disparaissent qu’après ce délai. Retirez-les d’abord si elles doivent partir plus tôt.',
+  'choices.signedPaperPhotos.law':
+    'Le Code du bien-être au travail demande un permis de feu écrit, pas une photo de celui-ci. Gardez aussi le document. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'handover.state.not-received': 'Non reçu',
+  'documents.kind.post-intervention':
+    'Dossier d’intervention ultérieure du coordinateur de sécurité',
+  'safety.kind.asbestos-training': 'Retrait d’amiante, formation de base (32 heures)',
+  'safety.kind.asbestos-simple-training': 'Amiante, traitements simples uniquement (8 heures)',
+  'safety.kind.asbestos-refresher': 'Amiante, recyclage annuel (8 heures)',
+  'safety.asbestosYear':
+    'Le recyclage est annuel : Flie indique donc un an ; modifiez-le si l’attestation dit autre chose. La personne qui manque un recyclage suit à nouveau la formation de base (code du bien-être au travail, art. VI.3-67 et VI.3-68). L’organisateur doit figurer sur la liste du SPF Emploi. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-notice':
+    'Aucune notification à l’inspection du travail n’est enregistrée pour votre propre retrait d’amiante sur {site}. Elle se fait au plus tard 15 jours calendrier avant le début (code du bien-être au travail, art. VI.3-27, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-notice-short':
+    'La notification de votre propre retrait d’amiante sur {site} est partie moins de 15 jours calendrier avant le début qu’elle indique, et aucun accord écrit de l’inspection n’est enregistré (code du bien-être au travail, art. VI.3-27, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-notice-moved':
+    'La notification de votre propre retrait d’amiante sur {site} indique un autre début que le jour prévu. L’inspection doit être informée d’un changement, avec la raison, dès que possible (code du bien-être au travail, art. VI.3-27, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-training':
+    'Votre entreprise retire de l’amiante sur {site} et aucune formation pour ce travail n’est enregistrée. La personne qui le fait a d’abord besoin de la formation : vérifiez ou confiez la tâche à une personne formée (code du bien-être au travail, art. VI.3-67). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-refresher':
+    'Votre entreprise retire de l’amiante sur {site} et la formation enregistrée a expiré. La personne qui manque le recyclage annuel suit à nouveau la formation de base avant ce travail (code du bien-être au travail, art. VI.3-68). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'officeReminder.asbestosNotice':
+    'Retrait d’amiante « {title} » le {start} : prévenez l’inspection du travail au plus tard le {last}',
+  'officeReminder.asbestosNoticeLate':
+    'Retrait d’amiante « {title} » le {start} : aucune notification enregistrée, le dernier jour était le {last}',
+  'officeReminder.asbestosNoticeMoved':
+    'Retrait d’amiante « {title} » désormais le {start} : signalez le changement à l’inspection du travail',
+  'officeReminder.asbestosNoticesMore':
+    'Encore {count} retraits d’amiante avec une notification en attente',
+  'officeReminder.asbestosTraining':
+    '{count} travailleurs dont la formation à l’amiante se termine bientôt ou est expirée',
+  'officeReminder.asbestosTraining.one':
+    '1 travailleur dont la formation à l’amiante se termine bientôt ou est expirée',
+  'choices.asbestosRemoval.title': 'L’amiante que vous retirez vous-même',
+  'choices.asbestosRemoval.question': 'Votre entreprise retire-t-elle elle-même de l’amiante ?',
+  'choices.asbestosRemoval.on':
+    'Oui : suivre la notification et les formations. Il faut aussi « Amiante : demander avant chaque travail ».',
+  'choices.asbestosRemoval.what':
+    'Sur la page amiante d’un bon de travail : s’il s’agit de votre propre retrait, le dernier jour pour la notification à l’inspection du travail et la notification envoyée. La vérification « Prêt à commencer » et l’Aperçu montrent une notification en attente et les personnes sans formation valable. Désactiver ne supprime rien.',
+  'choices.asbestosRemoval.law':
+    'Code du bien-être au travail, art. VI.3-27, VI.3-28, VI.3-67 et VI.3-68. Flie n’envoie aucune notification, ne vérifie aucun agrément et n’arrête aucun travail. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'asbestosRemoval.title': 'Votre propre retrait d’amiante',
+  'asbestosRemoval.off':
+    'Votre entreprise n’enregistre pas ses propres retraits d’amiante. Un administrateur peut l’activer dans les choix de l’entreprise.',
+  'asbestosRemoval.method': 'Retirez-vous vous-même de l’amiante pour ce travail ?',
+  'asbestosRemoval.methodHint':
+    'Les traitements simples sont ceux du code du bien-être au travail, annexe VI.3-2, A.',
+  'asbestosRemoval.method.none': 'Non, ou pas connu',
+  'asbestosRemoval.method.simple': 'Oui, traitements simples uniquement',
+  'asbestosRemoval.method.other': 'Oui, avec une autre technique',
+  'asbestosRemoval.lastDay':
+    'Prévu le {start} : la notification à l’inspection du travail se fait au plus tard le {last}.',
+  'asbestosRemoval.sentOn': 'Notification envoyée le',
+  'asbestosRemoval.startOn': 'Début indiqué dans la notification',
+  'asbestosRemoval.startHint':
+    'Si le travail change de jour, prévenez l’inspection, puis modifiez ce jour.',
+  'asbestosRemoval.reference': 'Référence de la notification (facultatif)',
+  'asbestosRemoval.agreedOn': 'Accord écrit pour travaux urgents le (facultatif)',
+  'asbestosRemoval.agreedHint':
+    'Des travaux urgents ne peuvent commencer plus tôt qu’avec l’accord écrit de l’inspection.',
+  'asbestosRemoval.sent': 'Notification envoyée le {date}.',
+  'asbestosRemoval.notSent': 'Aucune notification enregistrée.',
+  'asbestosRemoval.issue.missing': 'Aucune notification n’est encore enregistrée.',
+  'asbestosRemoval.issue.late':
+    'Aucune notification n’est enregistrée et le dernier jour est passé. Déplacez le travail, ou demandez un accord écrit à l’inspection s’il est urgent.',
+  'asbestosRemoval.issue.short':
+    'La notification est partie moins de 15 jours calendrier avant le début qu’elle indique, et aucun accord écrit n’est enregistré.',
+  'asbestosRemoval.issue.moved':
+    'La notification indique le {start}, pas le jour prévu. Signalez le changement à l’inspection dès que possible, avec la raison.',
+  'asbestosRemoval.before':
+    'Consultez le comité, ou à défaut les travailleurs, avant d’envoyer la notification. Donnez-en une copie à l’employeur sur place et prévenez vos conseillers en prévention.',
+  'asbestosRemoval.training':
+    'Les personnes qui font ce travail ont suivi la formation de base, et le recyclage chaque année. Enregistrez les deux dans le Dossier.',
+  'asbestosRemoval.source':
+    'Code du bien-être au travail, art. VI.3-27, VI.3-28, VI.3-67 et VI.3-68. Flie n’envoie rien et ne dit pas que le travail peut commencer. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.publicSiteEvents.title': 'Événements des marchés publics, notés sur le chantier',
+  'choices.publicSiteEvents.question':
+    'Les chefs d’équipe peuvent-ils noter sur place ce qui peut coûter du temps ou de l’argent dans un marché public ?',
+  'choices.publicSiteEvents.off': 'Non. Seul le bureau le note, dans le projet.',
+  'choices.publicSiteEvents.on':
+    'Oui, sur la page d’un chantier dont le projet est un marché public. Aussi sans réseau.',
+  'choices.publicSiteEvents.what':
+    'Ce qui s’est passé, le jour, l’heure d’un ordre verbal, l’influence en bref et le chantier. Le bureau le voit dans le projet.',
+  'choices.publicSiteEvents.law':
+    'L’arrêté royal du 14 janvier 2013 fixe des délais courts : 48 heures pour confirmer un ordre verbal, 30 jours pour signaler une circonstance imprévue. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.recoveryYear.title': 'Année pour le repos compensatoire',
+  'choices.recoveryYear.question':
+    'Quand commence votre année pour accorder le repos compensatoire ?',
+  'choices.recoveryYear.off': 'Le 1er avril',
+  'choices.recoveryYear.on':
+    'Le 1er juillet : nous installons du chauffage, de la ventilation, du conditionnement d’air ou du sanitaire.',
+  'choices.recoveryYear.what':
+    'Uniquement ce choix. La page Heures par an compte à partir de ce jour.',
+  'choices.recoveryYear.law':
+    'CCT de la CP 124 du 12 juin 2014, art. 6. Elle ne dit pas quelle année vaut pour une entreprise qui fait aussi d’autres travaux : demandez-le à votre secrétariat social. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'overtime.loading': 'Lecture de la période de récupération et des jours de repos…',
+  'overtime.voluntary': 'Heures supplémentaires volontaires en {year}',
+  'overtime.estimate':
+    'Ceci est une estimation à partir du temps enregistré : le nombre réel d’heures volontaires peut être plus bas ou plus élevé. Le maximum est de 360 heures par année civile (loi sur le travail, art. 25bis).',
+  'overtime.year2026':
+    'Pour 2026, nous comptons à partir du 1er janvier. Le SPF Emploi dit que les heures de relance de janvier à mars comptent dans les 360. Pour les autres heures volontaires de ces mois, c’est notre lecture de « par année civile ».',
+  'overtime.voluntaryHours':
+    'Heures au-delà des limites pendant qu’un accord sur les heures volontaires courait : {hours}',
+  'overtime.voluntaryCompanyWeek':
+    'Compté à partir de la semaine normale plus courte de votre entreprise : {hours}. Ce compte vaut si une CCT fixe cette semaine.',
+  'overtime.above':
+    'Au-delà de 360 dans ce compte. Vérifiez lesquelles de ces heures étaient volontaires : les heures selon l’arrêté royal n° 213, un surcroît extraordinaire de travail, une nécessité imprévue ou un horaire variable ne comptent pas.',
+  'overtime.older':
+    'Cet accord a commencé avant le 1er juin 2026. S’il a été donné avant le 1er avril 2026, ou pour six mois, il s’est arrêté à sa date de fin et n’a pas été reconduit de lui-même : un nouvel accord écrit d’un an est nécessaire (loi du 18 mai 2026, art. 8). Un accord d’un an signé à partir du 1er avril 2026 reste valable.',
+  'overtime.noneAgreed':
+    'Aucun temps enregistré cette année pour un travailleur ayant un accord sur les heures volontaires.',
+  'overtime.without':
+    'Travailleurs avec des heures au-delà des limites et sans accord sur les heures volontaires renseigné cette année : {n}. Sans accord écrit préalable, aucune heure n’est une heure supplémentaire volontaire.',
+  'overtime.noArrangements':
+    'Les accords renseignés n’ont pas pu être lus : les heures volontaires ne sont pas comptées.',
+  'overtime.recovery': 'Période de récupération du {from} au {to}',
+  'overtime.recoveryAbout':
+    'Pour les ouvriers de la CP 124 (CCT du 12 juin 2014, art. 6). Un administrateur choisit dans les Choix de l’entreprise si l’année commence le 1er avril ou le 1er juillet.',
+  'overtime.due':
+    'Cette période se termine le {to}. Travailleurs avec 8 heures ou plus au-delà des limites : {n}. Vérifiez s’ils doivent encore recevoir du repos.',
+  'overtime.over': 'Heures au-delà des limites : {hours}',
+  'overtime.overAgreed':
+    'Heures au-delà des limites : {hours}, dont {agreed} pendant qu’un accord sur les heures volontaires courait',
+  'overtime.rest': 'Jours de repos compensatoire : {given} accordés, {planned} prévus',
+  'overtime.construction': 'Repos compensatoire de la construction, à part : {n} jours',
+  'overtime.internal':
+    'Les heures prestées ne peuvent à aucun moment de la période dépasser la moyenne de plus de 143 heures (loi sur le travail, art. 26bis § 1bis ; 280 pour certains travaux routiers). Flie ne le calcule pas : vérifiez-le avec votre secrétariat social.',
+  'overtime.recoveryNone':
+    'Aucune heure au-delà des limites et aucun repos compensatoire dans cette période.',
+  'overtime.noSubtract':
+    'Flie ne soustrait pas l’un de l’autre. Les heures volontaires ne demandent pas de repos. Pour certaines autres heures, le travailleur peut choisir de ne pas prendre de repos. Un jour de repos ici peut avoir été accordé pour du travail un dimanche ou un jour férié. Selon la loi, la moyenne sur l’année ne peut pas dépasser 40 heures par semaine, ou la semaine plus courte d’une CCT ; les heures volontaires ne comptent pas, et les jours fériés et les absences comptent comme prestés.',
+  'overtime.restBy':
+    'En règle générale, le repos pour cette période doit être accordé au plus tard le {to}. Dans certains cas, la loi laisse plus de temps (loi sur le travail, art. 26bis § 3). Le repos choisi selon l’arrêté royal n° 213 a son propre délai : douze mois après la période où les heures ont été prestées.',
+  'overtime.late':
+    'Pour un surcroît extraordinaire de travail (art. 25) ou un travail urgent pour un tiers (art. 26 § 2), 65 heures au plus peuvent encore être récupérées jusqu’au {until}, mais pas avec un horaire flexible (art. 20bis).',
+  'overtime.source':
+    'Conseil uniquement. Compté à partir du temps enregistré, approuvé ou non ; chaque heure compte à sa propre date, ces chiffres peuvent donc différer un peu des comptes ci-dessus. Flie ne sait pas sur quelle base légale une heure au-delà des limites a été prestée. Lecture des textes officiels par IA ; aucun juriste ne l’a vérifiée.',
+  'teamWork.listed':
+    'Coché d’après vos listes d’étudiants et d’apprentis. Décochez si ce n’est pas correct.',
+  'teamWork.listsUnread':
+    'Vos listes d’étudiants et d’apprentis n’ont pas pu être lues ; Flie n’a donc coché personne. Cochez-les vous-même.',
+  'teamWork.notTicked':
+    'Ce jour-là sur votre liste d’étudiants ou d’apprentis, mais pas cochés ici : {names}. Vérifiez si c’est correct.',
+  'trainings.qualify': 'Noter les qualifications',
+  'trainings.qualifyOne': 'Noter les qualifications de {title}',
+  'trainings.qualifyHint':
+    'Cochez uniquement les personnes qui ont obtenu l’attestation : suivre une formation ne veut pas dire la réussir. La date d’obtention est le dernier jour de la formation.',
+  'trainings.qualifyWho': 'Qui l’a obtenue ?',
+  'trainings.qualifyPerson': '{name}, {hours} heures le {date}',
+  'trainings.qualifyRecorded': '{name}, {hours} heures le {date} (déjà noté)',
+  'trainings.qualifySave': 'Enregistrer les qualifications',
+  'trainings.qualifySaved': 'Qualifications enregistrées : {n}.',
+  'trainings.needs': 'Qualifications qui demandent une formation',
+  'trainings.needsHint':
+    'Qualifications de sécurité des travailleurs actifs terminées depuis un an au plus, ou qui se terminent dans les {days} jours, sans qualification plus récente.',
+  'trainings.needsShow': 'Afficher la liste',
+  'trainings.needsPlan': 'Planifier une formation',
+  'trainings.needsPlanOne': 'Planifier une formation : {title}',
+  'trainings.needsNone': 'Aucune qualification ne demande de formation pour l’instant.',
+  'trainings.needsEnded': '{name} : terminée le {date}',
+  'trainings.needsEnds': '{name} : se termine le {date}',
+  'welcome.mentorPicked':
+    'Déjà choisi : le tuteur au travail de votre liste d’apprentis. Choisissez quelqu’un d’autre si nécessaire.',
+  'welcome.mentorAway':
+    'Le tuteur au travail de votre liste d’apprentis ne figure pas dans cette liste. Choisissez un autre collègue.',
+  'contracts.visitMonths': 'Une visite tous les … mois',
+  'contracts.visitMonthsHint':
+    'Ce que le contrat promet au client. Laissez vide s’il ne prévoit pas de visites.',
+  'contracts.visits': 'Visites',
+  'contracts.visits.none': 'Aucune visite encore planifiée à partir de ce contrat.',
+  'contracts.visits.planned': 'La visite est dans le projet de planning.',
+  'contracts.visits.next':
+    'Une visite tous les {months} mois. La prochaine est planifiée le {date}.',
+  'contracts.visits.due':
+    'Une visite tous les {months} mois. La prochaine tombe le {date} et n’est pas encore planifiée.',
+  'contracts.visits.unknown':
+    'Une visite tous les {months} mois. Aucune visite n’a été planifiée ici ; Flie ne sait donc pas quand a eu lieu la dernière.',
+  'contracts.visits.plan': 'Planifier une visite',
+  'contracts.visits.add': 'Mettre la visite au planning',
+  'contracts.visits.crewHint': 'Le travailleur doit être affecté à ce chantier ce jour-là.',
+  'contracts.visits.hint':
+    'Les travailleurs voient une visite dès que vous publiez le planning. Vous la déplacez ou la supprimez là. Flie sait ce qui était planifié, pas si la visite a eu lieu.',
+  'contracts.visits.ended':
+    'Ce contrat est arrêté ; aucune visite ne peut plus être planifiée à partir de celui-ci.',
+  'contracts.next.visit': 'Visite à planifier pour le {date}',
+  'worksheet.title': 'Feuille de calcul pour le repos compensatoire',
+  'worksheet.about':
+    'Flie remplit ce qui est enregistré ; vous tapez ce que Flie ne peut pas savoir. Rien sur cette feuille n’est conservé.',
+  'worksheet.rest': 'Heures sans repos en regard',
+  'worksheet.above': 'Heures au-delà des limites',
+  'worksheet.aboveHint':
+    'Comptées dans cette période. Le repos encore dû de la période précédente n’est pas compris. Vous pouvez taper 12:30 ou 12,5.',
+  'worksheet.noRest': 'Dont heures qui ne demandent pas de repos ici',
+  'worksheet.noRestHint':
+    'Heures supplémentaires volontaires (art. 25bis), travaux après un accident ou réparations urgentes à vos propres machines (art. 26 § 1er, 1° et 2°), heures payées à la demande du travailleur (art. 26bis § 2bis) et heures selon l’arrêté royal n° 213, qui a ses propres règles. Heures au-delà des limites pendant un accord d’heures supplémentaires volontaires : {agreed}.',
+  'worksheet.days': 'Jours de repos complets déjà accordés pour ces heures',
+  'worksheet.daysHint':
+    'Jours de repos compensatoire dans Flie : {given} accordés, {planned} planifiés. Ne comptez pas le repos pour un travail le dimanche ou un jour férié, ni les jours de repos selon l’arrêté royal n° 213.',
+  'worksheet.left':
+    'Encore sans repos : {hours}. Cela fait {days} jours complets de 8 heures et {remainder} en plus.',
+  'worksheet.restNote':
+    'Ceci est une addition, pas ce que la loi exige. Le nombre réel peut être plus élevé ou plus bas, car la loi regarde la semaine de travail moyenne sur toute la période, où les jours fériés et les absences comptent comme durée du travail. À chaque tranche de 8 heures correspond un jour de repos complet (loi sur le travail, art. 26bis § 3) ; la loi ne dit pas ce que devient un reste plus petit.',
+  'worksheet.limit': 'La limite de 143 heures',
+  'worksheet.start': 'Compter à partir du',
+  'worksheet.startHint':
+    'Le premier jour de la période, ou le premier jour d’occupation s’il est plus tardif. Premier jour avec du temps enregistré : {date}. Si du travail d’avant ce jour manque dans Flie, ce chiffre est trop bas.',
+  'worksheet.startNone': 'Flie n’a pas de temps enregistré pour ce travailleur dans cette période.',
+  'worksheet.recorded': 'Enregistré du {from} au {to} : {hours}',
+  'worksheet.leftOut': 'Heures enregistrées qui ne comptent pas pour la limite',
+  'worksheet.leftOutHint':
+    'Heures payées à la demande du travailleur (art. 26bis § 2bis) et, selon le SPF Emploi, les heures supplémentaires volontaires.',
+  'worksheet.average': 'Moyenne d’heures par semaine',
+  'worksheet.averageHint':
+    '40, ou la semaine plus courte d’une convention collective. Jamais les heures du contrat d’un travailleur à temps partiel.',
+  'worksheet.limitHours': 'Limite en heures',
+  'worksheet.limitHint':
+    '143 ; 280 uniquement pour les ouvriers occupés à certains travaux routiers (CCT du 30 septembre 2019 en CP 124).',
+  'worksheet.absent': 'Heures de jours fériés et d’absences',
+  'worksheet.absentHint':
+    'On ne sait pas avec certitude si elles comptent pour cette limite. Tapez-les pour voir un deuxième chiffre, plus strict. N’ajoutez jamais de jours de repos compensatoire.',
+  'worksheet.higher': 'Au {date} : {hours} au-dessus de la moyenne, pour une limite de {limit}.',
+  'worksheet.lower':
+    'Au {date} : pas au-dessus de la moyenne ({hours} en dessous), pour une limite de {limit}.',
+  'worksheet.strict': 'En comptant les jours fériés et les absences : {result}',
+  'worksheet.reached':
+    'Selon ces chiffres, la limite est atteinte. Les heures qui comptent pour elle ne peuvent pas la dépasser. Selon le SPF Emploi, de nouvelles heures de ce type ne sont possibles qu’après l’octroi d’un repos compensatoire. Vérifiez avec votre secrétariat social.',
+  'worksheet.limitNote':
+    'Ce chiffre vaut uniquement pour le {date}. La loi fixe la limite pour chaque moment de la période (loi sur le travail, art. 26bis § 1bis), et il a pu être plus élevé un autre jour. Une partie de semaine compte selon ses jours ; c’est un choix de Flie.',
+  'worksheet.tooEarly':
+    'Aucune semaine complète n’est passée depuis ce jour, ou il tombe hors de la période.',
+  'worksheet.unreadable': 'Remplissez chaque champ avec un nombre d’heures, comme 12:30 ou 12,5.',
+  'worksheet.source':
+    'Conseil uniquement : rien n’est refusé, déclaré ou payé sur cette base. Lecture par IA des textes officiels tels que conservés jusqu’au 1er juin 2026 ; aucun juriste ne l’a vérifiée.',
+  'letterMail.title': 'Envoyer par e-mail',
+  'letterMail.notConfigured':
+    'Cette installation n’a pas de service d’e-mail : Flie ne peut pas envoyer cette lettre.',
+  'letterMail.write': 'Envoyer par e-mail',
+  'letterMail.from': 'Part de {address}.',
+  'letterMail.to': 'Adresse e-mail',
+  'letterMail.subject': 'Objet',
+  'letterMail.text': 'Texte',
+  'letterMail.openPlaces': 'Complétez ou retirez d’abord les endroits en pointillés.',
+  'letterMail.send': 'Envoyer…',
+  'letterMail.confirm': 'Envoyer cette lettre à {address} ? Un e-mail ne peut pas être repris.',
+  'letterMail.yes': 'Oui, envoyer',
+  'letterMail.back': 'Pas encore',
+  'letterMail.close': 'Fermer',
+  'letterMail.earlier': 'Déjà envoyés par e-mail',
+  'letterMail.retry': 'Réessayer',
+  'letterMail.remove': 'Supprimer',
+  'letterMail.removeNamed': 'Supprimer l’e-mail : {mail}',
+  'letterMail.confirmRemove':
+    'Supprimer cet e-mail de Flie ? Il reste dans la boîte de la personne qui l’a reçu : {mail}',
+  'letterMail.removed': 'Supprimé de Flie.',
+  'letterMail.state.unconfirmed':
+    'Pas de réponse du service d’e-mail. La lettre est peut-être partie, peut-être pas.',
+  'letterMail.state.sent': 'Envoyé.',
+  'letterMail.failed.unauthorized':
+    'Non envoyé : le service d’e-mail n’accepte pas la clé de cette installation.',
+  'letterMail.failed.rejected': 'Non envoyé : le service d’e-mail l’a refusé. Vérifiez l’adresse.',
+  'letterMail.failed.rate-limited':
+    'Non envoyé : le service d’e-mail demande d’attendre. Réessayez plus tard.',
+  'letterMail.failed.unavailable': 'Non envoyé : le service d’e-mail n’a pas répondu.',
+  'letterMail.error.unread': 'Flie n’a pas pu lire quels e-mails ont été envoyés.',
+  'letterMail.error.general': 'Cela n’a pas fonctionné. Réessayez.',
+  'letterMail.error.recipient': 'Indiquez une seule adresse e-mail valable.',
+  'letterMail.error.switched-off': 'L’entreprise a désactivé ceci dans les Choix de l’entreprise.',
+  'letterMail.error.mail-not-configured': 'Cette installation n’a pas de service d’e-mail.',
+  'letterMail.error.site-archived': 'Ce chantier est archivé.',
+  'letterMail.error.not-waiting': 'Cette version du devis n’attend plus de réponse.',
+  'letterMail.error.not-renewing':
+    'Ce contrat n’est plus reconduit tacitement, ou le dernier jour pour s’y opposer est passé.',
+  'letterMail.error.disputed': 'Le client conteste cette facture : aucun rappel ne part.',
+  'letterMail.error.nothing-open': 'Il n’y a plus rien d’ouvert sur cette facture.',
+  'letterMail.error.too-many-records': 'Cette facture n’a plus de place pour une note.',
+  'letterMail.error.too-many-mails': 'La limite de 50 lettres en 24 heures est atteinte.',
+  'letterMail.error.other-day':
+    'Cette lettre date d’un autre jour. Rechargez la page et écrivez-la à la date d’aujourd’hui.',
+  'letterMail.error.other-provider':
+    'L’installation utilise maintenant un autre service d’e-mail. Écrivez la lettre à nouveau.',
+  'customerDefects.title': 'Signaler un défaut',
+  'customerDefects.received': 'reçu',
+  'customerDefects.inProgress': '{company} s’en occupe',
+  'customerDefects.done': 'terminé',
+  'customerDefects.notTakenOn': 'non accepté ; demandez pourquoi à {company}',
+  'customerDefects.where': 'Où',
+  'customerDefects.choose': 'Choisissez un lieu',
+  'customerDefects.note': 'Quel est le problème ?',
+  'customerDefects.hint':
+    'Décrivez ce que vous voyez et dans quelle pièce. {company} le lit et vous contacte. En cas de danger, comme une odeur de gaz, appelez tout de suite les secours.',
+  'customerDefects.send': 'Envoyer au bureau',
+  'customerDefects.sent': 'Le bureau a votre signalement.',
+  'customerDefects.tooMany':
+    'Dix de vos signalements sont encore ouverts, ou la liste est pleine. Contactez le bureau.',
+  'afterSales.byCustomer': 'signalé par le client {name}',
+  'choices.customerDefects.title': 'Défauts signalés par les clients',
+  'choices.customerDefects.question':
+    'Les clients peuvent-ils signaler un défaut depuis leur espace ?',
+  'choices.customerDefects.off': 'Non : ils appellent ou écrivent',
+  'choices.customerDefects.on': 'Oui : chaque signalement ouvre un dossier de plainte',
+  'choices.customerDefects.what':
+    'Un client qui a accès à un projet décrit le problème. Cela ouvre un dossier sous Plaintes et réparations ; ce choix doit donc aussi être sur Oui. Le client voit ses propres mots et l’avancement, jamais vos notes ni la raison d’un refus. Flie ne lui dit rien sur une garantie et n’envoie aucun message. Ses mots disparaissent avec le dossier, ou quand vous effacez le client ; le dossier reste alors, donc corrigez-le ou supprimez-le s’il le nomme encore.',
+  'choices.customerDefects.law':
+    'Aucune loi ne le demande. Un signalement ici peut valoir notification d’un défaut : regardez souvent la liste. Lu par une IA ; aucun juriste ne l’a vérifié.',
+  'choices.customerDefects.link': 'Ouvrir les plaintes et réparations',
+  'choices.letterMails.title': 'Lettres par e-mail',
+  'choices.letterMails.question':
+    'Les administrateurs peuvent-ils envoyer des lettres par e-mail depuis Flie ?',
+  'choices.letterMails.off': 'Non : le bureau les imprime ou les copie',
+  'choices.letterMails.on': 'Oui : un administrateur relit chaque lettre et l’envoie',
+  'choices.letterMails.what':
+    'L’invitation à regarder la rue, les documents sur une plainte, le rappel d’une facture, la question sur un devis et le rappel qu’un contrat d’entretien sera reconduit. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les rappels et invitations aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
+  'choices.letterMails.law':
+    'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
+  'choices.letterMails.link': 'Ouvrir les devis sans réponse',
+  'followUps.mailSubject': 'Notre devis : {title}',
+  'apprentices.siteNote':
+    'Ceci est une aide basée sur le planning publié, pour vos chantiers uniquement. Convenez avec le bureau de ce qu’il faut changer.',
+  'choices.apprenticeSiteNotes.title': 'Remarques sur les apprentis pour les chefs de chantier',
+  'choices.apprenticeSiteNotes.question':
+    'Les chefs de chantier peuvent-ils voir les remarques sur les apprentis et les jeunes travailleurs de leurs propres chantiers ?',
+  'choices.apprenticeSiteNotes.on': 'Oui, pour aujourd’hui et demain',
+  'choices.apprenticeSiteNotes.what':
+    'Rien de nouveau. Dans le contrôle Prêt à commencer, un chef de chantier voit uniquement la remarque, par exemple un jour d’école, pas de tuteur sur le chantier ou des heures trop longues pour un mineur. Une remarque peut révéler qu’une personne est mineure. L’anniversaire, les jours d’école, le tuteur et le contrat restent au bureau. Cela ne fonctionne que si vous notez les apprentis.',
+  'choices.apprenticeSiteNotes.law':
+    'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Dites aux personnes concernées qui voit ces remarques. Flie avertit seulement et ne bloque rien. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.apprenticeSiteNotes.link': 'Ouvrir les apprentis et jeunes travailleurs',
 };

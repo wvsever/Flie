@@ -129,4 +129,22 @@ The file gets four more columns, after all earlier ones, on lines of worked hour
 - **Facts, never pay.** The limits of 8 and 9 hours a day and 40 a week are those of the Labour Act of 16 March 1971, arts. 19 and 20, § 1. Whether minutes above them are overtime depends on the work rules, a flexible schedule and earlier rest, which the file does not judge. The page says so.
 - **Counting.** The minutes are the allocated ones of the line, so they agree with the `minutes` column. The first column includes the second. The week's count runs from Monday over every approved worked day, also a day that an agency pays and that is left out of the file; leave does not count. A period that cuts a week keeps the week's count.
 - **Public holiday** means a day in the company's own calendar, as the file already reads it. A replacement day is not worked out.
-- **Not built:** night and site-to-site travel minutes, because an approved week holds one total per day and no hours of the clock.
+- **Not built:** night and site-to-site travel minutes, because an approved week holds one total per day and no hours of the clock. *Night minutes were added later the same day, see below.*
+
+## Amendment: night minutes (24 December 2026)
+
+Two more columns follow at the end, on lines of worked hours: `minutes_20h_22h` and `minutes_22h_06h`.
+
+- **Two bands, never one.** Night work in the Labour Act of 16 March 1971 is work between 20:00 and 06:00 (art. 35, § 1); the construction agreement of 13 October 2011 pays 22:00 to 06:00 (art. 28). The Act's night is both columns together, the agreement's the second alone. The file names no percentage and no law.
+- **Kept with the approval.** Approving a week now writes the worked milliseconds of both bands per day into its snapshot, next to the daily totals, without breaks and in the company's time zone. They come from the same clock events and are deleted with the week. Nothing is stored for a week that is not approved, and no migration is needed.
+- **Unknown stays unknown.** A week approved before this has no night figures. Its cells are empty, not zero; reopening and approving the week again fills them.
+- **The day it started.** Work past midnight counts on the day the session started, as the daily total already does, so the bands never exceed the line's minutes.
+- **Still not built:** site-to-site travel minutes, for which Flie records no times.
+
+## Amendment: trying a mapping with an example (25 December 2026)
+
+Accepted by the agent for [BC35](../belgian-construction/bc35.md). Below the mapping, **Try the codes with an example** makes a file of one invented week, from the codes in the form or a saved version, with the same code that builds the real file.
+
+- Three people who do not exist and every kind of hours. The totals are written down apart from the lines, so a fault in the sums shows.
+- The page names codes used for several kinds and kinds without a code. The office types back what payroll read per code, and the page compares to the minute.
+- Nothing is stored or sent, and nothing holds back the real file. The example shows whether codes and hours arrive, not whether the pay is right.

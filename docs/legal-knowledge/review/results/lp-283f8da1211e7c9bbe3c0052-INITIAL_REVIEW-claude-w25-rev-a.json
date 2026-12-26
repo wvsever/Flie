@@ -1,0 +1,625 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-283f8da1211e7c9bbe3c0052",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:45:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-regulation-715-2007",
+      "sourceSha256": "156ef359d79435705d3085e70ead17f43f21d0534ff89eb63852bccb5f15ef1a"
+    },
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    },
+    {
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366"
+    }
+  ],
+  "assigned": [
+    "lk-107b4a38-d832-41e2-a4c7-c80d687c884e",
+    "lk-489bc03b-d974-4afb-b34e-cc17de8b0584",
+    "lk-4c774075-b294-4994-bab8-587707aff778",
+    "lk-810739b7-e49f-420a-9bc5-a24cfed73d81",
+    "lk-83e530f3-243f-48c3-9289-1e1422f3aa2f",
+    "lk-af9c3288-70c6-4d26-984e-f1eacc185779",
+    "lk-afc4c797-d2c3-4232-990b-f0dd612abe0b",
+    "lk-cda69a76-110c-42b2-aea0-e9dda4edbbfa",
+    "lk-d550adbf-a7d9-44f6-a27d-83f2828301da",
+    "lk-f070e236-ca3d-4e12-8ff2-bd216a4a9edb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-107b4a38-d832-41e2-a4c7-c80d687c884e",
+      "inputSha256": "21f77361ca0764ee40187fd992ea88286028812932032963c3d56eea4bb31229",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says Regulation (EC) No 715/2007 is not archived and was not read. It is archived (source eu-regulation-715-2007, consolidated NL text of 1 September 2020): art. 3, point 3 defines reference mass as the mass of the vehicle in running order minus 75 kg for the driver plus 100 kg, and art. 2(1) covers M1, M2, N1 and N2 vehicles with a reference mass of at most 2610 kg. The rule stated is not affected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace the statement that Regulation 715/2007 is not archived with the archived definition of reference mass (art. 3, point 3) and cite eu-regulation-715-2007; keep the note that N2 classification under the royal decree of 15 March 1968 was not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e56d708183beb457290c35a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb1937937a4eed606065065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d767e9a6244b9658522eeb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b399e5b695586432182a0f88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf8d891e07476c5bd28d61e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761ac3c954463815e1dbd353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204aa6b2137addf802d32781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cfb456566786e9647008033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-892dacde8be074035ca6b403",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a354e8a9fef68c3e5fc882bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfa4006431711e90e86b8cf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb532cb5c7e17e243841078",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0026a737ef8df7bfcde0bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EC) No 715/2007 art. 3, point 3 (reference mass), archived consolidated NL text"
+        }
+      ],
+      "unreadSources": [
+        "Council of State action for annulment G/A 247.278/XIV-40.059 against the decree of 28 November 2025: not archived; outcome unknown",
+        "Royal decree of 15 March 1968 (vehicle categories, N2): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "21f77361ca0764ee40187fd992ea88286028812932032963c3d56eea4bb31229",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "Table, § 3 test and § 4 match the Codex consolidation (art. 2 version 1535122) and the 2023 replacement table; the 2025 decree replaced only § 1 and added § 6. No active duplicate: lk-47e281fc is SPLIT; sibling tables are separate records."
+    },
+    {
+      "propositionId": "lk-489bc03b-d974-4afb-b34e-cc17de8b0584",
+      "inputSha256": "575822f9d64bd5b7d20bc780a26e17f48dd099e1f6bdd50e46d4e5958c0beb88",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b393dce7e28eb2b98af31678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ec2adc337ffd1ad0a236fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73690381e41ae8e949c5f69c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a1c6741efd42183cf353ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Municipal LEZ regulations: not part of the archived regional sources; not needed for the regional rule stated"
+      ],
+      "attestation": {
+        "propositionSha256": "575822f9d64bd5b7d20bc780a26e17f48dd099e1f6bdd50e46d4e5958c0beb88",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "Art. 4 § 1, both paragraphs, matches the archived text; no later or future version in the Codex copy. Predecessor lk-2fb046b9 is SPLIT; no active duplicate."
+    },
+    {
+      "propositionId": "lk-4c774075-b294-4994-bab8-587707aff778",
+      "inputSha256": "50c35606d78c9d9bf2d0fe80feca199d7cce0ae0af251591da1f16283067e09e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the twelve-day limit may have applied earlier under a wording of art. 3 that is not archived. The amending decree of 22 September 2023 is archived (flemish-lez-amendment-decree-2023-09-22, art. 3, in force 27 April 2024): it replaced art. 3 with a point 3° that already allowed a day pass for any vehicle on at most twelve days a year without further emission differentiation ('onverminderd punt 2°'). The current wording from 15 December 2025 is stated correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State in the note (or a timing entry) that the same twelve-day day pass rule applied from 27 April 2024 under art. 3, 3°, as replaced by the decree of 22 September 2023, with slightly different wording, and cite that archived passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-329b50e8da5ec978ff6ba984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5046af1d31356406d45c642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba5cb54f1aefbb5994d439f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cfb456566786e9647008033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e47db4874232a40449dc291f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1bba7fc8ff1b8dcb564f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6683353b441e3e9125e7149",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree of 22 September 2023 art. 3 (art. 3 of the 2016 decree from 27 April 2024 with the twelve-day day pass)"
+        }
+      ],
+      "unreadSources": [
+        "Municipal LEZ regulations setting further day-pass conditions and prices: not read for this item",
+        "Council of State action G/A 247.278/XIV-40.059: not archived; outcome unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "50c35606d78c9d9bf2d0fe80feca199d7cce0ae0af251591da1f16283067e09e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "Art. 1, 13° and art. 3, 3° and 4° first sentence match the Codex text and the 2025 replacing decree. lk-7fc5e6aa is SPLIT; no active duplicate."
+    },
+    {
+      "propositionId": "lk-810739b7-e49f-420a-9bc5-a24cfed73d81",
+      "inputSha256": "0af0e8153568f55034aacc5f009bb07e3deb8757f0da440c3a95318c2e671281",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c325ce9e30cd4611c43da583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-223bde785245491726227446",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b393dce7e28eb2b98af31678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ec2adc337ffd1ad0a236fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73690381e41ae8e949c5f69c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a1c6741efd42183cf353ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Municipal LEZ regulations: not part of the archived regional sources; not needed for the regional rule stated"
+      ],
+      "attestation": {
+        "propositionSha256": "0af0e8153568f55034aacc5f009bb07e3deb8757f0da440c3a95318c2e671281",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "Art. 3 § 2 including the motorway exclusion matches; sign placement (§ 3) is in a separate record."
+    },
+    {
+      "propositionId": "lk-83e530f3-243f-48c3-9289-1e1422f3aa2f",
+      "inputSha256": "bd7174b851192cfc50c6fadf5437b57c3a1417eb61e6f6e7814823083891f1e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1bba7fc8ff1b8dcb564f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ec2adc337ffd1ad0a236fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73690381e41ae8e949c5f69c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a1c6741efd42183cf353ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Municipal LEZ regulations: not part of the archived regional sources; not needed for the regional rule stated"
+      ],
+      "attestation": {
+        "propositionSha256": "bd7174b851192cfc50c6fadf5437b57c3a1417eb61e6f6e7814823083891f1e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "Art. 4 § 2, both paragraphs, matches; art. 6 (access charge) and the government decree art. 3 are separate rules."
+    },
+    {
+      "propositionId": "lk-af9c3288-70c6-4d26-984e-f1eacc185779",
+      "inputSha256": "3183df36d57bd931c957d3478d914734dcf1a8c4f1237138a77a943d64759a9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the VCRO definition of 'beveiligde zending' was not read. The VCRO is archived (vcro-codex): art. 1.1.2, 3° defines it as a registered letter, a delivery against receipt, or any other means of service allowed by the Flemish Government by which the date of notice can be established with certainty. This tells a holder which channels count for written defences.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the 'not read' limitation with the archived VCRO art. 1.1.2, 3° definition, citing vcro-codex.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d833016bfc686fb4829d0dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dcf20cb18fda82669261b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6142988315a3538cabfc89f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fa3481456d24e5def462c39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8cb0a5a8276127101012edf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6d391b5b1f6f9ead471a5f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b9489f112a8dde2b7b1ee41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-261f462533f1b4e97905c671",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VCRO art. 1.1.2, 3° (beveiligde zending)"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree that produced the art. 10 version of 20 July 2024: not archived; Codex consolidation read instead"
+      ],
+      "attestation": {
+        "propositionSha256": "3183df36d57bd931c957d3478d914734dcf1a8c4f1237138a77a943d64759a9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "Art. 10 § 3 and the linked art. 8/1 § 3, second paragraph and art. 10 § 2 match the 20 July 2024 version. No fine amount is stated, so the Criminal Code art. 78 point does not arise."
+    },
+    {
+      "propositionId": "lk-afc4c797-d2c3-4232-990b-f0dd612abe0b",
+      "inputSha256": "5adca314b4e2d0d6e21200681ac8ee48302bbd1150e95e8e683c9594fc0b7bc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the VCRO definition of 'beveiligde zending' was not read. The VCRO is archived (vcro-codex): art. 1.1.2, 3° defines it as a registered letter, a delivery against receipt, or any other means of service allowed by the Flemish Government by which the date of notice can be established with certainty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the 'not read' limitation with the archived VCRO art. 1.1.2, 3° definition, citing vcro-codex.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5dcf20cb18fda82669261b15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6142988315a3538cabfc89f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96fa48ecd6e415249b1e167",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-261f462533f1b4e97905c671",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VCRO art. 1.1.2, 3° (beveiligde zending)"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree that produced the art. 10 version of 20 July 2024: not archived; Codex consolidation read instead"
+      ],
+      "attestation": {
+        "propositionSha256": "5adca314b4e2d0d6e21200681ac8ee48302bbd1150e95e8e683c9594fc0b7bc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "All four sentences of art. 10 § 4 are stated correctly as the branches of the one decision on the defences; I read that as one rule with conditional outcomes, not a compound."
+    },
+    {
+      "propositionId": "lk-cda69a76-110c-42b2-aea0-e9dda4edbbfa",
+      "inputSha256": "8ef42690944aba3ec19e84606bd74aea0a5aa15ba20d8aa4b19ba393b549d391",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f550b07b6ea7aeb5c426347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c325ce9e30cd4611c43da583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223bde785245491726227446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77ed5102e280d47a580a7df7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-865c823ac3772d51764140e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b868a84442912dc67be0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ec2adc337ffd1ad0a236fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73690381e41ae8e949c5f69c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a1c6741efd42183cf353ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Municipal LEZ regulations: not part of the archived regional sources; not needed for the regional rule stated"
+      ],
+      "attestation": {
+        "propositionSha256": "8ef42690944aba3ec19e84606bd74aea0a5aa15ba20d8aa4b19ba393b549d391",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "Art. 3 § 1 and art. 2, 1° match; definition only."
+    },
+    {
+      "propositionId": "lk-d550adbf-a7d9-44f6-a27d-83f2828301da",
+      "inputSha256": "04f9427521ae2fa40da2c005bf12536c4e4f71f6e86dc28aa014bd3ad35b3a97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d6142988315a3538cabfc89f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96fa48ecd6e415249b1e167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3142ca4772c404f018428d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree that produced the art. 10 version of 20 July 2024: not archived; Judicial Code civil procedure for the petition not read"
+      ],
+      "attestation": {
+        "propositionSha256": "04f9427521ae2fa40da2c005bf12536c4e4f71f6e86dc28aa014bd3ad35b3a97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "Art. 10 § 5 matches; art. 12 of the decree adds the matching police court competence to Judicial Code art. 601ter."
+    },
+    {
+      "propositionId": "lk-f070e236-ca3d-4e12-8ff2-bd216a4a9edb",
+      "inputSha256": "6f1328005d525e984cf7269c2123bcd52cbcd1f1d3fc49bc70448dd26997bf1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6a81cc7f5e079a56dabae4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fd46cc0655e93b789af9ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fa3481456d24e5def462c39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cb0a5a8276127101012edf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree that inserted art. 8/1 (version of 27 June 2019): not archived; Codex consolidation read instead"
+      ],
+      "attestation": {
+        "propositionSha256": "6f1328005d525e984cf7269c2123bcd52cbcd1f1d3fc49bc70448dd26997bf1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive vans and trucks into Flemish municipal low-emission zones (e.g. Antwerp, Ghent), so the regional LEZ framework and its fine procedure apply to their vehicles and their holders.",
+        "blind": true
+      },
+      "notes": "Art. 8/1 §§ 1-2 match the 27 June 2019 version; presumption and identification duty on contest are stated together because the duty depends on the presumption being contested."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.5,
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 10.1,
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8"
+    }
+  ],
+  "notes": "Blind initial review of ten LR5 split successors against the archived Codex Vlaanderen texts of the LEZ decree of 27 November 2015, the government decree of 26 February 2016 and its amending decrees of 22 September 2023 and 28 November 2025, plus Regulation 715/2007 and VCRO art. 1.1.2. All ten PASS; four MINOR findings. Predecessors are SPLIT on main; no active duplicates found."
+}

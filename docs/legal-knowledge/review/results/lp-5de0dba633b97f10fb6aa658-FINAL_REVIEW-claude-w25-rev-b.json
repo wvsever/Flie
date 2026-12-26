@@ -1,0 +1,806 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5de0dba633b97f10fb6aa658",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "937631fb930fad1edfe3cc6628e459856a8b67a7",
+  "startedAt": "2026-12-24T18:42:14Z",
+  "completedAt": "2026-12-24T18:49:21Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-29780153-35e6-43d7-878a-aa8164d64394",
+    "lk-45a1ce95-9c9f-43d9-a61b-7a36cf24d5bf",
+    "lk-67a6bba5-8b11-4c6d-bddc-728419699a71",
+    "lk-74675622-f358-4efd-92bc-bdebc885f8f4",
+    "lk-9c6ff593-9532-43fa-ae55-42384157b4a2",
+    "lk-af4c6746-9449-4849-9838-03522eb0149f",
+    "lk-be0d4e74-5566-4289-8279-f42201c4ea8a",
+    "lk-c222253d-cf7f-44b2-bc62-b358df08778e",
+    "lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa",
+    "lk-d2c91f5b-31db-4825-bc92-b1753fe9ec22",
+    "lk-da062a5b-217d-495e-bd77-e7b61fcb953d",
+    "lk-da869569-47a9-4349-a4ba-d0e85838fd20"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-29780153-35e6-43d7-878a-aa8164d64394",
+      "inputSha256": "21bf59d4193e8827a35c000182e602114f7e4e3add0224746ae5bf47a001eba9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.16.4.4.0, opening words and 6° (version from 1 October 2019, same subsection 5.16.4.4, unchanged in the 13 December 2026 consolidation) provides that the environmental permit may, for refuelling motor vehicles that stay within the company and are refuelled with LPG on site, impose conditions that derogate from subsection 5.16.4.4, which includes art. 5.16.4.4.7 § 1. The record states the rule as unconditional and omits this derogation, which is exactly the case of a construction company's own LPG fuelling point for in-company vehicles (e.g. forklifts); other active records of the same subsection carry it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add as an exception, with evidence from p-856abbf196f87981d9073c1f: 'For motor vehicles that stay within the company and are refuelled with LPG on site, the environmental permit may impose conditions that derogate from subsection 5.16.4.4, including this paragraph (art. 5.16.4.4.0, 6°); the permit then governs.' Keep the limitation that whether a company point is a subrubric 16.4 installation and what its permit says is not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64ef32f62e7ec7914f0fd324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50a3374425bce14aea75a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b52d584cba3c1f34e5f66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.4.4.0, 6° (version from 1 October 2019): the environmental permit may impose conditions derogating from subsection 5.16.4.4 for refuelling in-company vehicles refuelled with LPG on site; verified also in the 13 December 2026 consolidation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13.",
+        "Royal decree of 9 May 2001 on LPG for propelling motor vehicles (installation rules, art. 10 certificate): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "21bf59d4193e8827a35c000182e602114f7e4e3add0224746ae5bf47a001eba9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only where a company operates an LPG refuelling installation of subrubric 16.4 in the Flemish Region; the record leaves classification of a company point unverified.",
+        "blind": true
+      },
+      "notes": "Quotes, version (01/10/2019, no later version in the 13 December 2026 consolidation), scope art. 5.16.4.1.1 and its tank-lorry exclusion verified; § 1 only, atomic; no active duplicate found (lk-dd0cf62c is SPLIT history). Blocking only on the omitted art. 5.16.4.4.0, 6° permit derogation."
+    },
+    {
+      "propositionId": "lk-45a1ce95-9c9f-43d9-a61b-7a36cf24d5bf",
+      "inputSha256": "ecd98b5e85d96c9410d908b318fc658bff4076aaa8ea046822c6bd6b22e29ede",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a66fb3d4a3f3b8bf0590a346",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-678f9210e70d55ef7ac663b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e158c327a47934320e091336",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3232a84e527591c4ab1d78b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13.",
+        "VLAREM II art. 4.2.8.4.1 (transitional rules of subsection 4.2.8.4): both archived consolidations show only \"...\" as its text; content not available.",
+        "Municipal zoning plans and area-wide implementation plans (gebiedsdekkende uitvoeringsplannen): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "ecd98b5e85d96c9410d908b318fc658bff4076aaa8ea046822c6bd6b22e29ede",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may operate a classified installation (rubric 3.2) discharging domestic wastewater above the part 6 thresholds in a Flemish outlying area; site location and zoning are left open by the record.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.8.1.1 §§ 5-6 and art. 4.2.1.1 verified in both consolidations (versions 01/10/2019 and 08/04/2025, no later version); § 5 is used only to distinguish pre-treatment installations. No time limit in the text, as stated. No active duplicate (lk-d5ea6a0e is SPLIT history)."
+    },
+    {
+      "propositionId": "lk-67a6bba5-8b11-4c6d-bddc-728419699a71",
+      "inputSha256": "637f6a8542ee45114e4537666e0b2734d1b6573523020153235b217bc775129b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-145abaaa1715c10dc82d591a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02db2e97d81049b9126f7286",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78afe8f1b35fb5ef045aa0f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20f73b464d0338049121fa9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7bb40509e778f8fc5bc94f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3db7d249a093044840a689",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2b55a28b-46af-4faf-8613-1a159f6c636c": "2915690424741a0317955c592c21c4298121020caa3ddbd7c94e7ed314149c97"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13."
+      ],
+      "attestation": {
+        "propositionSha256": "637f6a8542ee45114e4537666e0b2734d1b6573523020153235b217bc775129b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a construction company operates its own fuel dispensing installation of rubric 6.5 in the Flemish Region; whether a depot pump for non-road machinery is covered is left open by the record.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.2.1.4 and scope art. 5.6.2.1.1 § 1 verified in both consolidations (01/06/2015 and 23/02/2017, no other version); no derogation in afdeling 5.6.2 for this rule found. DEPENDS_ON lk-2b55a28b digest verified current. No active duplicate (lk-d566a881 is SPLIT history)."
+    },
+    {
+      "propositionId": "lk-74675622-f358-4efd-92bc-bdebc885f8f4",
+      "inputSha256": "7755b80e30c8a3e5da4b1a4bf3181e218fdaf7e9f9f649bb3bebd9c91bbc6805",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5bef836f6ddc9fc88b4faa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8581e719ec0d3b64d2748f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13."
+      ],
+      "attestation": {
+        "propositionSha256": "7755b80e30c8a3e5da4b1a4bf3181e218fdaf7e9f9f649bb3bebd9c91bbc6805",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns fixed tanks for flammable or dangerous liquids that a construction company may operate at a Flemish depot; much of annex 5.17.2 addresses builders and experts, as the record says.",
+        "blind": true
+      },
+      "notes": "Point 6, fifth paragraph verified (annex 5.17.2 version 01/01/2025, sole version in the 13 December 2026 consolidation; introduced by the decree of 6 September 2024, in force 1 January 2025). lk-3838cabb restates this transition as timing of its point 1 rule; not a true duplicate."
+    },
+    {
+      "propositionId": "lk-9c6ff593-9532-43fa-ae55-42384157b4a2",
+      "inputSha256": "ca5d3e570a6b87b10315eb898b38cfe9ec9e3e00ffd46237677e7585fced0ccf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1bcdcfa8f9540ed1c51d8c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffb9c4dff1b9b58a38210178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19f2b75eebb667781f6db77d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df192fcf982a0c8c4cd7631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3232a84e527591c4ab1d78b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a66fb3d4a3f3b8bf0590a346",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13.",
+        "VLAREM II art. 4.2.8.4.1 (transitional rules of subsection 4.2.8.4): both archived consolidations show only \"...\" as its text; content not available.",
+        "Municipal zoning plans and area-wide implementation plans (gebiedsdekkende uitvoeringsplannen): not archived.",
+        "VLAREM II annex 2.3.1 art. 3 and annex 2C (hazardous-substance criteria): not read for this review."
+      ],
+      "attestation": {
+        "propositionSha256": "ca5d3e570a6b87b10315eb898b38cfe9ec9e3e00ffd46237677e7585fced0ccf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may operate a classified installation (rubric 3.2) discharging domestic wastewater above the part 6 thresholds in a Flemish outlying area; site location and zoning are left open by the record.",
+        "blind": true
+      },
+      "notes": "All seven § 1 conditions, the § 2 and § 4 deemed-compliance rules and the § 4 second paragraph quoted verbatim and checked; part 6 carve-out of art. 4.2.1.1 correctly stated. Art. 6.2.2.4.1 (lk-355d657b) is the part 6 counterpart, not a duplicate."
+    },
+    {
+      "propositionId": "lk-af4c6746-9449-4849-9838-03522eb0149f",
+      "inputSha256": "568b74ede9734e39f636f4fa12c7fc439c18cae82113f3436ad69ee401101b6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c444b89cb826f3da222a769a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-874aba393bb5bf67bb21fab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bdc4b891ce8b874cbec670",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20f73b464d0338049121fa9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7bb40509e778f8fc5bc94f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3db7d249a093044840a689",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2b55a28b-46af-4faf-8613-1a159f6c636c": "2915690424741a0317955c592c21c4298121020caa3ddbd7c94e7ed314149c97"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13."
+      ],
+      "attestation": {
+        "propositionSha256": "568b74ede9734e39f636f4fa12c7fc439c18cae82113f3436ad69ee401101b6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a construction company operates its own fuel dispensing installation of rubric 6.5 in the Flemish Region; whether a depot pump for non-road machinery is covered is left open by the record.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.2.1.2 quoted verbatim, version 01/06/2015 confirmed in the 13 December 2026 consolidation; scope correct. DEPENDS_ON lk-2b55a28b digest verified current."
+    },
+    {
+      "propositionId": "lk-be0d4e74-5566-4289-8279-f42201c4ea8a",
+      "inputSha256": "254ab1051b184d602afd92c7ef198e7168dd06e346fc9f0e1845c3f9dd85e263",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-521422fd200c1c2bbc84c1ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5bef836f6ddc9fc88b4faa5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13.",
+        "Annex 5.17.2 of VLAREM II as it applied before 1 January 2025: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "254ab1051b184d602afd92c7ef198e7168dd06e346fc9f0e1845c3f9dd85e263",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns fixed tanks for flammable or dangerous liquids that a construction company may operate at a Flemish depot; much of annex 5.17.2 addresses builders and experts, as the record says.",
+        "blind": true
+      },
+      "notes": "Point 6, first and second paragraphs verified verbatim; the third paragraph is correctly named as an \"andersluidende bepaling\". The pre-2025 annex text is unknown, as disclosed."
+    },
+    {
+      "propositionId": "lk-c222253d-cf7f-44b2-bc62-b358df08778e",
+      "inputSha256": "fa759e7110eed66f0a08944e9a36ae38406c0575026605b348dd21f9771523f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.16.4.4.0, opening words and 6° (version from 1 October 2019, same subsection 5.16.4.4, unchanged in the 13 December 2026 consolidation) provides that the environmental permit may, for refuelling motor vehicles that stay within the company and are refuelled with LPG on site, impose conditions that derogate from subsection 5.16.4.4, which includes art. 5.16.4.4.7 § 2. The record states the rule as unconditional and omits this derogation, which is exactly the case of a construction company's own LPG fuelling point for in-company vehicles (e.g. forklifts); other active records of the same subsection carry it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add as an exception, with evidence from p-856abbf196f87981d9073c1f: 'For motor vehicles that stay within the company and are refuelled with LPG on site, the environmental permit may impose conditions that derogate from subsection 5.16.4.4, including this paragraph (art. 5.16.4.4.0, 6°); the permit then governs.' Keep the limitation that whether a company point is a subrubric 16.4 installation and what its permit says is not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64ef32f62e7ec7914f0fd324",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50a3374425bce14aea75a4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21a789b4f2f0ea78fa7f8745",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70b52d584cba3c1f34e5f66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba11f56aec238238b457aeb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.4.4.0, 6° (version from 1 October 2019): the environmental permit may impose conditions derogating from subsection 5.16.4.4 for refuelling in-company vehicles refuelled with LPG on site; verified also in the 13 December 2026 consolidation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13."
+      ],
+      "attestation": {
+        "propositionSha256": "fa759e7110eed66f0a08944e9a36ae38406c0575026605b348dd21f9771523f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only where a company operates an LPG refuelling installation of subrubric 16.4 in the Flemish Region; the record leaves classification of a company point unverified.",
+        "blind": true
+      },
+      "notes": "Quotes of § 2 and its 120-litre exception (1° and 2°) verified against both consolidations; the unresolved cross-reference to art. 5.16.4.2.1 is correctly disclosed. No active duplicate found. Blocking only on the omitted art. 5.16.4.4.0, 6° permit derogation."
+    },
+    {
+      "propositionId": "lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa",
+      "inputSha256": "c7f5c3c9f38944548190a440e270cb760d845c82aee758c032335b869bbd1ee6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cd95106dffec1588818dde70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13.",
+        "Force in the Flemish Region of the royal decree of 21 October 1968 (only a Justel copy with publisher notes is archived; Council of State judgment no. 52.260 not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "c7f5c3c9f38944548190a440e270cb760d845c82aee758c032335b869bbd1ee6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may store dangerous gases (e.g. propane) in fixed tanks of rubric 17.1.2.2 at a Flemish depot.",
+        "blind": false
+      },
+      "notes": "Arts. 5.17.3.3.1 §§ 1-2, 5.17.3.3.16 and 5.17.3.3.17 verified in both consolidations; art. 5.17.3.3.16 is indeed absent from the art. 5.17.3.3.17 list. The Justel note on the royal decree of 21 October 1968 is reported accurately as publisher information and its force is left open. Attested non-blind because the member is listed in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-d2c91f5b-31db-4825-bc92-b1753fe9ec22",
+      "inputSha256": "3e39d73d690fecfcc90a23ed891499443b7c8fe78ea1ab17d43c36a70c2edc0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-19f2b75eebb667781f6db77d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df192fcf982a0c8c4cd7631",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3232a84e527591c4ab1d78b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9c6ff593-9532-43fa-ae55-42384157b4a2": "ca5d3e570a6b87b10315eb898b38cfe9ec9e3e00ffd46237677e7585fced0ccf"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13.",
+        "VLAREM II art. 4.2.8.4.1 (transitional rules of subsection 4.2.8.4): both archived consolidations show only \"...\" as its text; content not available.",
+        "Municipal zoning plans and area-wide implementation plans (gebiedsdekkende uitvoeringsplannen): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "3e39d73d690fecfcc90a23ed891499443b7c8fe78ea1ab17d43c36a70c2edc0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may operate a classified installation (rubric 3.2) discharging domestic wastewater above the part 6 thresholds in a Flemish outlying area; site location and zoning are left open by the record.",
+        "blind": true
+      },
+      "notes": "§ 3 quoted verbatim and verified; exceptions (area-wide implementation plan, existing IBA) correct. DEPENDS_ON lk-9c6ff593 digest verified current."
+    },
+    {
+      "propositionId": "lk-da062a5b-217d-495e-bd77-e7b61fcb953d",
+      "inputSha256": "e5710d293acaf5179674e416894857b79ad332927aaaff2ab530c1ba893bebef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "evidenceIds": ["e8"],
+          "explanation": "The record adds the point 1 rule that openings of private heating-oil tanks under 5,000 kg lie above the maximum fuel level. Point 1 belongs to the annex version that applies to tanks built from 1 January 2025 (point 6, first paragraph), while this record concerns tanks built before that date; placed beside the fourth-paragraph exemption without that temporal scope it may be read as applying to older tanks. A similar openings rule is held by lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20 (chapter 6.5).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Either drop the point 1 openings rule from the title and exception, or state that it is a point 1 requirement for tanks built from 1 January 2025 and refer to lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-898beabcb97888fa6bf65810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-521422fd200c1c2bbc84c1ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5bef836f6ddc9fc88b4faa5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-be0d4e74-5566-4289-8279-f42201c4ea8a": "254ab1051b184d602afd92c7ef198e7168dd06e346fc9f0e1845c3f9dd85e263"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13.",
+        "Annex 5.17.2 of VLAREM II as it applied before 1 January 2025: not archived.",
+        "VLAREM II articles setting when the general inspection (algemeen onderzoek) of each tank type falls due: not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "e5710d293acaf5179674e416894857b79ad332927aaaff2ab530c1ba893bebef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns fixed tanks for flammable or dangerous liquids that a construction company may operate at a Flemish depot; much of annex 5.17.2 addresses builders and experts, as the record says.",
+        "blind": true
+      },
+      "notes": "Point 6, third and fourth paragraphs and point 1 quotes verified verbatim. EXCEPTION_TO lk-be0d4e74 digest verified current. Minor only."
+    },
+    {
+      "propositionId": "lk-da869569-47a9-4349-a4ba-d0e85838fd20",
+      "inputSha256": "6c4965f96f0d51cefbd46394e6379a98056733c25d6d1edfd8882e588c0e7b36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e2", "e8"],
+          "explanation": "Arts. 5.6.1.2.8 § 1, 8° and 5.17.4.2.8 § 1, 9° (versions from 1 January 2025) require a tightness test at every limited inspection on the tanks named in art. 5.6.1.2.11 § 5 and art. 5.17.4.2.11 § 6, i.e. the tanks exempted here. The exemption is stated correctly, but a user may miss that it carries this compensating test (stated in lk-f27039f0-5b21-4326-aae1-00713850c28e).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation or typed link: exempted tanks undergo a tightness test at each limited inspection (art. 5.6.1.2.8 § 1, 8°; art. 5.17.4.2.8 § 1, 9°), see lk-f27039f0-5b21-4326-aae1-00713850c28e.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38d0ed5c817b306df9cbf997",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21b3ce47e643b0f82c0add35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f49ea190a66ab053235f03ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b761213e52dbe9459354ca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.6.1.2.8 § 1, 8°: tightness test for tanks of art. 5.6.1.2.11 § 5."
+        },
+        {
+          "passageId": "p-f944a07956ca007ccff8f119",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.17.4.2.8 § 1, 9°: tightness test for tanks of art. 5.17.4.2.11 § 6."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b380981e-24ca-42cd-a683-95e77faaf170": "9fc9117c7229ee2c07eef530c2a886dec22efb13d4ae544a44ce39e48839adc3",
+        "lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5": "272ddab096122686430517e4cccf096e6774bd89aeb83664cfd64e760376a3e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees: not archived/not read; currency checked only against the archived Codex Vlaanderen consolidations of flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13.",
+        "Delimitation of water-catchment areas and protection zones under the decree of 27 March 1985: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "6c4965f96f0d51cefbd46394e6379a98056733c25d6d1edfd8882e588c0e7b36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a construction company operates existing underground tanks for flammable or dangerous liquids at a Flemish depot; existing-tank status and zone location are left open by the record.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.2.11 §§ 1, 4-6 and art. 5.17.4.2.11 §§ 1, 5-7 verified in both consolidations (sole version 01/01/2025); thresholds, groups and the replacement rule correct; the lk-e8b5c100 and lk-afb89ab8 references to these exemptions are cross-references, not duplicates. EXCEPTION_TO lk-b380981e and DEPENDS_ON lk-cd42dfc7 digests verified current. Minor only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.3,
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.9,
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7"
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW of 12 changed or split-successor VLAREM II records against the archived Codex consolidations (base and 13 December 2026). Two LPG records blocked on the omitted art. 5.16.4.4.0, 6° permit derogation; others pass."
+}

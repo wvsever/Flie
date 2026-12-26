@@ -19,7 +19,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Edited reference texts, not official sources and not citable | [docs/reference-texts/README.md](reference-texts/README.md) |
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
-| Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; LR7-E retrieval implemented; two LR7-G audits run; further phases open) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) · [Retrieval modes](legal-knowledge/review/lr7-e-retrieval.md) · [Scenario audit](legal-knowledge/review/lr7-g-scenario-audit.md) |
+| Belgian legal knowledge scope, quality dimensions and rejection remediation (LR7-A/B validated; LR7-E retrieval implemented; LR7-G audits and end tests run; further phases open) | [ADR 0061](adr/0061-belgian-legal-knowledge-quality.md) · [LR7 implementation contract](legal-knowledge/review/quality-dimensions.md) · [Assessment tooling and execution](legal-knowledge/review/lr7-b-quality-assessments.md) · [Retrieval modes](legal-knowledge/review/lr7-e-retrieval.md) · [Scenario audit](legal-knowledge/review/lr7-g-scenario-audit.md) |
 | Custom merge queue (personal GitHub account) | [Merge queue](merge-queue.md) |
 | CI routing of dispatched runs and recovery from infrastructure failures | [ADR 0062](adr/0062-ci-routing-and-infrastructure-recovery.md) · [CI/CD](deployment.md#cicd) · [Merge queue](merge-queue.md#ci-failures-and-recovery) |
 | Running the legal review factory through GitHub Actions (for sessions with only GitHub access) | [docs/legal-knowledge/review/remote-execution.md](legal-knowledge/review/remote-execution.md) |
@@ -50,6 +50,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Second legal reading, 24 December 2026: more business cases, BC79 to BC93, and what was left out | [docs/legal-analysis-2026-12-24.md](legal-analysis-2026-12-24.md) |
 | Legal reading of 23 December 2026: new business cases BC48 to BC63 and what was left out | [docs/legal-analysis-2026-12-23.md](legal-analysis-2026-12-23.md) |
 | Analysis of the open items of 24 December 2026: how far Flie can go, and BC64 to BC78 | [docs/open-items-analysis-2026-12-24.md](open-items-analysis-2026-12-24.md) |
+| Legal review of the BC tickets by AI specialist agents, 24 December 2026: findings, corrections and what stays open | [docs/legal-review-2026-12-24.md](legal-review-2026-12-24.md) |
 | Decisions awaiting the owner: what is open now, with the full items in `docs/owner-decisions/` | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
@@ -74,6 +75,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Public demo mode decision | [docs/adr/0016-public-demo-mode.md](adr/0016-public-demo-mode.md) |
 | Official attendance ports decision | [docs/adr/0017-official-attendance-ports.md](adr/0017-official-attendance-ports.md) |
 | Qualify the CIaO connection in simulation (runbook) | [docs/ciao-qualification.md](ciao-qualification.md) |
+| Qualify the Catena connection in simulation (runbook) | [docs/catena-qualification.md](catena-qualification.md) |
 | Qualify the BillRetainment connection in simulation (runbook) | [docs/billretainment-qualification.md](billretainment-qualification.md) |
 | CIaO adapter decision | [docs/adr/0018-ciao-adapter.md](adr/0018-ciao-adapter.md) |
 | Restricted official identifiers decision | [docs/adr/0019-official-identifiers.md](adr/0019-official-identifiers.md) |
@@ -120,9 +122,19 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Leave taken and left decision | [docs/adr/0142-leave-balances.md](adr/0142-leave-balances.md) |
 | Trainings and refunds decision | [docs/adr/0143-trainings.md](adr/0143-trainings.md) |
 | Apprentices and young workers decision | [docs/adr/0144-apprentices.md](adr/0144-apprentices.md) |
+| Encrypted personal records decision | [docs/adr/0153-encrypted-personal-records.md](adr/0153-encrypted-personal-records.md) |
+| Flexi-jobs decision | [docs/adr/0154-flexi-jobs.md](adr/0154-flexi-jobs.md) |
+| Student contracts decision | [docs/adr/0155-student-contracts.md](adr/0155-student-contracts.md) |
+| Written requests of workers decision | [docs/adr/0156-worker-requests.md](adr/0156-worker-requests.md) |
+| Toilets, canteen and first aid on a site decision | [docs/adr/0149-site-facilities.md](adr/0149-site-facilities.md) |
+| Pollution on a site decision | [docs/adr/0150-pollution-log.md](adr/0150-pollution-log.md) |
+| Signs around the work decision | [docs/adr/0151-signs-around-the-work.md](adr/0151-signs-around-the-work.md) |
+| Pumping groundwater decision | [docs/adr/0152-pumping-log.md](adr/0152-pumping-log.md) |
 | Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
 | Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
 | Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |
+| Site records without a signal decision | [docs/adr/0175-site-records-without-a-signal.md](adr/0175-site-records-without-a-signal.md) |
+| Technician's page on the work order decision | [docs/adr/0176-technicians-job-page.md](adr/0176-technicians-job-page.md) |
 | Waste removals per site decision | [docs/adr/0115-waste-removals.md](adr/0115-waste-removals.md) |
 | Collective agreements behind Flie's figures decision | [docs/adr/0074-collective-agreement-sources.md](adr/0074-collective-agreement-sources.md) |
 | Dust rules on Flemish sites decision | [docs/adr/0075-flemish-dust-rules.md](adr/0075-flemish-dust-rules.md) |
@@ -145,6 +157,44 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Quotation follow-up decision | [docs/adr/0134-quotation-follow-up.md](adr/0134-quotation-follow-up.md) |
 | Supplier invoices to pay decision | [docs/adr/0135-supplier-invoices-to-pay.md](adr/0135-supplier-invoices-to-pay.md) |
 | Bankruptcy claim files decision | [docs/adr/0136-bankruptcy-claim-files.md](adr/0136-bankruptcy-claim-files.md) |
+| Early start within the withdrawal period decision | [docs/adr/0145-early-start-within-withdrawal-period.md](adr/0145-early-start-within-withdrawal-period.md) |
+| Parties who do not deliver decision | [docs/adr/0146-shortcomings.md](adr/0146-shortcomings.md) |
+| Stopped jobs decision | [docs/adr/0147-stopped-jobs.md](adr/0147-stopped-jobs.md) |
+| Renovation loans decision | [docs/adr/0148-renovation-loans.md](adr/0148-renovation-loans.md) |
+| Advance on a public contract decision | [docs/adr/0157-public-contract-advance.md](adr/0157-public-contract-advance.md) |
+| Claims on a payment decision | [docs/adr/0158-claims-on-a-payment.md](adr/0158-claims-on-a-payment.md) |
+| Visits by an inspectorate decision | [docs/adr/0159-inspection-visits.md](adr/0159-inspection-visits.md) |
+| Nine points for a self-employed person decision | [docs/adr/0160-nine-points-sheet.md](adr/0160-nine-points-sheet.md) |
+| Extra work approved by the customer decision | [docs/adr/0163-extra-work-approved-by-the-customer.md](adr/0163-extra-work-approved-by-the-customer.md) |
+| Handover file shared with the customer decision | [docs/adr/0164-handover-file-shared-with-the-customer.md](adr/0164-handover-file-shared-with-the-customer.md) |
+| VAT treatment per invoice line decision | [docs/adr/0165-vat-treatment-per-invoice-line.md](adr/0165-vat-treatment-per-invoice-line.md) |
+| Reduced VAT rates for special buildings decision | [docs/adr/0174-reduced-vat-rates-for-special-buildings.md](adr/0174-reduced-vat-rates-for-special-buildings.md) |
+| Premium facts on a quotation line decision | [docs/adr/0166-premium-facts-on-a-quotation-line.md](adr/0166-premium-facts-on-a-quotation-line.md) |
+| Permit file and checklist for guiding traffic decision | [docs/adr/0167-permit-file-and-signal-checklist.md](adr/0167-permit-file-and-signal-checklist.md) |
+| Voluntary overtime and recovery year decision | [docs/adr/0168-overtime-counters.md](adr/0168-overtime-counters.md) |
+| Reminders for open paperwork decision | [docs/adr/0171-open-paperwork-reminders.md](adr/0171-open-paperwork-reminders.md) |
+| Links between papers decision | [docs/adr/0172-links-between-papers.md](adr/0172-links-between-papers.md) |
+| Invoices started from a contract period or a stop sheet decision | [docs/adr/0173-invoices-started-from-a-paper.md](adr/0173-invoices-started-from-a-paper.md) |
+| Interest and costs on a late payment decision | [docs/adr/0177-interest-and-costs-on-late-payment.md](adr/0177-interest-and-costs-on-late-payment.md) |
+| Matching a bank file decision | [docs/adr/0178-matching-a-bank-file.md](adr/0178-matching-a-bank-file.md) |
+| Handing invoices to a Peppol provider decision | [docs/adr/0184-handing-invoices-to-a-peppol-provider.md](adr/0184-handing-invoices-to-a-peppol-provider.md) |
+| Invoices waiting at the Peppol provider decision | [docs/adr/0185-invoices-waiting-at-the-peppol-provider.md](adr/0185-invoices-waiting-at-the-peppol-provider.md) |
+| Declaring subcontractors in Catena decision | [docs/adr/0187-declaring-subcontractors-in-catena.md](adr/0187-declaring-subcontractors-in-catena.md) |
+| Documents of a project decision | [docs/adr/0188-documents-of-a-project.md](adr/0188-documents-of-a-project.md) |
+| Photos of events and signed papers decision | [docs/adr/0189-photos-of-events-and-signed-papers.md](adr/0189-photos-of-events-and-signed-papers.md) |
+| Letters e-mailed from Flie decision | [docs/adr/0190-letters-by-email.md](adr/0190-letters-by-email.md) |
+| Handover files in one download decision | [docs/adr/0195-handover-files-in-one-download.md](adr/0195-handover-files-in-one-download.md) |
+| Later orders of a prevention measure decision | [docs/adr/0196-later-orders-of-a-prevention-measure.md](adr/0196-later-orders-of-a-prevention-measure.md) |
+| Payment file for the bank decision | [docs/adr/0179-payment-file-for-the-bank.md](adr/0179-payment-file-for-the-bank.md) |
+| One worker record fills in another decision | [docs/adr/0180-links-between-worker-records.md](adr/0180-links-between-worker-records.md) |
+| Visits planned from a maintenance contract decision | [docs/adr/0181-visits-planned-from-a-contract.md](adr/0181-visits-planned-from-a-contract.md) |
+| Worksheet for catch-up rest and the limit of 143 hours decision | [docs/adr/0182-recovery-worksheet.md](adr/0182-recovery-worksheet.md) |
+| Estimate of a job against its recorded cost decision | [docs/adr/0191-estimate-against-cost.md](adr/0191-estimate-against-cost.md) |
+| Defects reported by customers decision | [docs/adr/0193-defects-reported-by-customers.md](adr/0193-defects-reported-by-customers.md) |
+| Weeks given to payroll decision | [docs/adr/0199-weeks-given-to-payroll.md](adr/0199-weeks-given-to-payroll.md) |
+| Acceptance records per phase and signed on screen decision | [docs/adr/0194-acceptance-records.md](adr/0194-acceptance-records.md) |
+| Asbestos, pumped water, working hours and dewatering per region decision | [docs/adr/0197-more-regional-rules.md](adr/0197-more-regional-rules.md) |
+| Own asbestos removal and the coordinator's file decision | [docs/adr/0198-own-asbestos-removal-and-coordinator-file.md](adr/0198-own-asbestos-removal-and-coordinator-file.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

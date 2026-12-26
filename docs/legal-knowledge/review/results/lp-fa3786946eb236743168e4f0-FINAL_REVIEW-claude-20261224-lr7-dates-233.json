@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fa3786946eb236743168e4f0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-233"
+  },
+  "baseCommit": "131ffdb53278ba59de55f15bb8f5f4cad3c00ea3",
+  "startedAt": "2026-12-25T19:41:40Z",
+  "completedAt": "2026-12-25T19:47:49Z",
+  "assigned": ["lk-82289a70-5bd6-40c2-a446-d272a7c49b16"],
+  "items": [
+    {
+      "propositionId": "lk-82289a70-5bd6-40c2-a446-d272a7c49b16",
+      "inputSha256": "ec8eebf0164c4c7c0eca3dfe9e55750ebc4fd09ea3a9580cef8838a8e497112a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "explanation": "The record leaves the class 3 limits to verification. In the archived classification list, rubric 2.2.3 a) 1° and b) 1° are class 3 up to 25 m³ of storage or composting space; c) 1° is class 3 up to 25 m³ and only with the company's own source material. Larger facilities are class 1 or 2 and get no exemption from this article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Optionally name the 25 m³ limit and, for c), the own-material condition."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archived Codex text of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) still has arts. 5.2.2.3.1 and 5.2.2.3.2 with the same wording, version start 2009-03-01 and no end date, so OPEN_ENDED is supported.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Optionally mention the check against the later archived text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77429acdab900d1a1e5f00cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c55341d9384d71e5657e7014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a92fa3d8172b7163529041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-793d3fd5fc485f34c5110bdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b539a484b5d330c5db0b562",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e1c682c8990f7900eb87d01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69e3a2c47044ff88fad3a16b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-394704ef61e66b599139474b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Flemish Government of 19 September 2008 amending VLAREM I and II (not archived): its own entry-into-force and transitional articles were not read. The date rests on the Codex version marker."
+      ],
+      "attestation": {
+        "propositionSha256": "ec8eebf0164c4c7c0eca3dfe9e55750ebc4fd09ea3a9580cef8838a8e497112a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a company that itself runs a class 3 composting facility under rubric 2.2.3 a), b) or c) in Flanders, for example a contractor composting its own green waste.",
+        "blind": true
+      },
+      "notes": "Exemption article and scope article both start on 2009-03-01 and have no end date. The general transitional rules for existing facilities (arts. 3.1.1 and 3.2.1.2) defer stricter rules or keep stricter permit conditions; they set no later start for this exemption. The 2009 correction decree changes 5.2.2.3.9 and 5.2.2.3bis.4, not these articles. The general weighbridge rule (5.2.1.2 § 2) yields to provisions of the decree itself; its mandatory case is for removal of third-party waste."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 131ffdb53278ba59de55f15bb8f5f4cad3c00ea3",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 131ffdb53278ba59de55f15bb8f5f4cad3c00ea3",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.0
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ]
+}

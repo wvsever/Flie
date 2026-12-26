@@ -1,0 +1,996 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7be030a90e05691bae6c3e9d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "startedAt": "2026-12-24T19:26:34Z",
+  "completedAt": "2026-12-24T19:26:34Z",
+  "assigned": [
+    "lk-771179e8-347f-4706-88ff-8105fa664222",
+    "lk-96396793-bddd-4bcd-b56c-51f2d2905984",
+    "lk-9cedb7f5-3bb1-4b1a-8a37-2786d3613127",
+    "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004",
+    "lk-9dc48910-e224-4416-8c06-1d58c9b54653",
+    "lk-a052ff94-322a-4b11-8914-ff38ddd1d847",
+    "lk-a245564b-46e0-4d9c-8d19-f45488971268",
+    "lk-ac6b03ad-0e0c-41a8-942b-36915c6f4c4f",
+    "lk-ae6f76b9-e4b1-48b0-9637-e527ac82dab2",
+    "lk-b1926e16-2ba8-4b54-8d64-bdec0961bba8",
+    "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+    "lk-b41805ad-658b-48e7-9833-2a7f554db564",
+    "lk-bd3436e8-b658-45d8-9577-1b3631758646",
+    "lk-c1795a55-fed3-4649-94fe-d4c52480a4e4",
+    "lk-c3b4f36e-e210-43dd-a3fe-809ecb75e6d8",
+    "lk-c9545be5-16fd-41cb-8854-a6a734abfa32",
+    "lk-cfc2b2b3-7982-4221-ba55-9a8a715b413a",
+    "lk-d1fd0af1-34e2-4593-89a8-a3a178b523a5",
+    "lk-d6a33767-172a-41d9-bf3f-c7dec8e88649",
+    "lk-da620e4c-ed14-48f7-97df-49ff3da1c0c4",
+    "lk-daae251f-783b-4133-bd5b-b2253e6ccc8e",
+    "lk-dcadd623-d53f-43a0-beb9-f4f6f0121855",
+    "lk-e1900a81-44fe-4ab1-ab38-34707b0e5a74",
+    "lk-f3ff72f5-2668-4048-a284-052abd5399b3",
+    "lk-f64d21e3-c05c-452a-a406-279fc0d93d6c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-771179e8-347f-4706-88ff-8105fa664222",
+      "inputSha256": "7441d3d9dbaccced2c6243ab9f3069b146fb80d618c9f03ecf259146dc1139d7",
+      "outputSha256": "dc7f605972b74440dea883a90d1005d2fdf5071fdb19f0f7eeabe56b0c1308cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the quoted parts: art. 6.1.0.1, on the general application of Part 6, stands in its version from 23 February 2017. VLAREM II art. 6.4.0.1 § 3 itself has stood in this wording since 5 September 2016. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-9976044fa3d49ebaa757daec",
+            "p-0e7982394fbcb8339ab42f41",
+            "p-85cdfed268a1e836b8e40f53"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e7982394fbcb8339ab42f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cdfed268a1e836b8e40f53",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-96396793-bddd-4bcd-b56c-51f2d2905984",
+      "inputSha256": "6a91f8f08c5dccb593ab7cc1fdf5363e4b152db93e92130c3f4e9481cc05741b",
+      "outputSha256": "9e5186d7a6defbe65a601644e348eccf24b507572b4b5cc43f8b128aa9a01c7e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the rule on existing tanks, art. 5.17.4.3.19, is quoted in its version from 6 December 2026. VLAREM II art. 5.17.4.3.6 itself has stood in this wording since 1 June 2015, so for the main rule the date is later than strictly necessary. Version starts are those shown in the archived Codex Vlaanderen texts of VLAREM II. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-c9ed5dd257ba3d9fa7a8bb6b",
+            "p-dc4532a46ae34281904ad981",
+            "p-baad0e64b29a1faf9b81c653",
+            "p-c9a210e837452422877c7c3c",
+            "p-7e83b987aeafc0ebd7c0dbaf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9ed5dd257ba3d9fa7a8bb6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9cedb7f5-3bb1-4b1a-8a37-2786d3613127",
+      "inputSha256": "de3f2f22b69840241c73341bdb09c8ec4ad75e77346b856f3fde49f987726cf8",
+      "outputSha256": "e1097be7a7e9dd91521d076f24f7091e9e4a120e86f2aa23ddf8dc09a82d1f83",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of VLAREM II art. 5.17.4.3.4; the Flemish government decree of 6 September 2024 (art. 72) enters into force on the same day. The scope and replacement provisions quoted with it are older. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-86de77c570fa47688dc2326d", "p-9277940993c007a797e02c9a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86de77c570fa47688dc2326d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9277940993c007a797e02c9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004",
+      "inputSha256": "80221ce5516a7727ac23e67f08593e061ba493b2f7ae77be60e5668f0626ab85",
+      "outputSha256": "e7827f2c0e513314aebb8727ba8fd43337536a8f7e377895077ad983c03a5a23",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: the chapter scope and exclusions of VLAREM II art. 5.30.0.1 stand in their version from 23 February 2017; the ban of art. 5.30.0.8 stands in its version from 31 March 2012. The REACH text quoted for context does not set this date. The royal decree of 23 October 2001 to which the ban refers is not archived. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-8dc654b5a70d1805a3779db4",
+            "p-ffc6fab444f0ddab28846390",
+            "p-5ab25b265ec9f7e7ffe9d0f5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8dc654b5a70d1805a3779db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc6fab444f0ddab28846390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab25b265ec9f7e7ffe9d0f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9dc48910-e224-4416-8c06-1d58c9b54653",
+      "inputSha256": "5ac19f25d9a54ea7d4813d9b69999b38194d6f062dd7a11f2f10bd772e2b85e3",
+      "outputSha256": "8cf0913d8022e42084f2a99f052433523bf9eabc03b4687bcb8d05f5a5ddf01a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the quoted parts: classification rubric 12.2, which marks the scope, stands in its version from 3 November 2026. VLAREM II art. 6.13.2.2 itself has stood in this wording since 12 December 2022, so for the main rule the date is later than strictly necessary. VLAREMA art. 5.2.8.5 § 2 let transformers with 0.005 to 0.05 per cent PCBs be removed by 31 December 2025 at the latest; that date had passed when this period starts, and on the archived text only the cleaning route remains.",
+          "resolutionEvidence": [
+            "p-3dfc7ebd22b1cfd32256f987",
+            "p-e6e80961ced80856567e1114",
+            "p-3ceb006e840b8c29a7e7fe96",
+            "p-a4b8537bc20f041fa3930453"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6e80961ced80856567e1114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b8537bc20f041fa3930453",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a052ff94-322a-4b11-8914-ff38ddd1d847",
+      "inputSha256": "de1b09c71a47bdf92c8e5cac389bdc3e4f252aade48beb12673b87d255b7170a",
+      "outputSha256": "4a4c0e860173fc6bdf9190d80e4fb7e431e13682a94b0af208e46f828d15a408",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the rule on existing tanks, art. 5.17.4.3.19, is quoted in its version from 6 December 2026. VLAREM II art. 5.17.4.3.6 itself has stood in this wording since 1 June 2015, so for the main rule the date is later than strictly necessary. Version starts are those shown in the archived Codex Vlaanderen texts of VLAREM II. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-c9ed5dd257ba3d9fa7a8bb6b",
+            "p-dc4532a46ae34281904ad981",
+            "p-baad0e64b29a1faf9b81c653",
+            "p-c9a210e837452422877c7c3c",
+            "p-7e83b987aeafc0ebd7c0dbaf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9ed5dd257ba3d9fa7a8bb6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a245564b-46e0-4d9c-8d19-f45488971268",
+      "inputSha256": "6663812b6723ae4ffc982bf36be6aa44b60847953bee0053ae8668561cbfe0ce",
+      "outputSha256": "533d125b3813f97354338f4d61e3cad78035b2d0c99f9d1d2ef43207f97d866e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of VLAREM II art. 4.4.8.1; the article holds no later first-application date. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-e061048d245091fd77265e80"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e061048d245091fd77265e80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ac6b03ad-0e0c-41a8-942b-36915c6f4c4f",
+      "inputSha256": "d6b892038910b0db9a9f4a73ea1f76551de237046d37deede4a875579977501f",
+      "outputSha256": "92448cbb65883484d6da891d49ee0ad81d059969dd04cfb0ba8e0db17a0e4b81",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of VLAREM II art. 6.13.2.6: chapter 6.13 was replaced by art. 45 of the Flemish government decree of 24 June 2022, in force on 12 December 2022 according to the Codex. The ministerial decree that set this date is not archived, and no transitional rule was found for the chapter, except for existing transformers in art. 6.13.2.2 itself. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-1e1c7f43835c4003fa42e83b",
+            "p-12b7ee8841ef85945cd4f3bf",
+            "p-fd76128f3e8b032d22383fab"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e1c7f43835c4003fa42e83b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7ee8841ef85945cd4f3bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd76128f3e8b032d22383fab",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ae6f76b9-e4b1-48b0-9637-e527ac82dab2",
+      "inputSha256": "64412d6211e9fe373e8dfeb3f35a1353a1d58aac0ec85ea6b165093d81be065c",
+      "outputSha256": "8cf02399713eb48471ac33c1bec35d1bd514c2f7c474c84df3576983cde7d26d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the quoted parts: classification rubric 12.2, which marks the scope, stands in its version from 3 November 2026. VLAREM II art. 6.13.2.2 itself has stood in this wording since 12 December 2022, so for the main rule the date is later than strictly necessary. VLAREMA art. 5.2.8.5 § 2 let transformers with 0.005 to 0.05 per cent PCBs be removed by 31 December 2025 at the latest; that date had passed when this period starts, and on the archived text only the cleaning route remains.",
+          "resolutionEvidence": [
+            "p-3dfc7ebd22b1cfd32256f987",
+            "p-e0ec376cb411efd47c1f27e0",
+            "p-3ceb006e840b8c29a7e7fe96",
+            "p-a4b8537bc20f041fa3930453"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b8537bc20f041fa3930453",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b1926e16-2ba8-4b54-8d64-bdec0961bba8",
+      "inputSha256": "90c9938a88a3622b981c24f235bc58cf458b92b6ae46a150207dc2d521352870",
+      "outputSha256": "42f04ea65b7a72e589953f24a8aab15f4860cc5482be4edd9a4c02e19923aa55",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived versions of VLAREM II arts. 5.16.4.4.8 and 5.16.4.4.0. The Codex shows no start date for the scope article 5.16.4.1.1. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-456e951fd3b2b9ba0805da11",
+            "p-c9ffa5f2eab02809d73146bb",
+            "p-856abbf196f87981d9073c1f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-456e951fd3b2b9ba0805da11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9ffa5f2eab02809d73146bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+      "inputSha256": "746e35882be2d508c3bdb6f957ae6a966d09c5765448d16b83554b503b326349",
+      "outputSha256": "80e30ee05484bafbb19d77eabf1cd9bd3debc217c163515ae9088cb2796af9c2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of VLAREM II art. 5.16.3.3; the scope provisions quoted with it are older or undated. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-f289fe1ffb5ee0adb958e3b1", "p-5e16bd475214ec7e16606597"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b41805ad-658b-48e7-9833-2a7f554db564",
+      "inputSha256": "cd693c2cacdb895fe2bf14fd423583009dfcf3c93788919ddef52296231b9e3b",
+      "outputSha256": "3b23a7b2e329fff5ca38166f69ae2f96016daa644da7c7473647ea87091d8b4b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the quoted parts: art. 6.1.0.1, on the general application of Part 6, stands in its version from 23 February 2017. VLAREM II art. 6.4.0.1 § 5 itself has stood in this wording since 5 September 2016. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-9976044fa3d49ebaa757daec",
+            "p-0e7982394fbcb8339ab42f41",
+            "p-cd4d0620b084098af773fd9c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9976044fa3d49ebaa757daec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e7982394fbcb8339ab42f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4d0620b084098af773fd9c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bd3436e8-b658-45d8-9577-1b3631758646",
+      "inputSha256": "30d7e0e416f343c2e174f41a69e34c295dd938e889ee139af0c6ce89b31520a4",
+      "outputSha256": "d9b4509fd0d52b91f3c214db178ad4db77980c44feb0db367fb8516ff094027d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the definition quoted from art. 1.1.2 stands in its version from 12 December 2026, and the rule on existing tanks, art. 5.17.4.3.19, in its version from 6 December 2026. VLAREM II art. 5.17.4.3.6 itself has stood in this wording since 1 June 2015, so for the main rule the date is later than strictly necessary. Version starts are those shown in the archived Codex Vlaanderen texts of VLAREM II. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-c9ed5dd257ba3d9fa7a8bb6b",
+            "p-dc4532a46ae34281904ad981",
+            "p-7fe55cd0474f3b2d6fe48c65"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9ed5dd257ba3d9fa7a8bb6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c1795a55-fed3-4649-94fe-d4c52480a4e4",
+      "inputSha256": "8b6bab5cae9088864b71033923457c02ce486cdc9d88a2823f3a4e1fe480a451",
+      "outputSha256": "ebcfdb490ea0b617f2a76eb313e35c958f83543c3198ba1d61f649c283ff9d6f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the quoted parts: classification rubric 12.2, which marks the scope, stands in its version from 3 November 2026. VLAREM II art. 6.13.2.2 itself has stood in this wording since 12 December 2022, so for the main rule the date is later than strictly necessary. VLAREMA art. 5.2.8.5 § 2 let transformers with 0.005 to 0.05 per cent PCBs be removed by 31 December 2025 at the latest; that date had passed when this period starts, and on the archived text only the cleaning route remains.",
+          "resolutionEvidence": [
+            "p-3dfc7ebd22b1cfd32256f987",
+            "p-e0ec376cb411efd47c1f27e0",
+            "p-3ceb006e840b8c29a7e7fe96",
+            "p-a4b8537bc20f041fa3930453"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b8537bc20f041fa3930453",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c3b4f36e-e210-43dd-a3fe-809ecb75e6d8",
+      "inputSha256": "59c0a96ad71260cfc1151f6b972078a28094f76bcbb86e7d89d7269f864a6350",
+      "outputSha256": "696024d3084a2e7472eb9c9cd36c8038ea45a43af78950b70aa515fda40c06cb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of VLAREM II art. 6.13.2.5: chapter 6.13 was replaced by art. 45 of the Flemish government decree of 24 June 2022, in force on 12 December 2022 according to the Codex. The ministerial decree that set this date is not archived, and no transitional rule was found for the chapter, except for existing transformers in art. 6.13.2.2 itself. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-3f0768264cf97e3ae5065c08", "p-12b7ee8841ef85945cd4f3bf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0768264cf97e3ae5065c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7ee8841ef85945cd4f3bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c9545be5-16fd-41cb-8854-a6a734abfa32",
+      "inputSha256": "a0808d3010819deb795764f4d3904a955defd657887288d54db3ae4b77434508",
+      "outputSha256": "12fd6e02c6c2e93da49cd5cb4f212ba72778e6eb893c818976bb6692b27b6d43",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the quoted parts: classification rubric 12.2, which marks the scope, stands in its version from 3 November 2026. VLAREM II art. 6.13.2.2 itself has stood in this wording since 12 December 2022, so for the main rule the date is later than strictly necessary. VLAREMA art. 5.2.8.5 § 2 let transformers with 0.005 to 0.05 per cent PCBs be removed by 31 December 2025 at the latest; that date had passed when this period starts, and on the archived text only the cleaning route remains.",
+          "resolutionEvidence": [
+            "p-3dfc7ebd22b1cfd32256f987",
+            "p-e0ec376cb411efd47c1f27e0",
+            "p-3ceb006e840b8c29a7e7fe96",
+            "p-a4b8537bc20f041fa3930453"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b8537bc20f041fa3930453",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cfc2b2b3-7982-4221-ba55-9a8a715b413a",
+      "inputSha256": "0de477b24adb2ba45d7e39a1dceb9daeec9ff40cada6e9d6207ef3423d874d20",
+      "outputSha256": "c06117d7b046ebda586a0563a8390c8f1fc5854d1f0fcddc4d557f2b4dd44038",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts the record relies on: the definition quoted from art. 1.1.2 stands in its version from 12 December 2026, and the rule on existing tanks, art. 5.17.4.3.19, in its version from 6 December 2026. VLAREM II art. 5.17.4.3.1 itself has stood in this wording since 1 January 2025, so for the main rule the date is later than strictly necessary. Version starts are those shown in the archived Codex Vlaanderen texts of VLAREM II. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-f8d0bf10539dc2ec82eda533",
+            "p-dc4532a46ae34281904ad981",
+            "p-7fe55cd0474f3b2d6fe48c65"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8d0bf10539dc2ec82eda533",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d1fd0af1-34e2-4593-89a8-a3a178b523a5",
+      "inputSha256": "9a76781fe48347fdd18fff3fd90ce5ef5835cc42b72cf180e6ddd339bf32180b",
+      "outputSha256": "51178176eea615e4fa4d0d378e2ed0ac083fac6cb9c2cee4b6aff610e30007da",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: classification rubric 38.1, quoted for the scope, was replaced from 3 November 2026 (Flemish government decree of 11 September 2026, art. 2). VLAREM II art. 5.38.0.3 itself has stood in this wording since 1 October 2019, so for the main rule the date is later than strictly necessary. The Codex shows no start date for the scope article 5.38.0.1. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-6b2a4070f280e8cbac16ed84",
+            "p-c1e867213a6a4b2897152894",
+            "p-1ae450f7aacb3d9786fd9473",
+            "p-5fed1e84ae23034b34f2798d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b2a4070f280e8cbac16ed84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1e867213a6a4b2897152894",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ae450f7aacb3d9786fd9473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fed1e84ae23034b34f2798d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d6a33767-172a-41d9-bf3f-c7dec8e88649",
+      "inputSha256": "20ebad4ff99ab89eb6c763fa432e333c378440719fa5a8beac92788db94a1311",
+      "outputSha256": "a3dee401226fcc910240df707fd146e548ccdc570020e7600f46d9c96959cfd5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the quoted parts: classification rubric 12.2, which marks the scope, stands in its version from 3 November 2026. VLAREM II art. 6.13.2.2 itself has stood in this wording since 12 December 2022, so for the main rule the date is later than strictly necessary. VLAREMA art. 5.2.8.5 § 2 let transformers with 0.005 to 0.05 per cent PCBs be removed by 31 December 2025 at the latest; that date had passed when this period starts, and on the archived text only the cleaning route remains.",
+          "resolutionEvidence": [
+            "p-3dfc7ebd22b1cfd32256f987",
+            "p-e0ec376cb411efd47c1f27e0",
+            "p-3ceb006e840b8c29a7e7fe96",
+            "p-a4b8537bc20f041fa3930453"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dfc7ebd22b1cfd32256f987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ec376cb411efd47c1f27e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b8537bc20f041fa3930453",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-da620e4c-ed14-48f7-97df-49ff3da1c0c4",
+      "inputSha256": "26eb740ea2721e77c3ee179934ed745f63a33631088fd4530216935be9962415",
+      "outputSha256": "1282a8b0e8108776e646b9afa26cfeaf27e0b8b65f286afc40c8e83367e2f81f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: classification rubric 38.1, quoted for the scope, was replaced from 3 November 2026 (Flemish government decree of 11 September 2026, art. 2). VLAREM II art. 5.38.0.3 itself has stood in this wording since 1 October 2019, so for the main rule the date is later than strictly necessary. The Codex shows no start date for the scope article 5.38.0.1. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-6b2a4070f280e8cbac16ed84",
+            "p-f7e81a1f32572d4a67eeb4ca",
+            "p-1ae450f7aacb3d9786fd9473",
+            "p-5fed1e84ae23034b34f2798d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b2a4070f280e8cbac16ed84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e81a1f32572d4a67eeb4ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ae450f7aacb3d9786fd9473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fed1e84ae23034b34f2798d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-daae251f-783b-4133-bd5b-b2253e6ccc8e",
+      "inputSha256": "25efdaf3bfb740b9b1abaefaee79a3d9aab321a85de15254dcac3519cd2c631c",
+      "outputSha256": "3a911d3dfe283307969e4f20e517e5d76bb2959493ce6bb8f000000e3246ec69",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of VLAREM II art. 6.13.2.5: chapter 6.13 was replaced by art. 45 of the Flemish government decree of 24 June 2022, in force on 12 December 2022 according to the Codex. The ministerial decree that set this date is not archived, and no transitional rule was found for the chapter, except for existing transformers in art. 6.13.2.2 itself. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-3f0768264cf97e3ae5065c08", "p-12b7ee8841ef85945cd4f3bf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0768264cf97e3ae5065c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7ee8841ef85945cd4f3bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dcadd623-d53f-43a0-beb9-f4f6f0121855",
+      "inputSha256": "8c0e0e7460dc48c2374d6af8d54d9714208906d6046ab268d8ff595ead85e2c6",
+      "outputSha256": "ef156217c93b9a3a2a06963212fb95ea90756cbc93a12e52da881140541e5bdd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of VLAREM II art. 6.13.1.2: chapter 6.13 was replaced by art. 45 of the Flemish government decree of 24 June 2022, in force on 12 December 2022 according to the Codex. The ministerial decree that set this date is not archived, and no transitional rule was found for the chapter, except for existing transformers in art. 6.13.2.2 itself. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-eaa2ce0c302c741a4ec390a1", "p-12b7ee8841ef85945cd4f3bf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7ee8841ef85945cd4f3bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e1900a81-44fe-4ab1-ab38-34707b0e5a74",
+      "inputSha256": "725dabe488fdd2d3fc7882a48c7931a92dcc656ae60125335c852af3d64aa5f8",
+      "outputSha256": "b92aecf6e3c5166e79e84105ddd9c12db9a4838c1bcf912f66df7f6fe1498a62",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of VLAREM II art. 6.13.2.5: chapter 6.13 was replaced by art. 45 of the Flemish government decree of 24 June 2022, in force on 12 December 2022 according to the Codex. The ministerial decree that set this date is not archived, and no transitional rule was found for the chapter, except for existing transformers in art. 6.13.2.2 itself. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-3f0768264cf97e3ae5065c08", "p-12b7ee8841ef85945cd4f3bf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0768264cf97e3ae5065c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b7ee8841ef85945cd4f3bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f3ff72f5-2668-4048-a284-052abd5399b3",
+      "inputSha256": "471114d0c1d35364e007e9aa8d41b639737cb90ffaaef88f59eeba32de958618",
+      "outputSha256": "14e76cb81780d7106cdb468aeba087bc89a5c376b17d5386070dbfb1b58e5d04",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived versions of VLAREM II arts. 5.16.7.5 and 5.16.7.6. The Codex shows no start date for the scope article 5.16.7.1. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-b52c1d0eb755e94ca0fe4eaa",
+            "p-e9a8ffb50203d7a14dee1ef4",
+            "p-09b7e88886e8d64f940ab4ca",
+            "p-6a3662d9f978c762686ce1a3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b52c1d0eb755e94ca0fe4eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9a8ffb50203d7a14dee1ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09b7e88886e8d64f940ab4ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a3662d9f978c762686ce1a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f64d21e3-c05c-452a-a406-279fc0d93d6c",
+      "inputSha256": "09638b512e6f73bd8df3ddbcc720b365726aa182f1ad0eacbd5efebde177c4d5",
+      "outputSha256": "07583e046fa9f60f735aa170498f55e0778abd9707151cdf55079d81ed4a2679",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived version of VLAREM II art. 5.16.3.3. Implementing Regulation (EU) 2024/2215 of 6 September 2024, quoted for one exception, was already in force. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-f289fe1ffb5ee0adb958e3b1", "p-e42692225315c930593290ce"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-6aa26bb0-5fbe-4867-a113-1da34e31f2f7 and validate.history fr-a7a82917-93b7-4cb3-a561-2daf774b0829",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

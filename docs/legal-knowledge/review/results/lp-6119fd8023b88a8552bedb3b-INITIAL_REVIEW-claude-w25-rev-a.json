@@ -1,0 +1,651 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6119fd8023b88a8552bedb3b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "19f7a360b86d6bf0f663e0fe3f159dd2788df420",
+  "startedAt": "2026-12-24T17:53:33Z",
+  "completedAt": "2026-12-24T17:57:43Z",
+  "assigned": [
+    "lk-9c5129b6-66ae-407b-b992-a2c3e7bfaf15",
+    "lk-a27352bc-4ed5-40c3-b5f1-66b3ab6f479f",
+    "lk-a881ccb4-35c4-40cc-923a-174bb6babe71",
+    "lk-ad28743a-bd60-4ce7-b726-547b8dbb1920",
+    "lk-b3dd9174-3526-4a08-8ab5-0e7535da0388",
+    "lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40",
+    "lk-c3b17a7a-e446-4128-9d5d-4269b57dbf4b",
+    "lk-d563c5a0-88a6-42a6-a453-7472a0e781f3",
+    "lk-df0fb080-caac-4dc9-ad18-efe9bd944609",
+    "lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9c5129b6-66ae-407b-b992-a2c3e7bfaf15",
+      "inputSha256": "1545542319287c6ef26788fa39165d13c9de0b93efb94c7a70b5ba1ec93dbd42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the general duty to communicate in time and clearly with the listed content (first paragraph of the art. 26 Ghent supplementary provision, no trigger) with the 7-calendar-day delivery term of the residents' letter, which applies only to works affecting mobility or accessibility of streets (third paragraph). The conditions keep the two triggers apart, so the record is usable, but the text does not say that the 7-day letter must carry the first-paragraph content.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally add a limitation that the text does not expressly link the content list of the first paragraph to the 7-day residents' letter; or split if the corpus keeps one term per record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d1093284d0b9608052853a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "1545542319287c6ef26788fa39165d13c9de0b93efb94c7a70b5ba1ec93dbd42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Content and 7-calendar-day residents' letter of art. 26 checked word for word; art. 26.2 derogation, 26.3 adapted rules and 26.4 consequences correctly stated. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources."
+    },
+    {
+      "propositionId": "lk-a27352bc-4ed5-40c3-b5f1-66b3ab6f479f",
+      "inputSha256": "05967432824cbc5373cac5574889e126e533ca37730db28786c6d5895a90967a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 34.1 lists the measures as separate bullets. This record joins two of them: the bullet guaranteeing access to private property (homes and shops permanently accessible for pedestrians, trench filled or bridged with a pedestrian bridge with side supports) and the separate bullet requiring an intact and protected footpath along the road route (with reference to the ministerial decree of 7 May 1999, attention for blind, visually impaired and disabled persons, and protection between footpath and site and between footpath and street where the footpath runs along the works). They protect different objects, have different triggers and can be amended separately, which is the same ground on which the compound original was split into one record per bullet.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) homes and shops stay permanently accessible for pedestrians, with the trench filled or bridged by a pedestrian bridge with side supports (e1); and (b) along the road route an intact and protected footpath is always available, with the MB 7 May 1999 reference, the attention for blind, visually impaired and disabled persons and, where the footpath runs along the works, protection between footpath and site and between footpath and street (e2, e3). Keep e4 and the shared limitations on both.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c1e0f77a7e8085b245b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "05967432824cbc5373cac5574889e126e533ca37730db28786c6d5895a90967a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Wording, actor (joint commitment of City and clients) and art. 34.3 / 66 § 4 limitations are correct; only atomicity blocks. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources."
+    },
+    {
+      "propositionId": "lk-a881ccb4-35c4-40cc-923a-174bb6babe71",
+      "inputSha256": "90e983cea1e1c50ca021e6022b5772c259266c31f50b06df75d518bf00854a38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ba7e7ffb082b70e2ef16be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb44514aee0ce259a03137e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e86c0e097e2b8cdcac8be20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "90e983cea1e1c50ca021e6022b5772c259266c31f50b06df75d518bf00854a38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 37.3, para. 1 term (start immediately, at the latest within five working days; extension with thorough reasons and consultation), art. 59 working day, links to 37.2 and 37.4 verified. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources."
+    },
+    {
+      "propositionId": "lk-ad28743a-bd60-4ce7-b726-547b8dbb1920",
+      "inputSha256": "44e0fbacf58c532ad37143bd89998024a23b3216b41b8e4694062bb4cc584b0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "44e0fbacf58c532ad37143bd89998024a23b3216b41b8e4694062bb4cc584b0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 28 Ghent supplementary provision sentence on the higher road network verified; permit conditions and City power to impose deviating conditions correctly stated; 'hoger wegennet' is not defined in the regulation. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources."
+    },
+    {
+      "propositionId": "lk-b3dd9174-3526-4a08-8ab5-0e7535da0388",
+      "inputSha256": "f1c2ee3a6412efa88074afc2bc5976c94e80ce72c838537b829640a0a5a02566",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "f1c2ee3a6412efa88074afc2bc5976c94e80ce72c838537b829640a0a5a02566",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 26.2 site-board sentence and the art. 26.4 power to urge placing information boards verified; the absence of a stated duration for the 26.2 board (unlike 26.3) is correctly noted. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources."
+    },
+    {
+      "propositionId": "lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40",
+      "inputSha256": "c034253877c53c8d2736d10d45d2d33c720577612bc7bf9ab20b3efddd0854ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "c034253877c53c8d2736d10d45d2d33c720577612bc7bf9ab20b3efddd0854ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 28 works-diary sentence for category 1 works verified; actor correctly left unnamed; DEPENDS_ON target art. 50 category definitions read and bound. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources.",
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090"
+      }
+    },
+    {
+      "propositionId": "lk-c3b17a7a-e446-4128-9d5d-4269b57dbf4b",
+      "inputSha256": "2eb5af7ddab2689782c56d9aea68631db2d05b387ec7fd25638ce2007d020060",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c1e0f77a7e8085b245b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "2eb5af7ddab2689782c56d9aea68631db2d05b387ec7fd25638ce2007d020060",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 34.1 garage-entrance bullet verified word for word, including the end-of-day access unless otherwise agreed and communicated, and the possibility of specific arrangements on these terms. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources."
+    },
+    {
+      "propositionId": "lk-d563c5a0-88a6-42a6-a453-7472a0e781f3",
+      "inputSha256": "0f197b91a5165ff68c538cf4a49bf8d811e6e71ba6fcb20a2134c82ae2e6d779",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d1093284d0b9608052853a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "0f197b91a5165ff68c538cf4a49bf8d811e6e71ba6fcb20a2134c82ae2e6d779",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Fourth paragraph of the art. 26 Ghent supplementary provision (5-calendar-day direct contact with operators) verified; art. 26.1 trader arrangements and art. 26.3 cat-3 parallel correctly noted as limitations. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources."
+    },
+    {
+      "propositionId": "lk-df0fb080-caac-4dc9-ad18-efe9bd944609",
+      "inputSha256": "6dfe877574c26c5f85fb957a6761c7ad47255608d0c05b8a74c1996f52b4aa74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c1e0f77a7e8085b245b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "6dfe877574c26c5f85fb957a6761c7ad47255608d0c05b8a74c1996f52b4aa74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 34.1 trench bullet verified: filling and re-paving follow each other as closely as possible; open trench never more than 250 m unless the City expressly allowed it. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources."
+    },
+    {
+      "propositionId": "lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87",
+      "inputSha256": "05264f41eba396cd479898577bf5abe6a532d973695c6303215c22d8e14bc2eb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins in one rule (a) when and by whom provisional repair is carried out and its 5-working-day term after the end of the work in the trench or pit (art. 37.2, paras. 1-3), with (b) the separate technical method of provisional repair, which applies only to trench works of category 1 and 2 and specific works (sandy soil from the bottom to the top of the foundation, small-scale materials, lean concrete or asphalt at paving level, with City arrangements on methods; art. 37.2, last paragraph). The method has a narrower scope, a different action and a separate City power to agree other methods, so it is separately amendable; the DEPENDS_ON link to art. 50 concerns only that part.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e12", "e13", "e14", "e15"],
+          "proposedCorrection": "Keep this record for the cases in which the client repairs provisionally, that it is always the utility company or client, and the 5-working-day term (e1-e8, e16, e17), with the City's power on the term between provisional and definitive repair (e9-e11) as a condition or limitation. Move the method for category 1 and 2 trench works and specific works (e12-e15) into a new record with the DEPENDS_ON art. 50 link.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says art. 34.1 was not analysed, but art. 34.1 is in the same archived regulation: its weekend and holiday bullet requires all trenches and pits to be filled, even provisionally, to paving level before a weekend or holiday period of at least two calendar days (recorded in lk-47ab3252-091d-46b8-bb12-eb59596a0fa5), which is the clearest art. 34.1 situation calling for provisional repair.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Replace the 'not analysed' limitation with a reference to the art. 34.1 weekend and holiday filling rule (lk-47ab3252-091d-46b8-bb12-eb59596a0fa5), without stating that it is the only such situation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb44514aee0ce259a03137e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e86c0e097e2b8cdcac8be20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment or later consolidated version of the Ghent NINF regulation after the council approval of 25 January 2021: none archived, so force on the review date stays unverified",
+        "The VVSG Code for infrastructure and utility works along municipal roads (2016) as a separate document: not archived; the Ghent regulation reproduces it"
+      ],
+      "attestation": {
+        "propositionSha256": "05264f41eba396cd479898577bf5abe6a532d973695c6303215c22d8e14bc2eb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent regulation binds utility companies and other clients of utility and infrastructure works on Ghent public domain and their contractors, which a Belgian construction company may be when it executes such works in Ghent; whether a given private building site falls under it stays limited as the record states.",
+        "blind": true
+      },
+      "notes": "Quotations of art. 37.2 verified word for word; meaning correct; atomicity blocks. Read against the archived PDF (SHA-256 907f63f1…, pdftotext layout) at base 19f7a360: chapter I, arts. 1-4, 24-29, 34, 37, 49-59, 66, 68-69; no ACTIVE duplicate found among propositions citing this or other Ghent sources."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 19f7a360b86d6bf0f663e0fe3f159dd2788df420",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 19f7a360b86d6bf0f663e0fe3f159dd2788df420",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.1
+    }
+  ],
+  "notes": "Blind LR5 initial review under REVIEWER claim fence 2086 (queue request fr-1726e9e0-e1c1-41a5-9f89-4bff5dab9f9e; prepared bundle fr-60809ca9-b897-4423-88d8-b8078bc664dc). knownReviewExposure was empty; no review results, second opinions or run logs on these digests were read."
+}

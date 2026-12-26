@@ -1,0 +1,727 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a61b8b239a27cd6d8d3859d5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:49:28Z",
+  "assigned": [
+    "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+    "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+    "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+    "lk-40b5938b-1243-48cf-b897-09b963cab401",
+    "lk-4bb778cd-b951-495e-ab16-20117c1fab7d",
+    "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
+    "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+    "lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17",
+    "lk-d2a99271-c504-44ba-baf7-724a0c5115a6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+      "inputSha256": "9fbb330d04b1e4c25c620048db0c364198a07f2028e796c3fe2b71f3df262a8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 7 § 6 sets the counted surface for sizing a rainwater tank (for an extension the extension's roof surface is increased by at least twice that surface, capped by the existing roof; green roofs with at least 50 l/m² storage count half), and § 5 makes connecting green-roof parts optional. The record states the literal '100 l per m² of horizontal roof area' and only names §§ 5-6 as context, so the effect on the volume for extensions and green roofs is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation or condition that the 100 l/m² applies to the counted surface of art. 7 § 6 (extensions counted at least three times within the cap; qualifying green roofs halved) and that green-roof parts need not be connected (art. 7 § 5).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-984a8ea5d8c4c9b46133884a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-369c0c446e7550f408167c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de0c7644818d7838b39f2f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab73f9f7ede5f66384a3de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a6d41f43628ca1f7ebce54c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15410bb370483c5cba08d1ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a7fac83783015e8050afec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51"
+      },
+      "unreadSources": [
+        "VLAREM II (Flemish Government decree of 1 June 1995), arts. 1.1.2 and 6.2.2.1.2 § 4: referred to by the regulation, not read for this review",
+        "Decree of 25 April 2014 on the environmental permit, arts. 15 and 52 (competent authority for art. 12 exceptions): not read",
+        "CIW technical background document to the Rainwater Regulation 2023: not read (non-binding)"
+      ],
+      "attestation": {
+        "propositionSha256": "9fbb330d04b1e4c25c620048db0c364198a07f2028e796c3fe2b71f3df262a8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building, rebuilding, renovating with drainage works or extending buildings, or laying paving, in the Flemish Region carries out the acts within the scope of art. 4 of the Rainwater Regulation 2023.",
+        "blind": false
+      },
+      "notes": "Art. 7 § 2 quotations match the archived Codex consolidation (7 December 2026, article version 02/10/2023 - ...). The conflict between 'per overschreden schijf' (article, form B25a) and 'per begonnen putvolume' (report) is recorded as a limitation, with the article leading; arts. 4, 12, 21 and 22 checked. No ACTIVE duplicate found. The record's own limitations contain an LR5 improvement note that reveals what an earlier review found missing or compound, so blindness is not attested; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+      "inputSha256": "0d9ad0cf3463eac2994f184803377a6ad5479161dcb9725c3dbd80674ea82f8f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77c0ef9e8592b31b2bf060e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a7a414670d1896b5cdad735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c8bfc5127ad0734c6b1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b88b1fea646c38550a49a2e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80f7293c32cac4ca86e5134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36": "c5d9f7e8c962fd8170e41a0d054f583923cef1f6deaf07ae46ce6d61f7d07fe5"
+      },
+      "unreadSources": [
+        "VLAREM II (Flemish Government decree of 1 June 1995), arts. 1.1.2 and 6.2.2.1.2 § 4: referred to by the regulation, not read for this review",
+        "Decree of 25 April 2014 on the environmental permit, arts. 15 and 52 (competent authority for art. 12 exceptions): not read",
+        "CIW technical background document to the Rainwater Regulation 2023: not read (non-binding)"
+      ],
+      "attestation": {
+        "propositionSha256": "0d9ad0cf3463eac2994f184803377a6ad5479161dcb9725c3dbd80674ea82f8f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building, rebuilding, renovating with drainage works or extending buildings, or laying paving, in the Flemish Region carries out the acts within the scope of art. 4 of the Rainwater Regulation 2023.",
+        "blind": false
+      },
+      "notes": "Art. 6 quotations, the art. 6-only definition of existing buildings and the timing of arts. 21 and 22 match the archived text. The report statement (e4) is labelled as the report. No ACTIVE duplicate in this instrument; the VLAREM II parallel rule is a different instrument. The record's own limitations contain an LR5 improvement note that reveals what an earlier review found missing or compound, so blindness is not attested; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+      "inputSha256": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation points to lk-79e5a18b-750e-40be-92ff-4198872fe339 for art. 4, fourth and fifth paragraphs, but that record is SPLIT on current main; its active successors are lk-2b06169a-a12f-47c0-a4b4-6f1ee865daa2 (fourth paragraph) and lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 (fifth paragraph).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the reference to lk-79e5a18b with lk-2b06169a (art. 4, fourth paragraph) and lk-2776d8fd (art. 4, fifth paragraph).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd419bdfea15651f0e7c0f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3514f916d29cfbe447b172e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-296437d23c345a21076a9de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a47cc8e4e4852933e7840c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23e3f63568f9f8939ad78680",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II (Flemish Government decree of 1 June 1995), arts. 1.1.2 and 6.2.2.1.2 § 4: referred to by the regulation, not read for this review",
+        "Decree of 25 April 2014 on the environmental permit, arts. 15 and 52 (competent authority for art. 12 exceptions): not read",
+        "CIW technical background document to the Rainwater Regulation 2023: not read (non-binding)"
+      ],
+      "attestation": {
+        "propositionSha256": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building, rebuilding, renovating with drainage works or extending buildings, or laying paving, in the Flemish Region carries out the acts within the scope of art. 4 of the Rainwater Regulation 2023.",
+        "blind": true
+      },
+      "notes": "Art. 4, first to third paragraphs, quoted exactly from the archived consolidation; fourth and fifth paragraphs are left to other records and named. Report and form statements are labelled as such. Arts. 21 and 22 checked. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-40b5938b-1243-48cf-b897-09b963cab401",
+      "inputSha256": "60b7304d8223e66f8d443622638fb787c6b74d832458e6e50d270e88eecd9841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The record has no timing: it does not state the transitional rule of art. 21 (not for permit applications and notifications filed, or exempt acts started, before 2 October 2023) or art. 22, second paragraph (on public domain only for permit applications filed from 7 January 2025, except public domain in a subdivision application). Both dates are past, so current applicability is not affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: in force from 2 October 2023 (art. 22) with the transitional rule of art. 21 and the 7 January 2025 date for public domain (art. 22, second paragraph), or a DEPENDS_ON link to lk-af24bb53-dc42-4d59-bed9-dac3b857de36.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50078d8aa3150b14ad0ac494",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c00a75c77bfe7fca58bfa324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9bb62197a1b895e2d3ed92c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II (Flemish Government decree of 1 June 1995), arts. 1.1.2 and 6.2.2.1.2 § 4: referred to by the regulation, not read for this review",
+        "Decree of 25 April 2014 on the environmental permit, arts. 15 and 52 (competent authority for art. 12 exceptions): not read",
+        "CIW technical background document to the Rainwater Regulation 2023: not read (non-binding)"
+      ],
+      "attestation": {
+        "propositionSha256": "60b7304d8223e66f8d443622638fb787c6b74d832458e6e50d270e88eecd9841",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building, rebuilding, renovating with drainage works or extending buildings, or laying paving, in the Flemish Region carries out the acts within the scope of art. 4 of the Rainwater Regulation 2023.",
+        "blind": true
+      },
+      "notes": "Art. 9 quotations (1000 m², 43 l/m², 5 l/s/ha, volume between overflow and delayed outlet, overflow per VLAREM II art. 6.2.2.1.2 § 4 except the duty of use) match the archived text. The overflow rule listed under exceptions is really a construction rule; not worth a separate finding. No ACTIVE duplicate found (lk-c3f4bec7 is the form B25a record)."
+    },
+    {
+      "propositionId": "lk-4bb778cd-b951-495e-ab16-20117c1fab7d",
+      "inputSha256": "a9d031bc6b3517615353217dd9bbae89512ec032740b363a7d99fcd8d89dcfba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-028d9b04174da38322faa5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44f7e9e233a6a0c33e63aefc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c3ae8d803aed96d20c5818e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6ec4fb0300b26c5ccc4b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-012c9649bf4573273f082f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5566286e9ed06aec86bcb6e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e457991cce9dea11f8d2e0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 23 January 2009 (entry into force on 5 April 2009) and the Belgian Official Gazette publication: not read; date taken from the Codex document note",
+        "Coordinated laws of 16 March 1968 on road traffic police, art. 15: not read"
+      ],
+      "attestation": {
+        "propositionSha256": "a9d031bc6b3517615353217dd9bbae89512ec032740b363a7d99fcd8d89dcfba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that causes an obstruction on a Flemish public road and fails to mark it bears the road authority's marking cost under art. 10, second sentence; the main rule tells the company it does not bear sign costs of the placing authority.",
+        "blind": false
+      },
+      "notes": "Art. 10 quotations match the archived Codex JSON (version 1108484, 05/04/2009, no end date); arts. 10/1-10/3 added from 7 December 2023 concern parking charges and do not change art. 10. The second sentence is used only as the exception and is held as a rule in lk-b953ad9e, which is not a duplicate. The SPLIT predecessor lk-824b16a0 is not active. The record's own limitations contain an LR5 improvement note that reveals what an earlier review found missing or compound, so blindness is not attested; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
+      "inputSha256": "8249e4ea9ff32887e4344184bf77a479011a4376704b9c34ac80bb516d92c6f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f66fb89900e310db76464ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74c699d55b97d636f784c199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85c7c8de13fcf7dbe9bfb1d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56e2e3be5445b3e86ee7e848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c217994722083135499f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e2b826da31c506156d875fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17d2b85b00990a34e6b78f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a47cc8e4e4852933e7840c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23e3f63568f9f8939ad78680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51"
+      },
+      "unreadSources": [
+        "VLAREM II (Flemish Government decree of 1 June 1995), arts. 1.1.2 and 6.2.2.1.2 § 4: referred to by the regulation, not read for this review",
+        "Decree of 25 April 2014 on the environmental permit, arts. 15 and 52 (competent authority for art. 12 exceptions): not read",
+        "CIW technical background document to the Rainwater Regulation 2023: not read (non-binding)"
+      ],
+      "attestation": {
+        "propositionSha256": "8249e4ea9ff32887e4344184bf77a479011a4376704b9c34ac80bb516d92c6f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building, rebuilding, renovating with drainage works or extending buildings, or laying paving, in the Flemish Region carries out the acts within the scope of art. 4 of the Rainwater Regulation 2023.",
+        "blind": false
+      },
+      "notes": "Art. 2, 12° quoted exactly; the examples and the extension reading come from the report and are labelled as non-binding. The art. 4 exclusion is quoted correctly. No ACTIVE duplicate found. The record's own limitations contain an LR5 improvement note that reveals what an earlier review found missing or compound, so blindness is not attested; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-67c68819-9177-47c4-a7f1-f42e255d3157",
+      "inputSha256": "9fffafa3dc5095bf45766dd49c1053db1df6b6acadf7937596147ac7f965ef94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The record has no timing: the transitional rule of art. 21 and the later public-domain date of art. 22, second paragraph (7 January 2025), are not stated. Both are past, so current applicability is not affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing from arts. 21 and 22, or a DEPENDS_ON link to lk-af24bb53-dc42-4d59-bed9-dac3b857de36.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8281c20143db477b170b1bb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4734a86157a8be54a1371b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d9be1dc2daecbd80806940c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e8423ac283d9964237eb30a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II (Flemish Government decree of 1 June 1995), arts. 1.1.2 and 6.2.2.1.2 § 4: referred to by the regulation, not read for this review",
+        "Decree of 25 April 2014 on the environmental permit, arts. 15 and 52 (competent authority for art. 12 exceptions): not read",
+        "CIW technical background document to the Rainwater Regulation 2023: not read (non-binding)"
+      ],
+      "attestation": {
+        "propositionSha256": "9fffafa3dc5095bf45766dd49c1053db1df6b6acadf7937596147ac7f965ef94",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building, rebuilding, renovating with drainage works or extending buildings, or laying paving, in the Flemish Region carries out the acts within the scope of art. 4 of the Rainwater Regulation 2023.",
+        "blind": true
+      },
+      "notes": "Art. 8 § 2 quotations match the archived text, including the ceiling for extensions of non-public paving (read as a limit on the increase, flagged as a reading), the 30 m² reduction tied to a tank under art. 7, and the larger reduction on a reasoned showing. Art. 8 § 1 (120 m² parcels) is used as a condition only; §§ 3-6 are in lk-827f6d2e. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17",
+      "inputSha256": "ef8ce26e218db7f8d35bcf62e71cc8d685207b1b1a9a5c53f56e735354fcd401",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39c0b730522ee33b08f67242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b5c293552bad510c250e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdcc323c1d8e63d83885564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3125e58fabc409bc9d5139c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028d9b04174da38322faa5a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f7e9e233a6a0c33e63aefc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6ec4fb0300b26c5ccc4b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c226cbc231005e4f753bca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-012c9649bf4573273f082f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5566286e9ed06aec86bcb6e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e457991cce9dea11f8d2e0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 23 January 2009 (entry into force on 5 April 2009) and the Belgian Official Gazette publication: not read; date taken from the Codex document note",
+        "Coordinated laws of 16 March 1968 on road traffic police, art. 15: not read"
+      ],
+      "attestation": {
+        "propositionSha256": "ef8ce26e218db7f8d35bcf62e71cc8d685207b1b1a9a5c53f56e735354fcd401",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working on Flemish public roads needs to know which authority places the traffic signs (and that the railway operator places them at level crossings), even though the duty is on the authorities.",
+        "blind": false
+      },
+      "notes": "Art. 7 (all four paragraphs), art. 6, art. 9, art. 2, 5° quotations match the archived Codex JSON (versions from 05/04/2009, no end date). Art. 9 as an exception to the art. 7 rule is acceptable atomicity. No ACTIVE duplicate: lk-824b16a0 and lk-141dd9e1 are SPLIT; the LEZ records are about another instrument. The record's own limitations contain an LR5 improvement note that reveals what an earlier review found missing or compound, so blindness is not attested; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-d2a99271-c504-44ba-baf7-724a0c5115a6",
+      "inputSha256": "a61d63f136ad1a723aba4eb53bc43795a286e7f10b64c503ef3b8f2c9a27c9f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 7 § 6 sets the counted surface for sizing the tank (extensions increased by at least twice their roof surface, capped by the existing roof; qualifying green roofs halved) and § 5 makes connecting green-roof parts optional. The record gives the literal 100 l/m² and names §§ 5-6 only as context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that the 100 l/m² applies to the counted surface of art. 7 § 6 and that green-roof parts need not be connected (art. 7 § 5).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-369c0c446e7550f408167c35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df3d7900a5b86d2279d7853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab73f9f7ede5f66384a3de0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29e80eb3963dfdedeb182dc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a7fac83783015e8050afec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51"
+      },
+      "unreadSources": [
+        "VLAREM II (Flemish Government decree of 1 June 1995), arts. 1.1.2 and 6.2.2.1.2 § 4: referred to by the regulation, not read for this review",
+        "Decree of 25 April 2014 on the environmental permit, arts. 15 and 52 (competent authority for art. 12 exceptions): not read",
+        "CIW technical background document to the Rainwater Regulation 2023: not read (non-binding)"
+      ],
+      "attestation": {
+        "propositionSha256": "a61d63f136ad1a723aba4eb53bc43795a286e7f10b64c503ef3b8f2c9a27c9f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company building, rebuilding, renovating with drainage works or extending buildings, or laying paving, in the Flemish Region carries out the acts within the scope of art. 4 of the Rainwater Regulation 2023.",
+        "blind": false
+      },
+      "notes": "Art. 7 § 3 quotations match the archived text, including the 10,000 l threshold ('minimaal', so 10,000 l itself triggers the duty; the form uses 'groter dan'). The outbuilding statement is labelled as form text. Arts. 4, 12, 21 and 22 checked. No ACTIVE duplicate found. The record's own limitations contain an LR5 improvement note that reveals what an earlier review found missing or compound, so blindness is not attested; the law was verified independently."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.9
+    }
+  ],
+  "notes": "Verified against the archived Rainwater Regulation 2023 Codex consolidation (SHA-256 c9b2685c...) read in full for arts. 1-23 and the report on arts. 2-7, and the archived Codex JSON of the decree of 16 May 2008 (all article versions). Form B25a passages read from the bundle only."
+}

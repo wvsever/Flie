@@ -136,3 +136,29 @@ An AI reading of the saved copies `eu-regulation-582-2011` (Dutch consolidation 
 - **For the vehicle form (proposed, not built).** The hint beside the Euro field can cite Annex VIII of Regulation 2020/683, field 47, and say: a van shows Euro 6 with a two-letter code, a lorry Euro VI with one letter. If the owner wants heavy steps in the Euro fact, record them as letters (Euro VI A to E) and show "Brussels calls D and E Euro VId and VIe" as the mapping's assumption, not as law. Adding Euro 6e and 6e-bis to `EURO_STANDARDS` stays the owner's choice; treating them as at least 6d for a zone is an ordering assumption no zone text states.
 - **Still unknown.** Where the Belgian registration certificate shows the standard; a readable Brussels annex; end-of-series derogations.
 
+## Implementation note: derogations and permits, 24 December 2026
+
+This builds the part *Derogations and individual permits as records* of the amendment of 5 December 2026, which the owner accepted. Migration `0214` adds `low_emission_derogations`: vehicle, zone, first and last day as written on the decision, an optional reference of at most 100 characters, and who recorded it when.
+
+- **Where.** On the Plan page, beside *Record a day pass*. The first day is filled in with the day of the warning; the last day is left empty, because only the decision gives it.
+- **What it answers.** The warning for that vehicle in that zone, on each day from the first to the last. The page then shows the derogation with its days, and still says that the rule does not allow the vehicle. After the last day it warns again.
+- **No longest period.** Regions and municipalities set their own, so Flie checks only that the last day is not before the first.
+- **A mistake** is withdrawn as a day pass is: the record stays, no longer answers the warning, and the withdrawal is audited by identifiers only.
+- **Retention.** Deleted in the ended-record sweep once the last day is before the cutoff. A vehicle stays while a derogation refers to it.
+
+**Not built:** the N2 mass split, mobile cranes with a criterion of their own, hybrids by their CO₂, more Euro steps, and a reminder before a derogation ends. No lawyer checked the regional rules this rests on.
+
+## Implementation note: mass, cranes, hybrids and Euro VI stages, 24 December 2026
+
+Accepted by the agent within [BC21](../belgian-construction/bc21.md); migration 0258. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md). It builds what the note above left open, except the reminder.
+
+- **N2 vehicles by mass.** The office may record the mass class, and the estimate from the first registration then uses that column of the region's table. Where the Brussels table is misprinted (Euro II, and heavy vehicles from 1 September 2019), Flie gives no estimate.
+- **Mobile cranes.** An N3 vehicle can be marked as a mobile crane, and a zone's rule can hold a criterion for cranes only: allowed, not allowed or with a derogation.
+- **Hybrids by CO₂.** The vehicle can hold its CO₂ figure and a criterion a highest one. A crane or hybrid without a criterion that covers it is checked like any other vehicle.
+- **Euro VI D and E** are kept as Euro 6 with a stage, so older records keep their meaning.
+
+A reminder before a derogation ends is not built. This is an AI reading; no lawyer checked the regional rules.
+
+## Implementation note: a reminder before a derogation ends, 24 December 2026
+
+Accepted by the agent within [BC21](../belgian-construction/bc21.md). The Overview names, for administrators, a derogation or permit of an active vehicle whose last day comes within the company's reminder period, beside the vehicle papers that end soon ([ADR 0049](0049-vehicle-papers.md)). One that another continues without a day between is left out, and so is one that lasts no longer than the reminder period. It is not in the vehicle papers' e-mail. Flie does not ask for a new derogation or say that one is needed.

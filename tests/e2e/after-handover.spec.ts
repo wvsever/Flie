@@ -31,6 +31,14 @@ test('an administrator records an acceptance and asks a deposit back', async ({ 
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.paper-doc')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toBeHidden();
+  // However long the rest of the page is, no blank pages follow the paper.
+  await page.evaluate(() => {
+    const filler = document.createElement('div');
+    filler.style.height = '5000px';
+    document.querySelector('main')?.append(filler);
+  });
+  const pdf = (await page.pdf({ format: 'A4' })).toString('latin1');
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
   await page.emulateMedia({ media: 'screen' });
 
   await page.getByRole('link', { name: 'Money held back and guarantees' }).click();
@@ -101,10 +109,20 @@ test('an administrator follows a complaint and a contract that renews', async ({
   await page.getByLabel('Ends on').fill('2027-12-31');
   await page.getByLabel('Renews by itself for this many months').fill('12');
   await page.getByLabel('Last day the customer can object').fill('2027-11-30');
+  await page.getByLabel('A visit every … months').fill('6');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('Saved.');
   await page.getByRole('button', { name: /Boiler service \(demo\)/ }).click();
   await expect(page.getByText(/Remind this consumer by .*15.* at the latest/)).toBeVisible();
+  // ADR 0181: the next visit goes into the draft plan from here.
+  await expect(page.locator('[data-next-visit]')).toContainText('is not planned yet');
+  await page.getByRole('button', { name: 'Plan a visit' }).click();
+  const visit = page.locator('[data-visit-form]');
+  await visit.getByLabel('Worker').selectOption({ label: 'Kim Roofer (demo, no login)' });
+  await expectNoAxeViolations(page);
+  await visit.getByRole('button', { name: 'Put the visit in the plan' }).click();
+  await expect(page.getByRole('status')).toContainText('The visit is in the draft plan.');
+  await expect(page.locator('[data-visits]')).toContainText('Kim Roofer (demo, no login)');
   await expectNoAxeViolations(page);
 });
 

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3e463c4f-0b35-480e-982b-90b278e96a69",
   "kind": "threshold",
   "title": "ORES sheet G-02 (version 06, 30 July 2021, not law): the gas meter is placed in a room approved by ORES; easily flammable, toxic or corrosive products are prohibited within 2 m of the meter and a protective partition at 1.50 m is required when the meter is within the radiation zone of a heat-producing appliance; meters are placed only in a closed building (otherwise a closed, tight cabinet); G4 and G6 meters need a space 85 cm high and 70 cm wide at 1.2 m above the finished floor, 16-25 m³/h meters 65 cm high and 1.2-1.35 m wide, with 70 cm free space in front and a wall at least 12 cm thick; the internal installation ends within 1 m of the meter, for G4/G6 with a 1-inch male threaded steel transition piece, conforms to the standards and is validated by an approved inspection body before ORES technicians connect it",
@@ -155,6 +155,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Pour les types de compteurs G4 et G6 (compteurs ayant un débit maximum respectif de 6 ou 10m³/h), il faut prévoir un"
+    },
+    {
+      "id": "e16",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-be827efa44a5df5c853cedc6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Au cas ou l'installation est réalisée par un « installateur habilité », celle-ci est présumée conforme aux prescriptions des normes en vigueur et la validation par un « organisme de contrôle agréé » ne sera pas demandée par le GRD."
+    },
+    {
+      "id": "e17",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-a20c0c94d6f8a565594134e3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "validation réalisée par un organisme de contrôle agréé n’est pas requise par le GRD."
+    },
+    {
+      "id": "e18",
+      "sourceId": "ores-gas-meter-location-g02",
+      "sourceSha256": "74cee3a4b91233240e86358ad7a0770135aff46b975ac5aa99069d5e8c14fa8c",
+      "passageId": "p-c5da4925239df7309a251fef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "également éloigner les matières ou matériaux susceptibles\nde provoquer facilement des étincelles ou d’entretenir un\nincendie."
     }
   ],
   "actor": {
@@ -162,7 +192,7 @@
     "evidenceIds": ["e1", "e12"]
   },
   "action": {
-    "text": "Provides a meter space of the stated dimensions in an ORES-approved room, keeps hazards away from it, ends the internal installation within 1 m of the meter and has it validated by an approved inspection body.",
+    "text": "Provides a meter space of the stated dimensions in an ORES-approved room, keeps hazards away from it, ends the internal installation within 1 m of the meter and has it validated by an approved inspection body unless a habilitated installer did the work.",
     "evidenceIds": ["e1", "e6", "e7", "e8", "e11", "e12"]
   },
   "conditions": [
@@ -181,9 +211,18 @@
     {
       "text": "ORES places the meter and the connection pipe; its technicians connect the meter to the internal installation only if the internal-installation conditions are met.",
       "evidenceIds": ["e13", "e14"]
+    },
+    {
+      "text": "Materials that can easily cause sparks or feed a fire are also kept away from the meter; the sheet gives no distance.",
+      "evidenceIds": ["e18"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "No validation by an inspection body is required where a habilitated (CERGA) installer did the work (binding R.T. Gaz art. 98, § 3; ORES connection regulation, section III.c.3). The sheet itself does not mention this.",
+      "evidenceIds": ["e16", "e17"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
@@ -194,6 +233,8 @@
   "limitations": [
     "Source: ORES (Walloon distribution system operator) technical sheet G-02 'Préparation de l’emplacement du compteur à l’intérieur du bâtiment', version 06 of 30 July 2021, as archived (SHA-256 74cee3a4…c8fa8c); a network operator's connection requirement, not law (TECHNICAL_SPEC). It applies, as far as it applies at all, to connections to the ORES gas distribution network, not to Flanders, Brussels or other Walloon operators. Whether this version is still the one ORES applies on 9 December 2026 was not verified; ORES may impose other or additional measures. The extraction interleaves the sheet's two text columns and a drawing; quotations were chosen within single columns.",
     "Conformity of the internal gas installation with 'the standards in force' (NBN D 51-003 and related standards are not named here) and the approval of inspection bodies are set elsewhere and were not read.",
+    "LR5 improvement 2026-12-26: the exception for habilitated installers added from the binding R.T. Gaz.",
+    "LR5 improvement 2026-12-26: the rule on materials that cause sparks or feed a fire added.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -204,5 +245,18 @@
       "report": "docs/legal-knowledge/research-results/p1-125-review.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-26",
+    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "propositionSha256": "b249b0427654630141201468e1717a40839875e5c1f9e12b033752474e6152f6",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Both pages of the sheet read, page 2 also as an image; the sizes, the 1.50 m partition and the 2 m distance match. The location rules of page 1 are held in lk-91c54c9c. Not triggered: an outdoor cabinet or another operator.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-j",
+    "reviewedAt": "2026-12-26T05:56:37Z",
+    "result": "docs/legal-knowledge/review/results/lp-db7d75a32fbeec6701ccd3e0-FINAL_REVIEW-run-opus-round9-20261226-j.json"
+  }
 }

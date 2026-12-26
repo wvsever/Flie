@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3374879f3b2450c43a1b5bbd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rv5f11a"
+  },
+  "baseCommit": "05e6c401906bafe7d61bc211098fb1c4582b3c53",
+  "startedAt": "2026-12-25T00:12:00Z",
+  "completedAt": "2026-12-25T00:23:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "sourceSha256": "b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27-gazette-fr",
+      "sourceSha256": "ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb"
+    },
+    {
+      "sourceId": "limosa-trainees-act-2013-11-11",
+      "sourceSha256": "e86babb7a22e2430b5ab3124ff0acbcab70667c1572fb610369fc99547966807"
+    },
+    {
+      "sourceId": "limosa-royal-decree-2007-03-20-gazette-extract",
+      "sourceSha256": "2f4e99da00951b847be8e53a348d110cc6fe4fb19a7fd3ba2710b946e57f6983"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+      "sourceId": "programme-act-2006-limosa",
+      "sourceSha256": "d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378"
+    }
+  ],
+  "assigned": ["lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 05e6c401906bafe7d61bc211098fb1c4582b3c53",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 05e6c401906bafe7d61bc211098fb1c4582b3c53",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.1
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+      "inputSha256": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "The record states no exception, but the King used the power in art. 138, second paragraph (passage p-f22e114e9d0406cf288d5889). Royal decree of 20 March 2007, art. 3, 1°, original Gazette wording in force on 1 April 2007 (passages p-561f9b96c573e3e4a23b3038 and p-0e17b2c9ed7fbd1179dac911), excluded from chapter 8 trainees who complete a compulsory traineeship in Belgium as part of their studies or vocational training, for its duration. Because art. 137, 4°, covers compulsory and voluntary traineeships, the record wrongly presents compulsory trainees as bound.",
+          "proposedCorrection": "Add the exclusion of art. 3, 1°, for compulsory traineeships, its basis in art. 138, second paragraph, and quotations of both. State that it is the original wording of 2007.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e4"],
+          "explanation": "The record says the declaration must be electronic, without qualification. Art. 139, third paragraph (passage p-eb69082d36445aea0e4ce2b4), expressly let the posted trainee or the institution send it to RSZ by fax or letter, under arrangements set by RSZ, when they were unable to file electronically. The trainee words of that paragraph were removed only by art. 4, 2°, of the Act of 11 November 2013 (passage p-d5daa6f2190e0069043f05e0).",
+          "proposedCorrection": "Add the fax or letter alternative with its condition, or link the record explicitly to the record of the third paragraph (lk-31a773b0-64fd-4c53-898e-6e8d6e8a9846).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "Conditions are empty and the defined terms are only mentioned as uncited in a limitation. Under art. 137, 4° to 6° (passage p-b2a0d728185997bdc4c7849b), a posted trainee does all or part of a traineeship on Belgian territory within a FOREIGN study programme or vocational training, to obtain a diploma or certificate or practical experience; the \"institution\" is a company, a public or private educational institution or any other entity for which the traineeship is carried out. A trainee on a Belgian programme was outside the duty, and the institution need not be a school. The record shows neither.",
+          "proposedCorrection": "Add the foreign-programme condition and the statutory definition of institution, with quotations from art. 137, 4° to 6°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "The historical period has an end but no start. Chapter VIII entered into force on 1 April 2007 (art. 167, passage p-e4ead5edf3c99c17471ce635), not on publication on 28 December 2006. For activities under art. 139 already begun before entry into force, the declaration deadline expired six months after the chapter entered into force (art. 165, passage p-077993a5c057b8f6ea7d10a9), which departs from the stated deadline \"before the start\".",
+          "proposedCorrection": "Add the entry into force on 1 April 2007 and the spent transitional rule of art. 165, with quotations; put the start date in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "evidenceIds": ["e6"],
+          "explanation": "The date 1 July 2013 is correct, but the record rests it only on a Justel note (e6) and does not show that the repeal was retroactive. The repealing Act itself is archived: art. 4, 1°, repeals the second paragraph (passage p-d5daa6f2190e0069043f05e0) and art. 13 gives the Act effect from 1 July 2013 (passage p-bbd8cffdf2a533225d752d53), although it was made on 11 November 2013 and published on 27 November 2013.",
+          "proposedCorrection": "Cite art. 4, 1°, and art. 13 of the Act of 11 November 2013 directly and state that the effect was retroactive.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "e1 to e5 are exact but partial lines from a two-column extract whose registry status is SUPERSEDED and whose passages mix Dutch and French lines. The same sentence is archived as one continuous Dutch passage of the full Gazette text (p-eb69082d36445aea0e4ce2b4) and in French (p-34b6cf0775de0c84a0b6e7ef). The content is the same, so this affects traceability, not the meaning of the rule.",
+          "proposedCorrection": "Move the quotations to art. 139, second paragraph, in programme-act-2006-12-27-gazette and keep the old citation in the history.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitations still say that review is pending and repeat the repeal several times. These are work notes, not legal limits.",
+          "proposedCorrection": "Shorten to the legal limits that remain.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2a0d728185997bdc4c7849b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22e114e9d0406cf288d5889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb69082d36445aea0e4ce2b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b258444eaa049fab798981bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-077993a5c057b8f6ea7d10a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bfb547590b32bf7fa73b21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34b6cf0775de0c84a0b6e7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d5b724786029380d49e47d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb12a5a806aaf0255c766bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738736a51977e17e449658c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5daa6f2190e0069043f05e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-561f9b96c573e3e4a23b3038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48d4a922d4d227c09eee2252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9589a2d44756ad39440b6492",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e17b2c9ed7fbd1179dac911",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc5b7f2bbc1587a0ff64fce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-156fcbfeca561e666804f27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-695ddfc6d721a155eae0ea4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13348c4dcb72b2d88eddd8dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb20b225562a202705bfb59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551e07b5f5dfff13ca796013",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "The core rule is right: before the traineeship started in Belgium, the posted trainee or the institution had to declare it to RSZ. The Dutch and French Gazette texts agree; the French adds \"étranger\". The rule was repealed with effect from 1 July 2013. Not blind: project notes shown to the reviewer before judging said that the quotations needed to move to the Gazette text and that earlier reviews disagreed, and the limitations of the record contain earlier reviewer comments. The findings and severities were fixed in writing before any earlier result was opened. Not archived and not read: the erratum of 19 May 2014 to the Act of 11 November 2013, and the royal decree of 20 December 2013 that amended the 2007 decree. Neither is needed for these findings, because the Justel consolidation of the Programme Act confirms the repeal and its date independently, and the exclusion is stated in its original wording. No link to an earlier review is claimed: the evidence finding here is MINOR."
+    }
+  ],
+  "notes": "Independent reassessment of one historical record. Research review, not legal advice."
+}

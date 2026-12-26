@@ -21,6 +21,8 @@ import {
   sniffPhotoType,
   type PhotoType,
 } from '../domain/photos';
+import { recordCutoff, yearsBefore } from '../domain/retention';
+import { PERMIT_FILE_YEARS } from '../domain/site-permits';
 import { hasPermission } from '../domain/roles';
 import {
   ACCESS_PER_SITE,
@@ -43,6 +45,8 @@ import { newObjectKey } from './object-keys';
 import type { PhotoStore } from './photo-ports';
 import type { ObjectStore, StoredObject } from './ports';
 import { fail, ok, type Result } from './result';
+import type { RetentionStore } from './retention-ports';
+import { logSweepLimits, type LogSweepLimits, type SweptLogs } from './site-logs';
 import { today, type SiteDeps } from './sites';
 
 export interface ConditionPhotoView {
@@ -132,11 +136,21 @@ export interface SiteConditionStore {
   /**
    * The nightly work in one call to D1, as a run may make fewer than 50: photos reserved before
    * `reservedBefore`, the oldest rounds of sites where nothing recorded here is dated on or after
-   * `beforeDay` with their photos, and the access notices of such sites, which it deletes.
+   * `beforeDay` with their photos, and the access notices of such sites, which it deletes. The
+   * records of the site's logs past their own period (ADRs 0150 and 0151) are read along.
    */
-  sweep(reservedBefore: string, beforeDay: LocalDate, rounds: number): Promise<ConditionSweep>;
+  sweep(
+    reservedBefore: string,
+    beforeDay: LocalDate,
+    rounds: number,
+    logs: LogSweepLimits,
+  ): Promise<ConditionSweep>;
   /** Deletes what the sweep found, once its objects are gone, with the audit events. */
-  deleteSwept(reservations: readonly string[], rounds: readonly string[]): Promise<void>;
+  deleteSwept(
+    reservations: readonly string[],
+    rounds: readonly string[],
+    logs: SweptLogs,
+  ): Promise<void>;
 }
 
 type SweptPhoto = Pick<ConditionPhoto, 'id' | 'objectKey'>;
@@ -145,6 +159,7 @@ export interface ConditionSweep {
   readonly rounds: readonly string[];
   readonly photos: readonly SweptPhoto[];
   readonly accessNotices: number;
+  readonly logs: SweptLogs;
 }
 
 /** Whether a coming site has photos from before the work, and access notices not sent yet. */
@@ -642,30 +657,68 @@ export const CONDITION_ROUNDS_PER_NIGHT = 10;
 export async function siteConditionMaintenance(
   deps: Pick<SiteConditionDeps, 'condition' | 'objects' | 'companyTimeZone'> & {
     readonly choices: Pick<CompanyChoicesDeps['choices'], 'get'>;
+    readonly retention: Pick<RetentionStore, 'getPolicy'>;
   },
   now: string,
-): Promise<{ reservations: number; rounds: number; photos: number; accessNotices: number }> {
+): Promise<{
+  reservations: number;
+  rounds: number;
+  photos: number;
+  accessNotices: number;
+  logPhotos: number;
+  pollution: number;
+  signs: number;
+  permitFiles: number;
+  attachedFiles: number;
+}> {
   const before = new Date(Date.parse(now) - RESERVATION_TTL_MS).toISOString();
-  const { neighbourPhotoYears } = await currentChoices(deps.choices);
-  const cutoff = checkCutoffDay(
-    localDateIn(new Date(now), await deps.companyTimeZone()),
-    neighbourPhotoYears,
-  );
-  const { reservations, rounds, photos, accessNotices } = await deps.condition.sweep(
+  const { neighbourPhotoYears, signRoundYears } = await currentChoices(deps.choices);
+  const day = localDateIn(new Date(now), await deps.companyTimeZone());
+  const { endedRecordYears } = await deps.retention.getPolicy();
+  const { reservations, rounds, photos, accessNotices, logs } = await deps.condition.sweep(
     before,
-    cutoff,
+    checkCutoffDay(day, neighbourPhotoYears),
     CONDITION_ROUNDS_PER_NIGHT,
+    logSweepLimits(
+      now,
+      day,
+      signRoundYears,
+      recordCutoff(day, endedRecordYears),
+      yearsBefore(day, endedRecordYears ?? PERMIT_FILE_YEARS),
+    ),
   );
-  for (const { objectKey } of [...reservations, ...photos]) await deps.objects.delete(objectKey);
-  if (reservations.length + rounds.length > 0)
+  for (const { objectKey } of [
+    ...reservations,
+    ...photos,
+    ...logs.photos,
+    ...logs.permitFiles,
+    ...logs.attached,
+  ])
+    await deps.objects.delete(objectKey);
+  const swept = [
+    reservations,
+    rounds,
+    logs.photos,
+    logs.pollution,
+    logs.signs,
+    logs.permitFiles,
+    logs.attached,
+  ];
+  if (swept.some((found) => found.length > 0))
     await deps.condition.deleteSwept(
       reservations.map(({ id }) => id),
       rounds,
+      logs,
     );
   return {
     reservations: reservations.length,
     rounds: rounds.length,
     photos: photos.length,
     accessNotices,
+    logPhotos: logs.photos.length,
+    pollution: logs.pollution.length,
+    signs: logs.signs.length,
+    permitFiles: logs.permitFiles.length,
+    attachedFiles: logs.attached.length,
   };
 }

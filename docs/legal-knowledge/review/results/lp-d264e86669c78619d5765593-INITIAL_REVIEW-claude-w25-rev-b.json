@@ -1,0 +1,625 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d264e86669c78619d5765593",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "startedAt": "2026-12-25T10:20:41Z",
+  "completedAt": "2026-12-25T10:28:06Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    }
+  ],
+  "assigned": [
+    "lk-1cc7208b-0c66-46c5-bc27-59950387edfb",
+    "lk-2f057a14-ad03-4f80-b323-e5e89264c686",
+    "lk-3459d0d1-d124-4857-805d-04dd4a606238",
+    "lk-7acab53e-2b8d-4824-9529-89c8ae6429cc",
+    "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+    "lk-9357d3ca-2b90-4708-91bf-53b088598a04",
+    "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+    "lk-b18e1d86-f289-4f30-8b95-9d74e32902d0",
+    "lk-c4ccdc49-4055-4fbe-a1bc-1edee3c428b4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1cc7208b-0c66-46c5-bc27-59950387edfb",
+      "inputSha256": "3310046bc6acfe0880e0774482cb20e6d507e2462f3b94987129211ebf7d3e65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d1698d4893cc97fd2612452",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd3b0dc342eb58dc77ccffc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc63f370024689ea734e31c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45a7b0b7bebea39aa2e4355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Environmental Permit Decree of 25 April 2014 and the act that made the 3 November 2026 version of annex 2 (not archived / not read): transitional effect for files lodged earlier unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "3310046bc6acfe0880e0774482cb20e6d507e2462f3b94987129211ebf7d3e65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Form addenda R53A question 15 and R53B question 18 (permanent dewatering only, per the R53B question list) as archived in the 3 November 2026 Codex version of annex 2; a construction company filing a permanent dewatering or groundwater extraction in Flanders can meet it.",
+        "blind": true
+      },
+      "notes": "Verified R53A q15 (p-9866069a, blocks 515-519) and R53B q18 (p-cd3b0dc3, blocks 706-710) word for word; q18 applies only to rubric 53.5 per block 526. Annex 2 Codex version 1552759 from 2026-11-03 has no end date in the archived JSON. No other ACTIVE record states this rule."
+    },
+    {
+      "propositionId": "lk-2f057a14-ad03-4f80-b323-e5e89264c686",
+      "inputSha256": "65377072795e4437e74be162f5b586e67d1e769dcfd331ec0a9c3994ecde2fc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The record restates the four rubric 3.8 exceptions and names lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506 as the binding rubric record only in a limitation; there is no DEPENDS_ON edge, unlike the sibling question 15 record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a DEPENDS_ON relationship to lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506 (VLAREM II annex 1 rubric 3.8, version from 3 November 2026).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II section 5.53.6.1 and annex 2C test values (art. 4.2.9.1 § 3, 4°) not re-read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "65377072795e4437e74be162f5b586e67d1e769dcfd331ec0a9c3994ecde2fc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish permit-application form text in annex 2 of the Omgevingsvergunningsbesluit; applies to a construction company that applies for or notifies site dewatering in Flanders.",
+        "blind": true
+      },
+      "notes": "Q12 text (blocks 634-640) matches; compared with archived VLAREM II annex 1 rubric 3.8 (flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03, version 1553162 from 2026-11-03, no end): exceptions a)-d) match and d) adds 'voor de duur van de werken', as the record's limitation says. Not a duplicate of the rubric record: this record states the form duty to name the exception relied on."
+    },
+    {
+      "propositionId": "lk-3459d0d1-d124-4857-805d-04dd4a606238",
+      "inputSha256": "2a1f9f0c2dde4d698f8064e8285823cd9402b6fd38fb78a29c718b0e36da6ec4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The 0.5 m 'maximale verlaging' definition is the filling instruction of question 1 (test and temporary dewatering, block 533); for permanent dewatering question 3 defines the maximum lowering as the intended lowering or the pump cut-off level (p-5a19a08f). The actor is limited correctly, but the title says only 'addendum R53B (dewatering)'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say in the title that the definitions are those of question 1 (test and temporary dewatering, rubrics 53.1.1° and 53.2) and that question 3 uses a different definition for permanent dewatering.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Four separate form-field definitions (dewatering unit, maximum lowering, net flow, yearly flow versus volume per IIOA) sit in one definition record. They share one actor and one trigger (filling in the R53B tables) and carry no separate consequence, so a split is not required, but each is independently amendable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optional: split per defined term if the terms are retrieved separately.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation describes lk-060ed2d4-19d0-40d9-9d48-ca2d7cfbd088 as recording an article version ending on 10 December 2026; that record now states the VLAREM II art. 1.1.2 version from 12 December 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the cross-reference note to the current version of lk-060ed2d4.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a19a08ff843ac755c309566",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II section 5.53.6.1 and annex 2C test values (art. 4.2.9.1 § 3, 4°) not re-read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "2a1f9f0c2dde4d698f8064e8285823cd9402b6fd38fb78a29c718b0e36da6ec4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish permit-application form text in annex 2 of the Omgevingsvergunningsbesluit; applies to a construction company that applies for or notifies site dewatering in Flanders.",
+        "blind": true
+      },
+      "notes": "Definitions verified at blocks 529, 533, 535 and 582 of annex 2 version 1552759; question list at blocks 524-527."
+    },
+    {
+      "propositionId": "lk-7acab53e-2b8d-4824-9529-89c8ae6429cc",
+      "inputSha256": "2a80b13e5c06be75217a8b3162d286397901e4998fa8b335b511631e1057a344",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a19a08ff843ac755c309566",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Environmental Permit Decree of 25 April 2014 and the act that made the 3 November 2026 version of annex 2 (not archived / not read): transitional effect for files lodged earlier unknown",
+        "VLAREM II section 5.53.6.1 and annex 2C test values (art. 4.2.9.1 § 3, 4°) not re-read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "2a80b13e5c06be75217a8b3162d286397901e4998fa8b335b511631e1057a344",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish permit-application form text in annex 2 of the Omgevingsvergunningsbesluit; applies to a construction company that applies for or notifies site dewatering in Flanders.",
+        "blind": true
+      },
+      "notes": "Question 6 (blocks 590-598) quoted accurately; question list (blocks 524-526) makes it apply to rubrics 53.2 and 53.5 and not to test dewatering. One question, one actor and trigger; nested conditions (settlement calculation if risk) are correctly conditional. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+      "inputSha256": "edca7107ca7bfd91e5da51e75180dbfc7324b320c75d6c17302d508d3ca7acd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d1698d4893cc97fd2612452",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Environmental Permit Decree of 25 April 2014 and the act that made the 3 November 2026 version of annex 2 (not archived / not read): transitional effect for files lodged earlier unknown",
+        "Water Code art. 1.7.2.5.4 § 4 and the VMM Wezertool not read"
+      ],
+      "dependencyDigests": {
+        "lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506": "aa65157504ad75ff10a7cc30de0f6043feefdca540ce9932396128c235c7798d"
+      },
+      "attestation": {
+        "propositionSha256": "edca7107ca7bfd91e5da51e75180dbfc7324b320c75d6c17302d508d3ca7acd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish permit-application form text in annex 2 of the Omgevingsvergunningsbesluit; applies to a construction company that applies for or notifies site dewatering in Flanders.",
+        "blind": false
+      },
+      "notes": "The record's own limitations contain an 'LR5 improvement 2026-12-24' note that reveals an earlier review conclusion, so blindness is not attested; the law was verified independently. Question 15 (blocks 661-675) and the question list (block 527: questions 14-15 for a rubric 3.8 discharge) verified; thresholds 2,500 m³/d (53.2) and 1,000 m³/d (class 1 or 2 from 53.5) and the six-month chronic test match. Dependency digest of lk-5ab0ef1b computed with scripts/legal-review.py proposition_digest at the base commit."
+    },
+    {
+      "propositionId": "lk-9357d3ca-2b90-4708-91bf-53b088598a04",
+      "inputSha256": "850eeafa373a49d92ca2460911fc5095d826549433e71d3b6d2a7358ab548f2d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two branches of the B25a form with different triggers and consequences: where infiltration is possible, questions 23-26 size the infiltration facility (33 l/m², 8 %, tests above 1000 m² and 50 cm, above-ground construction); where infiltration is technically impossible and Z exceeds 1000 m² (question 22 'ja'), questions 27-28 require a buffer facility (43 l/m², 5 l/s/ha). They mirror two separate binding articles (Rainwater Regulation 2023 arts. 8 and 9), which the corpus already holds as separate records (lk-827f6d2e-8ad9-45f7-b71c-033530861c5d and lk-40b5938b-1243-48cf-b897-09b963cab401), and they can be amended independently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) B25a questions 23-26, infiltration facility sizing, tests and above-ground construction, linked to lk-827f6d2e; and (b) B25a questions 22 and 27-28, buffer facility where infiltration is technically impossible and Z exceeds 1000 m², linked to lk-40b5938b; keep the original as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exceptions entry presents the form's option to propose a smaller facility with reasons (questions 24 and 28) without qualification, although arts. 8 and 9 of the Rainwater Regulation contain no such option and the regulation's route is an exception granted by the competent authority under art. 12 (also asked in form question 30). The limitation says so, but the exception text alone reads as a legal derogation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Qualify the exception as form text only and refer to art. 12 of the Rainwater Regulation for the binding exception route.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the form's figures match the regulation, but art. 9 states that the buffer volume 'bedraagt 43 liter' per m², while the form and the record say at least 43 litres. The two near-identical limitations about arts. 8 and 9 (indexes 2 and 5) also repeat each other.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Note the 'bedraagt' versus 'minimaal' difference and keep one of the two duplicate limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76849167ca202f83d6c86e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4c4da3c6656edeb33363b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740e8953309035019e1cdb5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff03da5f38063fdd9f952554",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60fe2b56aaa37f10dac36447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae27f9f84c4f58008ac03cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc5a3b6907b37eb83303e94a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "850eeafa373a49d92ca2460911fc5095d826549433e71d3b6d2a7358ab548f2d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Form addendum B25a applies to a construction company or its client applying for an environmental permit for urban-development acts within the Rainwater Regulation 2023 in Flanders.",
+        "blind": true
+      },
+      "notes": "Form questions 22-30 (annex 2 version 1534814 from 2025-12-01, no end in the archived JSON) and art. 8 of the ministerial decree of 21 November 2025 verified. Rainwater Regulation 2023 arts. 8, 9 and 12 read in the archived flemish-rainwater-decree-2023 source: art. 9 says 'groter dan of gelijk is aan 1000 vierkante meter', as the record notes. Not a true duplicate of the regulation records because it records the form instrument."
+    },
+    {
+      "propositionId": "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+      "inputSha256": "0f77d6486342c4740e7246d8877748f68456c58c5ba33a17bd61815f1c59090c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Questions 9 and 10 are separate branches chosen in question 7 (block 601: returning water underground leads to questions 8 and 9; block 602: useful use leads to question 10), with different consequences: the return flow and quality, the quality study and the Q2 request for the return duty under art. 5.53.6.1.3 § 2 and art. 5.53.6.1/1.3 § 3 on one side, and the description of the useful use, the evidence for water from polluted parcels and the hindrance measures for the hours under art. 5.53.6.1.3 § 3 and art. 5.53.6.1/1.3 § 4 on the other. The triggers differ and each branch can be amended separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (a) R53B question 9, returning dewatering water underground and the adjustment requests for its quality and the return duty, and (b) R53B question 10, useful use and the adjustment requests on water from polluted parcels and the hours; keep the question-list limitation (e7) in both; keep the original as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Environmental Permit Decree of 25 April 2014 and the act that made the 3 November 2026 version of annex 2 (not archived / not read): transitional effect for files lodged earlier unknown",
+        "VLAREM II section 5.53.6.1 and annex 2C test values (art. 4.2.9.1 § 3, 4°) not re-read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "0f77d6486342c4740e7246d8877748f68456c58c5ba33a17bd61815f1c59090c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish permit-application form text in annex 2 of the Omgevingsvergunningsbesluit; applies to a construction company that applies for or notifies site dewatering in Flanders.",
+        "blind": false
+      },
+      "notes": "The record's own limitations contain an 'LR5 improvement 2026-12-24' note that reveals an earlier review conclusion, so blindness is not attested; the law was verified independently. Quotes checked against blocks 601-602 and 621-629 of annex 2 version 1552759; content is otherwise accurate (block 623 names art. 5.53.6.1.3 § 2 or art. 5.53.6.1/1.3 § 3 for the quality adjustment; block 629 adds the Q2 request for question 10)."
+    },
+    {
+      "propositionId": "lk-b18e1d86-f289-4f30-8b95-9d74e32902d0",
+      "inputSha256": "31a91b9e330ed0fc67b53b01c95558b522d0448cb440dcefd75ca9d3cbdfbc0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Art. 20 § 5 exempts from the stair rules only the buildings in art. 5, first and second paragraphs (multi-family dwellings, rooming and student houses), not the institutions of the third paragraph; the limitation says 'these buildings'. The ground-floor rule of art. 35/1 (the art. 5 conditions keep applying to the ground floor) is also left out of the historical transition summary.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the art. 20 § 5 note to art. 5, first and second paragraphs, and add the ground-floor sentence of art. 35/1 to the historical transition.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f67cf335b4361c5e0b9d0bb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d162b7ed3ce5e1a00d48a89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d552d7e5dfd021070cb44ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a28032031a672d5c78ba40eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b34f09dc182689f4435c2bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f1ea86b01b2451b022e817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ddbd4a04389aa4f9f7d576c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3481d8d55ae036164322163a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff4ed9d8d426eae460b28d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6613df5f6094ad8e6e3b44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fa02857e1c67dc59951e200",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree (current permit regime) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "31a91b9e330ed0fc67b53b01c95558b522d0448cb440dcefd75ca9d3cbdfbc0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regional urban-planning regulation binding on permit or notification works on Flemish multi-family dwellings, rooming and student houses and institutions that a construction company builds or renovates.",
+        "blind": true
+      },
+      "notes": "Art. 5 as archived (Codex version from 31 March 2011, consolidation 'geldt op 07/12/2026') matches the substituted text of art. 5 of the decree of 18 February 2011 (p-6613df5f). Read arts. 1 (13°, 15°, 27°), 2, 3, 6, 18, 20, 21, 33-35/1 of the archived regulation. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-c4ccdc49-4055-4fbe-a1bc-1edee3c428b4",
+      "inputSha256": "0d2898f023d840955ffa20fdc28a0e0c5f9ee5d4e84edb47e708019d0f195399",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 150 cm turning space comes from the definition in art. 1, 27° ('vrije en vlakke draairuimte', diameter of at least 150 cm measured outside the swing of doors), which is not cited; art. 21 § 2 itself states no dimension.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Cite art. 1, 27° (version from 1 January 2024) for the 150 cm diameter, or link the art. 1 definitions record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13acc4fa0b9a3af231293971",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0135774c09fffb40faac79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6745ddad435b17fcda369a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96f48b937635a8039808afbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca873d9b2302e960623a7cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e14621e347e8170be12e31d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0092c65c28cb04344da2f0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e6a34cf6ec23c2011c86144",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["EN 81-70 (not freely published)"],
+      "attestation": {
+        "propositionSha256": "0d2898f023d840955ffa20fdc28a0e0c5f9ee5d4e84edb47e708019d0f195399",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regional urban-planning regulation on lifts in works within its scope that a Flemish construction company or lift installer carries out.",
+        "blind": true
+      },
+      "notes": "Art. 21 §§ 1-5 (version from 31 March 2011) verified word for word; art. 18 and art. 20 § 5 read for context. No duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.9
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW against archived sources at the base commit. Two members attested non-blind because their own limitations carry LR5 improvement notes."
+}

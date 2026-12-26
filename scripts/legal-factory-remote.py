@@ -26,6 +26,7 @@ import re
 import shlex
 import subprocess
 import sys
+import threading
 import time
 import uuid
 
@@ -43,13 +44,28 @@ def git(*args, check=True):
     return done.stdout.decode(errors="replace")
 
 
+# The formatter is `npx --yes prettier@...`: its first run installs prettier. Publication workers that install at the
+# same time break each other's npx cache, so only the first successful run is exclusive; later runs are parallel.
+_FORMATTER_INSTALL_LOCK = threading.Lock()
+_FORMATTERS_INSTALLED = set()
+
+
 def formatter_from_env():
     command = os.environ.get("LEGAL_FACTORY_FORMATTER")
     if not command:
         return None
 
     def run(paths, cwd):
-        subprocess.run([*shlex.split(command), "--write", *paths], cwd=cwd, check=True, capture_output=True)
+        def write():
+            subprocess.run([*shlex.split(command), "--write", *paths], cwd=cwd, check=True, capture_output=True)
+
+        if command not in _FORMATTERS_INSTALLED:
+            with _FORMATTER_INSTALL_LOCK:
+                if command not in _FORMATTERS_INSTALLED:
+                    write()
+                    _FORMATTERS_INSTALLED.add(command)
+                    return
+        write()
     return run
 
 
@@ -495,6 +511,34 @@ def independent_queue_syncs(branch, rows, known_pending, *, minimum=2):
     return len(bases) == 1
 
 
+def independent_bulk_prepares(branch, rows, known_pending, *, minimum=2):
+    """Only the bulk planner's own batches of one run may overlap: ordinary publish.prepare requests of its
+    session with pairwise disjoint submissions and no pending dependency. Each worker still runs the full
+    Executor validation against the then current main, and atomic response/publication CAS arbitrates."""
+    session = "flie-bulk-publication"
+    if branch != remote.REQUEST_PREFIX + session or len(rows) < minimum:
+        return False
+    submissions, ids = set(), set()
+    try:
+        for _, path, raw in rows:
+            request = json.loads(raw)
+            rid = request["requestId"]
+            members = request["parameters"]["submissionRequestIds"]
+            if (request["operation"] != "publish.prepare" or request["sessionId"] != session
+                    or not remote.REQUEST_ID.fullmatch(rid) or path != f"{remote.REQUEST_DIR}/{rid}.json"
+                    or set(request["parameters"]) - {"submissionRequestIds", "title"}
+                    or not isinstance(members, list) or not members
+                    or not all(isinstance(m, str) and remote.REQUEST_ID.fullmatch(m) for m in members)
+                    or len(set(members)) != len(members) or submissions & set(members)
+                    or request_dependencies(raw) & known_pending or rid in ids):
+                return False
+            submissions.update(members)
+            ids.add(rid)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+    return True
+
+
 MAX_LIGHTWEIGHT_PROMOTIONS = 4
 
 
@@ -901,6 +945,9 @@ def cmd_sweep(args):
                 pub_rows = lane_rows
                 # General publication branches keep their internal ordering.
                 # The narrow fenced queue-sync cohort is handled separately below.
+                if args.publication_workers > 1 and independent_bulk_prepares(branch, active[branch], known_pending):
+                    sequential.append((sha, branch))  # its own bounded cohort, below
+                    continue
                 if args.publication_workers > 1 and all(json.loads(raw).get("operation") == "publish.prepare"
                                                         for raw in pub_rows):
                     parallel.append((sha, branch))
@@ -909,12 +956,14 @@ def cmd_sweep(args):
         def visit_sequential(sha, branch):
             rows = active[branch]
             if (args.lane == "publication" and args.publication_workers > 1
-                    and independent_queue_syncs(branch, rows, known_pending)):
+                    and (independent_queue_syncs(branch, rows, known_pending)
+                         or independent_bulk_prepares(branch, rows, known_pending))):
                 # Separate executors and private response-store refs; the
                 # shared response ref arbitrates each atomic push via CAS.
                 # No other publication branch visit overlaps this cohort.
                 workers = worker_count(len(rows))
-                print(f"Parallel fenced queue syncs: {len(rows)} requests, "
+                kind = "bulk preparations" if branch.endswith("/flie-bulk-publication") else "fenced queue syncs"
+                print(f"Parallel {kind}: {len(rows)} requests, "
                       f"{workers} workers", flush=True)
                 with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
                     # Construct private executors inside the bounded worker pool, not for
@@ -1516,6 +1565,17 @@ def cmd_report(args):
 
 
 def persist_bulk_request(remote_name, branch, parent, request_id, raw, message_prefix="Bulk publication request"):
+    return persist_bulk_requests(remote_name, branch, parent, [(request_id, raw)], message_prefix)
+
+
+def persist_bulk_requests(remote_name, branch, parent, requests, message_prefix="Bulk publication request"):
+    """Add every request file in one commit on top of parent and push it without force.
+
+    Append-only: each request is its own new file, an existing path is refused, and a moved
+    branch rejects the non-fast-forward push, so nothing on the branch is ever replaced.
+    """
+    if not requests or len({rid for rid, _ in requests}) != len(requests):
+        raise ValueError("bulk requests must be a non-empty list of distinct request IDs")
     # Private index, no execution of code on the request branch, no force push.
     with tempfile.TemporaryDirectory() as tmp:
         env = git_env({"GIT_INDEX_FILE": str(pathlib.Path(tmp) / "index")})
@@ -1523,11 +1583,16 @@ def persist_bulk_request(remote_name, branch, parent, request_id, raw, message_p
             return subprocess.run(["git", *command], cwd=ROOT, input=data, env=env,
                                   capture_output=True, check=True).stdout.decode().strip()
         plumbing("read-tree", parent)
-        blob = plumbing("hash-object", "-w", "--stdin", data=raw)
-        path = f"{remote.REQUEST_DIR}/{request_id}.json"
-        plumbing("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
+        for request_id, raw in requests:
+            path = f"{remote.REQUEST_DIR}/{request_id}.json"
+            if plumbing("ls-files", "--", path):
+                raise ValueError(f"{path} already exists on the bulk request branch")
+            blob = plumbing("hash-object", "-w", "--stdin", data=raw)
+            plumbing("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
         tree = plumbing("write-tree")
-        commit = plumbing("commit-tree", tree, "-p", parent, "-m", f"{message_prefix} {request_id}")
+        message = f"{message_prefix} {requests[0][0]}" if len(requests) == 1 else (
+            f"{message_prefix}s ({len(requests)})\n\n" + "\n".join(rid for rid, _ in requests))
+        commit = plumbing("commit-tree", tree, "-p", parent, "-m", message)
         plumbing("push", remote_name, f"{commit}:refs/heads/{branch}")
     return commit
 
@@ -1538,23 +1603,47 @@ def request_bulk_continuation(plan):
     Only called after progress: an admitted batch, an unanswered request that this run's sweep answers, or a new main.
     The follow-up plans again from scratch, so a chain ends as soon as nothing more can be admitted.
     """
-    if (plan.get("deferredSubmissions") or plan.get("overlappingSubmissions")) and os.environ.get("GITHUB_OUTPUT"):
+    # A residual plan that would itself trigger (the run stopped at its batch limit) is admissible work too.
+    ready = plan.get("trigger") in {"TARGET_REACHED", "SUBMISSION_LIMIT", "AGE_LIMIT", "SPLIT_RETRY"} and bool(
+        plan.get("submissionRequestIds"))
+    if (ready or plan.get("deferredSubmissions") or plan.get("overlappingSubmissions")) and os.environ.get(
+            "GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
             out.write("bulk_more=1\n")
 
 
-def cmd_bulk_plan(args):
-    """Persist one ordinary publish.prepare request before the publication sweep.
+BULK_REPLAN_ATTEMPTS = 2
+# The planner step has a five-minute limit and one staged inventory takes about two minutes: start another
+# attempt only while one more of the same length still fits.
+BULK_PLAN_BUDGET_SECONDS = 270
 
-    The workflow owns the publication concurrency group. The request branch is
-    append-only; pending requests are recovered before further admission.
-    """
-    if args.lane != "publication":
-        raise SystemExit("bulk-plan requires the publication lane")
+
+def load_publication_health():
     spec = importlib.util.spec_from_file_location(
         "publication_health", ROOT / "scripts/legal-factory-publication-health.py")
     health = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(health)
+    return health
+
+
+def planner_code_changed(main_ref):
+    """Whether main changed the Factory code that this checkout runs (scripts/ or the workflows)."""
+    done = subprocess.run(["git", "diff", "--quiet", "HEAD", main_ref, "--", "scripts", ".github"],
+                          cwd=ROOT, env=git_env(), capture_output=True)
+    return done.returncode != 0
+
+
+def cmd_bulk_plan(args):
+    """Persist up to health.BULK_MAX_BATCHES_PER_RUN ordinary publish.prepare requests before the publication sweep.
+
+    The workflow owns the publication concurrency group. The request branch is
+    append-only; pending requests are recovered before further admission. All
+    batches of a run are planned from one snapshot of main and written in one
+    commit; a run superseded while planning plans again on the new snapshot.
+    """
+    if args.lane != "publication":
+        raise SystemExit("bulk-plan requires the publication lane")
+    health = load_publication_health()
     branch = remote.REQUEST_PREFIX + health.BULK_SESSION
     main_ref = fetch_main(args)
     main = git("rev-parse", main_ref).strip()
@@ -1563,60 +1652,92 @@ def cmd_bulk_plan(args):
         request_bulk_continuation({"deferredSubmissions": ["not planned"]})
         return 0
     ex = executor(args)
-    ex.store.refresh()
-    tip = fetch_request_tip(args, branch)
-    if tip:
-        if branch_problem(tip, main_ref):
-            raise claims.LedgerError("bulk request branch is not clean")
-        answered = answered_ids(ex)
-        if any(path.rsplit("/", 1)[1][:-5] not in answered
-               for path, _ in request_entries(tip)):
-            step_summary("Bulk publication admission", {"trigger": "UNANSWERED_BULK_REQUEST"})
+    settings = health.bulk_publication_settings()
+    started = time.monotonic()
+    attempts = 0
+    while True:
+        attempt_started = time.monotonic()
+        attempts += 1
+        ex.store.refresh()
+        tip = fetch_request_tip(args, branch)
+        if tip:
+            if branch_problem(tip, main_ref):
+                raise claims.LedgerError("bulk request branch is not clean")
+            answered = answered_ids(ex)
+            if any(path.rsplit("/", 1)[1][:-5] not in answered
+                   for path, _ in request_entries(tip)):
+                step_summary("Bulk publication admission", {"trigger": "UNANSWERED_BULK_REQUEST"})
+                request_bulk_continuation({"deferredSubmissions": ["not planned"]})
+                return 0
+        markerless = sorted(health.valid_ids(ex.store.names("submissions"))
+                            - health.valid_ids(ex.store.names("publications")))
+        if not markerless or len(markerless) > 500:
+            step_summary("Bulk publication admission", {"trigger": "EMPTY" if not markerless else "INVENTORY_LIMIT",
+                                                         "markerlessSubmissions": len(markerless)})
+            return 0
+        receipt_paths = {remote.response_path(rid) for rid in markerless}
+        ids = set(markerless)
+        health.prefetch_blobs(ex.store, (sha for path, sha in ex.store.blobs("responses").items()
+                                         if path in receipt_paths))
+        health.prefetch_blobs(ex.store, (sha for path, sha in ex.store.blobs("submissions").items()
+                                         if path.split("/")[1] in ids))
+        # Digest checks bind to this exact main commit; each attempt re-reads it.
+        report = health.staged_report(ex.store, ROOT, args.remote, main, markerless)
+        report["sampleComplete"] = report["classified"] == len(markerless)
+        plans, residual = health.review_publication_plans(report, ex.now(), **settings)
+        residual["markerlessSubmissions"] = len(markerless)
+        for plan in plans:
+            print("Bulk publication plan: " + json.dumps(plan, sort_keys=True), flush=True)
+        if not plans:
+            print("Bulk publication plan: " + json.dumps(residual, sort_keys=True), flush=True)
+            step_summary("Bulk publication admission", residual)
+            return 0
+        # Something moved while this run planned. Plan again on the new snapshot: on a busy main the reviews
+        # would otherwise wait for the next wake-up although complete batches were ready.
+        current = remote.remote_branch_tip(ex, args.main)
+        superseded = current != main
+        if not superseded:
+            ex.store.refresh()
+            superseded = (any(ex.store.exists(f"publications/{rid}")
+                              for plan in plans for rid in plan["submissionRequestIds"])
+                          or fetch_request_tip(args, branch) != tip)
+        if not superseded:
+            break
+        elapsed = time.monotonic() - started
+        if (attempts > BULK_REPLAN_ATTEMPTS
+                or elapsed + (time.monotonic() - attempt_started) > BULK_PLAN_BUDGET_SECONDS):
+            step_summary("Bulk publication admission", {"trigger": "SUPERSEDED_WHILE_PLANNING",
+                                                         "attempts": attempts})
             request_bulk_continuation({"deferredSubmissions": ["not planned"]})
             return 0
-    markerless = sorted(health.valid_ids(ex.store.names("submissions"))
-                        - health.valid_ids(ex.store.names("publications")))
-    if not markerless or len(markerless) > 500:
-        step_summary("Bulk publication admission", {"trigger": "EMPTY" if not markerless else "INVENTORY_LIMIT",
-                                                     "markerlessSubmissions": len(markerless)})
-        return 0
-    receipt_paths = {remote.response_path(rid) for rid in markerless}
-    ids = set(markerless)
-    health.prefetch_blobs(ex.store, (sha for path, sha in ex.store.blobs("responses").items()
-                                     if path in receipt_paths))
-    health.prefetch_blobs(ex.store, (sha for path, sha in ex.store.blobs("submissions").items()
-                                     if path.split("/")[1] in ids))
-    report = health.staged_report(ex.store, ROOT, args.remote, main, markerless)
-    report["sampleComplete"] = report["classified"] == len(markerless)
-    plan = health.review_publication_plan(report, ex.now(), **health.bulk_publication_settings())
-    plan["markerlessSubmissions"] = len(markerless)
-    print("Bulk publication plan: " + json.dumps(plan, sort_keys=True), flush=True)
-    if plan["trigger"] not in {"TARGET_REACHED", "SUBMISSION_LIMIT", "AGE_LIMIT", "SPLIT_RETRY"}:
-        step_summary("Bulk publication admission", plan)
-        return 0
-    # Something moved while this run planned. Plan again: on a busy main the reviews would otherwise wait for the
-    # next wake-up although a complete batch was ready.
-    superseded = remote.remote_branch_tip(ex, args.main) != main
-    if not superseded:
-        ex.store.refresh()
-        superseded = (any(ex.store.exists(f"publications/{rid}") for rid in plan["submissionRequestIds"])
-                      or fetch_request_tip(args, branch) != tip)
-    if superseded:
-        step_summary("Bulk publication admission", {"trigger": "SUPERSEDED_WHILE_PLANNING"})
-        request_bulk_continuation({"deferredSubmissions": ["not planned"]})
-        return 0
-    request_id = f"fr-{uuid.uuid4()}"
-    request = {"schemaVersion": remote.SCHEMA_VERSION, "requestId": request_id,
-               "sessionId": health.BULK_SESSION, "operation": "publish.prepare",
-               "parameters": {"submissionRequestIds": plan["submissionRequestIds"],
-                              "title": f"Legal factory: bulk review ({plan['propositionCount']} propositions)"},
-               "baseCommit": main, "createdAt": remote.stamp(ex.now())}
-    raw = remote.pretty(request)
-    remote.validate_request(raw, request_id + ".json", health.BULK_SESSION)
-    commit = persist_bulk_request(args.remote, branch, tip or main, request_id, raw)
-    plan.update(requestId=request_id, requestCommit=commit, durableRequest=True)
-    step_summary("Bulk publication admission", plan)
-    request_bulk_continuation(plan)
+        main_ref = fetch_main(args)
+        if current != main and planner_code_changed(main_ref):
+            # This run's checked-out planner must not judge a main whose Factory code differs from it;
+            # a fresh run with the new code plans instead.
+            step_summary("Bulk publication admission", {"trigger": "MAIN_ADVANCED", "attempts": attempts})
+            request_bulk_continuation({"deferredSubmissions": ["not planned"]})
+            return 0
+        print(f"Bulk publication plan superseded while planning; planning again ({attempts})", flush=True)
+        main = git("rev-parse", main_ref).strip()
+    requests = []
+    for plan in plans:
+        request_id = f"fr-{uuid.uuid4()}"
+        request = {"schemaVersion": remote.SCHEMA_VERSION, "requestId": request_id,
+                   "sessionId": health.BULK_SESSION, "operation": "publish.prepare",
+                   "parameters": {"submissionRequestIds": plan["submissionRequestIds"],
+                                  "title": f"Legal factory: bulk review ({plan['propositionCount']} propositions)"},
+                   "baseCommit": main, "createdAt": remote.stamp(ex.now())}
+        raw = remote.pretty(request)
+        remote.validate_request(raw, request_id + ".json", health.BULK_SESSION)
+        requests.append((request_id, raw))
+        plan.update(requestId=request_id, durableRequest=True)
+    commit = persist_bulk_requests(args.remote, branch, tip or main, requests)
+    for plan in plans:
+        plan["requestCommit"] = commit
+    step_summary("Bulk publication admission", {
+        "trigger": plans[0]["trigger"], "batches": plans, "requestCommit": commit, "durableRequest": True,
+        "planningAttempts": attempts, "remaining": residual})
+    request_bulk_continuation(residual)
     return 0
 
 

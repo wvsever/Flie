@@ -9,6 +9,9 @@
  */
 import type { MaterialUnit } from '../api/models';
 import { MATERIAL_UNITS } from '../pages/materials';
+import type { PremiumLine } from '../pages/premium-rules';
+
+export { formatRate, quantityText } from './quantity-text';
 
 export type LineKind = 'labour' | 'material' | 'machine' | 'other';
 export const LINE_KINDS: readonly LineKind[] = ['labour', 'material', 'machine', 'other'];
@@ -41,6 +44,8 @@ export interface QuotationLine {
   readonly netCents: number;
   /** A prevention measure of the customer's safety and health plan (BC59, ADR 0120). */
   readonly prevention: boolean;
+  /** Product facts for the customer's renovation premium, never on their copy (BC17, ADR 0166). */
+  readonly premium: PremiumLine | null;
 }
 
 /** The customer's safety and health plan, as the office typed it (BC59, ADR 0120). */
@@ -240,19 +245,4 @@ export function parseRateBasisPoints(text: string): number | null {
 /** Cents as a plain decimal for an input field: 1250 → "12.50". */
 export function amountText(cents: number): string {
   return `${String(Math.trunc(cents / 100))}.${String(cents % 100).padStart(2, '0')}`;
-}
-
-/** Thousandths as a plain decimal for an input field: 2500 → "2.5". */
-export function quantityText(thousandths: number): string {
-  const whole = Math.trunc(thousandths / 1000);
-  const fraction = String(thousandths % 1000)
-    .padStart(3, '0')
-    .replace(/0+$/, '');
-  return fraction === '' ? String(whole) : `${String(whole)}.${fraction}`;
-}
-
-export function formatRate(basisPoints: number, locale: string): string {
-  return new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 2 }).format(
-    basisPoints / 10_000,
-  );
 }

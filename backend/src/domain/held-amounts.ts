@@ -38,6 +38,10 @@ export interface HeldFields {
   readonly reference: string | null;
   readonly heldOn: LocalDate | null;
   readonly endsOn: LocalDate | null;
+  /** The company's own issued invoice the customer paid less of; only for money. */
+  readonly invoiceId: string | null;
+  /** The subcontractor's invoice the company paid less of; only for money. */
+  readonly supplierInvoiceId: string | null;
 }
 export interface HeldAmount extends HeldFields {
   readonly id: string;
@@ -63,17 +67,27 @@ export function readHeld(body: Body, today: LocalDate): Read<HeldFields> {
     const rule = required('rule', oneOf(body, 'rule', HELD_RULES));
     // The Breyne Act's deposit is the contractor's own, held for the buyer.
     if (rule === 'breyne' && side !== 'ours') return refuse('rule', 'not-allowed');
+    const form = required('form', oneOf(body, 'form', HELD_FORMS));
+    const invoiceId = uuid(body, 'invoiceId');
+    const supplierInvoiceId = uuid(body, 'supplierInvoiceId');
+    // Only money is held back from an invoice, and each side has its own kind of invoice.
+    if (invoiceId !== null && (form !== 'money' || side !== 'ours'))
+      return refuse('invoiceId', 'not-allowed');
+    if (supplierInvoiceId !== null && (form !== 'money' || side !== 'theirs'))
+      return refuse('supplierInvoiceId', 'not-allowed');
     return {
       projectId: required('projectId', uuid(body, 'projectId')),
       side,
       party: required('party', text(body, 'party', 120)),
-      form: required('form', oneOf(body, 'form', HELD_FORMS)),
+      form,
       amountCents: required('amountCents', whole(body, 'amountCents', 1, CENTS_MAX)),
       rule,
       condition: text(body, 'condition', 300),
       reference: text(body, 'reference', 60),
       heldOn,
       endsOn,
+      invoiceId,
+      supplierInvoiceId,
     };
   });
 }

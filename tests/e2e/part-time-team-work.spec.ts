@@ -7,6 +7,8 @@ import { expectNoAxeViolations, signInAs } from './support';
 // tests cover the real ones. Synthetic data only.
 const AN = '11111111-1111-4111-8111-111111111111';
 const BO = '22222222-2222-4222-8222-222222222222';
+const PAT = '44444444-4444-4444-8444-444444444444';
+const AGENCY = '55555555-5555-4555-8555-555555555555';
 const NORTH = '33333333-3333-4333-8333-333333333333';
 
 async function expectFits(page: Page): Promise<void> {
@@ -154,6 +156,62 @@ test('the office confirms a team and downloads the draft list', async ({ page })
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: /CSV/ }).click();
   expect((await download).suggestedFilename()).toBe('flie-team-work-2027-01-draft.csv');
+});
+
+test('the office prints the statement for an agency (BC51)', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  const people = [
+    { workerId: AN, workerName: 'An Example (demo)', employer: 'own', agency: null },
+    { workerId: BO, workerName: 'Bo Example (demo)', employer: 'own', agency: null },
+    {
+      workerId: PAT,
+      workerName: 'Pat Example (demo)',
+      employer: 'agency',
+      agency: { id: AGENCY, name: 'Example Interim (demo)' },
+    },
+  ].map((person) => ({ ...person, startsOn: '2026-01-05', endsOn: null }));
+  await page.route('**/api/v1/payroll/team-work*', (route) =>
+    route.fulfill({
+      json: {
+        month: '2027-01',
+        enabled: true,
+        timeZone: 'Europe/Brussels',
+        sessions: people.map(({ workerId }) => ({
+          workerId,
+          date: '2027-01-04',
+          worksiteId: NORTH,
+          startedAt: '2027-01-04T07:00:00.000Z',
+          endedAt: '2027-01-04T15:00:00.000Z',
+          minutes: 480,
+        })),
+        people,
+        days: [
+          {
+            id: '00000000-0000-4000-8000-0000000000d1',
+            worksiteId: NORTH,
+            date: '2027-01-04',
+            outcome: 'team',
+            task: 'Formwork (demo)',
+            partner: null,
+            members: people.map(({ workerId }) => ({ workerId, minutes: 480, learner: false })),
+            confirmedAt: '2027-02-01T09:00:00.000Z',
+            confirmedByName: 'Alex Admin (demo)',
+          },
+        ],
+        sites: [{ worksiteId: NORTH, label: 'North (demo)', declarations: [], notRequired: [] }],
+        waiting: [],
+      },
+    }),
+  );
+  await page.goto('/payroll/team-work');
+  const statement = page.locator(`[data-agency="${AGENCY}"]`);
+  const paper = statement.locator('.paper-doc');
+  await expect(paper).toContainText('Pat Example (demo): 8.00 hours in a team on site');
+  await expect(paper).not.toContainText('An Example (demo)');
+  await expectNoAxeViolations(page);
+  await expectFits(page);
+  await statement.locator('[data-line="counts"] input').uncheck();
+  await expect(paper).toBeHidden();
 });
 
 test('supervisors and workers are refused', async ({ browser }) => {

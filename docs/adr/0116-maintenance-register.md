@@ -26,4 +26,23 @@ A customer address of its own, which would duplicate sites; an official certific
 
 ## Consequences
 
-A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: a view for the technician on the phone, reminders by e-mail or on the Overview, attached certificates, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
+A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: reminders by e-mail, attached certificates, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
+
+*24 December 2026:* the technician's page is a company choice of its own ([ADR 0176](0176-technicians-job-page.md)). An order made from an appliance is linked to it.
+
+## Amendment, 24 December 2026: leak loss and Brussels boilers
+
+Accepted by the agent for [BC57](../belgian-construction/bc57.md). No migration. AI review, no lawyer.
+
+- **The formula needed no specialist: it is in the saved text.** VLAREM II, art. 1.1.2: "L = (B/N) x 100%", all top-ups of a calendar year over the nominal charge. The guide of Brussels Environment of 6 March 2025 has the same one, per circuit. Flie shows it for Flanders and Brussels and prints it on the owner's copy after a top-up.
+- **A missing quantity gives "at least", a missing charge gives no percentage.** Only top-ups recorded in Flie count.
+- **The limits** (VLAREM II, art. 5.16.3.3, §§ 5 and 6, through art. 6.8.1.2): above 5% in a year, above 10% in two years in a row, and in Flanders above 100% with more than 30 kg. When the kind of gas, its CO2 equivalent or the seal leaves open whether the limit applies, Flie says so. Every pair of years counts, not only the latest, because the twelve months can still be running.
+- **Brussels boilers** (decree of 21 June 2018, arts. 2.2.1, 2.2.2, 2.1.1 and 4.2.1, version of November 2024): every two years for gas and every year for other fuels, whatever the power, with no extra months, counted from the last periodic check or else from the acceptance check. The certificate goes to Brussels Environment within thirty days, for visits from 1 December 2024, the first month after the version that was read. A full service stands for the periodic check, and the page says when to record it that way.
+- **The owner's copy** of an installation now also holds the nominal charge and its CO2 equivalent (VLAREL, art. 53/7, 2°, a).
+- **Wallonia stays unknown,** for boilers and for cooling: its texts could not be read.
+
+Evidence: [EV-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935](../evidence/ev-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935.md).
+
+## Amendment, 25 December 2026: maintenance on the Overview
+
+While `maintenanceRegister` is on and holds appliances, the Overview says how many jobs have a last day within 30 days or passed, and the first of those days. The server returns only the number of appliances; the browser then reads the register and the sites and works the days out with the same rules as the Maintenance page. Appliances whose next day is unknown are left out of the line; the page lists them. The thirty days are a choice, not a legal period. Not built: a reminder by e-mail, because the server doesn't know the regional rules.

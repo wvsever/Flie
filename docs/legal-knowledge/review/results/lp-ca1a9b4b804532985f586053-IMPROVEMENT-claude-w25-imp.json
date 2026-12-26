@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca1a9b4b804532985f586053",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:12:19Z",
+  "completedAt": "2026-12-24T17:32:43Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    },
+    {
+      "sourceId": "propane-butane-stores-royal-decree-1968",
+      "sourceSha256": "893a6c1eba1b289f947d055ba74ba67063b377f518772d162dec544e6075afb4"
+    }
+  ],
+  "assigned": [
+    "lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa",
+    "lk-d566a881-2072-451c-8f82-b58097c1d9ff",
+    "lk-d5855840-ce1c-4a09-8096-9120c0e0c765",
+    "lk-d5ea6a0e-99ca-43e0-99b4-65b026e43c7e",
+    "lk-da869569-47a9-4349-a4ba-d0e85838fd20",
+    "lk-dd0cf62c-f9e3-4f5b-b4b4-9615e7493dbe",
+    "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+    "lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee",
+    "lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa",
+      "inputSha256": "fbbe41b5f0ea9b57b3560cbf3036e42e39ee5067f0e5bb296b8cbea88fcf6d02",
+      "outputSha256": "c7f5c3c9f38944548190a440e270cb760d845c82aee758c032335b869bbd1ee6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] Art. 5.17.3.3.1 §2 excludes stores existing on 1 May 1999, subject to the separate art. 5.17.3.3.17 regime whose listed provisions omit 5.17.3.3.16. The unqualified operator scope can wrongly impose this commissioning rule on those historical stores.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Explicitly delimit the historical exclusion and preserve the separate transitional requirements and the §1 federal-decree reservation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived VLAREM II text: art. 5.17.3.3.1 § 2 reads '§2. Behoudens wat bepaald is in artikel 5.17.3.3.17, is deze subafdeling niet van toepassing op de op 1 mei 1999 bestaande opslagplaatsen.' (p-bb132bcccdcf5aa0f9698a4a, now e4) and the art. 5.17.3.3.17 list (p-5aaf83faa9b0096411424869, e5) names arts. 5.17.3.3.1 to 5.17.3.3.3, 5.17.3.3.8 to 5.17.3.3.15 (art. 5.17.3.3.11 only §§ 4-9) but not 5.17.3.3.16; its 4° keeps a separate keep-available duty (e6). The actor now excludes stores existing on 1 May 1999 and the exception states the art. 5.17.3.3.17 regime; the § 1 reservation 'Met behoud van de toepasing van het koninklijk besluit van 21 oktober 1968 ...' is quoted as e7 and stated as a condition, with a limitation on the archived 1968 decree (art. 14.2 parallel rule, force not established).",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-bb132bcccdcf5aa0f9698a4a",
+            "p-5aaf83faa9b0096411424869",
+            "p-aebfeaa35e2e35ad48ad398b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] Pre-commissioning report possession and subsequent availability of approval/report are distinct duties.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Separate the commissioning prerequisite from ongoing document retention/availability.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split: art. 5.17.3.3.16 is one article of two sentences for the same operator about the same report: 'De opslagplaatsen mogen niet in bedrijf gesteld worden alvorens de exploitant in het bezit is van een verslag ...' (e1) and 'De exploitant houdt het attest van goedkeuring van de houder en het verslag van onderzoek ter beschikking ...' (e2); the second sentence governs the documents produced under the first. Both Opus initial reviews passed the record as atomic.",
+          "resolutionEvidence": ["e1", "e2", "p-5e6c12d37dc06a8a44cb0ee7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations are archived)"
+      ],
+      "notes": "Stated the art. 5.17.3.3.1 § 2 exclusion of stores existing on 1 May 1999 in the actor and as an exception with the art. 5.17.3.3.17 list and its 4° (e4-e6), the § 1 reservation of the royal decree of 21 October 1968 as a condition (e7) and the 13 December 2026 consolidation in the force limitation. The archived 1968 royal decree was read for art. 14.2 only.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d566a881-2072-451c-8f82-b58097c1d9ff",
+      "inputSha256": "d8a85ff199f2899b4584e117189ae0c2690aa67af7270e1b79e8bccce98b98a9",
+      "outputSha256": "cf4af81d52169a68973e9fc827f305763ee17dd9f34943ec62541de98ac9228e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] Prevention, incident response and engine shutdown are independent duties with different triggers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into prevention, incident and refuelling rules with the shared rubric scope.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-af4c6746-9449-4849-9838-03522eb0149f (art. 5.6.2.1.2, prevention and incident measures, which share one article and one addressee) and lk-67a6bba5-8b11-4c6d-bddc-728419699a71 (art. 5.6.2.1.4, engine-off refuelling).",
+          "resolutionEvidence": ["p-874aba393bb5bf67bb21fab4", "p-02db2e97d81049b9126f7286"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] The directly cited provisions support the scoped rule but current legal force and machinery applicability remain unverified.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e3", "e4", "e6"],
+          "proposedCorrection": "Verify authoritative version and classification scope without deriving coverage from a fuel pump alone.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Force: the archived 13 December 2026 consolidation lists art. 5.6.2.1.1 (23/02/2017 - ...), 5.6.2.1.2 and 5.6.2.1.4 (01/06/2015 - ...) with no other version; both successors say so and that the Gazette texts were not read. Machinery applicability stays unknown: both successors state that rubric 6.5 speaks of 'motorvoertuigen' and that coverage of a pump filling only non-road machinery was not established, and depend on the rubric 6.5 record for classification.",
+          "resolutionEvidence": ["p-b7bb40509e778f8fc5bc94f2", "p-f6349bf9bb4aa7fb25ab0519"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independently amendable articles that state distinct rules with different addressees: art. 5.6.2.1.2 (prevent spills and pollution; act at once on an incident, addressed to the operator) and art. 5.6.2.1.4 (any vehicle is refuelled only after its engines are switched off, a conduct rule for whoever refuels). One record per rule is required.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record for art. 5.6.2.1.2 (spill and pollution prevention and incident measures) and one for art. 5.6.2.1.4 (engine-off refuelling), each keeping the art. 5.6.2.1.1 § 1 scope (rubric 6.5) and the rubric 6.5 class evidence; record SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed: lk-af4c6746-9449-4849-9838-03522eb0149f states art. 5.6.2.1.2 ('worden de nodige maatregelen getroffen om het morsen van vloeibare brandstoffen ... te voorkomen' and 'In geval van een incident worden onmiddellijk doeltreffende maatregelen getroffen'), lk-67a6bba5-8b11-4c6d-bddc-728419699a71 states art. 5.6.2.1.4 ('Het bevoorraden van eender welk voertuig gebeurt slechts na het stilleggen van de motoren van dit voertuig.'); both keep the art. 5.6.2.1.1 § 1 scope (e4) and the rubric 6.5 row (e6) and carry SPLIT_FROM edges.",
+          "resolutionEvidence": [
+            "p-874aba393bb5bf67bb21fab4",
+            "p-02db2e97d81049b9126f7286",
+            "p-b7bb40509e778f8fc5bc94f2"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separately amendable articles that state independent rules for different actors: art. 5.6.2.1.2 (operator takes measures against spills and soil/water pollution and acts at once on an incident) and art. 5.6.2.1.4 (any vehicle is refuelled only with its engines stopped, a rule for whoever refuels). Neither is a condition or exception of the other.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record for art. 5.6.2.1.2 (both paragraphs) and one for art. 5.6.2.1.4, each with the art. 5.6.2.1.1 § 1 scope evidence.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split: one successor per article, each with the art. 5.6.2.1.1 § 1 scope evidence '§1. Deze afdeling is van toepassing op de inrichtingen, vermeld in rubriek 6.5 van de indelingslijst.'",
+          "resolutionEvidence": [
+            "p-874aba393bb5bf67bb21fab4",
+            "p-02db2e97d81049b9126f7286",
+            "p-b7bb40509e778f8fc5bc94f2"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The rubric 6.5 classification thresholds are already the subject of the active record lk-2b55a28b-46af-4faf-8613-1a159f6c636c; restating them here duplicates that record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace the quantities entry with a DEPENDS_ON relationship to lk-2b55a28b-46af-4faf-8613-1a159f6c636c.",
+          "resolutionNote": "The successors no longer restate the rubric 6.5 class thresholds in quantities; each has a DEPENDS_ON edge to lk-2b55a28b-46af-4faf-8613-1a159f6c636c (ACTIVE, rubric 6.5 classification) with the scope and rubric evidence.",
+          "resolutionEvidence": ["p-f6349bf9bb4aa7fb25ab0519", "p-b7bb40509e778f8fc5bc94f2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-874aba393bb5bf67bb21fab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02db2e97d81049b9126f7286",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7bb40509e778f8fc5bc94f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations are archived)"
+      ],
+      "notes": "Split into two atomic successors (art. 5.6.2.1.2; art. 5.6.2.1.4); class thresholds replaced by DEPENDS_ON the rubric 6.5 record; force limitation updated. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-af4c6746-9449-4849-9838-03522eb0149f",
+        "lk-67a6bba5-8b11-4c6d-bddc-728419699a71"
+      ]
+    },
+    {
+      "propositionId": "lk-d5855840-ce1c-4a09-8096-9120c0e0c765",
+      "inputSha256": "35085559b89d6c69c4006d8de63cb662db4e8ed6fd4fdc830bcd9b0111a8bfed",
+      "outputSha256": "01b58b82d2b5ef19b5da2db206a4ec410fbac963745f59359bf8eb3ef29445af",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] The private-tank exception from monitored-penetration requirements lacks the accompanying point 1 restriction that openings and connections are above maximum fuel level, except above-ground heaters without suction. The general exception could be misapplied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Preserve the private-tank exemption while explicitly linking the separate above-maximum-level rule and its limited exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in annex 5.17.2, point 1 (p-da22ed0b9544e428d3702f4d): 'Voor particuliere stookolietanks met een inhoud van minder dan 5000 kilogram worden alle openingen en aansluitingen aan de houder geplaatst boven het maximumpeil van de opgeslagen brandstof, behalve voor bovengrondse houders die dienen voor verwarmingsinstallaties zonder aanzuiging, zoals kachels.' This is quoted as e8 in lk-da062a5b-217d-495e-bd77-e7b61fcb953d and stated with the private-tank exemption, so the exemption is not read as permission for below-level connections.",
+          "resolutionEvidence": ["p-da22ed0b9544e428d3702f4d", "p-f23226341a3f3e74ef99d384"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] Tank construction-date applicability, existing-tank catch-up, monitored penetrations and prototype inspection transition are distinct requirements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split linked transitional and technical propositions with the correct annex locator.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-be0d4e74-5566-4289-8279-f42201c4ea8a (temporal scope), lk-da062a5b-217d-495e-bd77-e7b61fcb953d (double-walled catch-up and private heating-oil exemption) and lk-74675622-f358-4efd-92bc-bdebc885f8f4 (prototype-inspection transition); the extraction anomaly (annex text indexed under art. 6.5.7.2) stays disclosed in each successor.",
+          "resolutionEvidence": ["p-f23226341a3f3e74ef99d384", "p-f5bef836f6ddc9fc88b4faa5"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Evidence e2 (monitored penetrations of double-walled tanks) is in point 1 (general part) of annex 5.17.2, not in point 6 as the title frames the record; it is needed as context for the catch-up rule but the record should say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Note in the condition or a limitation that e2 is quoted from annex 5.17.2 point 1 and serves as context for the point 6 transition; optionally add EXCEPTION_TO edges to the records stating the point 1 rules.",
+          "resolutionNote": "lk-da062a5b-217d-495e-bd77-e7b61fcb953d now says that e2 and e8 are quoted from point 1 (general part) of annex 5.17.2 as the substantive rules to which the point 6 catch-up refers. No ACTIVE record states the 2025 point 1 monitored-penetration rule, so no edge to such a record was added; instead the catch-up has an EXCEPTION_TO edge to the temporal-scope successor, following 'In afwijking van het vorige lid'.",
+          "resolutionEvidence": ["p-da22ed0b9544e428d3702f4d", "p-f23226341a3f3e74ef99d384"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Point 6 of annex 5.17.2 is restated as one record although it holds several independently operative rules for different actors: the temporal scope of the 2025 annex and the continued application of the former annex to tanks built before 2025; the separate catch-up obligation for pre-2025 double-walled tanks at the first general inspection after 1 January 2026 (with the bund alternative) and the private heating-oil tank exemption from it; and the prototype-inspection transition, which addresses builders and experts. The record also states the substantive monitored-penetration rule of point 1 as a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) temporal scope of annex 5.17.2 for tanks built from / before 1 January 2025; (b) the double-walled-tank catch-up obligation with the bund alternative and the private heating-oil exemption, with DEPENDS_ON a record for the point 1 monitored-penetration rule; (c) the prototype-inspection transition (new from 1 January 2025, running ones adapted by 1 January 2026).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into (a) lk-be0d4e74-5566-4289-8279-f42201c4ea8a, (b) lk-da062a5b-217d-495e-bd77-e7b61fcb953d and (c) lk-74675622-f358-4efd-92bc-bdebc885f8f4, each with SPLIT_FROM. The point 1 rule stays a quoted condition in (b) because no record states it (see the rev-a finding).",
+          "resolutionEvidence": [
+            "p-f23226341a3f3e74ef99d384",
+            "p-f5bef836f6ddc9fc88b4faa5",
+            "p-da22ed0b9544e428d3702f4d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says force on 9 December 2026 was not verified; the archived consolidation of 13 December 2026 lists annex 5.17.2 only in the version from 1 January 2025 with no later or announced version.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation to cite the 13 December 2026 Codex consolidation (still a consolidation, not the Gazette).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Each successor's force limitation cites the 13 December 2026 consolidation, whose table of contents lists annex 5.17.2 only as '5.17.2. (01/01/2025 - ...)', and says it is not the Gazette.",
+          "resolutionEvidence": ["p-fd31c82a7a5c35d1e4e534e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5bef836f6ddc9fc88b4faa5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex 5.17.2 as it applied before 1 January 2025 (not archived)",
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations are archived)"
+      ],
+      "notes": "Split into three atomic successors; added the point 1 rule that openings of private heating-oil tanks under 5,000 kg are above the maximum fuel level (e8) and an EXCEPTION_TO edge from the catch-up to the temporal-scope successor. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-be0d4e74-5566-4289-8279-f42201c4ea8a",
+        "lk-da062a5b-217d-495e-bd77-e7b61fcb953d",
+        "lk-74675622-f358-4efd-92bc-bdebc885f8f4"
+      ]
+    },
+    {
+      "propositionId": "lk-d5ea6a0e-99ca-43e0-99b4-65b026e43c7e",
+      "inputSha256": "0959bfb2449ede11b8110c287492226889dd5a057376450baee7796937eb14d8",
+      "outputSha256": "94f04665b440facad267a12617e7f337cee70377a2bb6d29a6ac9b7692b8b28c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] The §1 discharge conditions omit the independent prohibition on other substances in concentrations directly or indirectly harmful to people, flora or fauna.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add this separate condition, retaining the exact Annex 2C concentration boundary and disinfection rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 4.2.8.1.1 § 1, 5° reads '... noch alle andere stoffen, met een gehalte dat rechtstreeks of onrechtstreeks schadelijk zou kunnen zijn voor de gezondheid van de mens, voor de flora of fauna'; lk-9c6ff593-9532-43fa-ae55-42384157b4a2 now states this as a condition and in the title, with the annex 2C boundary and the disinfection rule.",
+          "resolutionEvidence": ["p-ffb9c4dff1b9b58a38210178"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] The collective-area general pre-treatment presumption omits §4 second paragraph's mandatory appropriately sized IBA for wastewater from more than ten temporary outdoor sanitary installations at a publicly accessible facility. This is only acknowledged in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Encode the special case explicitly and distinguish pre-treatment and treatment; do not generalise §4's presumption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "§ 4, second paragraph, is quoted as e8 in lk-9c6ff593-9532-43fa-ae55-42384157b4a2 ('Voor het lozen van huishoudelijk afvalwater afkomstig van meer dan tien tijdelijke sanitaire installaties die geplaatst worden in openlucht bij een publiek toegankelijke inrichting, wordt het afvalwater minstens gezuiverd met een individuele behandelingsinstallatie ...') and stated as its own exception next to the § 4 pre-treatment presumption; § 5 (pre-treatment) and § 6 (treatment plants) are distinguished in lk-45a1ce95-9c9f-43d9-a61b-7a36cf24d5bf.",
+          "resolutionEvidence": [
+            "p-d3232a84e527591c4ab1d78b",
+            "p-a66fb3d4a3f3b8bf0590a346",
+            "p-678f9210e70d55ef7ac663b7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f3] Art. 4.2.1.1 assigns dwelling wastewater and other domestic wastewater at most 600 m³/year to Part 6; the formal Part 4 applicability must not include these cases.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Bind the exact Part 4/6 scope and leave case-specific classification unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 4.2.1.1, second paragraph, is quoted as e9 ('Zijn opgenomen in deel 6 : - de voorwaarden voor het lozen van huishoudelijk afvalwater afkomstig van woongelegenheden ...; - ... waarvan het debiet maximaal 600 m3/jaar bedraagt ...') and stated as a condition in all three successors; case classification stays unknown.",
+          "resolutionEvidence": ["p-c26d8e280186c83daef79937"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f4] Emission limits, deemed compliance, transitional permits and disconnection are distinct norms.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split by scope, trigger and treatment type; link §5 and §6 instead of conflating them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by trigger: lk-9c6ff593-9532-43fa-ae55-42384157b4a2 (§§ 1, 2 and 4), lk-d2c91f5b-31db-4825-bc92-b1753fe9ec22 (§ 3) and lk-45a1ce95-9c9f-43d9-a61b-7a36cf24d5bf (§ 6, with § 5 quoted as e10 to separate pre-treatment installations).",
+          "resolutionEvidence": [
+            "p-ffb9c4dff1b9b58a38210178",
+            "p-4df192fcf982a0c8c4cd7631",
+            "p-678f9210e70d55ef7ac663b7",
+            "p-a66fb3d4a3f3b8bf0590a346"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins five paragraphs of art. 4.2.8.1.1 that state distinct rules: the § 1 general discharge conditions, the § 2 and § 4 deemed-compliance rules, the § 3 immediate-compliance rule for installations permitted before the definitive zoning plan (with its own exceptions) and the § 6 obligation to disconnect existing individual treatment plants when the area becomes collectively optimised. The § 6 disconnection duty has its own trigger and is not a condition or exception of § 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e7"],
+          "proposedCorrection": "Split at least into (a) § 1 conditions with the § 2 and § 4 first-paragraph deemed-compliance rules, (b) § 3 timing for installations permitted before the definitive zoning plan, and (c) § 6 disconnection obligation; keep the part 6 exclusion of art. 4.2.1.1 as a limitation in each.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into (a) §§ 1, 2 and 4 (both paragraphs), (b) § 3 with a DEPENDS_ON edge to (a), and (c) § 6; the part 6 carve-out of art. 4.2.1.1 is a condition in each.",
+          "resolutionEvidence": [
+            "p-ffb9c4dff1b9b58a38210178",
+            "p-19f2b75eebb667781f6db77d",
+            "p-d3232a84e527591c4ab1d78b",
+            "p-4df192fcf982a0c8c4cd7631",
+            "p-678f9210e70d55ef7ac663b7",
+            "p-c26d8e280186c83daef79937"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says force on 9 December 2026 and changes from 11 December 2026 were not verified; the archived 13 December 2026 consolidation lists art. 4.2.8.1.1 in the version from 1 October 2019 and art. 4.2.1.1 from 8 April 2025 as current.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation to cite the 13 December 2026 consolidation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Each successor's force limitation cites the 13 December 2026 consolidation (art. 4.2.8.1.1 '01/10/2019 - ...', art. 4.2.1.1 '08/04/2025 - ...', no other version).",
+          "resolutionEvidence": ["p-ffb9c4dff1b9b58a38210178", "p-c26d8e280186c83daef79937"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffb9c4dff1b9b58a38210178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19f2b75eebb667781f6db77d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df192fcf982a0c8c4cd7631",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3232a84e527591c4ab1d78b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a66fb3d4a3f3b8bf0590a346",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-678f9210e70d55ef7ac663b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Municipal zoning plans and area-wide implementation plans (not archived)",
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations are archived)"
+      ],
+      "notes": "Split into three atomic successors; added the other-harmful-substances prohibition, the § 4 second paragraph (more than ten temporary outdoor sanitary installations) and the art. 4.2.1.1 part 6 carve-out as a condition. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-9c6ff593-9532-43fa-ae55-42384157b4a2",
+        "lk-d2c91f5b-31db-4825-bc92-b1753fe9ec22",
+        "lk-45a1ce95-9c9f-43d9-a61b-7a36cf24d5bf"
+      ]
+    },
+    {
+      "propositionId": "lk-da869569-47a9-4349-a4ba-d0e85838fd20",
+      "inputSha256": "e3b1120e4af83527496c6996eb1c1cace1cd6609231bf1fe0236e6e8fa094503",
+      "outputSha256": "6c4965f96f0d51cefbd46394e6379a98056733c25d6d1edfd8882e588c0e7b36",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] The §3 exemptions are only for tanks within §1's respective previously unclassified and newly classified rubric criteria, not every tank classified on 1 June 2015; the formal actor omits those criteria.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e11", "e12"],
+          "proposedCorrection": "Explicitly delimit the flammable and dangerous-liquid transition conditions; distinguish existing tanks and retain replacement rules, special permit terms and group-specific thresholds.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The 1 June 2015 transitional exemptions (art. 5.6.1.2.12 § 3, art. 5.17.4.2.12 § 3), whose scope depends on the § 1 rubric criteria, are removed from this record: they are held by the ACTIVE records lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca and lk-d940895f-b24d-49ae-ba12-21b6525e7737, whose titles state tanks first classified on 1 June 2015 in rubric 6.4 or 17.2/17.3. The remaining existing-tank exemptions now carry the replacement rules '§6. Bij vervanging van houders, vermeld in paragraaf 1, voldoet de nieuwe houder aan alle voorschriften van dit besluit, behalve voor wat betreft de scheidingsafstanden.' (e13) and the art. 5.17.4.2.11 § 7 equivalent (e14), and depend on the existing-tank definition record.",
+          "resolutionEvidence": [
+            "e2",
+            "e8",
+            "e13",
+            "e14",
+            "p-42198dc15b86f54f16453870",
+            "p-99891934c77ec615385ddb73"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] The proposition combines four regulatory provisions, multiple fuel groups and different transition classes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e8", "e9", "e11", "e12"],
+          "proposedCorrection": "Separate linked exemptions by regime, historical status and location, preserving strict thresholds.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Partly addressed: the 1 June 2015 regimes are removed (see f1), so the record holds the existing-tank exemptions of two parallel articles only. It still joins art. 5.6.1.2.11 § 5 and art. 5.17.4.2.11 § 6; not split in this round.",
+          "resolutionEvidence": ["e2", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus claude-w25-rev-a f1] Duplicate: the exemptions of art. 5.6.1.2.12 § 3 and art. 5.17.4.2.12 § 3 (evidence e4-e6, e10-e12) are already stated by the ACTIVE records lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca (art. 5.6.1.2.12 §§ 2-3) and lk-d940895f-b24d-49ae-ba12-21b6525e7737 (art. 5.17.4.2.12 §§ 2-3), with the same thresholds.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e10", "e11", "e12"],
+          "proposedCorrection": "Keep lk-a1bd828c and lk-d940895f for tanks first classified on 1 June 2015 and remove the art. 5.6.1.2.12 § 3 and 5.17.4.2.12 § 3 parts from this record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Narrowed as proposed: evidence e4-e6 and e10-e12 (art. 5.6.1.2.12 § 3, art. 5.17.4.2.12 § 3) removed; lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca and lk-d940895f-b24d-49ae-ba12-21b6525e7737 (both ACTIVE) quote the same passages p-2cf67269a1f3f87ae385c2d6 and p-58f77494570b7ecff5f758a6; a limitation names them.",
+          "resolutionEvidence": ["e2", "e3", "e8", "e9"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The remaining content still joins two parallel articles of different chapters (art. 5.6.1.2.11 § 5 for flammable liquids and art. 5.17.4.2.11 § 6 for dangerous liquids, with a different group 1/group 2 split); it is an exception kind without EXCEPTION_TO edges to the retrofit duty in lk-b380981e.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e8", "e9"],
+          "proposedCorrection": "Narrow to art. 5.6.1.2.11 § 5 and art. 5.17.4.2.11 § 6 (preferably one record each) and add EXCEPTION_TO lk-b380981e-24ca-42cd-a683-95e77faaf170.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The EXCEPTION_TO edge to lk-b380981e-24ca-42cd-a683-95e77faaf170 was added (e2, e8). The record still joins the two parallel articles (art. 5.6.1.2.11 § 5 and art. 5.17.4.2.11 § 6); a split per article is left open (MINOR).",
+          "resolutionEvidence": ["e2", "e8"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Half of the record duplicates active records: the art. 5.6.1.2.12 § 3 exemption is stated in lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca and the art. 5.17.4.2.12 § 3 exemption in lk-d940895f-b24d-49ae-ba12-21b6525e7737 (both as exceptions to the 1 June 2015 retrofit rule, quoting the same passages). Only the existing-tank exemptions of art. 5.6.1.2.11 § 5 and art. 5.17.4.2.11 § 6 are not stated elsewhere as their own rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e11", "e12"],
+          "proposedCorrection": "Keep lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca and lk-d940895f-b24d-49ae-ba12-21b6525e7737 for the § 3 exemptions; narrow this record to art. 5.6.1.2.11 § 5 and art. 5.17.4.2.11 § 6 (existing tanks) and drop evidence e4-e6 and e10-e12.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Narrowed to art. 5.6.1.2.11 § 5 and art. 5.17.4.2.11 § 6 (existing tanks), dropping e4-e6 and e10-e12, as proposed.",
+          "resolutionEvidence": ["e2", "e3", "e8", "e9"]
+        },
+        {
+          "id": "f6",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f2] The exemptions are exceptions to the leak-detection retrofit duty for existing tanks, stated in lk-b380981e-24ca-42cd-a683-95e77faaf170 (arts. 5.6.1.2.11 § 4 and 5.17.4.2.11 § 5), and depend on the definition of existing tanks in lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5; the record has no relationships.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Add EXCEPTION_TO lk-b380981e-24ca-42cd-a683-95e77faaf170 and DEPENDS_ON lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5.",
+          "resolutionNote": "Added EXCEPTION_TO lk-b380981e-24ca-42cd-a683-95e77faaf170 (retrofit duty of art. 5.6.1.2.11 § 4 and art. 5.17.4.2.11 § 5) and DEPENDS_ON lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5 (existing-tank definition of § 1 of both articles), both ACTIVE.",
+          "resolutionEvidence": ["e2", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3ce47e643b0f82c0add35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf67269a1f3f87ae385c2d6",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 27 March 1985 and delimitations of water-catchment areas and protection zones (not archived)",
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations are archived)"
+      ],
+      "notes": "Narrowed to the existing-tank exemptions (the 1 June 2015 exemptions are held by lk-a1bd828c and lk-d940895f); added the replacement rules, EXCEPTION_TO lk-b380981e and DEPENDS_ON lk-cd42dfc7; force limitation updated.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-dd0cf62c-f9e3-4f5b-b4b4-9615e7493dbe",
+      "inputSha256": "5f53a286f816c3471886f872f995b20febe387cf62b6a8dd7f78695fd2ce3c56",
+      "outputSha256": "ddaacd1c010a7600be686ffd736d9d0575b916711cc1a61e26112ed6be379cb3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f1] The cited §2 refers to art. 5.16.4.2.1 for test date and stamp, while the retrieved archived text of that article does not state those details. Current content of the royal decree of 9 May 2001 is also not established.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Resolve the original cross-reference and version chain before any compliance rule; preserve the statutory wording without inferring the test period.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: the only archived version of art. 5.16.4.2.1 (undated, in both consolidations) reads 'Het is verboden verplaatsbare recipinten gevuld of bestemd om gevuld te worden met samengeperste, vloeibaar gemaakte of in oplossing gehouden gassen: 1° boven de toegelaten lading te vullen; 2° te vullen die niet beantwoorden aan de op deze recipiënten toepasselijke produktvoorschriften.' and states no test date or stamp. The § 2 successor lk-c222253d-cf7f-44b2-bc62-b358df08778e quotes the cross-reference as written, adds this text as e10 and a condition and a limitation that the marks and retest term meant are not established; the § 1 successor lk-29780153-35e6-43d7-878a-aa8164d64394 states that the royal decree of 9 May 2001 is not archived, so its content stays unknown. No test period is inferred.",
+          "resolutionEvidence": [
+            "p-a376648d0ab0d76ba372635d",
+            "p-f50a3374425bce14aea75a4d",
+            "p-64ef32f62e7ec7914f0fd324"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261220-1725-7e4c f2] Vehicle installation eligibility, self-service notice, exceptional container filling and simultaneous filling prohibition are separate rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split linked station requirements and preserve the ≤120 litre exception conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per paragraph: lk-29780153-35e6-43d7-878a-aa8164d64394 (§ 1 with the self-service display), lk-c222253d-cf7f-44b2-bc62-b358df08778e (§ 2 with the 120-litre exception and its conditions, 1° fittings now quoted as e9) and lk-89cb50ab-75fa-4001-ae1b-076790a38d5b (§ 9).",
+          "resolutionEvidence": [
+            "p-64ef32f62e7ec7914f0fd324",
+            "p-f50a3374425bce14aea75a4d",
+            "p-1d79e3cfab5097dc64ab6660"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three independent prohibitions of art. 5.16.4.4.7 (§ 1 non-compliant vehicle installations, § 2 only on-board fuel containers with the 120-litre exception, § 9 no simultaneous LPG and petrol/diesel filling); they share the filling-operations article and actor, so this is not blocking, but a split would match the paragraph-level records already made for §§ 3-5.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Optionally split §§ 1, 2 and 9 into separate records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per paragraph (§§ 1, 2 and 9), matching the paragraph-level records for §§ 3-5.",
+          "resolutionEvidence": [
+            "p-64ef32f62e7ec7914f0fd324",
+            "p-f50a3374425bce14aea75a4d",
+            "p-1d79e3cfab5097dc64ab6660"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three independent prohibitions of art. 5.16.4.4.7: § 1 (no filling of a Belgian-registered vehicle whose LPG installation does not meet the royal decree of 9 May 2001, with the self-service display duty), § 2 (only on-board vehicle fuel tanks may be filled, with the 120-litre container exception) and § 9 (no simultaneous filling of an LPG and a diesel or petrol tank). The other paragraphs of this article are held as separate records (for example lk-1a09fe1a, lk-ab02b18e, lk-169e594d).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Split into one record per paragraph: § 1, § 2 (with its 120-litre exception) and § 9.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed into three successors with SPLIT_FROM edges, each with the subrubric 16.4 scope of art. 5.16.4.1.1 (e7) and the article header (e8).",
+          "resolutionEvidence": [
+            "p-64ef32f62e7ec7914f0fd324",
+            "p-f50a3374425bce14aea75a4d",
+            "p-1d79e3cfab5097dc64ab6660",
+            "p-f3480a381e2960978446f584"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 5.6.2.1.3 § 3 (fuel dispensing installations, rubric 6.5, version from 1 June 2015) states the same simultaneous-filling prohibition; the record does not mention it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Note art. 5.6.2.1.3 § 3 in the limitation of the § 9 successor.",
+          "resolutionNote": "The § 9 successor lk-89cb50ab-75fa-4001-ae1b-076790a38d5b notes that art. 5.6.2.1.3 § 3 (rubric 6.5, version from 1 June 2015) reads '§3. Het is verboden op hetzelfde moment een lpg-houder te vullen en een gasoliehouder of benzinehouder van hetzelfde bevoorradingsstation te vullen.'",
+          "resolutionEvidence": ["p-145abaaa1715c10dc82d591a"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f3] The 13 December 2026 consolidation lists art. 5.16.4.4.7 with the version from 1 October 2019 (and an undated duplicate), with no later version; the limitation can be updated.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite the 13 December 2026 consolidation in the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Each successor's force limitation cites the 13 December 2026 consolidation, which lists art. 5.16.4.4.7 as '(... - ...)' and '(01/10/2019 - ...)' with no later version.",
+          "resolutionEvidence": ["p-91bc893f83584fa577bba9d1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64ef32f62e7ec7914f0fd324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50a3374425bce14aea75a4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d79e3cfab5097dc64ab6660",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145abaaa1715c10dc82d591a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 9 May 2001 on the use of LPG for propelling motor vehicles (not archived)",
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations are archived)"
+      ],
+      "notes": "Split into three atomic successors (§§ 1, 2, 9); the unresolved cross-reference of § 2 to art. 5.16.4.2.1 is disclosed with the archived text of that article; the parallel art. 5.6.2.1.3 § 3 is noted. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-29780153-35e6-43d7-878a-aa8164d64394",
+        "lk-c222253d-cf7f-44b2-bc62-b358df08778e",
+        "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b"
+      ]
+    },
+    {
+      "propositionId": "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+      "inputSha256": "4c0679c51b32e0927a0d65d19d4a920299768fd4c5e114d3cfd9b61b456ac081",
+      "outputSha256": "d66d2b00730e5ec1aad35f9de080f35b4f68ce157409e1222ec0504be1095964",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-c8f172 f1] The general six-year vacuum-insulated tank interval does not cover the safety-valve inspection: both article 5.16.1.8 §1 point 5 and article 5.17.3.1.8 §1 point 5 expressly reduce that maximum interval to three years. The general interval in the timing field can therefore produce an unsafe overbroad reminder when applied to all periodic examinations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Make the six-year interval conditional on the examination type, and explicitly preserve the three-year safety-valve interval, or link a separately maintained rule for it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in both articles, § 1, 5°: 'Voor het nazicht van de veiligheidskleppen van vacuümgeïsoleerde gasopslagreservoirs wordt de maximumtussentijd van zes jaar vervangen door een maximumtussentijd van drie jaar. De veiligheidskleppen van de andere gasopslagreservoirs worden ten minste om de tien jaar herafgesteld;' (art. 5.17.3.1.8, e10; art. 5.16.1.8, e11). The title, the timing and a new exception now state the three-year safety-valve interval (and the ten-year readjustment of other safety valves), and a limitation names lk-eebadd1d-c24b-4c03-ab25-849e8debb100.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-186a4a6b2618825fd93c0fc6",
+            "p-4cd7f8a87622a826c1a4ac89"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the same rule in two parallel articles of different chapters (art. 5.16.1.8 and art. 5.17.3.1.8); the texts claimed are identical in both (five-year term, six years for vacuum-insulated tanks, shorter certificate term, LPG 13,000-litre regimes), so the join is accurate but two independently amendable articles are bound to one digest. Art. 5.17.3.3.8 § 1 refers stores of dangerous gases to art. 5.17.3.1.8 § 2, which supports the statement.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Optionally split per article.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split: the claimed sentences are word for word the same in both articles, for example § 2 of art. 5.16.1.8 '... uitgevoerd ten minste om de vijf jaar, beginnend bij het onderzoek bij ingebruikname, ... Voor vacuümgeïsoleerde gasopslagreservoirs is de maximumtermijn evenwel zes jaar in plaats van vijf jaar.' (e5, e7) and § 2 of art. 5.17.3.1.8 (e1); the LPG rules match as well (e3, e4 against e8, e9). The rev-b review judged the term rule with its LPG exceptions one rule; the record quotes both articles for each claim.",
+          "resolutionEvidence": ["e1", "e5", "e7", "e3", "e4", "e8", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] The title and exceptions attribute the vacuum-insulated six-year term and the LPG 13,000-litre rules to both articles, but these are quoted only from art. 5.17.3.1.8. Art. 5.16.1.8 § 1, 4°, b) 2)-3) and § 2, first paragraph, second sentence carry the same wording in the archived text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add quotations from art. 5.16.1.8 for the vacuum and LPG rules, or say they are quoted from art. 5.17.3.1.8 and identical in art. 5.16.1.8.",
+          "resolutionNote": "Added quotations from art. 5.16.1.8: § 2 second sentence (e7), § 1 b) 2) '2) lpg-reservoirs met een inhoudsvermogen van maximaal 13.000 liter: Het periodiek onderzoek mag zich beperken tot een uitwendig onderzoek.' (e8) and b) 3) (e9), cited next to the art. 5.17.3.1.8 quotations.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "p-a56bdcf2e9b4cfdf5fe07d82",
+            "p-44902fa42b579fdec8c3c1c5"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The 13 December 2026 consolidation lists arts. 5.16.1.8 and 5.17.3.1.8 in the version from 23 February 2017 with no later version.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The force limitation now cites the 13 December 2026 consolidation (both articles '23/02/2017 - ...', no other version).",
+          "resolutionEvidence": ["p-58d00983b70148a53179f1fe", "p-a56bdcf2e9b4cfdf5fe07d82"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a56bdcf2e9b4cfdf5fe07d82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44902fa42b579fdec8c3c1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cd7f8a87622a826c1a4ac89",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations are archived)"
+      ],
+      "notes": "Added the § 1, 5° three-year safety-valve interval for vacuum-insulated tanks (and ten-year readjustment of other safety valves) from both articles, quoted the art. 5.16.1.8 vacuum and LPG rules, and updated the force limitation.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e04c5bbd-a55b-40e6-868b-4396e89cf4ee",
+      "inputSha256": "7f8cda8b028d380843feea5cc84e39a72e99b3875869546817f39cfbacae8544",
+      "outputSha256": "89aa8679deb6c06ff72b82c0221fda92ba5e1846914d497179cdaf36295b6cc4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independently amendable articles stating distinct rules: art. 6.5.1.1 second paragraph (installation built, transported, placed and connected under annex 5.17.2 and codes of good practice) and art. 6.5.1.3 (tank equipped with an overfill system, a vent and a level-measuring facility, with the alarm-whistle transition to 31 December 2035). The scope sentence of art. 6.5.1.1 may be cited in both, but the two obligations need separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into one record for art. 6.5.1.1 second paragraph (construction and placement under annex 5.17.2) and one for art. 6.5.1.3 (equipment, with the alarm-whistle transition as exception), both citing the art. 6.5.1.1 first-paragraph scope.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-3de436d9-ae59-44c1-addb-1d98f3d1807e (art. 6.5.1.1, second paragraph: 'De opslaginstallaties en hun onderdelen dienen gebouwd, getransporteerd, geplaatst en aangesloten volgens bijlage 5.17.2 en de toepasselijke codes van goede praktijk.') and lk-65119e66-11d6-49bb-9543-b1b63f0428a5 (art. 6.5.1.3 equipment with the alarm-whistle transition as exception), both citing the art. 6.5.1.1 first-paragraph scope.",
+          "resolutionEvidence": ["p-0f774482b41e248fe316019b", "p-28bbdbf39532d9e4451d2714"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separately amendable articles with independent obligations: art. 6.5.1.1, second paragraph (build, transport, place and connect under annex 5.17.2 and the codes of good practice) and art. 6.5.1.3 (the tank is equipped with an overfill system, a vent and a level-measuring facility, with the alarm-whistle transition).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into a record for art. 6.5.1.1 second paragraph and one for art. 6.5.1.3, each with the art. 6.5.1.1 first-paragraph scope.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split, each successor with the art. 6.5.1.1 first-paragraph scope (e2) and SPLIT_FROM.",
+          "resolutionEvidence": ["p-0f774482b41e248fe316019b", "p-28bbdbf39532d9e4451d2714"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 6.5.7.1 (version from 1 January 2025) states that the chapter provisions on prohibition and distance rules and on construction and installation methods do not apply to existing tanks, i.e. tanks first filled before 1 August 1995, except when the tank is replaced. The record states the annex 5.17.2 construction and installation rule without this exception, so it overstates its reach for older heating-oil tanks; whether the exception also reaches the art. 6.5.1.3 equipment is not settled by the text and must stay open.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 6.5.7.1 existing-tank exception (with the replacement rule) to the art. 6.5.1.1 successor, and a limitation in the art. 6.5.1.3 successor that its reach to existing tanks is not settled.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 6.5.7.1 (version from 1 January 2025, p-ad2057b3fb29f367f1e29850): 'Als bestaande houders worden beschouwd de houders die vóór 1 augustus 1995 een eerste maal zijn gevuld.', 'Onverminderd de overige bepalingen van dit hoofdstuk zijn de bepalingen van dit hoofdstuk betreffende de verbods- en/of afstandsregels alsmede de constructie- en de installatiewijzen niet van toepassing op bestaande houders.' and the replacement sentence; quoted as e8-e10 and stated as exceptions in lk-3de436d9-ae59-44c1-addb-1d98f3d1807e. lk-65119e66-11d6-49bb-9543-b1b63f0428a5 says that the reach of art. 6.5.7.1 to the art. 6.5.1.3 equipment is not settled by the text.",
+          "resolutionEvidence": ["p-ad2057b3fb29f367f1e29850"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations are archived)"
+      ],
+      "notes": "Split into two atomic successors; added the art. 6.5.7.1 existing-tank exception and replacement rule to the construction successor and an open limitation on its reach to the equipment successor. This also addresses the GPT-6.2 BLOCKED reason (chatgpt-20261221-lr7c-c8f172): art. 6.5.7.1 is read and stated; annex 5.17.7 has a parallel private-tank alarm-whistle transition to 31 December 2035 for tanks built ('gebouwd') before 1 January 2025, where art. 6.5.1.3 says placed ('geplaatst'), disclosed in the equipment successor; annex 5.17.2 is cited by reference and not restated. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-3de436d9-ae59-44c1-addb-1d98f3d1807e",
+        "lk-65119e66-11d6-49bb-9543-b1b63f0428a5"
+      ]
+    },
+    {
+      "propositionId": "lk-e0d29f2e-73d6-46f7-a981-6d4c35100d1a",
+      "inputSha256": "973aed594883754630514075ed56faa6437bdbca514de1b085a52b32898263f3",
+      "outputSha256": "9ad66784b472974b3d78f7ef1645954220873ac1127a46f0fa6ad8fc64517a58",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three paragraphs of art. 5.17.3.3.9 (§ 1 written instructions and supervision, § 4 hoses in open air, § 5 ban on filling a defective or unreported tank); same article and operation, so not blocking, but each is separately applicable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "proposedCorrection": "Optionally split §§ 1, 4 and 5.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-783d48c6-357c-45fb-88ab-a2201ed648b3 (§ 1), lk-9a38ce33-3804-474f-846a-c886e15eaa5b (§ 4 with the class 3 exception) and lk-92e88f14-941a-4514-87c5-d19bbf6f3e76 (§ 5).",
+          "resolutionEvidence": [
+            "p-0b005421b0bf524ab8e5bcd0",
+            "p-37eed3bb264da00dfff1e590",
+            "p-f983229eba08444a4a6e629f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three independent rules of art. 5.17.3.3.9: § 1 (written instructions to the appointee and constant attentive supervision), § 4 (filling hoses only in the open air unless the permit says otherwise, with the class 3 expert exception) and § 5 (prohibition to fill a tank with visible safety defects or without a compliance report). Other paragraphs of the same subsection are held as separate records (for example lk-7381d4ce, lk-75a66a9e).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into one record per paragraph (§ 1, § 4 with its exception, § 5), each with the art. 5.17.3.3.1 scope and the art. 5.17.3.3.17 note.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as proposed, one record per paragraph, each with the art. 5.17.3.3.1 scope (e1), its § 2 (e6) and the art. 5.17.3.3.17 list that names art. 5.17.3.3.9 (e7), so the rule is stated to apply also to stores existing on 1 May 1999.",
+          "resolutionEvidence": [
+            "p-0b005421b0bf524ab8e5bcd0",
+            "p-37eed3bb264da00dfff1e590",
+            "p-f983229eba08444a4a6e629f",
+            "p-bb132bcccdcf5aa0f9698a4a",
+            "p-5aaf83faa9b0096411424869"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] § 1 says instructions are given to the appointee and that an appointee (\"een aangestelde\") keeps constant supervision; the title says the person filling keeps supervision, which narrows the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say that an appointee keeps constant attentive supervision of the operations in progress.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "§ 1 reads 'Nauwkeurige en schriftelijke onderrichtingen worden aan de aangestelde gegeven voor de verschillende te verrichten handelingen. Een aangestelde moet voortdurend aandachtig toezicht houden op de behandelingen die aan de gang zijn.'; lk-783d48c6-357c-45fb-88ab-a2201ed648b3 says that an appointee keeps constant attentive supervision of the operations in progress; the original's limitation records the narrower wording of its title.",
+          "resolutionEvidence": ["p-0b005421b0bf524ab8e5bcd0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1c7d90d00c103fc8f7291b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b005421b0bf524ab8e5bcd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37eed3bb264da00dfff1e590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f983229eba08444a4a6e629f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "propane-butane-stores-royal-decree-1968 (Justel copy, text updated to 28 July 2005; its current force in the Flemish Region is not established)",
+        "Belgian Official Gazette texts of the VLAREM II amending decrees (only Codex Vlaanderen consolidations are archived)"
+      ],
+      "notes": "Split into three atomic successors (§§ 1, 4, 5). Addresses the GPT-6.2 BLOCKED reason (chatgpt-20261221-lr7c-c8f172): the archived royal decree of 21 October 1968 was compared; its art. 15 (15.1, 15.4, 15.5, 15.6) has parallel filling rules, and each successor discloses them with the Justel note on its repeal for the Flemish Community and the annulment; its current force and relation to art. 5.17.3.3.9 are not settled. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-783d48c6-357c-45fb-88ab-a2201ed648b3",
+        "lk-9a38ce33-3804-474f-846a-c886e15eaa5b",
+        "lk-92e88f14-941a-4514-87c5-d19bbf6f3e76"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 9699 propositions (worktree at main dd2fc1026292 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9699 records, 3868 edges: 0 error(s), 36 warning(s), 0 dependency cycle(s), 35 unresolved dependenc(ies); register {'errors': 0, 'warnings': 1}; no warning names a changed or new record; no record outside this package has a typed edge to the six split originals"
+    },
+    {
+      "command": "validate.proposition fr-75783175-c4dd-4a55-9a95-03e7111bbed0 and validate.history fr-d8e2d3ce-bf74-4c5f-8a25-79140db3bcdc",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 25 records at main aa63c2cd6723 (expectedDigests matched, 0 errors; INFO DIFFERS_FROM_MAIN, BASE_COMMIT_NOT_MAIN, NEW_RECORD; WARNING IMPROVEMENT_CHAIN_REQUIRED for the 9 assigned records); 16 new successor records"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

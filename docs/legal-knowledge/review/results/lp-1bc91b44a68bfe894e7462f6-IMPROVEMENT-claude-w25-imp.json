@@ -1,0 +1,861 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1bc91b44a68bfe894e7462f6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:00:08Z",
+  "completedAt": "2026-12-24T13:11:41Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d"
+    },
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    },
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    }
+  ],
+  "assigned": [
+    "lk-0ca82e02-574d-427f-a45f-a8f6fcb2e1bb",
+    "lk-239e9eba-5734-4b50-8b69-d1774fe71e7f",
+    "lk-3ec11a24-52f4-4991-bf76-26f996ea6201",
+    "lk-454f4aec-6408-4c63-9ee5-9db18116946d",
+    "lk-49a8f8ff-493b-4d3d-8696-fe8efaafe4ae",
+    "lk-78c3322e-097e-4ac1-9d51-634bbbf68112",
+    "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6",
+    "lk-c0491758-37ec-49e4-b2c9-866f2ac9575a"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-0ca82e02-574d-427f-a45f-a8f6fcb2e1bb",
+      "inputSha256": "6df48225b76b3dfcc674c1fd884a45d5fbabfac87195454e462baa0cef22d823",
+      "outputSha256": "4dc9fd7f3abde944d8ca0f82bec5fda8db9abb57fa95fdce775846f5e1fce6dc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Remove the 'not archived' statement; add the binding conditions of R.T. Gaz art. 61 § 1 (space provided by the URD, extent and location set in consultation, URD's interest in a free standard connection), art. 95 § 4 (GRD defines the route) and art. 145 (meter in the immediate vicinity of the access point) as conditions or context, citing the archived passages; keep 'immediate vicinity' undefined in law.",
+          "explanation": "[Opus claude-w25-rev-a f1] The record makes the outside cabinet conditional on arts. 61 § 1 and 95 § 4 of the R.T. Gaz and states that they are not archived. They are archived binding law (walloon-gas-distribution-technical-regulation-2007): art. 61 § 1 has the URD make available a wall part or space (possibly land) whose extent and location are determined in consultation, taking account of the URD's interest in a free standard connection; art. 95 § 4 has the GRD define the route and components; art. 145 places the meter in the immediate vicinity of the access point. The binding conditions that bound the GRD's option are therefore readable and missing, and the stated limitation is false.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. R.T. Gaz art. 61 § 1 ('l'URD met à disposition du GRD une partie de mur ou un espace (éventuellement un terrain) de dimensions appropriées. L'étendue et l'emplacement de cet espace sont déterminés en concertation, en tenant compte de l'intérêt de l'URD d'obtenir le bénéfice d'un raccordement standard gratuit') and art. 95 § 4 ('Le GRD veille à définir le tracé de l'ouvrage de raccordement ainsi que la nature et les caractéristiques de ses éléments constitutifs') are archived. They are now quoted as e3 and e4 and stated in conditions[1]; the false 'not archived' limitation is replaced, art. 145 ('placé à proximité immédiate du point d'accès') is noted and 'immediate vicinity' stays undefined in law.",
+          "resolutionEvidence": ["e3", "e4", "p-b66a0a292ecc61d1b06704a8"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that arts. 61 § 1 and 95 § 4 are archived and summarise them as above instead of calling them not archived.",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says arts. 61 § 1 and 95 § 4 of the R.T. Gaz are not archived. They are archived (walloon-gas-distribution-technical-regulation-2007): art. 61 § 1 makes the URD provide a wall part or space for the meter, its extent and location being set in concertation taking account of the URD's interest in a free standard connection; art. 95 § 4 makes the GRD define the route and components of the connection. They confirm, and do not change, the condition already stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same correction as the other reviewer's f1: arts. 61 § 1 and 95 § 4 are quoted (e3, e4) and summarised in conditions[1], and the limitation no longer calls them not archived.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace 'was not checked' with: the CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version as the latest approved one and the AGW of 12 July 2007 as the gas technical regulation; publication on the ORES website was not checked.",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says it was not checked whether the 2014 text is still applied and whether the 2007 R.T. Gaz was replaced. The archived CWaPE register (agency page, not law, current to at least November 2026) lists the 24 April 2014 'Règlement Synergrid raccordement < 250 m³(n)/h' as the latest approved version for all GRDs, and the Government decree of 12 July 2007 as the gas technical regulation; the archived Wallex text of the R.T. Gaz shows it in force from 21 August 2007 with no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2491b7580082840cc68759d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b01a90c57726a7dd1bce51fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b66a0a292ecc61d1b06704a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Corrected in place; review stays null."
+    },
+    {
+      "propositionId": "lk-239e9eba-5734-4b50-8b69-d1774fe71e7f",
+      "inputSha256": "75897f28431a7cca596efd10704f9a813467fcae1ea5ee1a3c7ce9e971d24686",
+      "outputSha256": "460ca833121a2dd94b5bd111e954fed93c0fbc6ad08ac3cd648188ff8524de8f",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add to the limitation that R.T. Gaz art. 60 is one identified binding requirement for the room (RGIE conformity of electrical installations, inspection costs on the URD).",
+          "explanation": "[Opus claude-w25-rev-a f2] Among the binding provisions the room must respect, R.T. Gaz art. 60 requires electrical installations in rooms or enclosures containing the connection to comply with the RGIE, with inspections at the URD's cost; worth naming as a known example.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. R.T. Gaz art. 60: 'Toutes les installations électriques reliées à un ouvrage de raccordement ou situées dans les locaux ou enceintes qui le contiennent, doivent être conformes au RGIE' and the inspections and their costs 'sont à charge de l'URD'. Limitation 3 names it as one identified binding requirement for the room.",
+          "resolutionEvidence": ["p-afcd03ac8a9f8d27eb7dacb6"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace 'was not checked' with: the CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version as the latest approved one and the AGW of 12 July 2007 as the gas technical regulation; publication on the ORES website was not checked.",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says it was not checked whether the 2014 text is still applied and whether the 2007 R.T. Gaz was replaced. The archived CWaPE register (agency page, not law, current to at least November 2026) lists the 24 April 2014 'Règlement Synergrid raccordement < 250 m³(n)/h' as the latest approved version for all GRDs, and the Government decree of 12 July 2007 as the gas technical regulation; the archived Wallex text of the R.T. Gaz shows it in force from 21 August 2007 with no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd03ac8a9f8d27eb7dacb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Corrected in place; review stays null."
+    },
+    {
+      "propositionId": "lk-3ec11a24-52f4-4991-bf76-26f996ea6201",
+      "inputSha256": "002f8b2e13f8b2276436503c7825083ac468193d34accbdb28a4ab5c831824e7",
+      "outputSha256": "2de5cac66415b78923ae5365752ce5900a9510f1bcf081083f1a1413cd3eac11",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace 'was not checked' with: the CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version as the latest approved one and the AGW of 12 July 2007 as the gas technical regulation; publication on the ORES website was not checked.",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says it was not checked whether the 2014 text is still applied and whether the 2007 R.T. Gaz was replaced. The archived CWaPE register (agency page, not law, current to at least November 2026) lists the 24 April 2014 'Règlement Synergrid raccordement < 250 m³(n)/h' as the latest approved version for all GRDs, and the Government decree of 12 July 2007 as the gas technical regulation; the archived Wallex text of the R.T. Gaz shows it in force from 21 August 2007 with no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Corrected in place; review stays null."
+    },
+    {
+      "propositionId": "lk-454f4aec-6408-4c63-9ee5-9db18116946d",
+      "inputSha256": "7a59c5b7fdf8569b897f7628439a0a394e3f93c3c0ce4ff3ba7fa15499803662",
+      "outputSha256": "3697ffb9d5abf8405a3702316db5c8770a268bc60820c99414d156b0f1b343e3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the ORES rule but state in timing/limitations that the offer's lead times operate within R.T. Gaz arts. 72-73 and 84-85 (15/30/60 working days for a simple connection after authorisations and once the URD's own works are done; six months for a non-simple connection; extensions only on the listed justified grounds; 250 m³(n)/h and above by agreement), citing the archived passages.",
+          "explanation": "[Opus claude-w25-rev-a f1] The timing says lead times are those of the accepted offer and that 'the text sets none itself'. The ORES regulation is subject to the R.T. Gaz, which prevails and is archived: art. 72 § 2 and art. 84 § 6 require the offer to state the realisation period after firm order; art. 73 §§ 2-5 cap the normal realisation of a simple connection at 15 working days after all administrative authorisations (30 with roadworks, up to 60 with a network extension), save agreement and justified extension; art. 85 §§ 1-2 cap a non-simple connection at six months from firm order, save agreement and justified extension. The record presents the offer as the only source of lead times and omits these binding maxima.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The binding R.T. Gaz sets the frame: the offer contains 'la mention du délai de réalisation après commande ferme' (art. 72 § 2) and 'les délais de réalisation après commande ferme' (art. 84 § 6); a simple connection (art. 50 § 1) 'ne peut excéder 15 jours ouvrables non statés après réception par le GRD de toutes les autorisations administratives nécessaires, et pour autant que l'URD ait réalisé les travaux à sa charge' (art. 73 § 2), 30 with roadworks (§ 3), up to 60 with a network extension (§ 4), with justified extensions (§ 5); a non-simple connection 'ne peut excéder six mois' from a firm order (art. 85 § 1), extensions § 2, 250 m³(n)/h or more by agreement § 3. The timing now states these maxima with quotations e2-e12 and says that the ORES text itself sets none.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace 'was not checked' with: the CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version as the latest approved one and the AGW of 12 July 2007 as the gas technical regulation; publication on the ORES website was not checked.",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says it was not checked whether the 2014 text is still applied and whether the 2007 R.T. Gaz was replaced. The archived CWaPE register (agency page, not law, current to at least November 2026) lists the 24 April 2014 'Règlement Synergrid raccordement < 250 m³(n)/h' as the latest approved version for all GRDs, and the Government decree of 12 July 2007 as the gas technical regulation; the archived Wallex text of the R.T. Gaz shows it in force from 21 August 2007 with no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-503d14dbed940e2e48cf802d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6237bd8bd2f09f885de87e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3366dc6a4b6d207885912d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2d514fd056aa91c82f7b3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04d79b3624e7ba4730245bf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49959ba845e71beae2c9996d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c78ad37cdfb4ecb591d027b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00efd04c42b75f6a9646c52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f4535aed0dbe0fb866cf4f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eebd709ed0a82757b54595b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8ad5994146243fbbb569fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Corrected in place; review stays null."
+    },
+    {
+      "propositionId": "lk-49a8f8ff-493b-4d3d-8696-fe8efaafe4ae",
+      "inputSha256": "c770f678b6e98ead11fc760d417dd9ad4de1e0d368d407cc55c0d09833aab76b",
+      "outputSha256": "6b734e582096fde5beda7ccbdec3f562a49655c3f3b385853568a6e0a344a1a1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the GRD-supply/ownership statement from conditions to a limitation (context), noting the IV.a contractual-derogation proviso, and shorten the title accordingly.",
+          "explanation": "[Opus claude-w25-rev-a f1] That the meter is supplied, installed and owned by the GRD applies to every access point and is not a condition of the grouped individual-meter rule; ORES IV.a also makes the GRD's ownership 'sauf dérogation contractuelle'. Listing it as a condition (and in the title) blurs the rule's logic, although the limitation labels it context.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in substance: the GRD supply and ownership statement is no longer a condition or in the title of the grouped-meter rule (lk-7ed94721-551a-4644-9199-65122ff456a7); it is its own successor lk-816967d6-a455-4e38-bfe9-3ccab751dbcf, which states the ownership proviso of R.T. Gaz art. 137 § 2 and ORES IV.a ('Sauf dérogation contractuelle').",
+          "resolutionEvidence": ["p-e846265266ea120f5f6d2e20", "p-c97651b46759f330a4fc97fa"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Keep this record to the individual/grouped meter rule (e1, e2, with e4 for the actor) and move the GRD's supply, installation, characteristics and ownership of the meter (e3, with the next sentence of III.b that only the GRD or its designee may provide, place, maintain and operate metering equipment) to its own successor record; drop conditions[1] and the last clause of the title.",
+          "explanation": "[Opus claude-w25-rev-b f1] The record still joins two rules: individual, grouped meters in new or majorly renovated multi-URD buildings (e1, e2), and the separate rule that the meter is supplied and installed by the GRD, which sets its characteristics and owns it (e3). The second is not a condition of the first, yet it is stated in the title and as conditions[1]; no other active record states it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted over the other reviewer's PASS: the III.b sentence 'qui est fourni et installé par le GRD qui en fixe les caractéristiques et en a la propriété' and the next sentence ('Le GRD ou la personne qu’il désigne est ... le seul fondé à mettre des équipements de mesure à disposition, à les placer ...') are a separate rule from the grouped individual meters and are not a condition of it. Split into lk-7ed94721-551a-4644-9199-65122ff456a7 (individual grouped meters, e1, e2 and the section II actor sentence) and lk-816967d6-a455-4e38-bfe9-3ccab751dbcf (meter supplied and installed by the GRD, led by the binding R.T. Gaz art. 137 § 1 and § 2 'Sauf convention contraire entre les parties, le GRD est propriétaire du dispositif de comptage', with ORES IV.a 'Sauf dérogation contractuelle'). Ownership of the connection including the meter is also in the unassigned active record lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a, cross-referenced in lk-816967d6-a455-4e38-bfe9-3ccab751dbcf. The original is SPLIT with successorIds.",
+          "resolutionEvidence": [
+            "e3",
+            "p-d0d127b90871b35f057e8c1f",
+            "p-c85a77715609cc02910da397",
+            "p-e846265266ea120f5f6d2e20",
+            "p-c97651b46759f330a4fc97fa"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace 'was not checked' with: the CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version as the latest approved one and the AGW of 12 July 2007 as the gas technical regulation; publication on the ORES website was not checked.",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says it was not checked whether the 2014 text is still applied and whether the 2007 R.T. Gaz was replaced. The archived CWaPE register (agency page, not law, current to at least November 2026) lists the 24 April 2014 'Règlement Synergrid raccordement < 250 m³(n)/h' as the latest approved version for all GRDs, and the Government decree of 12 July 2007 as the gas technical regulation; the archived Wallex text of the R.T. Gaz shows it in force from 21 August 2007 with no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-7ed94721-551a-4644-9199-65122ff456a7",
+        "lk-816967d6-a455-4e38-bfe9-3ccab751dbcf"
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c85a77715609cc02910da397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e846265266ea120f5f6d2e20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Walloon gas decree of 19 December 2002 (arts. 26 § 3 and 32): not archived"
+      ],
+      "notes": "Split into lk-7ed94721-551a-4644-9199-65122ff456a7 and lk-816967d6-a455-4e38-bfe9-3ccab751dbcf; original kept as SPLIT with its meaning and history; review stays null."
+    },
+    {
+      "propositionId": "lk-78c3322e-097e-4ac1-9d51-634bbbf68112",
+      "inputSha256": "6c79c5d8275fca0958c9dfc92e5267a611afec5173d4307cd0e8078fc63cfcab",
+      "outputSha256": "428a75fb7289b5194c13d9287d3fd42e2966b687a4982364789ce60b56ce967a",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add a limitation citing R.T. Gaz arts. 95 § 4, 61 § 1 and 145 as the binding frame of the route and meter location.",
+          "explanation": "[Opus claude-w25-rev-a f2] The binding R.T. Gaz, which prevails, has the GRD define the route and components (art. 95 § 4), sets the meter space's extent and location in consultation (art. 61 § 1) and places the meter in the immediate vicinity of the access point (art. 145); these are consistent with the ORES rule and worth citing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. A limitation now cites R.T. Gaz art. 95 § 4 (the GRD defines the route and the components), art. 61 § 1 (space for the meter set in concertation) and art. 145 ('Le dispositif de comptage est placé à proximité immédiate du point d'accès') as the binding frame.",
+          "resolutionEvidence": [
+            "p-b01a90c57726a7dd1bce51fe",
+            "p-2491b7580082840cc68759d6",
+            "p-b66a0a292ecc61d1b06704a8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace 'was not checked' with: the CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version as the latest approved one and the AGW of 12 July 2007 as the gas technical regulation; publication on the ORES website was not checked.",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says it was not checked whether the 2014 text is still applied and whether the 2007 R.T. Gaz was replaced. The archived CWaPE register (agency page, not law, current to at least November 2026) lists the 24 April 2014 'Règlement Synergrid raccordement < 250 m³(n)/h' as the latest approved version for all GRDs, and the Government decree of 12 July 2007 as the gas technical regulation; the archived Wallex text of the R.T. Gaz shows it in force from 21 August 2007 with no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b01a90c57726a7dd1bce51fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2491b7580082840cc68759d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b66a0a292ecc61d1b06704a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Corrected in place; review stays null."
+    },
+    {
+      "propositionId": "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6",
+      "inputSha256": "437fba7b3a3c4e2cd9efc6c09c1d5bbf0053f646c7c725434813bc78668e87b1",
+      "outputSha256": "403439b89b3484b7bdd1cee85668a62390be26f6eb15d78b33b519eb51fd1560",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception or limitation: the archived texts refer to a free standard connection (R.T. Gaz arts. 51 and 61 § 1, ORES III.c.5) defined in R.T. Gaz art. 51; whether and for whom it is free under the current art. 32, 3°, c of the gas decree is unknown because the decree is not archived; do not present the URD's liability for connection costs as unconditional.",
+          "missingSource": "Walloon decree of 19 December 2002 on the regional gas market, art. 32, 3°, c (not archived)",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states without qualification that connection costs are borne by the URD. The same ORES regulation (III.c.5) and the binding R.T. Gaz (art. 61 § 1) refer to the URD's interest in a free standard connection, and R.T. Gaz art. 51 defines the 'raccordement standard' of art. 32, 3°, c of the gas decree (at most 8 m, at most 10 m³(n)/h, 21-25 mbar, put into service within twelve months). A possible free standard connection is thus a material exception or open question for the cost rule, and the record neither states it nor marks it unknown.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. ORES III.c.5 and R.T. Gaz art. 61 § 1 refer to 'l’intérêt de l’URD d’obtenir le bénéfice d’un raccordement standard gratuit'; R.T. Gaz art. 51 defines 'Le raccordement standard visé à l'article 32, 3°, c du décret' (at most 8 m, at most 10 m³(n)/h, 21-25 mbar, put into service within twelve months), and art. 106 § 3 excludes a replacement at the URD's or owner's request. An exception now states this; whether, for whom and how far it is free depends on art. 32 of the Walloon gas decree of 19 December 2002, which is not archived, so it stays unknown and the title says the cost rule applies subject to it.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception (citing R.T. Gaz art. 51 p-66cba9f02b5d2d5036e6ef8c and art. 61 § 1 p-2491b7580082840cc68759d6, and III.c.5 p-01da4f17471b764394106792): a standard connection within the meaning of decree art. 32, 3°, c, as defined by R.T. Gaz art. 51, is referred to as free; the beneficiaries and scope under decree art. 32 are not archived and stay unknown, so 'borne by the URD' applies subject to that.",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states without qualification that the connection costs are borne by the URD. The same regulation (III.c.5) and the binding R.T. Gaz (art. 61 § 1) refer to the URD's benefit of a free standard connection ('raccordement standard gratuit'), and R.T. Gaz art. 51 defines the standard connection of decree art. 32, 3°, c (at most 8 m between access point and connection point, at most 10 m³(n)/h, supply pressure 21-25 mbar, commissioned within twelve months). The record mentions none of this, so a user could wrongly budget the whole connection as payable. Who is entitled to the free standard connection depends on decree art. 32, which is not archived.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same correction as the other reviewer's f1, citing p-66cba9f02b5d2d5036e6ef8c, p-2491b7580082840cc68759d6 and p-01da4f17471b764394106792 as proposed (e6, e5, e4), plus art. 106 § 3 (e7).",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace 'was not checked' with: the CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version as the latest approved one and the AGW of 12 July 2007 as the gas technical regulation; publication on the ORES website was not checked.",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says it was not checked whether the 2014 text is still applied and whether the 2007 R.T. Gaz was replaced. The archived CWaPE register (agency page, not law, current to at least November 2026) lists the 24 April 2014 'Règlement Synergrid raccordement < 250 m³(n)/h' as the latest approved version for all GRDs, and the Government decree of 12 July 2007 as the gas technical regulation; the archived Wallex text of the R.T. Gaz shows it in force from 21 August 2007 with no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2491b7580082840cc68759d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cba9f02b5d2d5036e6ef8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74f05af0f3e377ebee5f36d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Walloon gas decree of 19 December 2002 (arts. 26 § 3 and 32): not archived"
+      ],
+      "notes": "Corrected in place; review stays null."
+    },
+    {
+      "propositionId": "lk-c0491758-37ec-49e4-b2c9-866f2ac9575a",
+      "inputSha256": "70c7c6d939489266b8e17a2ce61a131b29af499913e4483a202d3c6d488e5255",
+      "outputSha256": "a63ebf3712e0d3cca6f08162f3b4459b2117bc4f54f6c16c024e00ea39b58cad",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add a limitation citing R.T. Gaz arts. 148 and 56 § 2 and ORES IV.b as related rules.",
+          "explanation": "[Opus claude-w25-rev-a f2] Related binding context is not cited: R.T. Gaz art. 148 (the GRD seals the meter connection; seals may be broken or removed only by the GRD or with its prior written consent) and art. 56 § 2 (URD informs the GRD immediately of damage it can reasonably notice); ORES IV.b repeats the custody of seals for all connection equipment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. A limitation now cites R.T. Gaz art. 148 ('La connexion du dispositif de comptage au branchement est scellée par le GRD'; 'Les scellés peuvent seulement être brisés ou enlevés par le GRD ou après accord écrit préalable du GRD'), art. 56 § 2 (the URD informs the GRD immediately of damage it can reasonably notice) and ORES IV.b ('a également la garde des scellés placés par le GRD sur le dispositif de comptage ou tout équipement de raccordement en général').",
+          "resolutionEvidence": [
+            "p-458827fdb3a4e72762584e34",
+            "p-4d5bb39958c1251937c2dd47",
+            "p-8a0b2a266237c875147a6bda",
+            "p-13cc891a98fd29f5359b73ee"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace 'was not checked' with: the CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version as the latest approved one and the AGW of 12 July 2007 as the gas technical regulation; publication on the ORES website was not checked.",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says it was not checked whether the 2014 text is still applied and whether the 2007 R.T. Gaz was replaced. The archived CWaPE register (agency page, not law, current to at least November 2026) lists the 24 April 2014 'Règlement Synergrid raccordement < 250 m³(n)/h' as the latest approved version for all GRDs, and the Government decree of 12 July 2007 as the gas technical regulation; the archived Wallex text of the R.T. Gaz shows it in force from 21 August 2007 with no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version '24 avril 2014' and states that the decree of 12 July 2007 'est entré en vigueur lors de sa parution au Moniteur belge le 21 août 2007'; the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'. Limitation 1 now cites both instead of 'was not checked', and keeps unverified whether a newer ORES version was published and whether the Wallex text includes every later amendment.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458827fdb3a4e72762584e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d5bb39958c1251937c2dd47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a0b2a266237c875147a6bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13cc891a98fd29f5359b73ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Corrected in place; review stays null."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9488 propositions, worktree at main fd10de9b41d7 with the 8 corrected records and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9488 records, 3651 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-8a6a410a-cc2c-4909-96bb-31c7e69f04f9 and validate.history fr-3bb5b5cb-17f2-404c-817a-18c9dd487e69",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 10 records at main ba81ddb46241, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; successors are NEW_RECORD"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-1bc91b44a68bfe894e7462f6, fence 1922 (scope improvement:lp-aecb2f40db32dc04ef1976df). Findings of the two final reviews claude-w25-rev-a and claude-w25-rev-b were verified against the archived ORES 2014 PDF, the Wallex text of the R.T. Gaz and the CWaPE register (agency page, not law). lk-49a8f8ff-493b-4d3d-8696-fe8efaafe4ae was split into lk-7ed94721-551a-4644-9199-65122ff456a7 and lk-816967d6-a455-4e38-bfe9-3ccab751dbcf; no record has a typed relationship to it (lk-77eba064-8a55-49b9-bd5f-371e62b8cabf lists it only in lifecycle.successorIds). Twins not edited: 34 other active ORES-regulation records keep the same 'was not checked' in-force limitation."
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ad638e3a-43b9-4c10-bf87-b5e13ae7c521",
   "kind": "obligation",
   "title": "High-risk AI provider post-market monitoring system",
@@ -15,6 +15,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Aanbieders moeten een systeem voor monitoring na het in de handel brengen vaststellen en documenteren op een manier die evenredig is aan de aard van de AI-technologieën en de risico’s van het AI-systeem met een hoog risico."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van 2 augustus 2026."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hoofdstuk III, de afdelingen 1, 2 en 3, met uitzondering van artikel 6, lid 5, van toepassing met ingang van:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III als AI-systemen met een hoog risico zijn aangemerkt, en"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I als AI-systemen met een hoog risico zijn aangemerkt"
     }
   ],
   "actor": {
@@ -33,14 +73,18 @@
     "Archived consolidated text of 27 July 2026. Verify article 113 staggered application dates, role, article 2 scope, article 6 classification, applicable annexes and amendments before any product rule; no high-risk classification inferred.",
     "Partial package research; empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "12c64c306c67563412b3f99fae7abe9598ad4a6963b4bd063520acc7bc00a8ff",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 72 of the AI Act was read in full and paragraph 1 is stated correctly. It binds providers of high-risk systems and matters only if a Flie function were ever classed high-risk."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2028-08-02",
+      "evidenceIds": ["e2", "e3", "e4", "e5"],
+      "note": "Latest start among the parts the rule needs. Article 72 of Regulation (EU) 2024/1689 (AI Act) is in Chapter IX, which falls under the general application date of 2 August 2026. It concerns high-risk systems, and the classification and requirements of Chapter III, Sections 1 to 3, apply only from 2 December 2027 (Annex III) and 2 August 2028 (Article 6(1) and Annex I) under Article 113, as changed by Regulation (EU) 2026/1744. From 2 August 2028 the rule applies to every group in the record. It applies earlier to Annex III systems, and whether it already has effect between 2 August 2026 and 2 December 2027 is not settled in the archived text."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidated text of 27 July 2026; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

@@ -1,0 +1,462 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
+import worker from '../../src/worker/index';
+import {
+  call,
+  DEMO,
+  json,
+  ORIGIN,
+  resetDatabase,
+  signIn,
+  workerEnv,
+  type EnvOverrides,
+} from '../support/api';
+
+// ADRs 0188 and 0189: photos with a public works event (BC43), photos of a signed fire permission
+// (BC61) and a project's documents (BC40, BC62), each sealed with the installation's key.
+const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+const KEY = btoa(String.fromCharCode(...Array.from({ length: 32 }, (_, index) => index + 1)));
+const KEYED: EnvOverrides = { OFFICIAL_ID_KEY: KEY };
+const today = localDateIn(new Date(), 'Europe/Brussels');
+const AT = '2026-01-01T00:00:00.000Z';
+
+const TEXT = '%PDF-1.7 synthetic data sheet for Alex Example';
+const PDF = new TextEncoder().encode(TEXT);
+const jpeg = (fill = 1): Uint8Array =>
+  new Uint8Array([0xff, 0xd8, 0xff, 0xe0, ...new Array<number>(60).fill(fill)]);
+
+let admin = '';
+let supervisor = '';
+let employee = '';
+
+const send = async (
+  method: string,
+  path: string,
+  body?: unknown,
+  status = 200,
+  cookie = admin,
+): Promise<Record<string, unknown>> => {
+  const response = await call(`/api/v1${path}`, { method, cookie, body });
+  expect(response.status, `${method} ${path}: ${await response.clone().text()}`).toBe(status);
+  return json(response);
+};
+/** A request with the file itself, or without one; the key is there unless a test takes it away. */
+const raw = (
+  method: string,
+  path: string,
+  {
+    cookie = admin,
+    overrides = KEYED,
+    bytes = jpeg(),
+    type = 'image/jpeg',
+  }: { cookie?: string; overrides?: EnvOverrides; bytes?: Uint8Array; type?: string } = {},
+): Promise<Response> =>
+  Promise.resolve(
+    worker.fetch(
+      new Request(`${ORIGIN}/api/v1${path}`, {
+        method,
+        headers: { cookie, 'content-type': type, 'sec-fetch-site': 'same-origin' },
+        ...(method === 'PUT' ? { body: bytes } : {}),
+      }),
+      workerEnv(overrides),
+    ),
+  );
+const refusal = async (response: Response): Promise<unknown[]> => [
+  response.status,
+  (await json<{ reason?: string }>(response)).reason,
+];
+const keys = async (): Promise<string[]> => (await env.FILES.list()).objects.map(({ key }) => key);
+const rows = async (sql: string): Promise<Record<string, unknown>[]> =>
+  (await env.DB.prepare(sql).all()).results;
+const nightly = (): Promise<void> =>
+  worker.scheduled(
+    { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+    workerEnv(),
+  );
+const choose = async (choice: Record<string, unknown>): Promise<void> => {
+  const current = await send('GET', '/company-choices');
+  await send('PUT', '/company-choices', { ...current, ...choice });
+};
+
+beforeEach(async () => {
+  await resetDatabase();
+  for (const key of await keys()) await env.FILES.delete(key);
+  [admin, supervisor, employee] = await Promise.all([
+    signIn(DEMO.admin),
+    signIn(DEMO.supervisor),
+    signIn(DEMO.employee),
+  ]);
+});
+
+describe('photos with an event on public works', () => {
+  const EVENT = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000001';
+  const OFFICE = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000002';
+  const photo = (id: string, event = EVENT): string => `/public-events/${event}/photos/${id}`;
+  const facts = {
+    kind: 'oral-order',
+    occurredOn: '2026-01-05',
+    occurredAt: '10:00',
+    description: 'Extra drain (synthetic)',
+    effect: null,
+    answerBy: null,
+  };
+  const officePhotos = async (): Promise<unknown> => {
+    const response = await raw('GET', `/projects/${PROJECT}/public-events`);
+    const { events } = await json<{ events: { id: string; photos: string[] }[] }>(response);
+    return events.find(({ id }) => id === EVENT)?.photos;
+  };
+
+  beforeEach(async () => {
+    await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
+      .bind(PROJECT, SITE)
+      .run();
+    await send('PUT', `/projects/${PROJECT}/public-contract`, {
+      version: 0,
+      authority: 'Town (synthetic)',
+      guaranteeBasisPoints: 500,
+      warrantyMonths: 12,
+      processingDays: 30,
+    });
+    await choose({ publicSiteEvents: true });
+    const site = `/worksites/${SITE}/public-events`;
+    await send('POST', site, { id: EVENT, ...facts }, 201, supervisor);
+    await send('PUT', `/public-events/${OFFICE}`, {
+      ...facts,
+      projectId: PROJECT,
+      version: 0,
+      sentOn: null,
+      figuresSentOn: null,
+    });
+  });
+
+  it('come from the site once, sealed, and reach the office', async () => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', photo(id), { cookie: supervisor })).status).toBe(201);
+    expect((await raw('PUT', photo(id), { cookie: supervisor })).status).toBe(200);
+    expect(await refusal(await raw('PUT', photo(id), { bytes: jpeg(2) }))).toEqual([
+      409,
+      'mutation-reused',
+    ]);
+    expect(await refusal(await raw('PUT', photo(id, OFFICE)))).toEqual([409, 'mutation-reused']);
+    expect(await officePhotos()).toEqual([id]);
+    const [key = '', ...others] = await keys();
+    expect([key.startsWith('attached/'), others]).toEqual([true, []]);
+    const sealed = new Uint8Array((await (await env.FILES.get(key))?.arrayBuffer()) ?? []);
+    expect(sealed.length).toBeGreaterThan(jpeg().length);
+    expect([...sealed.slice(0, 4)]).not.toEqual([...jpeg().slice(0, 4)]);
+    for (const cookie of [admin, supervisor]) {
+      const read = await raw('GET', photo(id), { cookie });
+      expect(read.headers.get('content-type')).toBe('image/jpeg');
+      expect(read.headers.get('cache-control')).toContain('no-store');
+      expect(new Uint8Array(await read.arrayBuffer())).toEqual(jpeg());
+    }
+    const onSite = await raw('GET', `/worksites/${SITE}/public-events`, { cookie: supervisor });
+    expect(await json(onSite)).toMatchObject({ events: [{ id: EVENT, photos: [id] }] });
+    expect(
+      await rows("SELECT metadata FROM audit_events WHERE action LIKE '%photo-added'"),
+    ).toEqual([{ metadata: JSON.stringify({ fileId: id, eventId: EVENT }) }]);
+  });
+
+  it('are closed to the crew, to other sites and to the site once the choice is off', async () => {
+    const id = crypto.randomUUID();
+    await raw('PUT', photo(id));
+    const [office, other] = [photo(crypto.randomUUID(), OFFICE), photo(crypto.randomUUID())];
+    expect((await raw('PUT', office)).status).toBe(201);
+    // What the office recorded is not the site's.
+    expect((await raw('GET', office, { cookie: supervisor })).status).toBe(404);
+    expect((await raw('PUT', office, { cookie: supervisor })).status).toBe(404);
+    for (const method of ['GET', 'PUT'])
+      expect((await raw(method, photo(id), { cookie: employee })).status).toBe(403);
+    // The site adds; the office removes.
+    expect((await raw('DELETE', photo(id), { cookie: supervisor })).status).toBe(403);
+    await env.DB.prepare('UPDATE public_events SET worksite_id = ? WHERE id = ?')
+      .bind(YARD, EVENT)
+      .run();
+    expect((await raw('GET', photo(id), { cookie: supervisor })).status).toBe(404);
+    await env.DB.prepare('UPDATE public_events SET worksite_id = ? WHERE id = ?')
+      .bind(SITE, EVENT)
+      .run();
+    expect((await raw('GET', photo(id), { cookie: supervisor })).status).toBe(200);
+    await choose({ publicSiteEvents: false });
+    expect((await raw('GET', photo(id), { cookie: supervisor })).status).toBe(404);
+    expect((await raw('PUT', other, { cookie: supervisor })).status).toBe(404);
+    expect((await raw('GET', photo(id))).status).toBe(200);
+  });
+
+  it('are refused without the key, over ten, and when they are no photo', async () => {
+    const path = (): string => photo(crypto.randomUUID());
+    expect(await refusal(await raw('PUT', path(), { overrides: {} }))).toEqual([
+      503,
+      'personal-data-key-missing',
+    ]);
+    expect((await raw('PUT', path(), { bytes: PDF })).status).toBe(422);
+    expect((await raw('PUT', path(), { type: 'image/png' })).status).toBe(422);
+    expect((await raw('PUT', photo('nonsense'))).status).toBe(404);
+    expect(await rows('SELECT id FROM attached_files')).toEqual([]);
+    for (let count = 0; count < 10; count += 1) expect((await raw('PUT', path())).status).toBe(201);
+    expect(await refusal(await raw('PUT', path()))).toEqual([409, 'too-many-photos']);
+  });
+
+  it('go with the event, and one by one', async () => {
+    const [one, two] = [crypto.randomUUID(), crypto.randomUUID()];
+    for (const id of [one, two]) await raw('PUT', photo(id));
+    // Without the key what is stored can still go.
+    expect((await raw('DELETE', photo(one), { overrides: {} })).status).toBe(200);
+    expect((await raw('DELETE', photo(one))).status).toBe(404);
+    expect(await officePhotos()).toEqual([two]);
+    await send('DELETE', `/public-events/${EVENT}`);
+    expect([await keys(), await rows('SELECT id FROM attached_files')]).toEqual([[], []]);
+  });
+
+  it('are deleted by the nightly run once the event is gone or the upload stopped', async () => {
+    const [kept, orphan] = [crypto.randomUUID(), crypto.randomUUID()];
+    await raw('PUT', photo(kept, OFFICE));
+    await raw('PUT', photo(orphan));
+    await env.DB.prepare('DELETE FROM public_events WHERE id = ?').bind(EVENT).run();
+    expect((await raw('GET', photo(orphan))).status).toBe(404);
+    expect(await keys()).toHaveLength(2);
+    await env.DB.prepare(
+      `INSERT INTO attached_files (id, public_event_id, object_key, state, created_at)
+       VALUES (?, ?, 'attached/none', 'reserved', ?)`,
+    )
+      .bind(crypto.randomUUID(), OFFICE, AT)
+      .run();
+    await nightly();
+    expect(await rows('SELECT id FROM attached_files')).toEqual([{ id: kept }]);
+    expect(await keys()).toHaveLength(1);
+  });
+});
+
+describe('photos of a signed fire permission', () => {
+  let order = '';
+  const photo = (id: string = crypto.randomUUID()): string =>
+    `/work-orders/${order}/fire-permission/photos/${id}`;
+  const page = async (overrides = KEYED): Promise<unknown> => {
+    const response = await raw('GET', `/work-orders/${order}/fire-permission`, { overrides });
+    return (await json(response))['signedCopy'];
+  };
+  const permission = (): Promise<unknown> =>
+    send('PUT', `/work-orders/${order}/fire-permission`, {
+      version: 0,
+      inBusiness: true,
+      customerEmploys: 'yes',
+      fireRisk: true,
+      kinds: ['welding'],
+    });
+
+  beforeEach(async () => {
+    order = crypto.randomUUID();
+    const body = { id: order, title: 'Replace a flue (synthetic)', plannedOn: today };
+    await send('POST', `/worksites/${SITE}/work-orders`, body, 201);
+  });
+
+  it('are a company choice, and need the permission itself', async () => {
+    expect(await page()).toBeNull();
+    expect(await refusal(await raw('PUT', photo()))).toEqual([409, 'switched-off']);
+    await choose({ signedPaperPhotos: true });
+    expect(await refusal(await raw('PUT', photo()))).toEqual([409, 'no-fire-permission']);
+    await permission();
+    expect(await page({})).toEqual({ photos: [], ready: false });
+    const ids = Array.from({ length: 4 }, () => crypto.randomUUID());
+    for (const id of ids)
+      expect((await raw('PUT', photo(id), { cookie: supervisor })).status).toBe(201);
+    expect(await refusal(await raw('PUT', photo()))).toEqual([409, 'too-many-photos']);
+    expect(await page()).toMatchObject({ ready: true });
+    expect(((await page()) as { photos: string[] }).photos.sort()).toEqual([...ids].sort());
+    const [first = '', second = ''] = ids;
+    expect((await raw('GET', photo(first), { cookie: supervisor })).status).toBe(200);
+    expect((await raw('GET', photo(first), { cookie: employee })).status).toBeGreaterThan(402);
+    expect((await raw('DELETE', photo(first), { cookie: supervisor })).status).toBe(200);
+    // Switched off, nobody opens one; removing still works.
+    await choose({ signedPaperPhotos: false });
+    expect((await raw('GET', photo(second))).status).toBe(404);
+    expect((await raw('DELETE', photo(second))).status).toBe(200);
+    expect(await keys()).toHaveLength(2);
+  });
+
+  it('go after five years, or the company’s own period', async () => {
+    await choose({ signedPaperPhotos: true });
+    await permission();
+    await raw('PUT', photo());
+    await nightly();
+    expect(await keys()).toHaveLength(1);
+    await env.DB.prepare("UPDATE attached_files SET created_at = '2020-01-01T00:00:00.000Z'").run();
+    await nightly();
+    expect([await keys(), await rows('SELECT id FROM attached_files')]).toEqual([[], []]);
+  });
+});
+
+describe('documents of a project', () => {
+  const announce = (over: Record<string, unknown> = {}) => ({
+    id: crypto.randomUUID(),
+    kind: 'product',
+    title: 'Roof boards (synthetic)',
+    part: 'insulation',
+    ...over,
+  });
+  const list = `/projects/${PROJECT}/documents`;
+  const file = (id: string): string => `/project-documents/${id}/file`;
+  const pdf = { bytes: PDF, type: 'application/pdf' };
+  const documents = async (): Promise<Record<string, unknown>[]> =>
+    (await json<{ documents: Record<string, unknown>[] }>(await raw('GET', list))).documents;
+  const add = async (over: Record<string, unknown> = {}): Promise<string> => {
+    const body = announce(over);
+    await send('POST', list, body, 201);
+    expect((await raw('PUT', file(body.id), pdf)).status).toBe(201);
+    return body.id;
+  };
+
+  it('are announced, stored sealed once and always downloaded', async () => {
+    const body = announce();
+    await send('POST', list, body, 201);
+    await send('POST', list, body);
+    await send('POST', list, { ...body, title: 'Other' }, 409);
+    // Announced only: not listed, and nothing to open.
+    expect(await documents()).toEqual([]);
+    expect((await raw('GET', file(body.id))).status).toBe(404);
+    expect((await raw('PUT', file(body.id), pdf)).status).toBe(201);
+    expect((await raw('PUT', file(body.id), pdf)).status).toBe(200);
+    expect(await refusal(await raw('PUT', file(body.id), { ...pdf, bytes: jpeg() }))).toEqual([
+      409,
+      'mutation-reused',
+    ]);
+    expect(await documents()).toEqual([
+      {
+        ...body,
+        contentType: 'application/pdf',
+        sizeBytes: PDF.length,
+        addedAt: expect.any(String) as string,
+      },
+    ]);
+    const [key = ''] = await keys();
+    const sealed = await (await env.FILES.get(key))?.text();
+    expect(sealed).not.toContain('Alex');
+    const read = await raw('GET', file(body.id));
+    expect(read.headers.get('content-disposition')).toBe(
+      'attachment; filename="Roof-boards-synthetic.pdf"',
+    );
+    expect(read.headers.get('content-security-policy')).toContain('sandbox');
+    expect(await read.text()).toBe(TEXT);
+    // No title reaches the audit.
+    expect(JSON.stringify(await rows('SELECT metadata FROM audit_events'))).not.toContain('Roof');
+    await send('DELETE', `/project-documents/${body.id}`);
+    expect([await documents(), await keys()]).toEqual([[], []]);
+  });
+
+  it('refuse what is no document', async () => {
+    for (const over of [
+      { id: 'x' },
+      { kind: 'wages' },
+      { title: ' ' },
+      { title: 'n'.repeat(121) },
+      { kind: 'as-built' },
+      { part: 'roof' },
+    ])
+      await send('POST', list, announce(over), 422);
+    // The coordinator's post-intervention file is one of the kinds (BC40, ADR 0198).
+    await send('POST', list, announce({ kind: 'post-intervention', part: null }), 201);
+    const body = announce({ kind: 'as-built', part: null });
+    await send('POST', list, body, 201);
+    for (const bytes of [new Uint8Array(), new TextEncoder().encode('<html>')])
+      expect((await raw('PUT', file(body.id), { ...pdf, bytes })).status).toBe(422);
+    const large = new Uint8Array(5 * 1024 * 1024 + 1);
+    large.set(PDF);
+    expect((await raw('PUT', file(body.id), { ...pdf, bytes: large })).status).toBeGreaterThan(400);
+    expect(await refusal(await raw('PUT', file(body.id), { ...pdf, overrides: {} }))).toEqual([
+      503,
+      'personal-data-key-missing',
+    ]);
+    expect((await raw('PUT', file(crypto.randomUUID()), pdf)).status).toBe(404);
+    expect(await keys()).toEqual([]);
+    await env.DB.prepare(
+      `WITH RECURSIVE n (i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 98)
+       INSERT INTO attached_files (id, project_id, document_kind, title, object_key, state, created_at)
+       SELECT 'f' || i, ?, 'other', 'x', 'k' || i, 'reserved', ? FROM n`,
+    )
+      .bind(PROJECT, AT)
+      .run();
+    await send('POST', list, announce(), 409);
+  });
+
+  it('count in the storage budget shared with the photos', async () => {
+    const id = await add();
+    expect(await rows('SELECT size_bytes FROM attached_files')).toEqual([
+      { size_bytes: PDF.length },
+    ]);
+    const policy = await send('GET', '/photo-policy');
+    expect(JSON.stringify(policy)).toContain(String(PDF.length));
+    await send('DELETE', `/project-documents/${id}`);
+  });
+
+  it('are for administrators, and for a customer only while shared', async () => {
+    const [shared, hidden] = [await add(), await add({ title: 'Prices (synthetic)' })];
+    for (const cookie of [supervisor, employee]) {
+      await send('GET', list, undefined, 403, cookie);
+      await send('POST', list, announce(), 403, cookie);
+      await send('DELETE', `/project-documents/${shared}`, undefined, 403, cookie);
+      for (const method of ['GET', 'PUT'])
+        expect((await raw(method, file(shared), { ...pdf, cookie })).status).toBe(403);
+    }
+
+    const customer = async (name: string, projectId: string): Promise<string> => {
+      const id = crypto.randomUUID();
+      await send('POST', '/customers', { id, displayName: name, email: 'c@example.invalid' }, 201);
+      const link = { id: crypto.randomUUID(), projectId, startsOn: today, endsOn: null };
+      await send('POST', `/customers/${id}/projects`, link, 201);
+      const signedIn = await call('/api/v1/dev/customer-sign-in', {
+        method: 'POST',
+        body: { customerId: id },
+      });
+      return (signedIn.headers.get('set-cookie') ?? '').split(';')[0] ?? '';
+    };
+    const other = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT INTO projects (id, label, created_at, updated_at) VALUES (?, 'Other (demo)', ?, ?)",
+    )
+      .bind(other, AT, AT)
+      .run();
+    const dana = await customer('Dana Homeowner (synthetic)', PROJECT);
+    const noor = await customer('Noor Elsewhere (synthetic)', other);
+    const open = async (id: string, cookie = dana, project = PROJECT): Promise<number> =>
+      (await raw('GET', `/customer/projects/${project}/documents/${id}`, { cookie })).status;
+    const share = async (ids: string[]): Promise<string> => {
+      const id = crypto.randomUUID();
+      const lines = [...ids, 'product'].map((key) => ({
+        section: 'documents',
+        key,
+        name: 'Roof boards',
+        state: 'present',
+        detail: '',
+      }));
+      const body = { id, sections: ['documents'], lines };
+      await send('POST', `/projects/${PROJECT}/handover-shares`, body, 201);
+      return id;
+    };
+
+    expect(await open(shared)).toBe(404);
+    const version = await share([shared]);
+    expect([await open(shared), await open(hidden)]).toEqual([200, 404]);
+    expect([await open(shared, noor), await open(shared, noor, other)]).toEqual([404, 404]);
+    expect(await open(shared, admin)).toBe(401);
+    expect(
+      await send('GET', `/customer/projects/${PROJECT}/handover`, undefined, 200, dana),
+    ).toMatchObject({ handover: { documents: [shared] } });
+    // A newer version without it closes it; withdrawing does too.
+    const newer = await share([]);
+    expect(await open(shared)).toBe(404);
+    await send('POST', `/handover-shares/${newer}/withdraw`, {});
+    expect(await open(shared)).toBe(200);
+    await send('POST', `/handover-shares/${version}/withdraw`, {});
+    expect(await open(shared)).toBe(404);
+    // A document removed after sharing is no longer offered.
+    await share([shared]);
+    await send('DELETE', `/project-documents/${shared}`);
+    expect(await open(shared)).toBe(404);
+    expect(
+      await send('GET', `/customer/projects/${PROJECT}/handover`, undefined, 200, dana),
+    ).toMatchObject({ handover: { documents: [] } });
+  });
+});

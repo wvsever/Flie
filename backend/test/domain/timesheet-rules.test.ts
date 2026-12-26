@@ -5,6 +5,7 @@ import {
   csvField,
   csvLine,
   isWeekStart,
+  nightWork,
   summarizeWeek,
   weekStart,
 } from '../../src/domain/timesheets';
@@ -117,5 +118,45 @@ describe('CSV', () => {
 
   it('leaves negative numbers as numbers', () => {
     expect(csvField(-2)).toBe('"-2"');
+  });
+});
+
+describe('night work (BC5, ADR 0023)', () => {
+  const span = (from: string, to: string) => ({ from: Date.parse(from), to: Date.parse(to) });
+  const HOUR = 3_600_000;
+
+  it('splits 20:00 to 22:00 from 22:00 to 06:00, without breaks, on the day the work started', () => {
+    // Wednesday 19:00 to Thursday 07:00 in Brussels summer time, with a break from 23:00 to 23:30.
+    const night = nightWork(
+      [
+        {
+          session: { startedAt: '2026-06-10T17:00:00.000Z' },
+          spans: [
+            span('2026-06-10T17:00:00.000Z', '2026-06-10T21:00:00.000Z'),
+            span('2026-06-10T21:30:00.000Z', '2026-06-11T05:00:00.000Z'),
+          ],
+        },
+      ],
+      '2026-06-08',
+      'Europe/Brussels',
+    );
+    expect(night.from20Ms).toEqual([0, 0, 2 * HOUR, 0, 0, 0, 0]);
+    expect(night.from22Ms).toEqual([0, 0, 7.5 * HOUR, 0, 0, 0, 0]);
+  });
+
+  it('counts the hours really worked in the night the clocks change', () => {
+    // Saturday 22:00 to Sunday 06:00: nine hours in October, seven in March.
+    const worked = (from: string, to: string, monday: string) =>
+      nightWork(
+        [{ session: { startedAt: from }, spans: [span(from, to)] }],
+        monday,
+        'Europe/Brussels',
+      ).from22Ms[5];
+    expect(worked('2026-10-24T20:00:00.000Z', '2026-10-25T05:00:00.000Z', '2026-10-19')).toBe(
+      9 * HOUR,
+    );
+    expect(worked('2026-03-28T21:00:00.000Z', '2026-03-29T04:00:00.000Z', '2026-03-23')).toBe(
+      7 * HOUR,
+    );
   });
 });

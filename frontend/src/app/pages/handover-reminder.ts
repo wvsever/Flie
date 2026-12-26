@@ -11,7 +11,7 @@ import { Api } from '../api/api';
 import { I18n } from '../i18n/i18n.service';
 import type { Warranty } from './acceptance-rules';
 import { isLate, type AfterSalesFile } from './after-sales-rules';
-import { nextDay, type MaintenanceContract } from './contract-rules';
+import { nextDay, visitAdvice, type MaintenanceContract } from './contract-rules';
 import { heldTasks, type HeldAmount } from './held-rules';
 import { shiftDays } from '../shared/today';
 
@@ -102,7 +102,8 @@ export class HandoverReminder implements OnInit {
             },
           ]),
       ...contracts.flatMap((contract) => {
-        const next = nextDay(contract, today);
+        // One that does not renew is here for its visits only.
+        const next = contract.renewalMonths === null ? null : nextDay(contract, today);
         return next === null || next.on > shiftDays(today, CONTRACT_DAYS)
           ? []
           : [
@@ -111,6 +112,20 @@ export class HandoverReminder implements OnInit {
                 link: '/maintenance/contracts',
                 text: `${contract.siteLabel}: ${this.i18n.t(`contracts.next.${next.kind}`, {
                   date: date(next.on),
+                })}`,
+              },
+            ];
+      }),
+      ...contracts.flatMap((contract) => {
+        const visit = visitAdvice(contract, today);
+        return visit?.kind !== 'due' || visit.on > shiftDays(today, CONTRACT_DAYS)
+          ? []
+          : [
+              {
+                key: `visit ${contract.id}`,
+                link: '/maintenance/contracts',
+                text: `${contract.siteLabel}: ${this.i18n.t('contracts.next.visit', {
+                  date: date(visit.on),
                 })}`,
               },
             ];

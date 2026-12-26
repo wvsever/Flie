@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-bd3fb364-fd9b-4d29-a2b1-b7217177db14",
   "kind": "obligation",
-  "title": "ORES gas connection regulation (2014), section III.c.6: a final customer may have several suppliers holding a valid supply licence for one access point, and must then contract with one of them so that it assumes all obligations imposed by the R.T. Gaz; the GRD's responsibility is limited to the overall metering, the main supplier splitting consumption between the suppliers; this applies only where the flow is measured; the designation of the supplier or suppliers must last at least three months (stated after the multi-supplier rules; whether it applies generally is not determined)",
+  "title": "Several suppliers for one gas access point (ORES connections below 250 m³(n)/h): under the binding R.T. Gaz art. 110, § 2, by derogation from the rule of one supplier per access point, a non-residential URD whose usage profile is recorded by telemetering that intends to choose several suppliers simultaneously for a single access point concludes with one of them the agreements needed for it to assume all supplier obligations of the R.T. Gaz, or failing that must apply for a limited supply licence to become its own supplier (art. 161: several suppliers require telemetered recording of the profile); ORES section III.c.6 repeats the arrangement for 'the final customer' and adds as operator terms that the GRD's responsibility is limited to the overall metering, the main supplier splitting consumption, that it applies only where the flow is measured, and that the designation of the supplier or suppliers must last at least three months (whether that applies generally is not determined)",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -58,23 +58,67 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "consommations entre les fournisseurs du point d’accès."
+    },
+    {
+      "id": "e6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-166631024b0ff3078cc79cc7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§1er. L'URD, visé à l'article 109 , choisit pour chaque point d'accès un fournisseur, détenteur d'une licence de fourniture valable. Il conclut un contrat avec lui."
+    },
+    {
+      "id": "e7",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-b8f0426f0a6335e47ab987db",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. Par dérogation au §1er, l'URD non résidentiel dont le profil d'utilisation est enregistré par télérelève qui entend choisir simultanément plusieurs fournisseurs pour un point d'accès unique conclut avec l'un d'eux les accords nécessaires pour que celui-ci assume toutes les obligations du présent R.T.GAZ imputables au fournisseur. A défaut, l'URD est tenu de demander une licence de fourniture limitée conforme aux dispositions de l'article 30 du décret, lui permettant de devenir son propre fournisseur."
+    },
+    {
+      "id": "e8",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-7edf6518ff9da6e4717b9eb4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 161.\nDans le cas où l'URD choisit plusieurs fournisseurs simultanément, son profil d'utilisation doit être enregistré par télérelève."
+    },
+    {
+      "id": "e9",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de contradiction entre le présent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
     }
   ],
   "actor": {
-    "text": "The final customer (client final) of an access point that wants several suppliers.",
-    "evidenceIds": ["e1"]
+    "text": "Binding (R.T. Gaz art. 110, § 2): a non-residential URD (producer, storage undertaking or final customer, art. 109) whose usage profile is recorded by telemetering and that intends to choose several suppliers simultaneously for one access point. ORES III.c.6 speaks of 'the final customer' without these limits; the R.T. Gaz prevails.",
+    "evidenceIds": ["e7", "e6", "e1", "e9"]
   },
   "action": {
-    "text": "Contracts with one of the suppliers so that it assumes all obligations imposed by the R.T. Gaz.",
-    "evidenceIds": ["e1"]
+    "text": "Concludes with one of the suppliers the agreements needed for it to assume all supplier obligations of the R.T. Gaz; failing that, applies for a limited supply licence under art. 30 of the gas decree, allowing it to become its own supplier.",
+    "evidenceIds": ["e7", "e1"]
   },
   "conditions": [
     {
-      "text": "Applies only where the flow is measured.",
+      "text": "Binding: the derogation applies only to a non-residential URD whose usage profile is recorded by telemetering (art. 110, § 2); where several suppliers are chosen simultaneously, the profile must be recorded by telemetering (art. 161). Otherwise the URD chooses one supplier holding a valid supply licence for each access point and contracts with it (art. 110, § 1).",
+      "evidenceIds": ["e7", "e8", "e6"]
+    },
+    {
+      "text": "Operator term (ORES III.c.6): applies only where the flow is measured.",
       "evidenceIds": ["e3"]
     },
     {
-      "text": "The GRD's responsibility is limited to the overall metering; the main supplier splits consumption between the suppliers of the access point.",
+      "text": "Operator term (ORES III.c.6): the GRD's responsibility is limited to the overall metering; the main supplier splits consumption between the suppliers of the access point.",
       "evidenceIds": ["e2", "e5"]
     }
   ],
@@ -92,11 +136,12 @@
     }
   ],
   "limitations": [
-    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007, archived as walloon-gas-distribution-technical-regulation-2007), which prevails in case of conflict. The multi-supplier arrangement itself is binding law in R.T. Gaz art. 110, § 2 and art. 161, which limit it to non-residential URDs with telemetered profiles.",
     "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
-    "The R.T. Gaz obligations the supplier assumes are not archived. This is a supply-market arrangement with little bearing on construction work.",
+    "The supplier obligations to be assumed are those the archived R.T. Gaz imposes on suppliers, notably in its access code (Title IV); they are not itemised here. The limited supply licence rests on art. 30 of the Walloon gas market decree of 19 December 2002, which is not archived; its conditions are unknown. Art. 110, § 2 further says that the supplier provisions of the R.T. Gaz then apply to the URD (not quoted). This is a supply-market arrangement with little bearing on construction work.",
     "LR5 improvement 2026-12-24: created as an atomic successor of lk-2faff152-1a7f-4165-8de7-2af3f6c5534e (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "LR5 improvement 2026-12-24 (claude-w25-imp, after the final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-ebbddd16d7725dd4f61b5a2f): added the binding R.T. Gaz art. 110, §§ 1-2 and art. 161: only a non-residential URD with a telemetered profile may choose several suppliers simultaneously, contracting with one of them or else applying for a limited supply licence; the ORES terms are stated as operator conditions; corrected the statement that the R.T. Gaz is not archived.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": null,

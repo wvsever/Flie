@@ -3,6 +3,7 @@
  * once-only billing of each source, the gap-free number given once when an invoice is issued,
  * versions, and an audit event for every change, without amounts or customer details.
  */
+import type { LineVat, VatTreatment } from '../domain/invoice-vat';
 import type { InvoiceKind, InvoiceState, LineKind, SourceKind } from '../domain/invoices';
 
 export interface Invoice {
@@ -85,6 +86,25 @@ export interface InvoiceLineView extends InvoiceLine {
     readonly number: string | null;
     readonly state: InvoiceState;
   } | null;
+  /** The VAT treatment the office confirmed; a credit line has that of the line it corrects. */
+  readonly vat: LineVat | null;
+}
+
+/** What an earlier invoice shows about the VAT of a next one. */
+export interface VatBefore {
+  readonly number: string;
+  readonly issuedOn: string;
+  readonly treatments: readonly VatTreatment[];
+}
+
+/** A line's confirmed treatment with the tax code as it reads now. */
+export interface VatConfirmation {
+  readonly lineId: string;
+  readonly treatment: VatTreatment;
+  readonly taxCodeId: string;
+  readonly taxLabel: string;
+  readonly taxRateBasisPoints: number;
+  readonly taxNote: string | null;
 }
 
 export interface InvoiceSettings {
@@ -94,6 +114,16 @@ export interface InvoiceSettings {
   readonly sellerBankAccount: string | null;
   readonly version: number;
 }
+
+/** What a draft was started from, so that it is invoiced once (BC76, BC93, ADR 0173). */
+export type InvoiceOrigin =
+  | {
+      readonly kind: 'contract-period';
+      readonly contractId: string;
+      readonly from: string;
+      readonly to: string;
+    }
+  | { readonly kind: 'project-stop' };
 
 /** The project facts an invoice needs: its label and the contract value progress is claimed of. */
 export interface BillingProject {
@@ -159,6 +189,8 @@ export interface BillableQuotationLine {
   readonly billedThousandths: number;
   /** Whether an earlier version's line in another unit was billed too, which is not added up. */
   readonly billedInOtherUnit: boolean;
+  /** Extra work (ADR 0163), with the day the customer approved this version, if they did. */
+  readonly extra: { readonly approvedOn: string | null } | null;
 }
 
 export interface BillableSources {
@@ -252,6 +284,11 @@ export interface InvoiceStore {
    */
   previousProgress(projectId: string, invoiceId: string, before: string | null): Promise<number>;
   /**
+   * The VAT treatments confirmed on the latest issued invoice of the same project to the same
+   * customer (BC10, ADR 0165); null when there is none.
+   */
+  vatBefore(invoiceId: string): Promise<VatBefore | null>;
+  /**
    * The project's other issued invoices that claim progress and the issued credit notes that
    * correct such a claim, in the order they were issued; when `before` is set, only those issued
    * before that instant (royal decree no. 1, art. 5, § 1, 11°).
@@ -271,7 +308,18 @@ export interface InvoiceStore {
   approvedWeek(workerId: string, weekStart: string): Promise<ApprovedWeekFacts | null>;
   billable(projectId: string): Promise<Omit<BillableSources, 'project'>>;
 
-  create(actorId: string, invoice: Invoice, now: string): Promise<'created' | 'duplicate'>;
+  /** Whether the contract is for a site of that project, or a stop is recorded for the project. */
+  hasOrigin(origin: InvoiceOrigin, projectId: string): Promise<boolean>;
+  /**
+   * Stores a draft with what it was started from, or neither: `already-billed` when a draft, or an
+   * issued invoice not credited in full, covers a day of that period or settles that project's stop.
+   */
+  create(
+    actorId: string,
+    invoice: Invoice,
+    origin: InvoiceOrigin | null,
+    now: string,
+  ): Promise<'created' | 'duplicate' | 'already-billed'>;
   /** Header changes of a draft; false when the version moved on or it is no longer a draft. */
   update(actorId: string, invoice: Invoice, expectedVersion: number, now: string): Promise<boolean>;
   /** Deletes a draft and its lines; false when the version moved on or it was issued. */
@@ -289,6 +337,15 @@ export interface InvoiceStore {
     cap: Cap | null,
     now: string,
   ): Promise<AddLineOutcome>;
+  /** Sets the tax codes and records the treatments of a draft's lines, all of them or none. */
+  confirmVat(
+    actorId: string,
+    invoiceId: string,
+    confirmations: readonly VatConfirmation[],
+    rulesVersion: number,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean>;
   removeLine(
     actorId: string,
     invoiceId: string,

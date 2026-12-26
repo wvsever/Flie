@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a720aeae-8271-4660-a27d-9f77632bcf5e",
   "kind": "threshold",
   "title": "Circular: invoice threshold of EUR 7,143 excl. VAT and 20-day debt certificate for limiting the 15% withholding",
@@ -98,6 +98,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "wanneer het bedrag van de factuur die hem is voorgelegd hoger is dan of gelijk aan 7.143 euro"
+    },
+    {
+      "id": "e6",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-09cd636441a49a7fcd17daae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 55 treedt in werking op 01.01.2020"
+    },
+    {
+      "id": "e7",
+      "sourceId": "royal-decree-2019-12-20",
+      "sourceSha256": "82cbac863b2837f7bb48e86c6155195705540cf0d48e66036bd0fc724d3807e7",
+      "passageId": "p-f7c3a3bb004328cfc277118c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 1 januari 2020."
     }
   ],
   "secondOpinions": [
@@ -108,5 +128,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2020-01-01",
+      "evidenceIds": ["e6", "e7"],
+      "note": "Recovery code art. 55 and the royal decree of 20 December 2019 (art. 5 on the certificate, art. 22 on commencement) are in force from 1 January 2020."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

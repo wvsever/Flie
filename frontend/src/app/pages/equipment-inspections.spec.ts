@@ -23,7 +23,22 @@ const inspection = (over: Partial<EquipmentInspection>): EquipmentInspection => 
   ...over,
 });
 
-async function render(enabled: boolean, inspections: readonly EquipmentInspection[] = []) {
+const DIGGER = {
+  id: 't1',
+  version: 3,
+  kind: 'machine',
+  name: 'Digger',
+  identifier: 'SYNTH-D-1',
+  worksiteId: 's1',
+  nextInspectionOn: TODAY,
+  goneOn: null,
+};
+
+async function render(
+  enabled: boolean,
+  inspections: readonly EquipmentInspection[] = [],
+  tools: readonly object[] = [],
+) {
   TestBed.configureTestingModule({
     providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
   });
@@ -33,6 +48,8 @@ async function render(enabled: boolean, inspections: readonly EquipmentInspectio
   http
     .expectOne('/api/v1/worksites')
     .flush({ worksites: [{ id: 's1', label: 'Harbour', state: 'active' }] });
+  await settle(fixture);
+  http.expectOne('/api/v1/tools').flush({ enabled: true, records: tools });
   await settle(fixture);
   http.expectOne(URL).flush({ enabled, inspections });
   await settle(fixture);
@@ -58,6 +75,56 @@ describe('EquipmentInspections', () => {
     );
     expect(badges).toEqual([['Remarks to deal with'], [], ['Next inspection day passed']]);
     expect(root.querySelector('li')?.textContent).toContain('Harbour');
+  });
+
+  it.each([
+    ['puts the next day of the report on the tool it was filled in from', false, 200, 'has the'],
+    ['says so when the tool could not be changed', false, 409, 'couldn’t be changed'],
+    ['leaves the tool alone when there is a later report', true, 200, 'has the'],
+  ])('%s', async (_, later, status, said) => {
+    const { http, fixture, root } = await render(
+      true,
+      later
+        ? [inspection({ equipment: 'digger', identifier: 'SYNTH-D-1', inspectedOn: TODAY })]
+        : [],
+      [DIGGER, { ...DIGGER, id: 't2', goneOn: TODAY }],
+    );
+    const set = (id: string, value: string, event = 'input'): void => {
+      const input = root.querySelector<HTMLInputElement>(id);
+      if (input === null) throw new Error(id);
+      input.value = value;
+      input.dispatchEvent(new Event(event));
+    };
+    expect(root.querySelectorAll('#equipment-tool option')).toHaveLength(2);
+    set('#equipment-tool', 't1', 'change');
+    set('#equipment-by', 'Example Inspections');
+    set('#equipment-day', shiftDays(TODAY, -1));
+    set('#equipment-next', shiftDays(TODAY, 90));
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    const sent = http.expectOne({ method: 'POST', url: URL });
+    expect(sent.request.body).toMatchObject({
+      equipment: 'Digger',
+      identifier: 'SYNTH-D-1',
+      worksiteId: 's1',
+    });
+    sent.flush({});
+    await settle(fixture);
+    if (!later) {
+      const put = http.expectOne({ method: 'PUT', url: '/api/v1/tools/t1' });
+      expect(put.request.body).toMatchObject({
+        version: 3,
+        name: 'Digger',
+        nextInspectionOn: shiftDays(TODAY, 90),
+      });
+      put.flush({}, { status, statusText: 'x' });
+      await settle(fixture);
+    }
+    http.expectOne('/api/v1/tools').flush({ enabled: true, records: [DIGGER] });
+    await settle(fixture);
+    http.expectOne(URL).flush({ enabled: true, inspections: [] });
+    await settle(fixture);
+    expect(root.querySelector('.notice')?.textContent).toContain(said);
+    http.verify();
   });
 
   it('keeps the same id when a failed line is sent again', async () => {

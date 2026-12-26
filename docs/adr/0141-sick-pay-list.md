@@ -20,4 +20,4 @@ Status: the owner chose this list on 24 December 2026, as a setting that starts 
 
 Flie sends nothing and does not say that a refund is due. Workers' phones, supervisors, the payroll file and time-off requests show nothing about sickness.
 
-**For a specialist:** the legal ground under GDPR art. 9(2), who may have access, and the keeping period; two years is Claude's choice. Also whether the twice-a-year limit applies to this agreement, which still says three times.
+**For a specialist:** the legal ground under GDPR art. 9(2), who may have access, and the keeping period; two years is Claude's choice. The Act of 7 January 1958, art. 21, read on 24 December 2026, sets no keeping period for the employer: a beneficiary's claim on the sector fund lapses after three years, and the agreement (art. 9) makes the compensation office keep the certificates for that period. Whether the refund to the employer lapses in the same way, and so whether three years fit better, is for the owner and an adviser. Also whether the twice-a-year limit applies to this agreement, which still says three times.

@@ -16,6 +16,12 @@ export interface LoadedReadyCheck {
   readonly starts: readonly ComingStart[];
   /** The planned workers' engagements with their welcome (BC44, ADR 0065). */
   readonly welcome: readonly ReadyWelcome[];
+  /** Whether the notes about flexi-jobs are read too (BC89, ADR 0154). */
+  readonly flexiJobs: boolean;
+  /** Whether a newcomer's mentor can be read (BC75, ADR 0180). */
+  readonly apprentices: boolean;
+  /** A supervisor's notes about apprentices at their sites that day (ADR 0144 amendment). */
+  readonly apprenticeNotes: NonNullable<ReadyCheckAnswer['apprenticeNotes']>;
   /** Everyone planned that day, by id and name, in planning order. */
   readonly planned: readonly { readonly id: string; readonly name: string }[];
 }
@@ -44,17 +50,24 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
       groundWorks: answer.groundWorks ?? [],
       groundPlansNote: answer.groundPlansNote ?? true,
       products: answer.products ?? [],
+      ...(answer.firstAid === undefined ? {} : { firstAid: answer.firstAid }),
       pipelineWorks: answer.pipelineWorks ?? [],
       fireWorks: answer.fireWorks ?? [],
       coordination: answer.coordination ?? [],
       chainChecks: answer.chainChecks ?? [],
       asbestos: answer.asbestos ?? [],
+      removals: answer.removals ?? [],
+      untoldDevices: answer.untoldDevices ?? [],
+      withdrawals: answer.withdrawals ?? [],
       ...(answer.abroad === undefined ? {} : { abroad: answer.abroad }),
     }),
     plan: answer.plan,
     unpublished: answer.unpublished,
     starts: answer.starts ?? [],
     welcome: answer.welcome ?? [],
+    flexiJobs: answer.flexiJobs === true,
+    apprentices: answer.apprentices === true,
+    apprenticeNotes: answer.apprenticeNotes ?? [],
     planned: [
       ...new Map(answer.shifts.map((shift) => [shift.workerId, shift.workerName])).entries(),
     ].map(([id, name]) => ({ id, name })),

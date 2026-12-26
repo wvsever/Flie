@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bee93c6e5ff0c1edfda202fa",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "14b240e4c81919f5ef41bf28b9d3f241151c1ad0",
+  "startedAt": "2026-12-25T01:15:58Z",
+  "completedAt": "2026-12-25T01:15:58Z",
+  "assigned": [
+    "lk-2c6ed5b4-f27d-4102-8512-fc59d313b443",
+    "lk-2e436e67-e4bb-489c-a2c0-205d97b60746",
+    "lk-8f265af6-6cb0-4886-81ef-917736f32785"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2c6ed5b4-f27d-4102-8512-fc59d313b443",
+      "inputSha256": "6354ffdf6c464344093b642a2db84f86c1c0cfbf3d0f1a6ce8bfabb7a5dd45c8",
+      "outputSha256": "189b2c42c6f4e488ecc2aa28009edaa7287cbb17df1c25ba09913965528281cb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-b636b679-6f08-4a16-9a81-e49b400eae3a",
+        "lk-f25ce7c3-2973-400f-b31a-165310e8423d"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Two duties with a different trigger and start date were joined.",
+          "resolutionNote": "One record per duty with its own start date.",
+          "resolutionEvidence": ["p-e68e9180300eee005e8492eb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e68e9180300eee005e8492eb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2e436e67-e4bb-489c-a2c0-205d97b60746",
+      "inputSha256": "00da2d3e29abae3271433ce76f44ac715de828e8318d752ff0a8c1ae4ec84576",
+      "outputSha256": "81c66c6f1561f02d0c0c64d809942817f57e7329bfc8135b08c574e8dbacf0bd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-c4113cdd-27a2-46a5-bcfd-9057f5a90a69",
+        "lk-76ee7029-b10d-4b0e-99bf-51cf3716b11e"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "One derogation has ended and the other still runs.",
+          "resolutionNote": "One record per derogation with its own end date.",
+          "resolutionEvidence": ["p-f4427e67485e037aa0792851"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8f265af6-6cb0-4886-81ef-917736f32785",
+      "inputSha256": "adc0fc75e0fcd54bdb3875f8c659488308d27df218b85775a45e5f6e79a25053",
+      "outputSha256": "2e1057a67b754d03c3d72c1d3c953787c1748a52d5eee479cce46b5b29eb3067",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-721a06a2-a02c-4532-875d-0a28bc4ade88",
+        "lk-dccc40e7-d435-4c2b-b31e-3ae88f5069aa",
+        "lk-64395198-ff1a-4756-92a3-2a572d84805d",
+        "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d",
+        "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3",
+        "lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b",
+        "lk-997fd237-071c-4dd4-b27a-1b3f316551a1",
+        "lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58",
+        "lk-ce619912-632c-4173-b639-e89a0cecab6e",
+        "lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record joined rules of art. 550 that end or change at different dates (1 January 2027, 1 January 2028, no end).",
+          "resolutionNote": "One record per rule, each with its own period.",
+          "resolutionEvidence": [
+            "p-d82bff811c87c3cfe1073acb",
+            "p-37c7aa3c12a3d7aa86d4663e",
+            "p-0e24ddbdf2027d887a039dff",
+            "p-cb56690c50b409575ef277d4",
+            "p-11cc97f496b772ab84fd1b2c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The quotes came from the version of the Act of 18 December 2025, while art. 58 of the Act of 10 February 2026 replaced art. 550 with effect from the same first assessment year.",
+          "resolutionNote": "The new records quote art. 58 of the Act of 10 February 2026.",
+          "resolutionEvidence": ["p-d82bff811c87c3cfe1073acb", "p-11cc97f496b772ab84fd1b2c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d82bff811c87c3cfe1073acb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e24ddbdf2027d887a039dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb56690c50b409575ef277d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11cc97f496b772ab84fd1b2c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-e8a024e5-0949-4650-bb21-7de4b2b28f33 and validate.history fr-8c462737-373d-4d50-a5a4-1db19c35e161",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects the mistakes that independent reviewers reported on these records. Agents working for this improver session checked each finding against the archived legal text; findings without archived support were left alone and are not in this package. Changed text needs independent review."
+}

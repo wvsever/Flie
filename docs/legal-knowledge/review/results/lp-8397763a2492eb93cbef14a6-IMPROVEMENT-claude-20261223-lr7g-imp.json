@@ -1,0 +1,962 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8397763a2492eb93cbef14a6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "c2c0247fd767ac507147f992166f9aa88cdb560c",
+  "startedAt": "2026-12-25T00:13:42Z",
+  "completedAt": "2026-12-25T00:13:42Z",
+  "assigned": [
+    "lk-03573a75-08b1-4b7e-bf72-5ffb2c3b851c",
+    "lk-05a27fda-3e87-4bd6-884f-04daff5274f9",
+    "lk-1716b652-6a7a-4f55-b76a-261988da6b52",
+    "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da",
+    "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+    "lk-30dbf77f-69c0-43b4-919b-6fca63a13f1d",
+    "lk-39983f96-8783-4dc6-9046-4b42a17ab293",
+    "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
+    "lk-41ac5e29-1cff-4a45-bb6b-b6a77a1cc99f",
+    "lk-47cfa132-54e2-4510-8a22-6715b4219c8b",
+    "lk-5ac71299-6e0b-4c6e-930e-5a045d314341",
+    "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+    "lk-7206f018-40e2-4205-8356-77b6f15687d0",
+    "lk-925309ab-a523-4454-b163-6762066379ca",
+    "lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a",
+    "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf",
+    "lk-bf4834ea-d6cb-43e1-8a66-6d5e78e386db",
+    "lk-c0f5a1e9-08ae-4acd-bb5e-870239f3f739",
+    "lk-d7c9c564-1287-433b-8fe8-24cd83de62e1",
+    "lk-db1690aa-5eae-4613-86c4-d91c4aecfcad",
+    "lk-dc34dd42-4d3f-4b91-b47b-e68423449d53",
+    "lk-dcdaabfd-a186-4f24-8838-e01288f25b68",
+    "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+    "lk-e8766b27-bd12-4e53-a648-304a842fd507",
+    "lk-fd96c781-7bc4-477f-a652-a438652404d0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03573a75-08b1-4b7e-bf72-5ffb2c3b851c",
+      "inputSha256": "6b2dc1e6dc16685dbcc389cac41ea3fd28139fa394fed3621aa050205424ea52",
+      "outputSha256": "a7a824ea96bf349ab4198770841d28937603db887bd4ffc89c92947fc15a7bac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 76, 2°, of the Flemish government decree of 1 October 2026 brings the decree, except arts. 51 to 56, 58 to 60 and 64, into force on 3 November 2026; the archived consolidated classification list with the M2 codes starts on the same day. The environmental management system itself is due only by 1 July 2028 (art. 4.1.9.3.1).",
+          "resolutionEvidence": [
+            "p-817670bd7e2c3b9626974007",
+            "p-11e6d3ad90ad7e477984f0f7",
+            "p-7665d4d56fcf12d0e982ece4",
+            "p-2ff4013acf9f2da7caaf1394",
+            "p-be700103fc8829b8136b1ea3",
+            "p-e2241d167f93a8b2a551daca",
+            "p-5e1c682c8990f7900eb87d01",
+            "p-82098393bc33fb962bb40abc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-817670bd7e2c3b9626974007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2241d167f93a8b2a551daca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1c682c8990f7900eb87d01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82098393bc33fb962bb40abc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-05a27fda-3e87-4bd6-884f-04daff5274f9",
+      "inputSha256": "4a477da8e71e294b940e147487761b911a15e7664084775cd56dab9d1698aacf",
+      "outputSha256": "2cb2a4a611dd9695ccfd25e2093810fa5ce4663fc87dd7f1d25e9c69c5f8b07a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 100 of the Flemish government decree of 12 September 2025 brings its arts. 4 to 19 into force on 12 December 2026; the archived Codex Vlaanderen versions of the quoted VLAREM II articles 5.17.4.5.1, 5.17.4.5.2 and 4.4.6.2.3 start on the same day. The decree did not amend § 6 of art. 5.17.4.5.2, so an earlier version of the article may already have allowed that alternative.",
+          "resolutionEvidence": [
+            "p-435db22208bd8b80c6a8ab43",
+            "p-31c50edccae2c55576312163",
+            "p-5da3f713d884227c0742285c",
+            "p-5f69bcd8954496c12018462e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31c50edccae2c55576312163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da3f713d884227c0742285c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f69bcd8954496c12018462e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1716b652-6a7a-4f55-b76a-261988da6b52",
+      "inputSha256": "e0432f9dd3e4d2a8bbba4907519595578ce55c2e73628c80a3d993452fb7f7b3",
+      "outputSha256": "2719119076b565111c53a4acb4c142a9e2e8819245afdd61a7068f0f0cb85513",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 76, 2°, of the Flemish government decree of 1 October 2026 brings the decree, except arts. 51 to 56, 58 to 60 and 64, into force on 3 November 2026; art. 15, which inserts VLAREM II art. 4.1.9.2.4, is not among the exceptions.",
+          "resolutionEvidence": ["p-50471ecf0c8c20ddbb7acf1a", "p-2ff4013acf9f2da7caaf1394"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50471ecf0c8c20ddbb7acf1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da",
+      "inputSha256": "bfed834030b294ad4b5634351230babe7f13d466922938d6a559b78ac10980ad",
+      "outputSha256": "6b31df5c7215a108d1f81f903c8fb3b93adaaf7141a90a4eff82ddc7359c7a1d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "The archived consolidated text of VLAREM II art. 1.1.2 in its version from 3 November 2026 has the same two definitions and the new heading. The amending decree of 12 September 2025 probably applied them earlier (5 December 2025 for its undeferred articles), but its art. 2 shows no start date in the archive, so the later, proven date is used. Art. 4.4.1.2, quoted only as an example of use, shows no version date.",
+          "resolutionEvidence": ["p-d026d78cd1a1c12e88c5f6db", "p-3131a7307b3096fbbb78a18f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d026d78cd1a1c12e88c5f6db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3131a7307b3096fbbb78a18f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+      "inputSha256": "973086a9929ffdb30164ca922d08228d44a2a2446869db2373ec67059bd4bdfb",
+      "outputSha256": "b7ece4f4be2fd32c07446cb0cc7604d954d7db6045aa362fac3a75af89ab3b8e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 42 of the Flemish government decree of 1 October 2026 on air quality: the decree enters into force on 11 December 2026. It replaces VLAREM II arts. 2.5.2.4.2 and 2.5.2.3.4 and the annexes quoted. An earlier wording with other thresholds applied before this date.",
+          "resolutionEvidence": [
+            "p-3188d8af2700ae4c754c7990",
+            "p-be648d51382738f745eb011e",
+            "p-05137fec9946590a6bb4d997",
+            "p-39540b031a1c8e32448c9ada",
+            "p-ab77e3acc6ab7d98fb1a54c2",
+            "p-045547985e3d7e305a6b281d",
+            "p-36dbc07950e690083be5c090"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3188d8af2700ae4c754c7990",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be648d51382738f745eb011e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05137fec9946590a6bb4d997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39540b031a1c8e32448c9ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77e3acc6ab7d98fb1a54c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36dbc07950e690083be5c090",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-30dbf77f-69c0-43b4-919b-6fca63a13f1d",
+      "inputSha256": "363e0031ccbb5ecab66d599ca2168406419a06ca427270d6853f7be125eec76c",
+      "outputSha256": "24f02b1bc8b946942fe04778bd542f7ea410a1fb6531916f99ad1f7f06142bed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen versions of VLAREM II annex 4.5.4 (guide values) and annex 4.5.1 (assessment periods), the only texts quoted. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-ee984f3b5f1d508e3930ac4f", "p-7b2b9237ae83829983676d4b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee984f3b5f1d508e3930ac4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b2b9237ae83829983676d4b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-39983f96-8783-4dc6-9046-4b42a17ab293",
+      "inputSha256": "ddd0b51db771a56d5825bae3d6d9b1c51387171b9ad501ecdb12c28f0996c6be",
+      "outputSha256": "60db18fe18dc5bba15e76501c3aabff054b039c95f91a97dea2bccec944961c9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 76, 2°, of the Flemish government decree of 1 October 2026 brings the decree, except arts. 51 to 56, 58 to 60 and 64, into force on 3 November 2026; art. 74 has no other start date. It concerns only applications and notifications filed before that day.",
+          "resolutionEvidence": ["p-82098393bc33fb962bb40abc", "p-2ff4013acf9f2da7caaf1394"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82098393bc33fb962bb40abc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
+      "inputSha256": "805905c9a9425943f3f6a7da843fd4537309d766d6e3ad86c69d5dc5de879960",
+      "outputSha256": "166f4625daacac13f746413341de5c6816594f90739cb85603e6b64cb51e71dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 76, 2°, of the Flemish government decree of 1 October 2026 brings the decree, except arts. 51 to 56, 58 to 60 and 64, into force on 3 November 2026; art. 15, which replaces VLAREM II arts. 4.1.9.1.1 and 4.1.9.2.1, is not among the exceptions. A duty to appoint a coordinator existed earlier in another wording.",
+          "resolutionEvidence": [
+            "p-f6b1cf003baad28340944e3f",
+            "p-839e5193825acc9048070807",
+            "p-55de7eee4d2ae6263b14a2c6",
+            "p-be700103fc8829b8136b1ea3",
+            "p-2ff4013acf9f2da7caaf1394"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6b1cf003baad28340944e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839e5193825acc9048070807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55de7eee4d2ae6263b14a2c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-41ac5e29-1cff-4a45-bb6b-b6a77a1cc99f",
+      "inputSha256": "3e3f0251a6e4cb69f65452ff55c100f0e0b6d4d6144fc6acb5914b008c8914ca",
+      "outputSha256": "de3ec5e93d5ef42a7e90db04b39fac65b27e10424c59e20734a0cebc78afb0bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 76, 2°, of the Flemish government decree of 1 October 2026 brings the decree, except arts. 51 to 56, 58 to 60 and 64, into force on 3 November 2026; art. 15, which contains VLAREM II art. 4.1.9.2.2, is not among the exceptions. The date 1 January 2027 in the text is the limit for filing a recognition application, not an end or start of the rule.",
+          "resolutionEvidence": [
+            "p-f2816fb8b96d4590983c61b3",
+            "p-ae9c7e6c4331f20c3e1b730c",
+            "p-2ff4013acf9f2da7caaf1394"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2816fb8b96d4590983c61b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae9c7e6c4331f20c3e1b730c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-47cfa132-54e2-4510-8a22-6715b4219c8b",
+      "inputSha256": "475c81fca3439e7faf7f8b0d07a6805367447ea976d8d330db1c0b970c493f75",
+      "outputSha256": "63f45363066504aa62922ee20a0bf4b7e6369b67179c1300639efdeec0ee87b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of the classification list (VLAREM II annex 1, rubrics 1 to 2.3.4.1), the version from which all quoted rows and definitions are taken. An earlier version of the list may have contained the same words before this date.",
+          "resolutionEvidence": ["p-450bcef7eaa7ec2123293f4e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5ac71299-6e0b-4c6e-930e-5a045d314341",
+      "inputSha256": "0e579114499bbfd1b4ae49b0b3618906497971110430ebe2d55c0a53935aaf34",
+      "outputSha256": "32876eeafcdd9da71917ea6bacd675e9321edf72e3f43d4f09cafb42b347533e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 76, 2°, of the Flemish government decree of 1 October 2026 brings the decree, except arts. 51 to 56, 58 to 60 and 64, into force on 3 November 2026; art. 15, which contains VLAREM II art. 4.1.9.2.3, is not among the exceptions. Similar tasks may have applied earlier in another wording.",
+          "resolutionEvidence": ["p-3eeab602cd5577d0e43bb359", "p-2ff4013acf9f2da7caaf1394"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3eeab602cd5577d0e43bb359",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+      "inputSha256": "b5e42a151bdae5b2e154add6ccfe9e5c9ff7c93ab08c0198b9dab4114bed6a2a",
+      "outputSha256": "023aa490e702560b59d8cb77c2093d856b8aa30ec5a5ef50fa4300193c05e897",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of the classification list (VLAREM II annex 1, rubrics 16 to 18), the version from which all quoted rows and definitions are taken. An earlier version of the list may have contained the same words before this date.",
+          "resolutionEvidence": ["p-eebc543041c06a7aaa448dce", "p-628a88590184136c92f453f6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7206f018-40e2-4205-8356-77b6f15687d0",
+      "inputSha256": "0710cdc3a0c579894ddf6daef59bf4bc16b5431689a47c5a47c2b11f95639f8d",
+      "outputSha256": "c8ccc8b3ef7faa8acaae7cdfaabdeb422c7e133db759e91a5180cff80e6ca384",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 76, 2°, of the Flemish government decree of 1 October 2026 brings the decree, except arts. 51 to 56, 58 to 60 and 64, into force on 3 November 2026; arts. 15 and 41, which contain VLAREM II art. 4.1.9.3.1 and the M1 code for rubric 43.4, are not among the exceptions. The system itself must be in place only by 1 July 2027.",
+          "resolutionEvidence": [
+            "p-7665d4d56fcf12d0e982ece4",
+            "p-05130386804cfc4eac28da1d",
+            "p-11e6d3ad90ad7e477984f0f7",
+            "p-e1fe4bcb45eb84aa382d5bc3",
+            "p-2ff4013acf9f2da7caaf1394"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05130386804cfc4eac28da1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1fe4bcb45eb84aa382d5bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-925309ab-a523-4454-b163-6762066379ca",
+      "inputSha256": "273c93bd1a4dd61d3a83bf7a5b9b57cc275ccf0d290fdf61349a91a2cf6a3d2f",
+      "outputSha256": "b06dd6e4dc37b78ebeca85f5516f5f856875476365bfd083c44aa974749c529a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of the classification list (VLAREM II annex 1, rubrics 30 to 36), the version from which all quoted rows and definitions are taken. An earlier version of the list may have contained the same words before this date.",
+          "resolutionEvidence": ["p-ebce4aa5304a1412d91801fa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebce4aa5304a1412d91801fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a",
+      "inputSha256": "79a585b574b49e6294fb03fc50eb6c952673297f6d1674d82fb185452c6b6a5f",
+      "outputSha256": "91eac551556890363410762489eee1f68f93cb7d3c8d47b590098dfb42237a39",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 100 of the Flemish government decree of 12 September 2025 brings its arts. 4 to 19 into force on 12 December 2026; the archived Codex Vlaanderen versions of the quoted VLAREM II articles 5.17.4.5.1, 5.17.4.5.2, 5.17.4.5.3 and 4.4.6.2.3 start on the same day. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-435db22208bd8b80c6a8ab43",
+            "p-31c50edccae2c55576312163",
+            "p-d48999a4d8c028aed66f96f3",
+            "p-5da3f713d884227c0742285c",
+            "p-5f69bcd8954496c12018462e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31c50edccae2c55576312163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48999a4d8c028aed66f96f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da3f713d884227c0742285c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f69bcd8954496c12018462e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf",
+      "inputSha256": "4a758122a894c9bcee4fd23865e4c591bbd75da26077dda5b67ce5a31ec75c80",
+      "outputSha256": "e525cfd1971c2b990be74e9636b00fa32f6b158367e96c456a4c1f5651bb1fff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of the classification list (VLAREM II annex 1, rubrics 30 to 36, and the explanation of the term area), the version from which all quoted rows and definitions are taken. An earlier version of the list may have contained the same words before this date.",
+          "resolutionEvidence": ["p-ebce4aa5304a1412d91801fa", "p-32a956e5f9a96d92793b5555"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebce4aa5304a1412d91801fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bf4834ea-d6cb-43e1-8a66-6d5e78e386db",
+      "inputSha256": "9fcada004d149f596f562004c67529f05564006e3ef513b683b5b9aeaeed58f3",
+      "outputSha256": "d5d641661c34ec066e08e048d7b2596e69b8e9f2e9ff3d9d1c3a722be2cd57dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II art. 5.2.2.5bis.2, from which the rule is quoted. The heading of the subsection, cited for the scope, shows no version date. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-cc02c977cf5ad294cfc2ca20", "p-16c9e0023593f4500d38f76d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c0f5a1e9-08ae-4acd-bb5e-870239f3f739",
+      "inputSha256": "b94d105943eaa47712ab7f0b9553ffabf95b30b26afcac5a13c3a7598310a572",
+      "outputSha256": "94abd11ff34b08286ea65ef6851a3a3a4c00975150de061bb0b67dd11bd18231",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of the classification list (VLAREM II annex 1, rubrics 1 to 2.3.4.1), the version from which all quoted rows and definitions are taken. An earlier version of the list may have contained the same words before this date.",
+          "resolutionEvidence": ["p-450bcef7eaa7ec2123293f4e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d7c9c564-1287-433b-8fe8-24cd83de62e1",
+      "inputSha256": "b31a4c0748e8b383ae071a9bf7e0720b2e61b120b3e8b71e1e02652b7e252171",
+      "outputSha256": "fadc359b532bd742d8827b54caa91371e14d94f7ca5f2bd987cf341ebc08c8db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 100 of the Flemish government decree of 12 September 2025 brings its arts. 4 to 19 into force on 12 December 2026; the archived Codex Vlaanderen versions of the quoted VLAREM II articles 5.17.4.5.1 and 5.17.4.5.4 start on the same day. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-435db22208bd8b80c6a8ab43",
+            "p-31c50edccae2c55576312163",
+            "p-ff85aa410463a7a9e992127b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31c50edccae2c55576312163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff85aa410463a7a9e992127b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-db1690aa-5eae-4613-86c4-d91c4aecfcad",
+      "inputSha256": "970b6c2106581d0b2a8fbb6f87991385fcc3f117da6c4c57676efdfda56865a6",
+      "outputSha256": "9e5234b58260eef2e654b55c21ffe3b04c2b37561b24cc78190b3ced099308e3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 100 of the Flemish government decree of 12 September 2025 brings its arts. 4 to 19 into force on 12 December 2026; the archived Codex Vlaanderen versions of the quoted VLAREM II articles 5.17.4.5.1, 5.17.4.5.2 and 1.1.2 start on the same day. An earlier wording may have applied before this date.",
+          "resolutionEvidence": [
+            "p-435db22208bd8b80c6a8ab43",
+            "p-0e83babd7ae53fbe751c715d",
+            "p-31c50edccae2c55576312163",
+            "p-4fe538d379aef43dee59aebb",
+            "p-78b2d92763b274a0ed8410f6",
+            "p-9a69e4f2e07d5c8600ad83b8",
+            "p-b0f2dcf605c4560975adf007",
+            "p-9f4657917077dc475d5f9452",
+            "p-49a5b45774b735949ff6e5a8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e83babd7ae53fbe751c715d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31c50edccae2c55576312163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fe538d379aef43dee59aebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78b2d92763b274a0ed8410f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a69e4f2e07d5c8600ad83b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f2dcf605c4560975adf007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4657917077dc475d5f9452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49a5b45774b735949ff6e5a8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dc34dd42-4d3f-4b91-b47b-e68423449d53",
+      "inputSha256": "dcd252361d0c338a2679c8cbe6bd601422de10ce91b5d8d1f1d4a3f95a69eaed",
+      "outputSha256": "a88a520b664f94cdc08f50b3f85ea2ccf5239895423fa469e7c345e63116c59d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II art. 5.2.2.5bis.2, from which the rule is quoted. The heading of the subsection, cited for the scope, shows no version date. An earlier wording may have applied before this date.",
+          "resolutionEvidence": ["p-cc02c977cf5ad294cfc2ca20", "p-16c9e0023593f4500d38f76d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dcdaabfd-a186-4f24-8838-e01288f25b68",
+      "inputSha256": "e2d617c6162ea1567980c65d8f9e0647f7258f1b295048196b6b04afffb9b869",
+      "outputSha256": "8c6ce45b6010ad9e4ca2e9e52acec6d53994ead62493dd42727287efa03b142d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of the classification list (VLAREM II annex 1, rubrics 1 to 2.3.4.1), the version from which all quoted rows and definitions are taken. An earlier version of the list may have contained the same words before this date.",
+          "resolutionEvidence": ["p-450bcef7eaa7ec2123293f4e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+      "inputSha256": "897bf3d85adb16de5d8d9032047659dfdee40f2c28021dfb8d68128fa5cbb7a4",
+      "outputSha256": "30be6f978311f156ba2808f2b7a35681907648f7d9072cd7e56f03adeead90a1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREL art. 6 (Flemish government decree of 19 November 2010), the latest version start among the quoted passages. VLAREM II art. 5.2.2.5bis.2 is quoted from its version from 1 October 2019 and VLAREL art. 57 from its version from 3 May 2013, so the certificate rule applied earlier with an earlier VLAREL art. 6.",
+          "resolutionEvidence": ["p-9b5e68cee2f72f0f9e49c5c4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8766b27-bd12-4e53-a648-304a842fd507",
+      "inputSha256": "a1946184bf68d9823672dcef79cf096c5ebdd72dbf7812ca3226a381a1e5f69e",
+      "outputSha256": "8e7c834c5175f02e5fc68bf5c3612bc1c665e2d2e819c7218fbec6299685a3f3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "The archived consolidated text of VLAREM II art. 1.1.2 in its version from 3 November 2026 has the same definition and the new heading. The amending decree of 12 September 2025 probably applied it earlier (5 December 2025 for its undeferred articles), but its art. 2 shows no start date in the archive, so the later, proven date is used. Art. 6.11.1 is quoted from its version from 5 September 2016.",
+          "resolutionEvidence": ["p-3131a7307b3096fbbb78a18f", "p-d026d78cd1a1c12e88c5f6db"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3131a7307b3096fbbb78a18f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d026d78cd1a1c12e88c5f6db",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fd96c781-7bc4-477f-a652-a438652404d0",
+      "inputSha256": "f65ce237665c0a0752b63f66826dd035b288d7baf4f30e571201924ac3d0cac0",
+      "outputSha256": "d2b5e87e726cd292a0f41c46d8489adc9d5784372a4311f6c80b8ebe0f4aa42e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start of the archived Codex Vlaanderen version of VLAREM II art. 4.2.1.1 (scope of chapter 4.2), the latest version start among the quoted passages. The order of preference in art. 4.2.1.3, § 5, is quoted from its version from 1 October 2019, so it applied earlier with an earlier scope text.",
+          "resolutionEvidence": ["p-c26d8e280186c83daef79937"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-d5a364a0-59d3-4d76-bf29-5fc277b695a7 and validate.history fr-8221125c-8143-4709-b3cf-e875693dab0e",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

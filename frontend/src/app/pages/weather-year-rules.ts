@@ -1,8 +1,5 @@
 import type { AbsenceDay } from '../shared/weather-stops';
-import { serviceYearOf } from './economic-unemployment-plan-rules';
-
-/** Above this number of days Constructiv reclaims allowances (199120/CO/124, art. 12, § 1, a). */
-export const WEATHER_FREE_DAYS = 24;
+import { serviceYearBand, serviceYearOf } from './economic-unemployment-plan-rules';
 
 /** One worker's whole days not worked because of the weather in a service year. */
 export interface WeatherYearCount {
@@ -10,6 +7,7 @@ export interface WeatherYearCount {
   readonly workerName: string;
   readonly employers: readonly string[];
   readonly days: number;
+  /** Above 24 days in the six-day week: Constructiv reclaims (199120/CO/124, art. 12, § 1, a). */
   readonly above: boolean;
 }
 
@@ -31,7 +29,7 @@ export const agreementCovers = (month: string): boolean => month >= '2025-10' &&
 /**
  * Whole days not worked per worker, most first. Days with recorded time, other staff and workers
  * recorded outside PC 124 are left out. Flie does not know which days the RVA or Constructiv
- * accepted, nor converts them to the six-day week the agreement counts in.
+ * accepted. The days are taken as days of a five-day week.
  */
 export function weatherYearCounts(
   absences: readonly AbsenceDay[],
@@ -55,7 +53,7 @@ export function weatherYearCounts(
       workerName: name,
       employers: [...employers],
       days: dates.size,
-      above: dates.size > WEATHER_FREE_DAYS,
+      above: serviceYearBand(dates.size) !== 'within',
     }))
     .sort((a, b) => b.days - a.days || a.workerName.localeCompare(b.workerName));
 }

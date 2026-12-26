@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2b094a6bf5e4c6ccdff5549f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:13:23Z",
+  "completedAt": "2026-12-24T22:23:19Z",
+  "assigned": ["lk-fa4c9d7f-7eb7-4b5d-b7dc-4ef9e22e5967"],
+  "items": [
+    {
+      "propositionId": "lk-fa4c9d7f-7eb7-4b5d-b7dc-4ef9e22e5967",
+      "inputSha256": "016d71326b9cf9a4e080bd35b250fc6728d04256346deab47e903216f7f1f59b",
+      "outputSha256": "a994a2ceaba5f3f9c52c904a0166ac2ad087c380093b0454d5c78698b064c983",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-w25-rev-b f1] applicationFrom 2024-11-28 states that the rule applies from that date, but the duty to adapt the signs to the progress of the works and the authorisation has applied since the decree entered into force on 1 March 2021 (art. 73). Marker [1 december]1 shows that BWG 2024-06-06/35, art. 4, only inserted the word 'december' in the reference to the decree of 19 December 2007; the content of the rule did not change. The timing text and the limitation saying the earlier wording was not compared repeat the error.",
+          "proposedCorrection": "Remove applicationFrom (or set it to 2021-03-01 with e3). In timing and limitations, state that the 2024 amendment only corrected the month in the reference to the decree of 19 December 2007 (marker 1) and did not change the rule.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified on the archived Dutch consolidation (p-56b8fb71): art. 3, § 3, second paragraph reads '... van het decreet van 19 [1 december]1 2007', and the only marker in the article is note (1) 'BWG 2024-06-06/35, art. 4 ... Inwerkingtreding : 28-11-2024' (e4). The 2024 amendment therefore only inserted the month in the reference; the adaptation duty itself applies since the decree entered into force: art. 73 'Dit besluit treedt in werking op 1 maart 2021.' (e3). Both reviewers agree and the text supports them. applicationFrom now reads 2021-03-01 (e3, e4) with a note; the amendment limitation now states that the only marker encloses 'december' in the reference; a dated LR5 limitation explains that the timing line's 'current wording since 28 November 2024' concerns that correction only, not the start of the rule (the Factory refuses a change to the timing claim for a /legalValidity finding, so the timing text itself is unchanged). The art. 73 transitional rule for authorisations issued before 1 March 2021 is noted as a limitation.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "p-56b8fb716d110f804377e155",
+            "p-70e9d5bce4b787b270be14a3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-w25-rev-a f1] The only 2024 change in art. 3 (marker 1, BWG 2024-06-06/35, art. 4) inserts the month 'december' in the citation of the decree of 19 December 2007; the duty to adapt the signs has applied unchanged since 1 March 2021. An applicationFrom of 28 November 2024 and the timing text 'the current wording of this article since 28 November 2024' can be read as the rule starting then.",
+          "proposedCorrection": "State that the 2024 amendment only corrected the citation of the 2007 decree and drop applicationFrom (or note explicitly that the obligation itself applies since 1 March 2021).",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same defect as f1 and resolved by the same correction: applicationFrom 2021-03-01 (e3); the dated limitation clarifies the timing wording (e4).",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56b8fb716d110f804377e155",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French (authentic) text of the Walloon government decree of 16 December 2020: not archived; only the Dutch Justel consolidation was read.",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) as published: not archived; its effect on art. 3 is read from the consolidation's amendment marker.",
+        "Ministerial decree of 7 May 1999 on the signalling of works (named in the art. 73 transitional rule): not read."
+      ],
+      "notes": "Read the whole of art. 3 and art. 73 in the archived consolidation (sha256 7ea9704f...ae71) and art. 10, § 2 of the 2007 decree passage p-c5c5255f. The third review (run-opus-walloon-road-20261224-a) passed without findings. Twin with the same defect, not assigned and not edited: lk-c7adfb35-fdf2-4e76-b343-6e984924924d (art. 2, § 1: its only marker also encloses 'december' in the 2007 reference, yet applicationFrom is 2024-11-28)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a worktree at main 53460f639680 with the correction; no error"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9793 records, 4033 edges, 0 errors, 0 dependency cycles, 48 warnings (none on this record)"
+    },
+    {
+      "command": "validate.proposition fr-4235a83b-2147-4668-95fe-9959bf5c0356 and validate.history fr-b07d9299-4d6a-44d3-aedf-aa214b52c959",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main f8fae55dc4b5 (expectedDigests matched); history requires an IMPROVEMENT item 016d71326b9c -> a994a2ceaba5"
+    }
+  ],
+  "notes": "Package scope improvement:lp-85304da2fbc6975fddc2dbe2. Twin defect reported, not edited: lk-c7adfb35-fdf2-4e76-b343-6e984924924d (applicationFrom 2024-11-28 although the 2024 change to art. 2, § 1 only inserted 'december' in a reference)."
+}

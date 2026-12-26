@@ -45,6 +45,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "4.4.1.2. (... - ...)"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+      "passageId": "p-4bf4b06b5480e65b89710d1e",
+      "versionId": "1533300",
+      "versionStart": "2026-12-12",
+      "versionEnd": "",
+      "quote": "2° beschermingszone: een geografisch afgebakende zone die vanuit milieu-oogpunt bijzonder moet worden beschermd, namelijk:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+      "passageId": "p-13f7484cf3f6215e8987e104",
+      "versionId": "1533300",
+      "versionStart": "2026-12-12",
+      "versionEnd": "",
+      "quote": "18° speciale beschermingszone: de volgende zones waarin de te verwachten toename van de verontreiniging ten gevolge van stedelijke en industriële ontwikkelingen moet worden beperkt of voorkomen:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1",
+      "passageId": "p-d27c00e9d8f4e15d0b3214ea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 4.4.1.1 van hetzelfde besluit wordt opgeheven."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1",
+      "passageId": "p-0366ee35219b9ec3681ac598",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In artikel 1.1.2 van het besluit van de Vlaamse Regering van 1 juni 1995 houdende algemene en sectorale bepalingen inzake milieuhygiëne"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+      "passageId": "p-4f0c3610572f225759024bb0",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "ART. 4.4.1.1. (vanaf 2014-10-04)"
     }
   ],
   "actor": {
@@ -58,7 +108,7 @@
   "conditions": [
     {
       "text": "The rule covers fuel intended for heating buildings, used in a protection zone or a special protection zone as defined in art. 1.1.2.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": ["e1", "e5", "e6"]
     },
     {
       "text": "The article is in part 4 of VLAREM II, general environmental conditions for classified installations.",
@@ -67,6 +117,10 @@
     {
       "text": "The rule applies without prejudice to the provisions of VLAREM II that apply to the whole territory, these zones included.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Section 4.4.1 (general provisions of chapter 4.4) has no scope article that narrows this rule: its first article, art. 4.4.1.1, was repealed by art. 78 of the Flemish government decree of 16 May 2014 ('hetzelfde besluit' being the decree of 1 June 1995, VLAREM II, named in art. 45 that opens the series of its amendments). The Codex lists a version of art. 4.4.1.1 from 4 October 2014 whose text is printed only as '...'.",
+      "evidenceIds": ["e7", "e8", "e9"]
     }
   ],
   "exceptions": [],
@@ -90,6 +144,7 @@
     "The other points of the article are the separate records lk-b4b61ee8-c736-4b84-8c86-c4371dfd74b5 and lk-15694e69-38aa-4299-8663-5f19ae70dda4.",
     "LR5 improvement 2026-12-23 (after the independent review claude-20261223-rv18a): split from lk-7016b71a-2f4a-42a2-af92-000000000059; limited to classified installations, content of the point stated in full, unread product rules named.",
     "The register link (water management and groundwater extraction) is inherited from the original research and does not describe this subject; no better register entry was chosen.",
+    "LR5 improvement 2026-12-25: the repeal of art. 4.4.1.1 by art. 78 of the decree of 16 May 2014 (flemish-environment-clp-technical-update-decree-2014-05-16) added, so the chapter 4.4 general provisions contain no scope article for this rule; the date of entry into force of art. 78 is not printed in the archived decree text. The start of application is now UNKNOWN instead of the version date of the art. 1.1.2 definitions.",
     "Research proposition only; empty arrays do not establish the absence of conditions. Whether an installation is classified, its permit conditions and later changes must be checked before use. Not legal advice and no executable rule."
   ],
   "authorityType": "LEGISLATION",
@@ -107,5 +162,16 @@
       "note": "The rule applies only in the protection zones and special protection zones defined in the target."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "UNKNOWN",
+      "note": "The Codex Vlaanderen prints Art. 4.4.1.2 as a single version without a start date ('(... - ...)'), so since when point c) has applied is not shown. The definitions of the two kinds of protection zone in Art. 1.1.2, to which the article refers, are quoted in their version from 12 December 2026; their earlier wording was not compared."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

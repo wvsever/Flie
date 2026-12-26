@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
   "kind": "obligation",
-  "title": "Wood preservation post-vacuum",
+  "title": "VLAREM II art. 5.19.2.3.5 (version from 7 September 2009): in installations that impregnate wood in pressure vessels, a post-vacuum must always follow the actual preservation of the wood",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,22 +15,60 @@
       "versionStart": "2009-09-07",
       "versionEnd": "",
       "quote": "Na de eigenlijke verduurzaming van het hout moet altijd een navacuüm volgen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ee3b80a37c4f180be215d694",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze subafdeling zijn van toepassing op de houtdrenkingsinstallaties waarbij de behandeling gebeurt in druktoestellen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-1a672e2bbb41219d98cbca47",
+      "versionId": "",
+      "versionStart": "2009-09-07",
+      "versionEnd": "",
+      "quote": "ART. 5.19.2.3.5 (vanaf 2009-09-07)"
     }
   ],
   "actor": {
-    "text": "Operator performing wood preservation within article 5.19.2.3.5 scope",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a wood impregnation installation that treats the wood in pressure vessels (VLAREM II, subsection 5.19.2.3).",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Apply a post-vacuum after actual wood preservation.",
+    "text": "Always apply a post-vacuum after the actual preservation of the wood.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Only where the treatment takes place in pressure vessels (art. 5.19.2.3.1).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule."
+    "Reading of the archived Codex Vlaanderen text of VLAREM II. Installations that dip wood in liquids at atmospheric pressure fall under another subsection (5.19.2.2), which this record does not cover. Permit conditions were not checked. The article does not name the responsible person; the operator is inferred. Empty arrays are not findings of absence. No executable rule."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2009-09-07",
+      "evidenceIds": ["e3", "e1"],
+      "note": "Start of the version of art. 5.19.2.3.5 of VLAREM II printed in the Codex Vlaanderen text. The scope article 5.19.2.3.1 has no printed start date. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The copy of VLAREM II in the Codex Vlaanderen saved in December 2026 shows no end date for this article; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

@@ -23,6 +23,8 @@ describe('reading a supplier’s UBL file (BC38, ADR 0080)', () => {
       missing: [],
       totalsDiffer: false,
       payableCents: null,
+      iban: null,
+      paymentReference: '',
     });
   });
 

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001",
   "kind": "exception",
-  "title": "Directive 2006/42/EC does not apply to safety components replacing identical components and supplied by the manufacturer of the original machinery (Article 1(2)(a))",
+  "title": "Until 19 January 2027: Directive 2006/42/EC does not apply to safety components replacing identical components and supplied by the manufacturer of the original machinery (Article 1(2)(a))",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
   "evidence": [
@@ -75,6 +75,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Rectificatie, PB L 169, 4.7.2023, blz. 35 ((EU) 2023/1230)"
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-d0ec898dd83f2c6b195b09ca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is niet van toepassing op:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-d0ec898dd83f2c6b195b09ca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "veiligheidscomponenten die bestemd zijn om identieke componenten te vervangen en die geleverd zijn door de fabrikant van de oorspronkelijke machine, het oorspronkelijke verwante product of de oorspronkelijke niet voltooide machine;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij passen die bepalingen toe met ingang van 29 december 2009."
     }
   ],
   "actor": {
@@ -82,8 +122,8 @@
     "evidenceIds": ["e2", "e1"]
   },
   "action": {
-    "text": "The Directive does not apply to safety components intended to replace identical components and supplied by the manufacturer of the original machinery.",
-    "evidenceIds": ["e2", "e1"]
+    "text": "Until 19 January 2027, the Directive does not apply to safety components intended to replace identical components and supplied by the manufacturer of the original machinery.",
+    "evidenceIds": ["e2", "e1", "e5"]
   },
   "conditions": [
     {
@@ -98,8 +138,12 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
-      "evidenceIds": ["e5", "e7"]
+      "text": "Last day: 19 January 2027. Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (Article 51(2); date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35).",
+      "evidenceIds": ["e5", "e8"]
+    },
+    {
+      "text": "From 20 January 2027, the general application date of the Regulation (Article 54), the successor rule is Article 2(2)(a) of the Regulation: the same exclusion, extended to components supplied by the manufacturer of the original related product or partly completed machinery.",
+      "evidenceIds": ["e7", "e9", "e10"]
     },
     {
       "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
@@ -109,8 +153,7 @@
   "quantities": [],
   "limitations": [
     "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
-    "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
-    "LR5 improvement 2026-12-23: operative exclusion words quoted, supply by the original manufacturer moved to the conditions, link to the Article 1(1) scope record and the repeal date added. Review reset because the digest changed."
+    "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule."
   ],
   "review": null,
   "relationships": [
@@ -120,5 +163,26 @@
       "evidenceIds": ["e2", "e3", "e4", "e1"],
       "note": "Article 1(2)(a) removes these safety components from the scope that Article 1(1)(c) gives the Directive."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2009-12-29",
+      "evidenceIds": ["e11"],
+      "note": "Article 26(1) of the Directive: the Member States apply the national provisions that transpose it from 29 December 2009. The archived consolidation shows the quoted rule as original text (▼B), not as a later amendment. The Belgian transposition is not archived, so its own start date is unverified."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-20",
+      "evidenceIds": ["e5", "e8"],
+      "note": "Exclusive; the last day is 19 January 2027. Regulation (EU) 2023/1230, Article 51(2), repeals the Directive with effect from 20 January 2027, the date as corrected by corrigendum C1."
+    },
+    "transitional": [
+      {
+        "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+        "evidenceIds": ["e6"]
+      }
+    ],
+    "verifiedOn": "2026-12-25"
+  }
 }

@@ -31,7 +31,8 @@ A letter arrives with a plate, a day and an hour. Somebody must find out who had
 | Wallonia | received + 15 (decree of 4 April 2019, art. 38) |
 | Flemish low-emission zone | notified + 30 (decree of 27 November 2015, arts. 8/1 and 10) |
 | Brussels low-emission zone | object within 30 days from the seventh day after sending, that day counted; pay within two months from it, also while objecting (Code of 2 May 2013, arts. 3.2.21 and 3.2.23) |
-| Speeding fine from a Flemish municipality | notified + 30 (Road Traffic Act, art. 29quater) |
+| Speeding fine from a Flemish municipality, company or leased plate | sent + 15: the fine is for a natural person, so the company is asked who drove (Road Traffic Act, arts. 29quater, § 2, 4° and 67ter) |
+| Speeding fine from a Flemish municipality, a person's own plate | notified + 30 (Road Traffic Act, art. 29quater) |
 | Municipal fine for parking | notified + 30, read in a judgment and in one municipality's rules, not in the Act of 24 June 2013 |
 | Parking charge, other, and a federal or Walloon letter on a person's own plate | none, with the reason |
 
@@ -43,7 +44,7 @@ Whether managing the company's own disputes (Act of 30 July 2018, art. 10, § 1,
 
 ## Not in this slice
 
-Reminders by e-mail; the letter's file; sending the answer or using Justonweb; recovering a fine from a worker, which was not read. No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
+The letter's file; sending the answer or using Justonweb; recovering a fine from a worker, which was not read. The weekly office e-mail counts letters that wait since [ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections). No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 

@@ -1,6 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
+import { PHOTO_UPLOADER, PhotoQueue, type UploadResult } from '../offline/photo-queue';
+import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import { SiteWasteRemovals } from './site-waste-removals';
 import type { WasteInvoice, WasteRemoval } from './waste-rules';
@@ -38,10 +42,26 @@ const invoice: WasteInvoice = {
   issuedOn: '2026-12-05',
 };
 
+const uploads: string[] = [];
+let uploaded: UploadResult = { status: 201, body: null };
+
 async function render(answer: object, canManage = false) {
   TestBed.configureTestingModule({
-    providers: [provideHttpClient(), provideHttpClientTesting()],
+    providers: [
+      provideHttpClient(),
+      provideHttpClientTesting(),
+      { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
+      {
+        provide: PHOTO_UPLOADER,
+        useValue: (url: string) => {
+          uploads.push(url);
+          return Promise.resolve(uploaded);
+        },
+      },
+    ],
   });
+  uploads.length = 0;
+  TestBed.inject(Session).user.set({ id: 'sam', displayName: 'Sam', role: 'supervisor' });
   const http = TestBed.inject(HttpTestingController);
   const fixture = TestBed.createComponent(SiteWasteRemovals);
   const shown: boolean[] = [];
@@ -51,6 +71,7 @@ async function render(answer: object, canManage = false) {
   fixture.componentRef.setInput('region', 'flanders');
   fixture.componentRef.setInput('canManage', canManage);
   fixture.detectChanges();
+  await settle(fixture);
   http.expectOne(URL).flush(answer);
   await settle(fixture);
   const root = fixture.nativeElement as HTMLElement;
@@ -97,11 +118,12 @@ describe('SiteWasteRemovals', () => {
     type('kilograms', '800');
     type('collectorName', 'example containers');
     type('collectorName', 'example containers', 'change');
-    const send = () => {
+    const send = async () => {
       root.querySelector('form')?.dispatchEvent(new Event('submit'));
+      await settle(fixture);
       return http.expectOne({ method: 'POST', url: URL });
     };
-    const first = send();
+    const first = await send();
     expect(first.request.body).toMatchObject({
       kilograms: 800,
       collectorAddress: 'Example Street 1',
@@ -111,7 +133,7 @@ describe('SiteWasteRemovals', () => {
     first.flush({ reason: 'site-archived' }, { status: 409, statusText: 'x' });
     await settle(fixture);
     expect(root.textContent).toContain('This site is archived');
-    const second = send();
+    const second = await send();
     expect(second.request.body).toEqual(first.request.body);
     second.flush({});
     await settle(fixture);
@@ -143,5 +165,108 @@ describe('SiteWasteRemovals', () => {
       documentKind: 'receipt',
       stream: 'wood',
     });
+  });
+
+  it('keeps a line and its photo without a signal, and sends the photo after the line (ADR 0175)', async () => {
+    const { http, fixture, root, type } = await render({ enabled: true, removals: [line] });
+    const row = () => root.querySelector<HTMLElement>('[data-removal]');
+    const lost = (method: string) => {
+      http.expectOne({ method, url: URL }).error(new ProgressEvent('error'), { status: 0 });
+    };
+    type('stream', 'rubble', 'change');
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    lost('POST');
+    await settle(fixture);
+    lost('GET');
+    await settle(fixture);
+    expect(root.querySelector('[data-offline]')).not.toBeNull();
+    expect(row()?.textContent).toContain('waiting to be sent');
+    expect(row()?.querySelector('.row-actions')).toBeNull();
+    // The photo waits for its line.
+    const queue = TestBed.inject(PhotoQueue);
+    const id = row()?.querySelector('input')?.getAttribute('data-for') ?? '';
+    await queue.add(
+      '',
+      new Blob(['x']),
+      undefined,
+      undefined,
+      undefined,
+      `/waste-removals/${id}/photo`,
+    );
+    await settle(fixture);
+    expect(row()?.querySelector('[data-waiting-photo]')).not.toBeNull();
+    expect(uploads).toEqual([]);
+
+    window.dispatchEvent(new Event('online'));
+    await settle(fixture);
+    const sent = http.expectOne({ method: 'POST', url: URL });
+    expect(sent.request.body).toMatchObject({ id, stream: 'rubble' });
+    sent.flush({});
+    await settle(fixture);
+    const stored = { ...line, id, stream: 'rubble' };
+    http.expectOne(URL).flush({ enabled: true, removals: [stored, line] });
+    await settle(fixture);
+    expect(uploads).toEqual([`/api/v1/waste-removals/${id}/photo`]);
+    http.expectOne(URL).flush({ enabled: true, removals: [{ ...stored, hasPhoto: true }, line] });
+    await settle(fixture);
+    expect(root.querySelectorAll('[data-removal]')).toHaveLength(2);
+    expect(root.querySelector('[data-waiting-photo]')).toBeNull();
+    fixture.destroy();
+    http.verify();
+  });
+
+  it('shows a line that was refused later, and puts it back in the form', async () => {
+    const { http, fixture, root, type } = await render({ enabled: true, removals: [] });
+    type('kilograms', '700');
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    for (const method of ['POST', 'GET']) {
+      http.expectOne({ method, url: URL }).error(new ProgressEvent('error'), { status: 0 });
+      await settle(fixture);
+    }
+    window.dispatchEvent(new Event('online'));
+    await settle(fixture);
+    http
+      .expectOne({ method: 'POST', url: URL })
+      .flush({ reason: 'range', field: 'kilograms' }, { status: 422, statusText: 'x' });
+    await settle(fixture);
+    http.expectOne(URL).flush({ enabled: true, removals: [] });
+    await settle(fixture);
+    expect(root.querySelector('[data-refused]')?.textContent).toContain('whole kilograms');
+    [...root.querySelectorAll('button')]
+      .find((b) => b.textContent.trim() === 'Correct it')
+      ?.click();
+    await settle(fixture);
+    expect(root.querySelector<HTMLInputElement>('#waste-kilograms')?.value).toBe('700');
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    http.expectOne({ method: 'POST', url: URL }).flush({});
+    await settle(fixture);
+    http.expectOne(URL).flush({ enabled: true, removals: [line] });
+    await settle(fixture);
+    expect(root.querySelector('[data-refused]')).toBeNull();
+    fixture.destroy();
+  });
+
+  it('says why a photo was refused', async () => {
+    const { http, fixture, root } = await render({ enabled: true, removals: [line] });
+    uploaded = { status: 409, body: { reason: 'storage-budget' } };
+    await TestBed.inject(PhotoQueue).add(
+      '',
+      new Blob(['x']),
+      undefined,
+      undefined,
+      undefined,
+      '/waste-removals/r1/photo',
+    );
+    window.dispatchEvent(new Event('online'));
+    await settle(fixture);
+    http.expectOne(URL).flush({ enabled: true, removals: [line] });
+    await settle(fixture);
+    uploaded = { status: 201, body: null };
+    expect(uploads).toHaveLength(1);
+    expect(root.querySelector('[data-waiting-photo]')?.textContent).not.toContain('waiting');
+    fixture.destroy();
   });
 });

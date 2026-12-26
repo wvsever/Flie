@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ce6fdce419ced38a7acc91f0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T01:56:20Z",
+  "completedAt": "2026-12-25T01:56:20Z",
+  "assigned": ["lk-65e66af8-a945-4c58-936c-c090480c630d"],
+  "items": [
+    {
+      "propositionId": "lk-65e66af8-a945-4c58-936c-c090480c630d",
+      "inputSha256": "87104edf5b2847181cc492e3d97c23ba3b39f02c160c7b5c9300d2ea3d4f4880",
+      "outputSha256": "3353084efe6d509ff2f55f1a620ec5e294b0e99841da3b434dddc7b61e1c6504",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record said that the list is not the one for art. 30bis. Art. 30bis, § 3, seventh paragraph, has the King draw up the list, and the Report to the King and the original art. 26, § 1, name that paragraph.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action states that the list was made under art. 30bis and that the wider definition in the Act prevails.",
+          "resolutionEvidence": [
+            "p-2e81f493b150b2b7a3791242",
+            "p-8587f78c7a21df03d57c618d",
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b5514dc807f32bfd18592e47"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title repeated the wrong denial.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title names art. 30bis as the basis and the subsistence fund as the difference.",
+          "resolutionEvidence": [
+            "p-2e81f493b150b2b7a3791242",
+            "p-8587f78c7a21df03d57c618d",
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b5514dc807f32bfd18592e47"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The debts to a subsistence fund and the debtor test were not set out in relation to the list.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception states both and refers to lk-78ea0afe and lk-d2d29385.",
+          "resolutionEvidence": [
+            "p-2e81f493b150b2b7a3791242",
+            "p-8587f78c7a21df03d57c618d",
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b5514dc807f32bfd18592e47"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation told the reader not to use the list for withholding and joint liability.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "It now says that the list alone does not decide, and on which texts the link with art. 30bis rests.",
+          "resolutionEvidence": [
+            "p-2e81f493b150b2b7a3791242",
+            "p-8587f78c7a21df03d57c618d",
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b5514dc807f32bfd18592e47"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception referred to a record that has been split.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Reference replaced by the two successors.",
+          "resolutionEvidence": ["p-2e81f493b150b2b7a3791242"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "A second reader proposed a more cautious wording: § 3 may be the list.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Report to the King and the original § 1 settle the link, so it is stated; the limitation says that the current text no longer names it.",
+          "resolutionEvidence": ["p-8587f78c7a21df03d57c618d", "p-8ab81a58ecbbef32588927c8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5514dc807f32bfd18592e47",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-ee949808-44fe-4289-b45c-03fb72961629 and validate.history fr-1bd8c5d0-dae9-4647-af54-bc145de0bcea",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

@@ -24,7 +24,9 @@ Not checked by a specialist.
 | Text | Reading |
 | --- | --- |
 | Economic Law Code, art. XX.155, § 1 (`economic-law-code-2013`, `p-8d6d16c2f6aafe8bca728e37`) | The claim is entered at the latest on the day the judgment sets |
-| The same Code, art. XX.165, § 1 (`p-e9fdaff5af7dac862100f195`) | A late creditor shares only in what is not yet paid out, at its own cost; that right ends one year after the judgment. The page says "around" that day |
+| The same Code, art. XX.156 | The claim states the creditor's identity, company number and seat, the amount and its causes, and any priority or security; otherwise the trustee can reject it or treat it as ordinary. A personal guarantee by a consumer is named in the claim or within three months of the judgment |
+| The same Code, art. XX.165, second to fourth paragraphs (`p-e9fdaff5af7dac862100f195`) | A late creditor shares only in what is not yet paid out, at its own cost. That right ends when the creditors are called to the closing meeting (art. XX.170), and one year after the judgment at the latest, with exceptions for claims fixed in other proceedings. The page says "around" that day |
+| The same Code, art. XX.194 | Goods that are still the company's own are not got back by a claim but by a court action, started before the first report verifying the claims is filed (art. XX.161: the judgment sets that day). The page says so beside material on site |
 
 ## Not in this slice
 
@@ -34,3 +36,7 @@ Entering the claim in the court's register, looking up bankruptcies, the open re
 
 - **Working out the last day.** Rejected: only the judgment sets it.
 - **Marking the customer as bankrupt elsewhere in Flie.** Rejected: it would show the fact to people who do not need it.
+
+## Amendment: open complaints (24 December 2026)
+
+Open complaints of BC64 can be added for a subcontractor and are named for a customer ([ADR 0172](0172-links-between-papers.md)).

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e0d92153-7351-4c90-af85-44b80950ee16",
   "kind": "threshold",
-  "title": "Flemish low-emission zones, 2017 access criteria for categories M and N (government decree of 26 February 2016, art. 2 § 1, 2°, as replaced by the decree of 31 March 2017; historical wording): access to a LEZ was allowed for M and N motor vehicles meeting, from 1 March 2016 to 31 December 2019, diesel Euro 4/IV (or Euro 3/III with a certified particle filter capturing at least 30% of soot) or petrol or natural gas Euro 1/I; from 1 January 2020 to 31 December 2024 diesel Euro 5/V or petrol or natural gas Euro 2/II; from 1 January 2025 to 31 August 2027 diesel Euro 6 and from 1 September 2027 diesel Euro 6d; from 1 January 2025 to 31 December 2027 diesel Euro VI or petrol or natural gas Euro 3/III; and from 1 January 2028 diesel Euro VI or petrol or natural gas Euro 4/IV; the 2025, 2027 and 2028 stages are no longer in § 1 as replaced by the decree of 28 November 2025",
+  "title": "Flemish low-emission zones, access criteria for categories M and N, historical rule until 26 April 2024 (government decree of 26 February 2016, art. 2 § 1, 2°, as replaced by the decree of 31 March 2017): access to a LEZ was allowed for M and N motor vehicles meeting, until 31 December 2019, diesel Euro 4/IV (or Euro 3/III with a certified particle filter capturing at least 30% of soot) or petrol or natural gas Euro 1/I, and from 1 January 2020 diesel Euro 5/V or petrol or natural gas Euro 2/II; the stricter stages planned from 1 January 2025, 1 September 2027 and 1 January 2028 never applied. The current text still requires diesel Euro 5/V or petrol or natural gas Euro 2/II",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
   "evidence": [
@@ -265,6 +265,56 @@
       "versionStart": "2025-12-15",
       "versionEnd": "",
       "quote": "Dit besluit treedt in werking op 15 december 2025."
+    },
+    {
+      "id": "e27",
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1",
+      "passageId": "p-915fcad14faba1c5a7d6ad54",
+      "versionId": "1316257",
+      "versionStart": "2017-05-19",
+      "versionEnd": "",
+      "quote": "http://www.ejustice.just.fgov.be/mopdf/2017/05/09_1.pdf#page=166"
+    },
+    {
+      "id": "e28",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53",
+      "passageId": "p-fbb28ab925061677e8965d18",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "31 MAART 2017. — Besluit van de Vlaamse Regering houdende wijziging van artikel 2 van het besluit"
+    },
+    {
+      "id": "e29",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53",
+      "passageId": "p-fbb28ab925061677e8965d18",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "MONITEUR BELGE — 09.05.2017 — BELGISCH STAATSBLAD 55499"
+    },
+    {
+      "id": "e30",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53",
+      "passageId": "p-692af48874a96e5f1992cafd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4° in afwijking van punt 1°, 2° en 3° zijn alle voertuigen behorende tot de hiernavolgende opsomming steeds"
+    },
+    {
+      "id": "e31",
+      "sourceId": "flemish-lez-amendment-decree-2019-09-06",
+      "sourceSha256": "cf7cfd93a7e69c78492f13abd0902c4bbe463f9967caae0ea2fd33192f756314",
+      "passageId": "p-66cedbf30007429a51cd0639",
+      "versionId": "1387014",
+      "versionStart": "2020-01-01",
+      "versionEnd": "",
+      "quote": "\"Voor de toepassing van dit besluit worden voertuigen die werken op lpg of bio-ethanol, gelijkgesteld met een voertuig met een benzinemotor.\";"
     }
   ],
   "actor": {
@@ -272,7 +322,7 @@
     "evidenceIds": ["e2", "e3"]
   },
   "action": {
-    "text": "Under the 2017 wording, the vehicle was admitted only if it met the Euro standard set for its fuel and period.",
+    "text": "Until 26 April 2024 the vehicle was admitted only if it met the Euro standard set for its fuel and period, unless it was in the list of vehicles that are always admitted.",
     "evidenceIds": [
       "e1",
       "e2",
@@ -292,17 +342,26 @@
       "e17"
     ]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "From 1 January 2020 vehicles running on LPG or bio-ethanol counted as petrol vehicles.",
+      "evidenceIds": ["e31", "e20"]
+    }
+  ],
   "exceptions": [
     {
       "text": "From 1 March 2016 to 31 December 2019 a diesel of Euro III or 3 was admitted with a particle filter certified by the competent body capturing at least 30% of soot.",
       "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Vehicles in the list of point 4° were admitted by derogation, whatever their Euro standard; the list of that time is in lk-676dac31-6049-4efc-8015-6664d1c266d2.",
+      "evidenceIds": ["e30"]
     }
   ],
   "timing": [
     {
-      "text": "Stages: 1 March 2016 to 31 December 2019; 1 January 2020 to 31 December 2024; 1 January 2025 to 31 August 2027 and from 1 September 2027 (Euro 6 and 6d diesel); 1 January 2025 to 31 December 2027 and from 1 January 2028 (Euro VI diesel, Euro 3/III and 4/IV petrol or gas).",
-      "evidenceIds": ["e4", "e8", "e11", "e12", "e13", "e15", "e17"]
+      "text": "Stages that applied: 1 March 2016 to 31 December 2019, and from 1 January 2020. Stages in the 2017 text that never applied: diesel Euro 6 from 1 January 2025 to 31 August 2027 and Euro 6d from 1 September 2027; diesel Euro VI or petrol or natural gas Euro 3/III from 1 January 2025 to 31 December 2027; diesel Euro VI or petrol or natural gas Euro 4/IV from 1 January 2028.",
+      "evidenceIds": ["e4", "e8", "e11", "e12", "e13", "e15", "e17", "e14", "e16"]
     },
     {
       "text": "The French text letters the second and third stages 'a)' instead of 'b)' and 'c)'.",
@@ -324,13 +383,13 @@
     }
   ],
   "limitations": [
-    "Quoted from the Flemish government decree of 31 March 2017 replacing art. 2 of the government decree of 26 February 2016 on low-emission zones (LEZ), as published in the Belgian Official Gazette of 9 May 2017 (source flemish-lez-annex-gazette-2017-05-09, SHA-256 2788a896…). This is the 2017 wording, kept as history: it is not the text in force on 9 December 2026.",
-    "Successor: the wording in force from 15 December 2025 is covered by proposition lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a (art. 2 §§ 1-2). The amending decrees are recorded in lk-5d99b653-7e2e-4689-853a-4a6dd345296f (2019), lk-5f794f4e-13c4-4abd-ba45-8a930abeb0d3 (2023) and lk-3950e698-c1ff-4ffe-a7b8-105a0e7dbee4 (2024); the 2023 access stages, in force from 27 April 2024 to 14 December 2025, are in lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036. The decree of 31 March 2017 states no date of entry into force, so when this wording started to apply is not settled by the saved texts; the amending decrees settle when it ended. The French text in the same Gazette issue is printed under the heading 'TRADUCTION', as a translation of the Dutch decree.",
+    "Quoted from the Flemish government decree of 31 March 2017 replacing art. 2 of the government decree of 26 February 2016 on low-emission zones (LEZ), as published in the Belgian Official Gazette of 9 May 2017 (source flemish-lez-annex-gazette-2017-05-09, SHA-256 2788a896…). This is the 2017 wording, kept as history: it is not the current text.",
+    "Successor: the wording in force from 15 December 2025 is covered by proposition lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a (art. 2 §§ 1-2). The amending decrees are recorded in lk-5d99b653-7e2e-4689-853a-4a6dd345296f (2019), lk-5f794f4e-13c4-4abd-ba45-8a930abeb0d3 (2023) and lk-3950e698-c1ff-4ffe-a7b8-105a0e7dbee4 (2024); the 2023 access stages, in force from 27 April 2024 to 14 December 2025, are in lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036. The decree of 31 March 2017 states no date of entry into force; how the start of 19 May 2017 was found is explained in the period of this record. The amending decrees settle when the wording ended. The French text in the same Gazette issue is printed under the heading 'TRADUCTION', as a translation of the Dutch decree.",
     "The 2017 text does not say which stage applies to which vehicle type; arabic Euro norms (6, 6d) are defined for passenger cars and light trucks and roman norms (VI) for heavy transport in § 6 of the same article (see the definitions proposition of this batch). That reading is not stated in the quoted lines.",
     "Superseded: the decree of 28 November 2025 (source flemish-lez-government-decree-2025-11-28, passage p-b6f2c08f8db2b3ab8b7bdbf2, in force 15 December 2025) replaced § 1, keeping for M and N only the 2016-2019 stage and, from 1 January 2020, diesel Euro 5/V or petrol or natural gas Euro 2/II; the 2025, 2027 and 2028 stages quoted here are not in force; they had already been replaced on 27 April 2024 by the 2023 wording, whose own stages from 2026 were in turn removed on 15 December 2025. A pending annulment appeal before the Council of State is noted in docs/legal-sources.md and was not followed up.",
     "The annex with the emission limit values per standard (Gazette page 55502 onwards, PDF page 166) is printed in an embedded font that the extraction cannot read; it was not checked here. Municipal zone regulations may add conditions; none was read for this proposition.",
     "Flie ships no zone criteria (ADR 0035).",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -350,16 +409,33 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-111-115-followup.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-24",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md#run-opus-round5-20261224-c",
+      "propositionSha256": "5637e91095ae0d0c859e5e22cdef9f022ba20b01e15013ab21a429e095019dd1",
+      "digestVersion": "2",
+      "sessionId": "run-opus-round5-20261224-c",
+      "reviewedAt": "2026-12-24T19:15:52Z",
+      "result": "docs/legal-knowledge/review/results/lp-b8af15a77cfbd5498ab38308-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "5637e91095ae0d0c859e5e22cdef9f022ba20b01e15013ab21a429e095019dd1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 2 § 1, 2° of the 2017 wording and the decrees of 2019, 2023 and 2025; the stages are as stated, the 2019 decree left point 2° untouched and the 2023 decree replaced § 1 on 27 April 2024, so the 2017 stages from 2025 never started. Corrected at the second opinion: the Euro 5/V and Euro 2/II requirement continues since 15 December 2025 without an end date. It is history, kept beside the successor proposition named in the limitations; Flie ships no zone criteria."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2017-05-19",
+      "evidenceIds": ["e27", "e28", "e29"],
+      "note": "Start date of the Codex Vlaanderen version that holds the annex of the decree of 31 March 2017 (Gazette of 9 May 2017, PDF page 166); the same decree replaced art. 2, with this wording. The decree has no start clause. 19 May 2017 is also the tenth day after its publication, the usual start of a decree without a start clause; the text of that general rule is not archived."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2024-04-27",
+      "evidenceIds": ["e23", "e21", "e22"],
+      "note": "Exclusive. The decree of 22 September 2023 replaced § 1 as a whole from 27 April 2024. The requirement of diesel Euro 5/V or petrol or gas Euro 2/II stayed; see lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036 (until 14 December 2025) and lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a (current)."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

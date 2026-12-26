@@ -58,6 +58,7 @@ const receipt = (over: Partial<ExpenseReceipt>): ExpenseReceipt => ({
   decidedByName: null,
   decidedAt: null,
   repaidOn: null,
+  repaymentNotNeeded: false,
   version: 1,
   submittedAt: '2026-12-01T16:00:00.000Z',
   submitterName: 'Robin Worker (demo)',
@@ -127,6 +128,52 @@ describe('ExpenseReceipts', () => {
     expect(text()).toContain('Rejected');
     expect(text()).toContain('Reason: Private trip (demo)');
     expect(text()).not.toContain('Receipts of your sites');
+  });
+
+  it('withdraws a waiting receipt after a question, and only one nobody decided about', async () => {
+    const rejection = {
+      round: 1,
+      worksiteLabel: 'Harbour Lane 12 (demo)',
+      spentOn: '2026-12-01',
+      amountCents: 1250,
+      category: 'parking' as const,
+      reason: 'Private trip (demo)',
+      decidedByName: 'Sam Supervisor (demo)',
+      decidedAt: '2026-12-01T17:00:00.000Z',
+      resubmittedAt: '2026-12-01T18:00:00.000Z',
+    };
+    const all = [
+      receipt({}),
+      receipt({ id: 'r2', state: 'approved' }),
+      receipt({ id: 'r3', version: 3, rejections: [rejection] }),
+    ];
+    const { http, root, text, fixture } = await render('employee', all);
+    const buttons = () =>
+      [...root.querySelectorAll('button')].filter((one) => one.textContent.trim() === 'Withdraw');
+    expect(buttons()).toHaveLength(1);
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    buttons()[0]?.click();
+    expect(confirm.mock.calls[0]?.[0]).toContain('€12.50');
+    http.expectNone('/api/v1/expense-receipts/r1/withdrawal');
+
+    confirm.mockReturnValue(true);
+    buttons()[0]?.click();
+    const sent = http.expectOne('/api/v1/expense-receipts/r1/withdrawal');
+    expect(sent.request.body).toEqual({ version: 1 });
+    sent.flush({ reason: 'already-decided' }, { status: 409, statusText: 'Conflict' });
+    await settle(fixture);
+    http.expectOne('/api/v1/expense-receipts/mine').flush({ receipts: all });
+    await settle(fixture);
+    expect(text()).toContain('This receipt was not withdrawn.');
+
+    buttons()[0]?.click();
+    http.expectOne('/api/v1/expense-receipts/r1/withdrawal').flush({ withdrawn: true });
+    await settle(fixture);
+    http.expectOne('/api/v1/expense-receipts/mine').flush({ receipts: all.slice(1) });
+    await settle(fixture);
+    expect(text()).toContain('Receipt withdrawn.');
+    expect(buttons()).toHaveLength(0);
+    confirm.mockRestore();
   });
 
   it('with the receipts choice off, offers no new receipt but keeps a rejected one to correct', async () => {

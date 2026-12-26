@@ -1,5 +1,5 @@
-import { localDateIn, type LocalDate } from './dates';
-import type { Session } from './time';
+import { localDateIn, localInstant, type LocalDate } from './dates';
+import type { Session, WorkedSpan } from './time';
 
 export type TimesheetState = 'draft' | 'submitted' | 'approved';
 
@@ -57,6 +57,56 @@ export function summarizeWeek(
     openSessions,
     pendingSiteSessions,
   };
+}
+
+/**
+ * Worked milliseconds per day, Monday first, between 20:00 and 22:00 and between 22:00 and 06:00
+ * (BC5, ADR 0023). Two bands, because the Labour Act's night starts at 20:00 and that of the
+ * construction agreement at 22:00: the Act's night is both bands, the agreement's the later one.
+ */
+export interface NightWork {
+  readonly from20Ms: readonly number[];
+  readonly from22Ms: readonly number[];
+}
+
+/** The night work of a week. As with the daily totals, a session belongs to the day it started. */
+export function nightWork(
+  sessionsInWeek: readonly {
+    readonly session: Pick<Session, 'startedAt'>;
+    readonly spans: readonly WorkedSpan[];
+  }[],
+  monday: LocalDate,
+  timeZone: string,
+): NightWork {
+  const from20Ms = [0, 0, 0, 0, 0, 0, 0];
+  const from22Ms = [0, 0, 0, 0, 0, 0, 0];
+  const within = (span: WorkedSpan, date: LocalDate, start: string, end: string): number => {
+    const from = localInstant(date, start, timeZone);
+    const to = localInstant(date, end, timeZone);
+    // Only the hour that clocks skip in spring has no instant; no band starts or ends in it.
+    if (from === null || to === null) return 0;
+    return Math.max(0, Math.min(span.to, to) - Math.max(span.from, from));
+  };
+  for (const { session, spans } of sessionsInWeek) {
+    const day = localDateIn(new Date(session.startedAt), timeZone);
+    const index = Math.round((Date.parse(day) - Date.parse(monday)) / 86_400_000);
+    if (index < 0 || index > 6) continue;
+    for (const span of spans) {
+      const last = localDateIn(new Date(span.to), timeZone);
+      for (
+        let date = localDateIn(new Date(span.from), timeZone);
+        date <= last;
+        date = addDays(date, 1)
+      ) {
+        from20Ms[index] = (from20Ms[index] ?? 0) + within(span, date, '20:00', '22:00');
+        from22Ms[index] =
+          (from22Ms[index] ?? 0) +
+          within(span, date, '00:00', '06:00') +
+          within(span, date, '22:00', '24:00');
+      }
+    }
+  }
+  return { from20Ms, from22Ms };
 }
 
 /**

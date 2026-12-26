@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { yearsBefore } from '../../src/domain/retention';
 import { addDays } from '../../src/domain/timesheets';
+import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
+import { OFFICE_DUE } from '../../src/worker/adapters/d1-office-register-store';
 import worker from '../../src/worker/index';
 import {
   call,
@@ -162,6 +164,7 @@ describe('office registers', () => {
 
   it.each([
     '/company-papers',
+    '/company-paper-copies',
     '/office-tasks',
     '/office-ticks',
     '/tools',
@@ -200,7 +203,9 @@ describe('office registers', () => {
       'order',
     ],
     ['/company-papers', { ...PAPER, endsOn: '2027-02-30' }, 'endsOn', 'date'],
-    ['/company-papers', { ...PAPER, sentOn: addDays(today, 1) }, 'sentOn', 'not-after-today'],
+    ['/company-papers', { ...PAPER, closedOn: addDays(today, 1) }, 'closedOn', 'not-after-today'],
+    ['/company-paper-copies', { paperId: NOWHERE }, 'sentTo', 'required'],
+    ['/company-paper-copies', { paperId: NOWHERE, sentTo: 'A' }, 'reference', 'unknown'],
     ['/company-papers', { ...PAPER, replacesId: NOWHERE }, 'reference', 'unknown'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2 }, 'dueDay', 'required'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2, dueDay: 30 }, 'dueDay', 'date'],
@@ -259,6 +264,23 @@ describe('company papers and the office year', () => {
     expect((await due())['papers']).toBe(0);
   });
 
+  it('keeps every copy of a paper, which go with the paper', async () => {
+    const paper = await add('/company-papers', PAPER);
+    for (const sentTo of ['Architect (demo)', 'Client (demo)'])
+      await add('/company-paper-copies', { paperId: paper.id, sentTo, sentOn: today });
+    const copies = (await list('/company-paper-copies')).records;
+    expect(copies.map((copy) => copy['sentTo']).sort()).toEqual([
+      'Architect (demo)',
+      'Client (demo)',
+    ]);
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'company-paper-copy.added' LIMIT 1",
+    ).first<{ metadata: string }>();
+    expect(JSON.parse(audit?.metadata ?? '')).toEqual({ paperId: paper.id, sentOn: today });
+    expect((await api('DELETE', `/company-papers/${paper.id}`)).status).toBe(200);
+    expect(await count('company_paper_copies')).toBe(0);
+  });
+
   it('ticks a line once a year, and a task of the company stops asking once ticked', async () => {
     const task = await add('/office-tasks', {
       name: 'Annual accounts (demo)',
@@ -286,6 +308,29 @@ describe('company papers and the office year', () => {
     expect((await list('/office-ticks')).records).toHaveLength(2);
   });
 
+  it('asks for a line of early January before the new year', async () => {
+    const on = async (day: string): Promise<unknown> =>
+      (await env.DB.prepare(OFFICE_DUE).bind(day).first<{ tasks: number }>())?.tasks;
+    const january = { firstYear: 2025, dueMonth: 1, dueDay: 10 };
+    const task = await add('/office-tasks', { name: 'Union premium (demo)', ...january });
+    await add('/office-tasks', { name: 'Last year (demo)', ...january, lastYear: 2025 });
+    await add('/office-ticks', {
+      year: 2025,
+      outcome: 'done',
+      doneOn: '2025-01-09',
+      taskId: task.id,
+    });
+    expect(await on('2025-12-10')).toBe(1);
+    expect(await on('2025-12-11')).toBe(2);
+    await add('/office-ticks', {
+      year: 2026,
+      outcome: 'done',
+      doneOn: '2025-12-20',
+      taskId: task.id,
+    });
+    expect(await on('2025-12-20')).toBe(1);
+  });
+
   it('e-mails counts once a week, only while the choice is on', async () => {
     const mail: EnvOverrides = {
       MAIL_PROVIDER: 'mock',
@@ -306,6 +351,157 @@ describe('company papers and the office year', () => {
       { week_start: expect.any(String) as string, state: 'sent', attempts: 1, provider: 'mock' },
     ]);
     expect(new Date(rows.results[0]?.week_start ?? '').getUTCDay()).toBe(1);
+  });
+
+  it('also counts dossier documents, equipment inspections and recognitions, by the days the pages use', async () => {
+    const counts = async () => (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts;
+    const before = await counts();
+    const document = (kind: string, until: string, from = '2020-01-01', withdrawn = false) =>
+      env.DB.prepare(
+        `INSERT INTO dossier_documents (id, worker_id, kind, valid_from, valid_until, withdrawn_on, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')`,
+      ).bind(crypto.randomUUID(), workerId, kind, from, until, withdrawn ? today : null);
+    const inspection = (identifier: string, on: string, next: string | null) =>
+      env.DB.prepare(
+        `INSERT INTO equipment_inspections (id, kind, equipment, identifier, inspected_on, inspected_by, result, next_on, created_at)
+         VALUES (?, 'lifting', 'Hoist', ?, ?, 'Service', 'clear', ?, '2026-01-01T00:00:00Z')`,
+      ).bind(crypto.randomUUID(), identifier, on, next);
+    const recognition = (category: string, provisional: number, until: string | null) =>
+      env.DB.prepare(
+        `INSERT INTO company_recognitions (id, category, class, provisional, valid_until, created_at)
+         VALUES (?, ?, 1, ?, ?, '2026-01-01T00:00:00Z')`,
+      ).bind(crypto.randomUUID(), category, provisional, until);
+    await env.DB.batch([
+      // Counted: ended, the thirtieth day, and a work permit's hundred and twentieth.
+      document('a1', addDays(today, -1)),
+      document('a1', addDays(today, 30)),
+      document('work-permit', addDays(today, 120)),
+      // Not counted: a day later, not started yet, and withdrawn.
+      document('a1', addDays(today, 31)),
+      document('work-permit', addDays(today, 121)),
+      document('a1', addDays(today, 5), addDays(today, 1)),
+      document('a1', addDays(today, -1), '2020-01-01', true),
+      // The first hoist was inspected again, under another spelling, with a far next day.
+      inspection('h1', '2020-01-01', '2020-04-01'),
+      inspection('H1', '2020-04-01', addDays(today, 31)),
+      inspection('H2', '2020-01-01', addDays(today, 30)),
+      inspection('H3', '2020-01-01', null),
+      recognition('D', 0, addDays(today, -1)),
+      recognition('E', 0, addDays(today, 10)),
+      recognition('F', 1, addDays(today, 100)),
+      recognition('G', 1, addDays(today, 150)),
+      recognition('B', 0, null),
+    ]);
+    const after = await counts();
+    expect(after.dossier - before.dossier).toBe(3);
+    // The register of equipment is a company choice; while it is off its days are left out.
+    expect(after.inspections).toBe(0);
+    await choose({ equipmentRegister: true });
+    expect((await counts()).inspections).toBe(1);
+    // The tools list holds the same day for it, so it is counted there and not twice.
+    await add('/tools', {
+      ...DRILL,
+      name: 'hoist',
+      identifier: 'h2',
+      nextInspectionOn: addDays(today, 30),
+    });
+    const { inspections, tools } = await counts();
+    expect([inspections, tools - after.tools]).toEqual([0, 1]);
+    expect(after.recognitions - before.recognitions).toBe(2);
+  });
+
+  it('counts letters still to send on public works, near their last day or a month past it', async () => {
+    const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+    const count = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicLetters;
+    const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        version: 0,
+        authority: 'Town (synthetic)',
+        guaranteeBasisPoints: 500,
+        warrantyMonths: 12,
+        processingDays: 30,
+      },
+    });
+    expect(contract.status).toBe(200);
+    const event = (
+      kind: string,
+      occurredOn: string,
+      over: { answerBy?: string; sentOn?: string } = {},
+    ) =>
+      env.DB.prepare(
+        `INSERT INTO public_events (id, project_id, kind, occurred_on, description, answer_by, sent_on, updated_at)
+         VALUES (?, ?, ?, ?, 'Synthetic', ?, ?, '2026-01-01T00:00:00Z')`,
+      ).bind(
+        crypto.randomUUID(),
+        PROJECT,
+        kind,
+        occurredOn,
+        over.answerBy ?? null,
+        over.sentOn ?? null,
+      );
+    await env.DB.batch([
+      // Counted: an order of today, a week before the last day, a shorter day, and 30 days past.
+      event('oral-order', today),
+      event('circumstance', addDays(today, -23)),
+      event('failure-record', today, { answerBy: addDays(today, 3) }),
+      event('diary-entry', addDays(today, -45)),
+      // Not counted: still eight days, answered, and longer ago.
+      event('authority', addDays(today, -22)),
+      event('oral-order', addDays(today, -1), { sentOn: today }),
+      event('diary-entry', addDays(today, -46)),
+    ]);
+    expect(await count()).toBe(4);
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ publicLetters: 4 });
+    await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
+    expect(await count()).toBe(0);
+  });
+
+  it('counts an advance asked for 30 days ago that did not come', async () => {
+    const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+    const count = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicAdvances;
+    const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        version: 0,
+        authority: 'Town (synthetic)',
+        guaranteeBasisPoints: 500,
+        warrantyMonths: 12,
+        processingDays: 30,
+      },
+    });
+    expect(contract.status).toBe(200);
+    await env.DB.prepare(
+      `INSERT INTO public_advances (project_id, excluded_kind, vat, own_set_off, updated_at)
+       VALUES (?, 0, '21', 0, '2026-01-01T00:00:00Z')`,
+    )
+      .bind(PROJECT)
+      .run();
+    const set = (askedOn: string, receivedOn: string | null) =>
+      env.DB.prepare(
+        `UPDATE public_advances SET asked_on = ?1, received_on = ?2,
+           received_cents = CASE WHEN ?2 IS NULL THEN NULL ELSE 100000 END`,
+      )
+        .bind(askedOn, receivedOn)
+        .run();
+    // Not asked for yet: nothing to wait for.
+    expect(await count()).toBe(0);
+    await set(addDays(today, -29), null);
+    expect(await count()).toBe(0);
+    await set(addDays(today, -30), null);
+    expect(await count()).toBe(1);
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ publicAdvances: 1 });
+    await set(addDays(today, -30), today);
+    expect(await count()).toBe(0);
+    await set(addDays(today, -30), null);
+    await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
+    expect(await count()).toBe(0);
   });
 
   it('e-mails nothing while nothing is due', async () => {
@@ -333,6 +529,87 @@ describe('tools and things handed to workers', () => {
     expect((await due())['tools']).toBe(0);
   });
 
+  it('keeps where a tool was, and never who moved it', async () => {
+    const digger = await add('/tools', { ...HIRED, worksiteId: HARBOUR, placedOn: null });
+    const path = `/tools/${digger.id}`;
+    const places = async (): Promise<unknown[]> =>
+      (await json<{ places: Record<string, unknown>[] }>(await api('GET', `${path}/places`)))
+        .places;
+    const known = {
+      worksiteId: HARBOUR,
+      vehicleId: null,
+      recordedAt: expect.any(String) as string,
+    };
+    expect(await places()).toEqual([{ ...known, placedOn: null }]);
+    // A corrected day, another name and a refused change add no place.
+    const day = addDays(today, -4);
+    const dated = { ...digger, placedOn: day };
+    expect((await api('PUT', path, dated)).status).toBe(200);
+    expect((await api('PUT', path, { ...dated, version: 2, name: 'Big digger' })).status).toBe(200);
+    const vehicleId = await van();
+    const moved = { ...dated, worksiteId: null, vehicleId, placedOn: today };
+    expect((await api('PUT', path, { ...moved, version: 1 })).status).toBe(409);
+    expect(await places()).toEqual([{ ...known, placedOn: day }]);
+    expect((await api('PUT', path, { ...moved, version: 3 })).status).toBe(200);
+    expect(await places()).toEqual([
+      { worksiteId: null, vehicleId, placedOn: today, recordedAt: expect.any(String) as string },
+      { ...known, placedOn: day },
+    ]);
+    for (const [cookie, status] of [
+      [supervisor, 403],
+      ['', 401],
+    ] as const)
+      expect((await api('GET', `${path}/places`, undefined, cookie)).status).toBe(status);
+    expect((await api('DELETE', path)).status).toBe(200);
+    expect((await api('GET', `${path}/places`)).status).toBe(404);
+    expect(await count('tool_places')).toBe(0);
+  });
+
+  it('shows a site its tools, without the hire company, cost or papers', async () => {
+    await add('/tools', {
+      ...HIRED,
+      worksiteId: HARBOUR,
+      dayCostCents: 14_500,
+      hireEndsOn: addDays(today, 3),
+    });
+    await add('/tools', DRILL);
+    await add('/tools', { ...DRILL, worksiteId: HARBOUR, goneOn: today });
+    const path = `/worksites/${HARBOUR}/tools`;
+    const seen = await api('GET', path, undefined, supervisor);
+    expect(seen.status).toBe(200);
+    const { tools } = await json<{ tools: Fields[] }>(seen);
+    expect(tools).toHaveLength(1);
+    expect(Object.keys(tools[0] ?? {}).sort()).toEqual([
+      'hireEndsOn',
+      'id',
+      'identifier',
+      'kind',
+      'name',
+      'nextInspectionOn',
+      'placedOn',
+    ]);
+    expect((await api('GET', path)).status).toBe(200);
+    expect((await api('GET', path, undefined, employee)).status).toBe(403);
+    // A site this supervisor does not lead, and one that does not exist, look the same.
+    await env.DB.prepare('DELETE FROM assignments WHERE worksite_id = ?').bind(HARBOUR).run();
+    for (const site of [HARBOUR, NOWHERE])
+      expect((await api('GET', `/worksites/${site}/tools`, undefined, supervisor)).status).toBe(
+        404,
+      );
+  });
+
+  it('keeps the last fifty places of a tool', async () => {
+    const drill = await add('/tools', DRILL);
+    const sites = [HARBOUR, null];
+    for (let version = 1; version <= 52; version += 1)
+      await api('PUT', `/tools/${drill.id}`, {
+        ...DRILL,
+        worksiteId: sites[(version + 1) % 2],
+        version,
+      });
+    expect(await count('tool_places')).toBe(50);
+  });
+
   it('is off until the company chooses it, and hides but keeps what is there', async () => {
     const path = '/worker-items';
     expect(await list(path)).toEqual({ enabled: false, records: [] });
@@ -355,6 +632,41 @@ describe('tools and things handed to workers', () => {
     expect((await back(today)).status).toBe(200);
     await choose({ workerItems: false });
     expect((await api('DELETE', `${path}/${harness.id}`)).status).toBe(200);
+  });
+
+  it('shows a worker their own things that are not back, only while the company chose both', async () => {
+    const path = '/me/worker-items';
+    const mine = async (cookie = employee) =>
+      json<{ enabled: boolean; items: Fields[] }>(await api('GET', path, undefined, cookie));
+    const hidden = { enabled: false, items: [] };
+    await choose({ workerItems: true });
+    const { id: own } = await row<{ id: string }>(
+      `SELECT id FROM workers WHERE user_id = '${DEMO.employee}'`,
+    );
+    const { id: other } = await row<{ id: string }>(
+      `SELECT id FROM workers WHERE id <> '${own}' LIMIT 1`,
+    );
+    const harness = await add('/worker-items', { ...item(), workerId: own });
+    await add('/worker-items', { ...item(), workerId: other, name: 'Of a colleague' });
+    await add('/worker-items', { ...item(), workerId: own, name: 'Back', returnedOn: today });
+    expect(await mine()).toEqual(hidden);
+    await choose({ workerOwnItems: true });
+    const { enabled, items } = await mine();
+    expect(enabled).toBe(true);
+    expect(items.map(({ id }) => id)).toEqual([harness.id]);
+    expect(Object.keys(items[0] ?? {}).sort()).toEqual([
+      'givenOn',
+      'id',
+      'identifier',
+      'kind',
+      'name',
+      'quantity',
+    ]);
+    // Somebody without a worker record, and nobody signed in.
+    expect((await mine(admin)).items).toEqual([]);
+    expect((await api('GET', path, undefined, '')).status).toBe(401);
+    await choose({ workerItems: false });
+    expect(await mine()).toEqual(hidden);
   });
 });
 

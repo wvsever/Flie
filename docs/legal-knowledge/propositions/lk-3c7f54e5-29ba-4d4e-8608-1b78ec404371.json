@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3c7f54e5-29ba-4d4e-8608-1b78ec404371",
   "kind": "obligation",
   "title": "High-risk AI provider documented quality management system",
@@ -25,6 +25,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "procedures voor het inspecteren, testen en valideren die vóór, tijdens en na de ontwikkeling van het AI-systeem met een hoog risico moeten worden uitgevoerd en de regelmaat waarmee zij moeten worden uitgevoerd;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hoofdstuk III, de afdelingen 1, 2 en 3, met uitzondering van artikel 6, lid 5, van toepassing met ingang van:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III als AI-systemen met een hoog risico zijn aangemerkt, en"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I als AI-systemen met een hoog risico zijn aangemerkt"
     }
   ],
   "actor": {
@@ -48,14 +78,18 @@
     "Archived consolidated text; verify articles 2, 6, 113, relevant annexes, authentic amendments and role-specific applicability. No classification of Flie as high-risk is inferred.",
     "Research proposition reviewed by Fable against the saved texts, not validated; no executable rule. Empty arrays do not establish absence of other conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "0250a57fd2f40fe7196df4db7717d6e9e36607737f34b5bf91e6e4227107a4ca",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Art. 17(1) of the AI Act was read through point (f) and the duty and point (d) are stated correctly. It binds providers of high-risk systems and matters only if a Flie function were ever classed high-risk."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2028-08-02",
+      "evidenceIds": ["e3", "e4", "e5"],
+      "note": "Future rule. Article 17 of Regulation (EU) 2024/1689 (AI Act) is in Chapter III, Sections 1 to 3. Under Article 113, as changed by Regulation (EU) 2026/1744, those sections apply from 2 December 2027 to Annex III high-risk systems and from 2 August 2028 to high-risk systems under Article 6(1) and Annex I. The record covers both groups, so the later date is given: for Annex III systems, which include AI for recruitment and staff management, the rule already applies from 2 December 2027."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidated text of 27 July 2026; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

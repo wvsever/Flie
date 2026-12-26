@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3c08b2c6-2c36-4db8-a0e4-a0b4798018c8",
   "kind": "amendment",
-  "title": "Rubric XXXI proof of the 6% conditions: until 31 December 2021 the contractor's invoice stated the justifying elements on the basis of a clear and precise attestation by the customer, which relieved the contractor of rate liability; from 1 January 2022 (Act of 27 December 2021) the invoice carries a fixed 'Btw-tarief' statement that the customer is deemed to accept without written contest within one month, and attestations could still be used instead until 30 June 2022; one line of FisconetPlus's history list says 1 January 2020 for this change, against 1 January 2022 in the version heading, the transitional note and FisconetPlus's coordination of royal decree no. 20",
+  "title": "Historical, until 31 December 2021 (optional until 30 June 2022): under rubric XXXI (6% VAT on work on private dwellings) the contractor's invoice stated the elements justifying the rate on the basis of a clear and precise attestation by the customer, which relieved the contractor of liability for the rate; since 1 January 2022 a fixed statement on the invoice replaces it",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -145,6 +145,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Tabel A, Rubriek XXXI, met ingang van 01.01.2022 [§ 1, 3° en 5°, werden vervangen en de paragraaf werd aangevuld met een lid"
+    },
+    {
+      "id": "e15",
+      "sourceId": "vat-rates-table-a-xxxi",
+      "sourceSha256": "b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0",
+      "passageId": "p-03ad52474f1282ba2b56aaf9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is van toepassing met ingang van 01.01.1993 (Art. 2, A t/m O, KB 29.12.1992)"
+    },
+    {
+      "id": "e16",
+      "sourceId": "vat-rates-table-a-xxxi",
+      "sourceSha256": "b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0",
+      "passageId": "p-cdfb5e0ea71e38329ccca51f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "op basis van een duidelijk en nauwkeurig attest van de afnemer, melding maken van het voorhanden zijn van de elementen die de toepassing van het verlaagd tarief rechtvaardigen; behalve in geval van samenspanning tussen de partijen of klaarblijkelijk niet naleven van onderhavige bepaling, ontlast het attest van de afnemer de dienstverrichter van de aansprakelijkheid betreffende de vaststelling van het tarief."
     }
   ],
   "actor": {
@@ -152,8 +172,8 @@
     "evidenceIds": ["e1", "e6"]
   },
   "action": {
-    "text": "Until 2021: invoice mentions based on the customer's clear and precise attestation, which relieved the contractor except collusion or manifest non-compliance. From 1 January 2022: the invoice and copy carry the prescribed 'Btw-tarief' statement; if the customer does not contest it in writing within one month, the contractor is relieved except collusion, and the customer is liable for VAT, interest and fines if a condition is not met.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e10"]
+    "text": "Contractors had to state on the invoice and its copy, on the basis of a clear and precise attestation by the customer, that the elements justifying the reduced rate were present. The attestation relieved the contractor of liability for the rate, except in case of collusion or manifest non-compliance.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e16"]
   },
   "conditions": [
     {
@@ -166,6 +186,10 @@
     {
       "text": "Transitional: until 30 June 2022 taxable persons could use the pre-2022 attestations (rubrics XXXI, XXXII, XXXIII and XXXVIII) instead of the invoice statement.",
       "evidenceIds": ["e8"]
+    },
+    {
+      "text": "From 1 January 2022 the invoice and its copy carry a fixed \"Btw-tarief\" statement instead. If the customer does not contest it in writing within one month, the contractor is relieved of liability, except in case of collusion. The current rule is in lk-26061dab-8bbc-4ed1-8d97-dd95b68f7997.",
+      "evidenceIds": ["e6", "e7", "e10", "e8"]
     }
   ],
   "quantities": [],
@@ -174,7 +198,7 @@
     "Source: royal decree no. 20 on VAT rates, annex table A, rubric XXXI, as published on FisconetPlus (vat-rates-table-a-xxxi): the current text 'met ingang van 29.07.2025', a history list and earlier versions back to 1 January 1993. It is an administrative consolidation, not the Official Gazette text; the passages have no version ID, the start date of each version is FisconetPlus's, and force on 8 December 2026 was not verified.",
     "The 1 January 2020 date appears once, in the history list. The Act of 27 December 2021 (Official Gazette of 31 December 2021, errata 10 February 2022) is not archived, so the 1 January 2022 date rests on FisconetPlus's version heading, its transitional note and its coordination of royal decree no. 20 (vat-rates-royal-decree-20-coordinated, an unofficial coordination and a secondary source), not on the Gazette text. The current statement is covered by lk-26061dab-8bbc-4ed1-8d97-dd95b68f7997.",
     "For Flie: Flie does not decide the VAT rate. A quote or invoice can carry the rate and the statement the office chooses, and a work order can hold the dwelling's first-occupation year as office-entered data; historical conditions matter only for corrections of old invoices.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -190,14 +214,26 @@
       "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "4d032822f4a308048d1212887a2520bded7f5ba98491b7eb11f69e68e80a92da",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read § 1, 5°, of every archived version of rubric XXXI, the version headings and the coordinated royal decree no. 20, which date the change to 1 January 2022; the stray 2020 date in one history line is now recorded as such. It applies to contractors invoicing renovation of private dwellings at 6%."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "1993-01-01",
+      "evidenceIds": ["e15", "e16"],
+      "note": "Start of the oldest version of rubric XXXI on FisconetPlus; its wording on the attestation is the same as in the later versions up to 2021. An earlier version may have applied before."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2022-01-01",
+      "evidenceIds": ["e8", "e14"],
+      "note": "Exclusive. The attestation was replaced from 1 January 2022 (FisconetPlus: Act of 27 December 2021, art. 27, first paragraph; that Act is not archived)."
+    },
+    "transitional": [
+      {
+        "text": "Until 30 June 2022 taxable persons could still use the former attestations instead of the invoice statement.",
+        "evidenceIds": ["e8"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
   }
 }

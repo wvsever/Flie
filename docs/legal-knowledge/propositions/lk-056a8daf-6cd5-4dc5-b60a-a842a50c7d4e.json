@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e",
   "kind": "exception",
   "title": "Ghent NINF regulation, art. 5 (blocking period, sperperiode): after category 1 works nobody may carry out new works for 2 years where the surface was only restored to its original state, or 5 years after a (re)design of the public domain or after an upgraded surface above a (synergy) utility work, the latter provided the synergy request was launched again (art. 13.3); exceptions to the ban are urgent works, customer connections for individual homes (later only unforeseeable ones), unforeseeable customer connections for others and extension or reinforcement works following unforeseeable specific customer requests, each to be notified or requested to the City; the City judges specific works and category 1 or 2 borings case by case, and the college may very exceptionally allow a further derogation for sufficiently reasoned public interest; the City may not refuse a work solely because of the blocking period where, for a (re)design of domain to be added to the public domain, its permit did not require the utilities of all utility companies to be laid and the client shows that the work is therefore needed (art. 5.3, point 3)",
@@ -265,11 +265,21 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de vraag* voor het werk geen negatief antwoord*** geven louter omwille van de sperperiode."
+    },
+    {
+      "id": "e27",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-b4b24f13cfd99b433ab47082",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een klantaansluiting of specifieke (klant)aanvraag is onvoorzienbaar als er geen akkoord is tussen de"
     }
   ],
   "actor": {
-    "text": "Clients of works in a Ghent street under a blocking period; the City and its college deciding derogations.",
-    "evidenceIds": ["e13", "e16"]
+    "text": "Anyone carrying out works in a Ghent street under a blocking period (the text says nobody, 'niemand', may carry out new works), including clients and their contractors; a client relying on an exception notifies or requests the work to the City; the City and its college decide on derogations.",
+    "evidenceIds": ["e1", "e2", "e13", "e14", "e16"]
   },
   "action": {
     "text": "Do not carry out new works during the blocking period unless an exception applies and the work is notified or requested to the City.",
@@ -296,7 +306,7 @@
     },
     {
       "text": "Unforeseeable customer connections other than for individual homes, and extension or reinforcement works following unforeseeable specific customer requests.",
-      "evidenceIds": ["e11", "e12"]
+      "evidenceIds": ["e11", "e12", "e27"]
     },
     {
       "text": "Specific works and category 1 or 2 borings are assessed by the City case by case.",
@@ -334,6 +344,8 @@
     "For Flie: a planner could see an office-entered note that a Ghent street is under a blocking period until a date; Flie does not import GIPOD blocking periods.",
     "Not stated in the claims: works in the blocking period without a positive answer to the request or without notification, or wrongly carried out in the blocking period despite notification, are enforced under art. 20 (art. 5.4, p-65b3ff26a99451306139a728); art. 20 was not analysed here.",
     "LR5 improvement 2026-12-24: after two blind Opus initial reviews (claude-w25-rev-a and -b), condition 2 and the title now state that the 5-year period after an upgraded surface applies only if the synergy request was launched again (art. 13.3), art. 5.3, point 3 (no refusal solely because of the blocking period) is an exception, and the limitation saying art. 5.2 was not read is corrected. Quotations re-checked against the archived text.",
+    "The categories of works, urgent works (art. 50.5) and specific works (art. 50.6) are defined in art. 50 (lk-8b58749c-7629-4e66-9b84-b9833325cadf). Art. 53 (p-b4b24f13cfd99b433ab47082, e27) defines when a customer connection or specific customer request is unforeseeable: in essence, where there is no agreement between the customer and the utility company at the time of the synergy request (for works that open only part of the surface and restore it to its original state) or at the last consultation meeting before the works (for a (re)design or a work with an upgraded surface); no separate record states art. 53.",
+    "LR5 improvement 2026-12-24: after two Opus final reviews, the actor now names everyone carrying out works, since art. 5 says nobody may carry out new works in the blocking period (claude-w25-rev-a f1), and a DEPENDS_ON link to the art. 50 definitions and a pointer to the art. 53 definition are added (claude-w25-rev-b f1). Quotations re-read against the archived text.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -344,5 +356,26 @@
       "report": "docs/legal-knowledge/research-results/p1-122-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-8b58749c-7629-4e66-9b84-b9833325cadf",
+      "evidenceIds": ["e1", "e9", "e15"],
+      "note": "The blocking period follows 'werken van categorie 1', and the exceptions refer to urgent works (art. 50.5) and specific works (art. 50.6); these are defined in art. 50, recorded in the target."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2021-04-01",
+      "evidenceIds": ["e18"],
+      "note": "Art. 69 of the Ghent infrastructure works regulation: in force from 1 April 2021, except chapter III (annual authorisation), on which this record does not rely. The narrower exception for customer connections follows only once the utilities and GIPOD support it (art. 5.3), a moment the archive does not date. Permits given before that date stay valid under its transitional rule. The regulation is read as approved on 25 January 2021; later amendments were not checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

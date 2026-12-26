@@ -47,6 +47,9 @@ test('an administrator follows a public tender on its quotation', async ({ page 
 
   await card.getByLabel(/^Amount awarded/).fill('220000');
   await card.getByRole('button', { name: 'Save tender' }).click();
+  await expect(dates).toContainText('say whether this is a tender in the special sectors');
+  await card.getByLabel(/^Special sectors/).selectOption('no');
+  await card.getByRole('button', { name: 'Save tender' }).click();
   await expect(dates).toContainText('the authority sends its reasons itself');
 
   await card.getByRole('button', { name: 'Request for the reasons' }).click();

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f93435eb-4fe7-45d8-9eec-5caf701ffdfa",
+  "kind": "reference",
+  "title": "Ghent NINF regulation, art. 66, § 2, fourth paragraph (chapter III): the competent service (IPR) may always refuse the use of the annual authorisation at a given place and/or date because of a conflict with other occupations or other hindrance risks, and ask the holder to remove signalling already placed immediately",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-a40fdfe94250776da4819ed5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bevoegde dienst (IPR) kan het gebruik van de jaartoelating op een bepaalde plaats en/of datum\nsteeds weigeren wegens conflict met andere innames of andere hinderrisico’s, en de houder van de\njaartoelating verzoeken om reeds geplaatste signalisatie onmiddellijk te verwijderen."
+    }
+  ],
+  "actor": {
+    "text": "The competent service (IPR) of the City of Ghent; the request to remove signalling is addressed to the holder of the annual authorisation.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May refuse the use of the annual authorisation at a given place and/or date, and may ask the holder to remove signalling already placed immediately.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The refusal is based on a conflict with other occupations or other hindrance risks, at a given place and/or date.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The IPR may refuse at any time (steeds); removal of signalling already placed is requested immediately (onmiddellijk).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1…21d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+    "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+    "Kind reference: the record states a power of the authority; the text says the IPR may request removal and states no separate sanction in this paragraph.",
+    "The no-priority effect of the authorisation (third paragraph) is recorded in lk-8ba3bdbf-580d-43dd-a9cb-db9dd6061643.",
+    "LR5 improvement 2026-12-24: split from lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5, which an Opus final review (claude-w25-rev-a, package lp-fe76d1d47e62209137695a57) found joined two separately amendable rules of art. 66, § 2, third and fourth paragraphs (the no-priority effect of the authorisation and the IPR power to refuse a use and request removal of signalling) with different actors; the other final review (claude-w25-rev-b) passed it but found the conflict check misfiled as a condition of the refusal power. This record states one of the two rules. The original keeps its text and history."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound record, from the same archived text."
+    }
+  ]
+}

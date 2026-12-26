@@ -460,6 +460,7 @@ describe('ProjectChain', () => {
     await settle(fixture);
     expect(root.querySelector('.chain-request')?.getAttribute('lang')).toBe('nl');
     expect(letter()).toContain('Wij verklaren dat wij geen illegaal verblijvende');
+    expect(letter()).toContain('geen zelfstandige beroepsactiviteit uitoefenen');
     expect(letter()).not.toContain('Limosa');
   });
 });

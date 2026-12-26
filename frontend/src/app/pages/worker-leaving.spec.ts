@@ -89,6 +89,16 @@ const answers = (request: TestRequest): void => {
     });
   else if (url.startsWith('/api/v1/timesheets')) request.flush({ timesheets: [] });
   else if (url.startsWith('/api/v1/calendar')) request.flush({ entries: [] });
+  else if (url === '/api/v1/payroll/given?worker=w1&from=2020-03-02&to=2027-01-25')
+    request.flush({
+      since: '2027-01-11',
+      weeks: [
+        { workerId: 'w1', weekStart: '2027-01-04', approvedAt: 'x', givenAt: null },
+        { workerId: 'w1', weekStart: '2027-01-11', approvedAt: 'x', givenAt: 'y' },
+        { workerId: 'w1', weekStart: '2027-01-18', approvedAt: 'x', givenAt: null },
+        { workerId: 'w1', weekStart: '2027-01-25', approvedAt: null, givenAt: null },
+      ],
+    });
   else if (url === '/api/v1/vehicles')
     request.flush({
       vehicles: [
@@ -128,6 +138,7 @@ describe('WorkerLeaving', () => {
     expect(text()).toContain('Shifts planned after the last day: 2 Feb 2027.');
     expect(text()).toContain('Absences planned after the last day: 8 Feb 2027.');
     expect(text()).toContain('starting on: 25 Jan 2027.');
+    expect(text()).toContain('not marked as given to payroll, starting on: 18 Jan 2027.');
     expect(text()).toContain('Vehicle still assigned: Van 3.');
     expect(text()).not.toContain('Van 4');
     expect(text()).toContain('sign-in is still active');

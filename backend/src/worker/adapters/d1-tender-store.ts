@@ -1,11 +1,12 @@
 import type { ListedTender, TenderStore } from '../../application/tenders';
 import type { Tender, TenderAnswer, TenderProcedure } from '../../domain/tenders';
 
-interface Row {
+export interface TenderRow {
   quotation_id: string;
   authority: string;
   reference: string | null;
   procedure: TenderProcedure;
+  special_sectors: TenderAnswer;
   closes_on: string | null;
   estimate_cents: number | null;
   binding_days: number;
@@ -20,11 +21,12 @@ interface Row {
   version: number;
 }
 
-const toTender = (r: Row): Tender => ({
+export const toTender = (r: TenderRow): Tender => ({
   quotationId: r.quotation_id,
   authority: r.authority,
   reference: r.reference,
   procedure: r.procedure,
+  specialSectors: r.special_sectors,
   closesOn: r.closes_on,
   estimateCents: r.estimate_cents,
   bindingDays: r.binding_days,
@@ -40,11 +42,12 @@ const toTender = (r: Row): Tender => ({
 });
 
 const COLUMNS: Readonly<
-  Record<Exclude<keyof Row, 'quotation_id'>, (tender: Tender) => string | number | null>
+  Record<Exclude<keyof TenderRow, 'quotation_id'>, (tender: Tender) => string | number | null>
 > = {
   authority: (t) => t.authority,
   reference: (t) => t.reference,
   procedure: (t) => t.procedure,
+  special_sectors: (t) => t.specialSectors,
   closes_on: (t) => t.closesOn,
   estimate_cents: (t) => t.estimateCents,
   binding_days: (t) => t.bindingDays,
@@ -76,7 +79,7 @@ export class D1TenderStore implements TenderStore {
         `SELECT t.*, q.project_id FROM quotation_tenders t JOIN quotations q ON q.id = t.quotation_id
          ORDER BY t.closes_on DESC, t.quotation_id LIMIT 500`,
       )
-      .all<Row & { project_id: string }>();
+      .all<TenderRow & { project_id: string }>();
     return rows.results.map((row) => ({ ...toTender(row), projectId: row.project_id }));
   }
 
@@ -84,7 +87,7 @@ export class D1TenderStore implements TenderStore {
     const row = await this.db
       .prepare('SELECT * FROM quotation_tenders WHERE quotation_id = ?')
       .bind(quotationId)
-      .first<Row>();
+      .first<TenderRow>();
     return row === null ? null : toTender(row);
   }
 

@@ -16,7 +16,8 @@ import { afterPaint } from '../shared/focus';
 import { localToday, shiftDays } from '../shared/today';
 import { lacksText } from './safety-text';
 import { permitName } from './site-permits';
-import { loadReadyCheck } from './ready-check-load';
+import { mentorFor, type Apprentice } from './apprentice-rules';
+import { loadReadyCheck, type LoadedReadyCheck } from './ready-check-load';
 import {
   A1_POSTING_MONTHS,
   isNewcomer,
@@ -28,6 +29,7 @@ import {
   type ReadyWelcome,
 } from './ready-check-rules';
 import { ReadyWelcomeEntry } from './ready-welcome';
+import { FlexiDay } from './flexi-day';
 import { StartNotices } from './start-notices';
 import type { ComingStart } from './start-notices-rules';
 
@@ -56,7 +58,7 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
  */
 @Component({
   selector: 'flie-ready-check',
-  imports: [RouterLink, ReadyWelcomeEntry, StartNotices],
+  imports: [FlexiDay, RouterLink, ReadyWelcomeEntry, StartNotices],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     summary h2 {
@@ -147,7 +149,8 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
                 (item.label ?? '') +
                 (item.site ?? '') +
                 (item.permitKind ?? '') +
-                (item.country ?? '')
+                (item.country ?? '') +
+                (item.quotationId ?? '')
             ) {
               <li class="small">
                 <span
@@ -163,6 +166,18 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
               </li>
             }
           </ul>
+          @if (apprenticeNotes().length > 0) {
+            <h3>{{ i18n.t('apprentices.title') }}</h3>
+            <ul class="small notes" data-apprentice-notes>
+              @for (note of apprenticeNotes(); track note.key) {
+                <li [attr.data-note]="note.kind">{{ note.text }}</li>
+              }
+            </ul>
+            <p class="small muted">{{ i18n.t('apprentices.siteNote') }}</p>
+          }
+          @if (flexiJobs()) {
+            <flie-flexi-day [date]="check.date" />
+          }
           <flie-start-notices [starts]="starts()" (changed)="load()" />
           @if (newcomers().length > 0) {
             <section class="welcome" aria-labelledby="welcome-heading">
@@ -173,6 +188,7 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
                   [entry]="entry"
                   [name]="nameOf(entry.workerId)"
                   [planned]="planned()"
+                  [mentor]="mentorOf(entry.workerId)"
                   (changed)="load()"
                 />
               }
@@ -192,6 +208,10 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
             <p class="small">
               {{ i18n.t('ready.abroad', { names: (check.abroadSites ?? []).join(', ') }) }}
             </p>
+            <ul class="small notes">
+              <li>{{ i18n.t('ready.abroad.host') }}</li>
+              <li>{{ i18n.t('ready.abroad.document') }}</li>
+            </ul>
           }
           @if (check.abroadMonths?.length) {
             <p class="small">
@@ -255,6 +275,8 @@ export class ReadyCheckSection {
   protected readonly starts = signal<readonly ComingStart[]>([]);
   /** A supervisor's check reads the published plan; workers' gaps are then the office's to fill. */
   protected readonly published = signal(false);
+  /** Whether the company keeps flexi-jobs, for an administrator (BC89, ADR 0154). */
+  protected readonly flexiJobs = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly gaps = computed(() => {
     const check = this.check();
@@ -289,6 +311,18 @@ export class ReadyCheckSection {
   protected readonly newcomers = computed(() => {
     const check = this.check();
     return check === null ? [] : this.welcome().filter((entry) => isNewcomer(entry, check.date));
+  });
+  /** The office's list of apprentices, for the mentor (BC75, ADR 0180); never read by others. */
+  private readonly apprentices = signal<readonly Apprentice[]>([]);
+  private readonly notes = signal<LoadedReadyCheck['apprenticeNotes']>([]);
+  /** A supervisor's, in words; the office reads its own beside the plan. */
+  protected readonly apprenticeNotes = computed(() => {
+    const dates = this.i18n.formatLocalDate(this.check()?.date ?? '');
+    return this.notes().map(({ workerId, kind }) => ({
+      key: `${workerId} ${kind}`,
+      kind,
+      text: this.i18n.t(`apprentices.note.${kind}`, { name: this.nameOf(workerId), dates }),
+    }));
   });
   private open = false;
   /** Counts the reads, so an answer that arrives after a later one's request is dropped. */
@@ -325,13 +359,30 @@ export class ReadyCheckSection {
       this.planned.set(loaded.planned);
       this.unpublished.set(loaded.unpublished);
       this.starts.set(loaded.starts);
+      this.flexiJobs.set(loaded.flexiJobs);
+      this.notes.set(loaded.apprenticeNotes);
       this.published.set(loaded.plan === 'published');
       this.error.set(null);
+      if (loaded.apprentices && this.newcomers().some((entry) => entry.record === null))
+        void this.readApprentices();
     } catch (error: unknown) {
       if (read !== this.reads) return;
       this.check.set(null);
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     }
+  }
+
+  protected mentorOf(workerId: string): string | null {
+    return mentorFor(this.apprentices(), workerId, this.check()?.date ?? '');
+  }
+
+  private async readApprentices(): Promise<void> {
+    await this.api
+      .get<{ records: Apprentice[] }>('/apprentices')
+      .then(({ records }) => {
+        this.apprentices.set(records);
+      })
+      .catch(() => undefined);
   }
 
   protected text(item: ReadyItem): string {
@@ -357,6 +408,11 @@ export class ReadyCheckSection {
       case 'ground-region-unknown':
       case 'asbestos-open':
       case 'asbestos-doubt':
+      case 'asbestos-notice':
+      case 'asbestos-notice-short':
+      case 'asbestos-notice-moved':
+      case 'asbestos-training':
+      case 'asbestos-refresher':
         return this.i18n.t(`ready.code.${item.code}`, { site: item.site ?? '' });
       // BC27, ADR 0090: what has no day recorded, and the last day to phone where that is open.
       case 'pipeline-steps': {
@@ -392,6 +448,18 @@ export class ReadyCheckSection {
             (item.parts ?? []).map((part) => this.i18n.t(`ready.chain.${part}`)),
           ),
         });
+      // BC56, ADR 0122: advice with its source, until the day it was told is recorded.
+      case 'operator-before-placing':
+      case 'operator-before-service':
+      case 'operator-region-unknown':
+        return this.i18n.t(`ready.code.${item.code}`, {
+          site: item.site ?? '',
+          devices: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+            (item.devices ?? []).map((device) => this.i18n.t(`installed.device.${device}`)),
+          ),
+        });
+      case 'first-aid-open':
+        return this.i18n.t('ready.code.first-aid-open', { site: item.name });
       case 'diisocyanate-training':
       case 'diisocyanates-unknown':
         return this.i18n.t(`ready.code.${item.code}`, {
@@ -418,6 +486,12 @@ export class ReadyCheckSection {
             label: item.label === '' ? null : (item.label ?? null),
           }),
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
+        });
+      case 'early-start':
+      case 'early-start-uninformed':
+      case 'early-start-never-informed':
+        return this.i18n.t(`ready.code.${item.code}`, {
+          until: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
       case 'coordinator-missing':
         return `${this.i18n.t('ready.code.coordinator-missing')} ${this.i18n.t(
@@ -482,22 +556,25 @@ export class ReadyCheckSection {
   }
 
   protected link(item: ReadyItem): string {
-    if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
+    if (item.subject === 'order' && item.code.startsWith('asbestos-'))
       return `/work-orders/${item.id}/asbestos`;
     if (item.code.startsWith('fire-')) return `/work-orders/${item.id}/fire-permission`;
+    if (item.code.startsWith('operator-')) return `/work-orders/${item.id}/installed-devices`;
     if (item.subject === 'order') return `/work-orders/${item.id}/ground-works`;
     // The chain of companies is on the Sites page, under its project.
     if (item.code === 'chain-check') return '/sites';
+    if (item.quotationId !== undefined) return `/quotations/${item.quotationId}`;
     if (item.subject === 'site') return `/sites/${item.id}`;
     return item.code === 'no-engagement' ? '/workers' : '/dossier';
   }
 
   protected linkKey(item: ReadyItem): MessageKey {
-    if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
-      return 'ready.openAsbestos';
+    if (item.subject === 'order' && item.code.startsWith('asbestos-')) return 'ready.openAsbestos';
     if (item.code.startsWith('fire-')) return 'ready.openFire';
+    if (item.code.startsWith('operator-')) return 'ready.openDevices';
     if (item.subject === 'order') return 'ready.openGroundWorks';
     if (item.code === 'chain-check') return 'ready.openChain';
+    if (item.quotationId !== undefined) return 'early.open';
     if (item.subject === 'site') return 'ready.openSite';
     return item.code === 'no-engagement' ? 'ready.openWorkers' : 'ready.openDossier';
   }

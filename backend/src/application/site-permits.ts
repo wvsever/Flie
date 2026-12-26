@@ -2,13 +2,14 @@
  * Municipal and road-authority permits per site (BC16, ADR 0036). Administrators record, extend
  * and remove them; a supervisor reads the permits of the sites they supervise; the crew of a site
  * reads a narrower view of its permits on Today, for the sites they are assigned to that day.
- * Recorded by hand: no copies of documents, nothing requested from an authority, and no rule
+ * Recorded by hand, with the permit itself as a sealed PDF (ADR 0167); nothing requested from an authority, and no rule
  * reads them. The reminder and the plan's gaps are worked out in the browser. Every change is
  * audited without the reference, the authority or the conditions.
  */
 import {
   DEFAULT_REMINDER_DAYS,
   PERMITS_PER_SITE,
+  PERMIT_FILE_MAX_BYTES,
   changeAction,
   crewPermits,
   readReminderDays,
@@ -19,11 +20,17 @@ import {
 } from '../domain/site-permits';
 import type { LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
+import { isPdf } from '../domain/hazardous-products';
+import { DEFAULT_PHOTO_POLICY, exceedsBudget } from '../domain/photos';
 import type { SiteRegion } from '../domain/sites';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { MailFailure } from './mail-ports';
 import type { Actor } from './identity-ports';
+import { newObjectKey } from './object-keys';
+import type { PhotoDeps } from './photos';
 import { fail, ok, type Result } from './result';
-import { getWorksite, listWorksites, myDay, type SiteDeps } from './sites';
+import { NO_RECORD_KEY, UnreadableRecord, type FileSealer } from './sealed-records';
+import { getWorksite, listWorksites, myDay } from './sites';
 
 export interface SitePermitSettings {
   readonly reminderDays: number;
@@ -58,6 +65,14 @@ export interface PermitReminderRecord {
   readonly updatedAt: string;
 }
 
+/** Where a permit's PDF is kept. */
+export interface PermitFile {
+  readonly objectKey: string;
+  readonly sizeBytes: number;
+  /** False while the file itself never finished storing. */
+  readonly stored: boolean;
+}
+
 export interface SitePermitStore {
   /** Permits of these sites, or of every active site; by site, then last day. */
   list(worksiteIds: readonly string[] | 'active'): Promise<SitePermit[]>;
@@ -80,6 +95,17 @@ export interface SitePermitStore {
     expectedVersion: number,
     now: string,
   ): Promise<boolean>;
+  file(id: string): Promise<PermitFile | null>;
+  /** Names the file's key and size before it is written, not readable yet. */
+  reserveFile(id: string, objectKey: string, sizeBytes: number): Promise<boolean>;
+  /** False when the permit went meanwhile. */
+  markFileStored(
+    actorId: string,
+    permit: SitePermit,
+    objectKey: string,
+    now: string,
+  ): Promise<boolean>;
+  forgetFile(actorId: string, permit: SitePermit, objectKey: string, now: string): Promise<void>;
   settings(): Promise<SitePermitSettings | null>;
   /** False when the stored version no longer matches. */
   saveSettings(
@@ -108,8 +134,9 @@ export interface SitePermitStore {
   ): Promise<void>;
 }
 
-export interface SitePermitDeps extends SiteDeps {
+export interface SitePermitDeps extends PhotoDeps {
   readonly permits: SitePermitStore;
+  readonly choices: Pick<CompanyChoicesStore, 'get'>;
 }
 
 /**
@@ -154,7 +181,14 @@ export async function listSitePermits(
   deps: SitePermitDeps,
   actor: Actor | null,
   worksiteId: string | null,
-): Promise<Result<{ readonly permits: SitePermit[]; readonly reminderDays: number }>> {
+): Promise<
+  Result<{
+    readonly permits: SitePermit[];
+    readonly reminderDays: number;
+    /** For one site: whether the company uses the signal person's checklist (ADR 0167). */
+    readonly signalChecklist?: boolean;
+  }>
+> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   let scope: readonly string[] | 'active';
   if (worksiteId !== null) {
@@ -170,11 +204,16 @@ export async function listSitePermits(
     if (!visible.ok) return visible;
     scope = visible.value.filter((site) => site.state === 'active').map((site) => site.id);
   }
-  const [permits, settings] = await Promise.all([
+  const [permits, settings, choices] = await Promise.all([
     Array.isArray(scope) && scope.length === 0 ? [] : deps.permits.list(scope),
     settingsOrDefault(deps),
+    worksiteId === null ? null : currentChoices(deps.choices),
   ]);
-  return ok({ permits, reminderDays: settings.reminderDays });
+  return ok({
+    permits,
+    reminderDays: settings.reminderDays,
+    ...(choices === null ? {} : { signalChecklist: choices.signalChecklist }),
+  });
 }
 
 /** With the site's recorded region, from which the phone picks the line on signs (ADR 0036). */
@@ -191,7 +230,13 @@ export async function listMySitePermits(
   deps: SitePermitDeps,
   actor: Actor | null,
   worksiteId: string | null,
-): Promise<Result<{ readonly date: string; readonly permits: CrewPermitView[] }>> {
+): Promise<
+  Result<{
+    readonly date: string;
+    readonly permits: CrewPermitView[];
+    readonly signalChecklist: boolean;
+  }>
+> {
   if (worksiteId !== null && !UUID.test(worksiteId))
     return fail({ kind: 'invalid', field: 'worksiteId', reason: 'uuid' });
   const day = await myDay(deps, actor);
@@ -199,10 +244,11 @@ export async function listMySitePermits(
   const sites = [...new Set(day.value.assignments.map((assignment) => assignment.worksite.id))];
   if (worksiteId !== null && !sites.includes(worksiteId)) return fail({ kind: 'not-found' });
   const scope = worksiteId === null ? sites : [worksiteId];
-  if (scope.length === 0) return ok({ date: day.value.date, permits: [] });
-  const [permits, worksites] = await Promise.all([
+  if (scope.length === 0) return ok({ date: day.value.date, permits: [], signalChecklist: false });
+  const [permits, worksites, choices] = await Promise.all([
     deps.permits.list(scope),
     deps.store.listWorksites(scope),
+    currentChoices(deps.choices),
   ]);
   const regions = new Map(worksites.map((site) => [site.id, site.region ?? null]));
   return ok({
@@ -211,6 +257,7 @@ export async function listMySitePermits(
       ...permit,
       region: regions.get(permit.worksiteId) ?? null,
     })),
+    signalChecklist: choices.signalChecklist,
   });
 }
 
@@ -245,7 +292,7 @@ export async function addSitePermit(
   if ((await deps.permits.countForSite(worksiteId)) >= PERMITS_PER_SITE)
     return fail({ kind: 'conflict', reason: 'too-many-permits' });
 
-  const permit: SitePermit = { id, worksiteId, ...read.fields, version: 1 };
+  const permit: SitePermit = { id, worksiteId, ...read.fields, hasFile: false, version: 1 };
   if ((await deps.permits.create(allowed.value.userId, permit, deps.clock.now())) === 'duplicate')
     return fail({ kind: 'conflict', reason: 'mutation-reused' });
   return ok({ permit, replayed: false });
@@ -292,9 +339,102 @@ export async function removeSitePermit(
   if (current === null) return fail({ kind: 'not-found' });
   const version = versionOf(asBody(raw));
   if (version === null) return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  if (version !== current.version) return fail({ kind: 'conflict', reason: 'stale-version' });
+  // The file goes first, so a failure leaves the row that names it.
+  const file = await deps.permits.file(id);
+  if (file !== null) await deps.objects.delete(file.objectKey);
   if (!(await deps.permits.remove(allowed.value.userId, current, version, deps.clock.now())))
     return fail({ kind: 'conflict', reason: 'stale-version' });
   return ok({ removed: true });
+}
+
+/** What a permit's file is bound to, beside the permit's id. */
+const FILE_SCOPE = 'site_permits.file';
+
+/** A PDF of a permit may name the applicant and officials, so it is only ever stored sealed. */
+export interface PermitFileDeps extends SitePermitDeps {
+  /** Null without the installation's key: then no file is stored or read (ADR 0153). */
+  readonly sealer: FileSealer | null;
+}
+
+/** Stores the permit itself as a PDF, or replaces the one there (administrators). */
+export async function storePermitFile(
+  deps: PermitFileDeps,
+  actor: Actor | null,
+  id: string,
+  bytes: Uint8Array,
+): Promise<Result<SitePermit>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const permit = UUID.test(id) ? await deps.permits.get(id) : null;
+  if (permit === null) return fail({ kind: 'not-found' });
+  if (deps.sealer === null) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
+  if (bytes.byteLength === 0 || bytes.byteLength > PERMIT_FILE_MAX_BYTES)
+    return fail({ kind: 'invalid', field: 'file', reason: 'size' });
+  if (!isPdf(bytes)) return fail({ kind: 'invalid', field: 'file', reason: 'type' });
+  const [usage, policy, previous] = await Promise.all([
+    deps.photos.usage(),
+    deps.photos.getPolicy(),
+    deps.permits.file(id),
+  ]);
+  const added = bytes.byteLength - (previous?.sizeBytes ?? 0);
+  if (exceedsBudget(usage.bytes, added, policy ?? DEFAULT_PHOTO_POLICY))
+    return fail({ kind: 'conflict', reason: 'storage-budget' });
+  // One file per permit, always under the same key: a replacement leaves nothing behind.
+  const objectKey = previous?.objectKey ?? newObjectKey('permit-files', () => deps.random.uuid());
+  if (!(await deps.permits.reserveFile(id, objectKey, bytes.byteLength)))
+    return fail({ kind: 'conflict', reason: 'stale-version' });
+  await deps.objects.put(objectKey, await deps.sealer.sealFile(FILE_SCOPE, id, bytes), {
+    contentType: 'application/octet-stream',
+  });
+  if (
+    !(await deps.permits.markFileStored(allowed.value.userId, permit, objectKey, deps.clock.now()))
+  ) {
+    // The permit or its file was removed meanwhile, so nothing names this object any more.
+    await deps.objects.delete(objectKey);
+    return fail({ kind: 'not-found' });
+  }
+  return ok({ ...permit, hasFile: true });
+}
+
+/**
+ * The permit itself, for administrators and the supervisor of its site today; anyone else, the
+ * crew included, gets the answer the site gives them.
+ */
+export async function readPermitFile(
+  deps: PermitFileDeps,
+  actor: Actor | null,
+  id: string,
+): Promise<Result<Uint8Array>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const permit = UUID.test(id) ? await deps.permits.get(id) : null;
+  if (permit === null) return fail({ kind: 'not-found' });
+  const site = await getWorksite(deps, actor, permit.worksiteId);
+  if (!site.ok) return site;
+  const file = await deps.permits.file(id);
+  const object = file?.stored === true ? await deps.objects.get(file.objectKey) : null;
+  if (object === null) return fail({ kind: 'not-found' });
+  if (deps.sealer === null) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
+  const sealed = new Uint8Array(await new Response(object.body).arrayBuffer());
+  const bytes = await deps.sealer.openFile(FILE_SCOPE, id, sealed);
+  if (bytes === undefined) throw new UnreadableRecord();
+  return ok(bytes);
+}
+
+/** Removes the file and keeps the permit; needs no key, so it always works. */
+export async function removePermitFile(
+  deps: SitePermitDeps,
+  actor: Actor | null,
+  id: string,
+): Promise<Result<SitePermit>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const permit = UUID.test(id) ? await deps.permits.get(id) : null;
+  const file = permit === null ? null : await deps.permits.file(id);
+  if (permit === null || file === null) return fail({ kind: 'not-found' });
+  await deps.objects.delete(file.objectKey);
+  await deps.permits.forgetFile(allowed.value.userId, permit, file.objectKey, deps.clock.now());
+  return ok({ ...permit, hasFile: false });
 }
 
 /** The reminder settings, for administrators, with whether e-mail can leave at all. */

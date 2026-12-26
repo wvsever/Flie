@@ -2,7 +2,7 @@ import { isActiveOn, overlaps, startOfLocalDay, type LocalDate } from '../domain
 import { hasPermission } from '../domain/roles';
 import {
   effectiveEvents,
-  sessions as toSessions,
+  sessionsWithSpans,
   type Adjustment,
   type TimeEvent,
 } from '../domain/time';
@@ -11,9 +11,11 @@ import {
   checkApproval,
   csvLine,
   isWeekStart,
+  nightWork,
   revisionOf,
   summarizeWeek,
   weekStart,
+  type NightWork,
   type TimesheetState,
   type WeekSummary,
 } from '../domain/timesheets';
@@ -68,6 +70,8 @@ interface WorkerWeek {
   readonly summary: WeekSummary;
   readonly revision: string;
   readonly complete: boolean;
+  /** The week's night work, worked out only when a week is approved. */
+  readonly night: () => NightWork;
 }
 
 interface WeekWindow {
@@ -105,12 +109,13 @@ function weekOf(
 ): WorkerWeek {
   const events = effectiveEvents(recorded, adjustments);
   const linkFor = new Map(links.map((link) => [link.eventId, link.worksiteId]));
-  const all = toSessions(events, deps.clock.now())
-    .filter((session) => session.startedAt >= window.from && session.startedAt < window.to)
-    .map((session) => ({
-      ...session,
-      worksiteId: session.worksiteId ?? linkFor.get(session.startEventId) ?? null,
-    }));
+  const inWeek = sessionsWithSpans(events, deps.clock.now()).filter(
+    ({ session }) => session.startedAt >= window.from && session.startedAt < window.to,
+  );
+  const all = inWeek.map(({ session }) => ({
+    ...session,
+    worksiteId: session.worksiteId ?? linkFor.get(session.startEventId) ?? null,
+  }));
   const visible = scope.all
     ? all
     : all.filter((session) => session.worksiteId !== null && scope.siteIds.has(session.worksiteId));
@@ -119,6 +124,7 @@ function weekOf(
     summary: summarizeWeek(visible, window.monday, window.timeZone),
     revision: revisionOf(lastSequence, links.length, adjustments.length),
     complete: visible.length === all.length,
+    night: () => nightWork(inWeek, window.monday, window.timeZone),
   };
 }
 
@@ -140,6 +146,30 @@ async function workerWeek(
   ]);
   const links = await deps.time.siteLinksFor(startIds(recorded, adjustments));
   return weekOf(deps, recorded, adjustments, links, window, scope);
+}
+
+/** One worker's daily totals of `count` weeks from `first`, read in one go. */
+export async function weeklyTotals(
+  deps: TimesheetDeps,
+  workerId: string,
+  first: LocalDate,
+  count: number,
+): Promise<{ readonly monday: LocalDate; readonly dailyMs: readonly number[] }[]> {
+  const windows = await Promise.all(
+    Array.from({ length: count }, (_, week) => weekWindow(deps, addDays(first, 7 * week))),
+  );
+  const from = windows[0]?.readFrom;
+  const to = windows.at(-1)?.readTo;
+  if (from === undefined || to === undefined) return [];
+  const [recorded, adjustments] = await Promise.all([
+    deps.time.eventsBetween(workerId, from, to),
+    deps.time.adjustmentsBetween(workerId, from, to),
+  ]);
+  return windows.map((window) => ({
+    monday: window.monday,
+    // Where the time was worked does not matter here, so the site links are not read.
+    dailyMs: weekOf(deps, recorded, adjustments, [], window, { all: true }).summary.dailyMs,
+  }));
 }
 
 /** Every listed worker's week from three D1 calls, however large the crew. */
@@ -297,6 +327,7 @@ export async function approveTimesheet(
     snapshot: JSON.stringify({
       dailyMs: current.summary.dailyMs,
       totalMs: current.summary.totalMs,
+      night: current.night(),
       workerName: worker.displayName,
     }),
     version: (existing?.version ?? 0) + 1,

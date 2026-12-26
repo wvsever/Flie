@@ -1,0 +1,842 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c13cbf320d3188094ddd860b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+  "startedAt": "2026-12-25T02:40:16Z",
+  "completedAt": "2026-12-25T02:45:11Z",
+  "assigned": [
+    "lk-2675fa18-245b-4520-90b1-38834b50905e",
+    "lk-57124d01-35b5-4919-ace4-8ce71e59cd3c",
+    "lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63",
+    "lk-8e51606a-7bf3-44d1-8367-6ea503857a44",
+    "lk-90b6afd6-7cca-4f8a-8ef5-684683615706",
+    "lk-960572a7-e0b1-42a0-b4cc-1c0d4729818f",
+    "lk-9d658653-7714-4404-a82f-a51e5bae20ba",
+    "lk-abe5b7b1-b80e-47dd-9d58-b845310124d1",
+    "lk-aef1fabd-f284-4735-81d5-68bd971e105f",
+    "lk-fd0632b1-1b3b-4308-99ec-7aa4649a1b00"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2675fa18-245b-4520-90b1-38834b50905e",
+      "inputSha256": "7e382f6913a8ff1870a39d15ff925abe63cfa1e4a98f5e02978ea70f433ae917",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 7 (from 1 January 2027 art. 1.8) holds two separate duties with different triggers and timing: paragraph 1, on site within two hours of the user's call after an unplanned interruption and diligent repair until gas flows again; paragraph 2, a permanent 24-hour emergency service and attendance 'le plus rapidement possible' when warned of a risk situation, gas smell or detected leak, in cooperation with the other emergency services. One record joins both (actor, action and timing each carry both).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "proposedCorrection": "Split into (a) the two-hour on-site and diligent-repair duty after an unplanned interruption (art. 7 al. 1 / art. 1.8 al. 1) and (b) the 24-hour emergency service and as-quickly-as-possible attendance for risk situations, gas smells and leaks (art. 7 al. 2 / art. 1.8 al. 2), each with the 2019 start, the 1 January 2027 renumbering and the existing limitations.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The regulation names 'le gestionnaire du réseau de distribution'; Sibelga's designation rests on the gas ordinance, which is not among the cited evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say 'the distribution system operator (in Brussels, Sibelga)' and note that the designation is not quoted."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9978989c2abee6854408fbf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea937608c5fa1a21b777eaef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dfdfb3bd42abdff58d33953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97f3aa7b32e0fe71dd0b880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df4be33d619f87cc615dda6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8157a5834602165b84d1a086",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels gas ordinance of 1 April 2004 (legal basis of the regulation; not read)",
+        "Approved regulation text annexed to Brugel decision 260 of 21 February 2024 (archived Gazette copy has no usable text layer; the decision itself, art. 2 in force 1 April 2024, was read) and any official coordinated version after 2018"
+      ],
+      "attestation": {
+        "propositionSha256": "7e382f6913a8ff1870a39d15ff925abe63cfa1e4a98f5e02978ea70f433ae917",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors who cause or meet a gas outage, smell or leak in Brussels rely on the DSO emergency response; the duty itself is the DSO's.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 7 of annex B to decision 80 (PDF text read around arts. 6-8) and art. 1.8 of the regulation approved by decision 414 (identical apart from 'du réseau'). Decisions 136 (2020) and 260 (2024, art. 2: in force 1 April 2024) were read; neither concerns art. 7. No other active record states this rule."
+    },
+    {
+      "propositionId": "lk-57124d01-35b5-4919-ace4-8ce71e59cd3c",
+      "inputSha256": "a733a895c6e97dae633fe80d3d7150bd2f1d0f6e562f9645c332763238ff4912",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two rules: the continuing substantive duty that every connection and user installation complies with legal provisions (RGPT, Codex) and NBN standards (art. 65 and art. 66 § 1; from 2027 arts. 3.19 and 3.20 § 1), which also covers the connection the DSO owns, and the one-off duty of the network user to give the DSO, before an access point is put into service, proof by a report of an authorised installer or approved inspection body (art. 66 § 2; art. 3.20 § 2). They differ in actor scope, trigger and timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) the compliance of connections, installations and appliances with the legal provisions and the NBN standards in force at placement or connection (arts. 65, 66 § 1 / 3.19, 3.20 § 1) and (b) the pre-commissioning proof by a report of an authorised installer (definition art. 2 § 2, 33° / art. 1.2 § 2, 35°) or an approved inspection body (art. 66 § 2 / art. 3.20 § 2).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e98c0163195fdbcba07082a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b4ee9cd204f33ea49e46b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffeb0dbab0d0e0ebd6a1e758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc4404874dcf459d59b535dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f89ca107fab35ddba7f7a690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e83d7af180d2ea28ffea27a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-778c791d4d126a4f8f1c2787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5aa9faef98bccd34f70c626",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce3f3215428000e04372440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e214cfe05a52db9226ac60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4498d7dbfce2de37f2d46d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d4881e2e1f129223824745f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c243553d4e83bef0043e86d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dd242c622cfa265d8f16fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898987424591c7b0b576d7a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fea4c3c713d35be8df5617",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels gas ordinance of 1 April 2004 (legal basis of the regulation; not read)",
+        "Approved regulation text annexed to Brugel decision 260 of 21 February 2024 (archived Gazette copy has no usable text layer; the decision itself, art. 2 in force 1 April 2024, was read) and any official coordinated version after 2018"
+      ],
+      "attestation": {
+        "propositionSha256": "a733a895c6e97dae633fe80d3d7150bd2f1d0f6e562f9645c332763238ff4912",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Gas installers and other contractors working on gas connections or user installations in the Brussels-Capital Region act for network users or are network users under the Brussels gas technical regulation.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 65, 66 §§ 1-3 and art. 2 § 2, 33° of annex B to decision 80 and arts. 3.19, 3.20 §§ 1-3 and 1.2 § 2, 35° of the regulation approved by decision 414. Art. 66 § 3 / 3.20 § 3 (DSO tightness check at commissioning) is a separate DSO duty. No other active Brussels record states the rule; lk-8321a951 is the Walloon CWaPE rule."
+    },
+    {
+      "propositionId": "lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63",
+      "inputSha256": "44a74e8d895ddce792e7d9269dca1f3a96a8c6b03e533bc3a4b8104ee972b5bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c69e1ba40654eceb8de26d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5025b86828b8bc26ada89cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761c97529836f50aeaa36eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c48c52a0c5710a55f9097e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2632466ea169a8367c4455bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8cb22323bf10d255800f982",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees (only Codex Vlaanderen consolidated copies were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "44a74e8d895ddce792e7d9269dca1f3a96a8c6b03e533bc3a4b8104ee972b5bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthmoving and construction companies may operate a rubric 60 pit filling in Flanders; whether a site is classified depends on permit facts the company establishes.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.8 first sentence matches the Codex copy of 13 December 2026 (version from 4 October 2014, no later version); scope art. 5.60.1 and rubric 60 (version 3 November 2026) read in full, including the waste, functional raising and cellar exclusions. Arts. 5.60.6 and 5.60.7 are held elsewhere; no duplicate active record."
+    },
+    {
+      "propositionId": "lk-8e51606a-7bf3-44d1-8367-6ea503857a44",
+      "inputSha256": "0e318925b0770ca84cffb080f631d10d23c6a72d2f45a25c6cf6bb9f3dd17416",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The DSO-only restoration rule in the second paragraph applies to any interruption following an incident, a risk situation or a safety device on the network, not only where the tap upstream of the meter was closed; the actor text ties the whole record to a closed upstream tap.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Describe the actor as gas users, installers and contractors whose supply was interrupted after an incident, risk situation or safety-device action (or whose upstream tap was closed by the user or emergency services), and the DSO."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f6aa97c4ecf475adefc91df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703e5aed4b31b4a938402691",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6226847cbc2a6abca604d91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-259fbeaeaf0df580fb2a5a0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5014c15e0899fec58274a40f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f032f0411a61b2946a6ff94f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels gas ordinance of 1 April 2004 (legal basis of the regulation; not read)",
+        "Approved regulation text annexed to Brugel decision 260 of 21 February 2024 (archived Gazette copy has no usable text layer; the decision itself, art. 2 in force 1 April 2024, was read) and any official coordinated version after 2018"
+      ],
+      "attestation": {
+        "propositionSha256": "0e318925b0770ca84cffb080f631d10d23c6a72d2f45a25c6cf6bb9f3dd17416",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Gas installers and other contractors working on gas connections or user installations in the Brussels-Capital Region act for network users or are network users under the Brussels gas technical regulation.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 54 of annex B to decision 80 and art. 3.5 of the regulation approved by decision 414 (identical apart from 'du réseau'). Read with art. 53 § 2 of the 2018 text and art. 3.4 of the 2027 text (DSO-only work on its equipment and on installations functionally part of the network) as context; the safe-restart sentence is treated as a condition of the same restoration rule. No duplicate active record."
+    },
+    {
+      "propositionId": "lk-90b6afd6-7cca-4f8a-8ef5-684683615706",
+      "inputSha256": "506f1319c102c7d5404d0ba5099dc6eac352208f7f240800772689019d365faa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f89ca107fab35ddba7f7a690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a1d560232b9a9edcc91dc9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e402b6bb81ba7cd88f38506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738e51ab157b021bfccb9a85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af8d2b6e787d85d4babf827d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cfb00092317a5a790dcb9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c243553d4e83bef0043e86d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ff6e78c2ebe5024ed5c5f72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-847918ce59a0b7d589652102",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a2b12d7c496972fda97fbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f41e39ab85125c6520e8480",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4563bce2dc70528f4d77b14a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels gas ordinance of 1 April 2004 (legal basis of the regulation; not read)",
+        "Approved regulation text annexed to Brugel decision 260 of 21 February 2024 (archived Gazette copy has no usable text layer; the decision itself, art. 2 in force 1 April 2024, was read) and any official coordinated version after 2018"
+      ],
+      "attestation": {
+        "propositionSha256": "506f1319c102c7d5404d0ba5099dc6eac352208f7f240800772689019d365faa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer applying for a gas connection in Brussels is the applicant entitled to the minimum capacity.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 67 and 61 of annex B to decision 80 and arts. 3.21 and 3.11 of the regulation approved by decision 414 (art. 3.11 now refers to the 'plan de développement'; substance unchanged). No duplicate active record."
+    },
+    {
+      "propositionId": "lk-960572a7-e0b1-42a0-b4cc-1c0d4729818f",
+      "inputSha256": "18aea040089a7e7766dfc30a47191520e9dbadb88e2393234d7dfa5e5f7c7a33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-828d7ad8ea2c749d7bd6f9c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4e8467aea254ac8e24cf2f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ac3bfd3860f038edeae7ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2116fe1b55741ced553bbc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9961b55d50a8cd7d9752a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a83c70ba1da00867e769ec68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees (only Codex Vlaanderen consolidated copies were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "18aea040089a7e7766dfc30a47191520e9dbadb88e2393234d7dfa5e5f7c7a33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthmoving and construction companies may operate a rubric 60 pit filling in Flanders; whether a site is classified depends on permit facts the company establishes.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.5 second paragraph 2° a)-c) matches the Codex copy of 13 December 2026 (version from 23 February 2017); the breach profile matches art. 1.1.2 (version 1533300 from 12 December 2026). Spraying (1°) and dry filling (first paragraph) are held in sibling records; no duplicate."
+    },
+    {
+      "propositionId": "lk-9d658653-7714-4404-a82f-a51e5bae20ba",
+      "inputSha256": "6408370f5b58500dd0e4ec893ac4f9e12fb5a45fe4d029f5e0d1bd191aaeea51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-da10d5cc1135ea81717b2c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a6d192b84dcdb5e83ea6b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees (only Codex Vlaanderen consolidated copies were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "6408370f5b58500dd0e4ec893ac4f9e12fb5a45fe4d029f5e0d1bd191aaeea51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthmoving and construction companies may operate a rubric 60 pit filling in Flanders; whether a site is classified depends on permit facts the company establishes.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.3 § 1 matches the Codex copy of 13 December 2026 (version from 1 April 2019); §§ 2-4 read as context and held in sibling records; § 1 carries no permit reservation. No duplicate active record."
+    },
+    {
+      "propositionId": "lk-abe5b7b1-b80e-47dd-9d58-b845310124d1",
+      "inputSha256": "883ba15c3c2574cdf7f89eb408233cc5bb64a531bc05eab96f5be3206e7bcaa8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de72d8d348cbeecce61272e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bf2b35af0b44cccab120a9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c5cbfb2754094a092250ac1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5165bf1626b5a28b86e9074",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6799efd39a3e14512ac7f7a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47bf8afe9b023b928903ea3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of Brugel decision 414 (not archived)",
+        "Brussels gas ordinance of 1 April 2004 (legal basis of the regulation; not read)",
+        "Approved regulation text annexed to Brugel decision 260 of 21 February 2024 (archived Gazette copy has no usable text layer; the decision itself, art. 2 in force 1 April 2024, was read) and any official coordinated version after 2018"
+      ],
+      "attestation": {
+        "propositionSha256": "883ba15c3c2574cdf7f89eb408233cc5bb64a531bc05eab96f5be3206e7bcaa8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Gas installers and other contractors working on gas connections or user installations in the Brussels-Capital Region act for network users or are network users under the Brussels gas technical regulation.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 70 of annex B to decision 80 and art. 3.24 of the regulation approved by decision 414. No duplicate active record."
+    },
+    {
+      "propositionId": "lk-aef1fabd-f284-4735-81d5-68bd971e105f",
+      "inputSha256": "c287a13c09971bbf0365e3860f02ee673c5db34ea9f7ae6b1c711cc0e793e557",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c69e1ba40654eceb8de26d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5025b86828b8bc26ada89cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-761c97529836f50aeaa36eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c48c52a0c5710a55f9097e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2632466ea169a8367c4455bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8cb22323bf10d255800f982",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees (only Codex Vlaanderen consolidated copies were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "c287a13c09971bbf0365e3860f02ee673c5db34ea9f7ae6b1c711cc0e793e557",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthmoving and construction companies may operate a rubric 60 pit filling in Flanders; whether a site is classified depends on permit facts the company establishes.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.8 second sentence matches the Codex copy of 13 December 2026 (version from 4 October 2014); distinct from the immediate notice of art. 5.60.6 al. 2 (mayor and supervisors, by fax, e-mail or telephone). No duplicate active record."
+    },
+    {
+      "propositionId": "lk-fd0632b1-1b3b-4308-99ec-7aa4649a1b00",
+      "inputSha256": "f89c9e54c1fd1a256eb333cfc59e667ac275392ba2f6194f486b058a3f19f715",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-828d7ad8ea2c749d7bd6f9c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4e8467aea254ac8e24cf2f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ac3bfd3860f038edeae7ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREM II and its amending decrees (only Codex Vlaanderen consolidated copies were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f89c9e54c1fd1a256eb333cfc59e667ac275392ba2f6194f486b058a3f19f715",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthmoving and construction companies may operate a rubric 60 pit filling in Flanders; whether a site is classified depends on permit facts the company establishes.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.5 first paragraph 1°-4° matches the Codex copy of 13 December 2026 (version from 23 February 2017); art. 5.60.2 (dry filling with steekvaste bodemmaterialen) read as context and not part of this rule. No duplicate active record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.7
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle fr-90122cd0-53de-4b0b-9361-9d8e7c06fe05; binding texts read locally (Brugel decisions 80, 414, 136 and 260 PDFs; VLAREM II Codex copy of 13 December 2026; rubric 57-63 and art. 1.1.2 Codex JSON)."
+}

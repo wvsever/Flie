@@ -11,7 +11,15 @@ import { PrivacyPapersPage } from './privacy-papers';
 const PAPERS = '/api/v1/privacy-papers';
 const LOG = '/api/v1/privacy-log';
 const settings = { 'choice.workerTrips': true, 'period.time': 5, 'period.mileage': null };
-const answers = { contact: '', officer: '', transfers: '', duty: '', measures: '', bases: {} };
+const answers = {
+  contact: '',
+  officer: '',
+  transfers: '',
+  duty: '',
+  customerDuty: '',
+  measures: '',
+  bases: {},
+};
 
 let http: HttpTestingController;
 let root: HTMLElement;

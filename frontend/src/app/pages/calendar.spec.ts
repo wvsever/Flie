@@ -2,7 +2,11 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { pagesEn as en } from '../i18n/messages.pages.en';
+import { pagesFr as fr } from '../i18n/messages.pages.fr';
+import { pagesNl as nl } from '../i18n/messages.pages.nl';
 import { Session } from '../session/session.service';
+import { MAX_NAME, MAX_ORIGIN } from '../shared/calendar';
 import { settle } from '../testing/settle';
 import { CalendarPage } from './calendar';
 
@@ -375,7 +379,68 @@ describe('CalendarPage', () => {
       'The day the royal decree sets for PC 124.',
     );
     expect(root.querySelector('[data-rest-days="decree"]')?.textContent).toContain('2 Nov 2027');
-    expect(root.querySelector('[data-rest-days="agreement"]')).toBeNull();
+    const agreement = root.querySelector('[data-rest-days="agreement"]');
+    expect(agreement?.textContent).toContain('28 Dec 2027');
+    expect(agreement?.textContent).not.toContain('30 Mar 2027');
+  });
+
+  it('names the texts of 2026 and keeps their sources short enough to save', async () => {
+    const { http, fixture, root } = await open();
+    await goTo(http, fixture, root, 2026);
+    expect(root.querySelector('[data-rest-days="decree"]')?.textContent).toContain(
+      'as replaced by the royal decree of 19 December 2025',
+    );
+    const agreement = root.querySelector<HTMLElement>('[data-rest-days="agreement"]');
+    expect(agreement?.textContent).toContain('28 Dec 2026');
+    expect(agreement?.textContent).toContain('The royal decree of 5 March 2026');
+    expect(root.querySelector('[data-rest-days="work"]')?.textContent).toContain(
+      'may not work on these days',
+    );
+    agreement?.querySelector<HTMLButtonElement>('button')?.click();
+    await settle(fixture);
+    const { entries } = http.expectOne('/api/v1/calendar/entries').request.body as {
+      entries: { name: string; startsOn: string; origin: string }[];
+    };
+    expect(entries.map((e) => e.startsOn)).toEqual([
+      '2026-12-28',
+      '2026-12-29',
+      '2026-12-30',
+      '2026-12-31',
+    ]);
+    expect(entries[0]?.name).toBe('Rest day (agreement of 28 October 2025)');
+    expect(entries[0]?.origin).toContain('no. 196413/CO/124');
+  });
+
+  it('lets the administrator pick regime A or B for the two spring days of 2027', async () => {
+    const { http, fixture, root } = await open();
+    await goTo(http, fixture, root, 2027);
+    const regime = root.querySelector<HTMLElement>('[data-rest-days="regime"]');
+    expect(regime?.textContent).toContain('before 1 December 2026');
+    regime?.querySelector<HTMLButtonElement>('[data-regime="B"]')?.click();
+    await settle(fixture);
+    const { entries } = http.expectOne('/api/v1/calendar/entries').request.body as {
+      entries: { startsOn: string; origin: string }[];
+    };
+    expect(entries.map((e) => e.startsOn)).toEqual(['2027-05-04', '2027-05-05']);
+    expect(entries[0]?.origin).toContain('arts. 3 and 6');
+  });
+
+  it('keeps every rest-day source and name within what a calendar entry can hold', () => {
+    const keys = [
+      'calendar.restDays.decree.source',
+      'calendar.restDays.decree.source2026',
+      'calendar.restDays.agreement.source',
+      'calendar.restDays.agreement.source2026',
+    ] as const;
+    const names = [
+      'calendar.restDays.decree.name',
+      'calendar.restDays.agreement.name',
+      'calendar.restDays.agreement.name2026',
+    ] as const;
+    for (const messages of [en, fr, nl]) {
+      for (const key of keys) expect(messages[key].length).toBeLessThanOrEqual(MAX_ORIGIN);
+      for (const key of names) expect(messages[key].length).toBeLessThanOrEqual(MAX_NAME);
+    }
   });
 
   it('suggests the PC 124 day first for a company that recorded joint committee 124', async () => {

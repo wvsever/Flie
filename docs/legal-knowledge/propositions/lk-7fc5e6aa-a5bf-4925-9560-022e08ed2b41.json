@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7fc5e6aa-a5bf-4925-9560-022e08ed2b41",
   "kind": "threshold",
   "title": "Flemish government decree of 26 February 2016 on LEZ, art. 1, 13° (version from 27 April 2024) and art. 3, 2° to 4° and last paragraph (as replaced from 15 December 2025): a LEZ day pass is a paid permission for one specific motor vehicle valid on the calendar day for which it was bought until 6.00 the next day; any vehicle may be given a day pass for at most twelve days a year, without emission differentiation; an individual permit for a vehicle is limited to at most one year and renewable; municipalities set the further conditions, take account of a plate holder's limited means (entitlement to increased reimbursement), and may impose additional regularisation conditions when a vehicle enters without a prior individual permit",
@@ -98,6 +98,7 @@
     "Archived Codex Vlaanderen consolidation of the Flemish government decree of 26 February 2016 on low-emission zones (SHA-256 17924cb5…), which already contains the changes of the government decree of 28 November 2025 (in force 15 December 2025). Codex records, in the metadata of the 28 November 2025 decree and not in a quotable passage, an action for annulment before the Council of State (G/A 247.278/XIV-40.059) still pending; its outcome, and whether the quoted versions are still in force on 9 December 2026, were not verified.",
     "Each municipality's own LEZ regulation (zone boundary, dates, permits, prices and fine amounts) is not part of these sources and decides how the regional framework is applied on a given street; only the Ghent and Antwerp regulations are recorded in the regulatory register.",
     "The text does not say whether the twelve days count per calendar year, per number plate or per municipality; the Ghent and Antwerp regulations in the register say 12 day passes per calendar year per number plate. Prices are in municipal fee regulations, not here.",
+    "LR5 improvement 2026-12-25: split into lk-4c774075-b294-4994-bab8-587707aff778, lk-dd9d7672-e2ae-4964-9063-4a76af3efb58; see lifecycle. This record keeps its text and history and is no longer the current statement of these rules.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -112,16 +113,39 @@
       "reviewedOn": "2026-12-10",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-24",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md#run-opus-round5-20261224-c",
+      "propositionSha256": "2fc976ff29e06ada8621ce27d79957aad1a900301864b60022aef94ff128c602",
+      "digestVersion": "2",
+      "sessionId": "run-opus-round5-20261224-c",
+      "reviewedAt": "2026-12-24T19:15:52Z",
+      "result": "docs/legal-knowledge/review/results/lp-b8af15a77cfbd5498ab38308-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "2fc976ff29e06ada8621ce27d79957aad1a900301864b60022aef94ff128c602",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 1, 13° and the whole of art. 3 of the government decree; the day pass until 6.00 the next day, at most twelve days a year, the one-year renewable permit and the regularisation conditions are as stated. It applies to a company that buys day passes or permits for a vehicle. The annulment action pending before the Council of State against the decree of 28 November 2025 is named in the limitations; the saved text shows this version in force and the outcome must be re-checked."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-12-15",
+      "evidenceIds": ["e2", "e3", "e4"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 3 of the Government Decree of 26 February 2016, as replaced by the Decree of 28 November 2025. The definition of the day pass in Art. 1, 13° is older (27 April 2024). The limit of twelve days may have applied before in the earlier wording of Art. 3."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  },
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two municipal instruments of art. 3 with different limits and conditions: the LEZ day pass (art. 1, 13°; art. 3, 3°) and the individual permit (art. 3, 2°, 4° and last paragraph). Split into one record each. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-4c774075-b294-4994-bab8-587707aff778",
+      "lk-dd9d7672-e2ae-4964-9063-4a76af3efb58"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
   "kind": "obligation",
   "title": "Ghent LEZ fee regulation, arts. 6-8: the fee is owed by the applicant for LEZ access, with the registration-plate holder and the driver jointly and severally liable; it is paid when the admission is requested; where a reminder is needed it is sent by registered letter with EUR 20 administrative costs, and the full amount is recovered by a writ of execution under art. 177 of the Local Government Decree or through the courts",
@@ -69,6 +69,7 @@
     "Art. 6 (p-cc6d8401fffea3a3e8403ecf) and art. 8 (p-ad8fdc20788c08cbbaef6367, amended with effect from 1 October 2023) are context passages next to the assigned art. 7; whether they are unchanged on 9 December 2026 was not verified.",
     "Joint and several liability of the driver concerns the LEZ fee only; fines for entering the LEZ without access are governed by the LEZ regulation and the Flemish decree, not by this fee regulation.",
     "For Flie: a vehicle or trip record could hold the admission period and payment reference as company data; Flie must not state that a vehicle has access.",
+    "LR5 improvement 2026-12-25: split by article into lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4 (art. 6: debtor and joint and several liability), lk-579166cc-d483-4536-92a9-cd80a4d0be3c (art. 7: payment on application) and lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff (art. 8: registered reminder, EUR 20 costs and recovery by the city, amended with effect from 1 October 2023). The original text is kept for history.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -79,14 +80,14 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "45e3fead67c37f250fe64902a6292fe272af1e7ec71c79b7738d85283ce9e702",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read arts. 6 to 8 of the Ghent low-emission-zone fee regulation; the debtor, payment and reminder-fee rules match the saved text and apply to a company whose vehicle owes the fee."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three separately headed articles of the Ghent LEZ fee regulation with different actors and amendment histories: the debtor and joint and several liability (art. 6), payment on application (art. 7) and the city's collection by registered reminder, EUR 20 costs and writ of execution (art. 8, amended with effect from 1 October 2023). Split by article; original meaning and history are kept.",
+    "successorIds": [
+      "lk-79d3d9b2-f5c1-45a1-8a08-88e4fa2585d4",
+      "lk-579166cc-d483-4536-92a9-cd80a4d0be3c",
+      "lk-c9b3b267-c6fa-4b9f-8c4a-f6fb544120ff"
+    ]
   }
 }

@@ -21,6 +21,22 @@ BC67, BC72, BC73 and BC78 each ask for lists an administrator types, changes and
 - **What asks for a look:** a notice or end day within 30 days or passed; an own yearly line within 30 days or passed and not ticked; a hire that ends within 7 days, an inspection within 30; an open damage file whose insurer waits within 14. The Overview shows counts with links.
 - **The weekly e-mail is a company choice, off by default** (`officeMail`, [ADR 0045](0045-company-choices.md)). The nightly run sends it on the first night of a week that something asks for a look, once that week, through the permit reminders' mailer ([ADR 0052](0052-permit-reminders-by-email.md)) and within its nightly limit. It holds counts only. **It holds no link**, which departs from the ticket: the nightly run does not know the installation's public address. It says where to look instead. It costs the nightly run three database calls, so the run now reads the company and the photo policy once.
 
+### Amendment, 24 December 2026: more dates in the weekly e-mail
+
+The same e-mail now also counts three lists other tickets keep, by the days their pages use: dossier documents of active workers and subcontractors that ended or end within 30 days, 120 for a work permit (BC4); equipment whose latest report names a next inspection within 30 days or passed, only while the company keeps that register (BC37); and the company's own recognitions that ended, or provisional ones from a month before the last day to ask the extension (BC31). Still counts only, never a name. One more statement in the call that already reads the counts, so the nightly run makes no extra call.
+
+For a company that has the e-mail on, a week may now bring one where it brought none before. Site permits and vehicle papers keep their own e-mails ([ADR 0052](0052-permit-reminders-by-email.md)). The open paperwork of [ADR 0171](0171-open-paperwork-reminders.md) is counted too. Not counted yet: dates of private-customer contracts (BC24) and trainings other than the diisocyanate training.
+
+### Amendment, 25 December 2026: lines due early in January
+
+Accepted by the agent. The company's own yearly line for next year now counts from 30 days before its day, also when that is still this year, on the Overview and in the weekly e-mail. The page of this year says how many lines of next year are due soon. No migration and no extra database call.
+
+### Amendment, 25 December 2026: every copy sent of a paper
+
+Accepted by the agent. A paper could hold one name and day of a copy, although an insurance certificate often goes to several clients and architects. **Each copy is now a line of its own** (migration 0268, `company_paper_copies`), another list described in the same register. The migration turns the one copy a paper held into its first line; the old columns stay for the previous Worker and are dropped in a later release.
+
+After a renewal the new paper names **who had the one right before it and has no copy noted of the new one**, with a button that notes a copy sent today. Names are compared without capitals. Only the paper right before counts, so somebody who no longer needs it drops off at the next renewal. Flie sends nothing, does not say that anybody must get a copy, and counts none of this as a reminder. A copy's line goes with its paper.
+
 ## Retention
 
 Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.
@@ -31,4 +47,4 @@ A copy of the existing register code per list; a generic register an administrat
 
 ## Consequences
 
-Not built: attaching the paper, more than one copy sent per paper, a day for Flie's own yearly lines, and a yearly line due early in January being counted before the new year. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.
+Not built: attaching the paper, and a day for Flie's own yearly lines. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.

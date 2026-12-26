@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d7776abad25f4c055e777f29",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:12:19Z",
+  "completedAt": "2026-12-24T17:20:49Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    }
+  ],
+  "assigned": ["lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed",
+      "inputSha256": "ab2174b35f352cb546e7bb693a3c3a9b357133c7b8d86bb4b4b734be18340fe3",
+      "outputSha256": "20895789a8d544667f3b66c87adf860d3acd4c3a6ae5782de12ca9a7910ed15e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two rules with different actors: the operator bears the calibration costs (annex 2, art. 18, § 2, second paragraph) and the supervisor must invite the operator to attend before calibrating (art. 18, § 3). It presents the supervisor's invitation duty as a condition of the operator's cost liability, a Boolean link the text does not make: § 2 puts the costs on the operator without making them depend on the invitation, and § 3 is a separate procedural duty of the supervisor.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Keep this record for the operator-borne calibration cost (§ 2), with the invitation removed from conditions; state the supervisor's duty to invite the operator or its representative before calibration (§ 3) in a separate obligation record, linked by a relationship.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Annex 2, art. 18, § 2, second paragraph, lets the supervisor have the imposed measuring equipment calibrated and puts the calibration costs on the operator ('De ijkingskosten zijn voor rekening van de exploitant van de inrichting') without referring to any invitation; § 3 is a separate duty of the supervisor to invite the operator or its representative before the calibration. Split into lk-dc05416d-5947-473a-92a6-ab4fcc813803 (§ 2 calibration cost borne by the operator, DEPENDS_ON lk-754a5c77-51e7-4028-87d3-5102248bdeaa) and lk-097a27f1-de15-4266-88fe-5f80711056b4 (§ 3 prior invitation by the supervisor, DEPENDS_ON lk-dc05416d-5947-473a-92a6-ab4fcc813803); the invitation is no longer stated as a condition of the cost, and what follows if no invitation was made stays unknown. The original is marked SPLIT with successorIds; both successors carry SPLIT_FROM.",
+          "resolutionEvidence": ["p-2ce2508610037774e3a23e70", "p-3b8025923a30e177d7540711"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two rules with different actors: the operator's liability for calibration costs (annex 2, art. 18, § 2, second paragraph) and the supervisor's separate duty to invite the operator to attend before calibrating (§ 3); stating the invitation as a condition of the operator's cost liability is not supported by the text, which does not make the costs depend on the invitation.",
+          "proposedCorrection": "Split into (1) the operator bears the calibration costs when the supervisor has the operator's legally or permit-imposed measuring equipment calibrated by a recognised laboratory or environmental expert (§ 2), and (2) before such calibration the supervisor invites the operator or its representative to attend on site (§ 3); do not state the invitation as a condition of the cost liability.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Annex 2, art. 18, § 2, second paragraph, lets the supervisor have the imposed measuring equipment calibrated and puts the calibration costs on the operator ('De ijkingskosten zijn voor rekening van de exploitant van de inrichting') without referring to any invitation; § 3 is a separate duty of the supervisor to invite the operator or its representative before the calibration. Split into lk-dc05416d-5947-473a-92a6-ab4fcc813803 (§ 2 calibration cost borne by the operator, DEPENDS_ON lk-754a5c77-51e7-4028-87d3-5102248bdeaa) and lk-097a27f1-de15-4266-88fe-5f80711056b4 (§ 3 prior invitation by the supervisor, DEPENDS_ON lk-dc05416d-5947-473a-92a6-ab4fcc813803); the invitation is no longer stated as a condition of the cost, and what follows if no invitation was made stays unknown. The original is marked SPLIT with successorIds; both successors carry SPLIT_FROM.",
+          "resolutionEvidence": ["p-2ce2508610037774e3a23e70", "p-3b8025923a30e177d7540711"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "[claude-20261224-lr7-dates-62 f1] The note names 'Art. 29' among the articles. The quoted passage holds the heading of annex 2 and is only stored under art. 29 of annex 1. The date itself is right.",
+          "rootCause": "EXTRACTION",
+          "proposedCorrection": "Name the heading of annex 2 instead of art. 29.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: e1 quotes the heading 'BIJLAGE 2 (vanaf 2026-04-01)'. In lk-dc05416d-5947-473a-92a6-ab4fcc813803 and lk-097a27f1-de15-4266-88fe-5f80711056b4 the applicationFrom note names the heading of annex 2, annex 2, art. 18 and arts. 9 and 25 of the decree instead of 'Art. 29'; the date 2026-04-01 is unchanged. The SPLIT original keeps its note as history.",
+          "resolutionEvidence": ["p-401794256d83afaad3adaaca"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce2508610037774e3a23e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8025923a30e177d7540711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text",
+        "Applicable limit values and measuring obligations under VLAREM II or permits (not researched)"
+      ],
+      "successorIds": [
+        "lk-dc05416d-5947-473a-92a6-ab4fcc813803",
+        "lk-097a27f1-de15-4266-88fe-5f80711056b4"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 2 atomic successors with SPLIT_FROM edges; read the archived consolidated annex 2, arts. 16-19, and decree arts. 9 and 25. No typed edge in the corpus targets the original (only lk-27ec93fb-9008-4aeb-9b90-730c892299f0 lists it in lifecycle.successorIds); unassigned lk-5709d3b2-f122-486e-86e3-c8b740189aab and lk-754a5c77-51e7-4028-87d3-5102248bdeaa name it in limitation text only."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9685 propositions, worktree at main dd2fc1026292 with the split and 2 new successor records; no diagnostics on the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9685 records, 3850 edges, 0 errors, 0 dependency cycles, 36 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-b524a70c-8d67-4873-b537-cd84413764f9 and validate.history fr-173a6602-7037-4ccd-a4aa-7b9a5c77a0e7",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main dd2fc1026292, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain ab2174b35f35 -> 20895789a8d5, successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-d7776abad25f4c055e777f29, fence 2078 (scope improvement:lp-34c49b1ccd0671af12d163d5), routed by improvement.plan fr-a4235194-10d0-4a02-85ac-d3f586af1ed0. Findings handled: claude-w25-rev-a f1 and claude-w25-rev-b f1 (MAJOR ATOMICITY, both SPLIT) and the INFO finding of FINAL_REVIEW claude-20261224-lr7-dates-62; all resolved, none dismissed. No duplicate of either successor found (no other record cites the art. 18, §§ 2-3 passages). No twin with the same defect found."
+}

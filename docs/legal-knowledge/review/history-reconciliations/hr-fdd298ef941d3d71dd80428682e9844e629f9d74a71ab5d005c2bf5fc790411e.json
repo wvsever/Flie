@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-5e83418c7efb5d947db4616148b30e723fa9e300ab8fbbee112816e0e4cd7662",
+        "assessmentSha256": "5e83418c7efb5d947db4616148b30e723fa9e300ab8fbbee112816e0e4cd7662",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json"
+      },
+      {
+        "assessmentId": "qa-78acb4b882fce0ebb1ae9246e86b546f123d91b04eac79978b7144298734b233",
+        "assessmentSha256": "78acb4b882fce0ebb1ae9246e86b546f123d91b04eac79978b7144298734b233",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json"
+      },
+      {
+        "assessmentId": "qa-ed16ea071ecdb0ddbacd28940802fee7ed243cd9cfa89d5ec5a0c870d5efa573",
+        "assessmentSha256": "ed16ea071ecdb0ddbacd28940802fee7ed243cd9cfa89d5ec5a0c870d5efa573",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "fc7ec3bd100d3308ecdde64deeecc61d1b297bf2e1af3b050c51956402b948ea",
+    "propositionId": "lk-c9d2e7a1-c7b1-48d3-9a2e-b7c1d9a30003",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:13:47.981Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "25e9ce84006d90ce876fe3596b6eda2e1b2a767249d6d557abef6edfeb8cd88f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+        "resultSha256": "59f0ddb9d89e1718e8d2b747cf9c68df2c52f04c11fc1e6128a94b94bf2d430d",
+        "reviewerSession": "chatgpt-lr7-agent16-20261217"
+      },
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "PASS",
+        "itemSha256": "e33707aff7e1cffc6497be9fe1319ade752f2ce54cddc37f2c5e4c6b9513eb62",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "5ed38d5e0573a7acecce3012f65f224755dfce59dbd5d056c7cd5e0efc407624",
+        "reviewerSession": "claude-20261224-rv832b"
+      },
+      {
+        "completedAt": "2026-12-19T09:45:43Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "6b4fdbf4e142968e19a104bb232fd156b970782adc01a797b7bad1ae3d77eb83",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json",
+        "resultSha256": "03aafb280447f77a6275054aa51c0dc5209b9a8a19e0b46ac5af012456c8ad10",
+        "reviewerSession": "gpt-lr7c-residual-20261218-a"
+      }
+    ],
+    "sourceDigests": {
+      "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  },
+  "packageId": "lp-0dae2a2f32403bde2a4ed996",
+  "fence": 2494,
+  "reviewerSession": "claude-20261224-rc832c",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "SCOPE",
+    "LEGAL_INTERPRETATION",
+    "TEMPORAL_APPLICABILITY",
+    "EVIDENCE_AVAILABILITY",
+    "MATERIALITY",
+    "REMEDIATION_STRATEGY"
+  ],
+  "scope": "Archived Dutch text of Regulation (EU) 2024/2847 (source eu-cyber-resilience-act-2024-2847, VERIFIED): article 12(1) to (4) and article 71. Also the archived AI Act (source eu-ai-act-regulation-2024-1689, VERIFIED), articles 42(3) and 113. Articles 6, 15 and 43 of the AI Act were not examined. Not assessed: later amending, delegated or implementing acts that are not archived, facts about any real product or body, and duplicates elsewhere in the register.",
+  "conclusion": "Article 12(1) says that a covered product that is also a high-risk AI system is deemed to meet the cybersecurity requirements of article 15 of the AI Act if three conditions are all met, without affecting the accuracy and robustness requirements. The record gives the three conditions and that reservation, and says that it covers only article 12(1). The reviews agree on this. They differ on whether paragraphs 2 and 3, on the assessment procedure, and the AI Act itself must be added. The text confirms that those paragraphs set a separate procedure and a derogation from it, and that the record is silent on them. It does not claim that the conditions replace the procedure. The text also confirms that the label 'exception' is wrong: article 12(1) is a rule of deemed compliance. The missing dates are confirmed by article 71(2) and by article 113 of the AI Act. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json": "It reads article 12(1) as the record does, including the three cumulative conditions. It chose INCOMPLETE because it had not checked articles 6 and 15 of the AI Act and the facts of a product. The text supports its remark that article 12(1) is not general compliance with the AI Act, and the record does not claim that.",
+    "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json": "It accepts the statement on paragraph 1, but rates the record partly correct because paragraphs 2 and 3 are missing. Those paragraphs do set the procedure and a derogation, so the gap is real. The record names only article 12(1) and does not suggest that the procedure falls away, so the text shows missing context and not a wrong rule.",
+    "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json": "It accepts the three conditions and the reservation as correct, with minor findings on the kind of rule, the dates and paragraphs 2 and 3. Article 12(1) confirms that this is deemed compliance and not an exception, and article 113 of the AI Act does set separate dates. It sees the same gap as the review of 19 December, but treats it as a matter for improvement."
+  },
+  "evidence": [
+    {
+      "passageId": "p-548a313d2e8b270ceb546eb7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": "",
+      "provision": "Article 12(1) to (4): products that are also high-risk AI systems",
+      "passageSha256": "4d3eafc312db7df791355aea952db713b446d9bfad593005a3851d0b7a589908"
+    },
+    {
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": "",
+      "provision": "Article 71(1) and (2), first sentence: entry into force and general application from 11 December 2027",
+      "passageSha256": "9b517d30ae6c8bb1a795dd97baf115d83840b81082b40e413262d7282f1214ba"
+    },
+    {
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "versionId": "",
+      "provision": "AI Act, article 113: separate application dates for the high-risk rules",
+      "passageSha256": "ded5d560f6e04bd8c9e9e94cc8a05ff053a84462fea7d0f12cfa16bde7e768c8"
+    },
+    {
+      "passageId": "p-2e7ec8f1ec44edcda85acc97",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "versionId": "",
+      "provision": "AI Act, article 42(3): the matching rule of deemed compliance",
+      "passageSha256": "303a715194977eff858c0d7ddddf20defd7c936a0c459e5c9784039fda069a30"
+    }
+  ],
+  "blockers": []
+}

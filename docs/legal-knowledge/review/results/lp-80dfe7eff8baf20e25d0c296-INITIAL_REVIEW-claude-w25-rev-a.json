@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-80dfe7eff8baf20e25d0c296",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:11Z",
+  "completedAt": "2026-12-24T20:25:36Z",
+  "assigned": [
+    "lk-05e13421-2d95-43d6-b079-5b9c7dbbafec",
+    "lk-298b8d82-362f-45a8-a34f-593e7ed50005",
+    "lk-411cbcdb-2ab4-4ace-9993-939465682534",
+    "lk-45dadece-c42c-4810-a4fe-ee13c329d676",
+    "lk-66af3a45-2217-4cda-8790-87cf26131fa3",
+    "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+    "lk-6b9fca99-f4a7-44e2-9b5e-c069549b3e2d",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+    "lk-99d01b58-b224-45b1-9a64-326855c98f37",
+    "lk-d4cec883-2b76-44c4-96ff-937adca08ba1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05e13421-2d95-43d6-b079-5b9c7dbbafec",
+      "inputSha256": "74836a17460a82778fbc732079b0f428c1c065c53efa550bf77fd849ad4dcd84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 2, 4°, f), 11) of the decree of 26 June 2025 also requires, where interior wall insulation is placed in a building other than a (new) premium dwelling, residential building or collective residential building, a floor plan showing the insulated areas; the record does not mention it, nor items 1)-5), 8) and 9) of the attestation content.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition: the file contains at least the date, material type/brand/type, cost, m², thickness, Rd value, the declarations of items 7)-10) and, for buildings other than (new) premium dwellings or residential buildings, a floor plan with the insulated areas (art. 2, 4°, f), 1)-11)).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The records call the Energiebesluit of 19 November 2010 the 'Energy Decree' (title and standard limitation); elsewhere in the corpus and in law the Energy Decree (Energiedecreet) is the decree of 8 May 2009 and the 2010 act is the Energy Order (Energiebesluit).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'Energy Order (Energiebesluit) of 19 November 2010' wherever 'Energy Decree of 19 November 2010' appears.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record's applicability window (applications made from 1 July 2025 to 28 February 2026, MD 25 February 2026 arts. 7-8) is stated only in a limitation; timing is empty and the title reads as a current rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a timing entry (applications made from 1 July 2025 up to 28 February 2026; later applications follow MD 25 February 2026 art. 3, 4°) and mark the title as historical.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68bbcc3e8af818211a685ced",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37878ed823efdd760310a14c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 18/4 (part IX.2) of the ministerial decree of 28 December 2018 is not archived and was not read.",
+        "Energy Order art. 8.5.1, § 1 (certificates of competence) was not read for this package."
+      ],
+      "attestation": {
+        "propositionSha256": "74836a17460a82778fbc732079b0f428c1c065c53efa550bf77fd849ad4dcd84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction contractor fills in and signs the attestation whose content this ministerial decree prescribes for its customer's energy-premium file.",
+        "blind": true
+      },
+      "notes": "Verified art. 2, 4° a)-f) 1)-11), arts. 1 and 8 in the archived Gazette text, and the repeal/saving in MD 25 February 2026 arts. 7-9 (Codex JSON), whose art. 3, 4° keeps the declaration and drops NBN B 62-002. No duplicate ACTIVE record found (2026 successor lk-0f5b23f0 covers the 2026 decree)."
+    },
+    {
+      "propositionId": "lk-298b8d82-362f-45a8-a34f-593e7ed50005",
+      "inputSha256": "32ed35483e3e22ae84366079f8c95d960c7f9815a0f3045f1834ffc054866c9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1171b0c34b101f9860b2e2f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc10b33a42377f59f0fe35b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede1708f396129b61b480efe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-257095f8f89b50aa71fae293",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e796e7e3b2226edc04ead38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e567ee23a95a60f58f1305",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65fa56880ba1193199e5d133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91b17d295c00e22315f4461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f17e71a628dd4f56de0e47d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0488577c61ea1a0f542c1836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1127c4881fdb0f307cc248d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e2b6ba21ddeef2df7a124d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e727db38b7da261843411900",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2023/2831 (de minimis) is not archived; its ceiling and period are unknown.",
+        "No ministerial decree under art. 7.19.1, § 1, second paragraph, is archived."
+      ],
+      "attestation": {
+        "propositionSha256": "32ed35483e3e22ae84366079f8c95d960c7f9815a0f3045f1834ffc054866c9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns an existing office or other non-residential building in Flanders may be the owner-applicant, and the large-enterprise and building-type exclusions decide whether it can be.",
+        "blind": true
+      },
+      "notes": "Verified art. 7.19.1 § 1 (version from 20 July 2026) in the archived Codex JSON and unchanged in the archived Codex HTML valid on 7 January 2027; Energy Decree art. 1.1.3, 62°, 68°/1/0, 75°, 86°, 92°/1/0/1 (f) repealed), 111°/0 and 133°/2 (version 13 August 2026). Exclusion of industrial buildings and workshops through the definition is a reading, correctly flagged in limitations. Other paragraphs of 7.19.1 are separate records (lk-357d499b, lk-7c34028a, lk-90bc389e); no duplicate."
+    },
+    {
+      "propositionId": "lk-411cbcdb-2ab4-4ace-9993-939465682534",
+      "inputSha256": "f14e5113697712ab5a64d3c7f6f88e84140679f3f64baed8b516701cfcadbf92",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7adb0045d6fd0fea99bb4fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ace72fba864192dc52b19ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d69db01ba6b96239a6a25c2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd3bb0c56b72dfd753577538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f0b638e9bafb0b6ca4932b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3d9a55f22243775d9f06ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-886b53ddda773f4987b49279",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 18/4 (part IX.2) of the ministerial decree of 28 December 2018 is not archived and was not read.",
+        "Earlier versions of Energy Order art. 6.4.1/1/4 (before 1 January 2026) are not archived, so the 'fourth subparagraph' numbering of the 2025 text could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "f14e5113697712ab5a64d3c7f6f88e84140679f3f64baed8b516701cfcadbf92",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors placing ventilation in an EPC-label renovation are asked by the customer to show the provisions meet the ministerial requirement for the higher premium amount.",
+        "blind": true
+      },
+      "notes": "Verified MD 26 June 2025 art. 4; Energy Order art. 6.4.1/1/4 § 2 (sixth subparagraph = minister's power, fourth = major renovations) and § 5 (30 June 2026) in the version from 1 January 2026, unchanged in the Codex version valid 7 January 2027; art. 12.3.39 (30 June 2030 outer date); MD 25 February 2026 arts. 4, 7-9. Successor lk-7f7fa54b covers the 2026 decree; not a duplicate."
+    },
+    {
+      "propositionId": "lk-45dadece-c42c-4810-a4fe-ee13c329d676",
+      "inputSha256": "280bf0e8c5812b8bfe398b424c60e0ffe3fda839bf1c3ceb0317b7e0db27bdde",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The records call the Energiebesluit of 19 November 2010 the 'Energy Decree' (title and standard limitation); elsewhere in the corpus and in law the Energy Decree (Energiedecreet) is the decree of 8 May 2009 and the 2010 act is the Energy Order (Energiebesluit).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'Energy Order (Energiebesluit) of 19 November 2010' wherever 'Energy Decree of 19 November 2010' appears.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37878ed823efdd760310a14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0cbd2f9ada39bae404b3a39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33fd99c215c92a09ee43d368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bacfb937ffb253147e8ab90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caf03d8689a4368b86adcbd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ed0be3a58bfa7ee522a6b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "280bf0e8c5812b8bfe398b424c60e0ffe3fda839bf1c3ceb0317b7e0db27bdde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction contractor fills in and signs the attestation whose content this ministerial decree prescribes for its customer's energy-premium file.",
+        "blind": true
+      },
+      "notes": "Verified art. 2, 6° a)-f) 1)-10) and art. 1, 4° (veranda) against the archived Gazette text; MD 25 February 2026 art. 3, 6° keeps the same points (Ug per NBN EN 673, veranda exclusion, dated photo). Complete and atomic; no duplicate ACTIVE record (lk-d9540f79 is the 2022 decree)."
+    },
+    {
+      "propositionId": "lk-66af3a45-2217-4cda-8790-87cf26131fa3",
+      "inputSha256": "56149e1a2ca9f0af85885565e77c707f80f5ac1086e125114211de2626884b12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dec270cc35d161f21cc24e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e05102350ef088b88c1ff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fdcfab887664b4c16f24c37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3b1b04519cce134fc817e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Rules on regulated access to the profession (federal establishment law or regional rules) were not read."
+      ],
+      "attestation": {
+        "propositionSha256": "56149e1a2ca9f0af85885565e77c707f80f5ac1086e125114211de2626884b12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company invoicing Brussels housing-improvement works must meet this contractor definition for its customer's premium.",
+        "blind": false
+      },
+      "notes": "Verified art. 1, 7° and 9° and art. 23 in the archived Justel text; the archived December 2026 recopy is textually identical, so no amendment appears. Art. 23, second paragraph (applications before 1 January 2022 keep the old rules) is historical and not material now. No duplicate."
+    },
+    {
+      "propositionId": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+      "inputSha256": "120c40b88827a30601d9510bf12212cff7567ca07779cacb81fd47a09a82c5fb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independently amendable rules with different actors: art. 12, § 1 (the applicant's admissibility conditions for filing: online form, complete art. 13 file, competent administration, within twelve months of the final-settlement invoice) and art. 16 (the administration's ninety-day decision period, the ninety-day completion period with a thirty-day extension on request, suspension and inadmissibility).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (1) art. 12, § 1: the applicant files on pain of inadmissibility via the online form, with a complete file under art. 13, with the competent administration, within twelve months of the invoice date containing the final settlement; and (2) art. 16: the administration notifies its decision within ninety days of receipt; an incomplete file is completed within ninety days (extendable by thirty days on request before expiry), the decision period is suspended meanwhile, otherwise the application is declared inadmissible.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d513a628d35a72b06873c154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0e5b2721f2481c544cd412b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "120c40b88827a30601d9510bf12212cff7567ca07779cacb81fd47a09a82c5fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The customer's twelve-month window runs from the contractor's final-settlement invoice, so a Brussels contractor's invoicing date matters.",
+        "blind": false
+      },
+      "notes": "Text of arts. 12, § 1 and 16 verified as quoted in the archived Justel text (identical December 2026 recopy). The legal content is correct; the only blocking issue is the compound structure. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-6b9fca99-f4a7-44e2-9b5e-c069549b3e2d",
+      "inputSha256": "1e44330f162a21ca8bed8d9723f307beeba4e965586660ba155e1b7d7e2e751a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the 2026 decree has the same points for exterior wall insulation except NBN B 62-002; MD 25 February 2026 art. 3, 3° f) also no longer has the floor-plan item 10) for buildings other than premium dwellings or residential buildings.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that MD 25 February 2026 art. 3, 3° has no floor-plan item for other buildings.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The records call the Energiebesluit of 19 November 2010 the 'Energy Decree' (title and standard limitation); elsewhere in the corpus and in law the Energy Decree (Energiedecreet) is the decree of 8 May 2009 and the 2010 act is the Energy Order (Energiebesluit).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'Energy Order (Energiebesluit) of 19 November 2010' wherever 'Energy Decree of 19 November 2010' appears.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0d82d27d97c82f95c9bc70f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68bbcc3e8af818211a685ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37878ed823efdd760310a14c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e44330f162a21ca8bed8d9723f307beeba4e965586660ba155e1b7d7e2e751a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction contractor fills in and signs the attestation whose content this ministerial decree prescribes for its customer's energy-premium file.",
+        "blind": true
+      },
+      "notes": "Verified art. 2, 3° a)-f) 1)-10) in the archived Gazette text and the repeal/saving of MD 25 February 2026 arts. 7-8. No duplicate (2026 rule is lk-0f5b23f0)."
+    },
+    {
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "inputSha256": "ca3e31be8776e99bfacfee25295268dce868552af2b9b2c5fbe46d689fb37369",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record presents itself as the full set of cavity-wall rules and minimum file content but omits binding parts of art. 2, 2°: point d) (lambda values used are determined per NBN B 62-002, an ETA or the CE marking and DoP) and, in point i), the declarations 7) (lambda determination), 10) (invoices only for (in)directly heated spaces) and 11) (floor plan for buildings other than (new) premium dwellings or residential buildings). A file built from this record would lack required declarations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e9"],
+          "proposedCorrection": "Add condition 2° d) and list items 7), 10) and 11) of 2° i); adjust the title to 'the contractor's signed attestation and evidence state at least the date, material, cost, m² filled, thickness, lambda value, the declarations on lambda determination, STS conformity, previously uninsulated cavity and heated spaces, and for other buildings a floor plan'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Limitations 2 and 3 repeat the same STS-garbling note; and the standard limitation calls the Energiebesluit 'Energy Decree'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the duplicated STS limitation and write 'Energy Order (Energiebesluit) of 19 November 2010'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30ed0be3a58bfa7ee522a6b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0d82d27d97c82f95c9bc70f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbcc3e8af818211a685ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["The STS documents (STS 71-1) are not archived."],
+      "attestation": {
+        "propositionSha256": "ca3e31be8776e99bfacfee25295268dce868552af2b9b2c5fbe46d689fb37369",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction contractor fills in and signs the attestation whose content this ministerial decree prescribes for its customer's energy-premium file.",
+        "blind": false
+      },
+      "notes": "Verified art. 2, 2° a)-i) 1)-11) in the archived Gazette text (full STS reference reads 'artikel 1, 1°, van het koninklijk besluit van 1 februari 2018'). The values 50 mm and 0.065 W/m.K are correct. No duplicate (2026 rule is lk-243bac97)."
+    },
+    {
+      "propositionId": "lk-99d01b58-b224-45b1-9a64-326855c98f37",
+      "inputSha256": "84585e2bc13a4b2fd71fb557ef65d18bcf4a658e6a80cd83180244bd26815fa9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The table columns are '< 12 kW', '> 12kW & <= 70 kW' and '> 70 kW'; the title's 'from 12 kW' for air-to-air puts exactly 12 kW in the upper class, which the text does not say (exactly 12 kW is in no column).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write 'above 12 kW' and state that exactly 12 kW is not covered by the table.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Annex 2 is in the same archived source; point 3 of its table gives, for air-to-air heat pumps, 160% Ns (≤ 12 kW, Regulation 206/2012) and Ns = COP/2.5 (> 12 kW), so the limitation that annex 2 was outside the batch can be replaced by the actual method.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the annex 2, point 3 method for air-to-air units without a combination label.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4ba102efbf7ce21290d173",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057d70cc8161df5b2bdd5efd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Delegated Regulations (EU) 811/2013 and 626/2011 and Regulation 813/2013 were not read for this item."
+      ],
+      "attestation": {
+        "propositionSha256": "84585e2bc13a4b2fd71fb557ef65d18bcf4a658e6a80cd83180244bd26815fa9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heat-pump installers in Flanders must supply the product label or fiche meeting these minima for the customer's premium file.",
+        "blind": false
+      },
+      "notes": "Verified annex 1 table, footnote and derogation, art. 3, 1°, e) and i) 8), and art. 8 in the archived Gazette text; MD 25 February 2026 arts. 7-8 repeal and saving. No duplicate (2026 annex is in lk-2012e33e/lk-5f137c2a)."
+    },
+    {
+      "propositionId": "lk-d4cec883-2b76-44c4-96ff-937adca08ba1",
+      "inputSha256": "4327705451bd7462d9eb408e0d53d00afd0b0a163caf83fcb160f8d18c80d2df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-95fa2b1eada15e39b9acb75e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90771842a33077e81a298818",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-745e5400088b8dabce23ebfc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4327705451bd7462d9eb408e0d53d00afd0b0a163caf83fcb160f8d18c80d2df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The visit checks works a Brussels contractor carried out and invoiced, so the company's job records may be relevant to its customer.",
+        "blind": false
+      },
+      "notes": "Verified art. 19 in the archived Justel text (identical December 2026 recopy); atomic, no notice period stated, consequence is refusal. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.3,
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.6,
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e"
+    }
+  ],
+  "notes": "Binding texts read in full from legal-sources on origin/main (a62467ad): MD 26 June 2025 (Gazette HTML), MD 25 February 2026 (Codex JSON), Energy Order Codex JSON and Codex HTML valid 7 January 2027 (arts. 6.4.1/1/4, 6.4.1/5, 7.19.1, 12.3.39), Energy Decree art. 1.1.3, Brussels decree of 31 March 2022 and its December 2026 recopy. Members in knownReviewExposure attested blind false; law verified independently."
+}

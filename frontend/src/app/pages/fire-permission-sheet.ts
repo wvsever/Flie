@@ -11,12 +11,14 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import type { FirePermissionFields, FirePermissionPage } from './fire-permission-rules';
+import { localToday } from '../shared/today';
 import { SHEET_LANGUAGES, SHEET_TEXT, type SheetLanguage } from './fire-permission-text';
 
 /**
  * The paper for the customer (BC61, ADR 0121): one page with the contractor's part filled in from
  * what is saved, and empty lines for the customer's information, the validity, the watching time
- * and the signatures. Flie signs, sends and decides nothing.
+ * and the signatures. A covering letter can print in front of it. Flie signs, sends and decides
+ * nothing.
  */
 @Component({
   selector: 'flie-fire-permission-sheet',
@@ -56,21 +58,36 @@ import { SHEET_LANGUAGES, SHEET_TEXT, type SheetLanguage } from './fire-permissi
       padding: 0.375rem;
       border: 1px solid currentColor;
     }
+    .fire-letter p {
+      margin: 0.75rem 0;
+    }
+    .fire-letter .addressee {
+      max-width: 20rem;
+      margin-left: auto;
+    }
+    .fire-letter .closing {
+      min-height: 6rem;
+    }
     @media print {
       body.printing-fire * {
         visibility: hidden;
       }
       /* What is neither around nor in the paper takes no room, so no empty page follows. */
-      body.printing-fire :not(:has(.fire-sheet), .fire-sheet, .fire-sheet *) {
+      body.printing-fire :not(:has(.fire-print), .fire-print, .fire-print *) {
         display: none;
       }
-      body.printing-fire .fire-sheet,
-      body.printing-fire .fire-sheet * {
+      body.printing-fire .fire-print,
+      body.printing-fire .fire-print * {
         visibility: visible;
       }
-      body.printing-fire .fire-sheet {
+      body.printing-fire .fire-print {
         position: absolute;
         inset: 0 0 auto 0;
+      }
+      body.printing-fire .fire-letter + .fire-sheet {
+        break-before: page;
+      }
+      body.printing-fire .fire-sheet {
         margin: 0;
         padding: 0;
         border: 0;
@@ -97,61 +114,93 @@ import { SHEET_LANGUAGES, SHEET_TEXT, type SheetLanguage } from './fire-permissi
         {{ i18n.t('fire.sheet.print') }}
       </button>
     </div>
-    <article class="fire-sheet" [lang]="language()" data-fire-sheet>
-      <h2>{{ fields().fireRisk ? text().fireTitle : text().infoTitle }}</h2>
-      @if (page().otherContractors) {
-        <p>
-          <strong>{{ text().otherContractors }}</strong>
-        </p>
-      }
-      <h3>{{ text().contractorPart }}</h3>
-      <p>{{ text().contractor }}: {{ company.name() }}</p>
-      <p>
-        {{ text().place }}: {{ page().workOrder.worksiteLabel }}, {{ page().workOrder.address }}
-      </p>
-      <p>{{ text().work }}: {{ page().workOrder.title }}</p>
-      <p>{{ text().day }}: {{ day(page().workOrder.plannedOn) }}</p>
-      @if (fields().fireRisk) {
-        <p>{{ text().kind }}: {{ kinds() }}</p>
-      }
-      <p>{{ text().risks }}:</p>
-      @if (fields().risks; as risks) {
-        <p class="typed">{{ risks }}</p>
-      } @else {
-        <div class="line"></div>
-      }
-      <p>{{ text().measures }}:</p>
-      @if (fields().measures; as measures) {
-        <p class="typed">{{ measures }}</p>
-      } @else {
-        <div class="line"></div>
-      }
-      <h3>{{ text().customerPart }}</h3>
-      @for (item of text().customerItems; track item) {
-        <p>{{ item }}:</p>
-        <div class="line"></div>
-      }
-      @if (fields().fireRisk) {
-        <h3>{{ text().permission }}</h3>
-        <p>{{ text().permissionText }}</p>
-        <p>{{ text().extra }}:</p>
-        <div class="line"></div>
-        <p>
-          {{ text().validFrom }} ____ / ____ / ________ {{ text().validUntil }} ____ / ____ /
-          ________
-        </p>
-        <p>{{ text().watch }}: ________</p>
-      }
-      <div class="signatures">
-        @for (who of fields().fireRisk ? text().signFire : text().signInfo; track who) {
-          <div>
-            <strong>{{ who }}</strong><br />
-            <span class="small">{{ text().signature }}</span>
+    <label class="choice">
+      <input
+        type="checkbox"
+        [checked]="letter()"
+        (change)="letter.set($any($event.target).checked)"
+      />
+      {{ i18n.t('fire.sheet.letter') }}
+    </label>
+    <div class="fire-print">
+      @if (letter()) {
+        <article class="fire-sheet fire-letter" [lang]="language()" data-fire-letter>
+          <p>{{ company.name() }}</p>
+          <div class="addressee">
+            <p>{{ text().letter.addressee }}:</p>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
           </div>
+          <p>{{ text().letter.date }}: {{ day(today) }}</p>
+          <p>
+            <strong>{{ filled(text().letter.subject) }}</strong>
+          </p>
+          <p>{{ text().letter.greeting }}</p>
+          @for (paragraph of paragraphs(); track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+          <div class="line"></div>
+          <p class="closing">{{ text().letter.closing }}<br />{{ company.name() }}</p>
+          <p class="small">{{ text().signature }}</p>
+        </article>
+      }
+      <article class="fire-sheet" [lang]="language()" data-fire-sheet>
+        <h2>{{ fields().fireRisk ? text().fireTitle : text().infoTitle }}</h2>
+        @if (page().otherContractors) {
+          <p>
+            <strong>{{ text().otherContractors }}</strong>
+          </p>
         }
-      </div>
-      <p class="small">{{ text().source }}</p>
-    </article>
+        <h3>{{ text().contractorPart }}</h3>
+        <p>{{ text().contractor }}: {{ company.name() }}</p>
+        <p>
+          {{ text().place }}: {{ page().workOrder.worksiteLabel }}, {{ page().workOrder.address }}
+        </p>
+        <p>{{ text().work }}: {{ page().workOrder.title }}</p>
+        <p>{{ text().day }}: {{ day(page().workOrder.plannedOn) }}</p>
+        @if (fields().fireRisk) {
+          <p>{{ text().kind }}: {{ kinds() }}</p>
+        }
+        <p>{{ text().risks }}:</p>
+        @if (fields().risks; as risks) {
+          <p class="typed">{{ risks }}</p>
+        } @else {
+          <div class="line"></div>
+        }
+        <p>{{ text().measures }}:</p>
+        @if (fields().measures; as measures) {
+          <p class="typed">{{ measures }}</p>
+        } @else {
+          <div class="line"></div>
+        }
+        <h3>{{ text().customerPart }}</h3>
+        @for (item of text().customerItems; track item) {
+          <p>{{ item }}:</p>
+          <div class="line"></div>
+        }
+        @if (fields().fireRisk) {
+          <h3>{{ text().permission }}</h3>
+          <p>{{ text().permissionText }}</p>
+          <p>{{ text().extra }}:</p>
+          <div class="line"></div>
+          <p>
+            {{ text().validFrom }} ____ / ____ / ________ {{ text().validUntil }} ____ / ____ /
+            ________
+          </p>
+          <p>{{ text().watch }}: ________</p>
+        }
+        <div class="signatures">
+          @for (who of fields().fireRisk ? text().signFire : text().signInfo; track who) {
+            <div>
+              <strong>{{ who }}</strong><br />
+              <span class="small">{{ text().signature }}</span>
+            </div>
+          }
+        </div>
+        <p class="small">{{ text().source }}</p>
+      </article>
+    </div>
   `,
 })
 export class FirePermissionSheet {
@@ -163,6 +212,27 @@ export class FirePermissionSheet {
   private readonly chosen = signal<SheetLanguage | null>(null);
   protected readonly language = computed(() => this.chosen() ?? this.i18n.language());
   protected readonly text = computed(() => SHEET_TEXT[this.language()]);
+  protected readonly letter = signal(false);
+  protected readonly today = localToday('Europe/Brussels');
+  /** The law is named only where it can apply: in Belgium, to a customer who employs people. */
+  protected readonly paragraphs = computed(() => {
+    const { letter } = this.text();
+    const { workOrder, otherContractors } = this.page();
+    const { fireRisk, customerEmploys } = this.fields();
+    const law =
+      workOrder.country !== 'BE' || customerEmploys === 'no'
+        ? []
+        : otherContractors
+          ? [letter.otherContractors]
+          : [fireRisk ? `${letter.law} ${letter.lawPermission}` : letter.law];
+    return [
+      this.filled(letter.planned),
+      letter.askInformation,
+      ...(fireRisk ? [letter.askPermission] : []),
+      ...law,
+      letter.returnTo,
+    ];
+  });
   protected readonly kinds = computed(() =>
     this.fields().kinds.length === 0
       ? '______________________'
@@ -170,6 +240,17 @@ export class FirePermissionSheet {
           .kinds.map((kind) => this.text().kinds[kind])
           .join(', '),
   );
+
+  /** Names the works, the place and the day in the letter's own sentence. */
+  protected filled(sentence: string): string {
+    const { title, worksiteLabel, address, plannedOn } = this.page().workOrder;
+    const facts: Readonly<Record<string, string>> = {
+      work: title,
+      place: `${worksiteLabel}, ${address}`,
+      day: this.day(plannedOn),
+    };
+    return sentence.replace(/\{(\w+)\}/g, (whole, name: string) => facts[name] ?? whole);
+  }
 
   protected languageKey(language: SheetLanguage): MessageKey {
     return `fire.sheet.language.${language}`;

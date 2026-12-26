@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-155037c14c32a6a5f9e84f41",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:35:15Z",
+  "assigned": [
+    "lk-00d2dad5-9d42-4fd1-aafa-a7dca7c49b0d",
+    "lk-02d6e8b8-c0f9-4d5b-a19c-4436a7c49b1e",
+    "lk-05b66646-67a3-46df-abce-17d5a7c49b1a",
+    "lk-06108d05-439a-49ec-a8b4-557ba7c49b00",
+    "lk-09caff0e-076e-4cc5-aebe-028ca7c49b07",
+    "lk-0b8820ae-c7f0-419b-ae77-124bc9e62d0b",
+    "lk-0d6b83ab-9b16-4829-a339-d474c9e62d08",
+    "lk-0e6d832e-1b3f-49f7-adf3-c6c4c9e62d10",
+    "lk-45146358-23e0-40cc-ad6a-a7ae8603c83e",
+    "lk-ed07ae54-5fec-46f3-bb9c-8987a4f68d5d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00d2dad5-9d42-4fd1-aafa-a7dca7c49b0d",
+      "inputSha256": "3962eb38b1e5489acd92176d44e2bcdb69180a9d82581de404839e5891e07997",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.53.6.3.2 sits in onderafdeling 5.53.6.3 \"Grondwaterwinningen voor de openbare watervoorziening\"; subrubriek 53.7 of the current indelingslijst (annex 1, version from 3 November 2026, unchanged in the 26 September 2027 version) covers groundwater abstraction for public water supply. The actor text does not say this, which invites misapplication to construction dewatering. A separate 20-year report under art. 5.53.6.3.2/1 (from 6 October 2024) is a different rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a groundwater abstraction for public water supply (subrubriek 53.7, onderafdeling 5.53.6.3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d6b83ab9b1648295339d474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00d2dad59d42dfd1eafaa7dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ca2bb2b687b1228c3b0499",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication (consolidated Codex text read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "3962eb38b1e5489acd92176d44e2bcdb69180a9d82581de404839e5891e07997",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to operators of public-water-supply groundwater abstractions (subrubriek 53.7), not ordinarily a construction company.",
+        "blind": true
+      },
+      "notes": "Read the archived VLAREM II Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (article, section scope and neighbouring articles, all shown open-ended); art. 5.53.6.3.2 matches the quotes; art. 5.53.6.3.1 and 5.53.6.3.2/1 read as context."
+    },
+    {
+      "propositionId": "lk-02d6e8b8-c0f9-4d5b-a19c-4436a7c49b1e",
+      "inputSha256": "ac7d5a0a1a3f22d1d2cc51a4fee6add9c05227ea864deab047cfdc8d51c4b6af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ae3701476f7e79e5faa5231a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d6e8b8c0f9bd5b919c4436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a5e9be407513beec617d45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication (consolidated Codex text read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "ac7d5a0a1a3f22d1d2cc51a4fee6add9c05227ea864deab047cfdc8d51c4b6af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Model-aircraft establishments under subrubriek 32.6 (art. 5.32.6.1) are outside construction activity.",
+        "blind": true
+      },
+      "notes": "Read the archived VLAREM II Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (article, section scope and neighbouring articles, all shown open-ended); art. 5.32.6.2 matches; scope art. 5.32.6.1 (subrubriek 32.6) and art. 5.32.6.3 read."
+    },
+    {
+      "propositionId": "lk-05b66646-67a3-46df-abce-17d5a7c49b1a",
+      "inputSha256": "15c593c52a7d0670b5e79490cc31277c94e550c70a7b10019e9b77c83c539560",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is described circularly as a facility in the scope of art. 5.2.2.3bis.3. The subsection scope (art. 5.2.2.3bis.1) is subrubriek 2.2.3 d) of the indelingslijst: storage and pre-treatment of clippings (maaisel) pending useful application.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of an establishment under subrubriek 2.2.3 d) (storage and pre-treatment of clippings), per art. 5.2.2.3bis.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05b6664667a3b6df1bce17d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0c07a9560fb3bce05a24d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication (consolidated Codex text read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "15c593c52a7d0670b5e79490cc31277c94e550c70a7b10019e9b77c83c539560",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns clippings storage/pre-treatment establishments (subrubriek 2.2.3 d)), not construction work.",
+        "blind": true
+      },
+      "notes": "Read the archived VLAREM II Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (article, section scope and neighbouring articles, all shown open-ended); art. 5.2.2.3bis.3 matches; arts. 5.2.2.3bis.1, 2 and 4 and rubric 2.2.3 of annex 1 (version from 3 November 2026) read."
+    },
+    {
+      "propositionId": "lk-06108d05-439a-49ec-a8b4-557ba7c49b00",
+      "inputSha256": "86baab860b5a45303f592285caa4d9db4df10438d3d41d0db2e3a99a44d04ed8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.2.2.4.3 is a sectoral condition in subafdeling 5.2.2.4 (establishments for storage and treatment of non-hazardous solid waste), within chapter 5.2 which applies to establishments in rubric 2 of the indelingslijst (art. 5.2.1.1). The actor \"operator handling collected bonded asbestos-containing C&D waste\" reads wider than that, e.g. as covering a demolition site; on-site temporary crushing installations have their own subafdeling 5.2.2.4bis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a classified establishment for storage and treatment of non-hazardous solid waste (VLAREM II subafdeling 5.2.2.4, rubric 2) that accepts collected bonded asbestos waste.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12bff5a63d0fd68cf8154a56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06108d05439a19ec28b4557b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0526ab84272b6643dc045a96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication (consolidated Codex text read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "86baab860b5a45303f592285caa4d9db4df10438d3d41d0db2e3a99a44d04ed8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company operates a classified rubric 2 storage/sorting establishment for construction and demolition waste.",
+        "blind": true
+      },
+      "notes": "Read the archived VLAREM II Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (article, section scope and neighbouring articles, all shown open-ended); art. 5.2.2.4.3 matches; arts. 5.2.1.1, 5.2.2.4.1, 5.2.2.4.2 and 5.2.2.4bis.1-5 read as context."
+    },
+    {
+      "propositionId": "lk-09caff0e-076e-4cc5-aebe-028ca7c49b07",
+      "inputSha256": "d7a6f5952f202370b6bc81f42983c0b518c66006a87e6d869653224dc76c8567",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e25512e09a647ef3cbf6ef2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09caff0e076eecc56ebe028c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-789cb4cd0ac94ee33d23d38e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication (consolidated Codex text read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "d7a6f5952f202370b6bc81f42983c0b518c66006a87e6d869653224dc76c8567",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of the Flemish Environment Agency, not of a company.",
+        "blind": true
+      },
+      "notes": "Read the archived VLAREM II Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (article, section scope and neighbouring articles, all shown open-ended); art. 2.3.7.8.1 matches."
+    },
+    {
+      "propositionId": "lk-0b8820ae-c7f0-419b-ae77-124bc9e62d0b",
+      "inputSha256": "ededafade28052fc748aa0d575e338341ca8ddb3003ec27eb3cba4051b8efe08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3213d60add37bf625fed6ff5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8820aec7f0019b8e77124b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f690caeffafc9e38df7d4dfd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication (consolidated Codex text read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "ededafade28052fc748aa0d575e338341ca8ddb3003ec27eb3cba4051b8efe08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Annex 5.2.4.1 (Annex A) safety assessment for underground waste storage sites, outside construction activity.",
+        "blind": true
+      },
+      "notes": "Read the archived VLAREM II Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (article, section scope and neighbouring articles, all shown open-ended); Bijlage 5.2.4.1, Annex A point 1.2 read (version from 1 August 2006); quote matches."
+    },
+    {
+      "propositionId": "lk-0d6b83ab-9b16-4829-a339-d474c9e62d08",
+      "inputSha256": "4ac0b8647b2e575ddeee69db06fe2b84044099084fce888641857c4bd3b3c046",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b96071522356b4d5a5d6789",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d6b83ab9b1648295339d474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00d2dad59d42dfd1eafaa7dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication (consolidated Codex text read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "4ac0b8647b2e575ddeee69db06fe2b84044099084fce888641857c4bd3b3c046",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns OVAM and landfill operators holding financial security, not construction companies.",
+        "blind": true
+      },
+      "notes": "Read the archived VLAREM II Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (article, section scope and neighbouring articles, all shown open-ended); art. 5.2.4.7.2 matches the quotes; art. 5.2.4.7.1 noted (version from 23 February 2017)."
+    },
+    {
+      "propositionId": "lk-0e6d832e-1b3f-49f7-adf3-c6c4c9e62d10",
+      "inputSha256": "54881e136c01332709307cc62845420e38e8d381b96b33bc8d3275bb141a09bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "\"Party classifying waste processing facilities\" is not an addressee of the scope provision. Art. 5.2.2.3.1 makes subafdeling 5.2.2.3 (storage and composting of green waste, GFT waste and organic-biological business waste) apply to establishments in subrubrieken 2.2.3 a), b) and c).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operators of establishments under subrubrieken 2.2.3 a)-c) (composting of green waste, GFT waste, organic-biological business waste).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication (consolidated Codex text read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "54881e136c01332709307cc62845420e38e8d381b96b33bc8d3275bb141a09bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Composting establishments are outside construction activity.",
+        "blind": true
+      },
+      "notes": "Read the archived VLAREM II Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (article, section scope and neighbouring articles, all shown open-ended); art. 5.2.2.3.1 matches; subafdeling 5.2.2.3 heading (replaced 4 October 2014) and rubric 2.2.3 a)-c) of annex 1 (version from 3 November 2026) read."
+    },
+    {
+      "propositionId": "lk-45146358-23e0-40cc-ad6a-a7ae8603c83e",
+      "inputSha256": "ddcb53eba1bf44b56484bdbb283ebfea3bbff905bf6cb1f3790bf4c0ed2aa219",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception (authority may refuse gravel under very heavy loads) and the condition (correct execution method for steeper paving) come only from the explanatory report, but the structured entries do not say \"per the report\", unlike the title and action. Also, the report says the slope is brought from 0.5% to 2%; it does not expressly call 0.5% the draft value.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Prefix the conditions and exceptions entries with \"Per the non-binding report\"; say \"brought from 0.5% to 2% (report)\" instead of \"raised from 0.5% in the draft\".",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f66fb89900e310db76464ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74c699d55b97d636f784c199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85c7c8de13fcf7dbe9bfb1d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10df3a5c3d9334df2a754865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56e2e3be5445b3e86ee7e848",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4c217994722083135499f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e2b826da31c506156d875fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ciw-rainwater-regulation-2023-technical-background-v1-3 (archived, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "ddcb53eba1bf44b56484bdbb283ebfea3bbff905bf6cb1f3790bf4c0ed2aa219",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Permeable paving and gravel paving are laid by construction and paving contractors.",
+        "blind": true
+      },
+      "notes": "Read the archived Codex text of the Rainwater Regulation 2023 (consolidated version valid on 07/12/2026): binding art. 2, 11° and art. 8 § 2, 1°, a) (2% slope) and arts. 21-22 match; the report passages match the quotes. The CIW technical background document was not read."
+    },
+    {
+      "propositionId": "lk-ed07ae54-5fec-46f3-bb9c-8987a4f68d5d",
+      "inputSha256": "90247fa7289f1a3f2a39f4f8591efaa5178a4bb1fd5b6cf2fda5b1d3ce5806d2",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states the tank duty unconditionally, but the same instrument limits it. Art. 4, first paragraph: the regulation does not apply where the rainwater infiltrates on own land in the unpaved zone (at least a quarter of the drained surface) without a drainage system other than gutters and downpipes. Art. 12: the permitting authority may grant exceptions on reasoned request. Art. 21: applications and notifications filed before 2 October 2023, and exempt works started before then, are not covered. None of these is in the record or linked by a relationship.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 4 first-paragraph infiltration exclusion, the art. 12 exception power and the art. 21 transitional rule as exceptions/conditions (with archived evidence), or add DEPENDS_ON/EXCEPTION_TO relationships to the existing art. 4 and arts. 21-22 records, with an art. 12 record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The bands use the horizontal roof area to be counted under art. 7 § 6 (only the new, rebuilt or converted constructions; for an extension, the extension area plus at least twice that area, capped at the existing roof; green roofs with at least 50 l/m² halved). The record defers § 6 to another batch, so the roof-area figure can be misread as the whole roof.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say that the roof area is the counted area under art. 7 § 6, or link the art. 7 § 6 record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-641c0b256ecdd9d03acdab91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984a8ea5d8c4c9b46133884a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c8bfc5127ad0734c6b1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80f7293c32cac4ca86e5134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a6d41f43628ca1f7ebce54c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publication (consolidated Codex text read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "90247fa7289f1a3f2a39f4f8591efaa5178a4bb1fd5b6cf2fda5b1d3ce5806d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and renovation companies build, rebuild, convert and extend dwellings subject to this duty.",
+        "blind": true
+      },
+      "notes": "Read the archived Codex text of the Rainwater Regulation 2023 (consolidated version valid on 07/12/2026): art. 7 §§ 1-7 match the quotes; arts. 2, 4, 5, 8, 12, 21 and 22 read. No duplicate: §§ 2 and 3 are separate records."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.3
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

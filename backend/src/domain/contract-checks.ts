@@ -29,7 +29,14 @@ export type ItemState = 'present' | 'missing';
 export const GUARANTEES = ['deposit', 'completion'] as const;
 export type Guarantee = (typeof GUARANTEES)[number];
 
-export const FACT_KEYS = ['breyne', 'architectRequired', 'offPremises', 'newOrConverted'] as const;
+export const FACT_KEYS = [
+  'breyne',
+  'architectRequired',
+  'offPremises',
+  'newOrConverted',
+  // The customer called for an urgent repair (BC79, ADR 0145).
+  'urgentRepair',
+] as const;
 export const AMOUNT_KEYS = ['depositCents', 'worksDoneCents', 'askedCents'] as const;
 export const DATE_KEYS = [
   'certificateGivenOn',
@@ -40,6 +47,10 @@ export const DATE_KEYS = [
   'firstReleaseOn',
   'finalOn',
   'secondReleaseOn',
+  // Work ordered at a customer's home (BC79, ADR 0145).
+  'withdrawalInfoOn',
+  'earlyStartAskedOn',
+  'withdrawnOn',
 ] as const;
 
 export type ContractFacts = Readonly<Record<(typeof FACT_KEYS)[number], Answer | null>> &
@@ -48,6 +59,8 @@ export type ContractFacts = Readonly<Record<(typeof FACT_KEYS)[number], Answer |
     /** An item not named here is not recorded. */
     readonly breyneItems: Readonly<Partial<Record<BreyneItem, ItemState>>>;
     readonly guarantee: Guarantee | null;
+    /** The share of the work done when the customer withdrew, in whole percent (BC79). */
+    readonly donePercent: number | null;
   };
 
 export interface ContractChecks extends ContractFacts {
@@ -73,6 +86,7 @@ export const EMPTY_CONTRACT_CHECKS: ContractChecks = {
   architectRequired: null,
   offPremises: null,
   newOrConverted: null,
+  urgentRepair: null,
   breyneItems: {},
   depositCents: null,
   worksDoneCents: null,
@@ -86,6 +100,10 @@ export const EMPTY_CONTRACT_CHECKS: ContractChecks = {
   firstReleaseOn: null,
   finalOn: null,
   secondReleaseOn: null,
+  withdrawalInfoOn: null,
+  earlyStartAskedOn: null,
+  withdrawnOn: null,
+  donePercent: null,
   version: 0,
 };
 
@@ -136,14 +154,28 @@ export function readContractFacts(body: Body): ContractFacts | Problem {
   if (guarantee === undefined) return { field: 'guarantee', reason: 'unknown' };
   const breyneItems = readItems(body['breyneItems']);
   if (breyneItems === undefined) return { field: 'breyneItems', reason: 'unknown' };
-  return { ...(read as unknown as ContractFacts), guarantee, breyneItems };
+  const donePercent = body['donePercent'] ?? null;
+  if (
+    donePercent !== null &&
+    (typeof donePercent !== 'number' ||
+      !Number.isInteger(donePercent) ||
+      donePercent < 0 ||
+      donePercent > 100)
+  )
+    return { field: 'donePercent', reason: 'range' };
+  return { ...(read as unknown as ContractFacts), guarantee, breyneItems, donePercent };
 }
 
 export function sameContractFacts(a: ContractFacts, b: ContractFacts): boolean {
   return (
-    [...FACT_KEYS, ...AMOUNT_KEYS, ...DATE_KEYS, 'guarantee' as const].every(
-      (key) => a[key] === b[key],
-    ) && BREYNE_ITEMS.every((item) => a.breyneItems[item] === b.breyneItems[item])
+    [
+      ...FACT_KEYS,
+      ...AMOUNT_KEYS,
+      ...DATE_KEYS,
+      'guarantee' as const,
+      'donePercent' as const,
+    ].every((key) => a[key] === b[key]) &&
+    BREYNE_ITEMS.every((item) => a.breyneItems[item] === b.breyneItems[item])
   );
 }
 

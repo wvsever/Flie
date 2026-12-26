@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-b1317e6b-b709-428b-9228-e8179d23d1ef",
+  "kind": "definition",
+  "title": "VEKA residential guidance page (not law): the residential renovation obligation applies to all residential building units, whether or not a domicile is registered, whether or not they are permanently inhabited and whether or not they have a recreational character, so also to holiday homes and second residences; the Energiebesluit defines a residential building as any building intended for individual or collective habitation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b",
+      "passageId": "p-b134a154a60949b85135934a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ja, de renovatieverplichting geldt voor alle residentiële gebouweenheden. Het maakt daarbij dus niet uit of er al dan niet een domicilie gevestigd is of er al dan niet permanente bewoning is en of er al dan niet een recreatief karakter is. De renovatieverplichting geldt dus ook voor vakantiewoningen en tweede verblijven."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-f50004e7d9f57bc9a33c9785",
+      "versionId": "1545945",
+      "versionStart": "2026-07-20",
+      "versionEnd": "2026-12-31",
+      "quote": "87° residentieel gebouw : elk gebouw dat bestemd is voor individuele of collectieve bewoning;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-7f474f39f87c56e8e5237458",
+      "versionId": "1552302",
+      "versionStart": "2027-01-01",
+      "versionEnd": "",
+      "quote": "87° residentieel gebouw : elk gebouw dat bestemd is voor individuele of collectieve bewoning;"
+    }
+  ],
+  "actor": {
+    "text": "New owners, building-right holders or long leaseholders of holiday homes and second residences in Flanders, as the page describes them.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "According to the page, treat a holiday home or second residence like any other residential unit for the renovation obligation.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Binding definition: Energiebesluit art. 1.1.1, § 2, 87° (versions from 20 July 2026 and from 1 January 2027): a residential building is any building intended for individual or collective habitation; it does not mention domicile, permanent occupation or recreational use.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "flemish-residential-renovation-obligation is a text-only snapshot of the Vlaanderen.be page 'Renovatieverplichting voor residentiële gebouwen' (authority INSTRUCTION): the administration's explanation, not law; it cannot change what the instruments require, and its snapshot date was not verified.",
+    "Whether a particular holiday home is 'bestemd voor ... bewoning' within 87° is the page's reading; no instrument read addresses holiday homes or second residences expressly. The main-purpose rule (lk-d0f5f39c-e254-47e7-8348-151b36b490dd) decides mixed-use units.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found separate rules of different authority in one record; this record states the page's reading on holiday homes and second residences. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the page's reading on holiday homes and second residences"
+    }
+  ]
+}

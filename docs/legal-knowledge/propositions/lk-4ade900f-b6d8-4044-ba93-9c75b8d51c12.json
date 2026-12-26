@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12",
   "kind": "deadline",
-  "title": "Historical transition for existing permitted or notified discharges",
+  "title": "VLAREM II art. 4.2.2.3.3 (subsection 4.2.2.3, discharge of company wastewater without dangerous substances, version from 1 August 2008): for existing permitted or notified discharges, the conditions of the subsection that are stricter than the situation before the final adoption of the municipal zoning plan take effect on the first day of the 29th month after that final adoption",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,28 +15,91 @@
       "versionStart": "2008-08-01",
       "versionEnd": "",
       "quote": "Voor de bestaande vergunde of gemelde lozingen gaan de voorwaarden van deze subafdeling die in strengere zin afwijken van de situatie zoals die bestond voor de definitieve vaststelling van het gemeentelijk zoneringsplan, in voege de eerste van de 29e maand na de definitieve vaststelling van het gemeentelijk zoneringsplan."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-8c6590ee880f7a94eb9e9b61",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Subafdeling 4.2.2.3. [Lozing van bedrijfsafvalwater dat geen gevaarlijke stoffen bevat, in de openbare riolering (verv. BVR 23 december 2011, art. 43, I: 31 maart 2012)]"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f3c31035d6bd16f1f0309ea1",
+      "versionId": "",
+      "versionStart": "2014-04-19",
+      "versionEnd": "",
+      "quote": "In een gemeente waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld, moet de lozing van bedrijfsafvalwater, dat geen gevaarlijke stoffen bevat, gelegen in het centraal gebied, het collectief geoptimaliseerde buitengebied en/of het collectief te optimaliseren buitengebied, beantwoorden aan de volgende algemene voorwaarden :"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-878ac20ba193d46bbf327089",
+      "versionId": "",
+      "versionStart": "2008-08-01",
+      "versionEnd": "",
+      "quote": "In een gemeente waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld, moet de lozing van bedrijfsafvalwater, dat geen gevaarlijke stoffen bevat, gelegen in het individueel te optimaliseren buitengebied, beantwoorden aan de voorwaarden van artikel 4.2.2.1.1."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43",
+      "passageId": "p-15128e1911ae8518f0c7f65f",
+      "versionId": "1237974",
+      "versionStart": "2014-04-19",
+      "versionEnd": "",
+      "quote": "ingevoegd bij het besluit van de Vlaamse Regering van 9 mei 2008 en gewijzigd bij het besluit van de Vlaamse Regering van 23 december 2011, wordt punt 7° vervangen door wat volgt"
     }
   ],
   "actor": {
-    "text": "Party responsible for existing permitted or notified discharges",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an existing permitted or notified discharge of company wastewater that contains no dangerous substances, governed by subsection 4.2.2.3 (arts. 4.2.2.3.1 and 4.2.2.3.2), in a municipality whose municipal zoning plan has been finally adopted. The article does not name the responsible person.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "action": {
-    "text": "Apply stricter conditions of the subdepartment following final municipal zoning plan adoption.",
+    "text": "Meets the conditions of subsection 4.2.2.3 that are stricter than the situation before the final adoption of the municipal zoning plan from the first day of the 29th month after that final adoption.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Subsection 4.2.2.3 is headed 'Lozing van bedrijfsafvalwater dat geen gevaarlijke stoffen bevat, in de openbare riolering'. Its conditions apply in a municipality whose municipal zoning plan has been finally adopted: art. 4.2.2.3.1 to discharges in the central area, the collectively optimised outer area and/or the collectively to be optimised outer area (general conditions), art. 4.2.2.3.2 to discharges in the individually to be optimised outer area (conditions of art. 4.2.2.1.1).",
+      "evidenceIds": ["e2", "e3", "e4"]
+    },
+    {
+      "text": "Only discharges that were already permitted or notified ('bestaande vergunde of gemelde lozingen') and only conditions that are stricter than the situation before the final adoption of the zoning plan.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
-      "text": "First day of the 29th month after final adoption of the plan.",
+      "text": "First day of the 29th month after the final adoption of the municipal zoning plan of the municipality concerned.",
       "evidenceIds": ["e1"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule.",
-    "Historical date or transition, not a new future compliance deadline."
+    "Read in the archived Codex plain-text VLAREM II (flemish-vlarem-ii-1995): art. 4.2.2.3.3 and art. 4.2.2.3.2 in their versions from 1 August 2008 and art. 4.2.2.3.1 in its version from 19 April 2014, all without end date; the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 lists the same open-ended versions. The authentic Belgian Official Gazette text, permit conditions and the dates on which municipal zoning plans were finally adopted were not checked. Actor may be implicit. Empty arrays are not findings of absence. No executable rule.",
+    "The transition runs from the final adoption of each municipal zoning plan and is open-ended in the archived text, so it also applies to plans adopted later; it is not limited to a past date. The text does not say how it applies to conditions added by later versions of art. 4.2.2.3.1.",
+    "LR5 improvement 2026-12-25: the scope of subsection 4.2.2.3 (heading and arts. 4.2.2.3.1 and 4.2.2.3.2) was added to the title, actor and conditions; the statement that the rule is only a historical transition was replaced by the running transition from each plan's final adoption."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2014-04-19",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+      "note": "Later than strictly necessary. VLAREM II art. 4.2.2.3.3, which holds the transition rule, is archived in its version from 1 August 2008. The date is that of the archived version of art. 4.2.2.3.1, whose point 7° was replaced on that day. This is the start of the rule in this wording; for each municipality the stricter conditions start on the first day of the 29th month after the final adoption of its zoning plan, which can be earlier or later."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex text shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

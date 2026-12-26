@@ -1,0 +1,232 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { Api } from '../api/api';
+import { CompanyProfile } from '../company/company.service';
+import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
+import { FormField, type FieldOption } from '../shared/form-field';
+import { PageRun, RunMessage } from '../shared/page-run';
+import { resizeForUpload } from '../shared/photo-resize';
+import { localToday } from '../shared/today';
+import { ENERGY_PARTS, type EnergyPart } from './energy-rules';
+import {
+  DOCUMENT_KINDS,
+  DOCUMENT_MAX_BYTES,
+  DOCUMENT_TITLE_MAX,
+  type DocumentKind,
+  type ProjectDocument,
+  type ProjectDocuments,
+} from './project-document-rules';
+
+const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+/**
+ * A project's documents for administrators (BC40, BC62, ADR 0188): the list with each file to
+ * download or remove, and a form to add one. With `parts` it shows only product documents, to add
+ * per part of the energy evidence. The page that holds it reads the list again after a change.
+ */
+@Component({
+  selector: 'flie-project-documents',
+  imports: [FormField, RunMessage],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ul class="rows">
+      @for (one of shown(); track one.id) {
+        <li class="row" data-document>
+          <div class="row-main">
+            <a
+              class="row-title"
+              [href]="'/api/v1/project-documents/' + one.id + '/file'"
+              download
+              >{{ one.title }}</a
+            >
+            <span class="row-meta">{{ details(one) }}</span>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            [attr.aria-label]="i18n.t('certificates.removeOne', { name: one.title })"
+            [disabled]="run.busy()"
+            (click)="remove(one)"
+          >
+            {{ i18n.t('certificates.remove') }}
+          </button>
+        </li>
+      } @empty {
+        <li class="muted">{{ i18n.t('documents.none') }}</li>
+      }
+    </ul>
+    <flie-run-message [run]="run" />
+    @if (!stored().ready) {
+      <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
+    } @else {
+      <form class="form" (submit)="$event.preventDefault(); add()">
+        @if (parts() === null) {
+          <flie-form-field
+            name="document-kind"
+            kind="select"
+            [label]="i18n.t('documents.kind')"
+            [options]="kindOptions()"
+            [value]="kind()"
+            (valueChange)="kind.set($any($event))"
+          />
+        } @else {
+          <flie-form-field
+            name="document-part"
+            kind="select"
+            [label]="i18n.t('documents.part')"
+            [options]="partOptions()"
+            [value]="part()"
+            (valueChange)="part.set($event)"
+          />
+        }
+        <flie-form-field
+          name="document-title"
+          [label]="i18n.t('documents.name')"
+          [hint]="i18n.t('documents.nameHint')"
+          [required]="true"
+          [max]="titleMax"
+          [value]="title()"
+          (valueChange)="title.set($event)"
+        />
+        <div class="field">
+          <label class="field-label" for="document-file">{{ i18n.t('documents.file') }}</label>
+          <input
+            id="document-file"
+            type="file"
+            accept="application/pdf,image/*"
+            aria-describedby="document-file-hint"
+            (change)="pick($event)"
+          />
+          <p id="document-file-hint" class="small muted">{{ i18n.t('documents.fileHint') }}</p>
+        </div>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="run.busy() || file() === null || title().trim() === ''"
+        >
+          {{ i18n.t('documents.add') }}
+        </button>
+      </form>
+    }
+  `,
+})
+export class ProjectDocumentList {
+  readonly projectId = input.required<string>();
+  readonly stored = input.required<ProjectDocuments>();
+  /** Only product documents, for these parts of the energy evidence; null shows every document. */
+  readonly parts = input<readonly EnergyPart[] | null>(null);
+  readonly changed = output();
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly company = inject(CompanyProfile);
+  protected readonly titleMax = DOCUMENT_TITLE_MAX;
+
+  protected readonly kind = signal<DocumentKind>('product');
+  protected readonly part = signal('');
+  protected readonly title = signal('');
+  protected readonly file = signal<File | null>(null);
+  protected readonly run = new PageRun(this.i18n, () => {
+    this.changed.emit();
+    return Promise.resolve();
+  });
+  /** Kept until its file is stored, so trying again after a lost answer adds nothing twice. */
+  private request: { readonly id: string; readonly facts: string; readonly file: File } | null =
+    null;
+
+  protected readonly shown = computed(() =>
+    this.stored().documents.filter(({ kind }) => this.parts() === null || kind === 'product'),
+  );
+  protected readonly kindOptions = computed((): FieldOption[] =>
+    DOCUMENT_KINDS.map((kind) => ({ value: kind, label: this.i18n.t(`documents.kind.${kind}`) })),
+  );
+  protected readonly partOptions = computed((): FieldOption[] => [
+    { value: '', label: this.i18n.t('documents.noPart') },
+    ...(this.parts() ?? []).map((part) => ({
+      value: part,
+      label: this.i18n.t(`energy.part.${part}`),
+    })),
+  ]);
+
+  protected details(one: ProjectDocument): string {
+    const day = localToday(this.company.timeZone(), new Date(one.addedAt));
+    return [
+      this.i18n.t(`documents.kind.${one.kind}`),
+      one.part === null ? null : this.i18n.t(`energy.part.${one.part}`),
+      `${one.contentType === 'application/pdf' ? 'PDF' : this.i18n.t('documents.photo')}, ${this.size(one.sizeBytes)}`,
+      this.i18n.formatLocalDate(day),
+    ]
+      .filter((text) => text !== null)
+      .join(' · ');
+  }
+
+  private size(bytes: number): string {
+    return `${Math.max(1, Math.round(bytes / 1024)).toLocaleString(this.i18n.locale())} kB`;
+  }
+
+  protected pick(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0] ?? null;
+    this.file.set(file);
+    // The file's own name is a fair first title; it can be changed before adding.
+    if (file !== null && this.title().trim() === '')
+      this.title.set(file.name.replace(/\.[^.]*$/, '').slice(0, DOCUMENT_TITLE_MAX));
+  }
+
+  protected async add(): Promise<void> {
+    const file = this.file();
+    if (file === null || this.run.busy()) return;
+    const bytes = await this.prepared(file);
+    if (typeof bytes === 'string') {
+      this.run.message.set({ text: this.i18n.t(bytes), error: true });
+      return;
+    }
+    const facts = {
+      kind: this.parts() === null ? this.kind() : 'product',
+      title: this.title().trim(),
+      part: ENERGY_PARTS.find((part) => this.parts() !== null && part === this.part()) ?? null,
+    };
+    const same = JSON.stringify(facts);
+    if (this.request?.file !== file || this.request.facts !== same)
+      this.request = { id: crypto.randomUUID(), facts: same, file };
+    const { id } = this.request;
+    const added = await this.run.do(async () => {
+      await this.api.send('POST', `/projects/${this.projectId()}/documents`, { id, ...facts });
+      await this.api.send('PUT', `/project-documents/${id}/file`, bytes);
+    }, 'documents.added');
+    if (!added) return;
+    this.request = null;
+    this.title.set('');
+    this.file.set(null);
+    const chooser = document.querySelector<HTMLInputElement>('#document-file');
+    if (chooser !== null) chooser.value = '';
+  }
+
+  /** A PDF as it is; a photo made smaller only when Flie would refuse it. */
+  private async prepared(file: File): Promise<Blob | MessageKey> {
+    const keep = file.type === 'application/pdf' || PHOTO_TYPES.includes(file.type);
+    if (file.size === 0) return 'products.refused.size';
+    if (keep && file.size <= DOCUMENT_MAX_BYTES) return file;
+    if (file.type === 'application/pdf') return 'products.refused.size';
+    if (!file.type.startsWith('image/')) return 'documents.wrongType';
+    try {
+      return await resizeForUpload(file, 3200);
+    } catch {
+      return 'photos.unreadable';
+    }
+  }
+
+  protected async remove(one: ProjectDocument): Promise<void> {
+    if (!window.confirm(this.i18n.t('documents.confirmRemove', { name: one.title }))) return;
+    await this.run.do(
+      () => this.api.send('DELETE', `/project-documents/${one.id}`),
+      'records.removed',
+    );
+  }
+}

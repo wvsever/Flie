@@ -42,7 +42,7 @@ interface PapersView {
   readonly version: number;
 }
 
-const FIELDS = ['contact', 'officer', 'transfers', 'duty', 'measures'] as const;
+const FIELDS = ['contact', 'officer', 'transfers', 'duty', 'customerDuty', 'measures'] as const;
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'stale-version': 'privacyPapers.stale',
   'settings-changed': 'privacyPapers.settingsChanged',
@@ -74,6 +74,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
     @media print {
       body.printing-paper * {
         visibility: hidden;
+      }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-paper:has(.privacy-paper)
+        :not(:has(.privacy-paper), .privacy-paper, .privacy-paper *) {
+        display: none;
       }
       body.printing-paper .privacy-paper,
       body.printing-paper .privacy-paper * {
@@ -270,6 +275,7 @@ export class PrivacyPapersPage implements OnInit {
     officer: '',
     transfers: '',
     duty: '',
+    customerDuty: '',
     measures: '',
     bases: {},
   });

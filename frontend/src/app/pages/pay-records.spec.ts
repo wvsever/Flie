@@ -11,6 +11,7 @@ import { SupplementHoursPage } from './supplement-hours';
 
 // BC35, ADR 0118: hours with a supplement and own tools per worker; synthetic data.
 const ANN = '11111111-1111-4111-8111-111111111111';
+const BOB = '22222222-2222-4222-8222-222222222222';
 const today = localToday('Europe/Brussels');
 const month = today.slice(0, 7);
 const HOURS = '/api/v1/payroll/supplement-hours';
@@ -31,7 +32,10 @@ function open(page: Type<unknown>): void {
 }
 const workers = (): void => {
   http.expectOne('/api/v1/workers').flush({
-    workers: [{ id: ANN, displayName: 'Ann (demo)', userId: null, active: true, erased: false }],
+    workers: [
+      { id: ANN, displayName: 'Ann (demo)', userId: null, active: true, erased: false },
+      { id: BOB, displayName: 'Bob (demo)', userId: null, active: true, erased: false },
+    ],
   });
 };
 const set = (selector: string, value: string, event = 'change'): void => {
@@ -72,6 +76,7 @@ describe('pay records (BC35)', () => {
     root.querySelector('form')?.requestSubmit();
     await settle(fixture);
     expect(text()).toContain('Enter the time in hours');
+    root.querySelector<HTMLInputElement>('flie-crew-picker input')?.click();
     set('#supplement-time', '1:30', 'input');
     root.querySelector('form')?.requestSubmit();
     const sent = http.expectOne((r) => r.method === 'POST' && r.url === HOURS);
@@ -85,11 +90,44 @@ describe('pay records (BC35)', () => {
     const value = sent.request.body as { id: string };
     sent.flush({ hours: value, replayed: false }, { status: 201, statusText: 'Created' });
     await settle(fixture);
+    const second = http.expectOne((r) => r.method === 'POST' && r.url === HOURS);
+    expect(second.request.body).toMatchObject({ workerId: BOB, supplement: 'torch', minutes: 90 });
+    second.flush({}, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    expect(text()).toContain('Recorded for Ann (demo) and Bob (demo):');
     http
       .expectOne(`${HOURS}?month=${month}`)
       .flush({ month, specialWork: true, shiftHours: false, hours: [value] });
     await settle(fixture);
     expect(root.querySelector(`[data-worker="${ANN}"]`)?.textContent).toContain('Ann (demo)');
+  });
+
+  it('compares each line of a day with the approved time', async () => {
+    const one = (id: string, day: string, minutes: number) => ({
+      id,
+      workerId: ANN,
+      date: `2026-06-${day}`,
+      supplement: 'torch',
+      caseNo: 0,
+      minutes,
+    });
+    open(SupplementHoursPage);
+    http.expectOne(`${HOURS}?month=${month}`).flush({
+      month,
+      specialWork: true,
+      shiftHours: false,
+      hours: [one('a', '01', 300), one('b', '02', 300), one('c', '03', 60)],
+      approved: [
+        { workerId: ANN, date: '2026-06-01', minutes: 299 },
+        { workerId: ANN, date: '2026-06-02', minutes: 300 },
+      ],
+    });
+    workers();
+    await settle(fixture);
+    const notes = [...root.querySelectorAll('[data-note]')].map((note) =>
+      note.getAttribute('data-note'),
+    );
+    expect(notes).toEqual(['longer-than-approved', 'none-approved']);
   });
 
   it('records whose tools are complete, and says when the company keeps none of it', async () => {

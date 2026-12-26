@@ -20,6 +20,8 @@ test.beforeEach(async ({ baseURL }) => {
 test('a worker submits a receipt offline, it arrives once on reconnect, a rejection keeps its reason and the corrected receipt is sent again', async ({
   browser,
 }) => {
+  // Five sign-ins and two trips offline: about 35 seconds, and more on a busy runner.
+  test.setTimeout(120_000);
   const note = `Quay car park ${String(Date.now())} (demo)`;
   const workerContext = await browser.newContext();
   const worker = await workerContext.newPage();
@@ -137,9 +139,18 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
   const office = await officeContext.newPage();
   await signInAs(office, /Alex Admin/);
   await office.goto('/expense-receipts');
+  // First marked as paid by the company itself: it leaves the list, and is put back.
+  const payBack = office.getByRole('button', {
+    name: /^Record as paid back to Robin Worker \(demo\)/,
+  });
+  await office.getByRole('button', { name: /^No repayment needed for Robin Worker/ }).click();
+  await expect(office.getByText(/^Recorded that no repayment is needed for Robin/)).toBeVisible();
+  await expect(payBack).toHaveCount(0);
+  await office.getByText(/^Paid back or not needed/).click();
   await office
-    .getByRole('button', { name: /^Record as paid back to Robin Worker \(demo\)/ })
+    .getByRole('button', { name: /^Undo: Robin Worker \(demo\): €12\.80 .*no repayment needed$/ })
     .click();
+  await payBack.click();
   await expect(office.getByText(/^Recorded as paid back to Robin Worker/)).toBeVisible();
   // Right under the download button: large enough to tap, whatever font is installed.
   const link = await office.locator('a[data-invoice-export]').boundingBox();
@@ -149,4 +160,28 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
   await worker.reload();
   await expect(corrected).toContainText('Paid back on');
   await workerContext.close();
+});
+
+test('a worker withdraws a receipt sent by mistake', async ({ page }) => {
+  const note = `Sent twice ${String(Date.now())} (demo)`;
+  await signInAs(page, /Robin Worker/);
+  await page.getByRole('link', { name: 'Add a receipt' }).click();
+  await page
+    .getByLabel('Take a photo')
+    .setInputFiles({ name: 'receipt.png', mimeType: 'image/png', buffer: PNG });
+  await expect(page.getByText(/Photo ready/)).toBeVisible();
+  await page.getByLabel('Amount in euro').fill('7,40');
+  await page.getByLabel('Note (optional)').fill(note);
+  await page.getByRole('button', { name: 'Submit receipt' }).click();
+  const mine = page.getByRole('region', { name: 'My receipts' });
+  const row = mine.getByRole('listitem').filter({ hasText: note });
+  await expect(row).toContainText('Waiting for a decision');
+  await expectNoAxeViolations(page);
+  page.once('dialog', (dialog) => void dialog.accept());
+  await row.getByRole('button', { name: /^Withdraw: / }).click();
+  await expect(page.getByText('Receipt withdrawn. It was deleted with its photo.')).toBeVisible();
+  await expect(row).toHaveCount(0);
+  await page.reload();
+  await expect(mine).toBeVisible();
+  await expect(row).toHaveCount(0);
 });

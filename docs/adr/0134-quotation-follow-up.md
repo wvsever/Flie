@@ -23,3 +23,18 @@ An automatic message, the validity on the printed quotation, and a day filled in
 
 - **Refusing an answer after the last day.** Rejected: whether a late answer binds is for the company and its customer.
 - **Free text for the reason.** Rejected: it invites notes about a customer and cannot be counted.
+
+## Amendment: on the printed quotation (24 December 2026)
+
+The customer's copy shows the last day of the price when one was recorded ([ADR 0172](0172-links-between-papers.md)).
+
+## Amendment: by e-mail (24 December 2026)
+
+An administrator can e-mail the question from the same page, as a company choice that is off by default ([ADR 0190](0190-letters-by-email.md)).
+
+## Amendment: how long a price holds, and amounts lost (25 December 2026)
+
+Accepted by the agent for [BC69](../belgian-construction/bc69.md). No migration and no new route.
+
+- Three buttons fill in the last day of the price as 30, 60 or 90 days after the day of sending, which is not counted. The office still saves it. Flie fills in nothing by itself, and no saved text sets a period.
+- The count per reason also shows the amounts of those quotations, including VAT, with each quotation's newest version only.

@@ -1,0 +1,752 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b1596bb418c51c2d51979892",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+  "startedAt": "2026-12-25T01:10:19Z",
+  "completedAt": "2026-12-25T01:18:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+    }
+  ],
+  "assigned": [
+    "lk-07983445-3234-4059-8f52-dec13f724d77",
+    "lk-10885ed8-e295-4d8f-9338-c00a6656ca4d",
+    "lk-2b598193-1e4f-402e-8e75-3547e942dff1",
+    "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa",
+    "lk-48d73861-73f9-4685-834d-f7e6d4c94a41",
+    "lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7",
+    "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+    "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+    "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+    "lk-a2bb5489-4344-4934-9ac8-a2b8017c3d3b",
+    "lk-dcf99cc7-bdd1-4287-8618-990ab9fbf4f0",
+    "lk-ef961a23-febd-4beb-85a0-25a771461ead"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-07983445-3234-4059-8f52-dec13f724d77",
+      "inputSha256": "6aa67980608a7343b1a71d1c6302449eec1c25d8440f33a7937f5d47b07fccb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "explanation": "Compliance with 'in dienst genomen' depends on the commissioning-date definition of Energiebesluit art. 6.7.1, third paragraph (date of the admissible and complete notification of the operational installation to the grid operator, else the VREG notification date), which the record does not mention.",
+          "proposedCorrection": "Add a limitation pointing to art. 6.7.1, third paragraph, for when panels count as in service."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "explanation": "The Codex consolidation valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07) shows art. 6.7.3 still in the version from 16 April 2026, and the archived amending BVR of 12 December 2025 (art. 46) shows which §1 wording changed (fourth paragraph 5°, sixth paragraph reference year, new eighth paragraph on a ministerial date); the first paragraph was not amended by that decree. The limitation could say this instead of only 'no future version archived'.",
+          "proposedCorrection": "Cite the 7 January 2027 consolidation and the 12 December 2025 amending decree in the version limitation; keep the pre-8 January 2026 wording UNKNOWN."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4564493775c1c64a44f3c9fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-644e6de45eb2fe5f5dbd8c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-161b068f659f8e363058334a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb96500e1cf608af1beb46ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2ff005ecb20d1171a889557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a2e55cb8ab5767c3b34ff35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c75a6251f4308b764f4d9a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a937fc076d6f6a86c654dfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89442a12d13b6d0558daa94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6aa67980608a7343b1a71d1c6302449eec1c25d8440f33a7937f5d47b07fccb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to a construction company only as owner, emphyteutic lessee or building-right holder of buildings on an offtake point above 1 GWh; the record says so."
+      },
+      "notes": "Quotes e1-e5 match Codex version 1536384/1471367 and the 7 Jan 2027 consolidation; actor, 1 GWh strict test, 2021/2022 and from-2023 cohorts, 10% exemption with no-consumption derogation and in solidum liability correct. Arts. 6.7.5/1 (900 MWh exception) and 6.7.6 read; no duplicate active record of art. 6.7.3, § 1 found."
+    },
+    {
+      "propositionId": "lk-10885ed8-e295-4d8f-9338-c00a6656ca4d",
+      "inputSha256": "cd3cfdfb3ec39eac2206db7cd0e1e254f9cb2fd168954ff872f74c7273dd2231",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66a0edf05becc1915f8f41a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cd3cfdfb3ec39eac2206db7cd0e1e254f9cb2fd168954ff872f74c7273dd2231",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Enabling power only; the record says no obligation for a contractor as such and points to the operative Energiebesluit records."
+      },
+      "notes": "Art. 7.7.3 (Codex 1540854, from 21 March 2026, no future version in the archive's future-version list) read in full; enabling power, modalities, >1 GWh, public 500/250/100 MWh 'minimaal' thresholds stated exactly; correctly framed as a power, not an operative duty. No duplicate active record of the enabling power found (lk-b02d3e2f covers the demolition/roof deferral)."
+    },
+    {
+      "propositionId": "lk-2b598193-1e4f-402e-8e75-3547e942dff1",
+      "inputSha256": "0da35a3292d418daa1f79a4969fa9ce5473e910752361b8bbbad47d0b9ea0b1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2ed84fcd3c122ab99417df9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5316a914f85d802719b99a05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0da35a3292d418daa1f79a4969fa9ce5473e910752361b8bbbad47d0b9ea0b1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Relevant where a construction company is declarant for renovation or other EPB works."
+      },
+      "notes": "§ 1/1 quoted exactly; six-year limit from grant or notification and phasing rule correct; limitation on the reach of the derogation powers is accurate (they name § 1 only). No duplicate active record."
+    },
+    {
+      "propositionId": "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa",
+      "inputSha256": "c5f1013c4ef0cc08adb0718e8877191a4e1c1bc06294b84d700e3f62d6ae8388",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The exception says that for the 250 MWh cohort 'the text does not say which year' the three preceding calendar years precede. The binding amending act, BVR of 12 December 2025 on various energy and climate provisions (archived, Gazette 29 December 2025), art. 50, 2°, replaces in art. 6.7.8, § 1, sixth paragraph, the words 'voorafgaande kalenderjaren' each time ('telkens') by 'kalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden'; art. 50, 2° is not among the provisions art. 95 leaves to a ministerial date. The Codex consolidation (version 1536390 and the 7 January 2027 consolidation) applied that replacement only to the 100 MWh sentence, so the quoted e4 wording is an apparent consolidation omission. The record presents an ambiguity that the binding text resolves (three years before the year of first exceedance of 250 MWh), which changes how the exemption is computed.",
+          "proposedCorrection": "Cite art. 50, 2° and 3° and art. 95 of the BVR of 12 December 2025 as evidence; state that under the amending act the 250 MWh exemption, like the 100 MWh one, looks at the three calendar years before the year in which the threshold was first exceeded; record that the Codex consolidation still shows 'drie voorafgaande kalenderjaren' in the first sentence and that the amending act, not the consolidation, governs; keep the in-force date of art. 50, 2° as stated in the archive (not expressly set) rather than inventing one."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "explanation": "As for the general rule, when panels count as 'in dienst genomen' follows from art. 6.7.1, third paragraph (notification date), which the record does not mention.",
+          "proposedCorrection": "Add a limitation pointing to art. 6.7.1, third paragraph."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35c601bef69a7465d227c02c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eead70fd32cd38618467da73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2a82d8e0bbec70cb039787d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-644e6de45eb2fe5f5dbd8c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-161b068f659f8e363058334a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55cacae7b59adecd3f1796a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2ff005ecb20d1171a889557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55145d71b103521a3272ae7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a2e55cb8ab5767c3b34ff35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bafbd0b0b0c446002e9ae33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89442a12d13b6d0558daa94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c5f1013c4ef0cc08adb0718e8877191a4e1c1bc06294b84d700e3f62d6ae8388",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies only to public organisations as sole right holders; relevant to a construction company only as such or as counterpart, as the record states."
+      },
+      "notes": "Quotes e1-e8 match Codex 1536390; actor (sole public right holders via art. 6.7.6), 250 MWh and 100 MWh cohorts, deadlines and in solidum rule correct. Only blocker: the 250 MWh exemption reference year is settled by the amending act (art. 50, 2°, BVR 12 Dec 2025) but the record calls it unstated. Art. 6.7.10/1 read."
+    },
+    {
+      "propositionId": "lk-48d73861-73f9-4685-834d-f7e6d4c94a41",
+      "inputSha256": "6611c8ab76aa08a24f24dcccae3a5af0faf1bb7cbbb9809db5d34692811bc878",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2ed84fcd3c122ab99417df9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0a48dea3c8b4e60ca5f684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5316a914f85d802719b99a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae682ffec70ff4ff862bf4ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c337a17ec2744acc2a870ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-590cd4b6ab19db68d5fd00f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6611c8ab76aa08a24f24dcccae3a5af0faf1bb7cbbb9809db5d34692811bc878",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company as building owner/declarant (aangifteplichtige) of a new EPB building is directly concerned; the filing is by the EPB reporter on its behalf."
+      },
+      "notes": "Art. 11.1.8 (Codex 1540858, from 1 March 2026) read in full, with arts. 11.1.1 and 11.1.5 and Energiebesluit art. 9.1.30, § 4 (unchanged in the 7 Jan 2027 consolidation). Triggers, 12-month and 6-year limits, phasing derogation and derogation powers stated correctly, with the pre-1 March 2026 wording kept UNKNOWN. No duplicate active record."
+    },
+    {
+      "propositionId": "lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7",
+      "inputSha256": "f4b768773a605b5293835601db7f9965e2bbc6eaeceecd8cec4a57ea86a40731",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "explanation": "The record joins three filing-deadline rules of art. 11.1.8 with different building categories and triggers (§ 1 new buildings, § 1/1 other buildings, § 1 fourth paragraph 2006 cohort).",
+          "resolutionNote": "Resolved by successors lk-48d73861, lk-2b598193 and lk-ef961a23, which carry all its claims; kept as SPLIT history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2ed84fcd3c122ab99417df9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5316a914f85d802719b99a05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-48d73861-73f9-4685-834d-f7e6d4c94a41",
+        "lk-2b598193-1e4f-402e-8e75-3547e942dff1",
+        "lk-ef961a23-febd-4beb-85a0-25a771461ead"
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f4b768773a605b5293835601db7f9965e2bbc6eaeceecd8cec4a57ea86a40731",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "SPLIT history record; not to be cited."
+    },
+    {
+      "propositionId": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+      "inputSha256": "09e06dc7a8076cce4b431b86c86104ec74c39fb031d622063c9fbe5cb2485404",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e4", "e6"],
+          "explanation": "The record joins independently amendable rules of art. 13.4.7/1 with different triggers, consequences and actors: (1) § 1, first paragraph: VEKA may require a reporter who repeatedly makes errors to pass an exam within a set period, failing which the reporter is suspended until passing; (2) § 1, second paragraph, first sentence: VEKA may suspend for a period it sets or permanently withdraw the recognition of a reporter showing manifest incompetence, not meeting recognition conditions or breaching art. 11.1.6/1, § 1, second paragraph; (3) Flemish Government powers (exam before lifting a suspension; additional conditions for lifting), a different actor; (4) § 2: the reporter's appeal to the minister with a deemed-granted rule. The title and 'reference' kind do not identify any one rule.",
+          "proposedCorrection": "Split into at least: the repeated-error exam and automatic suspension (§ 1, first paragraph); the suspension/withdrawal grounds (§ 1, second paragraph, first sentence, with the art. 11.1.6/1 incompatibilities as condition); the Government's delegated powers on lifting a suspension (§ 1, second paragraph, second sentence, and fourth paragraph); and the appeal to the minister (§ 2). Carry the legal-person extension (third paragraph, with its UNKNOWN natural persons) into the two sanction records. Keep this record as SPLIT history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65fa56880ba1193199e5d133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09e06dc7a8076cce4b431b86c86104ec74c39fb031d622063c9fbe5cb2485404",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Addressed to recognised EPB reporters, not contractors; art. 11.1.6/1 makes the reporter function incompatible with contracting, as the record says."
+      },
+      "notes": "Quotations e1-e9 are exact (art. 13.4.7/1 Codex 1540877, art. 11.1.6/1, art. 1.1.3, 127°) and the content is otherwise accurate, including the UNKNOWN natural persons; only atomicity blocks. No duplicate active record of art. 13.4.7/1."
+    },
+    {
+      "propositionId": "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+      "inputSha256": "85947f6a436845c70b5d281db1a8e21a41c993964af0e664eeedf7c8c79caaed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "explanation": "The title does not name the provision (Energy Decree art. 13.4.10, § 2), the authority (VEKA), the addressee (owner or user) or the EUR 500-5,000 range, so it is not self-contained.",
+          "proposedCorrection": "Retitle, e.g. 'Energy Decree art. 13.4.10, § 2 (version from 21 March 2026): VEKA fines an owner or user who must hold an EPC under art. 11.2.1, § 1 but has no valid one EUR 500 to 5,000, may set a new period and fines again until compliance'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3de825b086e947dd67c7336a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit provisions setting which buildings must hold an EPC (title IX) were not read for this record; the record bounds this."
+      ],
+      "attestation": {
+        "propositionSha256": "85947f6a436845c70b5d281db1a8e21a41c993964af0e664eeedf7c8c79caaed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Concerns a construction company only as owner or user of a building that must hold an EPC; the record states the predicate duty is in implementing rules not read."
+      },
+      "notes": "Art. 13.4.10 (Codex 1540880), art. 11.2.1 and art. 13.4.8 read in full. Mandatory fine ('legt ... op'), discretionary new period, repeated fines, hearing condition, non-cumulation of §§ 3, 3/1, 3/1/1 and the § 4 procedure are correct; correctly treated as an administrative fine outside Criminal Code art. 78. No duplicate active record of § 2 (the §§ 3, 3/1, 3/1/1, 3/2 fines are separate records)."
+    },
+    {
+      "propositionId": "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+      "inputSha256": "559c48a01edddcec0e6d4d30c16fde1f0741ac9e7d88413d8f1e869ee2e1fd00",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "explanation": "The record joins the Energy Decree art. 7.7.3, § 1 enabling power (Government as actor) with the operative deadlines of Energiebesluit art. 6.7.3, § 1 and art. 6.7.8, § 1 (different instrument, addressees and thresholds).",
+          "resolutionNote": "Resolved by the successors lk-10885ed8, lk-07983445 and lk-3d38da12, which together carry every claim of this record; the record is kept as SPLIT history and its last limitation disclaims the unsupported 'do not restart an existing deadline' sentence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35c601bef69a7465d227c02c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66a0edf05becc1915f8f41a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4564493775c1c64a44f3c9fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eead70fd32cd38618467da73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2a82d8e0bbec70cb039787d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-10885ed8-e295-4d8f-9338-c00a6656ca4d",
+        "lk-07983445-3234-4059-8f52-dec13f724d77",
+        "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa"
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "559c48a01edddcec0e6d4d30c16fde1f0741ac9e7d88413d8f1e869ee2e1fd00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "SPLIT history record; not to be cited. Successors checked for coverage."
+    },
+    {
+      "propositionId": "lk-a2bb5489-4344-4934-9ac8-a2b8017c3d3b",
+      "inputSha256": "fd13d3a47423fc168f3167e3b58874c8bb20ca0b28fcba1ef851080bb3101c1f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "explanation": "The record joins the certificate entitlement of art. 7.1.1, § 2 (owner or designee) with the Flemish Government's separate powers to limit or cap the award (fifth paragraph), mixing beneficiary and Government as actor.",
+          "resolutionNote": "Resolved by successors lk-dcf99cc7 (entitlement, carve-out, duration, count) and lk-da12d64c (Government powers, active on main); kept as SPLIT history."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73726890726178f5fbbe549b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-dcf99cc7-bdd1-4287-8618-990ab9fbf4f0",
+        "lk-da12d64c-c1c1-4a54-842e-73fbc65bcd76"
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fd13d3a47423fc168f3167e3b58874c8bb20ca0b28fcba1ef851080bb3101c1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "SPLIT history record; not to be cited."
+    },
+    {
+      "propositionId": "lk-dcf99cc7-bdd1-4287-8618-990ab9fbf4f0",
+      "inputSha256": "28495a57a27536f5d20d077df2f65757e5c44d774f8a75e23714856b7c7512c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95fcd55aa066ad48c1b4f0ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73726890726178f5fbbe549b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72d21364964cc45207ea6dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cefa83e9874726dd1fde6a12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "28495a57a27536f5d20d077df2f65757e5c44d774f8a75e23714856b7c7512c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Relevant to a construction company only as owner of a renewable installation, as the record states."
+      },
+      "notes": "Art. 7.1.1 (Codex 1490020, from 17 December 2023; no future version in the archive) and art. 11.1.3 read in full. Beneficiary, Flemish location and 2013 start date, art. 11.1.3 carve-out as express derogation, depreciation-period duration and 1 x banding factor per 1,000 kWh are exact; §§ 2 sixth paragraph, 3 and 4 correctly left to other records. Attested non-blind because the record is listed in knownReviewExposure; law verified independently."
+    },
+    {
+      "propositionId": "lk-ef961a23-febd-4beb-85a0-25a771461ead",
+      "inputSha256": "c21c52db23189647e36c1370b0aaa8f5443b063b0297325a2767c152d0199025",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2ed84fcd3c122ab99417df9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5316a914f85d802719b99a05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c21c52db23189647e36c1370b0aaa8f5443b063b0297325a2767c152d0199025",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Historical 2006 permit cohort; relevance limited to any still-open file, as the record states."
+      },
+      "notes": "§ 1, fourth paragraph quoted exactly; application year sets scope, six years from grant; open points stated as UNKNOWN. No duplicate active record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.5
+    }
+  ],
+  "notes": "Blind final review of the prepared bundle fr-36e878f1-9951-4dc2-abfe-d7c6f3e2ea68; archived originals read in full for the cited articles; digests re-checked unchanged on main 14b240e4c81919f5ef41bf28b9d3f241151c1ad0. lk-dcf99cc7 attested non-blind (knownReviewExposure)."
+}

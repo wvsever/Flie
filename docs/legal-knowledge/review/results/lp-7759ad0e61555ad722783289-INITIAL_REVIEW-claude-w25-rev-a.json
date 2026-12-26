@@ -1,0 +1,767 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7759ad0e61555ad722783289",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "startedAt": "2026-12-25T10:20:41Z",
+  "completedAt": "2026-12-25T10:28:18Z",
+  "assigned": [
+    "lk-2fb046b9-1a83-4e02-8d54-e3c86deda756",
+    "lk-33a546b7-bec6-41cf-934f-40b783a71a78",
+    "lk-34f9f3d5-0ffb-4529-8ea9-0d4ed08c6ab3",
+    "lk-3950e698-c1ff-4ffe-a7b8-105a0e7dbee4",
+    "lk-5d99b653-7e2e-4689-853a-4a6dd345296f",
+    "lk-5f794f4e-13c4-4abd-ba45-8a930abeb0d3",
+    "lk-87dcd732-4c20-456a-a0dc-d63b93e96314",
+    "lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036",
+    "lk-a215f39e-5ae2-4d9c-81ba-2dc5a49f8f40",
+    "lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2fb046b9-1a83-4e02-8d54-e3c86deda756",
+      "inputSha256": "e7e8d7a75f74d00e0d67f702d54e4f5debad27caf8cd1ef81d1a6a81cded0eee",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins at least four independently amendable rules with different actors: the definition of a LEZ (art. 3 § 1), the municipality's power to introduce one on municipal and regional roads except motorways (art. 3 § 2), the signage rule (art. 3 § 3), the Flemish Government's power to set the vehicles admitted without more and the municipality's duty to subject the others to a ban or conditions (art. 4 §§ 1-2), and in addition arts. 7 and 10 of the decree of 16 May 2008 (road authority places signs and bears their cost), which lk-141dd9e1-aef5-4ddb-ae25-59cef321576c already records. Actor and action name only the municipality although the Flemish Government and the road authority are separate actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) the LEZ definition (art. 3 § 1), (b) the municipal power to introduce a LEZ by regulation on municipal and regional roads except motorways, with the signage rule of art. 3 § 3 including its second paragraph, and (c) art. 4: the Flemish Government sets the always-admitted vehicles and the cases where registration is mandatory, the municipality subjects other vehicles to a ban or discouraging conditions, and the Government may set detailed rules. Drop the 2008-decree content of arts. 7 and 10 and link lk-141dd9e1-aef5-4ddb-ae25-59cef321576c instead.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Art. 3 § 3, second paragraph (in the cited passage p-b393dce7e28eb2b98af31678) provides that when LEZ signs of a municipal LEZ must be placed on a regional road, art. 4 of the decree of 16 May 2008 always applies; art. 4 of that decree requires the municipal supplementary regulation on regional roads to be submitted to the Flemish Government for approval (deemed approved after 60 days). The record instead relies only on art. 7, fourth paragraph. Art. 4 § 1, second sentence (the Government sets the cases where registration is mandatory) and § 2, second sentence (the Government may set detailed rules on conditions and ban) are also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Add the second paragraph of art. 3 § 3 and the approval procedure of art. 4 of the decree of 16 May 2008 for LEZ signs on regional roads, and the second sentences of art. 4 §§ 1 and 2 of the LEZ decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f550b07b6ea7aeb5c426347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c325ce9e30cd4611c43da583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223bde785245491726227446",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b393dce7e28eb2b98af31678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3541c15746e7eaee55773c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f85e62fc8bb49fa3f0fa66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1bba7fc8ff1b8dcb564f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39c0b730522ee33b08f67242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4b5c293552bad510c250e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdcc323c1d8e63d83885564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028d9b04174da38322faa5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44f7e9e233a6a0c33e63aefc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ec2adc337ffd1ad0a236fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73690381e41ae8e949c5f69c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a1c6741efd42183cf353ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e7e8d7a75f74d00e0d67f702d54e4f5debad27caf8cd1ef81d1a6a81cded0eee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish municipal LEZs restrict which company vehicles may enter; the record sets the regional framework that a Belgian construction company's vans and lorries meet when working in a Flemish LEZ municipality.",
+        "blind": false
+      },
+      "notes": "Quotations match arts. 3, 4 (versions 1 March 2016, no later or future version in the archived Codex copy) and arts. 7 and 10 of the decree of 16 May 2008 (versions 5 April 2009); entry into force 1 March 2016 confirmed by art. 9 of the government decree of 26 February 2016. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by Fable.",
+      "unreadSources": [
+        "Royal decree of 1 December 1975 (Highway Code), art. 71.2 on signs F 117 and F 118: not read; the record already says so.",
+        "Municipal LEZ regulations other than the archived Ghent and Antwerp ones: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-33a546b7-bec6-41cf-934f-40b783a71a78",
+      "inputSha256": "ba8a173fceaa91e509e737a4580dbc5a7f4e21dcc6ef8204729063ce64f53fd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e6ab5d3f1932a75eddede661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd1f8558cdecd411b99ba9a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395aca3b886c5ccf844cb3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee1cc3c310caaa96f0602bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf9fb43b75c349e611280a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5f9962e09dbc20f88ea347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-296fd802d3b3106f5ccc4b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ff331061057ae2d3ca66bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3615120f92e2778333bf984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e8ce41780f34ff015886051",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ba8a173fceaa91e509e737a4580dbc5a7f4e21dcc6ef8204729063ce64f53fd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Brussels LEZ 2025 criteria apply to contractors' vans and lorries entering the Brussels-Capital Region; the ruling settles that the re-admission until 31 December 2026 is annulled.",
+        "blind": true
+      },
+      "notes": "Operative part (vernietigt the ordinance of 21 March 2025, no maintenance of effects), B.1.5, B.1.6 (text of the annulled § 6 and its retroactive art. 3), B.6.1, B.6.2, B.7.4, B.8 and B.9 read in the archived PDF; arts. 8 and 9 of the special act of 6 January 1989 read in the Justel copy. Kind 'amendment' for a judgment is a classification choice, not a legal defect. Negative scenario: a Euro 6 diesel van was admitted in 2025 regardless of the ruling.",
+      "unreadSources": [
+        "Belgian Official Gazette publication of ruling 174/2025 (date of absolute res judicata under art. 9 § 1 of the special act): not archived; the record states this limit.",
+        "Any Brussels legislation on the LEZ stages after 11 December 2025 beyond the archived Justel copies: not checked."
+      ]
+    },
+    {
+      "propositionId": "lk-34f9f3d5-0ffb-4529-8ea9-0d4ed08c6ab3",
+      "inputSha256": "2aa124a731c847eeb125053907e7c1a6495aace2e36e7f179cd430721b8af8df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The summary of the amending act omits art. 2 (art. 3 of the 2018 decree replaced: hybrid vehicles are treated like other motor vehicles), arts. 5 to 10 (derogation procedure, mobile control by Brussel Mobiliteit, annual report, warnings during the transition period) and art. 12 (annex 1 replaced). Art. 11 also restates the three-month transition period for vehicles excluded from 2019, 2020 and 2022, and the derogation of art. 5 § 2, 18° also covers N1 vehicles with body code BC. The record does not claim completeness, so this is not material.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 2 (hybrids treated as other vehicles) and art. 12 (annex 1 replaced), the BC body code in 18° and the three-month transition of the replaced art. 20, second paragraph, or state that these parts are not claimed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e5ec32683a601d3cbef204f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5db6c3a593038809375e356",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3068d1788823fc4d59b3135",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea878d9191ddf102690c80d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-346d6806cf8436039271cea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb6a00afdcf7dccf53a5fa0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d575a39748881e55effe1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57b2efd56d9d5898a3a8d4d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7496c1439a0f9b2c4241612",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a32375f48ff0e21d6e0137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e77528766f491c72afbe4b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f03bb454ae41e3d0a41f91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f02280cdf7a8401bdcf1840",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2aa124a731c847eeb125053907e7c1a6495aace2e36e7f179cd430721b8af8df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2025-2036 Brussels criteria, day-pass fees and N2/N3 rules introduced by this act govern access of construction vans and lorries to the Brussels LEZ.",
+        "blind": true
+      },
+      "notes": "Read arts. 1 to 15 of the decree in the Gazette PDF text (pp. 55403-55409). Art. 3 (replaced art. 5 with the 2025-2036 table and the * footnote for N2 above 2,610 kg and N3), art. 4 (24 day passes from 15 July 2022; 20/50/35 EUR), art. 11 and art. 14 (in force on publication, art. 13 with effect from 1 April 2021) match the record.",
+      "unreadSources": [
+        "Annexes 1 and 2 of the decree of 30 June 2022 (Gazette 11 July 2022): embedded-font page images, not readable in the text layer; not read."
+      ]
+    },
+    {
+      "propositionId": "lk-3950e698-c1ff-4ffe-a7b8-105a0e7dbee4",
+      "inputSha256": "baf52425bc81795452fe83c4fa383b6dfaf54e54917ee229d223edf0f0e1db0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The archived Codex document metadata gives the Gazette date (BSDatum 2024-05-16, page 62857, numac 2024004786), so the publication date is available as Codex metadata even though the Gazette page itself is not archived; the record says the publication date was not read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that Codex records Gazette publication on 16 May 2024 (metadata, not the Gazette page).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69a8bec4e52f5a1823927523",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47047d7638a6f757253f78fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f669f562bac441875b87748",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "baf52425bc81795452fe83c4fa383b6dfaf54e54917ee229d223edf0f0e1db0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish LEZ admission and registration rule for oldtimers; a construction company rarely runs such vehicles but the record is correct context for vehicle LEZ facts.",
+        "blind": false
+      },
+      "notes": "Arts. 1-3 of the decree of 26 April 2024 and its preamble read in full in the Codex JSON; points m) and n), the replaced art. 4 § 1 first paragraph and the entry into force on publication match. The stated motive is quoted from the preamble and labelled as motive, not law. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by Fable.",
+      "unreadSources": [
+        "Belgian Official Gazette of 16 May 2024: not archived; Codex metadata used.",
+        "Ministerial decree of 23 July 2001 on vehicle registration, art. 4 § 2: not read here."
+      ]
+    },
+    {
+      "propositionId": "lk-5d99b653-7e2e-4689-853a-4a6dd345296f",
+      "inputSha256": "9b922d180bbf91eb254a55c631afc6ad4cdf34301640c241c8c0acadb611828b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/6",
+          "explanation": "The new art. 4 § 1 inserted by art. 3 of the decree of 6 September 2019 has a second paragraph: no registration duty for vehicles already registered in the LEZ database whose number plate has not changed, nor for foreign vehicles whose data can be obtained from the registers of their countries through the national contact point. The record states registration as mandatory for all foreign M, N and T vehicles meeting the access conditions without these exceptions, and also omits § 2, second sentence (municipalities may impose additional regularisation conditions on late registration). The condition text also leaves out point 2° (vehicles under exemptions e), f) and h) that do not meet the conditions), which only the title mentions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Add to the art. 4 condition the second paragraph of § 1 (no registration for vehicles already in the LEZ database with unchanged plate, nor for foreign vehicles whose data are available through the national contact point), point 2° (exemptions e), f) and h)) and § 2, second sentence, with an exact quotation from art. 3 (Codex version 1387015).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 2, 2° and 4° did not only set five years instead of 'until the next change': they replaced whole sentences, dropping for e) the limit of one vehicle per special card and for f) the requirement that the vehicle was registered in the holder's name before the criteria were introduced. Art. 2, 13° (adds Regulation (EU) 2016/1628 to § 6, 1°) is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the replaced sentences also removed the one-vehicle-per-card limit (e) and the prior-registration requirement (f).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d7bbacd636fb4df66f7147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ed3d947f606081100234e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29015e9c2464068b8e20f4fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73ecc533f7004dbc81b0469b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9b922d180bbf91eb254a55c631afc6ad4cdf34301640c241c8c0acadb611828b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish LEZ criteria and registration duty for M, N and T vehicles, including construction tractors and foreign vehicles of contractors working in Flemish LEZs.",
+        "blind": false
+      },
+      "notes": "All articles of the decree read in the Codex JSON; entry into force 1 November 2019 (art. 6, publication 3 October 2019) and art. 2 on 1 January 2020 confirmed. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by Fable.",
+      "unreadSources": [
+        "Belgian Official Gazette of 3 October 2019 (numac 2019014794): not archived; Codex document metadata gives BSDatum 2019-10-03, consistent with the record."
+      ]
+    },
+    {
+      "propositionId": "lk-5f794f4e-13c4-4abd-ba45-8a930abeb0d3",
+      "inputSha256": "d2419bb2463eb623bba4a5481f2852db22d2421116906a1d5ad723b5e3695274",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d91f2a45902e61af10c23c9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6683353b441e3e9125e7149",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e617b78d7d23bcba0e9f679",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a459a5e3a5756247c528e22",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d2419bb2463eb623bba4a5481f2852db22d2421116906a1d5ad723b5e3695274",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish LEZ rules (day pass, individual permits, registration) that applied to construction company vehicles in Flemish LEZs from 27 April 2024 to 14 December 2025.",
+        "blind": false
+      },
+      "notes": "Whole decree of 22 September 2023 read in the Codex JSON (BSDatum 27 October 2023, so in force 27 April 2024). Art. 1 definitions, art. 2 (§ 1 replaced, § 3, 4° table for N2 up to 2610 kg confirmed against the 2016 decree, § 5 sentence added, § 6 replaced), art. 3 (permits at most one year, day pass at most twelve days) and art. 4 (g) and j) added, 2030) match. Art. 3, 1° and art. 3, 2°, a) to d) categories are not claimed; the record does not say they are. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by Fable.",
+      "unreadSources": [
+        "Council of State judgment no. 252.839 of 1 February 2022: not archived; cited only as a stated motive."
+      ]
+    },
+    {
+      "propositionId": "lk-87dcd732-4c20-456a-a0dc-d63b93e96314",
+      "inputSha256": "1866a24690a816fca481befd57217677ca761a1ae89f455963046ea4f513996d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text names the amendment itself rather than a party; the amending authority is the Brussels-Capital Region Government (art. 7 of its decree of 14 March 2024).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: the Brussels-Capital Region Government, amending annex 1 of its LEZ decree of 25 January 2018.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "No timing is recorded and the title says only 'annex'. Art. 7 amends annex 1, point 5; art. 8 sets no date for art. 7 (only arts. 4 and 6, b) on publication, 26 March 2024, and arts. 3, a) to c) and 6, a) on 1 January 2025), and Justel gives 5 April 2024 as the date for the other articles.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 1, point 5 in title and action and add that art. 8 sets no date for art. 7, the Justel entry-into-force date being 5 April 2024 (publisher metadata).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dae1a769b48a1d947ffd58bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c13bde9c0a7aff6b697be2ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1866a24690a816fca481befd57217677ca761a1ae89f455963046ea4f513996d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 1 of the Brussels LEZ decree derives the Euro standard of heavy vehicles (M3, N3, N2 above 2,610 kg) from the first registration date, which matters for contractors' lorries.",
+        "blind": true
+      },
+      "notes": "Art. 7 of the decree of 14 March 2024 read in the archived Justel copy: 'Euro Ve' replaced by 'Euro VIe' in the last row, second column of point 5 (M3, N3 or N2 above 2,610 kg). The record's own limitation correctly warns against inferring an admission criterion from one cell.",
+      "unreadSources": [
+        "Annex 1 of the Brussels LEZ decree as replaced on 30 June 2022 (Gazette page images): not read, so the date range of the last row of point 5 is not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036",
+      "inputSha256": "3bd98c2edc7a9dfbcccc914cf9fa6c520b1b9a731416047cc3fc65339b69a1af",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record carries the 2023 access stages for categories M and N (art. 2 § 1, 2°), the stages for category T (3°), the always-admitted list (4°, an exception regime with its own conditions) and the fuel and hybrid equivalence rule, plus the 2025 replacement. These are independently amendable points; the corpus records the 2017 wording of the same paragraph as separate records (lk-e0d92153-7351-4c90-af85-44b80950ee16 for M and N, lk-bffff4e5-fd40-4d86-8b02-deca459886f3 for T, lk-676dac31-6049-4efc-8015-6664d1c266d2 for always admitted). The always-admitted list is also only partly stated. The content quoted is otherwise correct against the decree of 22 September 2023 and the decree of 28 November 2025 (in force 15 December 2025).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e10", "e13", "e16", "e19"],
+          "proposedCorrection": "Split into separate historical records for the 2023 wording: (a) M and N stages, (b) T stages, (c) always-admitted vehicles (complete list a) to l) with their conditions) and (d) the fuel and hybrid rule, each with the applicability window 27 April 2024 to 14 December 2025 and the note that the stages from 2026 never took effect; keep successor edges to this record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d91f2a45902e61af10c23c9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77edff6124651ccc0d87333c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310428ff76e687f962ed399",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3bd98c2edc7a9dfbcccc914cf9fa6c520b1b9a731416047cc3fc65339b69a1af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish LEZ access stages for M, N and T vehicles, mobile cranes and tractors used by construction companies.",
+        "blind": false
+      },
+      "notes": "Art. 2 § 1 of the 2023 wording read in full in the Codex JSON of the decree of 22 September 2023; the replacing § 1 of the decree of 28 November 2025 (in force 15 December 2025, Gazette 10 December 2025) keeps only 'vanaf 1 januari 2020' stages for M, N and T, so the 2026 to 2035 stages never applied. Attested non-blind: the member is listed in knownReviewExposure and its own limitations state an earlier review by Fable.",
+      "unreadSources": [
+        "Council of State annulment case G/A 247.278/XIV-40.059 against the decree of 28 November 2025 (pending per Codex metadata): file not archived; effect of an annulment on the 2023 stages unknown."
+      ]
+    },
+    {
+      "propositionId": "lk-a215f39e-5ae2-4d9c-81ba-2dc5a49f8f40",
+      "inputSha256": "1bdba60687320345c977c9a9d58de56c6ddeae03d9ec4dcc14569f9966f08df0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'A suspension is provisional pending the ruling on annulment' rests on no quotation; the binding basis is art. 25 of the special act of 6 January 1989 (the Court rules on the main action within three months of the suspension, otherwise the suspension lapses), which the record does not cite. The statement is correct; ruling 174/2025 followed on 11 December 2025.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 25 of the special act of 6 January 1989 (constitutional-court-special-act-1989-01-06) for the provisional character and three-month limit of a suspension.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9604698bf1afeaacebbe95b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef1129257c2a4cb844ac767e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74414279c0b51514fc5b119a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-848737e7de9143a25a85f6f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa947e697992a8e8dd648408",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1bdba60687320345c977c9a9d58de56c6ddeae03d9ec4dcc14569f9966f08df0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Constitutional Court suspension concerning Brussels LEZ access of contractors' vehicles in 2025; context for the 2025 timetable.",
+        "blind": true
+      },
+      "notes": "Operative part (schorst), B.3 (cumulative conditions of art. 20, 1°), B.9.1, B.9.2, B.12, B.13 and B.14 read in the archived PDF; art. 25 of the special act read in the Justel copy. Personal data in B.5 not reproduced."
+    },
+    {
+      "propositionId": "lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2",
+      "inputSha256": "8561cae8b94c258a7a714fbd41198090262385817762b5e43fc9c791535536e5",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: the ACTIVE record lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a states the same rule from the consolidated art. 6 § 3 of the decree of 25 January 2018 (day pass to be bought before entering; if that was impossible, at the latest on the fifth day after the day of entry; on a mobile check, regularisation on the spot), with the same wording that art. 4 of the decree of 14 March 2024 inserted. The kept record even notes this earlier proposition. The quotations of this record are correct (art. 4 and art. 8 of the decree of 14 March 2024, publication 26 March 2024).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Merge into lk-227ee8a2-5b0f-4664-a9f5-df17107ffe8a (keep it); carry over the amendment history that the second paragraph of art. 6 § 3 was replaced by art. 4 of the decree of 14 March 2024 with effect from publication on 26 March 2024 (art. 8), and retire this record with a successor edge.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80e4e4c9ebcd1f962c981f24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0299c0c237396fbf7972cccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dada938609ad70edf55137ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c13bde9c0a7aff6b697be2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae8186a4b17ef6f709f88d4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e51683e78c4cf5b158892870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e503f007db3deec9a824c91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0236988158e4bc22d4716474",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8561cae8b94c258a7a714fbd41198090262385817762b5e43fc9c791535536e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A driver of a company vehicle not meeting the Brussels LEZ criteria must buy a day pass before entering, with a conditional five-day late purchase.",
+        "blind": true
+      },
+      "notes": "Whole decree of 14 March 2024 read in the archived Justel copy; the replaced paragraph is identical in the consolidated text (brussels-lez-decree-2018, both copies, text updated to 9 July 2026), which I checked for the quoted sentence."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.4
+    }
+  ],
+  "notes": "Blind LR5 initial review by claude-w25-rev-a (Opus, claude-opus-5-5). Every quotation was checked mechanically against the bundle passages; the binding texts were read in the archived originals (Codex JSON, Justel HTML, Gazette and judgment PDFs via pdftotext)."
+}

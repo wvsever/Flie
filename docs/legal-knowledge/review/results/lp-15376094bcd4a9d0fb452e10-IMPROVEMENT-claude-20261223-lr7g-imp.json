@@ -1,0 +1,988 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-15376094bcd4a9d0fb452e10",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+  "startedAt": "2026-12-24T19:12:05Z",
+  "completedAt": "2026-12-24T19:12:05Z",
+  "assigned": [
+    "lk-01441f08-510f-43dd-b52c-67980a9027a2",
+    "lk-11e0af14-8f50-4016-be8b-98123681ab62",
+    "lk-1629af6b-4e51-4a54-92de-beff1820d0aa",
+    "lk-2a59db47-8fbf-4810-a6db-5cfb971671b8",
+    "lk-3575ed7b-7ae8-4d47-81c4-97c48dea740d",
+    "lk-4580f520-5ed1-4c88-9fd0-cf3092ea241e",
+    "lk-4d424513-e0ba-43c2-8a89-060b5f540994",
+    "lk-676e66a6-df99-446e-a5c8-c0caf9c35014",
+    "lk-752764c5-187a-4725-bfa6-8963841f2f3e",
+    "lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f",
+    "lk-845d4ca5-58d9-4eb9-b756-a4511c5afac2",
+    "lk-847b9415-1c13-4b45-98b0-597e01e9b50e",
+    "lk-8fc90158-f2be-4001-aa61-491c9bff121b",
+    "lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb",
+    "lk-9ecc87fb-356a-4e71-8e4c-8d946410117e",
+    "lk-a564cb0a-ddb8-45c1-983d-27af42d81de4",
+    "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
+    "lk-a70d4b5b-9600-430f-92c3-7b480d7461e6",
+    "lk-adbc7d22-9c15-4079-b0a6-afbfc378fe68",
+    "lk-b04249eb-c21e-41fa-9ab3-34a24b2b9058",
+    "lk-bc7efd92-7d8c-43e7-bbc8-e2c59386ab39",
+    "lk-caaac4ec-e6ac-45c0-8b49-7e3a3190a542",
+    "lk-d3eaa748-87dd-45b5-b718-b1dafbaefb15",
+    "lk-d51f45ca-7710-4697-b5ee-d30ccab86bf8",
+    "lk-d8fdd2cf-a2e6-4d04-9cb5-6d7398f03683"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01441f08-510f-43dd-b52c-67980a9027a2",
+      "inputSha256": "3084230f32d0299253ef1afa4b29230fabb33760295009c98117c2eb158a56c2",
+      "outputSha256": "7c3e2e3517dd61e772aecb5fe86c7b3d69f4408af917ae2135da9aa860d3630b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2026-10-03. Civil Code art. 5.74, point 5, got its current wording through art. 6 of the Act of 22 July 2026, in force on the tenth day after publication on 23 September 2026 (art. 50). The archive gives no calendar date; 3 October 2026 is our count. The rest of the article has applied since 1 January 2023, and the old rules still govern the future effects of earlier acts unless agreed otherwise. The quoted point 5 is the wording before that change, which only adds a word and leaves the meaning the same.",
+          "resolutionEvidence": [
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-ebfe24441a9f734d245d20f1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebfe24441a9f734d245d20f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-11e0af14-8f50-4016-be8b-98123681ab62",
+      "inputSha256": "098e0d81ad4c85cf256f83b518c6552925fb0916c6ee7b40260b2b5d686326f1",
+      "outputSha256": "340e396ca97382c11de0a62d7165d9a32f32b931443ca06345dd14cd60d81095",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1629af6b-4e51-4a54-92de-beff1820d0aa",
+      "inputSha256": "24ece2cee7181ce4bf1e75914af21228833d6febcb1bd3ec0c24b48166a6812e",
+      "outputSha256": "ca19970bf043da46d0a3f8421cc9348de1310449f3e045f6f0380c432e7624ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2a59db47-8fbf-4810-a6db-5cfb971671b8",
+      "inputSha256": "fc41c923e593d7ba08ab8ad9231e6760860c728dd9227d72d0fcaacaa26e33ba",
+      "outputSha256": "57b344215bda68a2ccd1199eb06907ef1cb7758679dec26071718b6e10ecbe47",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3575ed7b-7ae8-4d47-81c4-97c48dea740d",
+      "inputSha256": "4c4b1a0d33d1043de2fe1d7c06b69cf8bd5237dc1623ab97b24c71b297525129",
+      "outputSha256": "8b556802aed85d6d0efe24f6af9be2aa66232288559d09e8e6c5ddfb5ba67241",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4580f520-5ed1-4c88-9fd0-cf3092ea241e",
+      "inputSha256": "57b3e729471425ddc7bb5706126bf8aaa04a9518ba98db1677fdc14a4e27e255",
+      "outputSha256": "f8309171d6811fc9ce28e4923bb92229711880ed6789310eeca119703c4e1ea7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4d424513-e0ba-43c2-8a89-060b5f540994",
+      "inputSha256": "ff3a87e92262e7e09e691be3094d717b153a04809e90c5af455bd992f8659275",
+      "outputSha256": "79d4fc2317f72104c58d81e70173b712f88b38c3bdb1c631f82108b08ea0b268",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-676e66a6-df99-446e-a5c8-c0caf9c35014",
+      "inputSha256": "a9f412af6682081292bf868ea832e4de7683100bfd0c3105452203c5679f00ee",
+      "outputSha256": "9004ea678353fb0210ecea0953bad1253d5b2e099d1b46cb87af38668e744154",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-752764c5-187a-4725-bfa6-8963841f2f3e",
+      "inputSha256": "1c8a7ad920f1b91dd715fe8f897589b2b7fbda53aa2abd36edcea52f7dee7612",
+      "outputSha256": "a9e12c62b409295db4da3de9039ed954206d4cd7400bb830ee9129ebf93ef556",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-835b6bd3-7185-4fa1-8473-0cf13a45c86f",
+      "inputSha256": "796ff6818c6cd0b821063b8634b9f9944faa39e04ff0064c258385a1ac3292d8",
+      "outputSha256": "700bbd919b0a3c4017ae05430cd8c50858e0c27561ede1333be4ff7900f5fe4b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-845d4ca5-58d9-4eb9-b756-a4511c5afac2",
+      "inputSha256": "adf12343b122f49a9f90de93bfc82601e93847e52be9c1d2faca56cb9fdef37a",
+      "outputSha256": "2d9d40be916016385f60a0c5f4b86f06799dc9b117638d3748ec8d7b3d2a7dd7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: art. 50 of the Act of 22 July 2026, published on 23 September 2026, brings it into force on the first day of the twelfth month after the month of publication, that is 1 September 2027. Art. 49 keeps the old rules for earlier contracts as set out there.",
+          "resolutionEvidence": ["p-a1b1b703e0b194d9db44abbe", "p-da7fd04b0ab41bd3c847781a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-847b9415-1c13-4b45-98b0-597e01e9b50e",
+      "inputSha256": "fd42fb601d60e10c3d645b43346b2c09b7074be5283707349a174d54440e89ad",
+      "outputSha256": "19c290629681de9f71d3b41698e15bbe2062f01ce8933a77c2e73ce0a93ba18a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8fc90158-f2be-4001-aa61-491c9bff121b",
+      "inputSha256": "0d3319294c52ebfedf854250429a8e5dc406dc30de15ec2467d286f1034182df",
+      "outputSha256": "29a743f27d97a5b6b58070d256fd97108dac75e9b79a1aa5247d087b118f7dd8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-933db9f0-6ab3-42f5-bbf5-804426f3a2fb",
+      "inputSha256": "e308647eea136fbfc9318e60e488bb84958698cc40b34da2fb11864fc92397da",
+      "outputSha256": "38c27a5fd949393f54642508427e12f5e6e3d6c463700d328c6371df68432bb5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9ecc87fb-356a-4e71-8e4c-8d946410117e",
+      "inputSha256": "26a985346359dbbd2fdf54c878ca6d9a406ef813ca862d23d244113a3c064e0a",
+      "outputSha256": "286f95d4a06831c26649db2ae8ceed1f218baeaa89d297d4fd31bfd082ff9c52",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a564cb0a-ddb8-45c1-983d-27af42d81de4",
+      "inputSha256": "bb7f0772513c1a8be7ca19d3738f18799dd6277efc83308ea144c378daf4b755",
+      "outputSha256": "766ad59a3e3f9144ed68711501123502ccf1073f99b68c69b920256cb5f394f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a6d40ae7-0df1-45be-af85-8205bf1b05ae",
+      "inputSha256": "fd4ea5ede118eb66dacc0802c4ce0f46897cc423ba5d1ced60b965784317506c",
+      "outputSha256": "f5ef3ed6d877b0f073c2a14a9a017dcb17aa926e90edf967d8a394bdf7365f19",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a70d4b5b-9600-430f-92c3-7b480d7461e6",
+      "inputSha256": "a4eebad7ea0843168245d436c1985bd57cf931d88be768a68f6b64b56a734d67",
+      "outputSha256": "e134dcef70922402f65f2ff8e83f5c1df294f9ab77a3c98a85a905903ee14b50",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-adbc7d22-9c15-4079-b0a6-afbfc378fe68",
+      "inputSha256": "7be9df168c169b78ec4f8750141eae504cb631898179aa685b22157463dffaee",
+      "outputSha256": "6afb55629c8e02d44b1221195286080c9d33e0bc389764950156eb59b68d1cf6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b04249eb-c21e-41fa-9ab3-34a24b2b9058",
+      "inputSha256": "65016111775ab5de193728283c8d9d0081b0d46f6912c1f7fc5a91916916f893",
+      "outputSha256": "80dd762476ee5db131585f44b4521b7cada6db8dd6fbd610c03e0961b34633cf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bc7efd92-7d8c-43e7-bbc8-e2c59386ab39",
+      "inputSha256": "1a6ecc297295caedd0df7ff9b705a159a16a94f74182209004cede74ade8efae",
+      "outputSha256": "26b1ae2a737bda82fba4f8c71d285b9b1e5ed97fed76a42979492bb6027983c9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule: art. 50 of the Act of 22 July 2026, published on 23 September 2026, brings it into force on the first day of the twelfth month after the month of publication, that is 1 September 2027. Art. 49 keeps the old rules for earlier contracts as set out there. The old rule that the record gives for the time before is background only and ends on that date for new contracts.",
+          "resolutionEvidence": ["p-a1b1b703e0b194d9db44abbe", "p-da7fd04b0ab41bd3c847781a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-caaac4ec-e6ac-45c0-8b49-7e3a3190a542",
+      "inputSha256": "9e3cf4f76123a07629ad90bbf5844913c46e36949545601414df129c3f6998e6",
+      "outputSha256": "dab211bdac49ef0033ed386af862e04442ca6552798e6fa756240cdbf67cb50f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d3eaa748-87dd-45b5-b718-b1dafbaefb15",
+      "inputSha256": "6aa1388ae279fca84dc7012e31c6901702d1aa44c4cd3119769b674b69ff5fb3",
+      "outputSha256": "1b9221819071df4166b3c33914ff24a621a9b91708c9372d3d0aaa5f16922cdc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d51f45ca-7710-4697-b5ee-d30ccab86bf8",
+      "inputSha256": "af751eeda8147366d1a62be17220c64313b426bc198f131e2eb922f607efa32a",
+      "outputSha256": "91d47d0b12f3569e682e8be94290fe5b5f5d992240fa7f16fed4fbe65db7dd8a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d8fdd2cf-a2e6-4d04-9cb5-6d7398f03683",
+      "inputSha256": "1f00ec3d5481d40c80f02e8eabe06f4474eb69e2200d3edb170dc5bf20bbcfd4",
+      "outputSha256": "ba3c29ee9003c5c4648c7486cdf0cafd70927657e57310ac3b90adcad8710dbc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Start date 2023-01-01. Book 5 of the Civil Code has applied since 1 January 2023, to legal acts and facts after its entry into force (Act of 28 April 2022, arts. 64 and 65), and the cited articles show no later amendment in the archived text. Unless the parties agreed otherwise, the old rules still govern the future effects of earlier acts and facts. The old Civil Code or case law may have had a similar rule before; that was not checked.",
+          "resolutionEvidence": [
+            "p-56863efe20a13cc8232bd947",
+            "p-640f08cb1879c71abcc28e49",
+            "p-ec68c9bc6829c50e8c130298"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56863efe20a13cc8232bd947",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-640f08cb1879c71abcc28e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec68c9bc6829c50e8c130298",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-7e8351d9-56b0-48cf-8b5d-3ec8ab8e587f and validate.history fr-872fc36f-3ec8-411a-9b79-3a0ac7411cec",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

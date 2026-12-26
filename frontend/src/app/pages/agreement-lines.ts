@@ -1,6 +1,11 @@
 import type { I18n } from '../i18n/i18n.service';
 import type { Agreement } from './agreement-sources-data';
-import { agreementState, bindsByNoticeFrom, bindsGenerallyFrom } from './agreement-sources-rules';
+import {
+  agreementState,
+  bindsByNoticeFrom,
+  bindsGenerallyFrom,
+  monthsToCheck,
+} from './agreement-sources-rules';
 
 /** A calendar day, the same in every time zone. */
 export const agreementDay = (i18n: I18n, value: string): string =>
@@ -19,6 +24,23 @@ function runs(i18n: I18n, { start, end }: OwnAgreementDates): string {
   return end === null
     ? i18n.t('agreements.runsOpen', { from })
     : i18n.t('agreements.runs', { from, until: agreementDay(i18n, end) });
+}
+
+/** The months paid before the decree was published, for the payroll office; empty when none. */
+function toCheck(i18n: I18n, agreement: OwnAgreementDates, today: string): string[] {
+  const months = monthsToCheck(agreement, today);
+  if (months === null) return [];
+  const name = (month: string): string =>
+    new Intl.DateTimeFormat(i18n.locale(), {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(`${month}-01T00:00:00Z`));
+  return [
+    months.from === months.to
+      ? i18n.t('agreements.checkMonth', { month: name(months.from) })
+      : i18n.t('agreements.checkMonths', { from: name(months.from), to: name(months.to) }),
+  ];
 }
 
 /** What a reader needs beside the title of a shipped agreement: whom it binds, from when. */
@@ -41,6 +63,7 @@ export function agreementLines(i18n: I18n, agreement: Agreement, today: string):
         signed: day(decree.signed),
         published: day(decree.published),
       }),
+      ...toCheck(i18n, agreement, today),
     );
     return lines;
   }
@@ -61,7 +84,11 @@ export function agreementLines(i18n: I18n, agreement: Agreement, today: string):
  * The same for an agreement the company added. Its joint committee is not known to Flie, and one
  * the company signed itself binds it from its start (Act of 5 December 1968, art. 19, 1).
  */
-export function ownAgreementLines(i18n: I18n, agreement: OwnAgreementDates): string[] {
+export function ownAgreementLines(
+  i18n: I18n,
+  agreement: OwnAgreementDates,
+  today: string,
+): string[] {
   const { decree, notice } = agreement;
   const day = (value: string): string => agreementDay(i18n, value);
   const lines = [runs(i18n, agreement)];
@@ -74,6 +101,7 @@ export function ownAgreementLines(i18n: I18n, agreement: OwnAgreementDates): str
         signed: day(decree.signed),
         published: day(decree.published),
       }),
+      ...toCheck(i18n, agreement, today),
     );
   else if (byNotice !== null && notice !== null)
     lines.push(

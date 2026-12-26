@@ -7,20 +7,25 @@ const HARBOUR_SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const ROBIN_WORKER = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 
 /** The company's choice, through the office's own API; everything else stays as it was. */
-async function choose(admin: Page, asbestosCheck: boolean): Promise<void> {
-  const status = await admin.evaluate(async (value) => {
-    const current = (await (await fetch('/api/v1/company-choices')).json()) as Record<
-      string,
-      unknown
-    >;
-    const values = Object.fromEntries(Object.entries(current).filter(([key]) => key !== 'changes'));
-    const response = await fetch('/api/v1/company-choices', {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...values, asbestosCheck: value }),
-    });
-    return response.status;
-  }, asbestosCheck);
+async function choose(admin: Page, asbestosCheck: boolean, asbestosRemoval = false): Promise<void> {
+  const status = await admin.evaluate(
+    async (chosen) => {
+      const current = (await (await fetch('/api/v1/company-choices')).json()) as Record<
+        string,
+        unknown
+      >;
+      const values = Object.fromEntries(
+        Object.entries(current).filter(([key]) => key !== 'changes'),
+      );
+      const response = await fetch('/api/v1/company-choices', {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...values, ...chosen }),
+      });
+      return response.status;
+    },
+    { asbestosCheck, asbestosRemoval },
+  );
   expect(status).toBe(200);
 }
 
@@ -129,5 +134,66 @@ test('the office answers the asbestos question; the crew records suspect materia
   } finally {
     await choose(admin, false);
     await adminContext.close();
+  }
+});
+
+// ADR 0198: a company that removes asbestos itself. Flie sends no notice and holds no plan back.
+test('the office follows the notice for its own asbestos removal', async ({ browser }) => {
+  const title = `Take roof sheets away ${String(Date.now())}`;
+  const context = await browser.newContext();
+  const admin = await context.newPage();
+  const problems = collectProblems(admin);
+  await signInAs(admin, /Alex Admin/);
+  await choose(admin, true, true);
+  try {
+    const { orderId, today } = await admin.evaluate(
+      async ({ site, title }) => {
+        const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+          new Date(),
+        );
+        const orderId = crypto.randomUUID();
+        await fetch(`/api/v1/worksites/${site}/work-orders`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id: orderId, title, plannedOn: today }),
+        });
+        return { orderId, today };
+      },
+      { site: HARBOUR_SITE, title },
+    );
+    await admin.goto(`/work-orders/${orderId}/asbestos`);
+    const card = admin.getByRole('region', { name: 'Your own asbestos removal' });
+    await card
+      .getByLabel('Do you remove asbestos yourself on this job?')
+      .selectOption({ label: 'Yes, simple operations only' });
+    await card.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(card).toContainText('its last day has passed');
+    await expectNoAxeViolations(admin);
+
+    // The Overview and the ready-to-start check both lead back here.
+    await admin.goto('/');
+    await expect(
+      admin.getByRole('link', { name: `Asbestos removal “${title}”`, exact: false }),
+    ).toHaveAttribute('href', `/work-orders/${orderId}/asbestos`);
+    await admin.goto('/plan#ready-today');
+    await admin
+      .getByRole('listitem')
+      .filter({ hasText: title })
+      .filter({ hasText: 'has no notice to the labour inspectorate recorded' })
+      .getByRole('link', { name: 'Open the asbestos question' })
+      .click();
+
+    await card.getByLabel('Notice sent on').fill(today);
+    await card.getByLabel('Start stated in the notice').fill(today);
+    await card.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(card).toContainText('less than 15 calendar days before the start');
+    await card.getByLabel('Written agreement for urgent work on (optional)').fill(today);
+    await card.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(card.getByRole('note')).toHaveCount(0);
+    await expectNoAxeViolations(admin);
+    expect(problems).toEqual([]);
+  } finally {
+    await choose(admin, false);
+    await context.close();
   }
 });

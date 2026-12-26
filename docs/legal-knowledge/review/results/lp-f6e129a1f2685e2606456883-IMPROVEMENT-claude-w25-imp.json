@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f6e129a1f2685e2606456883",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:48Z",
+  "completedAt": "2026-12-26T04:12:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-8bcfbab4-fb38-44da-a28e-963f1aa4fda3",
+    "lk-8c12d5ce-788e-4af4-8e94-ce5b9eb8783f",
+    "lk-8c6312ab-355e-40c3-839f-f29e2bed2636",
+    "lk-8ed51bde-3d30-4c86-b14f-a7bded1ab94a",
+    "lk-8f061057-abec-4aeb-bc1a-639a04b45b34",
+    "lk-9167ba0e-67cf-4fc6-a0e3-c2d8ab56dbf9",
+    "lk-937fd172-120a-45bf-91d1-3934395e5e38",
+    "lk-98211f52-efaf-4b9f-ac54-f363b21e6214",
+    "lk-9b1d0831-cd4c-412a-844e-21181b902f62"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8bcfbab4-fb38-44da-a28e-963f1aa4fda3",
+      "inputSha256": "aff6f9bb20e20055453cf6546b3906e412ecc7aaaecdffc1f5d65149c722fe61",
+      "outputSha256": "46b10388d8296b12fb656b7cf88cb648a39e1344e3a9fb7a4b44a215b9efa94c",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 f1] Relevant to logistics and construction installation planning, with manufacturer documentation duty. [Improver: left open; the round's disposition for this record was NEEDS_HUMAN and the industry-relevance question is for a human decision. The record keeps its limitation that manufacturer duties are not automatically site employer duties.]",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus f1] The record cites only Annex XI point 2(i) and the point 2 lead-in; the operative duty to supply the assembly instructions with the partly completed machinery is Article 11(7) of Regulation (EU) 2023/1230 (read in the archived consolidation 02023R1230 NL 27.07.2026), which is not quoted.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add Article 11(7) first sentence as evidence for the actor and the duty to accompany the partly completed machinery with the Annex XI assembly instructions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 11(7) first sentence of the archived consolidation ('Fabrikanten zorgen ervoor dat de niet voltooide machine vergezeld gaat van de montagehandleiding in bijlage XI.') added as evidence e3 for the actor and the Annex XI condition; a dated limitation states the link between Article 11(7) and Annex XI point 2(i).",
+          "resolutionEvidence": ["e3", "p-817127f1b6d13ffc79ccd89e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77bddf82d72443804e719841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817127f1b6d13ffc79ccd89e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Corrected against the archived Regulation (EU) 2023/1230 consolidation; review set to null for the new digest; the open industry-relevance question (NEEDS_HUMAN) is not decided here."
+    },
+    {
+      "propositionId": "lk-8c12d5ce-788e-4af4-8e94-ce5b9eb8783f",
+      "inputSha256": "46e5884f7751afb3cbe227e8bf3830592b07e83d99572a95db0408710bf96253",
+      "outputSha256": "46e5884f7751afb3cbe227e8bf3830592b07e83d99572a95db0408710bf96253",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 f1] Relevant to equipment design and selection in construction and other machinery-using industries. [Improver: left open; the round's disposition for this record was NEEDS_HUMAN and the industry-relevance question is for a human decision. The record keeps its limitation that manufacturer duties are not automatically site employer duties.]",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c95e66708ef7f6d4b682fb15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No edit: wording, actor and quotation checked against the archived Regulation (EU) 2023/1230 consolidation. The only open finding is an INFO industry-relevance remark under a NEEDS_HUMAN disposition; it is left open for a human decision."
+    },
+    {
+      "propositionId": "lk-8c6312ab-355e-40c3-839f-f29e2bed2636",
+      "inputSha256": "91e6cdcc1bf2c2139e8b31185da40cc611e32f9588a9f560f6a967af62bf2d7d",
+      "outputSha256": "329c7383572336a31643fd5a6cc1a211f4849cfa9217cebe8da4860de50f60a3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus f1] Annex V Part A point 4 is a required content element of the EU declaration of conformity (the declaration must state that it is issued under the manufacturer's sole responsibility); the substantive assumption of responsibility is Art. 21(4). The action reads as a free-standing duty rather than a mandatory statement in the declaration.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword the action as: the EU declaration of conformity must contain the statement that it is issued under the sole responsibility of the manufacturer (Annex V, Part A, point 4; see Art. 21(2) and (4)).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The Annex V, Part A lead-in ('De EU-conformiteitsverklaring moet de onderstaande informatie bevatten:') makes point 4 a required statement of the declaration; the action now reads as that content item (evidence e1, e2). Article 21(2) (structure of the Annex V, Part A model, e4) and Article 21(4) (assumption of responsibility by drawing up the declaration, e3) were added as evidence and named in a dated limitation.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "p-2e08b0506fe2aa93d2aeaca6",
+            "p-5cfd5955a831fa874906bf0e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 f1] Relevant when a construction company becomes a manufacturer and indirectly when evaluating procurement declarations. [Improver: left open; the round's disposition for this record was NEEDS_HUMAN and the industry-relevance question is for a human decision. The record keeps its limitation that manufacturer duties are not automatically site employer duties.]",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e08b0506fe2aa93d2aeaca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Corrected against the archived Regulation (EU) 2023/1230 consolidation; review set to null for the new digest; the open industry-relevance question (NEEDS_HUMAN) is not decided here."
+    },
+    {
+      "propositionId": "lk-8ed51bde-3d30-4c86-b14f-a7bded1ab94a",
+      "inputSha256": "b5f55a1c708bbe63ab2acbbacc17112dc0779bbee2302e796af7017ec632441a",
+      "outputSha256": "b5f55a1c708bbe63ab2acbbacc17112dc0779bbee2302e796af7017ec632441a",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 f1] Relevant to equipment platforms and access systems used on construction sites, indirectly for users and conditionally for manufacturers. [Improver: left open; the round's disposition for this record was NEEDS_HUMAN and the industry-relevance question is for a human decision. The record keeps its limitation that manufacturer duties are not automatically site employer duties.]",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No edit: wording, actor and quotation checked against the archived Regulation (EU) 2023/1230 consolidation. The only open finding is an INFO industry-relevance remark under a NEEDS_HUMAN disposition; it is left open for a human decision."
+    },
+    {
+      "propositionId": "lk-8f061057-abec-4aeb-bc1a-639a04b45b34",
+      "inputSha256": "113220e0164a1a82b27f3a4feb07c4c4e1021571b7447ccb9943d0fe698f24e5",
+      "outputSha256": "113220e0164a1a82b27f3a4feb07c4c4e1021571b7447ccb9943d0fe698f24e5",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 f1] Relevant to construction lifting platforms exposed to falling materials. [Improver: left open; the round's disposition for this record was NEEDS_HUMAN and the industry-relevance question is for a human decision. The record keeps its limitation that manufacturer duties are not automatically site employer duties.]",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No edit: wording, actor and quotation checked against the archived Regulation (EU) 2023/1230 consolidation. The only open finding is an INFO industry-relevance remark under a NEEDS_HUMAN disposition; it is left open for a human decision."
+    },
+    {
+      "propositionId": "lk-9167ba0e-67cf-4fc6-a0e3-c2d8ab56dbf9",
+      "inputSha256": "ed34b6fed7618a1ba75c5237fc3cae6032d9012774fc6a792c3099dc4c735aa6",
+      "outputSha256": "2fcf6822e0b23ccf9c6ef630e7f74e83d13d51b63409621fa5e9e6a374e48ca1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus f1] Falling-object protective structures (FOPS) are also listed in Annex I Part B point 19, so they are subject to one of the conformity assessment procedures of Art. 25(3). The reference record does not mention this.",
+          "proposedCorrection": "Add a limitation that FOPS also appear in Annex I Part B point 19 (Art. 25(3) procedures).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex I, Part B is headed 'Categorieën van machines of verwante producten waarvoor een van de in artikel 25, lid 3, bedoelde procedures moet worden gevolgd' and its point 19 reads 'Constructies ter bescherming tegen vallende voorwerpen (FOPS).' Both quoted as e3 and e2; the action and a dated limitation now name this listing; the record does not state which Article 25(3) procedure applies.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-554cb1fd2c55719410786eea",
+            "p-fb3129196997b68653a6d98c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 f1] Relevant to procurement and classification of protective structures for mobile plant. [Improver: left open; the round's disposition for this record was NEEDS_HUMAN and the industry-relevance question is for a human decision. The record keeps its limitation that manufacturer duties are not automatically site employer duties.]",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e7a58aef811847b5e2bde20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-554cb1fd2c55719410786eea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Corrected against the archived Regulation (EU) 2023/1230 consolidation; review set to null for the new digest; the open industry-relevance question (NEEDS_HUMAN) is not decided here."
+    },
+    {
+      "propositionId": "lk-937fd172-120a-45bf-91d1-3934395e5e38",
+      "inputSha256": "6ffd193d9609333c3c54f3a048bfaa280e1e76aba64260aa6515392570bf7a5b",
+      "outputSha256": "6ffd193d9609333c3c54f3a048bfaa280e1e76aba64260aa6515392570bf7a5b",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 f1] Relevant to firms acting as manufacturers, including own-use production; not a blanket employer retention rule. [Improver: left open; the round's disposition for this record was NEEDS_HUMAN and the industry-relevance question is for a human decision. The record keeps its limitation that manufacturer duties are not automatically site employer duties.]",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No edit: wording, actor and quotation checked against the archived Regulation (EU) 2023/1230 consolidation. The only open finding is an INFO industry-relevance remark under a NEEDS_HUMAN disposition; it is left open for a human decision."
+    },
+    {
+      "propositionId": "lk-98211f52-efaf-4b9f-ac54-f363b21e6214",
+      "inputSha256": "a8c3bb4e47d9a1a2684e2ae2113c21dd4762543bb154ba17a606ad2a73f3c0f1",
+      "outputSha256": "a8c3bb4e47d9a1a2684e2ae2113c21dd4762543bb154ba17a606ad2a73f3c0f1",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 f1] Directly relevant to firms importing machinery from third countries for placement on the EU market, subject to the actual supply-chain facts. [Improver: left open; the round's disposition for this record was NEEDS_HUMAN and the industry-relevance question is for a human decision. The record keeps its limitation that manufacturer duties are not automatically site employer duties.]",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59a6ba579520b939290b93d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No edit: wording, actor and quotation checked against the archived Regulation (EU) 2023/1230 consolidation. The only open finding is an INFO industry-relevance remark under a NEEDS_HUMAN disposition; it is left open for a human decision."
+    },
+    {
+      "propositionId": "lk-9b1d0831-cd4c-412a-844e-21181b902f62",
+      "inputSha256": "fa3e37f20f1da2d14285ef5749e01f30c90d0aab384e3697aeb1ff13585652df",
+      "outputSha256": "fa3e37f20f1da2d14285ef5749e01f30c90d0aab384e3697aeb1ff13585652df",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 f1] Useful to construction planning for lifting installations, including anchorage and rail loads; the provision directly governs manufacturer instructions. [Improver: left open; the round's disposition for this record was NEEDS_HUMAN and the industry-relevance question is for a human decision. The record keeps its limitation that manufacturer duties are not automatically site employer duties.]",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b764e56f1e9ffee04e66bd25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No edit: wording, actor and quotation checked against the archived Regulation (EU) 2023/1230 consolidation. The only open finding is an INFO industry-relevance remark under a NEEDS_HUMAN disposition; it is left open for a human decision."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10330 propositions, worktree at main 380015697522 with the three corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10330 records, 4747 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-a5d207a7-fdc5-403f-aef7-ada77058f858 and validate.history fr-2f05648a-0d1b-4f93-b0bd-67d75a19b52c",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main 380015697522, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-f6e129a1f2685e2606456883, fence 3211 (scope improvement:lp-9fc651273e0aa77b07dda5db), routed by improvement.plan fr-cb81f634-f2af-48f9-ac98-1c294c481cc0. Three MINOR findings resolved (lk-8bcfbab4, lk-8c6312ab, lk-9167ba0e); no MAJOR or CRITICAL findings; none dismissed. The INFO industry-relevance findings under the earlier GPT-6.2 NEEDS_HUMAN dispositions stay OPEN for a human decision. No split, merge or new record. All nine records rest on Regulation (EU) 2023/1230; none is a Machinery Directive 2006/42/EC record. Twins not edited (outside the package): lk-51813370-81f7-431c-b6bf-6bef264ac542 and lk-ee1ea712-b19b-4cdf-ac36-bc4b5c6e5f65 state Annex XI assembly-instruction items without quoting Article 11(7)."
+}

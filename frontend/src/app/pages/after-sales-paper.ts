@@ -4,15 +4,17 @@ import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { FormField, type FieldOption } from '../shared/form-field';
 import { PrintPaper } from '../shared/print-paper';
+import { LetterMail } from './letter-mail';
 import type { AfterSalesFile } from './after-sales-rules';
 
 /**
  * Papers about one complaint (BC64, ADR 0130): a receipt for the customer, a report to sign after
- * the visit, and a letter that passes it on. None says who is liable; the office checks and sends.
+ * the visit, and a letter that passes it on. None says who is liable; the office checks and sends,
+ * by e-mail from here where the company chose that (ADR 0190).
  */
 @Component({
   selector: 'flie-after-sales-paper',
-  imports: [FormField, PrintPaper],
+  imports: [FormField, LetterMail, PrintPaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <flie-form-field
@@ -36,7 +38,13 @@ import type { AfterSalesFile } from './after-sales-rules';
           }}
         </p>
       } @else {
-        <p>{{ i18n.t('afterSales.doc.customer', { name: file().reportedBy ?? dots }) }}</p>
+        <p>
+          {{
+            i18n.t('afterSales.doc.customer', {
+              name: file().reportedBy ?? file().customerName ?? dots,
+            })
+          }}
+        </p>
       }
       <p>
         {{ i18n.t('afterSales.doc.place', { place: place() }) }}<br />
@@ -57,7 +65,15 @@ import type { AfterSalesFile } from './after-sales-rules';
         }
         @case ('report') {
           <p>{{ i18n.t('afterSales.doc.found', { text: dots }) }}</p>
-          <p>{{ i18n.t('afterSales.doc.done', { text: dots }) }}</p>
+          @for (repair of file().repairs; track repair.id) {
+            <p class="paper-lines">
+              {{
+                i18n.t('afterSales.doc.done', { text: date(repair.doneOn) + ', ' + repair.note })
+              }}
+            </p>
+          } @empty {
+            <p>{{ i18n.t('afterSales.doc.done', { text: dots }) }}</p>
+          }
           <p>{{ i18n.t('afterSales.doc.left', { text: dots }) }}</p>
           <p class="paper-sign">{{ i18n.t('afterSales.doc.signCustomer') }}</p>
           <p class="paper-sign">{{ i18n.t('afterSales.doc.signCompany') }}</p>
@@ -68,6 +84,13 @@ import type { AfterSalesFile } from './after-sales-rules';
         }
       }
     </article>
+    <flie-letter-mail
+      kind="after-sales"
+      [subjectId]="file().id"
+      [title]="mailTitle()"
+      [paragraphs]="mailText()"
+      [writtenOn]="today()"
+    />
   `,
 })
 export class AfterSalesPaper {
@@ -93,6 +116,46 @@ export class AfterSalesPaper {
   protected readonly nextBy = computed(() => {
     const { nextBy } = this.file();
     return nextBy === null ? this.dots : this.date(nextBy);
+  });
+
+  protected readonly mailTitle = computed(() => `${this.title()}: ${this.place()}`.slice(0, 200));
+  /** The paper as text, without the lines for a signature. What is dotted, the office fills in. */
+  protected readonly mailText = computed((): string[] => {
+    const { i18n, dots } = this;
+    const file = this.file();
+    const paper = this.paper();
+    const letter = paper === 'letter';
+    const lines = (...parts: string[]): string => parts.filter((part) => part !== '').join('\n');
+    const repairs = (file.repairs ?? []).map((repair) =>
+      i18n.t('afterSales.doc.done', { text: `${this.date(repair.doneOn)}, ${repair.note}` }),
+    );
+    return [
+      lines(this.company.name(), this.date(this.today())),
+      letter
+        ? i18n.t('afterSales.doc.to', { name: file.employerName ?? file.supplier ?? dots })
+        : i18n.t('afterSales.doc.customer', { name: file.reportedBy ?? file.customerName ?? dots }),
+      lines(
+        i18n.t('afterSales.doc.place', { place: this.place() }),
+        i18n.t('afterSales.doc.reported', { date: this.date(file.reportedOn) }),
+        letter && file.supplierReference !== null
+          ? i18n.t('afterSales.doc.reference', { reference: file.supplierReference })
+          : '',
+      ),
+      file.description,
+      ...(paper === 'receipt'
+        ? [
+            i18n.t('afterSales.doc.received'),
+            i18n.t('afterSales.doc.next', { step: file.nextStep ?? dots, date: this.nextBy() }),
+          ]
+        : paper === 'report'
+          ? [
+              i18n.t('afterSales.doc.found', { text: dots }),
+              ...(repairs.length === 0 ? [i18n.t('afterSales.doc.done', { text: dots })] : repairs),
+              i18n.t('afterSales.doc.left', { text: dots }),
+            ]
+          : [i18n.t('afterSales.doc.passOn', { date: dots })]),
+      this.company.name(),
+    ];
   });
 
   protected date(value: string): string {

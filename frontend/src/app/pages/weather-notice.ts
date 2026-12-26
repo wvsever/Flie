@@ -17,15 +17,18 @@ import { localToday, mondayOf, shiftDays } from '../shared/today';
 import type { AbsenceDay } from '../shared/weather-stops';
 import type { RestOwed } from '../shared/working-time';
 import { readCatchUp, WEEKS_BACK } from './catch-up-ledger';
+import { WeatherNoticeNumber, type NoticeNumber } from './weather-notice-number';
 import { noticeFacts, restOwedBefore, type NoticeFacts } from './weather-notice-rules';
 
 /**
  * What the RVA's monthly bad-weather notice asks and Flie holds, per worker (BC6, ADR 0091
- * amendment of 24 December 2026), for whoever makes the notice. It stores nothing, sends nothing,
+ * amendment of 24 December 2026), for whoever makes the notice, with the number on the RVA's receipt
+ * once the office typed it. It sends nothing,
  * shows no INSZ and does not say that anyone is or should be on temporary unemployment.
  */
 @Component({
   selector: 'flie-weather-notice',
+  imports: [WeatherNoticeNumber],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (facts().length > 0) {
@@ -59,11 +62,23 @@ import { noticeFacts, restOwedBefore, type NoticeFacts } from './weather-notice-
                 @if (owed(one); as owed) {
                   <strong>{{ i18n.t('weatherNotice.owed', { days: owed }) }}</strong>
                 }
+                @if (numbers() !== null) {
+                  <flie-weather-notice-number
+                    [workerId]="one.day.workerId"
+                    [name]="one.day.workerName"
+                    [month]="one.day.date.slice(0, 7)"
+                    [stored]="numberOf(one)"
+                    (changed)="loadNumbers()"
+                  />
+                }
               </div>
             </li>
           }
         </ul>
         <p class="small">{{ i18n.t('weatherNotice.missing') }}</p>
+        @if (numbersFailed()) {
+          <p class="small" role="status">{{ i18n.t('weatherNotice.numbersFailed') }}</p>
+        }
         @if (partial()) {
           <p class="small" role="status">{{ i18n.t('weatherNotice.partial') }}</p>
         }
@@ -83,6 +98,10 @@ export class WeatherNotice implements OnInit {
   private readonly rest = signal<readonly RestOwed[]>([]);
   /** Something could not be read, or the days are older than the time the rest is read from. */
   protected readonly partial = signal(false);
+
+  /** Null while the numbers are not read, or can't be: then none is shown and none is asked. */
+  protected readonly numbers = signal<readonly NoticeNumber[] | null>(null);
+  protected readonly numbersFailed = signal(false);
 
   /** Days that are no working day for the notice, as for economic unemployment (leaflet E21). */
   private readonly daysOff = computed<ReadonlyMap<string, string>>(() => {
@@ -104,7 +123,31 @@ export class WeatherNotice implements OnInit {
 
   ngOnInit(): void {
     const first = this.facts()[0]?.day.date;
-    if (first !== undefined) void this.load(first);
+    if (first === undefined) return;
+    void this.load(first);
+    void this.loadNumbers();
+  }
+
+  protected numberOf({ day }: NoticeFacts): NoticeNumber | null {
+    const month = day.date.slice(0, 7);
+    return (
+      this.numbers()?.find((one) => one.workerId === day.workerId && one.month === month) ?? null
+    );
+  }
+
+  /** Stored encrypted, so without the installation's key they can be neither read nor kept. */
+  protected async loadNumbers(): Promise<void> {
+    try {
+      const { enabled, records } = await this.api.get<{
+        enabled: boolean;
+        records: NoticeNumber[];
+      }>('/weather-notice-numbers');
+      this.numbers.set(enabled ? records : null);
+      this.numbersFailed.set(false);
+    } catch {
+      this.numbers.set(null);
+      this.numbersFailed.set(true);
+    }
   }
 
   protected place({ worksiteId, siteLabel }: AbsenceDay): string {

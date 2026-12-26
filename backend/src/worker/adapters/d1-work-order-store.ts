@@ -27,6 +27,7 @@ interface Row {
   asbestos_check: number;
   asbestos_answer: AsbestosAnswer | null;
   asbestos_finds_open: number;
+  service_job: number;
 }
 
 interface ChangeRow {
@@ -49,7 +50,13 @@ const SELECT = `SELECT o.*, s.label AS worksite_label, w.display_name AS assigne
   EXISTS (SELECT 1 FROM company_choice_values c
     WHERE c.name = 'asbestosCheck' AND c.value = 1) AS asbestos_check,
   (SELECT a.answer FROM work_order_asbestos a WHERE a.work_order_id = o.id) AS asbestos_answer,
-  (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.subject = 'asbestos' AND f.told_at IS NULL) AS asbestos_finds_open
+  (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.subject = 'asbestos' AND f.told_at IS NULL) AS asbestos_finds_open,
+  -- An appliance in service or a complaint (BC57, BC64, ADR 0176), while the company shows it.
+  (EXISTS (SELECT 1 FROM company_choice_values c WHERE c.name = 'workerServiceJobs' AND c.value = 1)
+    AND ((EXISTS (SELECT 1 FROM appliance_work_orders l WHERE l.work_order_id = o.id)
+        AND EXISTS (SELECT 1 FROM company_choice_values c WHERE c.name = 'maintenanceRegister' AND c.value = 1))
+      OR (EXISTS (SELECT 1 FROM after_sales_files f WHERE f.work_order_id = o.id)
+        AND EXISTS (SELECT 1 FROM company_choice_values c WHERE c.name = 'afterSales' AND c.value = 1)))) AS service_job
   FROM work_orders o
   JOIN worksites s ON s.id = o.worksite_id
   LEFT JOIN workers w ON w.id = o.assignee_worker_id`;
@@ -74,6 +81,7 @@ const toOrder = (r: Row): WorkOrder => ({
   ...(r.asbestos_check === 1
     ? { asbestos: { answer: r.asbestos_answer, findsOpen: r.asbestos_finds_open } }
     : {}),
+  ...(r.service_job === 1 && r.state !== 'accepted' ? { serviceJob: true as const } : {}),
 });
 
 export class D1WorkOrderStore implements WorkOrderStore {

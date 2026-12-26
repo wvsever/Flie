@@ -3,6 +3,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { I18n } from '../i18n/i18n.service';
 import { localToday, shiftDays } from '../shared/today';
+import { DEVICE_STORE } from '../offline/device-store.token';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { PHOTO_UPLOADER, PhotoQueue } from '../offline/photo-queue';
+import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import type { PublicContract } from './public-contract-rules';
 import type { PublicEvent } from './public-event-rules';
@@ -24,25 +28,31 @@ const CONTRACT: PublicContract = {
   provisionalOn: null,
   finalOn: null,
   category: null,
+  concludedOn: null,
+  guaranteePostedOn: null,
+  verificationDays: null,
+  buyer: 'authority',
   version: 1,
 };
 const EVENT: PublicEvent = {
   id: 'e1',
   projectId: 'p1',
   kind: 'circumstance',
-  occurredOn: shiftDays(today, -31),
+  occurredOn: shiftDays(today, -40),
   occurredAt: null,
   description: 'Old foundation in the trench',
   effect: null,
   answerBy: null,
   sentOn: null,
   figuresSentOn: null,
+  siteLabel: 'Harbour Lane (synthetic)',
   version: 4,
 };
 
 describe('PublicEvents (BC43)', () => {
   let fixture: ComponentFixture<PublicEvents>;
   let http: HttpTestingController;
+  const uploads: string[] = [];
   const root = (): HTMLElement => fixture.nativeElement as HTMLElement;
   const text = (): string => root().textContent.replace(/\s+/g, ' ');
   const button = (label: string): HTMLButtonElement => {
@@ -64,17 +74,29 @@ describe('PublicEvents (BC43)', () => {
     await settle(fixture);
   };
   const open = async (events: PublicEvent[]): Promise<void> => {
-    http.expectNone(PATH);
     const details = root().querySelector('details');
     if (details === null) throw new Error('no details');
     details.open = true;
     details.dispatchEvent(new Event('toggle'));
+    await settle(fixture);
     await answer(events);
   };
 
   beforeEach(() => {
+    uploads.length = 0;
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(new MemoryDeviceStore(true)) },
+        {
+          provide: PHOTO_UPLOADER,
+          useValue: (url: string) => {
+            uploads.push(url);
+            return Promise.resolve({ status: 201, body: null });
+          },
+        },
+      ],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(PublicEvents);
@@ -90,7 +112,7 @@ describe('PublicEvents (BC43)', () => {
   it('shows a period that ended, and says it differently once the letter was sent', async () => {
     await open([
       EVENT,
-      { ...EVENT, id: 'e2', kind: 'diary-entry', sentOn: shiftDays(today, -20) },
+      { ...EVENT, id: 'e2', kind: 'diary-entry', sentOn: shiftDays(today, -29) },
       { ...EVENT, id: 'e3', kind: 'diary-entry', sentOn: shiftDays(today, -1) },
     ]);
     const [first, second, third] = [...root().querySelectorAll('[data-event]')].map(
@@ -101,6 +123,21 @@ describe('PublicEvents (BC43)', () => {
     expect(second).not.toContain('Period over');
     expect(second).not.toContain('after that period');
     expect(third).toContain('after that period');
+  });
+
+  it('says until when the authority can refute an order that was confirmed in time', async () => {
+    const order = { ...EVENT, kind: 'oral-order', occurredOn: '2026-12-22' } as const;
+    await open([
+      // Sent on a Wednesday before Christmas: Thursday, Monday and Tuesday are the working days.
+      { ...order, sentOn: '2026-12-23' },
+      { ...order, id: 'e2', sentOn: '2026-12-28' },
+    ]);
+    const [inTime, late] = [...root().querySelectorAll('[data-event]')].map(
+      (row) => row.textContent,
+    );
+    expect(inTime).toContain('until 29 Dec 2026 if that was on 23 Dec 2026');
+    expect(late).toContain('after that period');
+    expect(late).not.toContain('can refute');
   });
 
   it('asks only what the kind needs, and saves it with its version', async () => {
@@ -171,5 +208,36 @@ describe('PublicEvents (BC43)', () => {
     await settle(fixture);
     await answer([]);
     expect(text()).toContain('Nothing recorded.');
+  });
+
+  it('shows an event’s photos and sends one that waited on this device (ADR 0189)', async () => {
+    const queue = TestBed.inject(PhotoQueue);
+    TestBed.inject(Session).user.set({ id: 'alex', displayName: 'Alex', role: 'admin' });
+    const waiting = await queue.add(
+      '',
+      new Blob(['x']),
+      undefined,
+      undefined,
+      undefined,
+      '/public-events/e1',
+    );
+    if (waiting === 'full') throw new Error('full');
+    await open([{ ...EVENT, photos: ['f1'] }]);
+    expect(uploads).toEqual([`/api/v1/public-events/e1/photos/${waiting.id}`]);
+    http
+      .expectOne(PATH)
+      .flush({ events: [{ ...EVENT, photos: ['f1', waiting.id] }], photosReady: true });
+    await settle(fixture);
+    expect([...root().querySelectorAll('img')].map((image) => image.getAttribute('src'))).toEqual([
+      '/api/v1/public-events/e1/photos/f1',
+      `/api/v1/public-events/e1/photos/${waiting.id}`,
+    ]);
+    expect(root().querySelector('input[type=file]')).not.toBeNull();
+  });
+
+  it('offers no photo while the installation has no key', async () => {
+    await open([EVENT]);
+    expect(root().querySelector('input[type=file]')).toBeNull();
+    expect(text()).toContain('first set the key that encrypts files');
   });
 });

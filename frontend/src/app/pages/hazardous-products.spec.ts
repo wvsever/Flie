@@ -2,11 +2,34 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
+import { SheetFiles } from '../offline/sheet-files';
+import { Session } from '../session/session.service';
 import { settle } from '../testing/settle';
 import { HazardousProducts } from './hazardous-products';
 import { MyProductSheets } from './my-product-sheets';
 import { productNotes, type HazardousProduct } from './product-rules';
 import { SiteProducts } from './site-products';
+
+/** The test's own clone of a Blob is not a Blob; IndexedDB keeps it as it is. */
+class BlobStore extends MemoryDeviceStore {
+  private readonly kept = new Map<string, unknown>();
+  override get<T>(key: string): Promise<T | undefined> {
+    return Promise.resolve(this.kept.get(key) as T | undefined);
+  }
+  override set(key: string, value: unknown): Promise<void> {
+    this.kept.set(key, value);
+    return Promise.resolve();
+  }
+  override delete(key: string): Promise<void> {
+    this.kept.delete(key);
+    return Promise.resolve();
+  }
+  override keys(prefix: string): Promise<string[]> {
+    return Promise.resolve([...this.kept.keys()].filter((key) => key.startsWith(prefix)));
+  }
+}
 
 const URL = '/api/v1/hazardous-products';
 const foam: HazardousProduct = {
@@ -127,5 +150,95 @@ describe('MyProductSheets', () => {
     const root = await show([{ ...foam, worksiteLabel: 'Harbour' }]);
     expect(root.textContent).toContain('Harbour');
     expect(root.textContent).toContain('ask your supervisor');
+    expect(root.textContent).not.toContain('Not a transport document');
+  });
+
+  it('shows what is on board of the van the reader drives (BC78)', async () => {
+    providers();
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(MyProductSheets);
+    fixture.detectChanges();
+    const onBoard = {
+      id: 'l1',
+      vehicleLabel: 'Van 1 (demo)',
+      packages: 6,
+      amountThousandths: 750,
+      unit: 'l',
+      countedOn: '2026-12-23',
+      transportLine: null,
+    };
+    http.expectOne('/api/v1/me/product-sheets').flush({
+      enabled: true,
+      products: [
+        { ...foam, worksiteLabel: null, onBoard },
+        {
+          ...foam,
+          worksiteLabel: null,
+          onBoard: { ...onBoard, id: 'l2', transportLine: 'UN 1950' },
+        },
+      ],
+    });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    const rows = [...root.querySelectorAll('li')].map((row) =>
+      row.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(rows[0]).toContain('Van 1 (demo) · 6 × 0.75 l · counted on 23 Dec 2026');
+    expect(rows[0]).toContain('Transport line not copied from the sheet');
+    expect(rows[1]).toContain('UN 1950');
+    expect(root.textContent).toContain('Not a transport document');
+  });
+
+  it('keeps the PDFs on the phone, opens them without a signal and fetches a newer one (ADR 0175)', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: DEVICE_STORE, useValue: Promise.resolve(new BlobStore(true)) },
+      ],
+    });
+    TestBed.inject(Session).user.set({ id: 'robin', displayName: 'Robin', role: 'employee' });
+    const http = TestBed.inject(HttpTestingController);
+    const fetched: string[] = [];
+    const address = vi.spyOn(window.URL, 'createObjectURL').mockReturnValue('blob:kept');
+    vi.stubGlobal('fetch', (url: string) => {
+      fetched.push(url);
+      return Promise.resolve(new Response(`%PDF-${String(fetched.length)}`));
+    });
+    const open = async (products: object[] | null) => {
+      const fixture = TestBed.createComponent(MyProductSheets);
+      fixture.detectChanges();
+      const request = http.expectOne('/api/v1/me/product-sheets');
+      if (products === null) request.error(new ProgressEvent('error'), { status: 0 });
+      else request.flush({ enabled: true, products });
+      await settle(fixture);
+      await settle(fixture);
+      return { root: fixture.nativeElement as HTMLElement, fixture };
+    };
+    try {
+      const sheet = { ...foam, hasFile: true, worksiteLabel: 'Harbour', fileStoredAt: 'day-1' };
+      await open([sheet]);
+      const { root, fixture } = await open(null);
+      const link = root.querySelector('a');
+      expect(link?.getAttribute('href')).toMatch(/^blob:/);
+      expect(link?.getAttribute('download')).toBe('Example PU foam.pdf');
+      expect(root.querySelector('[data-kept]')).not.toBeNull();
+      expect(root.textContent).toContain('No signal');
+      fixture.destroy();
+      expect(fetched).toEqual([`${URL}/p1/sheet`]);
+
+      const newer = { ...sheet, fileStoredAt: 'day-2' };
+      await open([newer]);
+      expect(fetched).toHaveLength(2);
+      const files = TestBed.inject(SheetFiles);
+      expect(await files.read(newer)).not.toBeNull();
+      expect(await files.read(sheet)).toBeNull();
+      // The site or the choice is gone: nothing stays.
+      await open([]);
+      expect(await files.read(newer)).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+      address.mockRestore();
+    }
   });
 });

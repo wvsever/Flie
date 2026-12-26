@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-d1b4e8c2-c7b1-48d3-9a2e-b7c1d9a30001",
+  "propositionDigest": "dc2f0aacbae0db4dc1701f3d54c5d8fa07ae562c4932e13c7f0bad96bd4b6415",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+    "eu-ai-act-regulation-2024-1689": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv832b",
+  "resultReference": "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json",
+  "resultSha256": "5ed38d5e0573a7acecce3012f65f224755dfce59dbd5d056c7cd5e0efc407624",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Under article 8(1), as long as the delegated acts it provides for have not been adopted, products whose core functionality is in annex IV are subject to the conformity assessment procedures of article 32(3). The record states this correctly and conditionally.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The core rule is complete, but the record leaves out context listed in the findings, such as the application date.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": [
+        "e1",
+        "p-3ea3848bfd46c583fe14ae28",
+        "p-90b34054b794b3e4673b4c87",
+        "p-d58d4c99c8b96a7c326aac81",
+        "p-1f6585d7606fee7edb887523"
+      ],
+      "missingSources": [
+        "Status and text of any delegated act adopted under article 8(1) of Regulation (EU) 2024/2847"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Every statement in the record is covered by the cited quote, compared with the archived consolidated text.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "The Regulation entered into force on the twentieth day after publication (article 71(1)). This provision is in force but applies only from 11 December 2027.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["p-3ea3848bfd46c583fe14ae28", "p-90b34054b794b3e4673b4c87"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "Applies only from 11 December 2027 and only while no delegated act has been adopted; whether one exists is UNKNOWN.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Manufacturer of a product whose core functionality is in annex IV",
+        "jurisdiction": "SUPRANATIONAL_APPLICABLE_BE",
+        "facts": ["No delegated act under article 8(1) covers the product category"],
+        "sectorContext": {
+          "status": "UNKNOWN"
+        }
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One duty of one actor.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Related records were seen only as titles, not compared in full, to keep this review blind.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The rule and its conditions as far as the cited text states them are carried over.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Concerns makers of critical digital products; a contractor may buy or install them but does not carry out this assessment.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f2",
+      "subcode": "INCORRECT_TIMING"
+    }
+  ]
+}

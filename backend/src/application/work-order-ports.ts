@@ -29,6 +29,11 @@ export interface WorkOrder {
    * 0096). Absent while the company's choice is off.
    */
   readonly asbestos?: { readonly answer: AsbestosAnswer | null; readonly findsOpen: number };
+  /**
+   * True when the order is for an appliance in service or a complaint after handover, and the
+   * company shows those to the technician (ADR 0176); absent otherwise.
+   */
+  readonly serviceJob?: true;
 }
 
 export interface WorkOrderChange {
@@ -51,6 +56,7 @@ export type WorkOrderFields = Omit<
   | 'groundFindingsOpen'
   | 'groundPlansReceived'
   | 'asbestos'
+  | 'serviceJob'
 >;
 
 /** Persistence for work orders and their append-only history. */

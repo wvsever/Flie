@@ -64,6 +64,8 @@ export interface VisitFields {
   readonly gasOrigin: GasOrigin | null;
   readonly gasSource: string | null;
   readonly findings: string | null;
+  /** Parts used, in one free line. */
+  readonly parts: string | null;
 }
 export interface ApplianceVisit extends VisitFields {
   readonly id: string;
@@ -198,6 +200,7 @@ export function readVisit(
         text(body, 'gasSource', 200),
       ),
       findings: text(body, 'findings', 500),
+      parts: text(body, 'parts', 500),
     };
   });
 }

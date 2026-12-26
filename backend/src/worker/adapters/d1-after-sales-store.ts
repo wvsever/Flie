@@ -1,6 +1,7 @@
 import type {
   AfterSalesPhoto,
   AfterSalesPhotoView,
+  AfterSalesRepairView,
   AfterSalesStore,
   AfterSalesSweep,
   AfterSalesView,
@@ -53,23 +54,32 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
   }
 
   async list(): Promise<AfterSalesView[]> {
-    const [files, photos] = await this.db.batch<Row>([
+    const [files, photos, repairs] = await this.db.batch<Row>([
       this.db.prepare(
         `SELECT f.*, s.label AS site_label, s.address AS site_address, s.state AS site_state,
            s.project_id, p.label AS project_label, e.display_name AS employer_name,
            COALESCE(c.provisional_on, a.provisional_on) AS provisional_on,
-           COALESCE(c.final_on, a.final_on) AS final_on, a.guarantee_ends_on
+           COALESCE(c.final_on, a.final_on) AS final_on, a.guarantee_ends_on,
+           k.display_name AS customer_name
          FROM after_sales_files f
          LEFT JOIN worksites s ON s.id = f.worksite_id
          LEFT JOIN projects p ON p.id = s.project_id
          LEFT JOIN project_acceptances a ON a.project_id = p.id
          LEFT JOIN public_contracts c ON c.project_id = p.id
          LEFT JOIN employers e ON e.id = f.employer_id
+         LEFT JOIN customer_defect_reports d ON d.file_id = f.id
+         LEFT JOIN customers k ON k.id = d.customer_id
          ORDER BY f.reported_on DESC, f.created_at DESC, f.id LIMIT ${String(AFTER_SALES_MAX)}`,
       ),
       this.db.prepare(
         `SELECT id, file_id, content_type, size_bytes, created_at FROM after_sales_photos
          WHERE state = 'stored' ORDER BY created_at, id`,
+      ),
+      // The author's name is read from users on each request, so erasure's label shows at once.
+      this.db.prepare(
+        `SELECT r.id, r.file_id, r.done_on, r.outcome, r.note, u.display_name AS name
+         FROM after_sales_repairs r JOIN users u ON u.id = r.recorded_by
+         ORDER BY r.done_on DESC, r.created_at DESC, r.id`,
       ),
     ]);
     const byFile = new Map<string, AfterSalesPhotoView[]>();
@@ -82,11 +92,24 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
       };
       byFile.set(row.file_id, [...(byFile.get(row.file_id) ?? []), photo]);
     }
+    const repairsOf = new Map<string, AfterSalesRepairView[]>();
+    for (const row of repairs?.results ?? []) {
+      const repair = {
+        id: String(row['id']),
+        doneOn: String(row['done_on']),
+        outcome: row['outcome'] as AfterSalesRepairView['outcome'],
+        note: String(row['note']),
+        recordedByName: String(row['name']),
+      };
+      const fileId = String(row['file_id']);
+      repairsOf.set(fileId, [...(repairsOf.get(fileId) ?? []), repair]);
+    }
     const text = (row: Row, column: string): string | null => row[column] as string | null;
     return (files?.results ?? []).map((row) => {
       const file = this.read(row);
       return {
         ...file,
+        customerName: text(row, 'customer_name'),
         siteLabel: text(row, 'site_label'),
         siteAddress: text(row, 'site_address'),
         siteArchived: row['site_state'] === 'archived',
@@ -97,6 +120,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
         guaranteeEndsOn: text(row, 'guarantee_ends_on'),
         employerName: text(row, 'employer_name'),
         photos: byFile.get(file.id) ?? [],
+        repairs: repairsOf.get(file.id) ?? [],
       };
     });
   }
@@ -250,9 +274,17 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
     );
   }
 
-  async sweep(reservedBefore: string, beforeDay: string, files: number): Promise<AfterSalesSweep> {
+  async sweep(
+    reservedBefore: string,
+    beforeDay: string,
+    visitsBefore: string,
+    files: number,
+  ): Promise<AfterSalesSweep> {
     const old = `SELECT id FROM after_sales_files WHERE closed_on < ?1 ORDER BY closed_on, id LIMIT ?2`;
-    const [reserved, found, photos] = await this.db.batch<Row>([
+    const visits = `SELECT v.id FROM inspection_visits v JOIN worksites s ON s.id = v.worksite_id
+      WHERE v.closed_on < ?1 OR (s.state = 'archived' AND s.updated_at < ?1)
+      ORDER BY v.created_at, v.id LIMIT ?2`;
+    const [reserved, found, photos, oldVisits, visitPhotos] = await this.db.batch<Row>([
       this.db
         .prepare(
           `SELECT id, object_key FROM after_sales_photos
@@ -263,25 +295,47 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
       this.db
         .prepare(`SELECT id, object_key FROM after_sales_photos WHERE file_id IN (${old})`)
         .bind(beforeDay, files),
+      this.db.prepare(visits).bind(visitsBefore, files),
+      this.db
+        .prepare(
+          `SELECT id, object_key FROM inspection_visit_photos WHERE visit_id IN (${visits})
+             OR (state = 'reserved' AND created_at < ?3)`,
+        )
+        .bind(visitsBefore, files, reservedBefore),
     ]);
     return {
       reservations: swept(reserved),
       files: (found?.results ?? []).map((row) => String(row['id'])),
       photos: swept(photos),
+      visits: (oldVisits?.results ?? []).map((row) => String(row['id'])),
+      visitPhotos: swept(visitPhotos),
     };
   }
 
-  async deleteSwept(reservations: readonly string[], files: readonly string[]): Promise<void> {
-    const old = 'SELECT value FROM json_each(?1)';
+  async deleteSwept(found: AfterSalesSweep): Promise<void> {
+    const listed = 'SELECT value FROM json_each(?1)';
+    const deleteFor = (ids: readonly string[], sql: string): D1PreparedStatement =>
+      this.db.prepare(`${sql} IN (${listed})`).bind(JSON.stringify(ids));
+    const { files, visits } = found;
+    const idsOf = (photos: AfterSalesSweep['photos']): string[] => photos.map(({ id }) => id);
     await this.db.batch([
-      this.db
-        .prepare(`DELETE FROM after_sales_photos WHERE state = 'reserved' AND id IN (${old})`)
-        .bind(JSON.stringify(reservations)),
-      ...[
-        `DELETE FROM audit_events WHERE resource_type = 'after-sales-file' AND resource_id IN (${old})`,
-        `DELETE FROM after_sales_photos WHERE file_id IN (${old})`,
-        `DELETE FROM after_sales_files WHERE id IN (${old})`,
-      ].map((sql) => this.db.prepare(sql).bind(JSON.stringify(files))),
+      deleteFor(
+        idsOf(found.reservations),
+        "DELETE FROM after_sales_photos WHERE state = 'reserved' AND id",
+      ),
+      deleteFor(
+        files,
+        "DELETE FROM audit_events WHERE resource_type = 'after-sales-file' AND resource_id",
+      ),
+      deleteFor(files, 'DELETE FROM after_sales_photos WHERE file_id'),
+      deleteFor(files, 'DELETE FROM after_sales_files WHERE id'),
+      deleteFor(
+        visits,
+        "DELETE FROM audit_events WHERE resource_type = 'inspection-visit' AND resource_id",
+      ),
+      deleteFor(idsOf(found.visitPhotos), 'DELETE FROM inspection_visit_photos WHERE id'),
+      deleteFor(visits, 'DELETE FROM inspection_visit_photos WHERE visit_id'),
+      deleteFor(visits, 'DELETE FROM inspection_visits WHERE id'),
     ]);
   }
 }

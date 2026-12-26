@@ -93,3 +93,12 @@ On a site's page, under **Work orders**, an administrator opens a work order's p
 - **Deletion.** A share goes with its photo in the same batch, whether photo retention, work-order retention or erasure of the uploader removes it, so the nightly run cannot fail on it. The ended-records run also removes shares of a project archived before the cutoff; a project, and its chain, goes only once no share names it.
 - **Demo.** Without photo storage, sharing answers 503 `no-photo-storage`, and on a demo installation 403 `demo-disabled`, as uploads do. The demo company has no photos, so it shows none.
 - **Export.** A customer's export (`GET /api/v1/customers/{id}/export`) does not include shared photos or share rows: the photos are the company's records of its work, not data about the customer, and the customer sees them in their area. A member's export still lists the photos they uploaded.
+
+## Fourth slice: extra work and the handover file (24 December 2026)
+
+Built locally with synthetic data. A customer approves or refuses extra work the office shows them ([ADR 0163](0163-extra-work-approved-by-the-customer.md)), and reads the handover file the office shared and confirms having received it ([ADR 0164](0164-handover-file-shared-with-the-customer.md)). Two points of this ADR changed:
+
+- **Approvals after erasure or deletion.** An approval stays with the project's records under a neutral label once the customer is erased, and without a link once they are deleted, instead of "under the name they were given with".
+- **No handover sign-off.** The customer confirms having received the file, which accepts no works.
+
+Still not built: the customer's acceptance of the works, and documents as files.

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-5596f916-b0d7-4e74-a871-537807035b73",
   "kind": "exception",
-  "title": "REACH Annex XVII entry 82, paragraph 6(b): PFAS firefighting foam in portable extinguishers may be used until 31 December 2030",
+  "title": "REACH Annex XVII entry 82, paragraph 6(b), derogation that only takes effect with the ban of 23 October 2030: PFAS firefighting foam in portable extinguishers may still be used until 31 December 2030",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -92,8 +92,8 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "May, by derogation from paragraph 1, use PFAS in firefighting foam in a concentration of 1 mg/l or more for the sum of all PFAS in portable extinguishers.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "From 23 October 2030, when the ban of paragraph 1 starts, up to and including 31 December 2030, may by derogation from that ban still use PFAS in firefighting foam in portable extinguishers in a concentration of 1 mg/l or more for the sum of all PFAS. Before 23 October 2030 paragraph 1 does not yet prohibit this use.",
+    "evidenceIds": ["e1", "e2", "e7"]
   },
   "conditions": [
     {
@@ -108,7 +108,7 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "Until 31 December 2030 inclusive. The prohibition of paragraph 1 starts on 23 October 2030.",
+      "text": "The prohibition of paragraph 1 starts on 23 October 2030; the derogation ends on 31 December 2030, that day included. It therefore makes a difference to paragraph 1 only between those two dates.",
       "evidenceIds": ["e2", "e7"]
     },
     {
@@ -142,5 +142,20 @@
       "note": "Paragraph 6 derogates from the prohibition in paragraph 1."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2030-10-23",
+      "evidenceIds": ["e7", "e1"],
+      "note": "Future start: the derogation lifts the prohibition of paragraph 1 of entry 82, which starts on 23 October 2030, so it has no effect against that prohibition before that date. The start clause of Regulation (EU) 2025/1988, which introduced the entry, is not archived."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2031-01-01",
+      "evidenceIds": ["e2"],
+      "note": "Exclusive. Paragraph 6(b): up to and including 31 December 2030."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

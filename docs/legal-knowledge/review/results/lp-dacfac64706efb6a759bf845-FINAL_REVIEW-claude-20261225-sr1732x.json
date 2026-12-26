@@ -1,0 +1,794 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dacfac64706efb6a759bf845",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-sr1732x"
+  },
+  "baseCommit": "6c1e6760864ce063020123bb8cdf5722454fe3a4",
+  "startedAt": "2026-12-25T09:18:00Z",
+  "completedAt": "2026-12-25T09:24:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2"
+    },
+    {
+      "sourceId": "economic-law-code-2013-recopy-2026-12",
+      "sourceSha256": "6844be59ba3f345f350f409604ddee0bd827b25046963be128ccca1990f21cc1"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "assigned": [
+    "lk-097d0a00-9550-4a7a-9981-9e426e99d3d6",
+    "lk-2b364c61-9285-422e-811b-1236fd9081ea",
+    "lk-5976040d-b174-4945-9125-c4cc4f8054ba",
+    "lk-75b130a9-87f5-4c55-92a7-255e0d6788cd",
+    "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+    "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+    "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+    "lk-bde6ae5c-0b64-4ca1-82d7-de24809e2f6f",
+    "lk-dc04cf35-9863-4808-8bd2-bf47e087581e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-097d0a00-9550-4a7a-9981-9e426e99d3d6",
+      "inputSha256": "2a250ee37581cdb54f7b1e634145bd985879c8cf74f4eb19609b740d88a3dc3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Correct in substance, but most of the list in art. 19, second paragraph, is not quoted, and a limitation names the passage of the earlier copy. It is now p-ce69a865fffd15197878fd0e.",
+          "proposedCorrection": "Quote the list and update the passage ID.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74deed30c992bece48b4a3a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-1c162a9192154bf61bd1d1b8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-cb279d455f5f543210537829",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-ce69a865fffd15197878fd0e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-393ae7cf0592dae99dc3efd0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        }
+      ],
+      "unreadSources": [
+        "The French language version was not read.",
+        "National Labour Council agreements and implementing royal decrees were not read.",
+        "The amending Acts are not archived; only the Justel notes were read.",
+        "The German-speaking Community version was seen only where it stands in the archived consolidation."
+      ],
+      "notes": "The record's own limitations mention conclusions of earlier reviewers on the compound record it was split from, so blindness is not attested. No review, submission or correction note about this record was opened.",
+      "attestation": {
+        "propositionSha256": "2a250ee37581cdb54f7b1e634145bd985879c8cf74f4eb19609b740d88a3dc3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 32 and the articles it refers to were read in the archived Dutch text; employer, worker and user match the text.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "3cfbfdc0fb4c9b41dc476934598fac35d1ae231b33352519bdafcdf5414d572f"
+      }
+    },
+    {
+      "propositionId": "lk-2b364c61-9285-422e-811b-1236fd9081ea",
+      "inputSha256": "75d727fe934cffc53dcf922d8e42e3dd2daac7be69c25eafc561040727a5feb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "evidenceIds": ["e2", "e6"],
+          "explanation": "Quotations e2 and e6 break off where the earlier copy had lost characters. The present copy is intact ('financiële entiteit').",
+          "proposedCorrection": "Complete both quotations.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74deed30c992bece48b4a3a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-1c162a9192154bf61bd1d1b8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        }
+      ],
+      "unreadSources": [
+        "The French language version was not read.",
+        "National Labour Council agreements and implementing royal decrees were not read.",
+        "The amending Acts are not archived; only the Justel notes were read.",
+        "The German-speaking Community version was seen only where it stands in the archived consolidation."
+      ],
+      "notes": "No review, submission or correction note about this record was opened.",
+      "attestation": {
+        "propositionSha256": "75d727fe934cffc53dcf922d8e42e3dd2daac7be69c25eafc561040727a5feb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The conditions, the notification duty and the exception were read in full in art. 32 of the archived Dutch text; start date compared with the Justel notes.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "3cfbfdc0fb4c9b41dc476934598fac35d1ae231b33352519bdafcdf5414d572f"
+      }
+    },
+    {
+      "propositionId": "lk-5976040d-b174-4945-9125-c4cc4f8054ba",
+      "inputSha256": "3cfbfdc0fb4c9b41dc476934598fac35d1ae231b33352519bdafcdf5414d572f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "evidenceIds": ["e3", "e4", "e8", "e9"],
+          "explanation": "Quotations e3, e4 and e8 break off where the earlier copy had lost characters. The timing field should also cite e9.",
+          "proposedCorrection": "Complete the three quotations and add e9 to the timing.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74deed30c992bece48b4a3a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-1c162a9192154bf61bd1d1b8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        }
+      ],
+      "unreadSources": [
+        "The French language version was not read.",
+        "National Labour Council agreements and implementing royal decrees were not read.",
+        "The amending Acts are not archived; only the Justel notes were read.",
+        "The German-speaking Community version was seen only where it stands in the archived consolidation."
+      ],
+      "notes": "No review, submission or correction note about this record was opened.",
+      "attestation": {
+        "propositionSha256": "3cfbfdc0fb4c9b41dc476934598fac35d1ae231b33352519bdafcdf5414d572f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The conditions, the notification duty and the exception were read in full in art. 32 of the archived Dutch text; start date compared with the Justel notes.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0": "1ac13dcf6119e2c35ac8c5b93a70bcdefd8f136ce0aacdbf2491e6195d8f016c"
+      }
+    },
+    {
+      "propositionId": "lk-75b130a9-87f5-4c55-92a7-255e0d6788cd",
+      "inputSha256": "30a262583432b2950f3ccf9805eebcde0f25e2abf42a024e4bb025308863f046",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The level 1 sanction of art. XV.82/1 (only after two findings and an unheeded warning) is not mentioned.",
+          "proposedCorrection": "Optionally mention it with its conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b38ee8820b70b71a966572b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-b05ec840cbc7fc4d9bc67a64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-4b7f13688e8ec9c84ad52100",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-5f34f7450787d2aa825bdd04",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in addition: art. XV.82/1"
+        }
+      ],
+      "unreadSources": [
+        "The French language version was not read.",
+        "The amending Acts and their transitional rules are not archived; only the Justel notes were read.",
+        "Royal decrees implementing the article were not read."
+      ],
+      "notes": "No review, submission or correction note about this record was opened.",
+      "attestation": {
+        "propositionSha256": "30a262583432b2950f3ccf9805eebcde0f25e2abf42a024e4bb025308863f046",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope (consumer, euro, physical presence) and the refusal grounds were read in the archived Dutch text of the Code.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+      "inputSha256": "d719da555aecb23ec5f565363c6c17a84c590589ed588cd8c1ad1b23149ae320",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The 14 days run from the day the enterprise is informed of the decision to withdraw. The record does not state this start event. Quotation e1 can now be extended up to 'geïnformeerd', so the limitation about lost characters is out of date.",
+          "proposedCorrection": "State the start event, extend e1 and remove the outdated limitation.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The requirement that the refund may bring no costs for the consumer is left out.",
+          "proposedCorrection": "Add it to the action.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e5"],
+          "explanation": "Art. VI.71 § 4 refers to points '7° en 9°'; the record says 'or'.",
+          "proposedCorrection": "Follow the wording of the article, or say how it is read.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "The contracts that art. VI.66 excludes from the whole chapter are not mentioned.",
+          "proposedCorrection": "Optionally refer to art. VI.66.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4bf64c1ac23c84124d887b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-a5ad2e77eeb94a4bdd877fb0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-3083ab1b79348293a692cb1f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-0e28e8c0d15aa40ca40fba88",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-72432ac8a5af5c2ad3aebb1e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-257b013d6d6576c18e53038e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-85abd74a619034f7d0c975a0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-5663281e7a6de40539bfb9e9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-b3d76719d494a983095eee68",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        }
+      ],
+      "unreadSources": [
+        "The French language version was not read.",
+        "The amending Acts and their transitional rules are not archived; only the Justel notes were read.",
+        "Royal decrees under the chapter were not read."
+      ],
+      "notes": "No review, submission or correction note about this record was opened.",
+      "attestation": {
+        "propositionSha256": "d719da555aecb23ec5f565363c6c17a84c590589ed588cd8c1ad1b23149ae320",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope checked in arts. VI.64 to VI.73 of the archived Dutch text, including the exclusions of art. VI.66.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+      "inputSha256": "3ee924a6b3fb5b4f73395bb6c9ff601088df31d9e5e5280dd87271c01f9100d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The 14 days run from the day the enterprise is informed of the decision to withdraw. The record does not state this start event.",
+          "proposedCorrection": "State the start event and extend the quotation.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "'Otherwise nothing' is too broad: under art. VI.51 §§ 1 and 2 the consumer can still bear the cost of returning goods and is liable for loss of value.",
+          "proposedCorrection": "Limit the phrase to the costs of services already performed.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation names the passage ID of art. VI.44/4 in the earlier copy. In the present copy it is p-a2779f49d59929399481fd2f.",
+          "proposedCorrection": "Update the passage ID.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fcf1647a26e5dd21bfc4374",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-cb4920b185c09f261392a29c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-350ef3259d2621b5281e88e3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-5390ae183f4e06fbe19989bf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-9dbe5bde2cc3358a31af2001",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-ee579fb27398146d10dedba5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-a2779f49d59929399481fd2f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in addition: art. VI.44/4"
+        }
+      ],
+      "unreadSources": [
+        "The French language version was not read.",
+        "The amending Acts and their transitional rules are not archived; only the Justel notes were read.",
+        "Royal decrees under the section were not read."
+      ],
+      "notes": "No review, submission or correction note about this record was opened.",
+      "attestation": {
+        "propositionSha256": "3ee924a6b3fb5b4f73395bb6c9ff601088df31d9e5e5280dd87271c01f9100d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope checked in arts. VI.44/4 and VI.47 to VI.53 of the archived Dutch text.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+      "inputSha256": "d7515ac3f2b0f32e38a45310ebc9ad1acbf2a74a73b6b037bb26c3a1739772b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins the rule that only recognised or listed enterprises may use the technique (art. VI.4-20) with the conditions for being listed (art. VI.4-21). They are one test for permission, but they have different legal effects.",
+          "proposedCorrection": "Consider separate records for access and for the listing conditions.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Two details are not stated: the presumption of lasting cooperation in point 3°, and that listing is per declared type of material (art. VI.4-23 § 2).",
+          "proposedCorrection": "Optionally add both.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-815fa7730379833a757b4fd9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-7e2318c5150cb3df83bb4440",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-f9f1432145494899631dbfce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-724010f7078cfeb44b4529a0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-74deed30c992bece48b4a3a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-1c162a9192154bf61bd1d1b8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-ca8de52067cd476553ffed1e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-a2a55746f9a8cda20111157c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in addition: annex VI.4-2"
+        },
+        {
+          "passageId": "p-86dcc734763e937c3bf00903",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in addition: annex VI.4-3"
+        },
+        {
+          "passageId": "p-c6791efd46d1e5fbe41918ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in addition: art. 56 of the inserting decree"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in addition: art. 64, entry into force"
+        }
+      ],
+      "unreadSources": [
+        "The French language version was not read.",
+        "Practice before the reform, as described in the record from public-service guidance, was not verified.",
+        "The current public list of enterprises was not consulted."
+      ],
+      "notes": "The record's text mentions an authoring note ('LR5 improvement 2026-12-10') but no reviewer's conclusion. No review, submission or correction note about this record was opened.",
+      "attestation": {
+        "propositionSha256": "d7515ac3f2b0f32e38a45310ebc9ad1acbf2a74a73b6b037bb26c3a1739772b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. VI.4-19 to VI.4-24 and annexes VI.4-2 and VI.4-3 of the Codex were read, with the inserting royal decree of 19 December 2025: in force 22 December 2025, no transitional rule found in its arts. 59 to 64.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-bde6ae5c-0b64-4ca1-82d7-de24809e2f6f",
+      "inputSha256": "b5c49fc93397c7a065be2daf3c0fd3fb6ad7202276ed89fed58d990425c66cfe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "evidenceIds": ["e5", "e17", "e18"],
+          "explanation": "Correct in substance, but quotation e5 breaks off in a word, e18 does not support the action, and e17 does not show that the sanction is of level 2 (that is in p-8e56c5b63d59cb204a8a4c1a).",
+          "proposedCorrection": "Complete e5, detach e18 and quote the heading of art. XV.83.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The date from which art. XV.83, 12°/1 applies in its present wording (21 December 2023, note 10) and the possible extension to financial services are not backed by a quotation.",
+          "proposedCorrection": "Quote p-f9bd42cbc67982ab6f7d595d for the date and the sentence on financial services.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71ee52b016ac5121dceac459",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-691d383836241627855e41eb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-86b29c39fdd398f40c836e56",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-33d5b9a7830ddb48c44ee40e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-7b43947c1e74d7dc569e0898",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-8e56c5b63d59cb204a8a4c1a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-883bc60480c86a2f6c209ef5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-f9bd42cbc67982ab6f7d595d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        }
+      ],
+      "unreadSources": [
+        "The French language version was not read.",
+        "The amending Acts and their transitional rules are not archived; only the Justel notes were read."
+      ],
+      "notes": "The record's own limitations mention conclusions of earlier reviewers on the compound record it was split from, so blindness is not attested. No review, submission or correction note about this record was opened.",
+      "attestation": {
+        "propositionSha256": "b5c49fc93397c7a065be2daf3c0fd3fb6ad7202276ed89fed58d990425c66cfe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope checked in arts. VI.91/1, VI.91/4 and VI.91/6 of the archived Dutch text, including co-owners' associations, public contracts and financial services; sanction checked in art. XV.83.",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-dc04cf35-9863-4808-8bd2-bf47e087581e",
+      "inputSha256": "201c161831fff4f4fc3962f9f7bb0874e221a52732edb39c5c76d405896cf520",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The rule that the consumer is not bound when the button requirement is not met is a consequence, not an exception.",
+          "proposedCorrection": "Move it to the action or a consequence field.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. VI.45 § 1, 15°, also covers the conditions for ending a contract of indefinite duration or one that renews automatically. Points 1°, 5°, 15° and 16° are named without a quotation, and a limitation still names a passage ID of the earlier copy.",
+          "proposedCorrection": "Complete point 15°, quote the four points from p-7d88b6e44a4da68a04aaa396 and update the passage ID.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9e57512c99dc18f2a32aece",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-f0fcd07ba76f4f1e6c1e2c18",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-5c57af54d9ca1033c359171b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-163b354571a52ed8fa114689",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-7d88b6e44a4da68a04aaa396",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read as context"
+        },
+        {
+          "passageId": "p-0a07fb61a7eafd6bd07f6308",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited by the record; quotations compared with the archived text"
+        },
+        {
+          "passageId": "p-a2779f49d59929399481fd2f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in addition: art. VI.44/4"
+        }
+      ],
+      "unreadSources": [
+        "The French language version was not read.",
+        "The amending Acts and their transitional rules are not archived; only the Justel notes were read."
+      ],
+      "notes": "No review, submission or correction note about this record was opened.",
+      "attestation": {
+        "propositionSha256": "201c161831fff4f4fc3962f9f7bb0874e221a52732edb39c5c76d405896cf520",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope checked in arts. VI.44/4, VI.45 and VI.46 of the archived Dutch text.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.0,
+      "detail": "run by the remote factory executor at 6c1e6760864ce063020123bb8cdf5722454fe3a4"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.0,
+      "detail": "run by the remote factory executor at 6c1e6760864ce063020123bb8cdf5722454fe3a4"
+    }
+  ],
+  "notes": "Second independent final review after the quotations were moved to fresh archived copies."
+}

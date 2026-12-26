@@ -1,0 +1,545 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2e5f15e5eb8eae25a6663d4b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "633ef812752dcac2d394d817dcdcd943e0278e5d",
+  "startedAt": "2026-12-25T15:00:33Z",
+  "completedAt": "2026-12-25T15:05:43Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    }
+  ],
+  "assigned": [
+    "lk-1ed9a4f1-0fbd-4c39-a0ab-0a53c4e5b370",
+    "lk-35fdcd95-4b56-4ff6-9c0b-b9435b4c5a70",
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ed9a4f1-0fbd-4c39-a0ab-0a53c4e5b370",
+      "inputSha256": "3039b2a79c831bc640d9e2faf5ec29899c6c862392a6d9c5c4819786abf0a2f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation leaves open whether the voucher of art. 6.4.1/1/3 can still be activated. The archived current version of art. 6.4.1/1/3 (version 1447951, from 1 July 2022, no end date in the Codex JSON and no future version listed) contains no closing date; activation is tied to a premium application ('zodra de premie-aanvraag voor de eerste investering ... wordt ingediend of in elke daarna volgende premie-aanvraag'), so its practical availability depends on which premiums remain open. Not material to the stated window.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "State that the archived art. 6.4.1/1/3 has no closing date and that activation and notification run through a premium application, so availability follows the premiums still open (lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6478303d359629789875e008",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974d6a22932db77a4e270b25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edc49953b2738e6c77ed594b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-819da9767a43ca892f0c21b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d317152e7839fe62291aa9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 12.3.8 (27 months, premiums applied for before 1 January 2023)."
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 66 of the decree of 29 May 2026 (transitional rule), read in the archived HTML."
+        },
+        {
+          "passageId": "p-09d24244780d49baf595ce7c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.1/6, § 5 in the Codex snapshot valid on 7 January 2027: wording unchanged."
+        },
+        {
+          "passageId": "p-1697e59ffd9b2af88223e8f9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 46 of the decree of 4 February 2022: older text stays applicable to premiums applied for before 1 July 2022."
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 are not archived (the 2022 replacement text and the 2025 and 2027 versions were read)."
+      ],
+      "attestation": {
+        "propositionSha256": "3039b2a79c831bc640d9e2faf5ec29899c6c862392a6d9c5c4819786abf0a2f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule (Energiebesluit, Codex versions 1527401 and 1545978 read) that applies to investors in buildings in the Flemish Region, including a construction company acting as investor, and frames the invoices its clients submit for these premiums.",
+        "blind": true
+      },
+      "notes": "Sentence verified word for word in art. 23 of the decree of 4 February 2022, versions 1527401 and 1545978 of art. 6.4.1/6 and the Codex snapshot valid on 7 January 2027; art. 18 of the decree of 29 May 2026 changes only § 5, first paragraph; art. 50 (in force 1 July 2022) and art. 46 (older text for applications before 1 July 2022) checked. No other active record states the window. Record text names no reviewer session and states no earlier review finding (only split provenance). Blind true: no review conclusion on this digest seen."
+    },
+    {
+      "propositionId": "lk-35fdcd95-4b56-4ff6-9c0b-b9435b4c5a70",
+      "inputSha256": "2909cdc46062c4b63f7fc9abb2a031b39e1c27be7758538c022b70e72a2522b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6478303d359629789875e008",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 66 of the decree of 29 May 2026 (transitional rule), read in the archived HTML."
+        },
+        {
+          "passageId": "p-09d24244780d49baf595ce7c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.1/6, § 5 in the Codex snapshot valid on 7 January 2027: wording unchanged."
+        },
+        {
+          "passageId": "p-1697e59ffd9b2af88223e8f9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 46 of the decree of 4 February 2022: older text stays applicable to premiums applied for before 1 July 2022."
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 are not archived (the 2022 replacement text and the 2025 and 2027 versions were read)."
+      ],
+      "attestation": {
+        "propositionSha256": "2909cdc46062c4b63f7fc9abb2a031b39e1c27be7758538c022b70e72a2522b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule (Energiebesluit, Codex versions 1527401 and 1545978 read) that applies to investors in buildings in the Flemish Region, including a construction company acting as investor, and frames the invoices its clients submit for these premiums.",
+        "blind": true
+      },
+      "notes": "Cap verified word for word in art. 23 of the decree of 4 February 2022, versions 1527401 and 1545978 and the Codex snapshot valid on 7 January 2027; § 5/1 derogation (100% cap for art. 6.4.1/1/6 including art. 6.4.1/1/3) correctly noted; art. 66 transitional rule and art. 46 checked. No other active record states the cap. Record text names no reviewer session and states no earlier review finding (only split provenance). Blind true: no review conclusion on this digest seen."
+    },
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "63683778857c2542dcc0ed2b0004e2006ee16856022a20e4b55cff6e11ed31f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "Active lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 still states the same five-year bar from the 2022 wording of § 3 with applicationUntil UNKNOWN, so for 1 July 2025 to 31 December 2026 the rule is stated twice. The defect lies in that compound record (outside this package), which should be split and bounded; this record, as the version-specific statement, is the one to keep. Disclosed in the record itself, hence not blocking here.",
+          "resolution": "OPEN",
+          "proposedCorrection": "In a package on lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250, split the five-year bar out and bound it to 30 June 2025 (or merge it into this record), keeping this record for version 1527401.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7b806b5c9da7a25684c2b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcf9f3166849e51f554d76b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d80fe10190fb0e8ebef65d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eeb44d2aa0563c8fc981842",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.1/6, § 3 in the Codex snapshot valid on 7 January 2027: wording unchanged."
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 66 of the decree of 29 May 2026 (transitional rule), read in the archived HTML."
+        },
+        {
+          "passageId": "p-09d24244780d49baf595ce7c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.1/6, § 5 in the Codex snapshot valid on 7 January 2027: wording unchanged."
+        },
+        {
+          "passageId": "p-1697e59ffd9b2af88223e8f9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 46 of the decree of 4 February 2022: older text stays applicable to premiums applied for before 1 July 2022."
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 are not archived (the 2022 replacement text and the 2025 and 2027 versions were read)."
+      ],
+      "attestation": {
+        "propositionSha256": "63683778857c2542dcc0ed2b0004e2006ee16856022a20e4b55cff6e11ed31f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule (Energiebesluit, Codex versions 1527401 and 1545978 read) that applies to investors in buildings in the Flemish Region, including a construction company acting as investor, and frames the invoices its clients submit for these premiums.",
+        "blind": false
+      },
+      "notes": "Five-year bar verified in version 1527401 § 3 and unchanged in 1545978 and the Codex snapshot valid on 7 January 2027; closing date of art. 6.4.1/5 (28 February 2026), the art. 6.4.1/1 amount periods (including § 2) and art. 6.4.1/2, § 2, third paragraph, 1° checked in versions 1536065, 1536095 and 1536097; end date 2027-01-01 (exclusive) is a version boundary consistent with the corpus version-split pattern and lk-8048817a-c9b4-48ef-9994-c50111bec685. Record text names no reviewer session; its improvement notes state that an earlier overlap with lk-8048817a was removed (an earlier review-driven conclusion), so blind is attested false."
+    },
+    {
+      "propositionId": "lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64",
+      "inputSha256": "843169e16f85cf0186afd09aac34af850d90f2e33e5ba8e7413795a242ecb018",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The text says the listed premiums 'kunnen alleen worden uitbetaald voor facturen die zijn gedateerd in de periode van 24 maanden die voorafgaan aan de aanvraagdatum': it limits which invoices a premium can be paid for, rather than requiring that every invoice be so dated. The paraphrase 'invoices must be dated within' is close but slightly shifts the modality.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "The listed premiums can only be paid for invoices dated in the 24 months before the application date.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7b806b5c9da7a25684c2b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcf9f3166849e51f554d76b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99fe2fa32788d88b11a7d188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3519dac65fe6aacaac2e171b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0307b6c0903f1b4851a35497",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d317152e7839fe62291aa9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 12.3.8 (27 months, premiums applied for before 1 January 2023)."
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 66 of the decree of 29 May 2026 (transitional rule), read in the archived HTML."
+        },
+        {
+          "passageId": "p-09d24244780d49baf595ce7c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.4.1/6, § 5 in the Codex snapshot valid on 7 January 2027: wording unchanged."
+        },
+        {
+          "passageId": "p-1697e59ffd9b2af88223e8f9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 46 of the decree of 4 February 2022: older text stays applicable to premiums applied for before 1 July 2022."
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 are not archived (the 2022 replacement text and the 2025 and 2027 versions were read)."
+      ],
+      "attestation": {
+        "propositionSha256": "843169e16f85cf0186afd09aac34af850d90f2e33e5ba8e7413795a242ecb018",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule (Energiebesluit, Codex versions 1527401 and 1545978 read) that applies to investors in buildings in the Flemish Region, including a construction company acting as investor, and frames the invoices its clients submit for these premiums.",
+        "blind": false
+      },
+      "notes": "24-month window verified in versions 1527401 and 1545978, the Codex snapshot valid on 7 January 2027 and art. 23 of the decree of 4 February 2022; closing dates of arts. 6.4.1/5 and 6.4.1/5/1 (versions 1536097, 1536098), art. 12.3.8 (27 months before 2023), art. 66 and § 4 limitation checked. No other active record states the same window. Record text names no reviewer session; it states that lk-c3ff1747-3904-4137-9f02-09acd500b88f was merged into it as a duplicate (an earlier review conclusion), so blind is attested false."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 11d220013ef235491dd47307b31cf330c7d0fb37",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 11d220013ef235491dd47307b31cf330c7d0fb37",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.2
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW of changed revisions; bundle review and second opinions not read; no results directories opened."
+}

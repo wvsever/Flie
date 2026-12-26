@@ -91,6 +91,19 @@ describe('SiteCrewMessages', () => {
     expect(root.querySelector('section')).toBeNull();
   });
 
+  it('starts from a note another page handed over, once', async () => {
+    history.replaceState({ kept: 1, crewMessage: { body: 'Flue: ', tomorrow: true } }, '');
+    await render([]);
+    expect(must(root.querySelector<HTMLTextAreaElement>('#crew-message-body')).value).toBe(
+      'Flue: ',
+    );
+    expect(must(root.querySelector<HTMLSelectElement>('#crew-message-kind')).value).toBe('safety');
+    const days = root.querySelectorAll<HTMLInputElement>('[name="crew-message-day"]');
+    expect([...days].map((day) => day.checked)).toEqual([false, true]);
+    expect(history.state).toEqual({ kept: 1 });
+    history.replaceState(null, '');
+  });
+
   it('lists who confirmed, in which language, and who has no login', async () => {
     await render([SENT]);
     expect(root.textContent).toContain('1 of 2 confirmed');

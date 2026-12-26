@@ -1,0 +1,979 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-81ec188f076c42ed0bf36ad3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T07:05:46Z",
+  "completedAt": "2026-12-25T07:10:29Z",
+  "assigned": [
+    "lk-1e2267b6-65d2-4e31-8b07-31e83016d792",
+    "lk-2675fa18-245b-4520-90b1-38834b50905e",
+    "lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170",
+    "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa",
+    "lk-57124d01-35b5-4919-ace4-8ce71e59cd3c",
+    "lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c",
+    "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+    "lk-8a4d1789-3d32-43f0-b17a-0ff527914e45",
+    "lk-8bfdafae-308a-4750-ae2c-90497422f201",
+    "lk-a4423e8e-6f8a-42ba-811e-7cf7d156fd53",
+    "lk-ca489ba9-afa1-4720-92de-d79b380b06d5",
+    "lk-ce253569-d9cd-46c4-b1f6-beac1690f912"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e2267b6-65d2-4e31-8b07-31e83016d792",
+      "inputSha256": "812d830c67d4ea31f89db2af9d00f629bb2cc1220d888665aa74dfba0e41334a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "From 1 January 2027 art. 3.76 § 1 of the regulation approved by Brugel decision 414 adds that every user installation must conform to the applicable standards and regulations, the technical regulation and, where relevant, the connection contract; the record maps the 2027 rule to arts. 3.19 and 3.20 only and does not mention this parallel general conformity provision (passage p-86747f0b546cdd3bd179923a, in the bundle as context).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a short limitation or timing note that from 1 January 2027 art. 3.76 § 1 also states a general conformity duty for user installations (standards, regulation, technical regulation and connection contract).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e98c0163195fdbcba07082a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b4ee9cd204f33ea49e46b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffeb0dbab0d0e0ebd6a1e758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc4404874dcf459d59b535dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ca692d1c1e2b3a26749a4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ec798e0dc7c00c104e2b68f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa547c1b7984a3646d460a3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d99f1e4e0ec02fca48983d1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de39cddfaee6ee6ec3eac3e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4befe7c3de5cc59f8d5f6e0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b6a08949faee76df39b68e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1342edd7fa4bda844b1fce64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce3f3215428000e04372440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e214cfe05a52db9226ac60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4498d7dbfce2de37f2d46d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d4881e2e1f129223824745f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72cb45c4f16ab80a0412bf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a41d93f6d195cd27a55d2147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e126b5f18e3da13373d136c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86747f0b546cdd3bd179923a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a23bf195f3151923d055cf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b05dcb2fd3378a4479ac682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d00bc241370109c1223659e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee70ca8d5ee1d6d1e11adda8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (designation of the DSO): not archived",
+        "Brugel decision 136 of 17 June 2020 (articles of the gas regulation it changed): not archived",
+        "Official Gazette publication of Brugel decision 414: not archived",
+        "NBN standards, Synergrid authorisation-council rules and the DSO's particular technical conditions: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "812d830c67d4ea31f89db2af9d00f629bb2cc1220d888665aa74dfba0e41334a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels gas installations and connections are installed, connected and put into service by gas installers and building contractors, so the regulation bears on a Belgian construction company working in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Checked against the archived PDF text of Brugel decision 80 annex B arts. 50, 52, 65, 66 (incl. §§ 2-3), 120-123 and decision 414 arts. 2, 3.1, 3.3, 3.19, 3.20, 3.74-3.77. Quotations match; the existing-installation derogation (art. 122 § 1 / art. 3.76 § 2, with the 2027 additions of DSO staff and conformity at first substantial modification) is correctly stated as an exception via the art. 50 / art. 3.1 'sans préjudice de la section 5.3 / 4.4' clause. Atomic successor of the compound record; no active duplicate found (lk-f825e0eb and lk-4fcb211e hold the full art. 122-123 / 3.76-3.77 regime, cross-referenced). Decision 260 (2024) scope read: it does not concern arts. 65-66."
+    },
+    {
+      "propositionId": "lk-2675fa18-245b-4520-90b1-38834b50905e",
+      "inputSha256": "2d53e2face925ab171b7396360bb8a02c9899b55978b4c2e92759e0ebe4f73ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9978989c2abee6854408fbf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea937608c5fa1a21b777eaef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dfdfb3bd42abdff58d33953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97f3aa7b32e0fe71dd0b880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df4be33d619f87cc615dda6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8157a5834602165b84d1a086",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (designation of the DSO): not archived",
+        "Brugel decision 136 of 17 June 2020 (articles of the gas regulation it changed): not archived",
+        "Official Gazette publication of Brugel decision 414: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2d53e2face925ab171b7396360bb8a02c9899b55978b4c2e92759e0ebe4f73ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on the gas DSO; contractors and installers who cause or meet gas outages, smells or leaks on Brussels sites rely on it, which the record states without imposing a caller's duty.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept for history; its text matches art. 7 of the 2018 gas regulation and art. 1.8 of the text approved by decision 414 (in force 1 January 2027). Lifecycle SPLIT names both atomic successors (lk-ce253569, lk-a4423e8e), which carry SPLIT_FROM edges; nothing further required."
+    },
+    {
+      "propositionId": "lk-2ae0ca5f-3c23-4aab-b70d-02da76ec9170",
+      "inputSha256": "a7d09fdfebb4a4195b33a82bfa6abac2016df0db9083965200d32ad4d331df21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees behind Energy Decree art. 13.4.7/1 version from 21 March 2026 (transitional rules): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a7d09fdfebb4a4195b33a82bfa6abac2016df0db9083965200d32ad4d331df21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns recognised EPB reporters on Flemish building works and correctly states that the reporter function is incompatible with being a contractor, so it is construction context rather than a contractor duty.",
+        "blind": true
+      },
+      "notes": "Checked against the archived Codex JSON of the Energy Decree: art. 13.4.7/1 has a single version from 21 March 2026 and no future version; § 2 quotations (30-day appeal by registered letter after service, hearing on request, 30-day ministerial decision, deemed grant) match. Atomic; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa",
+      "inputSha256": "bdfbf1ffaa15aa2284afdd133a1193d902bd7ca6b032108d0ad722ae6241e5aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eead70fd32cd38618467da73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35c601bef69a7465d227c02c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a82d8e0bbec70cb039787d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-644e6de45eb2fe5f5dbd8c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161b068f659f8e363058334a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfa227e31436680289dd11d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bafbd0b0b0c446002e9ae33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17440bc8eb374562e995c464",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Version of Energiebesluit art. 6.7.8 in force before 16 April 2026 (including on 1 April 2026): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "bdfbf1ffaa15aa2284afdd133a1193d902bd7ca6b032108d0ad722ae6241e5aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The obligation binds public organisations as sole right holders of large-consumption buildings; for a construction company it is project context (installing PV on such buildings), which the record's scope statement makes clear.",
+        "blind": true
+      },
+      "notes": "Checked against Energiebesluit art. 6.7.8 (Codex JSON version 1536390 from 16 April 2026, no future version; same text in the archived consolidation valid 7 January 2027), art. 6.7.6 and art. 6.7.1, third paragraph, and art. 50 and 95 of the Flemish Government decree of 12 December 2025. Art. 50, 2° replaces 'voorafgaande kalenderjaren' 'telkens' in the sixth paragraph; the record correctly follows the amending act over the Codex rendering and keeps the application date of that replacement UNKNOWN (art. 95 sets dates only for other articles and leaves art. 50, 4° to the minister). Cohort deadlines, 10% exemptions, no-consumption carve-out and in solidum rule match. No active duplicate (lk-07983445 covers art. 6.7.3 for non-public holders)."
+    },
+    {
+      "propositionId": "lk-57124d01-35b5-4919-ace4-8ce71e59cd3c",
+      "inputSha256": "3872b610e883c9930211e5f56a37ffbd61be1ba0286dd4ada4d8e349541562ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e98c0163195fdbcba07082a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b4ee9cd204f33ea49e46b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffeb0dbab0d0e0ebd6a1e758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc4404874dcf459d59b535dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f89ca107fab35ddba7f7a690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e83d7af180d2ea28ffea27a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-778c791d4d126a4f8f1c2787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5aa9faef98bccd34f70c626",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce3f3215428000e04372440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e214cfe05a52db9226ac60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4498d7dbfce2de37f2d46d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d4881e2e1f129223824745f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c243553d4e83bef0043e86d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dd242c622cfa265d8f16fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898987424591c7b0b576d7a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fea4c3c713d35be8df5617",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (designation of the DSO): not archived",
+        "Brugel decision 136 of 17 June 2020 (articles of the gas regulation it changed): not archived",
+        "Official Gazette publication of Brugel decision 414: not archived",
+        "NBN standards, Synergrid authorisation-council rules and the DSO's particular technical conditions: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3872b610e883c9930211e5f56a37ffbd61be1ba0286dd4ada4d8e349541562ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels gas installations and connections are installed, connected and put into service by gas installers and building contractors, so the regulation bears on a Belgian construction company working in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept for history; its quotations match the archived 2018 and 2027 texts. Lifecycle SPLIT names both successors (lk-1e2267b6, lk-ca489ba9), which carry SPLIT_FROM edges."
+    },
+    {
+      "propositionId": "lk-7ba40caa-ce46-4e5f-b210-a2e85e4b930c",
+      "inputSha256": "5576ae5399545aed23ee4c92919780e65d54e60c991d7647d749549150d59950",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees behind Energy Decree art. 13.4.7/1 version from 21 March 2026 (transitional rules): not archived",
+        "Energiebesluit provisions on EPB reporters (use of the delegated power): not read for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "5576ae5399545aed23ee4c92919780e65d54e60c991d7647d749549150d59950",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns recognised EPB reporters on Flemish building works and correctly states that the reporter function is incompatible with being a contractor, so it is construction context rather than a contractor duty.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.7/1, § 1, second paragraph, second sentence, and fourth paragraph (version from 21 March 2026, only and current version) match; both are Flemish Government enabling powers on lifting a suspension, so grouping them is acceptable. Use of the powers in the Energiebesluit is correctly left UNKNOWN."
+    },
+    {
+      "propositionId": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+      "inputSha256": "36fa4dfed8cf79c7c0f0e3c29546d4a5e99498bdb40ba4275782c83267b09f33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65fa56880ba1193199e5d133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees behind Energy Decree art. 13.4.7/1 version from 21 March 2026 (transitional rules): not archived",
+        "Earlier versions of Energy Decree art. 1.1.3, 127°: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "36fa4dfed8cf79c7c0f0e3c29546d4a5e99498bdb40ba4275782c83267b09f33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns recognised EPB reporters on Flemish building works and correctly states that the reporter function is incompatible with being a contractor, so it is construction context rather than a contractor duty.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept for history; quotations match art. 13.4.7/1 (version from 21 March 2026), art. 11.1.6/1, § 1 (version from 30 March 2017, no later version) and art. 1.1.3, 127° (version from 13 August 2026). Lifecycle SPLIT names the four successors, each with a SPLIT_FROM edge."
+    },
+    {
+      "propositionId": "lk-8a4d1789-3d32-43f0-b17a-0ff527914e45",
+      "inputSha256": "ab66ea6ee1ba69292897305dcc7f677f25e589005604386da902dc8cb95de84d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65fa56880ba1193199e5d133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees behind Energy Decree art. 13.4.7/1 version from 21 March 2026 (transitional rules): not archived",
+        "Earlier versions of Energy Decree art. 1.1.3, 127°: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "ab66ea6ee1ba69292897305dcc7f677f25e589005604386da902dc8cb95de84d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns recognised EPB reporters on Flemish building works and correctly states that the reporter function is incompatible with being a contractor, so it is construction context rather than a contractor duty.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.7/1, § 1, first and third paragraphs match the only archived version (from 21 March 2026). The UNKNOWN on which natural persons art. 1.1.3, 127° designates is justified: the archived definition names none. Atomic; no active duplicate."
+    },
+    {
+      "propositionId": "lk-8bfdafae-308a-4750-ae2c-90497422f201",
+      "inputSha256": "1034ce55b1e26addf77841f74af79f6be13cff4c51fd49cff8ad189b9ffc40f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65fa56880ba1193199e5d133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e3270558aba6e7250f0ec6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decrees behind Energy Decree art. 13.4.7/1 version from 21 March 2026 (transitional rules): not archived",
+        "Earlier versions of Energy Decree art. 1.1.3, 127°: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1034ce55b1e26addf77841f74af79f6be13cff4c51fd49cff8ad189b9ffc40f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns recognised EPB reporters on Flemish building works and correctly states that the reporter function is incompatible with being a contractor, so it is construction context rather than a contractor duty.",
+        "blind": true
+      },
+      "notes": "Art. 13.4.7/1, § 1, second paragraph, first sentence, and third paragraph match; the art. 11.1.6/1, § 1, second paragraph incompatibilities are quoted from the current (and only) version from 30 March 2017. Atomic; no active duplicate."
+    },
+    {
+      "propositionId": "lk-a4423e8e-6f8a-42ba-811e-7cf7d156fd53",
+      "inputSha256": "7aa328a87bfd2cec856a9ea77726f4bd3375329b901a7ae2ca4a323afed163b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9978989c2abee6854408fbf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea937608c5fa1a21b777eaef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dfdfb3bd42abdff58d33953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b28b88179c4891fb8e835bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-717c1358bf7e4bb7c90ed33d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2722e33c98a006a7f3a8c4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97f3aa7b32e0fe71dd0b880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df4be33d619f87cc615dda6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8157a5834602165b84d1a086",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (designation of the DSO): not archived",
+        "Brugel decision 136 of 17 June 2020 (articles of the gas regulation it changed): not archived",
+        "Official Gazette publication of Brugel decision 414: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7aa328a87bfd2cec856a9ea77726f4bd3375329b901a7ae2ca4a323afed163b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on the gas DSO; contractors and installers who cause or meet gas outages, smells or leaks on Brussels sites rely on it, which the record states without imposing a caller's duty.",
+        "blind": true
+      },
+      "notes": "Art. 7, second paragraph (2018) and art. 1.8, second paragraph (decision 414, in force 1 January 2027) read in the archived PDFs; identical wording, quotations match. Atomic successor; no active duplicate (art. 19 / art. 26 records concern different DSO emergency powers)."
+    },
+    {
+      "propositionId": "lk-ca489ba9-afa1-4720-92de-d79b380b06d5",
+      "inputSha256": "e16dd1385b9a48bce18314079158db712e3331a6ffc2b5d51b8b8c40e72d8476",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ffeb0dbab0d0e0ebd6a1e758",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc4404874dcf459d59b535dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f89ca107fab35ddba7f7a690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e83d7af180d2ea28ffea27a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-778c791d4d126a4f8f1c2787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5aa9faef98bccd34f70c626",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0352518271515298835fd479",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e59d34a84586ec0e5d0ed29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4498d7dbfce2de37f2d46d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d4881e2e1f129223824745f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c243553d4e83bef0043e86d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dd242c622cfa265d8f16fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898987424591c7b0b576d7a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fea4c3c713d35be8df5617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7014f6cede406bc125847ce1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f07e9e5dc0cb6c1c28731d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brugel decision 136 of 17 June 2020 (articles of the gas regulation it changed): not archived",
+        "Official Gazette publication of Brugel decision 414: not archived",
+        "NBN standards, Synergrid authorisation-council rules and the DSO's particular technical conditions: not archived",
+        "Royal decrees of 11 March 1966 and 22 December 1992 named in the definition of an approved inspection body: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e16dd1385b9a48bce18314079158db712e3331a6ffc2b5d51b8b8c40e72d8476",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels gas installations and connections are installed, connected and put into service by gas installers and building contractors, so the regulation bears on a Belgian construction company working in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 66 § 2 and definitions 33°, 45°, 48° (2018) and art. 3.20 § 2 and definitions 35°, 45°, 48° (2027) read in the archived PDFs; quotations and definitions match; DSO tightness check (§ 3) and art. 120 § 1 / 3.74 § 1 correctly left out. Atomic successor; no active duplicate."
+    },
+    {
+      "propositionId": "lk-ce253569-d9cd-46c4-b1f6-beac1690f912",
+      "inputSha256": "b150ef8d4b0944f8d664f15017afc3c03c9f2676aadd205b316a7242a0424bc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9978989c2abee6854408fbf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea937608c5fa1a21b777eaef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dfdfb3bd42abdff58d33953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b28b88179c4891fb8e835bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-717c1358bf7e4bb7c90ed33d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2722e33c98a006a7f3a8c4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97f3aa7b32e0fe71dd0b880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df4be33d619f87cc615dda6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8157a5834602165b84d1a086",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (designation of the DSO): not archived",
+        "Brugel decision 136 of 17 June 2020 (articles of the gas regulation it changed): not archived",
+        "Official Gazette publication of Brugel decision 414: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b150ef8d4b0944f8d664f15017afc3c03c9f2676aadd205b316a7242a0424bc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on the gas DSO; contractors and installers who cause or meet gas outages, smells or leaks on Brussels sites rely on it, which the record states without imposing a caller's duty.",
+        "blind": true
+      },
+      "notes": "Art. 7, first paragraph (2018) and art. 1.8, first paragraph (2027) read in the archived PDFs; only 'utilisateur du réseau de distribution' becomes 'utilisateur du réseau', as stated. Atomic successor; no active duplicate (the electricity counterpart lk-1f2e37f4 is historical)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 908d450c673e0fd11832965509cfb7e7b38beb6b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 908d450c673e0fd11832965509cfb7e7b38beb6b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.0
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW of corrected and split records against the archived Brugel decision 80 and 414 PDFs, the Flemish Energy Decree and Energiebesluit Codex JSON, the archived 7 January 2027 Energiebesluit consolidation and the decree of 12 December 2025. Brugel decision 260 (2024) read for its amendment scope. No other review result was opened."
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-efea4d7b-4465-4963-80d7-16e3825658c2",
   "kind": "financial",
   "title": "Brussels CoBAT art. 240 §§ 1 and 4: the Region and the municipality concerned may contribute to the cost of conservation works on protected heritage, including works required by a heritage management plan, and the Region may, within budget limits, contribute to the conservation of small heritage, on conditions set by the Government",
@@ -38,20 +38,10 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Hetzelfde geldt als de [2 in de zin van hoofdstuk VIbis]2 door een plan voor erfgoedbeheer bedoelde werken aan een beschermd goed noodzakelijk zijn."
-    },
-    {
-      "id": "e4",
-      "sourceId": "brussels-planning-code-cobat-2004",
-      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
-      "passageId": "p-2512de123ec4d9030f21e1d1",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "Ingeval de eigenaar weigert de nodige werken bedoeld in � 1 te doen uitvoeren, kan het Gewest of de gemeente in zijn plaats treden."
     }
   ],
   "actor": {
-    "text": "The Brussels-Capital Region and the municipality concerned (granting); the owner of protected heritage or small heritage (beneficiary).",
+    "text": "The Brussels-Capital Region and the municipality concerned (granting). Art. 240 does not name the beneficiary; the conditions of the contribution are set by the Government.",
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
@@ -66,10 +56,6 @@
     {
       "text": "Small heritage contributions only within the limits of budget appropriations.",
       "evidenceIds": ["e2"]
-    },
-    {
-      "text": "If the owner refuses to have the necessary works carried out, the Region or the municipality may act in its place.",
-      "evidenceIds": ["e4"]
     }
   ],
   "exceptions": [],
@@ -78,7 +64,9 @@
   "limitations": [
     "Archived Justel consolidated text of the Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, text updated to 27 October 2026 (SHA-256 35ad18cc…). The Justel copy replaces accented characters with a placeholder character, which the quotations keep; check them against the authentic text. Whether the article is unchanged on 9 December 2026 was not verified.",
     "The quoted text only empowers the Region and municipality; the subsidy rates, eligible costs and application procedure are in Government decrees that were not read. No entitlement follows from the article alone.",
-    "If the owner refuses necessary works, the Region or municipality may act in its place and recover costs (§ 2).",
+    "Separate power, not a condition of the contribution: under art. 240, § 2, if the owner refuses to have the necessary works of § 1 carried out, the Region or the municipality may act in its place; failing agreement with the owner, the Region, the province or the municipality may recover the costs incurred, repayment is requested by registered letter and, if the owner does not pay, recovery may be continued by the official designated by the Government, who may issue a warrant (dwangbevel).",
+    "LR5 improvement 2026-12-24: after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-ce44ec33361bd16013b1e915), the § 2 substitution was removed from the conditions (with its quotation) and kept as a limitation, and the actor no longer names the owner as beneficiary, which the article does not do (art. 241 leaves the conditions of the contribution to the Government).",
+    "LR5 improvement 2026-12-25: split into lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed (art. 240, § 1) and lk-4585fe5e-378c-4f4b-80b4-01b43155bd29 (art. 240, § 4) after the blind Opus final reviews claude-w25-rev-a and claude-w25-rev-b (package lp-a8d19cb41c2add3363c3084c); this record is kept unchanged as the historical composite.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -89,14 +77,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-7fa5f48d-be81-400a-8c53-247abdcbb326",
-    "propositionSha256": "bb788506dbc3c3062f1c5e7a7a4352909ea331dd1bdccf85f4d9b4f27a712b3f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read CoBAT art. 240 in full; the contributions are stated as powers of the Region and municipality, with no entitlement, as the text has them. It is background for a company quoting conservation works on protected property."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two separate powers of CoBAT art. 240 with different actors and objects (§ 1: Region and municipality, conservation works on a protected property; § 4: Region alone, small heritage within budget appropriations); the blind Opus final reviews claude-w25-rev-a (SPLIT) and claude-w25-rev-b (PASS, optional split) (package lp-a8d19cb41c2add3363c3084c). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed",
+      "lk-4585fe5e-378c-4f4b-80b4-01b43155bd29"
+    ]
   }
 }

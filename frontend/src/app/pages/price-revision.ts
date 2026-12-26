@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { formatMoney } from './invoice-rules';
+import { PriceRevisionLine } from './price-revision-line';
 import {
   priceRevision,
   REVISION_DECIMALS,
+  type PriceRevision,
   type RevisionField,
   type RevisionPart,
   type RevisionTyped,
@@ -26,11 +28,12 @@ const FIELDS: readonly RevisionField[] = [
  * The price revision calculator (BC10, ADR 0068 amendment of 24 December 2026), for
  * administrators: the revised price from the weights and index values the office types from its
  * contract. It works in the browser alone, holds no index values, saves nothing and does not say
- * whether a contract allows a revision.
+ * whether a contract allows a revision. Opened from a draft invoice (`?invoice=`), it offers the
+ * difference as a line of that draft.
  */
 @Component({
   selector: 'flie-price-revision',
-  imports: [RouterLink],
+  imports: [RouterLink, PriceRevisionLine],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .worked {
@@ -108,12 +111,22 @@ const FIELDS: readonly RevisionField[] = [
           }
         </ul>
       </section>
+
+      @if (invoiceId; as invoiceId) {
+        <flie-price-revision-line
+          [invoiceId]="invoiceId"
+          [cents]="differenceCents()"
+          [worked]="shortWorked()"
+        />
+      }
     </div>
   `,
 })
 export class PriceRevisionPage {
   protected readonly i18n = inject(I18n);
   protected readonly fields = FIELDS;
+  /** The draft invoice the office came from, if any. */
+  protected readonly invoiceId = inject(ActivatedRoute).snapshot.queryParamMap.get('invoice');
   protected readonly notes: readonly MessageKey[] = [
     'priceRevision.note.contract',
     'priceRevision.note.public',
@@ -137,23 +150,40 @@ export class PriceRevisionPage {
     return outcome.kind === 'invalid' ? outcome.fields : [];
   });
 
-  /** The calculation with the numbers as Flie read them, to check and to copy to an invoice. */
-  protected readonly worked = computed(() => {
+  protected readonly differenceCents = computed(() => {
     const outcome = this.outcome();
-    if (outcome.kind !== 'revision') return '';
-    const { revision } = outcome;
+    return outcome.kind === 'revision' ? outcome.revision.differenceCents : null;
+  });
+
+  /** The bracket of the formula with the numbers as Flie read them. */
+  private bracket(revision: PriceRevision): string {
     const part = (values: RevisionPart | null): string[] =>
       values === null
         ? []
         : [
             `${this.number(values.weight)} × ${this.number(values.now)} / ${this.number(values.start)}`,
           ];
-    const terms = [
+    return `(${[
       ...part(revision.wage),
       ...part(revision.material),
       this.number(revision.fixed),
-    ].join(' + ');
-    return `${this.money(revision.originalCents)} × (${terms}) = ${this.money(revision.originalCents)} × ${this.number(revision.factor)} = ${this.money(revision.revisedCents)}`;
+    ].join(' + ')})`;
+  }
+
+  /** The calculation with the numbers as Flie read them, to check and to copy to an invoice. */
+  protected readonly worked = computed(() => {
+    const outcome = this.outcome();
+    if (outcome.kind !== 'revision') return '';
+    const { revision } = outcome;
+    return `${this.money(revision.originalCents)} × ${this.bracket(revision)} = ${this.money(revision.originalCents)} × ${this.number(revision.factor)} = ${this.money(revision.revisedCents)}`;
+  });
+
+  /** Without the rounded factor, for a line on an invoice. */
+  protected readonly shortWorked = computed(() => {
+    const outcome = this.outcome();
+    if (outcome.kind !== 'revision') return '';
+    const { revision } = outcome;
+    return `${this.money(revision.originalCents)} × ${this.bracket(revision)} = ${this.money(revision.revisedCents)}`;
   });
 
   protected label(field: RevisionField): string {

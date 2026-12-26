@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d608fdb5ce87879370252124",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "startedAt": "2026-12-25T08:52:09Z",
+  "completedAt": "2026-12-25T09:01:21Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0"
+    },
+    {
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b"
+    },
+    {
+      "sourceId": "mvp-contractor-information-sheet",
+      "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2022",
+      "sourceSha256": "56ee681ec58175c619899311146847e83375ed4829bd5e6a12f5950d042ec51c"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+    }
+  ],
+  "assigned": [
+    "lk-8496503d-1101-4a38-9c7b-6dce029309aa",
+    "lk-c4294ced-f022-4061-a427-399d68f06bed"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10071 propositions, worktree at main b52a12575c4c with two corrections; no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10071 records, 4408 edges: 0 errors, 66 warnings, 0 dependency cycles; no warning names a changed record"
+    },
+    {
+      "command": "Factory validate.proposition fr-6b34bf36-1477-49d0-836b-bbd3159834b0; validate.history fr-20b73762-8822-4e90-b1f9-fc4c768e9282",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main b52a12575c4c; only DIFFERS_FROM_MAIN info and IMPROVEMENT_CHAIN_REQUIRED; expectedDigests matched"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8496503d-1101-4a38-9c7b-6dce029309aa",
+      "inputSha256": "a3ba276d1e548a333c5902919f26b4d9eaea1e8b778d527a7478342b9eca454f",
+      "outputSha256": "13f9e5a68661894618a476cdc57488b67cb0eee5df019885ee572f80add50dc4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-a, initial lp-f11a91080f65ea055d6319dd f1] The record says the binding rules on windows-and-doors costs were not read and that only the veranda exclusion for glazing is binding (2026 decree art. 6, 6°, k)). The archived ministerial decree of 28 June 2022, art. 1 (version from 1 July 2022, no end date), in the source the record already cites, defines a veranda in the same terms and provides 'De werkzaamheden vermeld in artikel 5.189, § 2, eerste lid, 3°, van het Besluit Vlaamse Codex Wonen van 2021 hebben geen betrekking op een veranda': for Mijn VerbouwPremie the exclusion binds all exterior-joinery works (joinery, glazing, doors, parapets), not only glazing.",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Add art. 1 of the ministerial decree of 28 June 2022 (passage p-5e0b6d661ac71f55aced834b) as evidence that no 5.189, § 2, 3° work in a veranda qualifies for the premium, and correct the limitation that only the glazing exclusion is confirmed as law.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading art. 1 of the ministerial decree of 28 June 2022 (version 1451150 from 1 July 2022, no end date; the 2026 decree art. 7 repeals only the decree of 26 June 2025): it defines a veranda in the same terms and provides that the works of BVCW art. 5.189, § 2, first paragraph, 3° (renovation of exterior joinery) do not concern a veranda. Added as e10 and e11 with the 3° heading of art. 5.189, § 2 (e12); the veranda exception now states that the exclusion of all exterior-joinery works is binding, and the first limitation no longer says only the glazing exclusion is confirmed.",
+          "resolutionEvidence": [
+            "p-5e0b6d661ac71f55aced834b",
+            "p-8570c1348485bbb5715fb9ec",
+            "p-fddcf9c3f713787d95b6f22f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a, initial lp-f11a91080f65ea055d6319dd f2] The heated-space limitation for glazing is binding for MVP from 1 March 2026 (2026 decree art. 6, 6°, j): only glazing in rooms directly or indirectly heated after the works).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 6, 6°, j) of the 2026 decree for the heated-space condition on glazing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added art. 6, 6°, j) of the decree of 25 February 2026 (e13) to the condition: only glazing in rooms directly or indirectly heated after placement qualifies; the condition says this binding line covers glazing, not doors.",
+          "resolutionEvidence": ["p-fddcf9c3f713787d95b6f22f"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b, initial lp-f11a91080f65ea055d6319dd f1] The limitation says the binding rules on which costs count for windows and doors were not read except the veranda exclusion. The 2026 ministerial decree read for the veranda exclusion also states, in art. 6, 6°, j) (and art. 3, 6°, d)), that only glazing in rooms that are directly or indirectly heated after placement qualifies, which confirms the sheet's heated-space line for glazing; BVCW art. 5.189, § 2, 3° lists the joinery works.",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Cite art. 6, 6°, j) of the ministerial decree of 25 February 2026 for the heated-space condition on glazing and narrow the 'not read' statement to the grille and other cost lines.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Cited art. 6, 6°, j) of the 2026 decree (e13) for glazing and narrowed the 'not read' statement in the first limitation to the grille lines, the heated-space line for doors and separate pricing.",
+          "resolutionEvidence": ["p-fddcf9c3f713787d95b6f22f"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a, final lp-a8d19cb41c2add3363c3084c f1] The limitation says the binding rules on which window and door costs count were not read, so only the glazing veranda exclusion is confirmed. Art. 1 of the ministerial decree of 28 June 2022 (archived, version from 1 July 2022 with no end date; the 2026 decree repeals only the decree of 26 June 2025) defines a veranda in the same terms and provides that the works of BVCW art. 5.189, § 2, first paragraph, 3° do not concern a veranda, so for the housing premium the sheet's exclusion of joinery as well as glazing in a veranda is also backed by binding text.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Cite art. 1 of the ministerial decree of 28 June 2022 (p-5e0b6d661ac71f55aced834b) for the veranda exclusion of all category 3° works for the housing premium and narrow the limitation to the cost lines that remain unconfirmed (grilles, other items).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same point as the initial MAJOR finding: art. 1 of the 2022 decree added (e10, e11) and the first limitation narrowed to the unconfirmed cost lines.",
+          "resolutionEvidence": ["p-5e0b6d661ac71f55aced834b"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b, final lp-a8d19cb41c2add3363c3084c f1] The first limitation says the binding rules on which window and door costs count were not read and confirms only the glazing veranda exclusion of the 2026 decree. Art. 1, second paragraph of the ministerial decree of 28 June 2022 (archived source mvp-technical-ministerial-decree-2022, version from 1 July 2022, passage p-5e0b6d661ac71f55aced834b), which the record already cites for art. 5, provides that the works of art. 5.189, § 2, first paragraph, 3° of the Besluit Vlaamse Codex Wonen van 2021 (joinery and glazing) do not concern a veranda, with the same veranda definition. The sheet's exclusion of glazing and joinery in a veranda is therefore also binding for the housing premium.",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Add art. 1 of the ministerial decree of 28 June 2022 as evidence for the veranda exclusion (all 3° window and door works, not only glazing) and adjust the first limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same point: art. 1, second paragraph of the 2022 decree added as evidence for the veranda exclusion of all 3° works; the first limitation adjusted.",
+          "resolutionEvidence": ["p-5e0b6d661ac71f55aced834b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        },
+        {
+          "passageId": "p-9c60ca8940341fc657c1f8f0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        },
+        {
+          "passageId": "p-5e0b6d661ac71f55aced834b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-25: binding veranda exclusion of all exterior-joinery works (2022 decree art. 1) and heated-space limitation for glazing (2026 decree art. 6, 6°, j)) added; first limitation narrowed."
+    },
+    {
+      "propositionId": "lk-c4294ced-f022-4061-a427-399d68f06bed",
+      "inputSha256": "0aae9c9d83e3e40e484071506cdaded633c94ee27dd669f21d6f85f55beb79d5",
+      "outputSha256": "62dc98f67d61b11d8c19749ec2cd3f4f11aee109de07cf414bad4d6b1202cc68",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a, initial lp-f11a91080f65ea055d6319dd f1] The condition says, from the residential page, that when one heir buys out another a transfer in full ownership triggers the obligation. Energiedecreet art. 11.2/2.1, § 1, fifth paragraph (version from 1 September 2026; held in lk-7812c760-17a2-479d-919d-3921be09d27c) provides no obligation for a sale, exchange, gift or contribution of part of the full ownership 'tussen natuurlijke personen die allen reeds eigenaar zijn van één residentieel gebouw in kwestie, en waarbij minstens een van hen daar zijn hoofdverblijfplaats heeft en behoudt' - a typical co-heir buy-out of an inherited dwelling. The page itself lists this exception ('uit onverdeeldheid treden'), but the record omits it, so the stated consequence is overbroad.",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Qualify the buy-out condition: a buy-out between co-heirs who all already co-own the one residential building, with at least one keeping the main residence there, creates no obligation (Energiedecreet art. 11.2/2.1, § 1, fifth paragraph; link lk-7812c760 as EXCEPTION_TO), while an existing running obligation continues.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading Energiedecreet art. 11.2/2.1, § 1 (version 1540861 from 1 September 2026), fifth paragraph: no obligation for a sale, exchange, gift or contribution of part of the full ownership between natural persons who all already own the one residential building concerned, at least one of whom has and keeps the main residence there. The buy-out condition now states that such a buy-out falls under this exception (e6, DEPENDS_ON lk-7812c760), quotes the page's buy-out sentence (e5) and its statements that an already applying obligation continues (e7) and that the exception does not apply to non-residential buildings (e8). DEPENDS_ON is used instead of the proposed EXCEPTION_TO because this record is not an exception to lk-7812c760; it relies on it.",
+          "resolutionEvidence": [
+            "p-1efe61c28f2d8c5a7b11cbe0",
+            "p-dd45628cdc4da693260935df",
+            "p-f7f1919a72f37e78fd552c6f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a, initial lp-f11a91080f65ea055d6319dd f2] The action also states the statutory passing of a running obligation to the heir, a separate binding rule already held in lk-2b4bb183-43c5-43ae-b09e-b1f41c41499b; the record mixes the guidance reading with that law.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Keep the passing rule as a cross-reference to lk-2b4bb183 rather than in the action and title.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The statutory passing of a running obligation was removed from the title and action; it stays only as a cross-reference to lk-2b4bb183 in the limitations (e4 kept for the actor).",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b, initial lp-f11a91080f65ea055d6319dd f1] Besides the pages' reading that an inheritance does not trigger the obligation, the title and action also state the statutory rule that a running obligation passes to the heir or legatee (Energiedecreet art. 11.2/2.1, § 1, second paragraph, 1°), which the limitations say is held in lk-2b4bb183-43c5-43ae-b09e-b1f41c41499b. The record is correct, but the second rule is better left to that record.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Keep the statutory passing rule only as a pointer to lk-2b4bb183 in the limitations and drop it from the title and action.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Passing rule dropped from title and action; kept as a pointer to lk-2b4bb183 in the limitations.",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a, final lp-1c21168aeb2c5219e9bdb0b6 f1] The condition on one heir buying out another rests on e3, which quotes only 'Bij een overdracht in volle eigendom, geldt de renovatieverplichting.' The buy-out sentence of the page is not quoted. Energiedecreet art. 11.2/2.1, § 1 also has no obligation for a transfer of part of the full ownership between natural persons who all already own the residential building, where one of them has and keeps the main residence there (lk-7812c760). Such a buy-out between co-heirs can fall under that exception, and the page points to 'de andere types overdracht'. The record does not refer to it.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Quote the page sentence 'als de ene erfgenaam de andere uitkoopt, spreken we niet meer van erfenis. Bekijk dan de andere types overdracht.' and add that the statutory co-owner exceptions (lk-7812c760, lk-601a2da3) can apply to such a buy-out.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The page's buy-out sentence is now quoted (e5) and the co-owner exception of art. 11.2/2.1, § 1, fifth paragraph (e6, lk-7812c760) is stated. The divorce/cohabitation exception (lk-601a2da3) is not added: a buy-out between heirs is not, as such, made in the context of a divorce or end of cohabitation.",
+          "resolutionEvidence": ["p-dd45628cdc4da693260935df", "p-1efe61c28f2d8c5a7b11cbe0"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b, final lp-1c21168aeb2c5219e9bdb0b6 f1] The title and action also state the statutory rule that a running obligation passes to the heir or legatee, which lk-2b4bb183 already holds; the statement is correct and attributed to the decree, but it repeats a binding rule inside a guidance record.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Keep the continuity rule only as a cross-reference to lk-2b4bb183 in limitations and drop it from the title and action.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Continuity rule dropped from title and action; kept as a cross-reference to lk-2b4bb183 in the limitations.",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd45628cdc4da693260935df",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        },
+        {
+          "passageId": "p-f7f1919a72f37e78fd552c6f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "quoted in the corrected record"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7812c760-17a2-479d-919d-3921be09d27c": "43d0228c40b08419d4da69897e3f992be341c013d93d7047137ed6a779badde3"
+      },
+      "notes": "LR5 improvement 2026-12-25: heir buy-out condition qualified by the co-owner exception of Energiedecreet art. 11.2/2.1, § 1, fifth paragraph (DEPENDS_ON lk-7812c760); passing rule moved to a cross-reference to lk-2b4bb183."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-d608fdb5ce87879370252124, fence 2791 (scope improvement:lp-f11a91080f65ea055d6319dd), routed by improvement.plan fr-674b261e-adb7-4b7f-9834-2ff2cd6d87ef. Findings handled: published blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b of lp-f11a91080f65ea055d6319dd and final reviews of lp-a8d19cb41c2add3363c3084c and lp-1c21168aeb2c5219e9bdb0b6 for these records; no unpublished review. Both MAJOR findings resolved, none dismissed; no split, merge or new record."
+}

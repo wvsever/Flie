@@ -83,7 +83,7 @@ Accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0
 
 The Flemish government decisions of 26 April 2024, 28 November 2025 and 4 September 2026 and the vlaanderen.be guidance page are read ([legal sources](../legal-sources.md#flemish-chain-liability-read-5-december-2026-third-reading)).
 
-- **Start date unresolved.** The update above says the written statement is needed from 1 January 2025, following a Justel footnote. The decision of 26 April 2024, art. 2, puts the same article 6 of the decree of 27 October 2023 into force on 1 January 2026. Both dates are past, so the conflict matters only for contracts of 2025; Flie shows both until it is resolved ([open question](../open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf)).
+- **Start date unresolved.** The update above says the written statement is needed from 1 January 2025, following a Justel footnote. The decision of 26 April 2024, art. 2, puts the same article 6 of the decree of 27 October 2023 into force on 1 January 2026. Both dates are past, so the conflict matters only for contracts of 2025; Flie shows both until it is resolved ([open question](../open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf)). Settled since: the Flemish government decree of 20 December 2024 moved the start to **1 January 2026**.
 - **The principal and private customers.** The version of art. 12/4 that Justel calls future is in force: it names the principal from 1 January 2026, exempts a private customer unless it had prior knowledge, and limits due diligence to direct (sub)contractors in risk sectors from 19 July 2026. Construction counts only for works under the declaration of works within its thresholds (decision of 4 September 2026, art. 2), which is what [ADR 0042](0042-declaration-of-works-rule.md) already works out.
 - **The passport** is no longer asked for since 16 October 2026 (decision of 4 September 2026, art. 1).
 - **Keeping.** The guidance advises keeping the documents five years after the cooperation; the Act allows at most ten. A dates-only checklist would follow five years by default.
@@ -202,3 +202,11 @@ Accepted by the agent and built locally for [BC36](../belgian-construction-plan.
 - **The text** is printed in Dutch, French or English for both to sign. It names `www.minimumlonen.be`, the site the federal employment service gives for this statement (read on 24 December 2026). Flie sends and stores no text. A clause in the contract may do the same; the office can record its day here too.
 - **Data.** The day both signed, never in the future, and where the statement is kept (40 characters). No worker, wage or copy. Administrators only. The audit trail says that a day is recorded, never the day.
 - **What it says about its limits.** Liability returns for work done from 14 working days after the company learns that wages are not fully paid. Flie does not decide whether works fall under art. 35/6/1, and knows of no unpaid wage. No text read says whether Saturday counts, so no date is worked out here.
+
+## Amendment, 24 December 2026: a posting that passes twelve months
+
+Accepted by the agent and built locally for [BC36](../belgian-construction-plan.md#ticket-bc36), without a migration. An AI reading, not validated by a lawyer.
+
+- **The rule.** After twelve months of posting in Belgium the posting employer owes more Belgian terms, or after eighteen when it sent a reasoned notice before the twelfth month ended (Act of 5 March 2002, art. 5, § 2, `posting-act-2002`).
+- **What shows.** From 90 days before the thirteenth month, a posted worker's part of the dossier names the last day for that notice and both days, and suggests asking the posting employer. After that day it says that the posting passed twelve months. The 90 days are Flie's choice.
+- **What Flie does not know.** It counts from the engagement's start. An earlier posting, and the months of a posted worker who was replaced for the same task at the same place, count too; the page says so. Whether a notice was sent is not recorded.

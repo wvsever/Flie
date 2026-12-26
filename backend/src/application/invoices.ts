@@ -5,7 +5,7 @@
  * and total, bills each source once, gives a number once when an invoice is issued, checks
  * versions and recognises repeated requests. Nothing is sent to a customer or a service.
  */
-import { localDateIn } from '../domain/dates';
+import { isLocalDate, localDateIn } from '../domain/dates';
 import {
   dueOn,
   hoursFromMinutes,
@@ -27,6 +27,7 @@ import {
   type LineKind,
   type Read,
 } from '../domain/invoices';
+import { fitsRate, readVatChoices } from '../domain/invoice-vat';
 import { hasPermission } from '../domain/roles';
 import type { TaxCode } from '../domain/tax-codes';
 import { isWeekStart } from '../domain/timesheets';
@@ -35,12 +36,15 @@ import type {
   BillableSources,
   Cap,
   EarlierDocument,
+  VatBefore,
   Invoice,
   InvoiceLine,
   InvoiceLineView,
+  InvoiceOrigin,
   InvoiceSettings,
   InvoiceStore,
   InvoiceSummary,
+  VatConfirmation,
 } from './invoice-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteDeps } from './sites';
@@ -111,6 +115,8 @@ export interface InvoiceDetail {
    * Derived from issued documents, which never change, so it reads the same every time.
    */
   readonly earlierDocuments: EarlierDocument[];
+  /** For a draft: what the last invoice of this project to the same customer shows about VAT. */
+  readonly vatBefore: VatBefore | null;
 }
 
 /** One invoice with its lines, for the page, the printable view and the export. */
@@ -130,17 +136,23 @@ async function detail(deps: InvoiceDeps, invoice: Invoice): Promise<InvoiceDetai
   const lines = await deps.invoices.lines(invoice.id);
   const claimsProgress =
     invoice.kind === 'invoice' && lines.some((line) => line.sourceKind === 'progress');
-  const [project, previous, creditNotes, credited, earlierDocuments] = await Promise.all([
-    deps.invoices.project(invoice.projectId),
-    deps.invoices.previousProgress(invoice.projectId, invoice.id, invoice.issuedAt),
-    invoice.kind === 'invoice' ? deps.invoices.creditNotesOf(invoice.id) : Promise.resolve([]),
-    invoice.creditsInvoiceId === null
-      ? Promise.resolve(null)
-      : deps.invoices.get(invoice.creditsInvoiceId),
-    claimsProgress
-      ? deps.invoices.earlierProgressDocuments(invoice.projectId, invoice.id, invoice.issuedAt)
-      : Promise.resolve([]),
-  ]);
+  const [project, previous, creditNotes, credited, earlierDocuments, vatBefore] = await Promise.all(
+    [
+      deps.invoices.project(invoice.projectId),
+      deps.invoices.previousProgress(invoice.projectId, invoice.id, invoice.issuedAt),
+      invoice.kind === 'invoice' ? deps.invoices.creditNotesOf(invoice.id) : Promise.resolve([]),
+      invoice.creditsInvoiceId === null
+        ? Promise.resolve(null)
+        : deps.invoices.get(invoice.creditsInvoiceId),
+      claimsProgress
+        ? deps.invoices.earlierProgressDocuments(invoice.projectId, invoice.id, invoice.issuedAt)
+        : Promise.resolve([]),
+      // Only a draft still asks the questions it helps with.
+      invoice.kind === 'invoice' && invoice.state === 'draft'
+        ? deps.invoices.vatBefore(invoice.id)
+        : Promise.resolve(null),
+    ],
+  );
   return {
     invoice,
     lines,
@@ -156,6 +168,7 @@ async function detail(deps: InvoiceDeps, invoice: Invoice): Promise<InvoiceDetai
         : { invoice: credited, lines: await deps.invoices.lines(credited.id) },
     creditNotes,
     earlierDocuments,
+    vatBefore,
   };
 }
 
@@ -243,9 +256,24 @@ const sameHeader = (a: Header, b: Header): boolean =>
   a.note === b.note &&
   a.paymentTermDays === b.paymentTermDays;
 
+/** What the draft is started from; null when the request names nothing. */
+function readOrigin(raw: unknown): Read<InvoiceOrigin | null> {
+  if (raw === undefined || raw === null) return { ok: true, value: null };
+  const body = asBody(raw);
+  if (body['kind'] === 'project-stop') return { ok: true, value: { kind: 'project-stop' } };
+  const { contractId, from, to } = body;
+  const id = idOf(contractId);
+  if (body['kind'] !== 'contract-period' || id === null)
+    return { ok: false, field: 'origin', reason: 'unknown' };
+  if (!isLocalDate(from) || !isLocalDate(to)) return { ok: false, field: 'origin', reason: 'date' };
+  if (to < from) return { ok: false, field: 'origin', reason: 'order' };
+  return { ok: true, value: { kind: 'contract-period', contractId: id, from, to } };
+}
+
 /**
  * Starts a draft invoice for a project, or a draft credit note for an issued invoice. A credit
- * note takes the invoice's project and customer; its own note and term may differ.
+ * note takes the invoice's project and customer; its own note and term may differ. An invoice may name the
+ * contract period or the stopped job it was started from, which is then invoiced once (ADR 0173).
  */
 export async function createInvoice(
   deps: InvoiceDeps,
@@ -283,6 +311,9 @@ export async function createInvoice(
   if (!header.ok) return invalid(header);
   if (header.value.billToName === '') return invalid({ field: 'billToName', reason: 'required' });
 
+  const origin = readOrigin(kind === 'invoice' ? body['origin'] : null);
+  if (!origin.ok) return invalid(origin);
+
   const replay = async (): Promise<Result<{ invoice: Invoice; replayed: boolean }> | null> => {
     const existing = await deps.invoices.get(id);
     if (existing === null) return null;
@@ -297,6 +328,8 @@ export async function createInvoice(
   if (replayed !== null) return replayed;
   if (kind === 'invoice' && (await deps.invoices.project(projectId)) === null)
     return fail({ kind: 'not-found' });
+  if (origin.value !== null && !(await deps.invoices.hasOrigin(origin.value, projectId)))
+    return invalid({ field: 'origin', reason: 'unknown' });
 
   const now = deps.clock.now();
   const invoice: Invoice = {
@@ -322,7 +355,9 @@ export async function createInvoice(
     createdAt: now,
     updatedAt: now,
   };
-  if ((await deps.invoices.create(allowed.value.userId, invoice, now)) === 'duplicate')
+  const outcome = await deps.invoices.create(allowed.value.userId, invoice, origin.value, now);
+  if (outcome === 'already-billed') return fail({ kind: 'conflict', reason: 'already-billed' });
+  if (outcome === 'duplicate')
     return (await replay()) ?? fail({ kind: 'conflict', reason: 'mutation-reused' });
   return ok({ invoice, replayed: false });
 }
@@ -764,6 +799,74 @@ export async function addInvoiceLine(
     case 'stale':
       return fail({ kind: 'conflict', reason: 'stale-version' });
   }
+}
+
+/**
+ * Records the VAT treatment the office confirms for lines of a draft, each with the tax code it
+ * chose, against the draft's version (BC10, ADR 0165). All lines or none; which treatment the law
+ * asks for is the browser's advice and is never checked here. Credit lines copy the original's.
+ */
+export async function confirmInvoiceVat(
+  deps: InvoiceDeps,
+  actor: Actor | null,
+  invoiceId: string,
+  raw: unknown,
+): Promise<Result<Invoice>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const body = asBody(raw);
+  const found = await draftAt(deps, invoiceId, body);
+  if (!found.ok) return found;
+  const { invoice, version } = found.value;
+  if (invoice.kind !== 'invoice') return invalid({ field: 'lines', reason: 'credit-note' });
+  const rulesVersion = body['rulesVersion'];
+  if (!(typeof rulesVersion === 'number' && Number.isSafeInteger(rulesVersion) && rulesVersion > 0))
+    return invalid({ field: 'rulesVersion', reason: 'required' });
+  const choices = readVatChoices(body['lines'], MAX_LINES);
+  if ('field' in choices) return invalid(choices);
+  const lines = new Map((await deps.invoices.lines(invoice.id)).map((line) => [line.id, line]));
+  if (choices.some((choice) => !lines.has(choice.lineId))) return fail({ kind: 'not-found' });
+  // The same request again, once applied: answered with the invoice as it is.
+  const applied = choices.every((choice) => {
+    const line = lines.get(choice.lineId);
+    return (
+      line?.vat?.treatment === choice.treatment &&
+      line.vat.rulesVersion === rulesVersion &&
+      line.taxCodeId === choice.taxCodeId
+    );
+  });
+  if (applied && invoice.version === version + 1) return ok(invoice);
+  if (invoice.state !== 'draft') return fail({ kind: 'conflict', reason: 'issued' });
+  if (invoice.version !== version) return fail({ kind: 'conflict', reason: 'stale-version' });
+
+  const codes = new Map((await deps.taxCodes.list()).map((code) => [code.id, code]));
+  const confirmations: VatConfirmation[] = [];
+  for (const { lineId, treatment, taxCodeId } of choices) {
+    const code = codes.get(taxCodeId);
+    if (code === undefined) return fail({ kind: 'not-found' });
+    if (!code.active) return fail({ kind: 'conflict', reason: 'tax-code-inactive' });
+    if (!fitsRate(treatment, code.rateBasisPoints))
+      return invalid({ field: 'taxCodeId', reason: 'reverse-charge-rate' });
+    confirmations.push({
+      lineId,
+      treatment,
+      taxCodeId,
+      taxLabel: code.label,
+      taxRateBasisPoints: code.rateBasisPoints,
+      taxNote: code.invoiceNote,
+    });
+  }
+  const now = deps.clock.now();
+  return (await deps.invoices.confirmVat(
+    allowed.value.userId,
+    invoice.id,
+    confirmations,
+    rulesVersion,
+    version,
+    now,
+  ))
+    ? ok({ ...invoice, version: version + 1, updatedAt: now })
+    : fail({ kind: 'conflict', reason: 'stale-version' });
 }
 
 /** Removes a line from a draft, against the draft's version. */

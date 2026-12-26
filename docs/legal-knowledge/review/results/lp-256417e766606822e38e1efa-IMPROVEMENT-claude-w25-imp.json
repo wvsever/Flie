@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-256417e766606822e38e1efa",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+  "startedAt": "2026-12-25T02:29:33Z",
+  "completedAt": "2026-12-25T02:36:40Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": ["lk-3664a722-4364-4dd6-92d4-913fe2d04ba8"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+      "inputSha256": "50d7e3ee2c3d7579b0e53eca0ba7058ae8dd3d0f09f60ad46d645a9119bcb20f",
+      "outputSha256": "e79d9c3cb7bd10b4e846a0a6829956fc95f4c7f961709c44d11b53ca513b7b55",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e14"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 68, § 1, first and third sentences, require stripes on 'het voertuig gebruikt bij de werken'. Art. 64, 1° (inserted by the decree of 6 June 2024, in force 28 November 2024, the same wording date the record uses) defines 'voertuig' for the whole chapter XVIII as the signalling, advance-signalling or works vehicle, and keeps 'werkvoertuig' (4°) as a separate term. The title, action and quantities limit the stripes, and the striped board, to 'the works vehicle'. That narrows the duty: on the current wording a signalling vehicle used at the works also has to carry the stripes.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the vehicle used for the works, in the sense of art. 64, 1° (signalling, advance-signalling or works vehicle), carries the stripes or the striped board, and cite art. 64, 1° (p-daccf0cb7e2657db9916762f). If you keep a narrower reading, record it as unresolved until the French text has been compared.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviewers read the text the same way and differ only on severity. The archived art. 64, 1°, inserted with effect from 28 November 2024 (Justel note 'BWG 2024-06-06/35, art. 26'), reads 'Voor de toepassing van dit hoofdstuk wordt verstaan onder: 1° voertuig: het signalisatie-, voorsignalisatie- of werkvoertuig ;' and keeps 'werkvoertuig' as a separate term (4°), while art. 68, § 1, first and third sentences, put the stripes and the board on 'het voertuig gebruikt bij de werken' and 'dit voertuig'. Arts. 59, 5°, and 60, 2° and 5°, let 'een voertuig dat uitgerust is overeenkomstig artikel 68, § 1' replace the annex 4 barrier, which fits that reading. Title and action now state the stripes and the striped board for the vehicle used at the works in the sense of art. 64, 1° (signalling, advance-signalling or works vehicle); the definition and its Justel note are quoted (e15, e16); a limitation records that only the Dutch text was read and the French text must be compared.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e1",
+            "e14",
+            "p-daccf0cb7e2657db9916762f",
+            "p-01a91e73c25f345f8a420354",
+            "p-68f803e141b406415c219f33"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e14"],
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 68, § 1, first and third paragraphs, put the stripes (or the striped board) on 'het voertuig gebruikt bij de werken'. Art. 64, 1°, defines 'voertuig' for chapter XVIII as the signalling, advance-signalling or works vehicle, and arts. 59, 5°, and 60, 2° and 5°, let a vehicle equipped under art. 68, § 1, replace the annex 4 barrier. The record reads the phrase as the works vehicle only; the Dutch wording does not settle that, and the French text is not archived.",
+          "proposedCorrection": "State the stripes duty for 'the vehicle used at the works' and record that, under the art. 64, 1° definition, it may cover the signalling vehicle too, pending the French text.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same defect as f1 and resolved by the same correction: the stripes duty is stated for 'the vehicle used at the works', with the art. 64, 1°, definition quoted and the French text left to be compared.",
+          "resolutionEvidence": ["e15", "e1", "e14", "p-daccf0cb7e2657db9916762f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-948ba31ead883ce38531bb42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825b96195398292e33b87c4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061b8a5dd8cc7c107e90a36c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daccf0cb7e2657db9916762f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 64, 1°: definition of 'voertuig' for chapter XVIII, quoted as e15 with its Justel note e16"
+        },
+        {
+          "passageId": "p-01a91e73c25f345f8a420354",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 59, 5°: a vehicle equipped under art. 68, § 1, may replace the annex 4 barrier"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 60, 2° and 5°: the same replacement"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      },
+      "unreadSources": [
+        "walloon-worksite-signalling-decree-2020 French (authentic) text: not archived; only the Dutch Justel consolidation (updated to 18 November 2024) was read",
+        "Walloon government decree of 6 June 2024 amending the 2020 decree: not archived; only the Justel amendment notes were read",
+        "Annex drawings of the 2020 decree (Belgian Official Gazette 11 February 2021): not in the archived copy",
+        "Amendments to the 2020 decree after 18 November 2024: no later consolidation archived"
+      ],
+      "notes": "LR5 improvement 2026-12-25: re-read arts. 59, 60, 64, 68 and 69 of the archived Dutch consolidation; the rest of the record was left unchanged, as both reviewers confirmed it against the text."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9938 propositions, worktree at main a7fa2c33067a with 1 changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9938 records, 4244 edges, 0 errors, 0 dependency cycles, 60 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-509a7ca3-ba82-4f1f-9816-6b1f41c2b330 and validate.history fr-73b43875-8ae1-409e-95cc-616a1587fd2e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main a7fa2c33067a, 0 errors; expectedDigests matched; history requires the IMPROVEMENT chain 50d7e3ee2c3d -> e79d9c3cb7bd given in the item"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-256417e766606822e38e1efa, fence 2578 (scope improvement:lp-cdcbcd027252b0c90f1d0d0a), routed by improvement.plan fr-9b116b9f-2abb-4ae9-ad97-834df8cb35d2. Findings handled: FINAL_REVIEW claude-w25-rev-a f1 (MAJOR) and claude-w25-rev-b f1 (MINOR) on this record; no split, merge or supersession."
+}

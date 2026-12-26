@@ -52,6 +52,11 @@ export interface WageStatementChange {
       body.printing-wages * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-wages:has(.wage-statement)
+        :not(:has(.wage-statement), .wage-statement, .wage-statement *) {
+        display: none;
+      }
       body.printing-wages .wage-statement,
       body.printing-wages .wage-statement * {
         visibility: visible;
@@ -162,6 +167,7 @@ export interface WageStatementChange {
           }
         </ul>
         <p>{{ i18n.t('chainWages.limit') }}</p>
+        <p>{{ i18n.t('chainWages.illegal') }}</p>
         <p class="muted">{{ i18n.t('chainWages.source') }}</p>
       </details>
     }

@@ -26,6 +26,7 @@ const visit = (over: Partial<ApplianceVisit>): ApplianceVisit => ({
   gasOrigin: null,
   gasSource: null,
   findings: null,
+  parts: null,
   reportedOn: null,
   recordedAt: `${TODAY}T08:00:00Z`,
   ...over,
@@ -168,10 +169,22 @@ describe('ApplianceDetail', () => {
     expect(root.textContent).not.toContain('Reported today');
   });
 
-  it('says that no rule is recorded for a boiler in Brussels', async () => {
+  it('names the Brussels rule for a boiler in words, without a date', async () => {
     const { root } = await detail(appliance({ worksiteId: 's2', visits: [visit({})] }));
-    expect(root.textContent).toContain('Flie does not hold a rule');
+    expect(root.textContent).toContain('decree of 21 June 2018, art. 2.2.1');
+    expect(root.textContent).not.toContain('Flie does not hold a rule');
+    expect(root.textContent).not.toContain('Flemish decree');
     expect(root.textContent).not.toContain('energy agency by');
+  });
+
+  it('names the Brussels decrees for a heat pump, not only a guide', async () => {
+    const { root } = await detail(
+      appliance({ worksiteId: 's2', kind: 'heat-pump', fuel: null, visits: [] }),
+    );
+    expect(root.textContent).toContain('decree of 29 November 2018');
+    expect(root.textContent).toContain('from 3 kg of a refrigerant in safety group A2L');
+    expect(root.textContent).toContain('acceptance check within a month');
+    expect(root.textContent).not.toContain('That guide explains the rules');
   });
 
   it('makes a work order in one tap', async () => {
@@ -186,9 +199,43 @@ describe('ApplianceDetail', () => {
     });
     sent.flush({});
     await settle(fixture);
+    // The order names the appliance, so its technician can open it (ADR 0176).
+    const { id } = sent.request.body as { id: string };
+    http
+      .expectOne({ method: 'PUT', url: `${URL}/${appliance().id}/work-orders/${id}` })
+      .flush({ linked: true });
+    await settle(fixture);
     http.expectOne(URL).flush({ enabled: true, appliances: [appliance()] });
     await settle(fixture);
     expect(root.querySelector('[role="status"] a')?.getAttribute('href')).toBe('/sites/s1');
+  });
+
+  it('works out the leak loss of the year, and counts a Brussels boiler', async () => {
+    const topUps = ['2026-02-01', '2026-06-01'].map((doneOn) =>
+      visit({ id: doneOn, kind: 'refrigerant-added', doneOn, quantityGrams: 150 }),
+    );
+    const unit = appliance({
+      kind: 'air-conditioner',
+      fuel: null,
+      powerWatts: null,
+      gasGroup: 'hfc',
+      co2eKg: 6_000,
+      chargeGrams: 4_000,
+      sealed: false,
+      visits: topUps,
+    });
+    const { root } = await detail(unit);
+    expect(root.textContent).toContain('leak loss in 2026: 7.5%');
+    expect(root.textContent).toContain('Above 5% in 2026');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const boiler = await detail(
+      appliance({ worksiteId: 's2', visits: [visit({ doneOn: '2026-03-10' })] }),
+    );
+    expect(boiler.root.textContent).toContain('A periodic check every 24 months');
+    expect(boiler.root.textContent).toContain('Send the certificate of this visit to Brussels');
   });
 
   it('prints the owner’s copy with what is missing marked', async () => {
@@ -210,7 +257,9 @@ describe('ApplianceDetail', () => {
     expect(document.body.classList.contains('printing-appliance')).toBe(false);
     const copy = root.querySelector('.appliance-copy')?.textContent ?? '';
     expect(copy).toContain('0.3 kg');
-    expect(copy.match(/fill in by hand/g)).toHaveLength(4);
+    // The charge is not recorded, so the leak loss is left to fill in as well.
+    expect(copy).toContain('Relative leak loss');
+    expect(copy.match(/fill in by hand/g)).toHaveLength(5);
     print.mockRestore();
   });
 });

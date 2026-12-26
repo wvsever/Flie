@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-148136ce-bab4-4df2-ac4d-107197de7fc2",
+  "kind": "reference",
+  "title": "Energiedecreet art. 12.5.1, § 2, fifth paragraph (version from 21 March 2026): VEKA is the controller within the meaning of article 4, 7) of the General Data Protection Regulation for the database for energy use and energy production",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-915fff20ce85f1ea509c6954",
+      "versionId": "1540864",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "Het VEKA is de verwerkingsverantwoordelijke, vermeld in artikel 4, 7), van de algemene verordening gegevensbescherming."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-7cf65eddd6ef23384d538859",
+      "versionId": "1540864",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 1. Het VEKA houdt een databank voor energiegebruik en energieproductie bij."
+    }
+  ],
+  "actor": {
+    "text": "VEKA (Vlaams Energie- en Klimaatagentschap).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Is the controller (verwerkingsverantwoordelijke) within the meaning of article 4, 7) of the General Data Protection Regulation, in the article governing the database for energy use and energy production that VEKA keeps.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Energiedecreet (flemish-energy-decree-2009), art. 12.5.1, Codex Vlaanderen version 1540864 from 21 March 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+    "The text designates the controller only; GDPR duties themselves follow from the Regulation, which was not read for this record.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-3d7e5b10-34c7-4af0-9d8b-479ece923758, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 12.5.1 with different actors and consequences; this record states VEKA's designation as GDPR controller (§ 2, fifth paragraph). Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: VEKA's designation as GDPR controller (§ 2, fifth paragraph)"
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 12.5.1 of the Energy Decree, which names VEKA as controller for the database. An earlier version may already have done so. The start is the publisher's version date; the amending decree is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date and no later version of the article is archived; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

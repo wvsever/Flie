@@ -17,6 +17,8 @@ import {
 import { PrintButton } from './print-button';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage } from './register-page';
+import { ToolPlaceList } from './tool-place-list';
+import { ToolPlaces } from './tool-places';
 
 const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
 
@@ -27,7 +29,7 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
  */
 @Component({
   selector: 'flie-tools',
-  imports: [RouterLink, RegisterForm, PrintButton],
+  imports: [RouterLink, RegisterForm, PrintButton, ToolPlaceList, ToolPlaces],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -101,6 +103,14 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
             </article>
           }
         </section>
+        @if (gone() < records().length) {
+          <flie-tool-place-list
+            [tools]="records()"
+            [sites]="sites()"
+            [vehicles]="vehicles()"
+            [today]="today()"
+          />
+        }
         <section class="card" aria-labelledby="tool-list">
           <h2 id="tool-list">{{ i18n.t('tools.list') }}</h2>
           <ul class="rows">
@@ -114,6 +124,7 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
                     }
                   </span>
                   <span class="row-meta">{{ details(tool) }}</span>
+                  <flie-tool-places [tool]="tool" [sites]="sites()" [vehicles]="vehicles()" />
                 </div>
                 <div class="row-actions">
                   <button
@@ -157,8 +168,8 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
 })
 export class Tools extends RegisterPage<Tool> {
   protected readonly path = '/tools';
-  private readonly sites = signal<readonly Worksite[]>([]);
-  private readonly vehicles = signal<readonly VehicleView[]>([]);
+  protected readonly sites = signal<readonly Worksite[]>([]);
+  protected readonly vehicles = signal<readonly VehicleView[]>([]);
   protected readonly all = signal(false);
   protected readonly onHire = computed(() => stillOnHire(this.records()));
   protected readonly gone = computed(
@@ -290,7 +301,12 @@ export class Tools extends RegisterPage<Tool> {
       day === null || day > shiftDays(today, days)
         ? []
         : [{ text: day < today ? passed : soon, tone: day < today ? 'expired' : 'pending' }];
+    const site = this.sites().find((one) => one.id === tool.worksiteId);
     return [
+      // Easily forgotten there, and a hired machine keeps costing money.
+      ...(site === undefined || site.state === 'active'
+        ? []
+        : [{ text: this.i18n.t('tools.siteClosed'), tone: 'expired' }]),
       ...badge(
         tool.hireEndsOn,
         HIRE_DAYS,

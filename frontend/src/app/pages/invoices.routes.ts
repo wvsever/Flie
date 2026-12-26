@@ -20,6 +20,11 @@ export default [
     path: 'payments',
     loadComponent: () => import('./customer-payments').then((m) => m.CustomerPaymentsPage),
   },
+  // Which invoice each payment in a bank's file is for (BC66, ADR 0178).
+  {
+    path: 'bank-file',
+    loadComponent: () => import('./bank-file').then((m) => m.BankFilePage),
+  },
   {
     path: 'bankruptcies',
     loadComponent: () => import('./bankruptcies').then((m) => m.Bankruptcies),

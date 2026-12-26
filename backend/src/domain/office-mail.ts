@@ -1,6 +1,8 @@
 /**
  * The weekly e-mail about the office's own dates (BC67, ADR 0137), in the company's language: how
- * many papers, yearly tasks, tools and damage files ask for a look, and where to find them. Counts
+ * many papers, yearly tasks, tools, damage files, dossier documents, equipment inspections,
+ * recognitions and letters on public works ask for a look, which paperwork is still open and what
+ * is due for tenders, vehicle fines and inspections (ADR 0171), and where to find them. Counts
  * only: never the name of a paper, a site or a person. Pure functions, no I/O.
  */
 import type { MailLanguage } from './signature-mail';
@@ -10,10 +12,160 @@ export interface OfficeCounts {
   readonly tasks: number;
   readonly tools: number;
   readonly damage: number;
+  /** Documents of a worker or a subcontractor in the dossier that end soon or have ended. */
+  readonly dossier: number;
+  /** Equipment whose latest report names a next inspection day that is near or past. */
+  readonly inspections: number;
+  /** The company's own recognitions that ended, or whose extension must be asked soon. */
+  readonly recognitions: number;
+  /** Letters still to send about something that happened on a public works contract. */
+  readonly publicLetters: number;
+  /** Advances on public contracts asked for 30 days ago or more, not received (BC81). */
+  readonly publicAdvances: number;
+  /** Pumping jobs of last year whose return nobody checked, until 14 March (BC88). */
+  readonly pumping: number;
+  /** Waste removals without a receipt recorded (BC52). */
+  readonly receipts: number;
+  /** Flemish waste removals of an earlier month with an empty register column (BC52). */
+  readonly register: number;
+  /** Privacy requests to finish and data incidents to decide about (BC63). */
+  readonly privacyLog: number;
+  /** 1 when a setting changed since the draft privacy papers (BC63). */
+  readonly privacyPapers: number;
+  /** Terms given to a subcontractor or supplier that passed (BC86). */
+  readonly terms: number;
+  /** Hazardous products in use without a sheet or an answer about diisocyanates (BC49). */
+  readonly products: number;
+  /** Diisocyanate trainings that end soon or have ended (BC49). */
+  readonly trainings: number;
+  /** Other safety qualifications that end or ended lately. */
+  readonly certificates: number;
+  /** Pollution we caused without a report noted (BC84). */
+  readonly pollution: number;
+  /** Invoices the Peppol provider refused or has not answered about (BC38). */
+  readonly notSent: number;
+  /** Risk assessments of active sites whose review day has come (BC37). */
+  readonly assessments: number;
+  /** Notices for own asbestos removal and its trainings (BC48, ADR 0198). */
+  readonly asbestos: number;
+  /** Dates of public tenders due within two weeks, or just missed (BC58). */
+  readonly tenders: number;
+  /** Contracts with private customers with a last day to meet (BC24). */
+  readonly contracts: number;
+  /** Letters about vehicle fines still to answer or to pay (BC60). */
+  readonly letters: number;
+  /** Visits by an inspectorate with a last day that is near or past (BC92). */
+  readonly visits: number;
 }
 
+const KINDS = [
+  'papers',
+  'tasks',
+  'tools',
+  'damage',
+  'dossier',
+  'inspections',
+  'recognitions',
+  'publicLetters',
+  'publicAdvances',
+  'pumping',
+  'receipts',
+  'register',
+  'privacyLog',
+  'privacyPapers',
+  'terms',
+  'contracts',
+  'products',
+  'trainings',
+  'certificates',
+  'pollution',
+  'notSent',
+  'assessments',
+  'asbestos',
+  'tenders',
+  'letters',
+  'visits',
+] as const satisfies readonly (keyof OfficeCounts)[];
+
+export const NOTHING_DUE: OfficeCounts = {
+  papers: 0,
+  tasks: 0,
+  tools: 0,
+  damage: 0,
+  dossier: 0,
+  inspections: 0,
+  recognitions: 0,
+  publicLetters: 0,
+  publicAdvances: 0,
+  pumping: 0,
+  receipts: 0,
+  register: 0,
+  privacyLog: 0,
+  privacyPapers: 0,
+  terms: 0,
+  contracts: 0,
+  products: 0,
+  trainings: 0,
+  certificates: 0,
+  pollution: 0,
+  notSent: 0,
+  assessments: 0,
+  asbestos: 0,
+  tenders: 0,
+  letters: 0,
+  visits: 0,
+};
+
+/** The open paperwork as the e-mail counts it. */
+export const paperworkCounts = (open: {
+  readonly wasteReceipts: readonly { readonly count: number }[];
+  readonly wasteRegister: readonly { readonly count: number }[];
+  readonly privacyRequests: readonly unknown[];
+  readonly privacyIncidents: readonly unknown[];
+  readonly privacySettingsChanged: boolean;
+  readonly termsPassed: number;
+  readonly contractDates: number;
+  readonly productsToComplete: number;
+  readonly trainingsEnding: number;
+  readonly certificatesEnding: number;
+  readonly pollution: readonly unknown[];
+  readonly invoicesNotSent: number;
+  readonly assessmentsToReview: readonly { readonly count: number }[];
+  readonly asbestosNotices: readonly unknown[];
+  readonly asbestosTrainings: number;
+}): Pick<
+  OfficeCounts,
+  | 'receipts'
+  | 'register'
+  | 'privacyLog'
+  | 'privacyPapers'
+  | 'terms'
+  | 'contracts'
+  | 'products'
+  | 'trainings'
+  | 'certificates'
+  | 'pollution'
+  | 'notSent'
+  | 'assessments'
+  | 'asbestos'
+> => ({
+  receipts: open.wasteReceipts.reduce((sum, { count }) => sum + count, 0),
+  register: open.wasteRegister.reduce((sum, { count }) => sum + count, 0),
+  privacyLog: open.privacyRequests.length + open.privacyIncidents.length,
+  privacyPapers: open.privacySettingsChanged ? 1 : 0,
+  terms: open.termsPassed,
+  contracts: open.contractDates,
+  products: open.productsToComplete,
+  trainings: open.trainingsEnding,
+  certificates: open.certificatesEnding,
+  pollution: open.pollution.length,
+  notSent: open.invoicesNotSent,
+  assessments: open.assessmentsToReview.reduce((sum, { count }) => sum + count, 0),
+  asbestos: open.asbestosNotices.length + open.asbestosTrainings,
+});
+
 export const officeTotal = (counts: OfficeCounts): number =>
-  counts.papers + counts.tasks + counts.tools + counts.damage;
+  KINDS.reduce((sum, kind) => sum + counts[kind], 0);
 
 const WORDS: Readonly<
   Record<
@@ -35,8 +187,30 @@ const WORDS: Readonly<
       tasks: 'Yearly tasks not ticked',
       tools: 'Tools and hired machines',
       damage: 'Damage and theft files',
+      dossier: 'Papers of workers and subcontractors that end or have ended',
+      inspections: 'Equipment inspections',
+      recognitions: 'Recognitions as a contractor',
+      publicLetters: 'Letters still to send on public works',
+      publicAdvances: 'Advances on public contracts asked for and not received',
+      pumping: 'Yearly returns for pumped groundwater to look at, before 15 March',
+      receipts: 'Waste removals without a receipt recorded',
+      register: 'Waste removals in Flanders with empty register columns',
+      privacyLog: 'Privacy requests and data incidents to answer',
+      privacyPapers: 'Privacy papers to look at again, because settings changed',
+      terms: 'Terms given to a subcontractor or supplier that have passed',
+      contracts: 'Contracts with private customers with a last day to meet',
+      products: 'Hazardous products in use without a sheet or an answer about diisocyanates',
+      trainings: 'Diisocyanate trainings that end or have ended',
+      certificates: 'Other safety certificates that end or ended lately',
+      pollution: 'Pollution we caused without a report noted',
+      notSent: 'Invoices refused or not confirmed by the Peppol provider',
+      assessments: 'Risk assessments to look at again',
+      asbestos: 'Notices and trainings for our own asbestos removal',
+      tenders: 'Dates of public tenders',
+      letters: 'Letters about vehicle fines to answer or pay',
+      visits: 'Inspection visits with something still to do',
     },
-    next: 'Open Flie as an administrator: the Overview links to each list. Flie repeats the days the office typed and decides nothing.',
+    next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
   },
   nl: {
@@ -47,8 +221,31 @@ const WORDS: Readonly<
       tasks: 'Jaarlijkse taken die niet afgevinkt zijn',
       tools: 'Gereedschap en gehuurde machines',
       damage: 'Schade- en diefstaldossiers',
+      dossier: 'Papieren van werknemers en onderaannemers die aflopen of afgelopen zijn',
+      inspections: 'Keuringen van arbeidsmiddelen',
+      recognitions: 'Erkenningen als aannemer',
+      publicLetters: 'Brieven die nog weg moeten bij overheidsopdrachten',
+      publicAdvances: 'Gevraagde voorschotten op overheidsopdrachten die nog niet betaald zijn',
+      pumping: 'Jaarlijkse aangiften voor opgepompt grondwater om na te kijken, vóór 15 maart',
+      receipts: 'Afvalafvoeren zonder geregistreerd ontvangstbewijs',
+      register: 'Afvalafvoeren in Vlaanderen met lege kolommen in het register',
+      privacyLog: 'Privacyvragen en datalekken om te beantwoorden',
+      privacyPapers: 'Privacypapieren om opnieuw te bekijken, omdat instellingen wijzigden',
+      terms: 'Verstreken termijnen voor een onderaannemer of leverancier',
+      contracts: 'Contracten met particuliere klanten met een uiterste dag',
+      products:
+        'Gevaarlijke producten in gebruik zonder blad of zonder antwoord over diisocyanaten',
+      trainings: 'Opleidingen diisocyanaten die aflopen of afgelopen zijn',
+      certificates: 'Andere veiligheidsattesten die aflopen of pas afgelopen zijn',
+      pollution: 'Verontreiniging door ons zonder genoteerde melding',
+      notSent: 'Facturen die de Peppol-provider weigerde of niet bevestigde',
+      assessments: 'Risicoanalyses om opnieuw te bekijken',
+      asbestos: 'Meldingen en opleidingen voor eigen asbestverwijdering',
+      tenders: 'Data van offertes voor overheidsopdrachten',
+      letters: 'Brieven over verkeersboetes om te beantwoorden of te betalen',
+      visits: 'Inspectiebezoeken waarvoor nog iets moet gebeuren',
     },
-    next: 'Open Flie als beheerder: het Overzicht verwijst naar elke lijst. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
+    next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
   },
   fr: {
@@ -59,8 +256,30 @@ const WORDS: Readonly<
       tasks: 'Tâches annuelles non cochées',
       tools: 'Outils et machines louées',
       damage: 'Dossiers de dommage et de vol',
+      dossier: 'Documents de travailleurs et de sous-traitants qui se terminent ou sont expirés',
+      inspections: 'Contrôles d’équipements',
+      recognitions: 'Agréations comme entrepreneur',
+      publicLetters: 'Lettres encore à envoyer pour des marchés publics',
+      publicAdvances: 'Avances demandées sur des marchés publics et non reçues',
+      pumping: 'Déclarations annuelles d’eau souterraine pompée à vérifier, avant le 15 mars',
+      receipts: 'Évacuations de déchets sans reçu enregistré',
+      register: 'Évacuations de déchets en Flandre avec des colonnes vides dans le registre',
+      privacyLog: 'Demandes et incidents liés aux données à traiter',
+      privacyPapers: 'Documents de confidentialité à revoir, car des paramètres ont changé',
+      terms: 'Délais dépassés donnés à un sous-traitant ou fournisseur',
+      contracts: 'Contrats avec des clients particuliers avec un dernier jour à respecter',
+      products: 'Produits dangereux utilisés sans fiche ou sans réponse sur les diisocyanates',
+      trainings: 'Formations aux diisocyanates qui se terminent ou sont expirées',
+      certificates: 'Autres attestations de sécurité qui se terminent ou viennent d’expirer',
+      pollution: 'Pollutions causées par nous sans signalement noté',
+      notSent: 'Factures refusées ou non confirmées par le prestataire Peppol',
+      assessments: 'Analyses des risques à revoir',
+      asbestos: 'Notifications et formations pour nos propres retraits d’amiante',
+      tenders: 'Échéances d’offres pour des marchés publics',
+      letters: 'Lettres sur des amendes de véhicules à traiter ou à payer',
+      visits: 'Visites d’inspection avec quelque chose encore à faire',
     },
-    next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie à chaque liste. Flie reprend les jours que le bureau a saisis et ne décide rien.',
+    next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',
   },
 };
@@ -77,9 +296,9 @@ export function composeOfficeMail(
     text: [
       words.intro(company),
       '',
-      ...(['papers', 'tasks', 'tools', 'damage'] as const)
-        .filter((kind) => counts[kind] > 0)
-        .map((kind) => `${words.lines[kind]}${colon} ${String(counts[kind])}`),
+      ...KINDS.filter((kind) => counts[kind] > 0).map(
+        (kind) => `${words.lines[kind]}${colon} ${String(counts[kind])}`,
+      ),
       '',
       words.next,
       '',

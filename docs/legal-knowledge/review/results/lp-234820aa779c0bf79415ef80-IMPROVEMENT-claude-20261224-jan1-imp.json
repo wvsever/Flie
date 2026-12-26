@@ -1,0 +1,817 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-234820aa779c0bf79415ef80",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-imp"
+  },
+  "baseCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+  "startedAt": "2026-12-24T15:30:17Z",
+  "completedAt": "2026-12-24T15:30:17Z",
+  "assigned": [
+    "lk-2d59dacc-316d-43b8-8aa5-df50206d408b",
+    "lk-5c5e4f08-f7a9-4553-bc96-6b40fe19682f",
+    "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+    "lk-62477b7a-ac87-437d-ba62-9c869c834b7e",
+    "lk-67681ac8-7140-410f-83d1-85c52ec9e465",
+    "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+    "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+    "lk-fe4cb416-2d88-43ce-8909-a44bf828749b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d59dacc-316d-43b8-8aa5-df50206d408b",
+      "inputSha256": "733aff4cb3701500432c06ee8a7e93550444e075e6e68cbb88ff47f7df89a429",
+      "outputSha256": "74c728d10c009605b1d6a888095cb88e64f89a7ba9b7a19aa8c25d1d5b7395f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Art. 11 of the decree of 10 July 2020 applies art. 6.1.3/2 for the first time only to representative-category projects started from 1 January 2021 and to art. 6.2/1.7 projects without a provisional or definitive banding factor before 1 September 2020. The record said without limits that six hours and 500 kW apply until 31 December 2026, and did not say that older projects come under the article for the first time on 1 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Scope stated with verbatim quotes from the archived decree of 10 July 2020; the extension to all new and ongoing projects from 1 January 2027 is quoted from art. 3 of the decree of 11 September 2026.",
+          "resolutionEvidence": [
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-e780fc308fad666b0da5cca4",
+            "p-9e23a406631f1739405a0ee7",
+            "p-2390aefe683dad093559bc8c",
+            "p-45ebfb52dac74f3e4ba5991a",
+            "p-2f7f8f71cd7ffedbe5a19a20",
+            "p-4f66e7158cf3eaa0d41c2f8e",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The record said that the amending act was not archived and a transition rule was unknown. The decree of 11 September 2026 is archived; art. 3 sets the scope and art. 4 the start on 1 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start and scope are quoted. Only the treatment of earlier production months handled after 31 December 2026 stays UNKNOWN, because the decree has no express rule on it.",
+          "resolutionEvidence": [
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-e780fc308fad666b0da5cca4",
+            "p-9e23a406631f1739405a0ee7",
+            "p-2390aefe683dad093559bc8c",
+            "p-45ebfb52dac74f3e4ba5991a",
+            "p-2f7f8f71cd7ffedbe5a19a20",
+            "p-4f66e7158cf3eaa0d41c2f8e",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The CHP pointer led to lk-46bd2fb9, which has been split.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Points to its two successors.",
+          "resolutionEvidence": [
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-e780fc308fad666b0da5cca4",
+            "p-9e23a406631f1739405a0ee7",
+            "p-2390aefe683dad093559bc8c",
+            "p-45ebfb52dac74f3e4ba5991a",
+            "p-2f7f8f71cd7ffedbe5a19a20",
+            "p-4f66e7158cf3eaa0d41c2f8e",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90dfdb131f812d849c0c7bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e780fc308fad666b0da5cca4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e23a406631f1739405a0ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2390aefe683dad093559bc8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f66e7158cf3eaa0d41c2f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923d4e83d916477823739f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3363f70ac64f5cd87eb51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-5c5e4f08-f7a9-4553-bc96-6b40fe19682f",
+      "inputSha256": "7cc047d93f5d97a5e79613828cb7ce1342166975afec0ac8e75cd54a59f59f5d",
+      "outputSha256": "b9ba590f07bdadfc72fa1dbe27fbe8484a948bd92ecdec94bb70b087e2a5755a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 11 of the decree of 10 July 2020 applies art. 6.1.3/2 for the first time only to representative-category projects started from 1 January 2021 and to art. 6.2/1.7 projects without a provisional or definitive banding factor before 1 September 2020. The reporting duty was given for all expertise files, and the wider scope from 2027 was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Scope stated with verbatim quotes from the archived decree of 10 July 2020; the extension to all new and ongoing projects from 1 January 2027 is quoted from art. 3 of the decree of 11 September 2026.",
+          "resolutionEvidence": [
+            "p-2f7f8f71cd7ffedbe5a19a20",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-4f66e7158cf3eaa0d41c2f8e",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The record said that the amending act was not archived and a transition rule was unknown. The decree of 11 September 2026 is archived; art. 3 sets the scope and art. 4 the start on 1 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start and scope are quoted. Only the treatment of earlier production months handled after 31 December 2026 stays UNKNOWN, because the decree has no express rule on it.",
+          "resolutionEvidence": [
+            "p-2f7f8f71cd7ffedbe5a19a20",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-4f66e7158cf3eaa0d41c2f8e",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90dfdb131f812d849c0c7bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f66e7158cf3eaa0d41c2f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923d4e83d916477823739f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3363f70ac64f5cd87eb51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+      "inputSha256": "52499f11e1ed7e4fbc31344f846c96641315c9b00878734cc7735285cfaac1ca",
+      "outputSha256": "fcfba11b3defd08f2a45d1764cdd6e3790b8f1fcb9404c31b3163b7bbfe4a8fa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 12 of the decree of 10 July 2020 applies art. 6.2.3/1 for the first time only to representative-category projects started from 1 January 2021 and to art. 6.2/1.7 projects without a provisional or definitive banding factor before 1 September 2020. The record gave the rule for every qualitative CHP installation of 500 kW or more.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Scope stated with verbatim quotes from the archived decree of 10 July 2020; the extension to all new and ongoing projects from 1 January 2027 is quoted from art. 3 of the decree of 11 September 2026.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633",
+            "p-14e3b232f9a256117ed87c60",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record said that the amending act was not archived and a transition rule was unknown. The decree of 11 September 2026 is archived; art. 3 sets the scope and art. 4 the start on 1 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start and scope are quoted. Only the treatment of earlier production months handled after 31 December 2026 stays UNKNOWN, because the decree has no express rule on it.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633",
+            "p-14e3b232f9a256117ed87c60",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddfc91c6c86e121c0db5633",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14e3b232f9a256117ed87c60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923d4e83d916477823739f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3363f70ac64f5cd87eb51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-62477b7a-ac87-437d-ba62-9c869c834b7e",
+      "inputSha256": "4005b441c07bc613f61f36a7222d7d44f6b05a691d04e305f8b751ab8116156e",
+      "outputSha256": "fde48a4e8c98ce73270ac88ce8af217d07a8307a1f05c5cd404f3b6f44f34372",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 11 of the decree of 10 July 2020 applies art. 6.1.3/2 for the first time only to representative-category projects started from 1 January 2021 and to art. 6.2/1.7 projects without a provisional or definitive banding factor before 1 September 2020. The record gave the rule for all standard and expertise files of 500 kW or more.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Scope stated with verbatim quotes from the archived decree of 10 July 2020; the extension to all new and ongoing projects from 1 January 2027 is quoted from art. 3 of the decree of 11 September 2026.",
+          "resolutionEvidence": [
+            "p-2f7f8f71cd7ffedbe5a19a20",
+            "p-974534895b6a2ab570e698d5",
+            "p-2ef28a7bf54b006eec38006f",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-4f66e7158cf3eaa0d41c2f8e",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The record said that the amending act was not archived and a transition rule was unknown. The decree of 11 September 2026 is archived; art. 3 sets the scope and art. 4 the start on 1 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start and scope are quoted. Only the treatment of earlier production months handled after 31 December 2026 stays UNKNOWN, because the decree has no express rule on it.",
+          "resolutionEvidence": [
+            "p-2f7f8f71cd7ffedbe5a19a20",
+            "p-974534895b6a2ab570e698d5",
+            "p-2ef28a7bf54b006eec38006f",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-4f66e7158cf3eaa0d41c2f8e",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "The end of the wording was not recorded as legal validity.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "applicationUntil 2027-01-01 (exclusive) with art. 4 of the decree of 11 September 2026.",
+          "resolutionEvidence": [
+            "p-2f7f8f71cd7ffedbe5a19a20",
+            "p-974534895b6a2ab570e698d5",
+            "p-2ef28a7bf54b006eec38006f",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-4f66e7158cf3eaa0d41c2f8e",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The CHP pointer led to lk-46bd2fb9, which has been split.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Points to its two successors.",
+          "resolutionEvidence": [
+            "p-2f7f8f71cd7ffedbe5a19a20",
+            "p-974534895b6a2ab570e698d5",
+            "p-2ef28a7bf54b006eec38006f",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-90dfdb131f812d849c0c7bc2",
+            "p-4f66e7158cf3eaa0d41c2f8e",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974534895b6a2ab570e698d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90dfdb131f812d849c0c7bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f66e7158cf3eaa0d41c2f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923d4e83d916477823739f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3363f70ac64f5cd87eb51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-67681ac8-7140-410f-83d1-85c52ec9e465",
+      "inputSha256": "8c976e56872684356bef9dfc2a3bb78295d93ccb0c573b30185b691253ef7f6e",
+      "outputSha256": "0598a0284748ec760779b48f63c32b836995fe1e48155abeb360353a0f1ad375",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Art. 12 of the decree of 10 July 2020 applies art. 6.2.3/1 for the first time only to representative-category projects started from 1 January 2021 and to art. 6.2/1.7 projects without a provisional or definitive banding factor before 1 September 2020. The record said without limits that six hours apply until 31 December 2026, and did not say that older projects come under the article for the first time on 1 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Scope stated with verbatim quotes from the archived decree of 10 July 2020; the extension to all new and ongoing projects from 1 January 2027 is quoted from art. 3 of the decree of 11 September 2026.",
+          "resolutionEvidence": [
+            "p-cddfc91c6c86e121c0db5633",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-45ebfb52dac74f3e4ba5991a",
+            "p-fb6c9cafc75113798a9697da",
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-14e3b232f9a256117ed87c60",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record said that the amending act was not archived and a transition rule was unknown. The decree of 11 September 2026 is archived; art. 3 sets the scope and art. 4 the start on 1 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start and scope are quoted. Only the treatment of earlier production months handled after 31 December 2026 stays UNKNOWN, because the decree has no express rule on it.",
+          "resolutionEvidence": [
+            "p-cddfc91c6c86e121c0db5633",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-45ebfb52dac74f3e4ba5991a",
+            "p-fb6c9cafc75113798a9697da",
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-14e3b232f9a256117ed87c60",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cddfc91c6c86e121c0db5633",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ebfb52dac74f3e4ba5991a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb6c9cafc75113798a9697da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14e3b232f9a256117ed87c60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923d4e83d916477823739f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3363f70ac64f5cd87eb51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+      "inputSha256": "06155c0b238b958f4bfc296b89e74385fd1dbd1c62fc1c062d2ee2a331858971",
+      "outputSha256": "a374f575d78548dbd84a03b829c01965b60bef66cf8af1acada61de5949de7fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The amounts that apply from 1 January 2027 were given only as a second-hand remark in a limitation, and the 2026 amounts had no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added EUR 1,478 / 1,588 / 1,752 / 1,916 and EUR 91 per child from arts. 1 and 2 of the royal decree of 9 December 2026. Recalculated from the base amounts with the correct index ratio: art. 2 agrees. The 2026 amounts stay for 2026, with the end date 31 December 2026. One record is kept because the rule itself does not change, only its yearly indexed amounts.",
+          "resolutionEvidence": [
+            "p-909881aa5c4c86e7ca8eabb9",
+            "p-f0e12d2f86d0b78adbeaa24c",
+            "p-fc12d8b5553c0fedae2f55b9",
+            "p-5c2fb5b5be282664ca75eeae",
+            "p-6f2e0a27b7c1424efe1e5e1f",
+            "p-c2d1848bb1cfd535734573e9",
+            "p-3feac6f7500d37d111cf7ff5",
+            "p-c2ed3987868894e8634e2c68",
+            "p-cf088cdd027ef4c683a74bc9",
+            "p-71d6d8441780414e81ba8cf5",
+            "p-9bb49e9a79604ba3229b7452",
+            "p-0dff0abc44776f6f7b75c740",
+            "p-475aca67bda4801a7cec0ac1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The start of the 2027 amounts was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "1 January 2027 quoted from the preamble of the royal decree; it also follows from art. 1409 § 2. The operative articles have no start clause; this is stated.",
+          "resolutionEvidence": [
+            "p-909881aa5c4c86e7ca8eabb9",
+            "p-f0e12d2f86d0b78adbeaa24c",
+            "p-fc12d8b5553c0fedae2f55b9",
+            "p-5c2fb5b5be282664ca75eeae",
+            "p-6f2e0a27b7c1424efe1e5e1f",
+            "p-c2d1848bb1cfd535734573e9",
+            "p-3feac6f7500d37d111cf7ff5",
+            "p-c2ed3987868894e8634e2c68",
+            "p-cf088cdd027ef4c683a74bc9",
+            "p-71d6d8441780414e81ba8cf5",
+            "p-9bb49e9a79604ba3229b7452",
+            "p-0dff0abc44776f6f7b75c740",
+            "p-475aca67bda4801a7cec0ac1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The amounts were given only for the four slices of art. 1409 § 1; § 1bis (income from other activities and art. 1410 benefits) has one slice at two fifths instead of 30% and 40%.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The § 1bis scale is now given with the 2026 and 2027 amounts.",
+          "resolutionEvidence": [
+            "p-909881aa5c4c86e7ca8eabb9",
+            "p-f0e12d2f86d0b78adbeaa24c",
+            "p-fc12d8b5553c0fedae2f55b9",
+            "p-5c2fb5b5be282664ca75eeae",
+            "p-6f2e0a27b7c1424efe1e5e1f",
+            "p-c2d1848bb1cfd535734573e9",
+            "p-3feac6f7500d37d111cf7ff5",
+            "p-c2ed3987868894e8634e2c68",
+            "p-cf088cdd027ef4c683a74bc9",
+            "p-71d6d8441780414e81ba8cf5",
+            "p-9bb49e9a79604ba3229b7452",
+            "p-0dff0abc44776f6f7b75c740",
+            "p-475aca67bda4801a7cec0ac1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 1412, 2° and 3° were left out of the exceptions, and the note on art. 30 of the Wage Protection Act presented electronic notice to the employer as available on agreement alone.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both cases are now exceptions with quotes; the note states that a private employer can only be served electronically once a royal decree sets the rules.",
+          "resolutionEvidence": [
+            "p-909881aa5c4c86e7ca8eabb9",
+            "p-f0e12d2f86d0b78adbeaa24c",
+            "p-fc12d8b5553c0fedae2f55b9",
+            "p-5c2fb5b5be282664ca75eeae",
+            "p-6f2e0a27b7c1424efe1e5e1f",
+            "p-c2d1848bb1cfd535734573e9",
+            "p-3feac6f7500d37d111cf7ff5",
+            "p-c2ed3987868894e8634e2c68",
+            "p-cf088cdd027ef4c683a74bc9",
+            "p-71d6d8441780414e81ba8cf5",
+            "p-9bb49e9a79604ba3229b7452",
+            "p-0dff0abc44776f6f7b75c740",
+            "p-475aca67bda4801a7cec0ac1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0e12d2f86d0b78adbeaa24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc12d8b5553c0fedae2f55b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2fb5b5be282664ca75eeae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f2e0a27b7c1424efe1e5e1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d1848bb1cfd535734573e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3feac6f7500d37d111cf7ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ed3987868894e8634e2c68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf088cdd027ef4c683a74bc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d6d8441780414e81ba8cf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bb49e9a79604ba3229b7452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dff0abc44776f6f7b75c740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-475aca67bda4801a7cec0ac1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+      "inputSha256": "787e3f3cfaeb7e8acf64a75eb26947cb3ef7539d0ce58791b6127977819684ca",
+      "outputSha256": "7d05a8db80e254dc45d5160e4a5aa6325da7d247f150ddbd035f1f8fe5d2ca20",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 12 of the decree of 10 July 2020 applies art. 6.2.3/1 for the first time only to representative-category projects started from 1 January 2021 and to art. 6.2/1.7 projects without a provisional or definitive banding factor before 1 September 2020. The reporting duty was given for every scheme installation of 500 kW or more, and the wider scope from 2027 was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Scope stated with verbatim quotes from the archived decree of 10 July 2020; the extension to all new and ongoing projects from 1 January 2027 is quoted from art. 3 of the decree of 11 September 2026.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633",
+            "p-14e3b232f9a256117ed87c60",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record said that the amending act was not archived and a transition rule was unknown. The decree of 11 September 2026 is archived; art. 3 sets the scope and art. 4 the start on 1 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start and scope are quoted. Only the treatment of earlier production months handled after 31 December 2026 stays UNKNOWN, because the decree has no express rule on it.",
+          "resolutionEvidence": [
+            "p-891ed3edc4e3fb3cafc42768",
+            "p-979efdf8ebc0919ef15bd0f7",
+            "p-cddfc91c6c86e121c0db5633",
+            "p-14e3b232f9a256117ed87c60",
+            "p-923d4e83d916477823739f3f",
+            "p-a6a3363f70ac64f5cd87eb51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddfc91c6c86e121c0db5633",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14e3b232f9a256117ed87c60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923d4e83d916477823739f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3363f70ac64f5cd87eb51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-fe4cb416-2d88-43ce-8909-a44bf828749b",
+      "inputSha256": "50b9f9ffe665f9bac5eff6917dea1e8c7aa0c97195926a168cb775fab90a83b3",
+      "outputSha256": "38d7ca711601005325be991f1564766a6a2d26186ba620c37a4452099dfd756f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The record said that the text gives no date for adapting existing contracts. Art. 6.1.1.4, first paragraph, 1°/1 makes each collector, dealer or broker of business residual waste adapt them in steps from the entry into force of the provisions that change the fractions: at least 50% after one year, at least 75% after two, 100% after three.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The remark is replaced by an evidenced condition, timing and quantity. For 30° to 32° the years run from 1 January 2027 (art. 35, 3° of the decree of 7 June 2024), so the steps fall on 1 January 2028, 2029 and 2030; the record says that these dates are calculated.",
+          "resolutionEvidence": [
+            "p-82269a31f96e0840b7a98f19",
+            "p-71169da0a13a160cd8fd9d59",
+            "p-30639d5980fe62756e87e7b2",
+            "p-252103293b09c6628950e610",
+            "p-0a9d505770b5c8e9218ce5f3",
+            "p-7ba4de92bbc8481ebffeec65",
+            "p-8f488e816cd02e7ebaea103e",
+            "p-882e66e082e820c47e4f227a",
+            "p-8c4d49dc9b4d69836b47340a",
+            "p-60a4ceec91ce32caefc18b07",
+            "p-0cdccb72878fbd7a3aa242ce"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 79 of the decree of 2 July 2021 leaves contracts already concluded under art. 6.1.1.4, 1°/1 outside the new art. 5.5.2.1 for as long as they run. This was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added as an exception with the quote; the explanatory text on art. 79 confirms that only new contracts were meant.",
+          "resolutionEvidence": [
+            "p-82269a31f96e0840b7a98f19",
+            "p-71169da0a13a160cd8fd9d59",
+            "p-30639d5980fe62756e87e7b2",
+            "p-252103293b09c6628950e610",
+            "p-0a9d505770b5c8e9218ce5f3",
+            "p-7ba4de92bbc8481ebffeec65",
+            "p-8f488e816cd02e7ebaea103e",
+            "p-882e66e082e820c47e4f227a",
+            "p-8c4d49dc9b4d69836b47340a",
+            "p-60a4ceec91ce32caefc18b07",
+            "p-0cdccb72878fbd7a3aa242ce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82269a31f96e0840b7a98f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71169da0a13a160cd8fd9d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30639d5980fe62756e87e7b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-252103293b09c6628950e610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a9d505770b5c8e9218ce5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba4de92bbc8481ebffeec65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f488e816cd02e7ebaea103e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c4d49dc9b4d69836b47340a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60a4ceec91ce32caefc18b07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cdccb72878fbd7a3aa242ce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-71afa80c-71e9-4925-906d-45c400c2609f and validate.history fr-ffdf604c-a7d7-43de-a7b9-e60324f86c5c",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+}

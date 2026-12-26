@@ -12,6 +12,7 @@ Only homes under the Breyne Act ([BC24](../belgian-construction/bc24.md)) and pu
 - **A public contract keeps its own days.** The page shows them and the server refuses a second copy. For a Breyne contract the office can take over the days from its checklist with one tap.
 - **The end of the guarantee is typed**, never derived: only the contract gives it.
 - **Ten years, worked out in the browser as advice.** For a contract before 1 September 2027 the old Civil Code (arts. 1792 and 2270) does not say from which acceptance the ten years run, so the page shows both days and says "ask your adviser". From that day Book 7 applies: the ten years run from the final acceptance, or the only one (arts. 7.4.56 and 7.4.57), and the right lapses three months later. Without the day of the contract the page asks for it, unless the acceptance itself is older than the new law.
+- **Public works count from the provisional acceptance** (royal decree of 14 January 2013, art. 84, § 2), unless the documents depart from it or the decree does not apply. For a contract from 1 September 2027 the page also shows what Book 7 gives, says that the two differ and leaves the choice to an adviser.
 - **Breyne Act, art. 9:** the first day a final acceptance can fall, one year after the provisional one.
 - **A warranty on the certificate checklist** ([ADR 0079](0079-project-certificates.md)) gains an optional last day.
 - **The acceptance record** prints with the project's open snags, boxes for with, without and refused, and two signatures. It is not stored.
@@ -24,3 +25,7 @@ One start day for the ten years under the old law, which would be a guess; a fie
 ## Consequences
 
 The record goes with its archived project under ended-record retention. A company that wants the dates for ten years sets that period to at least ten years, or leaves the project unarchived. Not built: a signature on the screen, and the acceptance per phase or building. For a specialist: the start of the ten years under the old law. The Dutch and French texts need a native speaker's review.
+
+## Amendment: records per phase and on the screen (24 December 2026)
+
+A project now also holds acceptance records, per phase or for the whole works, from paper or signed on the screen ([ADR 0194](0194-acceptance-records.md)). The dates and the advice here did not change.

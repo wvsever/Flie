@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea",
   "kind": "financial",
   "title": "Administrative fine for a principal or contractor that fails to transfer the RSVZ withholding: the withholding amount, capped at indexed EUR 2,232.14",
@@ -125,6 +125,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "met een plafond van 10.578,23 euro voor 2026 (jaarlijks te indexeren)."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsvz-index-royal-decree-2025-11-25",
+      "sourceSha256": "cda962de8a445255f6ede8e5b57ea169988df5991f33ebf661884fb5eac86950",
+      "passageId": "p-cb7f929800f8beb7018a62ca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit koninklijk besluit treedt in werking op 1 januari 2026."
+    },
+    {
+      "id": "e9",
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6",
+      "passageId": "p-c9a192b1149e2e4c883e550f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024."
+    },
+    {
+      "id": "e10",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-c287c94742d6a704410f9234",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(5)<W 2023-12-22/06, art. 66, 098; Inwerkingtreding : 01-07-2024>"
+    },
+    {
+      "id": "e11",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-c9843e905de211d1e55aaaf6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(5)<W 2023-12-22/06, art. 67, 098; Inwerkingtreding : 01-07-2024>"
     }
   ],
   "secondOpinions": [
@@ -141,5 +181,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e8", "e6", "e9", "e10", "e11"],
+      "note": "Start of the latest amount stated here: the indexed cap of EUR 10,578.23, which is for 2026 (index fraction in the royal decree of 25 November 2025). The fine itself is older: arts. 66 and 67 of the Programme Act of 22 December 2023 apply from 1 July 2024 (art. 77, latest date; Justel). RSVZ guidance (not law) says that the withholding is applied from 30 October 2026."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked. The indexed cap of EUR 10,578.23 holds for 2026 only: a new amount applies from 1 January 2027."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

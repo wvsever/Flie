@@ -28,6 +28,15 @@ import { I18n } from '../i18n/i18n.service';
       body.printing-asbestos * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-asbestos:has(.asbestos-text.printing pre)
+        :not(
+          :has(.asbestos-text.printing pre),
+          .asbestos-text.printing pre,
+          .asbestos-text.printing pre *
+        ) {
+        display: none;
+      }
       body.printing-asbestos .asbestos-text.printing pre {
         visibility: visible;
         position: absolute;

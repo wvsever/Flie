@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8c640d07-7b2c-4c8f-a5e3-bde730bb2c06",
   "kind": "obligation",
-  "title": "CLP Article 25(8): bespoke paint constituent concentration on label",
+  "title": "CLP Article 25(8), second subparagraph: label of bespoke paint without its own Annex VIII submission and UFI states the concentration of each mixture with a UFI above 5 %",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -15,11 +15,51 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In een geval als bedoeld in de eerste alinea wordt, wanneer de concentratie van een mengsel met een unieke formule-identificatie in de naar wens bereide verf meer dan 5 % bedraagt, de concentratie van dat mengsel ook opgenomen in de aanvullende informatie op het etiket van de naar wens bereide verf, naast de unieke formule-identificatie ervan, overeenkomstig bijlage VIII, deel B, punt 3.4."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-5a02a2746f02d8be13946bee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "8. In het geval van een naar wens bereide verf waarvoor geen indiening overeenkomstig bijlage VIII heeft plaatsgevonden en geen overeenkomstige unieke formule-identificatie is aangemaakt, worden de unieke formule-identificaties van alle in een concentratie van meer dan 0,1 % in de naar wens bereide verf voorkomende mengsels die krachtens artikel 45 moeten worden gemeld, opgenomen in de aanvullende informatie op het etiket van de naar wens bereide verf"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-5f11788dd8c44567c7244e4c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van dit lid wordt onder “naar wens bereide verf” verstaan: een verf die op de plaats van verkoop in beperkte hoeveelheden voor een individuele consument of een professionele gebruiker naar wens wordt geformuleerd door middel van tinten of kleurmenging."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-f6d19ee175f54fe6a7e9e417",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "02008R1272 — NL — 01.07.2026 — 031.001"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-405a94abb1020db31e984abe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "►M25 | GEDELEGEERDE VERORDENING (EU) 2020/1676 VAN DE COMMISSIE van 31 augustus 2020 | L 379 | 1 | 13.11.2020"
     }
   ],
   "actor": {
-    "text": "Supplier of bespoke paint within Article 25(8).",
-    "evidenceIds": ["e1"]
+    "text": "Supplier of bespoke paint: paint formulated at the point of sale, in limited amounts and by tinting or colour mixing, for an individual consumer or professional user. The paragraph itself does not name the supplier.",
+    "evidenceIds": ["e3"]
   },
   "action": {
     "text": "Include the qualifying mixture concentration next to its UFI in supplementary label information.",
@@ -27,25 +67,38 @@
   },
   "conditions": [
     {
-      "text": "First subparagraph of Article 25(8) applies; mixture with UFI exceeds 5% concentration in bespoke paint.",
+      "text": "No submission under Annex VIII was made for the bespoke paint and no corresponding unique formula identifier (UFI) was created for it.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "A mixture with a UFI is present in the bespoke paint in a concentration above 5 %.",
       "evidenceIds": ["e1"]
     }
   ],
   "exceptions": [],
   "timing": [],
-  "quantities": [],
-  "limitations": [
-    "Read preceding subparagraph, Annex VIII and effective dates. Not a general labelling duty for painters using finished paint.",
-    "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+  "quantities": [
+    {
+      "text": "More than 5 % of the mixture with a UFI in the bespoke paint.",
+      "evidenceIds": ["e1"]
+    }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "600c843bfe28f8f44a4c3a4711dadc7279a45180b8160911f40d5e4152ee26dc",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 25(8) of CLP was read in full with its definition of bespoke paint; the second subparagraph on the concentration above 5 % next to the UFI is quoted correctly. It helps a company running Flie read the label of paint tinted for it at the point of sale."
+  "limitations": [
+    "Not a general labelling duty for painters using finished paint. The first subparagraph has its own duty, not restated as a rule here: list on the label the UFIs of all notifiable mixtures present above 0.1 %.",
+    "Archived consolidated wording only; authentic publication, later amendments and company applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-07-01",
+      "evidenceIds": ["e4", "e5"],
+      "note": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. Art. 25(8) was inserted by Delegated Regulation (EU) 2020/1676 (M25, published 13 November 2020). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
   }
 }

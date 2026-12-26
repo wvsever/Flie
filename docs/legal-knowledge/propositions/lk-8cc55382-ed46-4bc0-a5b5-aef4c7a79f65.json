@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8cc55382-ed46-4bc0-a5b5-aef4c7a79f65",
+  "kind": "amendment",
+  "title": "Historical rule only for premium applications from 1 July 2022 to 31 December 2022, Energiebesluit art. 12.3.8 (reinstated by art. 33 of the Flemish single-desk premiums decree of 4 February 2022): in derogation from art. 6.4.1/6, § 5, premiums applied for before 1 January 2023 could be paid for invoices dated in the 27 months before the application date; the archived Energiebesluit shows art. 12.3.8 without text from 1 July 2025",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
+    "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-98d317152e7839fe62291aa9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 33. Artikel 12.3.8 van hetzelfde besluit, opgeheven bij het besluit van de Vlaamse Regering van 26 januari 2018, wordt opnieuw opgenomen in de volgende lezing:\n\"Art. 12.3.8. In afwijking van artikel 6.4.1/6, § 5 van het Energiebesluit van 19 november 2010, kunnen de premies die voor 1 januari 2023 worden aangevraagd, worden uitbetaald voor facturen die zijn gedateerd in de periode van 27 maanden die voorafgaan aan de aanvraagdatum.\"."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-b5346c4a2ca5b12fada143bb",
+      "versionId": "1527413",
+      "versionStart": "2025-07-01",
+      "versionEnd": "",
+      "quote": "..."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-e8e046a2d64c8cee7989f67d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° dit besluit, met uitzondering van de artikelen 11 en 21, die in werking treden op een datum die de minister, bevoegd voor de Energie, vaststelt en de artikelen 37, 38, 39, 40, 41 en 42 en 49 die in werking treden op een datum die de minister, bevoegd voor het woonbeleid, vaststelt."
+    }
+  ],
+  "actor": {
+    "text": "Applicants for the energy premiums referred to in Energiebesluit art. 6.4.1/6, § 5 who applied before 1 January 2023.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Art. 33 allowed premiums applied for before 1 January 2023 to be paid for invoices dated in the 27 months before the application date, by derogation from art. 6.4.1/6, § 5.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Art. 33 entered into force on 1 July 2022 (art. 50, 2°).",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "The archived Energiebesluit shows art. 12.3.8 without text ('...') in its version from 1 July 2025.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Applications before 1 January 2023: invoices of the 27 preceding months.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: Flemish Government decree of 4 February 2022 establishing a single desk for certain housing and energy premiums (flemish-single-desk-premiums-decree-2022-02-04, Justel consolidated text, LEGISLATION; SHA-256 45e5fcbe…); the passages carry no version dates. Under its art. 50, 2° the decree entered into force on 1 July 2022 except arts. 11, 21, 37 to 42 and 49, which do not include this article. The current Energiebesluit text was read in flemish-energy-decree-2010 (Codex Vlaanderen) and the Codex text valid on 7 January 2027.",
+    "The act that removed the text of art. 12.3.8 from 1 July 2025 was not identified; the Codex text valid on 7 January 2027 also shows the article without text. The rule concerned only applications filed before 1 January 2023.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-ebb0a008-8d96-4223-866c-79e67f86cb91",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 33 (Energiebesluit art. 12.3.8, without text from 1 July 2025)"
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-07-01",
+      "evidenceIds": ["e8", "e1"],
+      "note": "Art. 50, 2°, of the decree of 4 February 2022, which does not list art. 33 among the exceptions."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2023-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Exclusive, by date of the application: the rule covers only premiums applied for before 1 January 2023. The payment of such a premium could come later. The article lost its text only from 1 July 2025."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

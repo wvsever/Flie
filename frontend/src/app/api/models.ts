@@ -237,6 +237,10 @@ export type SafetyKind =
   | 'crane'
   | 'first-aid'
   | 'diisocyanate-training'
+  | 'road-signs'
+  | 'asbestos-training'
+  | 'asbestos-simple-training'
+  | 'asbestos-refresher'
   | 'other';
 /** The level a diisocyanate training's certificate names (BC49, ADR 0114). */
 export type TrainingLevel = 'general' | 'intermediate' | 'advanced';
@@ -530,6 +534,8 @@ export interface WorkOrder {
   readonly groundFindingsOpen?: number;
   /** The asbestos check (BC48, ADR 0096); absent while the company's choice is off. */
   readonly asbestos?: { readonly answer: string | null; readonly findsOpen: number };
+  /** Made for an appliance or a complaint the technician may open (ADR 0176); absent otherwise. */
+  readonly serviceJob?: true;
 }
 
 export interface WorkOrderOutcome {
@@ -689,6 +695,8 @@ export interface ChainParty {
   readonly instructionsClause: boolean;
   readonly instructionsClauseOn: string | null;
   readonly instructionsClauseReference: string | null;
+  /** The clauses ticked for a subcontractor's contract (BC4); absent from an older server. */
+  readonly contractClauses?: readonly string[];
   /** Days received from a direct contractor on a Flemish project (ADR 0031); absent from an older server. */
   readonly statementReceivedOn?: string | null;
   readonly evidenceAskedOn?: string | null;
@@ -700,7 +708,7 @@ export interface ChainParty {
   readonly version: number;
 }
 
-/** RSZ's Catena, read only when an administrator asks (BC33, ADR 0043); nothing is stored. */
+/** RSZ's Catena, read only when an administrator asks (BC33, ADR 0043). */
 export type CatenaMode = 'mock' | 'simulation' | 'production';
 
 export interface CatenaCompany {
@@ -718,6 +726,8 @@ export interface CatenaDeclaration {
   /** RSZ's own codes: the published contract names no closed list. */
   readonly status: string | null;
   readonly sector: string | null;
+  /** For works with an end, or without one; null when Catena does not say. */
+  readonly purpose: 'specific' | 'continuous' | null;
   /** The main place of work on one line. */
   readonly place: string | null;
   readonly client: CatenaCompany | null;
@@ -772,6 +782,46 @@ export type CatenaReading = { readonly mode: CatenaMode } & (
   | { readonly outcome: 'chain'; readonly reference: string; readonly chain: CatenaChain | null }
   | { readonly outcome: 'failed'; readonly failure: CatenaFailure }
 );
+
+/** A subcontractor of the chain declared in Catena (BC33, ADR 0187). */
+export interface CatenaSubmission {
+  readonly id: string;
+  readonly partyId: string;
+  /** The declaration's reference, `/` and an index. */
+  readonly contractReference: string;
+  readonly startsOn: string;
+  readonly endsOn: string | null;
+  /** Unconfirmed: nobody knows yet what came of it. Absent: a person looked, it is not there. */
+  readonly state: 'unconfirmed' | 'declared' | 'refused' | 'absent';
+  readonly failure: string | null;
+  readonly relationshipId: string | null;
+  readonly createdAt: string;
+}
+
+export interface CatenaSubmissions {
+  readonly canDeclare: boolean;
+  readonly submissions: readonly CatenaSubmission[];
+}
+
+export type CatenaOutcome =
+  | { readonly outcome: 'recorded'; readonly submission: CatenaSubmission }
+  | { readonly outcome: 'found'; readonly found: readonly CatenaRelationship[] }
+  | { readonly outcome: 'failed'; readonly failure: CatenaFailure };
+
+/** A code of RSZ's reference data, with RSZ's own words for it. */
+export interface CatenaCode {
+  readonly code: string;
+  readonly labels: Readonly<Record<'nl' | 'fr' | 'de' | 'en', string | null>>;
+}
+
+export interface CatenaCodes {
+  readonly activities: readonly CatenaCode[];
+  readonly risks: readonly CatenaCode[];
+}
+
+export type CatenaCodesReading =
+  | { readonly outcome: 'codes'; readonly codes: CatenaCodes }
+  | { readonly outcome: 'failed'; readonly failure: CatenaFailure };
 
 /** Units material is booked in (E1, ADR 0026). */
 export type MaterialUnit =
@@ -996,10 +1046,14 @@ export type EuroStandard =
   | 'euro-6'
   | 'euro-6d-temp'
   | 'euro-6d'
+  | 'euro-vi-d'
+  | 'euro-vi-e'
   | 'euro-7';
-export type ZoneAccess = 'allowed' | 'banned' | 'minimum';
+export type ZoneAccess = 'allowed' | 'banned' | 'minimum' | 'derogation';
 /** The N1 weight class by reference mass: I up to 1,305 kg, II up to 1,760 kg, III above. */
 export type N1Class = 'i' | 'ii' | 'iii';
+/** An N2 lorry up to or above a reference mass of 2,610 kg. */
+export type N2Mass = 'light' | 'heavy';
 /** The region whose instrument a zone follows; it names the table an estimate is read from. */
 export type LezRegion = 'flanders' | 'brussels' | 'wallonia';
 
@@ -1009,6 +1063,11 @@ export interface EmissionFacts {
   readonly category: VehicleCategory | null;
   readonly euroStandard: EuroStandard | null;
   readonly n1Class: N1Class | null;
+  /** The last three facts are absent from an older server. */
+  readonly n2Mass?: N2Mass | null;
+  readonly mobileCrane?: boolean;
+  /** In g/km; null when the vehicle is no hybrid or it is not recorded. */
+  readonly hybridCo2?: number | null;
   readonly firstRegisteredOn: string | null;
 }
 
@@ -1019,6 +1078,12 @@ export interface ZoneCriterion {
   readonly minimumEuro: EuroStandard | null;
   /** Only on a criterion for vans (N1) alone; absent, it covers every class. */
   readonly n1Classes?: readonly N1Class[];
+  /** Only on a criterion for N2 lorries alone; absent, it covers both masses. */
+  readonly n2Masses?: readonly N2Mass[];
+  /** Only for N3 alone: the criterion is about mobile cranes. */
+  readonly kind?: 'mobile-crane';
+  /** The criterion is about hybrids with at most this CO2 in g/km. */
+  readonly hybridMaxCo2?: number;
 }
 
 export interface ZoneRule {
@@ -1052,6 +1117,17 @@ export interface ZoneException {
   readonly date: string;
   readonly ruleId: string;
   readonly reason: string;
+  readonly recordedAt: string;
+}
+
+/** A derogation or permit the authority granted for a vehicle in a zone; Flie does not confirm it. */
+export interface Derogation {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly zoneId: string;
+  readonly firstDay: string;
+  readonly lastDay: string;
+  readonly reference: string | null;
   readonly recordedAt: string;
 }
 
@@ -1356,6 +1432,8 @@ export interface ExpenseReceipt {
   readonly decidedAt: string | null;
   /** The day the company paid the person back, as an administrator recorded it. */
   readonly repaidOn: string | null;
+  /** The company paid it itself, so nothing is paid back. */
+  readonly repaymentNotNeeded: boolean;
   readonly version: number;
   readonly submittedAt: string | null;
   readonly submitterName: string;
@@ -1575,7 +1653,26 @@ export interface InvoiceLine {
     readonly number: string | null;
     readonly state: InvoiceState;
   } | null;
+  /** The VAT treatment the office confirmed (ADR 0165); a credit line shows the original's. */
+  readonly vat: {
+    readonly treatment: VatTreatment;
+    readonly rulesVersion: number;
+    readonly confirmedAt: string;
+  } | null;
 }
+
+export type VatTreatment =
+  | 'normal'
+  | 'reverse-charge'
+  | 'renovation'
+  | 'rebuild'
+  | 'heat-pump'
+  | 'education'
+  | 'social-housing'
+  | 'adapted-home'
+  | 'disability-housing'
+  | 'public-housing'
+  | 'social-letting';
 
 export interface InvoiceDetail {
   readonly invoice: Invoice;
@@ -1599,6 +1696,12 @@ export interface InvoiceDetail {
     readonly number: string;
     readonly issuedOn: string;
   }[];
+  /** For a draft: the VAT confirmed on the last invoice of this project to the same customer. */
+  readonly vatBefore: {
+    readonly number: string;
+    readonly issuedOn: string;
+    readonly treatments: readonly VatTreatment[];
+  } | null;
 }
 
 /** One of the company's own tax codes, for quotation and invoice lines alike. */
@@ -1672,6 +1775,8 @@ export interface BillableSources {
     readonly taxCodeId: string;
     readonly billedThousandths: number;
     readonly billedInOtherUnit: boolean;
+    /** Extra work (ADR 0163), with the day the customer approved this version, if they did. */
+    readonly extra?: { readonly approvedOn: string | null } | null;
   }[];
   readonly progressClaimedCents: number;
 }
@@ -1775,7 +1880,7 @@ export interface OrderInvoice {
   readonly lines: readonly { readonly orderLine: number; readonly quantityThousandths: number }[];
 }
 
-/** A received invoice against its purchase order (BC13); the server compares them. */
+/** A received invoice against its purchase orders (BC13); the server compares them. */
 export interface InvoiceMatch {
   readonly invoice: {
     readonly id: string;
@@ -1786,16 +1891,169 @@ export interface InvoiceMatch {
     readonly issuedOn: string;
     readonly netCents: number;
   };
-  readonly match: OrderInvoice | null;
-  readonly order: PurchaseOrder | null;
+  /** The state of the whole document; null until an order was chosen. */
+  readonly match: Pick<
+    OrderInvoice,
+    'state' | 'reason' | 'approvedByName' | 'approvedAt' | 'version'
+  > | null;
+  readonly orders: readonly InvoiceOrderPart[];
+  readonly amount: { readonly expectedCents: number | null; readonly differs: boolean } | null;
+  readonly needsReason: boolean;
+}
+
+/** One order of a received invoice: what the document charges on it, compared with what arrived. */
+export interface InvoiceOrderPart {
+  readonly order: PurchaseOrder;
+  readonly lines: OrderInvoice['lines'];
+  readonly excess: readonly {
+    readonly orderLine: number;
+    readonly invoicedThousandths: number;
+    readonly receivedThousandths: number;
+  }[];
   readonly others: readonly OrderInvoice[];
-  readonly comparison: {
-    readonly lines: readonly {
-      readonly orderLine: number;
-      readonly invoicedThousandths: number;
-      readonly receivedThousandths: number;
-    }[];
-    readonly expectedCents: number | null;
-    readonly amountDiffers: boolean;
+}
+
+/** A defect the customer reported, in their own words (BC64, ADR 0193). */
+export interface CustomerDefectReport {
+  readonly id: string;
+  readonly siteLabel: string | null;
+  readonly note: string;
+  readonly reportedOn: string;
+  readonly progress: 'received' | 'in-progress' | 'done' | 'not-taken-on';
+}
+export interface CustomerDefects {
+  readonly enabled: boolean;
+  readonly sites: readonly { readonly id: string; readonly label: string }[];
+  readonly reports: readonly CustomerDefectReport[];
+}
+
+/** Extra work a customer approves, on a quotation (BC10, BC18, ADR 0163). */
+export interface ExtraAnswer {
+  readonly revisionId: string;
+  readonly answer: 'approved' | 'refused';
+  readonly way: 'account' | 'paper';
+  readonly customerName: string | null;
+  readonly answeredOn: string;
+  readonly reference: string | null;
+}
+export interface QuotationExtraPage {
+  readonly extra: {
+    readonly customerId: string | null;
+    readonly measureLineId: string | null;
+    readonly version: number;
   } | null;
+  readonly customers: readonly { readonly id: string; readonly displayName: string }[];
+  readonly answers: readonly ExtraAnswer[];
+  /** The prevention measure this extra orders more of (BC59, ADR 0196). */
+  readonly measure: {
+    readonly lineId: string;
+    readonly description: string;
+    readonly quotationId: string;
+    readonly title: string;
+  } | null;
+  /** The extras that order more of this quotation's measures, as their newest version is. */
+  readonly ordered: readonly {
+    readonly lineId: string;
+    readonly quotationId: string;
+    readonly title: string;
+    readonly state: 'draft' | 'in-review' | 'accepted' | 'rejected';
+    readonly netCents: number;
+  }[];
+}
+/** The same work as the customer reads it: never what it costs the company. */
+export interface CustomerExtra {
+  readonly id: string;
+  readonly number: number;
+  readonly title: string;
+  readonly state: 'in-review' | 'accepted' | 'rejected';
+  readonly version: number;
+  readonly sentAt: string;
+  readonly lines: readonly {
+    readonly description: string;
+    readonly quantityThousandths: number;
+    readonly unit: string;
+    readonly unitPriceCents: number;
+    readonly taxLabel: string;
+    readonly taxRateBasisPoints: number;
+    readonly netCents: number;
+  }[];
+  readonly totals: {
+    readonly netCents: number;
+    readonly taxCents: number;
+    readonly grossCents: number;
+    readonly byRate: readonly {
+      readonly label: string;
+      readonly rateBasisPoints: number;
+      readonly baseCents: number;
+      readonly taxCents: number;
+    }[];
+  };
+  readonly answer: { readonly answer: 'approved' | 'refused'; readonly answeredOn: string } | null;
+  readonly digest: string;
+}
+
+/** One line of a project's handover dossier (BC40, ADR 0085). */
+export interface DossierLine {
+  readonly section:
+    | 'certificates'
+    | 'work'
+    | 'signatures'
+    | 'photos'
+    | 'materials'
+    | 'energy'
+    | 'documents'
+    | 'snags';
+  /** Stable over time within a section. */
+  readonly key: string;
+  /** What a person named it, or the code of a listed certificate. */
+  readonly name: string;
+  readonly state: string;
+  readonly detail: string;
+}
+
+/** The handover file shared with a project's customers (BC40, BC18, ADR 0164). */
+export interface HandoverShare {
+  readonly id: string;
+  readonly number: number;
+  readonly sharedAt: string;
+  readonly withdrawnAt: string | null;
+  readonly lineCount: number;
+}
+export interface HandoverShares {
+  readonly shares: readonly HandoverShare[];
+  readonly receipts: readonly {
+    readonly shareId: string;
+    readonly customerName: string;
+    readonly receivedAt: string;
+  }[];
+}
+export interface CustomerHandoverPage {
+  readonly handover: {
+    readonly id: string;
+    readonly number: number;
+    readonly sharedAt: string;
+    readonly sections: readonly DossierLine['section'][];
+    readonly lines: readonly DossierLine[];
+    readonly receivedAt: string | null;
+    /** The documents in it that can still be opened (ADR 0188). */
+    readonly documents?: readonly string[];
+  } | null;
+  /** The version shared before it, to say what changed. */
+  readonly previous: { readonly number: number; readonly lines: readonly DossierLine[] } | null;
+}
+
+/** An issued invoice handed to the company's Peppol provider (BC38, ADR 0184). */
+export interface InvoiceSend {
+  id: string;
+  invoiceId: string;
+  provider: string;
+  state: 'unconfirmed' | 'sent' | 'delivered' | 'refused';
+  failure: 'rejected' | 'unknown-receiver' | 'unauthorized' | 'rate-limited' | 'unavailable' | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface InvoiceSends {
+  provider: string | null;
+  sends: InvoiceSend[];
 }

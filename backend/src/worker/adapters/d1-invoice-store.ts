@@ -9,12 +9,15 @@ import type {
   EarlierDocument,
   Invoice,
   InvoiceLine,
+  InvoiceOrigin,
   InvoiceLineView,
   InvoiceSettings,
   InvoiceStore,
+  VatBefore,
   InvoiceSummary,
   Issue,
   QuotationLineFacts,
+  VatConfirmation,
   WorkOrderFacts,
 } from '../../application/invoice-ports';
 import {
@@ -24,6 +27,7 @@ import {
   type LineKind,
   type SourceKind,
 } from '../../domain/invoices';
+import type { VatTreatment } from '../../domain/invoice-vat';
 import { mirrorTaxCodes } from './d1-tax-code-store';
 import { INVOICE_ARCHIVE_YEARS, issuedInvoiceArchiveUntilSql } from '../../domain/company-choices';
 
@@ -147,6 +151,11 @@ const CURRENT_REVISION = (quotation: string): string => `(
   SELECT MAX(n.number) FROM quotation_revisions n
   WHERE n.quotation_id = ${quotation} AND n.state = 'accepted')`;
 
+/** Whether invoice `alias` still bills what it was started from: a draft, or not all credited. */
+export const liveOrigin = (alias: string): string =>
+  `(${alias}.state = 'draft' OR EXISTS (SELECT 1 FROM invoice_lines l
+    WHERE l.invoice_id = ${alias}.id AND l.released_by_line_id IS NULL))`;
+
 /**
  * Invoices and credit notes (B3, ADR 0068). Every change writes an audit event in the same batch
  * with the kind, state, version and number only: no customer, amount, description or worker.
@@ -193,8 +202,9 @@ export class D1InvoiceStore implements InvoiceStore {
     const rows = await this.db
       .prepare(
         `SELECT l.*, c.invoice_id AS credited_invoice_id, ci.number AS credited_number,
-           ci.state AS credited_state
+           ci.state AS credited_state, v.treatment, v.rules_version, v.confirmed_at
          FROM invoice_lines l
+           LEFT JOIN invoice_line_vat v ON v.line_id = COALESCE(l.credits_line_id, l.id)
            LEFT JOIN invoice_lines c ON c.credits_line_id = l.id
            LEFT JOIN invoices ci ON ci.id = c.invoice_id
          WHERE l.invoice_id = ? ORDER BY l.position`,
@@ -205,6 +215,9 @@ export class D1InvoiceStore implements InvoiceStore {
           credited_invoice_id: string | null;
           credited_number: string | null;
           credited_state: InvoiceState | null;
+          treatment: VatTreatment | null;
+          rules_version: number | null;
+          confirmed_at: string | null;
         }
       >();
     return rows.results.map((r) => ({
@@ -216,6 +229,14 @@ export class D1InvoiceStore implements InvoiceStore {
               invoiceId: r.credited_invoice_id,
               number: r.credited_number,
               state: r.credited_state ?? 'draft',
+            },
+      vat:
+        r.treatment === null
+          ? null
+          : {
+              treatment: r.treatment,
+              rulesVersion: r.rules_version ?? 1,
+              confirmedAt: r.confirmed_at ?? '',
             },
     }));
   }
@@ -255,6 +276,34 @@ export class D1InvoiceStore implements InvoiceStore {
       .bind(projectId, invoiceId, before)
       .first<{ claimed: number }>();
     return row?.claimed ?? 0;
+  }
+
+  async vatBefore(invoiceId: string): Promise<VatBefore | null> {
+    // Another customer of the same project can be treated differently, so the name must match.
+    const { results } = await this.db
+      .prepare(
+        `SELECT DISTINCT p.number, p.issued_on AS issuedOn, v.treatment
+         FROM invoice_line_vat v JOIN invoice_lines l ON l.id = v.line_id
+           JOIN invoices p ON p.id = l.invoice_id
+         WHERE p.id = (
+           SELECT e.id FROM invoices i JOIN invoices e ON e.project_id = i.project_id
+           WHERE i.id = ?1 AND e.id <> i.id AND e.kind = 'invoice' AND e.state = 'issued'
+             AND lower(trim(e.bill_to_name)) = lower(trim(i.bill_to_name))
+             AND EXISTS (SELECT 1 FROM invoice_line_vat x JOIN invoice_lines m ON m.id = x.line_id
+               WHERE m.invoice_id = e.id)
+           ORDER BY e.issued_at DESC, e.id LIMIT 1)
+         ORDER BY v.treatment`,
+      )
+      .bind(invoiceId)
+      .all<{ number: string; issuedOn: string; treatment: VatTreatment }>();
+    const [first] = results;
+    return first === undefined
+      ? null
+      : {
+          number: first.number,
+          issuedOn: first.issuedOn,
+          treatments: results.map(({ treatment }) => treatment),
+        };
   }
 
   async earlierProgressDocuments(
@@ -484,7 +533,10 @@ export class D1InvoiceStore implements InvoiceStore {
              UNION ALL
              SELECT o.line_id, p.id, p.source_line_id
              FROM origin o JOIN quotation_lines p ON p.id = o.source_id)
-           SELECT l.id, a.quotation_id, a.title, a.number, o.id AS key, l.description,
+           SELECT l.id, a.quotation_id, a.title, a.number, o.id AS key,
+             EXISTS (SELECT 1 FROM quotation_extras e WHERE e.quotation_id = a.quotation_id) AS extra,
+             (SELECT s.answered_on FROM quotation_answers s
+              WHERE s.revision_id = a.id AND s.answer = 'approved') AS approved_on, l.description,
              l.quantity_thousandths, l.unit, l.unit_price_cents, l.tax_code_id,
              (SELECT COALESCE(SUM(b.source_quantity), 0) FROM invoice_lines b
               WHERE b.source_kind = 'quotation-line' AND b.source_key = o.id
@@ -537,6 +589,8 @@ export class D1InvoiceStore implements InvoiceStore {
       tax_code_id: string;
       billed: number;
       other_unit: number;
+      extra: number;
+      approved_on: string | null;
     };
     return {
       weeks: ((weeks?.results ?? []) as WeekRow[]).map((r) => ({
@@ -578,6 +632,7 @@ export class D1InvoiceStore implements InvoiceStore {
         taxCodeId: r.tax_code_id,
         billedThousandths: r.billed,
         billedInOtherUnit: r.other_unit === 1,
+        extra: r.extra === 1 ? { approvedOn: r.approved_on } : null,
       })),
       progressClaimedCents: ((progress?.results ?? []) as { claimed: number }[])[0]?.claimed ?? 0,
     };
@@ -600,15 +655,40 @@ export class D1InvoiceStore implements InvoiceStore {
       .bind(this.newId(), actorId, action, resourceType, resourceId, now, JSON.stringify(metadata));
   }
 
-  async create(actorId: string, invoice: Invoice, now: string): Promise<'created' | 'duplicate'> {
+  async hasOrigin(origin: InvoiceOrigin, projectId: string): Promise<boolean> {
+    const found =
+      origin.kind === 'project-stop'
+        ? this.db.prepare('SELECT 1 FROM project_stops WHERE project_id = ?').bind(projectId)
+        : this.db
+            .prepare(
+              `SELECT 1 FROM maintenance_contracts c JOIN worksites s ON s.id = c.worksite_id
+               WHERE c.id = ? AND s.project_id = ?`,
+            )
+            .bind(origin.contractId, projectId);
+    return (await found.first()) !== null;
+  }
+
+  async create(
+    actorId: string,
+    invoice: Invoice,
+    origin: InvoiceOrigin | null,
+    now: string,
+  ): Promise<'created' | 'duplicate' | 'already-billed'> {
+    const period = origin?.kind === 'contract-period' ? origin : null;
+    // One statement checks and writes, so two requests cannot both bill the same period or stop.
+    const taken = `SELECT 1 FROM invoice_origins o JOIN invoices i ON i.id = o.invoice_id
+      WHERE o.kind = ?14 AND ${liveOrigin('i')} AND CASE ?14
+        WHEN 'project-stop' THEN i.project_id = ?3
+        ELSE o.contract_id = ?15 AND o.period_from <= ?17 AND o.period_to >= ?16 END`;
     try {
-      await this.db.batch([
+      const [created] = await this.db.batch([
         this.db
           .prepare(
             `INSERT INTO invoices (id, kind, project_id, credits_invoice_id, bill_to_name, bill_to_address,
                bill_to_vat_number, customer_reference, note, payment_term_days, state, created_by,
                version, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, 1, ?, ?)`,
+             SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'draft', ?11, 1, ?12, ?13
+             WHERE NOT EXISTS (${taken})`,
           )
           .bind(
             invoice.id,
@@ -624,13 +704,33 @@ export class D1InvoiceStore implements InvoiceStore {
             actorId,
             now,
             now,
+            origin?.kind ?? null,
+            period?.contractId ?? null,
+            period?.from ?? null,
+            period?.to ?? null,
           ),
         this.audit(actorId, 'invoice.created', 'invoice', invoice.id, now, {
           kind: invoice.kind,
           version: 1,
         }),
+        ...(origin === null
+          ? []
+          : [
+              this.db
+                .prepare(
+                  `INSERT INTO invoice_origins (invoice_id, kind, contract_id, period_from, period_to)
+                   SELECT id, ?2, ?3, ?4, ?5 FROM invoices WHERE id = ?1`,
+                )
+                .bind(
+                  invoice.id,
+                  origin.kind,
+                  period?.contractId ?? null,
+                  period?.from ?? null,
+                  period?.to ?? null,
+                ),
+            ]),
       ]);
-      return 'created';
+      return (created?.meta.changes ?? 0) === 1 ? 'created' : 'already-billed';
     } catch (error: unknown) {
       if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return 'duplicate';
       throw error;
@@ -678,9 +778,19 @@ export class D1InvoiceStore implements InvoiceStore {
     const draft = `EXISTS (SELECT 1 FROM invoices WHERE id = ?1 AND version = ?2 AND state = 'draft')`;
     // A draft credit note's lines go too; the lines they named were never released by a draft.
     // So does a premium sheet started on the draft (BC17); statements exist for issued ones only.
-    const [, , deleted] = await this.db.batch([
+    // What it was started from can be invoiced again (ADR 0173).
+    const [, , , , deleted] = await this.db.batch([
+      this.db
+        .prepare(`DELETE FROM invoice_origins WHERE invoice_id = ?1 AND ${draft}`)
+        .bind(id, expectedVersion),
       this.db
         .prepare(`DELETE FROM premium_sheets WHERE invoice_id = ?1 AND ${draft}`)
+        .bind(id, expectedVersion),
+      this.db
+        .prepare(
+          `DELETE FROM invoice_line_vat WHERE ${draft}
+             AND line_id IN (SELECT id FROM invoice_lines WHERE invoice_id = ?1)`,
+        )
         .bind(id, expectedVersion),
       this.db
         .prepare(`DELETE FROM invoice_lines WHERE invoice_id = ?1 AND ${draft}`)
@@ -780,6 +890,55 @@ export class D1InvoiceStore implements InvoiceStore {
     return line.sourceKind === 'quotation-line' ? 'stale-quotation' : 'over-cap';
   }
 
+  async confirmVat(
+    actorId: string,
+    invoiceId: string,
+    confirmations: readonly VatConfirmation[],
+    rulesVersion: number,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean> {
+    // The version moves on first; the lines change only when it did, in the same transaction.
+    const moved = `EXISTS (SELECT 1 FROM invoices WHERE id = ?1 AND version = ?2 + 1
+      AND updated_at = ?3 AND state = 'draft')`;
+    const chosen = JSON.stringify(confirmations);
+    const [updated] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE invoices SET version = version + 1, updated_at = ?3
+           WHERE id = ?1 AND version = ?2 AND state = 'draft'`,
+        )
+        .bind(invoiceId, expectedVersion, now),
+      this.audit(actorId, 'invoice.vat-confirmed', 'invoice', invoiceId, now, {
+        version: expectedVersion + 1,
+        lines: confirmations.length,
+      }),
+      ...mirrorTaxCodes(this.db),
+      this.db
+        .prepare(
+          `UPDATE invoice_lines SET tax_code_id = c.value ->> 'taxCodeId',
+             tax_label = c.value ->> 'taxLabel', tax_note = c.value ->> 'taxNote',
+             tax_rate_basis_points = c.value ->> 'taxRateBasisPoints'
+           FROM json_each(?4) c
+           WHERE invoice_lines.id = c.value ->> 'lineId' AND invoice_lines.invoice_id = ?1
+             AND ${moved}`,
+        )
+        .bind(invoiceId, expectedVersion, now, chosen),
+      this.db
+        .prepare(
+          `INSERT INTO invoice_line_vat (line_id, treatment, rules_version, confirmed_by, confirmed_at)
+           SELECT l.id, c.value ->> 'treatment', ?5, ?6, ?3
+           FROM json_each(?4) c JOIN invoice_lines l ON l.id = c.value ->> 'lineId'
+           WHERE l.invoice_id = ?1 AND ${moved}
+           ON CONFLICT (line_id) DO UPDATE SET treatment = excluded.treatment,
+             rules_version = excluded.rules_version, confirmed_by = excluded.confirmed_by,
+             confirmed_at = excluded.confirmed_at`,
+        )
+        .bind(invoiceId, expectedVersion, now, chosen, rulesVersion, actorId),
+    ]);
+    return (updated?.meta.changes ?? 0) === 1;
+  }
+
   async removeLine(
     actorId: string,
     invoiceId: string,
@@ -787,7 +946,14 @@ export class D1InvoiceStore implements InvoiceStore {
     expectedVersion: number,
     now: string,
   ): Promise<boolean> {
-    const [deleted] = await this.db.batch([
+    const [, deleted] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM invoice_line_vat
+           WHERE line_id = (SELECT id FROM invoice_lines WHERE id = ?1 AND invoice_id = ?2)
+             AND EXISTS (SELECT 1 FROM invoices WHERE id = ?2 AND version = ?3 AND state = 'draft')`,
+        )
+        .bind(lineId, invoiceId, expectedVersion),
       this.db
         .prepare(
           `DELETE FROM invoice_lines WHERE id = ?1 AND invoice_id = ?2

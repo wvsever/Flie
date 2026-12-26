@@ -8,13 +8,23 @@
   "evidence": [
     {
       "id": "e1",
-      "sourceId": "brussels-planning-code-cobat-2004",
-      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
-      "passageId": "p-06397fea360307b5c3bd6279",
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d",
+      "passageId": "p-6338035900330658213df422",
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Het stedebouwkundig attest is een document dat mag aangevraagd worden v��r de stedenbouwkundige vergunning of v��r de verkavelingsvergunning en dat niet tot vrijstelling van het verkrijgen van deze vergunningen leidt."
+      "quote": "Het stedebouwkundig attest is een document dat mag aangevraagd worden vóór de stedenbouwkundige vergunning of vóór de verkavelingsvergunning en dat niet tot vrijstelling van het verkrijgen van deze vergunningen leidt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d",
+      "passageId": "p-ea2542d610460097593de8f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 5 juni 2004"
     }
   ],
   "actor": {
@@ -32,17 +42,23 @@
   "limitations": [
     "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 16 December 2026, later amendments and the equally authentic French text (not archived) were not verified.",
     "Flie must not treat a certificate as a permit to start works. The lapse of the certificate (art. 204) and its effects on the later permit procedure (art. 205 §§ 1 and 2) are separate records (same split).",
-    "LR5 improvement 2026-12-16: split from the compound record lk-89998fb4-a27a-44c1-bb5c-59c614b95cff, which two blind Opus initial reviews (run-lr5-opus-w21-e9d2-a and -b) (package lp-e9d22bbacab6ad015033bfa6) found bundled separate rules; this record states the definition of the urban planning certificate in art. 198. Quotations re-checked against the archived text. The original keeps its text and history.",
-    "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Split on 16 December 2026 from the compound record lk-89998fb4-a27a-44c1-bb5c-59c614b95cff; this record states the definition of the urban planning certificate in art. 198. The original keeps its text and history.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "Evidence repair, 25 December 2026: the quotations from brussels-planning-code-cobat-2004 now cite the fresh official Justel copy archived as brussels-planning-code-cobat-2004-recopy-2026-12, because the earlier file had permanently lost characters. Apart from the lost characters the quoted wording is the same; passage IDs and hashes of the earlier file named in these limitations refer to that file, which stays archived."
   ],
   "authorityType": "LEGISLATION",
   "legalValidity": {
-    "verifiedOn": "2026-12-16",
-    "entryIntoForce": {
-      "status": "UNKNOWN",
-      "note": "No Justel insertion or amendment marker; the wording goes back to the 2004 Code or earlier. The start date was not established."
-    }
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2004-06-05",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Entry into force that the Justel header shows for the Code. Art. 198 has no amendment mark and is not in the change list, so it is read as original text; that is an inference. The Code brought together older ordinances, so the rule may be older."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Justel text (updated to 27 October 2026) shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
   },
   "relationships": [
     {

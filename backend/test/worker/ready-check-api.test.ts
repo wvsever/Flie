@@ -125,6 +125,70 @@ describe('the ready-to-start check reads', () => {
     expect(text).not.toContain(KIM);
   });
 
+  it('gives administrators alone the contracts a customer may still withdraw from (BC79)', async () => {
+    expect(await json(await read(admin))).toMatchObject({ withdrawals: [] });
+    await publish();
+    expect(await json(await read(supervisor))).not.toHaveProperty('withdrawals');
+  });
+
+  it('tells administrators alone that the company keeps apprentices, while it does (ADR 0180)', async () => {
+    expect(await json(await read(admin))).not.toHaveProperty('apprentices');
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, apprentices: true },
+    });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    expect(await json(await read(admin))).toMatchObject({ apprentices: true });
+    await publish();
+    expect(await json(await read(supervisor))).not.toHaveProperty('apprentices');
+  });
+
+  it('gives a supervisor the notes about apprentices at their own sites, once both choices are on', async () => {
+    const choose = async (fields: Record<string, unknown>): Promise<void> => {
+      const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+      const saved = await call('/api/v1/company-choices', {
+        method: 'PUT',
+        cookie: admin,
+        body: { ...current, ...fields },
+      });
+      expect(saved.status, await saved.clone().text()).toBe(200);
+    };
+    await choose({ apprentices: true });
+    for (const workerId of [ROBIN, KIM]) {
+      const added = await post('/apprentices', {
+        id: crypto.randomUUID(),
+        workerId,
+        mentorWorkerId: null,
+        kind: 'alternating',
+        startsOn: addDays(today(), -30),
+        endsOn: addDays(today(), 400),
+        schoolDays: [],
+        adultOn: addDays(today(), 300),
+      });
+      expect(added.status, await added.clone().text()).toBe(201);
+    }
+    await plan(ROBIN, SITE.harbour);
+    await plan(KIM, SITE.yard);
+    await publish();
+    expect(await json(await read(supervisor))).not.toHaveProperty('apprenticeNotes');
+    await choose({ apprenticeSiteNotes: true });
+    const answer = await json<{ apprenticeNotes: { workerId: string; kind: string }[] }>(
+      await read(supervisor),
+    );
+    expect(answer.apprenticeNotes).toContainEqual({ workerId: ROBIN, kind: 'no-mentor' });
+    // Not the yard's apprentice, and nothing of the record: no birthday, agreement or school.
+    expect(answer.apprenticeNotes.every(({ workerId }) => workerId === ROBIN)).toBe(true);
+    const text = JSON.stringify(answer);
+    for (const secret of ['adultOn', 'schoolDays', 'alternating', addDays(today(), 300)])
+      expect(text).not.toContain(secret);
+    expect(await json(await read(admin))).not.toHaveProperty('apprenticeNotes');
+    expect((await call('/api/v1/apprentices', { cookie: supervisor })).status).toBe(403);
+    await choose({ apprentices: false });
+    expect(await json(await read(supervisor))).not.toHaveProperty('apprenticeNotes');
+  });
+
   it('gives a supervisor the dossier entries the check needs, without references or notes', async () => {
     for (const document of [
       {

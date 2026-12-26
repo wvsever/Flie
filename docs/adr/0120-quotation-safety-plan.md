@@ -29,3 +29,7 @@ The saved copy of the decree is a print of 18 April 2023; today's consolidated t
 
 - **A separate calculation next to the quotation.** Its amounts could differ from the lines the customer accepts.
 - **A new kind of line for prevention.** A measure is labour, material or a machine too, and that kind matters elsewhere.
+
+## Amendment: measures ordered later (24 December 2026)
+
+An accepted quotation lists what the customer ordered on top of each marked measure and starts the extra work for it ([ADR 0196](0196-later-orders-of-a-prevention-measure.md)).

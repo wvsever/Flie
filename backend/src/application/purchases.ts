@@ -181,6 +181,8 @@ export interface MaintenanceDue {
 export interface PurchaseStore {
   getRequest(id: string): Promise<PurchaseRequestRow | null>;
   getOrder(id: string): Promise<PurchaseOrderRow | null>;
+  /** The orders with these ids that exist, in no order. */
+  getOrders(ids: readonly string[]): Promise<PurchaseOrderRow[]>;
   getDelivery(id: string): Promise<DeliveryRow | null>;
   /** Open requests, and those decided in the period; newest first. */
   listRequests(

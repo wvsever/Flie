@@ -5,7 +5,12 @@ import { settle } from '../testing/settle';
 import { ADMIN_ROUTES } from './admin.routes';
 import { AgreementSources } from './agreement-sources';
 import { AGREEMENTS } from './agreement-sources-data';
-import { agreementState, bindsByNoticeFrom, bindsGenerallyFrom } from './agreement-sources-rules';
+import {
+  agreementState,
+  bindsByNoticeFrom,
+  bindsGenerallyFrom,
+  monthsToCheck,
+} from './agreement-sources-rules';
 
 /** The synthetic agreement of BC30's acceptance scenario. */
 const SYNTHETIC = { start: '2026-07-02', end: null, notice: null, decree: null };
@@ -37,6 +42,25 @@ describe('from when an agreement binds (BC30, ADR 0074)', () => {
     expect(bindsGenerallyFrom(decree('2027-07-02'))).toBe('2026-07-02');
     expect(bindsGenerallyFrom(decree('2027-07-03'))).toBe('2026-07-03');
     expect(bindsGenerallyFrom(decree('2028-02-29'))).toBe('2027-02-28');
+  });
+
+  it('names the months a later decree reaches back over, for a year after it (BC30)', () => {
+    const agreement = {
+      ...SYNTHETIC,
+      decree: { signed: '2027-02-10', ...published('2027-03-01') },
+    };
+    const months = { from: '2026-07', to: '2027-02' };
+    expect(monthsToCheck(agreement, '2027-02-28')).toBeNull();
+    expect(monthsToCheck(agreement, '2027-03-01')).toEqual(months);
+    expect(monthsToCheck(agreement, '2028-03-01')).toEqual(months);
+    expect(monthsToCheck(agreement, '2028-03-02')).toBeNull();
+    // Ended before the decree; and a start on the day it was published binds nothing backwards.
+    expect(monthsToCheck({ ...agreement, end: '2026-09-30' }, '2027-03-01')).toEqual({
+      from: '2026-07',
+      to: '2026-09',
+    });
+    expect(monthsToCheck({ ...agreement, start: '2027-03-01' }, '2027-03-01')).toBeNull();
+    expect(monthsToCheck(SYNTHETIC, '2027-03-01')).toBeNull();
   });
 
   it('says nothing without a notice or a decree', () => {

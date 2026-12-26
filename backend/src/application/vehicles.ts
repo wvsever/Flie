@@ -9,7 +9,10 @@ import { isActiveOn, isLocalDate, localDateIn, type LocalDate } from '../domain/
 import {
   isEuroStandard,
   isFuel,
+  isCo2,
+  isFlag,
   isN1Class,
+  isN2Mass,
   isVehicleCategory,
   readFact,
   readFirstRegistration,
@@ -96,6 +99,9 @@ export type VehiclePatch = {
   readonly category?: EmissionFacts['category'];
   readonly euroStandard?: EmissionFacts['euroStandard'];
   readonly n1Class?: EmissionFacts['n1Class'];
+  readonly n2Mass?: EmissionFacts['n2Mass'];
+  readonly mobileCrane?: EmissionFacts['mobileCrane'];
+  readonly hybridCo2?: EmissionFacts['hybridCo2'];
   readonly firstRegisteredOn?: EmissionFacts['firstRegisteredOn'];
 };
 
@@ -124,6 +130,15 @@ function readEmissionFacts(
   const n1Class = readFact(body['n1Class'], isN1Class, 'n1Class');
   if (!('value' in n1Class)) return n1Class;
   if (n1Class.value !== undefined) facts.n1Class = n1Class.value;
+  const n2Mass = readFact(body['n2Mass'], isN2Mass, 'n2Mass');
+  if (!('value' in n2Mass)) return n2Mass;
+  if (n2Mass.value !== undefined) facts.n2Mass = n2Mass.value;
+  const crane = readFact(body['mobileCrane'], isFlag, 'mobileCrane');
+  if (!('value' in crane)) return crane;
+  if (crane.value !== undefined) facts.mobileCrane = crane.value ?? false;
+  const co2 = readFact(body['hybridCo2'], isCo2, 'hybridCo2');
+  if (!('value' in co2)) return co2;
+  if (co2.value !== undefined) facts.hybridCo2 = co2.value;
   const registered = readFirstRegistration(body['firstRegisteredOn'], today);
   if (!('value' in registered)) return registered;
   if (registered.value !== undefined) facts.firstRegisteredOn = registered.value;
@@ -299,6 +314,9 @@ export async function createVehicle(
     category: emission.facts.category ?? null,
     euroStandard: emission.facts.euroStandard ?? null,
     n1Class: emission.facts.n1Class ?? null,
+    n2Mass: emission.facts.n2Mass ?? null,
+    mobileCrane: emission.facts.mobileCrane ?? false,
+    hybridCo2: emission.facts.hybridCo2 ?? null,
     firstRegisteredOn: emission.facts.firstRegisteredOn ?? null,
   };
   await deps.vehicles.createVehicle(vehicle, allowed.value.userId, nowIso(deps));

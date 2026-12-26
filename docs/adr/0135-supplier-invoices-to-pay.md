@@ -24,3 +24,7 @@ A payment file for the bank, a link made from the payment screen, and an e-maile
 
 - **Linking by itself when the number matches.** Rejected: a reference is typed by hand and one payment often covers more than one document.
 - **A tick "paid" on the invoice.** Rejected: it hides part payments and credit notes.
+
+## Amendment: a payment file (24 December 2026)
+
+The browser can make a file with transfers for the bank, and the server remembers which invoices went into it ([ADR 0179](0179-payment-file-for-the-bank.md), migration 0241). Flie still pays nothing and never says that a payment may be made.

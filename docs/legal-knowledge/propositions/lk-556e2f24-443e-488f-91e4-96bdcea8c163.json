@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-556e2f24-443e-488f-91e4-96bdcea8c163",
+  "kind": "threshold",
+  "title": "VEKA establishes an EPB reporter fine under art. 13.4.7 only when the total fine on the basis of that article is at least 250 euro",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-4b635ddde11d70c6673968c4",
+      "versionId": "1540876",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "Het VEKA vestigt de administratieve geldboete pas als de totale administratieve geldboete die opgelegd wordt op basis van dit artikel, ten minste 250 euro bedraagt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-1a262cc0187d1d6909e27ed9",
+      "versionId": "1540876",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 1. Als bij controle blijkt dat de EPB-aangifte niet met de werkelijkheid overeenstemt, legt het VEKA tot vijf jaar na het indienen van de EPB-aangifte de verslaggever een administratieve geldboete op van :"
+    }
+  ],
+  "actor": {
+    "text": "VEKA.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "VEKA establishes the administrative fine only if the total administrative fine imposed on the basis of art. 13.4.7 is at least 250 euro.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The total of the fine imposed on the basis of art. 13.4.7 is at least 250 euro.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Minimum total of 250 euro before the fine is established.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "P1-011 package rq-fa5b756d52c7318f0a36359912d42929 (original record lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6).",
+    "Archived Codex version 1540876 of art. 13.4.7 of the Energy Decree, in force from 21 March 2026 with no end date in the archive; the authentic Belgian Official Gazette text was not read.",
+    "The fine components are in lk-3453a663-643e-4742-badf-1a0853148f6f.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6 after blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-1e858cfaa01add3f935b7109) and a GPT-6.2 review (chatgpt-p1-011-20261214-review) found it bundled separate rules and omitted the trigger, the five-year limit and § 2; quotations re-checked against the archived Codex text.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound original, from the same archived text."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-3453a663-643e-4742-badf-1a0853148f6f",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Threshold for the fine imposed on the basis of art. 13.4.7."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 13.4.7 of the Energy Decree, which holds the 250 euro minimum total. The minimum may have stood in earlier versions; Art. 23 of the archived decree of 17 February 2017, which amended § 1, does not mention it."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date and no later version of the article is archived; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

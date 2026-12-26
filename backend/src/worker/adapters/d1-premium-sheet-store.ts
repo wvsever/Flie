@@ -4,7 +4,12 @@ import type {
   PremiumSources,
   PremiumStatement,
 } from '../../application/premium-sheets';
-import type { PremiumContent, PremiumFacts, PremiumSheet } from '../../domain/premium-sheets';
+import type {
+  PremiumContent,
+  PremiumFacts,
+  PremiumLine,
+  PremiumSheet,
+} from '../../domain/premium-sheets';
 import type { SiteRegion } from '../../domain/sites';
 
 interface SheetRow {
@@ -141,7 +146,7 @@ export class D1PremiumSheetStore implements PremiumSheetStore {
     return (written?.meta.changes ?? 0) === 1;
   }
 
-  async sources(projectId: string): Promise<PremiumSources> {
+  async sources(projectId: string): Promise<Omit<PremiumSources, 'quoted'>> {
     const ofProject = 'FROM worksites s WHERE s.project_id = ?1';
     const [sites, declarations, orders, photos] = await Promise.all([
       this.db
@@ -181,6 +186,19 @@ export class D1PremiumSheetStore implements PremiumSheetStore {
       orders: orders.results,
       photos: photos.results,
     };
+  }
+
+  async quoted(invoiceId: string): Promise<PremiumSources['quoted']> {
+    const rows = await this.db
+      .prepare(
+        `SELECT l.id, q.premium FROM invoice_lines l JOIN quotation_lines q ON q.id = l.source_id
+         WHERE l.invoice_id = ? AND l.source_kind = 'quotation-line' AND q.premium IS NOT NULL`,
+      )
+      .bind(invoiceId)
+      .all<{ id: string; premium: string }>();
+    return Object.fromEntries(
+      rows.results.map((row) => [row.id, JSON.parse(row.premium) as PremiumLine]),
+    );
   }
 
   async statements(invoiceId: string): Promise<readonly PremiumStatement[]> {

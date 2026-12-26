@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-876cd44c4ecc04ba2d736880",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-im9"
+  },
+  "baseCommit": "beacd6b594dfe302d502810ac99fc183288ae357",
+  "startedAt": "2026-12-24T16:14:55Z",
+  "completedAt": "2026-12-24T16:22:06Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    },
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    }
+  ],
+  "assigned": [
+    "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+    "lk-5bc8d274-a16b-46c8-8d3f-7c9e24b10004",
+    "lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+      "inputSha256": "b1ba9f5ba4ba6ec19dd64a699dfbca3db3331cf85fd12e0b7608510b44bfa4af",
+      "outputSha256": "040da63c51f17607d771b5a20680c17156d8e1da5da7e50ba8d932d8772c65e8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[run-lr5-opus-w16-51f5-a f1] The limitation says the annex X correlation table of Regulation 2024/573 was not read, but it is in the archived source (eu-f-gas-regulation-2024-573 HTML from line 6394). Reading it (517/2014 art. 6 to 2024/573 art. 7) would make reading A concrete; the human-decision conflict itself is properly preserved with default unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Cite the annex X row mapping art. 6 of 517/2014 to art. 7 of 2024/573 and record the conflict in the open-question register.",
+          "resolutionNote": "Confirmed in the archived annex X (HTML lines 6776 to 6779): the row reads 'Artikel 6' next to 'Artikel 7'. The row is quoted and stated. The conflict was already in the open-question register as Q-50844db9-23c6-4c5f-9a89-e76e902fac75; the limitation now points to it.",
+          "resolutionEvidence": ["e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[run-lr5-opus-w16-51f5-a f2] Two actors with distinct listed duties (operator record-keeping and retention; servicing undertaking's copy retention) are combined; acceptable here because both come from one listed infringement row, but kind 'obligation' describes an infringement listing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "resolutionNote": "The action now states each row with its own actor (operator; undertaking that did the work). Kind 'obligation' is kept: the schema has no kind for an infringement listing and all records on this annex use it. The justified non-split is explained in the limitations: one list, one legal effect, one shared open question.",
+          "resolutionEvidence": ["e2", "e4", "e24"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[run-lr5-opus-w16-51f5-b f1] Two annex rows (art. 6(1) record-keeping by operators; art. 6(2) five-year retention by operators and servicing undertakings) with two actors are combined; acceptable as one infringement-list record but could be split for retrieval.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Optionally split into record-keeping and retention infringements.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split (the reviewer called it optional): both rows stand in one list with one legal effect ('wordt beschouwd als een inbreuk') and share the open question on Regulation 2024/573. The action now separates the row for art. 6(1) from the row for art. 6(2) and their actors.",
+          "resolutionEvidence": ["e2", "e4", "e24"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[run-lr5-opus-w16-51f5-b f2] The limitation says the wording and retention period of art. 7 of Regulation 2024/573 were not quoted, but e11 quotes art. 7(1) and the bundle passage p-b74e06c07974f48e5ea039e4 shows art. 7(2) with five years. The conflict is also not yet entered in the open-question register as AGENTS.md requires.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Correct the limitation (art. 7(1)-(2) read, five years) and record the 517/2014 reference question once in the open-question register.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Confirmed: art. 7(1) and 7(2) of Regulation 2024/573, with five years for operators and for the undertaking's copy, are in the archive and are now quoted. The outdated limitation is replaced and refers to the existing register entry Q-50844db9-23c6-4c5f-9a89-e76e902fac75.",
+          "resolutionEvidence": ["e11", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "evidenceIds": ["e1", "e6", "e9", "e10", "e11"],
+          "explanation": "[chatgpt-20261214-nearready-1745 f1] Annex 1 art.28 still lists 517/2014; 2024/573 Article 37(5) redirects references via Annex X and Article 7 now includes additional information. Article 7(2) keeps five-year retention with database exception. The archived text does not settle whether the Flemish administrative infringement classification extends to all successor duties under strict legality.",
+          "proposedCorrection": "Bind the correlation table and current Article 7(1)-(2); distinguish directly applicable EU duty from unresolved sanction classification. Record the latter as an open question for qualified legal review; do not infer a penalty or compliance status.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "BOUNDED",
+          "missingSource": "https://eur-lex.europa.eu/eli/reg/2024/573/oj",
+          "resolutionNote": "The correlation row and art. 7(1)-(2) are now quoted, the data that only art. 7 asks for are listed, and the directly applicable EU duty is separated from the Flemish classification. Whether annex 1, art. 28 covers breaches of art. 7 stays UNKNOWN: the annex names only Regulation 517/2014, art. 37(5) of Regulation 2024/573 redirects references, and art. 16.6.6, §1, DABM requires the list to describe the legal basis and the concrete duty. No archived text settles it. It is recorded as question Q-50844db9-23c6-4c5f-9a89-e76e902fac75 for a qualified legal reviewer; no penalty, compliance status or default is derived. Regulation 2024/573 itself is archived; what is missing is an amendment of the annex or a published decision on the point.",
+          "resolutionEvidence": [
+            "e1",
+            "e10",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-810553eaa6dabd9854b3228b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb6ddc02ae00df48cda1a69b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d9ceef39b619d073b25fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29ae1c5b82b96c7e1cf2179f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d83223ba6252e552a8849f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9072a336390926a0049ebc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No amendment of annex 1, art. 28 naming Regulation (EU) 2024/573 and no published decision on the point is archived."
+      ]
+    },
+    {
+      "propositionId": "lk-5bc8d274-a16b-46c8-8d3f-7c9e24b10004",
+      "inputSha256": "73c3de6f677bdceb852a8eab550a99d71612afe46fa1df4df499372e6f387226",
+      "outputSha256": "915e19ea82158316d32d2731a92539fd2112a58faa14d7fe7f52d7446b1fe258",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[gpt62-20261214-readiness-1549 f1] The record combines the owner/contractor emission-avoidance and destruction duty with a separate conditional restriction on the natural person who recovers the gas. Its single actor can incorrectly assign the qualification requirement to every owner and contractor, even if they arrange destruction without recovery.",
+          "proposedCorrection": "Retain a proposition for owners/contractors ensuring emissions are avoided as far as possible by destruction in qualifying work from 1 January 2025, and a linked proposition for the appropriately qualified natural person if recovery takes place. Preserve Article 8(11) applicable destruction technologies and distinguish the separate Article 8(9) laminated-board rule.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in Art. 8(8): the first sentence binds building owners and contractors; the second limits recovery, if it takes place, to appropriately qualified natural persons. Split into lk-1fb258ce-9db7-4d54-a9d9-b15f1ac30f9e (first sentence, with the Art. 8(11) destruction technologies and the distinction from Art. 8(9) laminated boards) and lk-dbd04af8-35d7-4267-9245-3ef7dd3a459a (second sentence, linked by DEPENDS_ON). Art. 10(1) does not name recovery from foam panels, so the successor states the required qualification as UNKNOWN. The later review that passed the composite did not address the two actors.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1bd7d07dba2dcd75fae0e50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc213f520dbafc20b312bb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Rules that define the appropriate qualification for recovery of gas from foam panels: not found in the archive."
+      ],
+      "successorIds": [
+        "lk-1fb258ce-9db7-4d54-a9d9-b15f1ac30f9e",
+        "lk-dbd04af8-35d7-4267-9245-3ef7dd3a459a"
+      ]
+    },
+    {
+      "propositionId": "lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006",
+      "inputSha256": "937242c7ea135f01ab1dbfa757ac3c3c041c8499548a94d88fe83f77562e3eeb",
+      "outputSha256": "c24ad2894904a554ee0b6da309f986044266b9925ed73307746c60fbbbb11ea2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[chatgpt-20261214-nearready-1745 f1] Annex IV point 9(c) specifies the category and date, but the operative first-placement prohibition is Article 11(1). The action merely says listed for restriction. Military exemption, ecodesign exception and Commission time-limited authorization are not captured as concrete market-scope qualifications. Fixed double-duct equipment counts as split under Annex IV footnote 1.",
+          "proposedCorrection": "Bind Article 11(1), (2), (5) and Annex IV footnote 1 to the prohibition; distinguish commissioning under Article 13(19)-(20) from first placement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The action now states the Article 11(1) prohibition with the point 9(c) scope and date. Added with quotations: the military exemption, the Article 11(2) ecodesign exception, the Article 11(5) time-limited exemption, repair parts, footnote (1), and the separate commissioning rule of Article 13(19)-(20). Whether footnote (1) covers every fixed heat pump or only double-duct ones stays UNKNOWN on the archived Dutch text.",
+          "resolutionEvidence": ["e3", "e4", "e7", "e8", "e14", "e19", "e20", "e21", "e22"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[run-lr5-opus-w16-d86f-a f1] Annex IV footnote (1) treats fixed heat pumps and double-duct air conditioners as split (category 9); the prohibition itself flows from Article 11(1), which is not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite Article 11(1) as the prohibition and mention the footnote on category 9 scope.",
+          "resolutionNote": "Article 11(1) is now quoted as the prohibition and footnote (1) is stated in the conditions. The Dutch footnote is ambiguous on fixed heat pumps, so their full coverage is recorded as UNKNOWN and not asserted.",
+          "resolutionEvidence": ["e3", "e14", "e23"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[run-lr5-opus-w16-d86f-b f1] Action says point 9(c) 'lists ... for restriction' instead of stating the Art. 11(1) placing-on-the-market prohibition; footnote (1) to point 9 also treats fixed heat pumps and double-duct air conditioners as split systems.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rephrase as 'Art. 11(1) prohibits placing on the market from 1 January 2029 ...' and note footnote (1) to Annex IV point 9.",
+          "resolutionNote": "The action is rephrased as the Article 11(1) prohibition from 1 January 2029 and footnote (1) is stated. The Dutch footnote is ambiguous on fixed heat pumps, so their full coverage is recorded as UNKNOWN and not asserted.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e14", "e23"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Implementing acts under Article 11(5) of Regulation (EU) 2024/573: none archived for point 9(c)."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-e8117359-10fe-41b4-b91b-302fb0522283",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-e8117359-10fe-41b4-b91b-302fb0522283",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-953c2f2b-7bd9-449f-a6a4-4011f99dc433",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}

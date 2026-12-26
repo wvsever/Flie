@@ -60,7 +60,8 @@ export const firstSafeDay = (
 
 /**
  * Times a year without a certificate for the first day, since 1 January 2026 (Act of 3 July 1978,
- * art. 31); BC50's page tells what the agreement itself still says.
+ * art. 31, § 2/1); a company with fewer than 50 workers may depart from it. BC50's page tells what
+ * the agreement itself still says.
  */
 export const ONE_DAY_MOST = 2;
 export const oneDayCount = (

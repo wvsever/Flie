@@ -20,6 +20,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 RUN_TITLE = "Legal factory requests (bulk)"
 MAX_MARKERLESS = 500
 COOLDOWN_SECONDS = 60
+# A follow-up also starts after a failed publish, so a persistent failure must not become a dispatch loop:
+# after this many consecutive failed bulk runs inside the window, only the schedule (or a later success) restarts it.
+FAILURE_STREAK = 3
+FAILURE_WINDOW_SECONDS = 1800
 
 
 def accepted_candidate(receipt, raw, sid):
@@ -66,8 +70,15 @@ def accepted_candidate(receipt, raw, sid):
 
 
 def current_candidates(candidates, results, state):
-    """Leave out reviews of records that changed, or that depend on a changed record: the planner refuses them, so they must not fill the hint."""
-    return [c for c in candidates if state(json.loads(results[c[1]])) == "MATCH"]
+    """Leave out reviews without any current item: the planner refuses them, so they must not fill the hint.
+
+    A partly outdated review is still published, unless quality assessments (more than one file) come with it."""
+    kept = []
+    for candidate in candidates:
+        found = state(json.loads(results[candidate[1]]))
+        if found == "MATCH" or (found == "PARTIAL" and candidate[3] == 1):
+            kept.append(candidate)
+    return kept
 
 
 def hint_plan(candidates, target, maximum, max_files=280, max_submissions=50, now=None, max_age_seconds=None):
@@ -165,13 +176,15 @@ def digest_state(health, store, results):
     return lambda result: health.input_digest_diagnostic(result, main_read, digest)["state"]
 
 
-def dispatch_allowed(runs, now, current=None):
+def dispatch_allowed(runs, now, current=None, current_failed=False):
     """Coalesce exact named bulk dispatches; schedule is the durable fallback.
 
-    The run that asks for its own follow-up is not a competing dispatch.
+    The run that asks for its own follow-up is not a competing dispatch. When the newest FAILURE_STREAK bulk runs
+    (counting the asking run when its own publish failed) all failed within FAILURE_WINDOW_SECONDS, dispatch backs off.
     """
     if not isinstance(runs, list):
         raise ValueError("invalid run inventory")
+    bulk = []
     for run in runs:
         if not isinstance(run, dict):
             raise ValueError("invalid run row")
@@ -187,7 +200,14 @@ def dispatch_allowed(runs, now, current=None):
         created = datetime.datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
         if created.tzinfo is None or (now - created).total_seconds() < COOLDOWN_SECONDS:
             return False
-    return True
+        bulk.append((created, run.get("conclusion")))
+    failures = [now] if current_failed else []
+    for created, conclusion in sorted(bulk, key=lambda r: r[0], reverse=True):
+        if len(failures) >= FAILURE_STREAK or conclusion != "failure":
+            break
+        failures.append(created)
+    return not (len(failures) >= FAILURE_STREAK
+                and (now - min(failures)).total_seconds() < FAILURE_WINDOW_SECONDS)
 
 
 def api(method, path, body=None):
@@ -208,8 +228,9 @@ def dispatch():
     rows = api("GET", f"{workflow}/runs?{query}")
     if not isinstance(rows, dict) or not dispatch_allowed(rows.get("workflow_runs"),
                                                             datetime.datetime.now(datetime.timezone.utc),
-                                                            os.environ.get("GITHUB_RUN_ID")):
-        print(json.dumps({"dispatched": False, "reason": "BULK_RUN_ACTIVE_OR_COOLDOWN"}))
+                                                            os.environ.get("GITHUB_RUN_ID"),
+                                                            os.environ.get("BULK_CURRENT_FAILED") == "true"):
+        print(json.dumps({"dispatched": False, "reason": "BULK_RUN_ACTIVE_COOLDOWN_OR_FAILURE_BACKOFF"}))
         return 0
     api("POST", f"{workflow}/dispatches", {"ref": "main", "inputs": {"mode": "bulk"}})
     print(json.dumps({"dispatched": True, "mode": "bulk"}))

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2fb046b9-1a83-4e02-8d54-e3c86deda756",
   "kind": "definition",
   "title": "Flemish LEZ decree of 27 November 2015, arts. 3 and 4 (versions from 1 March 2016): a low-emission zone (LEZ) is a zone with a selective admission policy for motor vehicles according to the environmental nuisance they cause; a municipality may introduce one by municipal regulation on the municipal and regional roads in its territory, except motorways, with traffic signs F 117 and F 118; the Flemish Government sets which motor vehicles are admitted without more (with registration where it requires it), and the municipality subjects the other vehicles to a ban or to conditions that discourage polluting vehicles",
@@ -85,6 +85,16 @@
       "versionStart": "2009-04-05",
       "versionEnd": "",
       "quote": "De kosten, verbonden aan het plaatsen, onderhouden en vernieuwen van de verkeerstekens, worden gedragen door de overheid die ze heeft geplaatst."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1",
+      "passageId": "p-73690381e41ae8e949c5f69c",
+      "versionId": "1286759",
+      "versionStart": "2016-03-01",
+      "versionEnd": "",
+      "quote": "De volgende regelgevende teksten treden in werking op 1 maart 2016:\n1° het decreet van 27 november 2015;"
     }
   ],
   "actor": {
@@ -130,6 +140,7 @@
     "Archived Codex Vlaanderen consolidation of the Flemish decree of 27 November 2015 on low-emission zones (SHA-256 fe615328…); the article versions quoted carry no end date in the copy. Whether they are still the versions in force on 9 December 2026, and any amendment after the copy was made, was not verified.",
     "Each municipality's own LEZ regulation (zone boundary, dates, permits, prices and fine amounts) is not part of these sources and decides how the regional framework is applied on a given street; only the Ghent and Antwerp regulations are recorded in the regulatory register.",
     "The decree of 16 May 2008 was read in its Codex copy (article versions from 5 April 2009) only for who places the signs and bears the cost (arts. 7 and 10); its art. 8, on marking works on the public road, is in lk-141dd9e1-aef5-4ddb-ae25-59cef321576c. The Highway Code (art. 71.2) was not read; the meaning of signs F 117 and F 118 (start and end of the zone) is an assumption from the general context, not from these quotations.",
+    "LR5 improvement 2026-12-25: split into lk-cda69a76-110c-42b2-aea0-e9dda4edbbfa, lk-810739b7-e49f-420a-9bc5-a24cfed73d81, lk-489bc03b-d974-4afb-b34e-cc17de8b0584, lk-83e530f3-243f-48c3-9289-1e1422f3aa2f, lk-824b16a0-dd6f-40d7-86a0-9ea56788966c: definition (art. 3 § 1), municipal power (art. 3 § 2), Flemish Government power on admitted vehicles and mandatory registration (art. 4 § 1), municipal ban or conditions with the Government's detailed rules (art. 4 § 2), and placing of the LEZ signs (art. 3 § 3, both paragraphs, with arts. 4, 7 and 10 of the decree of 16 May 2008). The original text, which omitted art. 3 § 3, second paragraph, and the second paragraphs of art. 4 §§ 1 and 2, is kept for history and must not be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -150,16 +161,42 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-111-115-followup.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-24",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md#run-opus-round5-20261224-c",
+      "propositionSha256": "cdadeea6b66f71b7728bf65059c9c41e242cb0870a0a610442b96278ff895d6c",
+      "digestVersion": "2",
+      "sessionId": "run-opus-round5-20261224-c",
+      "reviewedAt": "2026-12-24T19:15:52Z",
+      "result": "docs/legal-knowledge/review/results/lp-b8af15a77cfbd5498ab38308-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "cdadeea6b66f71b7728bf65059c9c41e242cb0870a0a610442b96278ff895d6c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 2 to 4 and 6 of the LEZ decree of 27 November 2015 and arts. 2 to 10 of the decree of 16 May 2008; the zone, the municipal regulation, signs F 117 and F 118 and who places signs are as stated. Corrected at the second opinion: the cost is borne by the authority that placed the signs. It applies to a company whose vehicles drive into a Flemish city with a zone."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2016-03-01",
+      "evidenceIds": ["e9", "e1", "e2", "e4", "e5"],
+      "note": "Art. 9 of the Flemish Government Decree of 26 February 2016 puts the LEZ Decree of 27 November 2015 in force on 1 March 2016. Arts. 3 and 4 are archived in versions of that day, with no later one. The quoted Arts. 7 and 10 of the Traffic Signs Decree of 16 May 2008 are older (5 April 2009). A given zone starts only with the regulation of its municipality."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  },
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining rules of arts. 3 and 4 with different actors: the definition of a LEZ (art. 3 § 1), the municipal power to introduce one (art. 3 § 2), the Flemish Government's power on admitted vehicles and mandatory registration (art. 4 § 1), the municipal ban or conditions (art. 4 § 2) and the placing of the LEZ signs (art. 3 § 3 with the decree of 16 May 2008). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-cda69a76-110c-42b2-aea0-e9dda4edbbfa",
+      "lk-810739b7-e49f-420a-9bc5-a24cfed73d81",
+      "lk-489bc03b-d974-4afb-b34e-cc17de8b0584",
+      "lk-83e530f3-243f-48c3-9289-1e1422f3aa2f",
+      "lk-824b16a0-dd6f-40d7-86a0-9ea56788966c"
+    ]
   }
 }

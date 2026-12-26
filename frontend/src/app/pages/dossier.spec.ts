@@ -378,6 +378,28 @@ describe('Dossier', () => {
     );
   });
 
+  it('names a posting that passes twelve months, for posted workers only', async () => {
+    const since = (id: string, posting: 'unknown' | 'posted', startsOn: string): Worker => {
+      const one = worker(id, `Worker ${id}`, SUB.id, posting);
+      return { ...one, engagements: one.engagements.map((e) => ({ ...e, startsOn })) };
+    };
+    const { root } = await render(
+      { documents: [], onwardSubcontracting: [] },
+      {
+        workers: [
+          since('new', 'posted', shiftDays(TODAY, -100)),
+          since('soon', 'posted', shiftDays(TODAY, -330)),
+          since('long', 'posted', shiftDays(TODAY, -400)),
+          since('home', 'unknown', shiftDays(TODAY, -400)),
+        ],
+      },
+    );
+    const notes = [...root.querySelectorAll('[data-long-posting]')].map((note) => note.textContent);
+    expect(notes).toHaveLength(2);
+    expect(notes[0]).toContain('sends a reasoned notice by');
+    expect(notes[1]).toContain('This posting passed twelve months');
+  });
+
   it('records the day a Limosa receipt was seen for a posted worker, only while switched on', async () => {
     const off = await render({ documents: [], onwardSubcontracting: [], limosaSeen: null });
     expect(off.root.querySelector('input[name="limosaSeenOn"]')).toBeNull();

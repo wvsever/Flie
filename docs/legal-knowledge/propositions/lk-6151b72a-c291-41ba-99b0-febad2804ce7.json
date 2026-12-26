@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
   "kind": "financial",
-  "title": "Flemish single-desk premiums decree of 4 February 2022, art. 22 (Energy Decision art. 6.4.1/5/2, § 1): premium of at most 20,000 euro and 40% of the eligible costs for energy-efficient indoor lighting by a contractor in non-residential buildings at least 15 years old",
+  "title": "Flemish Energiebesluit art. 6.4.1/5/2, § 1 (applications made before 1 January 2027; repealed from that date), inserted by art. 22 of the single-desk premiums decree of 4 February 2022: premium of at most 20,000 euro and 40% of the eligible costs for energy-efficient indoor lighting by a contractor in non-residential buildings at least 15 years old",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -135,6 +135,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De ouderdom van het gebouw wordt gecontroleerd aan de hand van de aansluitingsdatum op het elektriciteitsdistributienet of op basis van de meest recente gegevens van de Federale Overheidsdienst Financiën. Bij betwisting geldt de oudste van de twee data."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-8b96a4e8fc53106f21a3956f",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "waarbij de aanvraag vóór 1 juli 2025 is ingediend, komen niet in aanmerking voor een gelijkaardige premie volgens deze onderafdeling."
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "die aangesloten zijn op gesloten distributienetten die gekoppeld zijn aan hun net, de premies, vermeld in artikel 6.4.1/5, 6.4.1/5/1 en 6.4.1/5/2, § 1, § 2 en § 3, toe"
+    },
+    {
+      "id": "e16",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "die aangesloten zijn op privédistributienetten, vermeld in artikel 4.7.1, § 2, eerste lid, 1°, van het Energiedecreet van 8 mei 2009, de premies, vermeld in artikel 6.4.1/1 tot en met 6.4.1/5/2, toe."
     }
   ],
   "actor": {
@@ -161,6 +191,14 @@
     {
       "text": "The premium can be applied for only after the final invoice for the works has been drawn up (art. 6.4.1/6, § 5, of the Energy Decision, version of 1 July 2025 to 31 December 2026).",
       "evidenceIds": ["e12"]
+    },
+    {
+      "text": "Invoices, or parts of invoices, already used to calculate a premium of the same subsection of the Energy Decision, or an allowance of book 5, part 5, title 3, chapter 1 of the Decision Flemish Housing Code 2021 as in force before 1 July 2025, on an application filed before 1 July 2025 do not count for a similar premium (art. 6.4.1/6, § 7, of the Energy Decision, version of 1 July 2025 to 31 December 2026).",
+      "evidenceIds": ["e14"]
+    },
+    {
+      "text": "Buildings in the Flemish Region connected to a closed distribution grid that is linked to the operator's grid, or to a private distribution grid, can also get the premium under the same substantive conditions (art. 6.4.1/6, § 4, of the Energy Decision, version of 1 July 2025 to 31 December 2026).",
+      "evidenceIds": ["e15", "e16"]
     }
   ],
   "exceptions": [
@@ -197,5 +235,32 @@
       "note": "Atomic successor: the indoor lighting premium (§ 1)."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e5"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 6.4.1/5/2 (1 January 2026). An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e5", "e6", "e7"],
+      "note": "Exclusive, for new applications. § 1 is repealed by art. 17, 1° of the decree of 29 May 2026, in force on 1 January 2027 (art. 69). For applications made before that date the old text continues, see transitional."
+    },
+    "repeal": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e6", "e7"],
+      "note": "Art. 17, 1° and art. 69 of the decree of 29 May 2026."
+    },
+    "transitional": [
+      {
+        "text": "The text in force on 31 December 2026 keeps applying to applications under § 1 made before 1 January 2027 (art. 66 of the decree of 29 May 2026).",
+        "evidenceIds": ["e8"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
+  }
 }

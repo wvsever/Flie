@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f",
   "kind": "obligation",
   "title": "F-gas equipment register",
@@ -115,6 +115,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De in lid 1 bedoelde gegevens worden op verzoek ter beschikking gesteld van de bevoegde autoriteit van de betrokken lidstaat of van de Commissie."
+    },
+    {
+      "id": "e12",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e618dbead0a7d42b62a6950f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening treedt in werking op de twintigste dag na die van de bekendmaking ervan in het Publicatieblad van de Europese Unie"
+    },
+    {
+      "id": "e13",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-f1055edd3618261bf07314fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(PB L 573 van 20.2.2024, blz. 1)"
+    },
+    {
+      "id": "e14",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-c1b6e3833a87b55fcf168b8b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt met ingang vanaf 11 maart 2024 voor onbepaalde tijd aan de Commissie toegekend."
     }
   ],
   "actor": {
@@ -122,8 +152,8 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Keep, for each unit of that equipment, a register containing: (a) the quantity and type of gas in the equipment, with the quantity added at installation stated separately where applicable; (b) quantities added during maintenance, servicing or because of leakage, with the date; (c) the quantity recovered; (d) where gas is added, its quantity and type and whether it is recycled or reclaimed, with the name and address of the recycling or reclamation undertaking in the Union and, where applicable, its certificate number; (e) the identity of the undertaking that installed, serviced, maintained and, where applicable, recovered, repaired, leak-checked or decommissioned the equipment, with its certificate number where applicable and, for a legal person, the identification of both the undertaking and the natural person who did the work; (f) the dates and results of the Art. 5(1) checks and of any leak repairs; (g) on decommissioning, the measures taken to recover and dispose of the gas.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+    "text": "Keep, for each unit of that equipment, a register containing: (a) the quantity and type of gas in the equipment, with the quantity added at installation stated separately where applicable; (b) quantities added during maintenance, servicing or because of leakage, with the date; (c) the quantity recovered; (d) where gas is added, its quantity and type and whether it is recycled or reclaimed, with the name and address of the recycling or reclamation undertaking in the Union and, where applicable, its certificate number; (e) the identity of the undertaking that installed, serviced, maintained and, where applicable, recovered, repaired, leak-checked or decommissioned the equipment, with its certificate number where applicable and, for a legal person, the identification of both the undertaking and the natural person who did the work; (f) the dates and results of the Art. 5(1) checks and of any leak repairs; (g) on decommissioning, the measures taken to recover and dispose of the gas; and make the Art. 7(1) data available on request to the competent authority of the Member State concerned or to the Commission (Art. 7(2), last subparagraph).",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e11"]
   },
   "conditions": [
     {
@@ -133,21 +163,35 @@
   ],
   "exceptions": [
     {
-      "text": "The five-year retention and availability rules of Art. 7(2) do not apply where the Art. 7(1) data are entered in a database set up by the competent authorities.",
-      "evidenceIds": ["e9"]
+      "text": "The operator's five-year retention under Art. 7(2)(a) does not apply where the Art. 7(1) data are entered in a database set up by the competent authorities. This proviso introduces only the list in Art. 7(2)(a) and (b); the duty to make the data available on request stands in a separate subparagraph after that list and is not subject to it.",
+      "evidenceIds": ["e9", "e10", "e11"]
     }
   ],
   "timing": [
     {
-      "text": "The operator keeps the register data for at least five years and makes them available on request to the competent authority of the Member State concerned or to the Commission (Art. 7(2)).",
-      "evidenceIds": ["e9", "e10", "e11"]
+      "text": "The operator keeps the register data for at least five years (Art. 7(2)(a)), unless the database exception applies.",
+      "evidenceIds": ["e9", "e10"]
     }
   ],
   "quantities": [],
   "limitations": [
     "The Art. 5(1) leak-check thresholds are a separate record; the copy that the servicing undertaking must keep under Art. 7(2)(b) is lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d. Whether a Belgian or regional competent-authority database within Art. 7(2) exists is not established here. https://eur-lex.europa.eu/eli/reg/2024/573/oj",
     "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions.",
-    "LR5 improvement 2026-12-16: register content moved from the condition into the action and every Art. 7(1)(a)-(g) item quoted; added the operator's Art. 7(2)(a) five-year retention, availability on request and the competent-authority database exception. Review reset because the digest changed."
+    "LR5 improvement 2026-12-16: register content moved from the condition into the action and every Art. 7(1)(a)-(g) item quoted; added the operator's Art. 7(2)(a) five-year retention, availability on request and the competent-authority database exception. Review reset because the digest changed.",
+    "LR5 improvement 2026-12-25: the competent-authority database exception now covers only the operator's five-year retention under Art. 7(2)(a); availability on request (Art. 7(2), subparagraph after points (a) and (b)) moved from the timing entry into the action, without that exception. Review reset because the digest changed."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-03-11",
+      "evidenceIds": ["e12", "e13", "e14"],
+      "note": "Entry into force of Regulation (EU) 2024/573: the twentieth day after its publication on 20 February 2024 (Art. 38), which Art. 32(2) confirms as 11 March 2024. Art. 38 sets no later date for Art. 7. Similar rules of the earlier Regulation (EU) No 517/2014 were not checked. Under Art. 5(5), some mobile equipment is exempt from leak checks until 12 March 2027, so the register covers it only after that."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9bfebbc722fba02752afd0ce",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "684b9cb4c91efdb5796a8a50e1e8b9128d15709d",
+  "startedAt": "2026-12-25T02:56:07Z",
+  "completedAt": "2026-12-25T02:56:07Z",
+  "assigned": ["lk-372be03f-e5c3-4e21-ae38-c7298ab860b0"],
+  "items": [
+    {
+      "propositionId": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+      "inputSha256": "c1022608a8317a352a4c536084765c1d0deb86c630b6d98f2ecd88a62dd1aefa",
+      "outputSha256": "7bd8bf74fb80c4004f917e002d9999a21e800f8fe4f7c9e22e59d767178231c8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The flat 90% deduction was given as the payment rule, without the compulsory correction in December or at the end of the contract to the single holiday pay really owed (art. 48, fourth paragraph).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action, title, timing and quantity now state that the flat deduction is provisional and that the correction and the payslip notice follow.",
+          "resolutionEvidence": [
+            "p-bd6827b9b3b661ca8f3fab1f",
+            "p-6820c2ee390f9b19f28d8d95",
+            "p-fd9a290e39acb66cf66f57fe"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/-",
+          "explanation": "Found while editing: the treatment of an overpayment as a cash advance and the overview on request (art. 48, last two paragraphs) were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both added as conditions, with the one-fifth limit of art. 23 of the Wage Protection Act.",
+          "resolutionEvidence": ["p-bd6827b9b3b661ca8f3fab1f", "p-3f69170cd77c1eb8dee69627"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/-",
+          "explanation": "Found while editing: the record did not separate the worker who was a manual worker in the holiday service year, to whom art. 49 applies.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception added with a reference to lk-6b68e949; the cap now shows that it also covers the double holiday pay deduction.",
+          "resolutionEvidence": ["p-c63f90f97839e0e02b7b7316", "p-bd6827b9b3b661ca8f3fab1f"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation said that the consolidated wording was not checked, while the archived consolidated text has the same art. 48.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitation updated; amendments after 18 October 2023 remain unchecked.",
+          "resolutionEvidence": ["p-fd9a290e39acb66cf66f57fe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-d16d210f-0edb-4305-a9d8-cf8154779fd5 and validate.history fr-6ae66bbb-98c9-4dc8-bfab-69848d47ff66",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

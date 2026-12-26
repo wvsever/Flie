@@ -19,10 +19,14 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { hoursAndMinutes } from '../shared/payroll';
+import { localToday } from '../shared/today';
 import { EInvoice } from './e-invoice';
 import { InvoiceParticulars } from './invoice-particulars';
 import { InvoicePrint } from './invoice-print';
+import { InvoiceVat, type VatConfirmed } from './invoice-vat';
+import { confirmedEarlier } from './invoice-vat-rules';
 import {
+  billsBothWays,
   formatMoney,
   formatQuantity,
   invoiceCsv,
@@ -84,7 +88,7 @@ const text = (form: FormData, name: string): string => {
  */
 @Component({
   selector: 'flie-invoice',
-  imports: [RouterLink, EInvoice, InvoiceParticulars, InvoicePrint],
+  imports: [RouterLink, EInvoice, InvoiceParticulars, InvoicePrint, InvoiceVat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .invoice-actions {
@@ -201,6 +205,16 @@ const text = (form: FormData, name: string): string => {
             </ul>
           </section>
 
+          @if (detail.invoice.kind === 'invoice') {
+            <flie-invoice-vat
+              [detail]="detail"
+              [codes]="activeTaxCodes()"
+              [timeZone]="company.timeZone()"
+              [busy]="busy()"
+              (confirmedLines)="confirmVat($event)"
+            />
+          }
+
           @if (detail.invoice.kind === 'credit-note') {
             <section class="card" aria-labelledby="invoice-credit-heading">
               <h2 id="invoice-credit-heading">{{ i18n.t('invoices.creditWhich') }}</h2>
@@ -234,6 +248,15 @@ const text = (form: FormData, name: string): string => {
           } @else {
             <section class="card" aria-labelledby="invoice-add-heading">
               <h2 id="invoice-add-heading">{{ i18n.t('invoices.addLine') }}</h2>
+              @if (kind() === 'other') {
+                <p class="small">
+                  <a
+                    routerLink="/invoices/price-revision"
+                    [queryParams]="{ invoice: detail.invoice.id }"
+                    >{{ i18n.t('priceRevision.line.link') }}</a
+                  >
+                </p>
+              }
               <div class="field">
                 <label class="field-label" for="line-kind">{{ i18n.t('invoices.lineKind') }}</label>
                 <select id="line-kind" [value]="kind()" (change)="chooseKind($event)">
@@ -243,6 +266,11 @@ const text = (form: FormData, name: string): string => {
                 </select>
               </div>
               <form class="form" (submit)="addLine($event)">
+                @if (billedTwice()) {
+                  <p class="notice small" role="status" data-billed-twice>
+                    {{ i18n.t('invoices.billedBothWays') }}
+                  </p>
+                }
                 @switch (kind()) {
                   @case ('labour') {
                     <div class="field">
@@ -303,6 +331,9 @@ const text = (form: FormData, name: string): string => {
                         @for (line of quotedLines(); track line.id) {
                           <option [value]="line.id" [selected]="line.id === quoted()?.id">
                             {{ line.description }} · {{ line.quotationTitle }}
+                            @if (line.extra) {
+                              · {{ i18n.t('invoices.extra') }}
+                            }
                           </option>
                         }
                       </select>
@@ -312,6 +343,11 @@ const text = (form: FormData, name: string): string => {
                     </div>
                     @if (quoted(); as line) {
                       <p class="small" data-quoted-status>{{ quotedStatus(line) }}</p>
+                      @if (line.extra; as extra) {
+                        <p class="small" [class.notice]="extra.approvedOn === null" data-extra>
+                          {{ extraText(line.quotationRevision, extra.approvedOn) }}
+                        </p>
+                      }
                       @if (line.billedInOtherUnit) {
                         <p class="small">{{ i18n.t('invoices.quotedOtherUnit') }}</p>
                       }
@@ -434,6 +470,21 @@ const text = (form: FormData, name: string): string => {
                   <button type="submit" class="btn btn-primary" [disabled]="busy()">
                     {{ i18n.t('invoices.add') }}
                   </button>
+                  @if (kind() === 'quotation' && unbilledOfQuotation().length > 1) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      (click)="addWholeQuotation()"
+                    >
+                      {{
+                        i18n.t('invoices.addWhole', {
+                          count: unbilledOfQuotation().length,
+                          title: quoted()?.quotationTitle ?? '',
+                        })
+                      }}
+                    </button>
+                  }
                 </p>
               </form>
             </section>
@@ -517,6 +568,9 @@ const text = (form: FormData, name: string): string => {
             </section>
           }
         }
+        @if (detail.invoice.state === 'issued' || detail.invoice.kind === 'credit-note') {
+          <flie-invoice-vat [detail]="detail" [codes]="[]" [timeZone]="company.timeZone()" />
+        }
         <flie-e-invoice [detail]="detail" [settings]="overview()?.settings ?? null" />
 
         @if (detail.invoice.state === 'issued') {
@@ -598,6 +652,17 @@ export class InvoicePage implements OnInit {
       ? null
       : this.i18n.t('invoices.overQuoted', { over: this.amountOf(over, line.unit) });
   });
+  protected readonly billedTwice = computed(() => {
+    const sources = this.sources();
+    const kind = this.kind();
+    return (
+      sources !== null &&
+      billsBothWays(sources, {
+        progress: kind === 'progress',
+        quoted: kind === 'quotation' ? this.quoted() : null,
+      })
+    );
+  });
   protected readonly progressText = computed(() => {
     const sources = this.sources();
     if (sources === null) return '';
@@ -661,6 +726,47 @@ export class InvoicePage implements OnInit {
       version: line.quotationRevision,
       billed: this.amountOf(line.billedThousandths, line.unit),
       left: this.amountOf(unbilledThousandths(line), line.unit),
+    });
+  }
+
+  /** Whether the customer approved the extra work the chosen line belongs to (ADR 0163). */
+  protected extraText(version: number, approvedOn: string | null): string {
+    return approvedOn === null
+      ? this.i18n.t('invoices.extraMissing', { version })
+      : this.i18n.t('invoices.extraApproved', {
+          version,
+          day: this.i18n.formatLocalDate(approvedOn),
+        });
+  }
+
+  /** The chosen line's quotation: every line with a quantity left to bill. */
+  protected readonly unbilledOfQuotation = computed(() =>
+    this.quotedLines().filter(
+      (line) =>
+        line.quotationId === this.quoted()?.quotationId &&
+        !line.billedInOtherUnit &&
+        unbilledThousandths(line) > 0,
+    ),
+  );
+
+  /** Bills what is left of the whole quotation, line by line; stops at the first refusal. */
+  protected async addWholeQuotation(): Promise<void> {
+    const detail = this.detail();
+    if (detail === null) return;
+    const lines = this.unbilledOfQuotation();
+    await this.run(async () => {
+      // Each line added makes the next version of the draft.
+      for (const [index, line] of lines.entries())
+        await this.api.send('POST', `/invoices/${detail.invoice.id}/lines`, {
+          id: crypto.randomUUID(),
+          version: detail.invoice.version + index,
+          kind: 'fixed',
+          quotationLineId: line.id,
+          quotationRevision: line.quotationRevision,
+          quantityThousandths: unbilledThousandths(line),
+          taxCodeId: line.taxCodeId,
+        });
+      this.quotedQuantity.set('');
     });
   }
 
@@ -810,6 +916,21 @@ export class InvoicePage implements OnInit {
     );
   }
 
+  /** Keeps the VAT treatment the office confirmed and sets each line's tax code (ADR 0165). */
+  protected async confirmVat(confirmed: VatConfirmed): Promise<void> {
+    const detail = this.detail();
+    if (detail === null) return;
+    if (
+      await this.run(() =>
+        this.api.send('PUT', `/invoices/${detail.invoice.id}/vat`, {
+          version: detail.invoice.version,
+          ...confirmed,
+        }),
+      )
+    )
+      this.notice.set(this.i18n.t('invoiceVat.saved'));
+  }
+
   protected async creditLine(line: InvoiceLine): Promise<void> {
     const detail = this.detail();
     if (detail === null) return;
@@ -846,6 +967,14 @@ export class InvoicePage implements OnInit {
   protected async issue(): Promise<void> {
     const detail = this.detail();
     if (detail === null || !window.confirm(this.i18n.t('invoices.confirmIssue'))) return;
+    const timeZone = this.company.timeZone();
+    const year = Number(localToday(timeZone).slice(0, 4));
+    if (
+      detail.invoice.kind === 'invoice' &&
+      detail.lines.some(({ vat }) => confirmedEarlier(vat, year, timeZone)) &&
+      !window.confirm(this.i18n.t('invoiceVat.issueEarlierYear'))
+    )
+      return;
     if (
       await this.run(() =>
         this.api.send('POST', `/invoices/${detail.invoice.id}/issue`, {

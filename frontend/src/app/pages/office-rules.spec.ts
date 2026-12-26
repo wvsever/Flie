@@ -6,6 +6,7 @@ import {
   paperMark,
   stillOnHire,
   taskDay,
+  tasksDueEarly,
   tasksOf,
   type CompanyPaper,
   type DamageFile,
@@ -27,8 +28,6 @@ const paper = (over: Partial<CompanyPaper>): CompanyPaper => ({
   endsOn: null,
   noticeBy: null,
   keptAt: null,
-  sentTo: null,
-  sentOn: null,
   closedOn: null,
   replacesId: null,
   ...over,
@@ -88,6 +87,23 @@ describe('office rules', () => {
     ]);
     expect([taskDay(task, 2027), taskDay(task, 2028)]).toEqual(['2027-02-28', '2028-02-29']);
     expect(taskDay({ ...task, dueDay: null, dueMonth: null }, 2027)).toBeNull();
+  });
+
+  it('names a line of next January from 30 days before it, until it is ticked', () => {
+    const task: OfficeTask = {
+      id: 'k1',
+      version: 1,
+      name: 'Union premium',
+      dueMonth: 1,
+      dueDay: 10,
+      firstYear: 2025,
+      lastYear: null,
+    };
+    const early = (today: string, ticks: { year: number; taskId: string }[] = []) =>
+      tasksDueEarly([task, { ...task, lastYear: 2025 }], ticks, today).length;
+    expect([early('2025-12-10'), early('2025-12-11'), early('2026-01-02')]).toEqual([0, 1, 0]);
+    expect(early('2025-12-20', [{ year: 2025, taskId: 'k1' }])).toBe(1);
+    expect(early('2025-12-20', [{ year: 2026, taskId: 'k1' }])).toBe(0);
   });
 
   it('counts hire days with both ends and lists what is still on hire, first end first', () => {

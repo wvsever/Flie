@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
   "kind": "prohibition",
-  "title": "High-speed mechanical tools and pressure cleaning on asbestos",
+  "title": "VLAREM II art. 4.7.0.1, § 5 (Part 4, general environmental conditions for classified installations, version from 1 March 2009): high-speed mechanical tools (sanding discs, grinders, drills and the like), high-pressure water cleaners and air compressors may not be used to work, cut or clean objects or surfaces of or coated with asbestos-containing material, or to remove asbestos",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,23 +15,89 @@
       "versionStart": "2009-03-01",
       "versionEnd": "",
       "quote": "§ 5. Het gebruik van mechanische werktuigen met grote snelheid (schuurschijven, slijpmachines, boormachines, e.d.), hogewaterdrukreinigers en luchtcompressoren, voor het bewerken, snijden of schoonmaken van objecten of ondergronden in asbesthoudend materiaal, objecten of ondergronden bekleed met asbesthoudend materiaal of voor het verwijderen van asbest is verboden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e6602274ca4bd4c996879389",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "DEEL 4 ALGEMENE MILIEUVOORWAARDEN VOOR INGEDEELDE INRICHTINGEN"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-daba1ad11a1c421daa62aa5a",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Ze zijn van toepassing alle ingedeelde inrichtingen of activiteiten, vermeld in artikel 5.1.1, 8°, van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "ART. 3.1.1. (vanaf 2017-02-23)"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ba284db22b1bb861fb42f38d",
+      "versionId": "",
+      "versionStart": "2009-03-01",
+      "versionEnd": "",
+      "quote": "ART. 4.7.0.1. (vanaf 2009-03-01)"
     }
   ],
   "actor": {
-    "text": "Party processing, cutting, cleaning or removing asbestos-containing materials or coated substrates",
-    "evidenceIds": ["e1"]
+    "text": "Anyone working on asbestos-containing material within a classified installation or activity, to which Part 4 applies (art. 3.1.1, § 1); the paragraph names no specific actor.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
     "text": "Do not use the specified high-speed mechanical tools, high-pressure water cleaners or air compressors for the listed asbestos work.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Working, cutting or cleaning objects or surfaces made of or coated with asbestos-containing material, or removing asbestos.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Part 4 sets general environmental conditions for classified installations; Parts 3, 4 and 5 apply to classified installations or activities (art. 3.1.1, § 1).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule.",
-    "Not authorisation to remove or handle asbestos: occupational health, waste transport, contractor certification and current rules must be verified separately."
+    "Read in the archived Codex plain-text VLAREM II (flemish-vlarem-ii-1995, SHA-256 1acee144...); the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 holds the same wording of art. 4.7.0.1, § 5. The authentic Belgian Official Gazette text was not checked.",
+    "For non-classified installations, art. 6.4.0.1, § 5 (Part 6) has the same wording; it is stated in lk-b41805ad-658b-48e7-9833-2a7f554db564.",
+    "The federal Code on well-being at work, art. VI.3-14, has its own ban for workers (lk-ade7ded6-84b9-4c87-af9b-e1e83815a728) and, since 22 December 2025, a derogation allowing tools that produce fine particles only for removal under chapter X, section 5 of title VI.3, if, among other conditions, the tool has manufacturer-fitted integrated extraction with an absolute filter (lk-d275ab7f-7fc0-4b6d-ab3d-c45446458e0f). Art. 4.7.0.1, § 5 states no such derogation; the federal derogation is not read as an exception to this regional ban, and how the two regimes interact was not researched.",
+    "Not authorisation to remove or handle asbestos: occupational health, waste transport, contractor certification and current rules must be verified separately.",
+    "LR5 improvement 2026-12-25: title, actor and a condition now cite art. 4.7.0.1, § 5 and state the Part 4 classified-installation scope (art. 3.1.1, § 1); the Part 6 parallel and the separate federal workers' rule are named.",
+    "Research proposition, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2017-02-23",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+      "note": "Later than strictly necessary. Latest start among the quoted parts: art. 3.1.1, § 1, on the scope of parts 3 to 5, is archived in the version from 23 February 2017. The ban in art. 4.7.0.1, § 5, starts on 1 March 2009. The same ban applies outside classified installations under art. 6.4.0.1, § 5 (version from 5 September 2016)."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

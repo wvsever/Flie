@@ -1,0 +1,613 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0ab1ea401ff7ba3fad1cbf55",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:12:18Z",
+  "completedAt": "2026-12-24T17:30:23Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+    "lk-3d963930-5338-4934-a2a7-29c91344ad93",
+    "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd",
+    "lk-71b090da-6c31-4634-9fd3-2021da923625",
+    "lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 110,
+      "detail": "exit 0; 9693 propositions (worktree at main dd2fc1026292 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9693 records, 3862 edges: 0 error(s), 36 warning(s), 0 dependency cycle(s); register 0 errors; no warning names a changed or new record"
+    },
+    {
+      "command": "validate.proposition fr-c98e734a-6f4f-4c89-9fbd-2fdaf5cec5c1 and validate.history fr-2f49f2dc-b1ba-4950-bec3-56fa9e59532a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 15 records at main e8a5a508bbe0 (expectedDigests matched, 0 errors, only INFO DIFFERS_FROM_MAIN/NEW_RECORD); history requires an IMPROVEMENT chain from the five starting digests; 10 new successor records"
+    }
+  ],
+  "notes": "Three compound records split (lk-3d963930-5338-4934-a2a7-29c91344ad93 -> lk-8cd56516-3aef-4a13-a258-a199c6866487, lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8; lk-71b090da-6c31-4634-9fd3-2021da923625 -> lk-1f398836-7ee1-4dd4-bfa2-d119a58e91fd, lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba, lk-2c00d6fb-6e75-4476-8a5c-c31bcf89f12b, lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2, lk-fba24987-40dd-4704-821e-1d59767fcfcb; lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1 -> lk-ea2865be-9437-4fe8-b504-38ba451e1e72, lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7, lk-65edacfb-8bf4-4b23-800d-d01249387ce6); lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd corrected to 'after 1 June 2025' from the French text; lk-00e863d8-137c-470a-b65b-c4bbd76399ce corrected for actor, thresholds and currency. No record has a typed edge to any split original. Twin defect (not edited, unassigned): the same stale U+FFFD extraction-anomaly limitation is in the ACTIVE COBRACE records lk-1912c637-a43f-4f8c-a1db-d0df97d50ed9, lk-22af8fb3-1739-4903-9b84-17875f08f863, lk-8608fc91-1059-4f21-9d04-12ca87e8d7cf, lk-a11c191f-04ec-4264-8b54-510a1a27b711, lk-265f9eb8-5c76-463d-8f18-062a17e04d8c and lk-5ee016cc-62cc-4e66-acc8-1ff4e0e4b5e4.",
+  "items": [
+    {
+      "propositionId": "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+      "inputSha256": "d6ae36d89e3c6b139e081888f4825fb8754c50f6ece388ba29c203a83f69f8af",
+      "outputSha256": "06b6940a24e54fc2cd0e26660d758738e6544e4040c1cc92b22bb99860d058db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Buildings are not the obligated actor. Energiebesluit art. 9.2.10/2 (version 1483140) assigns display of the front page to the user of a public building; the owner or relevant right holder provides a copy when distinct.",
+          "proposedCorrection": "Add the operative actor and delivery obligation with primary evidence; distinguish the two scopes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 11.2.1, § 2 (Codex version 1540860, passage p-3de825b086e947dd67c7336a) is passive ('wordt een geldig energieprestatiecertificaat aangebracht', e1, e3) and names no duty-holder; Energy Decision art. 9.2.10/2 (version 1483140, p-817b2f4ff9f0fcb02cfaf197) reads 'De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2 hangt het voorblad ... op' (added as e6) and, second paragraph, puts the copy on the owner or right holder. The actor now says the decree names no duty-holder and points to the implementing rule. The operative user and owner duties are already held by the unassigned ACTIVE records lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 and lk-f38892ba-f78b-4ede-9c7c-35de470f567c, so they are referenced in a limitation, not merged into this decree record.",
+          "resolutionEvidence": ["e1", "e3", "e6", "p-817b2f4ff9f0fcb02cfaf197"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Art. 9.2.10/2 uses at least 250 m² for public buildings, not a strict greater-than test. The decree's historical threshold series and implementing public-building test must not be conflated.",
+          "proposedCorrection": "Explicitly preserve inclusive boundary and define public building; distinguish the separate >500 m² non-residential rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the decree says 'groter dan 1 000 m2' lowered to '250 m2' from 1 January 2015 (e1, e2) and 'meer dan 500 m2' for the non-residential limb (e3); the Energy Decision art. 9.2.10/2 says 'minstens 250 m2' (e6). The record now states the decree's tests as worded (strictly greater), keeps the >500 m² limb separate, and adds a limitation that a public building of exactly 250 m² is covered by the Energy Decision, with the public-building definition held in lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 (art. 1.1.1, § 2, 83°). The two binding texts are both stated; neither is changed to the other's boundary.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f3] Art. 9.2.10/2 permits using an already-valid EPC at construction for the whole building/unit.",
+          "proposedCorrection": "Add this alternative and the required visible front page with cited evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Verified in p-817b2f4ff9f0fcb02cfaf197: the third paragraph of art. 9.2.10/2 reads 'kan de gebruiker, eigenaar of de houder van een zakelijk recht die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het volledige gebouw of de gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichting, vermeld in het eerste en tweede lid'. It is an alternative for the Energy Decision duty, not an exception in art. 11.2.1 of the decree, and is held as an exception in lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75; this record names it in a limitation with that reference instead of duplicating it.",
+          "resolutionEvidence": ["e6", "p-817b2f4ff9f0fcb02cfaf197"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f1] Energiedecreet art. 11.2.1 § 2 is passive ('wordt ... aangebracht') and names no duty-holder; the actor text names buildings, not a person. Energiebesluit art. 9.2.10/2 (archived) puts the display duty on the user of a public building of at least 250 m2 and a copy duty on the owner.",
+          "proposedCorrection": "State that the decree names no duty-holder and point to Energiebesluit art. 9.2.10/2 (user displays; owner supplies a copy) as the implementing rule, without merging it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f1: actor states the decree names no duty-holder and points to art. 9.2.10/2 (user displays, e6; owner supplies a copy, lk-f38892ba-f78b-4ede-9c7c-35de470f567c) without merging it.",
+          "resolutionEvidence": ["e1", "e6"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "[Opus claude-w25-rev-a f2] The record joins two triggers of the same display duty (public-service buildings > 250 m2 from 2015; frequently visited non-residential buildings > 500 m2 from 2013). Acceptable as one disjunctive display rule, but the two limbs have different area tests ('groter dan' / 'meer dan') and the second limb has no implementing rule in Energiebesluit art. 9.2.10/2.",
+          "proposedCorrection": "Keep, but state the decree's thresholds as 'greater than 250 m2' and 'more than 500 m2' and note that the implementing decree only regulates public buildings (at least 250 m2).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Kept as one disjunctive display rule, as both Opus reviewers accepted; the thresholds are now stated as worded ('groter dan' 250 m², 'meer dan' 500 m²) in action and quantities, and a limitation says art. 9.2.10/2 as read regulates public buildings only (at least 250 m²) and that implementation of the non-residential limb was not checked.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e6"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The reference to commencement on 1 September 2026 concerns art. 11.2/2.1 (renovation obligation, version 1540861), not art. 11.2.1; art. 11.2.1 version 1540860 runs from 21 March 2026 with no end date and the archived Codex JSON holds no future version of it.",
+          "proposedCorrection": "Replace the 11.2/2.1 commencement note with: art. 11.2.1 version from 21 March 2026, no future version in the archived copy.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived Codex JSON flemish-energy-decree-2009: article 11.2.1 (id 1111569) lists one version, 1540860, '11.2.1. (21/03/2026 - ...)', start 2026-03-21, no end date. The 11.2/2.1 note was replaced by that statement.",
+          "resolutionEvidence": ["e1", "p-3de825b086e947dd67c7336a"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation asks to verify commencement 'including 1 September 2026 for article 11.2/2.1'. Art. 11.2/2.1 (version 1540861 from 1 September 2026) is a separate article on minimum energy performance after transfers; it does not amend art. 11.2.1, whose version 1540860 runs from 21 March 2026 with no end date and no future version in the archived Codex JSON. The note is misleading.",
+          "proposedCorrection": "State that art. 11.2.1 is read in version 1540860 (from 21 March 2026, no end date or future version in the archived copy) and drop the reference to art. 11.2/2.1.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f6.",
+          "resolutionEvidence": ["e1", "p-3de825b086e947dd67c7336a"]
+        },
+        {
+          "id": "f8",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 11.2.1 § 2 is passive ('wordt een geldig energieprestatiecertificaat aangebracht'); the decree names no duty-bearer. The actor text describes buildings, not a person.",
+          "proposedCorrection": "Say the decree does not name who must display the certificate (owner, user or occupant to be identified from implementing rules, not read).",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f1; the implementing rule was read (archived Energy Decision art. 9.2.10/2, e6), so the user is named as the implementing duty-holder rather than left unknown.",
+          "resolutionEvidence": ["e1", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3de825b086e947dd67c7336a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-364617f75ab4cddb0d404bbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Decree rule kept; the actor, thresholds and currency note corrected. The implementing Energy Decision duties stay in the unassigned ACTIVE records lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 and lk-f38892ba-f78b-4ede-9c7c-35de470f567c (not edited), referenced in a limitation.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3d963930-5338-4934-a2a7-29c91344ad93",
+      "inputSha256": "31fa9526fd7a6fd883d7cd4e75e85ce53c178e65c97a576dffaa0c3826362e7d",
+      "outputSha256": "46b773b3463adc5d4b763690a9a8c45b6344394f4a315e8549cf4acfae859cea",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two separate sanction rules: art. 2.6.2 (breach of art. 2.2.15 requirements shown by the art. 2.2.17 check document; 125 to 25,000 euro; up to five years after filing of the document) and art. 2.6.2/1 (breach of art. 2.2.28 boiler obligations shown by the EPB declaration, certificate or check document; 3,000 to 125,000 euro per boiler; up to five years after the finding). Triggers, evidence documents, amounts and time limits differ.",
+          "proposedCorrection": "Split into one record for art. 2.6.2 and one for art. 2.6.2/1, each keeping the non-classified-installation condition.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-19bb691d03dad5d8c7a61eb0 (art. 2.6.2) and p-91b2bbddf0c10c224debc303 (art. 2.6.2/1): the triggers (art. 2.2.17 document showing breach of art. 2.2.15 / EPB declaration, certificate or art. 2.2.17 document showing breach of art. 2.2.28), amounts ('van 125 tot 25.000 euro' / 'van 3.000 tot 125.000 euro per geplaatste ketel'), periods ('tot vijf jaar na de [3 indiening]3 van het document' / 'tot vijf jaar na deze vaststelling') and footnotes differ, and art. 2.6.4, § 4 (p-4b89a3b5bd347b5ef765b9ee) names 'de artikelen 2.6.1, 2.6.2 of 2.6.3' but not 2.6.2/1. Split into lk-8cd56516-3aef-4a13-a258-a199c6866487 (art. 2.6.2) and lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8 (art. 2.6.2/1), each with the non-classified-installation condition quoted from its own article; the original is marked SPLIT and keeps its text and history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-19bb691d03dad5d8c7a61eb0",
+            "p-91b2bbddf0c10c224debc303"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines two separate administrative-fine rules: art. 2.6.2 (breach of art. 2.2.15 installation requirements shown by the art. 2.2.17 check document; 125 to 25,000 euro by power and gap; five years after filing the document) and art. 2.6.2/1 (breach of the art. 2.2.28 boiler obligations shown by the EPB declaration, certificate or check document; 3,000 to 125,000 euro per boiler; five years after the finding; inserted from 1 April 2024). Triggers, evidence documents, amounts, limitation periods and the art. 2.6.4 § 4 doubling (which names art. 2.6.2 but not 2.6.2/1) differ.",
+          "proposedCorrection": "Split into one record for art. 2.6.2 (e1, e2, e4, e6) and one for art. 2.6.2/1 (e3, e4, e5), each with its own trigger, amount range, timing and limitations.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-19bb691d03dad5d8c7a61eb0 (art. 2.6.2) and p-91b2bbddf0c10c224debc303 (art. 2.6.2/1): the triggers (art. 2.2.17 document showing breach of art. 2.2.15 / EPB declaration, certificate or art. 2.2.17 document showing breach of art. 2.2.28), amounts ('van 125 tot 25.000 euro' / 'van 3.000 tot 125.000 euro per geplaatste ketel'), periods ('tot vijf jaar na de [3 indiening]3 van het document' / 'tot vijf jaar na deze vaststelling') and footnotes differ, and art. 2.6.4, § 4 (p-4b89a3b5bd347b5ef765b9ee) names 'de artikelen 2.6.1, 2.6.2 of 2.6.3' but not 2.6.2/1. Split into lk-8cd56516-3aef-4a13-a258-a199c6866487 (art. 2.6.2) and lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8 (art. 2.6.2/1), each with the non-classified-installation condition quoted from its own article; the original is marked SPLIT and keeps its text and history. The art. 2.6.4, § 4 doubling is stated in the art. 2.6.2 successor and its non-application to art. 2.6.2/1 is left open in the other.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e5", "p-4b89a3b5bd347b5ef765b9ee"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Both articles let the government set the amount per deviation or a fixed band by nominal boiler power (second paragraphs of arts. 2.6.2 and 2.6.2/1); the record omits this.",
+          "proposedCorrection": "Add the government's power to set amounts within the ranges.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 2.6.2, second paragraph '[3 De Regering kan het bedrag per afwijking vaststellen naargelang de eis en het vermogen.]3' and art. 2.6.2/1, second paragraph 'De Regering kan het bedrag van de boete specificeren door een vaste bandbreedte vast te leggen naargelang het nominale vermogen van de geplaatste ketel.' are quoted and stated in the quantities of the two successors.",
+          "resolutionEvidence": ["p-19bb691d03dad5d8c7a61eb0", "p-91b2bbddf0c10c224debc303"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the archived passages carry the correct accented characters and the quotations contain no U+FFFD. The successors replace the note with one on Justel markers only; the SPLIT original keeps its text with a dated limitation that this note (and the '1° to 18°' numbering, the copy runs to 24°, p-0e748f913d9c171127558a33) is stale.",
+          "resolutionEvidence": ["p-19bb691d03dad5d8c7a61eb0", "p-0e748f913d9c171127558a33"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-19bb691d03dad5d8c7a61eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b2bbddf0c10c224debc303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b89a3b5bd347b5ef765b9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d92a0a1c98e9fac889b245c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e748f913d9c171127558a33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ecaf2c4863bab9f1b3fd34c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715782bbc1bdbb61535e7172",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government implementing decrees on the amount of the fines (arts. 2.6.2 and 2.6.2/1, second paragraphs; not archived)",
+        "Brussels Code of environmental inspection articles applied by art. 2.6.4, § 1 (not read)"
+      ],
+      "notes": "Compound fine record split into lk-8cd56516-3aef-4a13-a258-a199c6866487 (art. 2.6.2) and lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8 (art. 2.6.2/1). No record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-8cd56516-3aef-4a13-a258-a199c6866487",
+        "lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8"
+      ]
+    },
+    {
+      "propositionId": "lk-56b1347e-4ad8-45b0-ad56-ea0a0b2fb9bd",
+      "inputSha256": "8d6959725a1fa406664bccce4ac2c591f388b57cd809cf294de12be33d1e77bd",
+      "outputSha256": "1d85df4cf903674ffb41aca0cbf95d7d707b1e8307a8c12181060cdaf5c80221",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record states boilers installed 'from 1 June 2025' and reconstructs the garbled Dutch 'nss' as 'vanaf'. The equally authentic French text of art. 2.2.28 § 1 reads 'Toute chaudière alimentée par un combustible liquide, placée après le 1er juin 2025' (placed after 1 June 2025). The boundary stated in action, title and timing is therefore not supported and the reconstruction contradicts the French text.",
+          "proposedCorrection": "State 'liquid-fuel boilers placed after 1 June 2025' citing the French text (brussels-air-climate-energy-code-2013-fr, art. 2.2.28 § 1) and keep the Dutch 'nss' anomaly as an extraction note.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the Dutch passage p-0634cd19e3681d8de4af853d reads 'die nss 1 juni 2025 wordt geïnstalleerd' (garbled); the equally authentic French text (brussels-air-climate-energy-code-2013-fr, also updated to 28 March 2025, p-6a370b099e886d2d8ab944de) reads 'Toute chaudière alimentée par un combustible liquide, placée après le 1er juin 2025, répond aux conditions suivantes:', quoted as e9. Title, timing and actor evidence now say 'placed after 1 June 2025'; the Dutch anomaly is kept as a note in the timing entry.",
+          "resolutionEvidence": ["e1", "e9", "p-6a370b099e886d2d8ab944de"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-b f1] The timing field and action state boilers installed 'from 1 June 2025'. The Dutch copy is garbled ('nss 1 juni 2025'), but the equally authentic French text archived as brussels-air-climate-energy-code-2013-fr reads 'Toute chaudière alimentée par un combustible liquide, placée après le 1er juin 2025' (p-6a370b099e886d2d8ab944de). The boundary is therefore 'after 1 June 2025', not 'from'; the archived evidence settles the point that the title leaves open.",
+          "proposedCorrection": "State 'installed after 1 June 2025' (French authentic text 'placée après le 1er juin 2025'), add the French quotation as evidence, and keep a limitation that the Dutch archived word is garbled.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the Dutch passage p-0634cd19e3681d8de4af853d reads 'die nss 1 juni 2025 wordt geïnstalleerd' (garbled); the equally authentic French text (brussels-air-climate-energy-code-2013-fr, also updated to 28 March 2025, p-6a370b099e886d2d8ab944de) reads 'Toute chaudière alimentée par un combustible liquide, placée après le 1er juin 2025, répond aux conditions suivantes:', quoted as e9. Title, timing and actor evidence now say 'placed after 1 June 2025'; the Dutch anomaly is kept as a note in the timing entry.",
+          "resolutionEvidence": ["e1", "e9", "p-6a370b099e886d2d8ab944de"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 2.2.28 § 2 tells the government to organise the appeal 'taking into account' the listed elements (Environment College, registered letter within thirty working days, 60/75-day decision, tacit confirmation); it is a framework for the implementing decree, not a self-standing appeal right. The derogation criteria and procedure are also left to the government.",
+          "proposedCorrection": "Say the derogation and appeal are organised by government decree along the listed elements, and that the decree was not read.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-0634cd19e3681d8de4af853d: '§ 2. [2 De Regering bepaalt de afwijkingscriteria ...' (e5), 'De Regering [2 ...]2 bepaalt de onderzoeksprocedure voor de verzoeken tot afwijking.' (e10) and 'De Regering organiseert de wijze waarop beroep kan worden ingesteld ... rekening houdend met de volgende elementen :' (e11). The exception and the appeal timing entry now say the government sets the criteria and procedure and organises the appeal along the listed elements, and that the implementing decree was not read.",
+          "resolutionEvidence": ["e5", "e7", "e10", "e11"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f3] The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the passage carries the correct characters ('geïnstalleerd') and no quotation contains U+FFFD; the stale extraction note was replaced by the Justel-marker note.",
+          "resolutionEvidence": ["e1", "p-0634cd19e3681d8de4af853d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc381cf4484761ac2c48e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a370b099e886d2d8ab944de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b2bbddf0c10c224debc303",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree setting the art. 2.2.28 derogation criteria, procedure and appeal (not archived)"
+      ],
+      "notes": "Date boundary corrected to 'after 1 June 2025' from the French text; derogation and appeal stated as government-organised; stale extraction note replaced. Fines: lk-ae9f10aa-6480-462a-b466-3ed04a0ac1a8.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-71b090da-6c31-4634-9fd3-2021da923625",
+      "inputSha256": "65d9a8507f9f0c3ecdf932e86c54157eb6d6b6c181e6a563076bf17e9012651a",
+      "outputSha256": "1eba4ef0cc51c5f36070298d6ba55771d0c28093c6fe371874dfa30cdccbac54",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "[Opus claude-w25-rev-a f1] One definition record holds five unrelated definitions (art. 2.1.1, 9° EPB declaration, 10° declarant, 15° EPB adviser, 18° EPB controller, 39° HE installer) plus the future 15° EPB expert. Each term is a separate definition with its own dependants and amendment history (e.g. 15° changes in the future version, 16° is repealed there, 18° marker changes).",
+          "proposedCorrection": "Split into one definition record per term (and keep the future 15° 'EPB-deskundige' as a separate future-version record or timing entry of the 15° record).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-3f1e6a806880c00e6b194740 and p-9ee1ef4f2da877d54fb5c987 (current art. 2.1.1) and p-f72e9d8bb406563a4a98dd5e with footnotes p-b5e5c8a46e7f8ed1c05f1bf8 ('TOEKOMSTIG RECHT', footnote 8 'Inwerkingtreding : onbepaald'): points 9°, 10°, 15°, 18° and 39° are separate definitions. Split into lk-1f398836-7ee1-4dd4-bfa2-d119a58e91fd (9°), lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba (10°), lk-2c00d6fb-6e75-4476-8a5c-c31bcf89f12b (15°, with the future 'EPB-deskundige' as a timing entry), lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2 (18°) and lk-fba24987-40dd-4704-821e-1d59767fcfcb (39°, now quoted in full); the original is marked SPLIT and keeps its text and history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-3f1e6a806880c00e6b194740",
+            "p-9ee1ef4f2da877d54fb5c987",
+            "p-f72e9d8bb406563a4a98dd5e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record bundles five independent definitions of art. 2.1.1 (9° EPB declaration, 10° declarant, 15° EPB adviser, 18° EPB controller, 39° installateur HE) plus the future 15° 'EPB-deskundige'. Each defined term is a separate rule that other records depend on (e.g. the declarant for arts. 2.6.1 and 2.2.5, the EPB controller for art. 2.2.17), and a correction or currency change in one (the adviser/expert switch) would invalidate the whole record.",
+          "proposedCorrection": "Split into one definition record per term (at least 9°, 10°, 15° current with the future 15° kept as a timing note, 18° and 39°).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-3f1e6a806880c00e6b194740 and p-9ee1ef4f2da877d54fb5c987 (current art. 2.1.1) and p-f72e9d8bb406563a4a98dd5e with footnotes p-b5e5c8a46e7f8ed1c05f1bf8 ('TOEKOMSTIG RECHT', footnote 8 'Inwerkingtreding : onbepaald'): points 9°, 10°, 15°, 18° and 39° are separate definitions. Split into lk-1f398836-7ee1-4dd4-bfa2-d119a58e91fd (9°), lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba (10°), lk-2c00d6fb-6e75-4476-8a5c-c31bcf89f12b (15°, with the future 'EPB-deskundige' as a timing entry), lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2 (18°) and lk-fba24987-40dd-4704-821e-1d59767fcfcb (39°, now quoted in full); the original is marked SPLIT and keeps its text and history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-f72e9d8bb406563a4a98dd5e",
+            "p-b5e5c8a46e7f8ed1c05f1bf8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2"],
+          "explanation": "[Opus claude-w25-rev-a f2] 'Declarant (building owner or client)' adds an interpretation; art. 2.1.1, 10° defines the declarant as the person bound to meet the EPB requirements in whose name and for whose account the works are carried out.",
+          "proposedCorrection": "Use the statutory wording only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 2.1.1, 10° reads '\" Aangever \" : natuurlijke of rechtspersoon die ertoe gehouden is de EPB-eisen na te leven en in wiens naam en voor wiens rekening de bouwwerkzaamheden of de renovatie worden uitgevoerd;' (e2). The successor lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba uses only that wording; the SPLIT original keeps its text with a dated limitation that '(building owner or client)' is not in the definition.",
+          "resolutionEvidence": ["e2", "p-3f1e6a806880c00e6b194740"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the passages carry the correct characters ('fotovoltaïsche' in 39°) and no quotation contains U+FFFD. The successors carry only the Justel-marker note; the SPLIT original keeps its text with a dated limitation that the extraction note is stale.",
+          "resolutionEvidence": ["e5", "p-9ee1ef4f2da877d54fb5c987"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ee1ef4f2da877d54fb5c987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f72e9d8bb406563a4a98dd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a18e3c4040fc7d363f5d4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5e5c8a46e7f8ed1c05f1bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d92a0a1c98e9fac889b245c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Compound definition record split into five single-term successors. No record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-1f398836-7ee1-4dd4-bfa2-d119a58e91fd",
+        "lk-f3b3a219-e2f9-4a69-9549-fcd547a6fdba",
+        "lk-2c00d6fb-6e75-4476-8a5c-c31bcf89f12b",
+        "lk-62e9b5b5-31ee-4f97-a2d7-3ba7bdc1e7a2",
+        "lk-fba24987-40dd-4704-821e-1d59767fcfcb"
+      ]
+    },
+    {
+      "propositionId": "lk-ebb0c557-69e7-48b0-9f0a-3d1d0345ada1",
+      "inputSha256": "a70c45771945889353798d0453afe1ddaa55d813ecc81e11964b5ff374b865b6",
+      "outputSha256": "74a39ce7827aa1684d0bac0f19b3b56fa3067571dcf16aa14be05cd4654304a8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines different rules with different actors: art. 2.2.15 (enabling power: the government sets EPB requirements for technical installations and may require building automation and control from 31 December 2024), art. 2.2.17 §§ 1-2 (accessible parts of heating and air-conditioning systems are checked by an EPB controller at installation, modification and regular intervals) and art. 2.2.17 § 3 (the controller gives users the results and recommendations).",
+          "proposedCorrection": "Split into: art. 2.2.15 government powers (including the building-automation power); art. 2.2.17 §§ 1-2 controls; art. 2.2.17 § 3 controller's reporting duty.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-831d838873db058fccb3e3ed (art. 2.2.15: 'De Regering bepaalt de EPB-eisen ...', 'De Regering kan EPB-eisen vaststellen ...') and p-aa014181145c5c13d5b24e6c (art. 2.2.17: §§ 1-2 'worden ... gecontroleerd door een [4 EPB-controleur]4'; § 3 'De [4 EPB-controleur]4 levert aan de gebruikers de resultaten van de controle ...'). Art. 2.2.15 is a government power, §§ 1-2 a passive check duty, § 3 a duty of the controller. Split into lk-ea2865be-9437-4fe8-b504-38ba451e1e72 (art. 2.2.15 power with the art. 2.2.16 derogation), lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7 (art. 2.2.17, §§ 1-2) and lk-65edacfb-8bf4-4b23-800d-d01249387ce6 (art. 2.2.17, § 3). The reviewers differ on two or three successors; § 3 has its own actor (the EPB controller) and action, so the three-way split of claude-w25-rev-a was followed, with DEPENDS_ON edges from lk-65edacfb-8bf4-4b23-800d-d01249387ce6 to lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7 and from lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7 to lk-ea2865be-9437-4fe8-b504-38ba451e1e72.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-831d838873db058fccb3e3ed",
+            "p-aa014181145c5c13d5b24e6c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record merges two different rules: art. 2.2.15 (an enabling power: the government sets EPB requirements for technical installations and may require building automation and control systems from 31 December 2024 where technically and economically feasible) and art. 2.2.17 (a duty: accessible parts of heating and air-conditioning systems are checked by an EPB controller at installation, modification and regular intervals, and the controller gives users results and recommendations). They have different actors, modality (power vs. obligation) and timing.",
+          "proposedCorrection": "Split into a record for art. 2.2.15 (e1, e2; enabling power, modality 'may') and one for art. 2.2.17 §§ 1-3 (e3, e4, e5).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-831d838873db058fccb3e3ed (art. 2.2.15: 'De Regering bepaalt de EPB-eisen ...', 'De Regering kan EPB-eisen vaststellen ...') and p-aa014181145c5c13d5b24e6c (art. 2.2.17: §§ 1-2 'worden ... gecontroleerd door een [4 EPB-controleur]4'; § 3 'De [4 EPB-controleur]4 levert aan de gebruikers de resultaten van de controle ...'). Art. 2.2.15 is a government power, §§ 1-2 a passive check duty, § 3 a duty of the controller. Split into lk-ea2865be-9437-4fe8-b504-38ba451e1e72 (art. 2.2.15 power with the art. 2.2.16 derogation), lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7 (art. 2.2.17, §§ 1-2) and lk-65edacfb-8bf4-4b23-800d-d01249387ce6 (art. 2.2.17, § 3). The reviewers differ on two or three successors; § 3 has its own actor (the EPB controller) and action, so the three-way split of claude-w25-rev-a was followed, with DEPENDS_ON edges from lk-65edacfb-8bf4-4b23-800d-d01249387ce6 to lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7 and from lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7 to lk-ea2865be-9437-4fe8-b504-38ba451e1e72.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-831d838873db058fccb3e3ed",
+            "p-aa014181145c5c13d5b24e6c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 2.2.15 imposes no direct duty on installers or users; the duty arises only from the government's implementing requirements. The actor/action text ('installations meet government-set EPB requirements') should say so.",
+          "proposedCorrection": "State art. 2.2.15 as a government power and keep installers/users only for the requirements set under it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The art. 2.2.15 successor lk-ea2865be-9437-4fe8-b504-38ba451e1e72 names the government as actor, says in a limitation that the article imposes no duty on installers or users by itself, and has kind 'reference' (enabling power).",
+          "resolutionEvidence": ["e1", "p-831d838873db058fccb3e3ed"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f3] Art. 2.2.16 allows a full or partial derogation from the technical-installation EPB requirements where compliance is technically, functionally or economically not feasible, requested from Brussels Environment before the art. 2.2.17 control or within the government's time limit; the record lists no exceptions.",
+          "proposedCorrection": "Add art. 2.2.16 as an exception.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-03601477bc93960a44b94021: art. 2.2.16, § 1 'Een volledige of gedeeltelijke afwijking van de EPB-eisen kan worden toegekend voor technische installaties wanneer de gedeeltelijke of volledige naleving van die eisen technisch, functioneel of economisch niet haalbaar is.' and § 2 on requests to Brussels Environment before the art. 2.2.17 check or within the government's time limit, grant by Brussels Environment and appeal to the Environment College. Added as the exception of lk-ea2865be-9437-4fe8-b504-38ba451e1e72.",
+          "resolutionEvidence": ["p-03601477bc93960a44b94021"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 2.2.16 (context passage p-03601477bc93960a44b94021) allows a full or partial derogation from the EPB requirements for technical installations where compliance is technically, functionally or economically not feasible, requested from Brussels Environment before the art. 2.2.17 check; the record has no exceptions.",
+          "proposedCorrection": "In the art. 2.2.15 successor, add the art. 2.2.16 derogation as an exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f4: the art. 2.2.16 derogation is the exception of the art. 2.2.15 successor lk-ea2865be-9437-4fe8-b504-38ba451e1e72.",
+          "resolutionEvidence": ["p-03601477bc93960a44b94021"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f3] The limitation says the archived copy replaces accented letters by U+FFFD and the quotations keep it; the archived HTML (ISO-8859-1) and the generated passages carry the correct characters, and the quotations contain no U+FFFD, so this limitation is stale.",
+          "proposedCorrection": "Delete the U+FFFD extraction-anomaly limitation (keep the note on Justel amendment markers).",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the passages carry the correct characters ('kostenefficiënte' in § 3, now quoted in full) and no quotation contains U+FFFD. The successors carry only the Justel-marker note; the SPLIT original keeps its text with a dated limitation that the note is stale.",
+          "resolutionEvidence": ["e5", "p-aa014181145c5c13d5b24e6c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-831d838873db058fccb3e3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03601477bc93960a44b94021",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa014181145c5c13d5b24e6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree on the EPB requirements, checks and maintenance of heating and air-conditioning systems (arts. 2.2.15 to 2.2.17; not archived)"
+      ],
+      "notes": "Compound record split into three successors. No record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-ea2865be-9437-4fe8-b504-38ba451e1e72",
+        "lk-0b62cfe6-7b69-4ca9-b5d2-d8136ff3a0b7",
+        "lk-65edacfb-8bf4-4b23-800d-d01249387ce6"
+      ]
+    }
+  ]
+}

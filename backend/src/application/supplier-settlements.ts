@@ -2,10 +2,10 @@
  * Supplier invoices to pay, and what settled them (BC70, ADR 0135), for administrators only. The
  * browser sorts them by due day beside the withholding checks; the server keeps each link once and
  * refuses one that settles more than the invoice asks or than the payment or credit note holds.
- * Flie pays nothing and prepares no transfer.
+ * Flie pays nothing. A payment file for the bank is made in the browser; the server only remembers
+ * which invoices went into one, never an account number (ADR 0179).
  */
-import type { LocalDate } from '../domain/dates';
-import { localDateIn } from '../domain/dates';
+import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
 import type { SupplierInvoice, SupplierInvoiceKind } from '../domain/supplier-invoices';
 import {
@@ -15,6 +15,7 @@ import {
   type SettlementFields,
 } from '../domain/supplier-settlements';
 import type { Actor } from './identity-ports';
+import { asBody } from './records';
 import { fail, ok, type Result } from './result';
 import { SUPPLIER_INVOICES_LIMIT, type SupplierInvoiceStore } from './supplier-invoices';
 
@@ -54,7 +55,26 @@ export interface UnlinkedPayment {
   readonly leftCents: number;
 }
 
+/** An invoice that went into a payment file; whether the bank paid it is not known. */
+export interface FiledInvoice {
+  readonly fileId: string;
+  readonly invoiceId: string;
+  readonly amountCents: number;
+  /** The day the bank was asked to pay. */
+  readonly payOn: LocalDate;
+  readonly madeAt: string;
+}
+/** At most this many invoices in one payment file. */
+export const PAYMENT_FILE_LINES_MAX = 200;
+
 export interface SettlementStore {
+  /** Invoices in a payment file, latest file first. */
+  filed(): Promise<FiledInvoice[]>;
+  file(fileId: string): Promise<FiledInvoice[]>;
+  /** False when an invoice is gone, or the file was stored meanwhile. */
+  addFile(lines: readonly FiledInvoice[], actorId: string): Promise<boolean>;
+  /** False when there was nothing to remove. */
+  removeFile(fileId: string, actorId: string, at: string): Promise<boolean>;
   documents(limit: number): Promise<PayableDocument[]>;
   settlements(): Promise<ListedSettlement[]>;
   unlinkedPayments(): Promise<UnlinkedPayment[]>;
@@ -81,6 +101,7 @@ export interface ToPay {
   readonly documents: readonly PayableDocument[];
   readonly settlements: readonly ListedSettlement[];
   readonly payments: readonly UnlinkedPayment[];
+  readonly filed: readonly FiledInvoice[];
   /** Whether older documents were left out. */
   readonly truncated: boolean;
 }
@@ -95,15 +116,17 @@ function administrator(actor: Actor | null): Result<Actor> {
 export async function listToPay(deps: SettlementDeps, actor: Actor | null): Promise<Result<ToPay>> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  const [documents, settlements, payments] = await Promise.all([
+  const [documents, settlements, payments, filed] = await Promise.all([
     deps.settlements.documents(SUPPLIER_INVOICES_LIMIT + 1),
     deps.settlements.settlements(),
     deps.settlements.unlinkedPayments(),
+    deps.settlements.filed(),
   ]);
   return ok({
     documents: documents.slice(0, SUPPLIER_INVOICES_LIMIT),
     settlements,
     payments,
+    filed,
     truncated: documents.length > SUPPLIER_INVOICES_LIMIT,
   });
 }
@@ -147,10 +170,7 @@ export async function addSettlement(
   if (!allowed.ok) return allowed;
   const invoice = UUID.test(invoiceId) ? await deps.supplierInvoices.get(invoiceId) : null;
   if (invoice?.kind !== 'invoice') return fail({ kind: 'not-found' });
-  const body =
-    typeof raw === 'object' && raw !== null && !Array.isArray(raw)
-      ? (raw as Readonly<Record<string, unknown>>)
-      : {};
+  const body = asBody(raw);
   const id = body['id'];
   if (typeof id !== 'string' || !UUID.test(id))
     return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
@@ -187,6 +207,78 @@ export async function removeSettlement(
   if (!allowed.ok) return allowed;
   const at = new Date(deps.clock.now()).toISOString();
   return UUID.test(id) && (await deps.settlements.remove(id, allowed.value.userId, at))
+    ? ok({ removed: true })
+    : fail({ kind: 'not-found' });
+}
+
+/**
+ * Remembers which invoices went into a payment file, before the browser hands it over. It pays
+ * nothing and settles nothing: the payment itself is recorded once the bank made it.
+ */
+export async function addPaymentFile(
+  deps: SettlementDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<{ readonly fileId: string; readonly replayed: boolean }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const invalid = (field: string, reason: string): Result<never> =>
+    fail({ kind: 'invalid', field, reason });
+  const body = asBody(raw);
+  const { id: fileId, payOn, lines: asked } = body;
+  if (typeof fileId !== 'string' || !UUID.test(fileId)) return invalid('id', 'uuid');
+  const now = new Date(deps.clock.now());
+  if (!isLocalDate(payOn)) return invalid('payOn', 'date');
+  if (!Array.isArray(asked) || asked.length === 0 || asked.length > PAYMENT_FILE_LINES_MAX)
+    return invalid('lines', 'range');
+  const lines: FiledInvoice[] = [];
+  for (const line of asked.map(asBody)) {
+    const { invoiceId, amountCents } = line;
+    if (typeof invoiceId !== 'string' || !UUID.test(invoiceId)) return invalid('invoiceId', 'uuid');
+    if (lines.some((other) => other.invoiceId === invoiceId)) return invalid('lines', 'twice');
+    if (typeof amountCents !== 'number' || !Number.isSafeInteger(amountCents) || amountCents < 1)
+      return invalid('amountCents', 'range');
+    lines.push({ fileId, invoiceId, amountCents, payOn, madeAt: now.toISOString() });
+  }
+  const stored = await deps.settlements.file(fileId);
+  if (stored.length > 0)
+    return stored.length === lines.length &&
+      lines.every((line) =>
+        stored.some(
+          (other) =>
+            other.invoiceId === line.invoiceId &&
+            other.amountCents === line.amountCents &&
+            other.payOn === line.payOn,
+        ),
+      )
+      ? ok({ fileId, replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  if (payOn < localDateIn(now, await deps.companyTimeZone())) return invalid('payOn', 'past');
+  const open = new Map(
+    (await deps.settlements.documents(SUPPLIER_INVOICES_LIMIT))
+      .filter(({ kind }) => kind === 'invoice')
+      .map((document) => [document.id, document.openCents]),
+  );
+  for (const { invoiceId, amountCents } of lines) {
+    const cents = open.get(invoiceId);
+    if (cents === undefined) return invalid('invoiceId', 'unknown');
+    if (amountCents > cents) return invalid('amountCents', 'over-invoice');
+  }
+  return (await deps.settlements.addFile(lines, allowed.value.userId))
+    ? ok({ fileId, replayed: false })
+    : fail({ kind: 'conflict', reason: 'mutation-reused' });
+}
+
+/** Forgets a payment file that was not given to the bank. */
+export async function removePaymentFile(
+  deps: SettlementDeps,
+  actor: Actor | null,
+  fileId: string,
+): Promise<Result<{ readonly removed: true }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const at = new Date(deps.clock.now()).toISOString();
+  return UUID.test(fileId) && (await deps.settlements.removeFile(fileId, allowed.value.userId, at))
     ? ok({ removed: true })
     : fail({ kind: 'not-found' });
 }

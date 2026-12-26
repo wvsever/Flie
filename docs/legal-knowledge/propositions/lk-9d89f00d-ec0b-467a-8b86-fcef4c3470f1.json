@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-9d89f00d-ec0b-467a-8b86-fcef4c3470f1",
+  "kind": "definition",
+  "title": "Energiebesluit art. 1.1.1, § 2, 72°/0/1 (version from 20 July 2026 to 31 December 2026 and version from 1 January 2027, same wording): a non-residential unit is a building unit with a non-residential main purpose, except units in temporary buildings normally used for no more than two years, units used for worship and religious activities, workshops, industrial building units, units of an agricultural building not intended for habitation, and electricity cabins; the excluded units are not non-residential units for the renovation obligation of art. 9.3.1, which applies to non-residential buildings and non-residential units",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-529d425bbe28251596643a74",
+      "versionId": "1545945",
+      "versionStart": "2026-07-20",
+      "versionEnd": "2026-12-31",
+      "quote": "72° /0/1 niet-residentiële eenheid: een gebouweenheid met niet-residentiële hoofdbestemming, met uitzondering van :\na) eenheden in tijdelijke gebouwen die in principe niet langer dan twee jaar worden gebruikt;\nb) eenheden die worden gebruikt voor erediensten en religieuze activiteiten;\nc) werkplaatsen;\nd) industriële gebouweenheden;\ne) eenheden van een landbouwgebouw die niet voor bewoning bestemd zijn;\nf) elektriciteitscabines;"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-1a8b2c57a3c1e353525051f7",
+      "versionId": "1552302",
+      "versionStart": "2027-01-01",
+      "versionEnd": "",
+      "quote": "72° /0/1 niet-residentiële eenheid: een gebouweenheid met niet-residentiële hoofdbestemming, met uitzondering van :\na) eenheden in tijdelijke gebouwen die in principe niet langer dan twee jaar worden gebruikt;\nb) eenheden die worden gebruikt voor erediensten en religieuze activiteiten;\nc) werkplaatsen;\nd) industriële gebouweenheden;\ne) eenheden van een landbouwgebouw die niet voor bewoning bestemd zijn;\nf) elektriciteitscabines;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-5eb3bef47bdb76d4e93dd815",
+      "versionId": "1546003",
+      "versionStart": "2026-09-01",
+      "versionEnd": "",
+      "quote": "§1. Niet-residentiële gebouwen en niet-residentiële eenheden voldoen binnen uiterlijk zes jaar"
+    }
+  ],
+  "actor": {
+    "text": "Owners, building-right holders and long leaseholders of building units with a non-residential main purpose, and their advisers when classifying a unit.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "A building unit counts as a non-residential unit, to which the renovation obligation of art. 9.3.1 applies, only if its main purpose is non-residential and it is none of the excluded types.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The unit has a non-residential main purpose (hoofdbestemming, defined in art. 1.1.1, § 2, 47°/2/1, lk-d0f5f39c-e254-47e7-8348-151b36b490dd).",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Excluded: a) units in temporary buildings that in principle are used for no more than two years; b) units used for worship and religious activities; c) workshops (werkplaatsen); d) industrial building units; e) units of an agricultural building not intended for habitation; f) electricity cabins.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 1.1.1 in version 1545945 (20 July 2026 to 31 December 2026) and version 1552302 (from 1 January 2027); 72°/0/1 has the same wording in both. Earlier versions were not read.",
+    "'Werkplaatsen' and 'industriële gebouweenheden' are not defined in the passages read; whether a particular construction workshop, depot or site building is excluded depends on the facts and stays UNKNOWN. The temporary-building exclusion is part of the definition of a non-residential unit; the definition of a residential building (87°) has no such exclusion, and for temporary movable constructions ministerial decree art. 93/1 grants a separate exemption (lk-425dea07-2cdc-4e37-bb59-b524f500fe57).",
+    "Whether art. 9.3.1 also reaches a non-residential building as a whole through a separate definition was not established; only the unit definition was read. The non-residential guidance page names 72°/0/1 as the definition but does not list the exclusions.",
+    "For a construction company: workshops and temporary site buildings are relevant when advising clients; Flie must not decide whether a client's building is covered.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-4160b06e-7988-43dd-a4b5-86e905631c13 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found separate rules of different authority in one record; this record states the definitional scope of a non-residential unit, which the original left out. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-4160b06e-7988-43dd-a4b5-86e905631c13",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the definition of a non-residential unit and its exclusions"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-d0f5f39c-e254-47e7-8348-151b36b490dd",
+      "evidenceIds": ["e1"],
+      "note": "The definition turns on the 'niet-residentiële hoofdbestemming', defined in 47°/2/1 (the target)."
+    },
+    {
+      "type": "DEFINES",
+      "target": "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+      "evidenceIds": ["e1", "e3"],
+      "note": "Defines the 'niet-residentiële eenheden' to which the art. 9.3.1, § 1 obligation in the target applies."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-09-01",
+      "evidenceIds": ["e3"],
+      "note": "Latest start among the parts used: art. 9.3.1 of the Energiebesluit, the renovation obligation for which the classification is stated, is quoted from the Codex version from 1 September 2026. The definition itself (art. 1.1.1, § 2, 72°/0/1) is archived from 20 July 2026 and again, in the same words, from 1 January 2027. Both probably applied earlier in this or similar wording, which is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived version of art. 1.1.1 of the Energiebesluit ends on 31 December 2026, but the version from 1 January 2027 repeats the quoted words; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

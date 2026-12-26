@@ -6,10 +6,11 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
-import type { InvoiceDetail, InvoiceSettings } from '../api/models';
+import type { InvoiceDetail, InvoiceLine, InvoiceSettings } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import { vatPaybackStatement } from './credit-note-statement';
 import { formatMoney, formatQuantity, formatRate, totalsOf, unitKey } from './invoice-rules';
+import { inPlaceOfTax } from './invoice-statements';
 
 /**
  * The invoice as a document (B3, ADR 0068): what the page shows and what Print puts on paper or
@@ -73,6 +74,11 @@ import { formatMoney, formatQuantity, formatRate, totalsOf, unitKey } from './in
     @media print {
       body.printing-invoice * {
         visibility: hidden;
+      }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-invoice:has(.invoice-doc)
+        :not(:has(.invoice-doc), .invoice-doc, .invoice-doc *) {
+        display: none;
       }
       body.printing-invoice .invoice-doc,
       body.printing-invoice .invoice-doc * {
@@ -167,7 +173,7 @@ import { formatMoney, formatQuantity, formatRate, totalsOf, unitKey } from './in
                 <td>{{ line.description }}</td>
                 <td class="num">{{ quantity(line.quantityThousandths) }} {{ unit(line.unit) }}</td>
                 <td class="num">{{ money(line.unitPriceCents) }}</td>
-                <td class="num">{{ line.taxLabel }}</td>
+                <td class="num">{{ shifted(line) ?? line.taxLabel }}</td>
                 <td class="num">{{ money(line.netCents) }}</td>
               </tr>
             } @empty {
@@ -180,7 +186,15 @@ import { formatMoney, formatQuantity, formatRate, totalsOf, unitKey } from './in
       </div>
 
       <dl [attr.aria-label]="i18n.t('invoices.totals')">
-        @for (group of totals().groups; track group.taxRateBasisPoints) {
+        @for (group of replaced(); track group.statement) {
+          <dt data-tax-replaced>
+            {{
+              i18n.t('invoices.taxShifted', { statement: group.statement, net: money(group.net) })
+            }}
+          </dt>
+          <dd></dd>
+        }
+        @for (group of taxed(); track group.taxRateBasisPoints) {
           <dt>
             {{
               i18n.t('invoices.taxOn', {
@@ -192,12 +206,14 @@ import { formatMoney, formatQuantity, formatRate, totalsOf, unitKey } from './in
           </dt>
           <dd>{{ money(group.taxCents) }}</dd>
         }
-        <dt>{{ i18n.t('invoices.totalNet') }}</dt>
-        <dd>{{ money(totals().netCents) }}</dd>
-        <dt>{{ i18n.t('invoices.totalTax') }}</dt>
-        <dd>{{ money(totals().taxCents) }}</dd>
-        <dt class="gross">{{ i18n.t('invoices.totalGross') }}</dt>
-        <dd class="gross">{{ money(totals().grossCents) }}</dd>
+        <dt [class.gross]="noTax()">{{ i18n.t('invoices.totalNet') }}</dt>
+        <dd [class.gross]="noTax()">{{ money(totals().netCents) }}</dd>
+        @if (!noTax()) {
+          <dt>{{ i18n.t('invoices.totalTax') }}</dt>
+          <dd>{{ money(totals().taxCents) }}</dd>
+          <dt class="gross">{{ i18n.t('invoices.totalGross') }}</dt>
+          <dd class="gross">{{ money(totals().grossCents) }}</dd>
+        }
       </dl>
 
       @if (progress(); as progress) {
@@ -248,6 +264,26 @@ export class InvoicePrint {
         }
       : totalsOf(this.detail().lines);
   });
+  /**
+   * Reverse charge and the small-business scheme: the statement takes the place of the rate and of
+   * the VAT (royal decree no. 1, art. 5, § 1, 9°bis and 10°quater, and art. 20, § 3).
+   */
+  protected readonly replaced = computed(() => {
+    const nets = new Map<string, number>();
+    for (const line of this.detail().lines) {
+      const statement = this.shifted(line);
+      if (statement !== null) nets.set(statement, (nets.get(statement) ?? 0) + line.netCents);
+    }
+    return [...nets].map(([statement, net]) => ({ statement, net }));
+  });
+  /** The other lines, per rate. */
+  protected readonly taxed = computed(
+    () => totalsOf(this.detail().lines.filter((line) => this.shifted(line) === null)).groups,
+  );
+  /** Nothing on the document has a rate, so it states no VAT total either. */
+  protected readonly noTax = computed(
+    () => this.replaced().length > 0 && this.taxed().length === 0,
+  );
   protected readonly seller = computed(() => {
     const invoice = this.invoice();
     if (invoice.state === 'issued')
@@ -304,6 +340,10 @@ export class InvoicePrint {
     return invoice.number === null
       ? this.i18n.t('invoices.draftHeading', { kind })
       : `${kind} ${invoice.number}`;
+  }
+
+  protected shifted(line: InvoiceLine): string | null {
+    return inPlaceOfTax(line, this.i18n.language());
   }
 
   protected money(cents: number): string {

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f2ef716c-ecff-4445-a681-d7bb7e996eb0",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), section III.a (operator conditions approved by CWaPE, not law; connections below 250 m³(n)/h): the distribution system operator (GRD) defines the type of connection according to the requested connection flow, on the basis of the provisions of the R.T. Gaz and the characteristics of the existing network",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le GRD définit, sur base des dispositions du R.T. GAZ et des caractéristiques du réseau existant, le\ntype de raccordement en fonction du débit de raccordement demandé."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de contradiction entre le présent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
+    }
+  ],
+  "actor": {
+    "text": "The GRD.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Defines the type of connection according to the requested connection flow.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "On the basis of the provisions of the R.T. Gaz and the characteristics of the existing network.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The ORES regulation is subordinate to the R.T. Gaz, whose provisions prevail in case of contradiction (ORES section II).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it. The archived CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register; agency page, not law, which refers to events of November 2026) lists for all GRDs the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' with approved version 24 April 2014, and states that the Walloon Government decree of 12 July 2007 (R.T. Gaz) entered into force on its publication in the Moniteur belge on 21 August 2007; the archived Wallex text of the R.T. Gaz (walloon-gas-distribution-technical-regulation-2007) shows 'En vigueur du 21/08/2007 au ...', with no end date. Whether a newer ORES version has been published on the ORES website, and whether the Wallex text includes every later amendment of the R.T. Gaz, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "Which R.T. Gaz provisions govern the choice of connection type is not identified here. The rule that one installation may have only one connection (III.a) is stated from III.c.4 in lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558; the connection costs in lk-73f6ecdd-a732-496c-a873-4abb0c2ac29d; the agreement of the connection flow in lk-a36d82fe-f058-4728-a667-cdf2c4a39c42.",
+    "LR5 improvement 2026-12-24 (claude-w25-imp): created as an atomic successor of lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6, where this GRD rule was presented as a condition of the URD's cost liability (blind Opus initial review claude-w25-rev-b, package lp-8dae762669005d3d9f29992a). Quotations re-checked against the archived text.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: III.a, GRD defines the connection type."
+    }
+  ]
+}

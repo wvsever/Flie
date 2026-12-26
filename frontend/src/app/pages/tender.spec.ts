@@ -16,6 +16,7 @@ const TENDER: Tender = {
   authority: 'Example Town (synthetic)',
   reference: 'SYNTH-2027-1',
   procedure: 'open',
+  specialSectors: 'no',
   closesOn: '2027-03-10',
   estimateCents: 22_000_000,
   bindingDays: 90,
@@ -36,6 +37,7 @@ const line = (id: string, description: string, unitCostCents: number | null): Qu
   sourceLineId: null,
   kind: 'labour',
   prevention: false,
+  premium: null,
   description,
   quantityThousandths: 10_000,
   unit: 'hour',
@@ -126,6 +128,7 @@ describe('TenderCard (BC58)', () => {
       authority: 'Example Town (synthetic)',
       reference: null,
       procedure: 'open',
+      specialSectors: 'unknown',
       closesOn: '2027-03-10',
       estimateCents: 22_000_000,
       bindingDays: 90,
@@ -151,6 +154,23 @@ describe('TenderCard (BC58)', () => {
     expect(text('[data-tender-before]')).toContain('D');
     expect(text('[data-tender-before]')).not.toMatch(/\bE\b/);
     expect(text('[data-tender-before]')).toContain('needs class 2');
+    expect(text('[data-tender-before]')).toContain('no debt above €3,000');
+  });
+
+  it('names the buyers and the other decree for a tender in the special sectors', async () => {
+    await open(TENDER);
+    expect(root().querySelector('[data-special-sectors]')).toBeNull();
+    type('specialSectors', 'yes');
+    await submit();
+    const put = http.expectOne({ method: 'PUT', url: PATH });
+    expect(put.request.body).toMatchObject({ specialSectors: 'yes' });
+    put.flush({ tender: { ...TENDER, specialSectors: 'yes', version: 4 } });
+    await settle(fixture);
+    expect(text('[data-special-sectors]')).toContain('only from €5,404,000');
+    expect(text('[data-tender-before]')).toContain('art. 71, § 5');
+    button('Price justification');
+    await settle(fixture);
+    expect(text('article')).toContain('royal decree of 18 June 2017, art. 44, § 2');
   });
 
   it('says why the reasons have no date, and to call a lawyer', async () => {

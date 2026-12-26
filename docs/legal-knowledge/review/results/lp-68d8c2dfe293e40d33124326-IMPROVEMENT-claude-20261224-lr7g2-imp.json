@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-68d8c2dfe293e40d33124326",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "40545daa43e279e1bd5fea770e3e002ad55a5775",
+  "startedAt": "2026-12-24T18:23:29Z",
+  "completedAt": "2026-12-24T18:23:29Z",
+  "assigned": [
+    "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
+    "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+    "lk-5bcadd74-2be4-46cd-bb8a-9dbe972f408c",
+    "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+    "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+    "lk-aeab4141-11d3-4367-9a17-29192da1327c",
+    "lk-c13ab6a3-eac4-4942-99e8-43e50b82dcfc",
+    "lk-c7640fe4-8760-4828-99d5-7bf07ce39fd8",
+    "lk-d120a2ad-1e52-490c-8ebf-fb2f7e9ca76a",
+    "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f",
+    "lk-ea5cea5f-95d7-4333-8c60-11acd4743d89",
+    "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
+      "inputSha256": "47c2c710bd4d29d2eeb20a823f90b87741b5a1459bd546d7573a464203b118d0",
+      "outputSha256": "ebd8abcf449cf67c479276add70f8ba02bbcec0075b1a0ff347d7575ea4a4720",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "The text presented para. 1 as one amount of EUR 700. RSZ, which calculates the advance, charges EUR 700 for each manual worker from the third, so an employer would reserve too little.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The quantity gives the RSZ calculation per worker with an example, marked as guidance; the decree wording stays the law.",
+          "resolutionEvidence": ["p-8f327d75a41e1d939a376f21"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action said only that the text does not state the amount per worker and left out how RSZ calculates it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action quotes the decree and adds the RSZ calculation as guidance checked on 24 December 2026, not archived.",
+          "resolutionEvidence": ["p-8f327d75a41e1d939a376f21"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title read as one amount.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title names the RSZ charge for each manual worker from the third.",
+          "resolutionEvidence": ["p-8f327d75a41e1d939a376f21"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation called the RSZ practice unknown, but RSZ publishes it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation quotes the RSZ page as guidance. A new limitation states three points where that page differs from or adds to the decree.",
+          "resolutionEvidence": ["p-8f327d75a41e1d939a376f21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+      "inputSha256": "b13590dfe6619c4d34536e20155f39f1b5f02652cc545cebc912e85986670dd9",
+      "outputSha256": "44675dd804c1fbfce75efcd8366d8f03d083cc76ae43d1db380da831446601bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The ESPD option was given only above the European thresholds; the text says equal to or above.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition now says that the estimated value equals or exceeds the thresholds.",
+          "resolutionEvidence": ["p-49626168acd18c7d4c043347"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title had the same threshold error.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title now says at or above the European publication thresholds.",
+          "resolutionEvidence": ["p-49626168acd18c7d4c043347"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5bcadd74-2be4-46cd-bb8a-9dbe972f408c",
+      "inputSha256": "bb53515a94808a2a66a5867436abc82e847901f350c6245c8b87239eb8644d6f",
+      "outputSha256": "589e434ab129e6fd7c426a5fb75964eb0788c3e41e97faaa39097f7b3d1238ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The record presented the declaration of works as a plan and named only a notice to the labour-safety official, although the Welfare Act has provided for a prior declaration under art. 30bis since 1 January 2014, which goes to RSZ.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, a new condition and a new timing entry state the declaration to RSZ and its date; the limitation says that the replacement of the separate notice is not settled by the archived texts.",
+          "resolutionEvidence": [
+            "p-d3b004e1ab151490adc1c667",
+            "p-e2ec9ad838dd4c69a257e8b2",
+            "p-9e18ba031018c4a426eeaef5",
+            "p-85f26ca7ca897d3fea272a0f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2ec9ad838dd4c69a257e8b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e18ba031018c4a426eeaef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f26ca7ca897d3fea272a0f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+      "inputSha256": "b9721e9ca36b36dd051072c4cfdaa1f78effd8a8e7a948f8d8345b731ddef580",
+      "outputSha256": "31cd91201b49f92c866bd8030824118bd3868a9e7f34220b91523c3f8e78eec8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The mandatory check was not limited to the direct subcontractors, although art. 12/2, § 1, second paragraph, refers only to the check of the first paragraph and § 2 is optional.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition now limits the mandatory check to direct subcontractors and says that the check further down the chain is optional.",
+          "resolutionEvidence": ["p-041a695ad852bd4638844e55"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title extended the mandatory check to the whole chain.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title now limits it to direct subcontractors.",
+          "resolutionEvidence": ["p-041a695ad852bd4638844e55"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The power to shorten the fifteen days was stated for all subcontractors, although only § 1 provides for it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing now limits the shortening to § 1 and states the period of § 2 separately.",
+          "resolutionEvidence": ["p-041a695ad852bd4638844e55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-041a695ad852bd4638844e55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+      "inputSha256": "aab8486bee46dc8286a6fc4fa15c161fb4b9a00a452ab533d0735a73f261bbb2",
+      "outputSha256": "d87f2c81f9e185106410c4b4ab485e90ef7ab91704f439d3a393563a87a21c76",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action gave the 30,000 km mobility day and the CAO no. 164 bicycle rate as the wording in force; the agreement of 5 February 2026 replaced them from 1 January and 1 October 2026.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title and action say that these two provisions were replaced; a timing entry gives the new rules, their dates and whom they bind.",
+          "resolutionEvidence": [
+            "p-b408f177a0c7fc3829e14a26",
+            "p-d8aa833bce7307c9268be136",
+            "p-06bbf511c15d67ac256e6d15"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "This limitation said without an end that the 2023 bicycle and mobility-day rules apply to all PC 124 employers.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "It now limits this to the time before the 2026 agreement and names the current records. That no royal decree binds the 2026 agreement is stated.",
+          "resolutionEvidence": ["p-83cc8f26ed3a0eb4a76c103f", "p-a697d61c3b1144682431b98f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83cc8f26ed3a0eb4a76c103f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-aeab4141-11d3-4367-9a17-29192da1327c",
+      "inputSha256": "cd531ad7fae17adfe79932246ba68ce0963bc806804703d526bf901f86ff71bb",
+      "outputSha256": "240493fb85b735896225e781acf75a7aa308cf80193eaa17c8e0132b005f7998",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title and action presented the 2011 and 2012 scales in the present tense without saying that they are history.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action and example mark the scales as historical.",
+          "resolutionEvidence": ["p-c4cff17a2a082e1f1c296475"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The claims ended with the 2014 and 2016 scales and a driver allowance without an end date, so these could be read as current.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A timing entry gives the end of the 2014 agreement (30 November 2019), the driver exception its end (30 April 2020), and legalValidity the period of the 2011 scales (2011-02-01 to 2014-07-01, exclusive).",
+          "resolutionEvidence": [
+            "p-c08c2d5735bed063f12ca113",
+            "p-c4cff17a2a082e1f1c296475",
+            "p-47a0d51bd5e07fe4c6e6d87e",
+            "p-16f7f6eeb8ab2ca0a992744a",
+            "p-f225974f6fee2172acb7043b",
+            "p-f0ca026f5264d89acb617943"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c08c2d5735bed063f12ca113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a0d51bd5e07fe4c6e6d87e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f7f6eeb8ab2ca0a992744a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f225974f6fee2172acb7043b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ca026f5264d89acb617943",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c13ab6a3-eac4-4942-99e8-43e50b82dcfc",
+      "inputSha256": "5a5417654e7de9e37bff5566a1fc2edfa20c23e26d00c389cf6bb9f392072264",
+      "outputSha256": "68e8c776c404ba19efbc1ae702dc2a6ce066feeb710595188a7febb7bff324b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 1, § 4, limits exceptional work to the work named in a binding National Labour Council agreement or by the King; without this any unusual job looked like a valid reason.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states § 4, the closed list and three-month limit of art. 6 of agreement no. 108 and the extra cases for agency workers; the action points to it.",
+          "resolutionEvidence": [
+            "p-b9d68836c526187c0ac97194",
+            "p-48b47c72d8c8851a90e278bb",
+            "p-f436b8c4d08253bf2248289e",
+            "p-83e7bb4183404f362af8d978",
+            "p-0bb63667885595a02d36714a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "§ 5 covers every worker whose contract has ended, not only a dismissed worker.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition names a worker whose contract has ended, by dismissal or otherwise.",
+          "resolutionEvidence": ["p-b9d68836c526187c0ac97194"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f436b8c4d08253bf2248289e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83e7bb4183404f362af8d978",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bb63667885595a02d36714a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c7640fe4-8760-4828-99d5-7bf07ce39fd8",
+      "inputSha256": "b311fbd4cd1e3a090c322fc41d5f4b4b49a899b6da5b63e35aad804d58ecf6c1",
+      "outputSha256": "b90f9d927df4fba2ce38eac978a5771d3fa7d84702349f25978ce60f3d325898",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition and title named the sectoral committee of art. 37 of the Act of 15 January 1990 as if that article still stood; it was repealed from 10 September 2018. The wording of art. 31septies itself is quoted correctly.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title and condition now state the repeal and what chapter VI concerns now; the limitation says that the transitional rules were not read.",
+          "resolutionEvidence": ["p-923336ecdba68614dac745ca", "p-65cf43b42dce6b5a74844cfd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-923336ecdba68614dac745ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65cf43b42dce6b5a74844cfd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d120a2ad-1e52-490c-8ebf-fb2f7e9ca76a",
+      "inputSha256": "54b42c9758c772864bb298186607cc695d4e1cc2203198a723c878b9577800dc",
+      "outputSha256": "b81a9c6e61eca1ffb16569888876726ac1c8ceef39c7eb841c699598aa95a19c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action left out every Saturday not worked, although a Saturday on which the contractor should have worked counts as a working day, as the title says.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now excepts Saturdays worked and Saturdays that should have been worked.",
+          "resolutionEvidence": ["p-9656dc660c20914187b804f8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f",
+      "inputSha256": "5fa755c07e87e2e78787ba2899432c9fc1ac347f2579cb7586ea6ce83c63d27c",
+      "outputSha256": "d873b8cf1b2190a00460ac3ba045c71283a3ccc08193061a32ae7b3f6ad45514",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The shorter defence period also applies when the authority has knowledge of illegal employment, not only when it finds it itself.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception now names both triggers.",
+          "resolutionEvidence": ["p-dc37f398313443a9e9d179f2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ea5cea5f-95d7-4333-8c60-11acd4743d89",
+      "inputSha256": "192625280faae51d9730ca3423271fb47c3f9e9ca390647c676fc80abd6eb1af",
+      "outputSha256": "3d10a67624fe9f08451f196859ebda43de7a514e7d2cb5217b7288446d606550",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 138 punishes only working time in breach of the Labour Act; the record left this out, so a permitted longer day looked like an offence.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title, the action and the condition state the breach of the Labour Act.",
+          "resolutionEvidence": ["p-c63ce8e5dfff20fd10536aa3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c63ce8e5dfff20fd10536aa3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72",
+      "inputSha256": "84f2560a6ad81e7f033f6d546e23a2858f25db5fbf75d525d60dc075685ae3a3",
+      "outputSha256": "9da9db33f2e28574e81ecd72f30a6cdf585f84ec4cf4db58ebaf1c4a85a94232",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action stated the 2011 rule as a present duty and the title did not say that it is history; only the limitations said so.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action and quantities mark the rule and its rates as historical and point to the current records.",
+          "resolutionEvidence": ["p-c4cff17a2a082e1f1c296475"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The claims said that the 2014 agreement keeps the 2012 rates but not that those rates ended, so they could be read as current. The rates did not end with the 2011 text on 30 June 2014 but on 30 November 2019, and for the driver of staff on 30 April 2020.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A timing entry gives both end dates with evidence; legalValidity gives the period of the 2011 text (2011-01-01 to 2014-07-01, exclusive).",
+          "resolutionEvidence": [
+            "p-c4cff17a2a082e1f1c296475",
+            "p-9c80802500f02a3c75c49c3c",
+            "p-f225974f6fee2172acb7043b",
+            "p-f0ca026f5264d89acb617943",
+            "p-47a0d51bd5e07fe4c6e6d87e",
+            "p-16f7f6eeb8ab2ca0a992744a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f225974f6fee2172acb7043b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ca026f5264d89acb617943",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a0d51bd5e07fe4c6e6d87e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f7f6eeb8ab2ca0a992744a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-f94d9667-733d-4009-9257-6dabdf0df22b and validate.history fr-993d4f81-1024-4293-aa1b-f564f74b389e",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

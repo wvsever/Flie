@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-db08a38e-2a9a-4d96-a469-5c88109e84f7",
   "kind": "financial",
-  "title": "Flemish Energiebesluit: Retroactive investment premium nominal capacity evidence",
+  "title": "Closed scheme (applications until 31 December 2025): Flemish Energiebesluit art. 7.16.2, § 4, electrical capacity used to calculate the retroactive investment premium for non-photovoltaic installations of at most 10 kVA, and how that capacity is proven",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -65,6 +65,26 @@
       "versionStart": "2025-11-21",
       "versionEnd": "",
       "quote": "op straffe van onontvankelijkheid, een aanvraag worden ingediend binnen zes maanden vanaf de dag van de inwerkingtreding van dit artikel."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-eced4a9acffa467c4f1cf552",
+      "versionId": "1533957",
+      "versionStart": "2025-11-21",
+      "versionEnd": "",
+      "quote": "Als de eigenaar vanaf de dag van de inwerkingtreding van dit artikel zelf op eigen initiatief aan de elektriciteitsdistributienetbeheerder vraagt om een digitale meter te installeren"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-eced4a9acffa467c4f1cf552",
+      "versionId": "1533957",
+      "versionStart": "2025-11-21",
+      "versionEnd": "",
+      "quote": "31 december 2023, wordt de retroactieve investeringspremie die conform paragraaf 4 is vastgesteld, verhoogd met 100 euro."
     }
   ],
   "actor": {
@@ -89,8 +109,8 @@
   ],
   "timing": [
     {
-      "text": "Closed scheme: the main application route required registration, on pain of inadmissibility, within six months after the digital meter was placed and no later than 31 December 2025; the sanitation route required the application by 31 December 2025; the § 3, second-paragraph route ran six months from the article's entry into force. No application route in the archived text is open on 17 December 2026.",
-      "evidenceIds": ["e4", "e5", "e6"]
+      "text": "Closed scheme: the main application route required registration, on pain of inadmissibility, within six months after the digital meter was placed and no later than 31 December 2025; the sanitation route required the application by 31 December 2025. The route of § 3, second paragraph, ran six months from the entry into force of 'this article'. § 5 counts from the same day for meter requests made before 31 December 2023, so that day is read as the original start of the article and not the version of 21 November 2025. On that reading no route is open after 31 December 2025.",
+      "evidenceIds": ["e4", "e5", "e6", "e7", "e8"]
     }
   ],
   "quantities": [],
@@ -98,7 +118,22 @@
     "Archived article 7.16.2., publisher version 1533957, recorded start 2025-11-21T00:00:00, recorded end unknown; these are source metadata, not verified legal applicability.",
     "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement.",
     "Historical premium calculation; no current grant opportunity inferred.",
-    "LR5 improvement 2026-12-17: stated the prosumer-tariff fallback (§ 4, last sentence) as an exception, the scope of § 1 and the closing dates of the application routes of § 3. The § 3, second-paragraph period runs from 'the entry into force of this article'; the archive does not settle which date that is, but even counted from the start of the current version (21 November 2025) it ended on 21 May 2026. Art. 12.3.24 (a late-registration route for installations with a reverse-running brake) ran six months from its own entry into force and is a separate rule. Repayment duties (§ 7, including recovery where no digital meter was certified by 31 March 2026) are separate rules. Art. 7.16.2 (version 1533957 from 21 November 2025) has no future version and is not amended by the Government decree of 29 May 2026. Annex IV/3 (amounts) was not read. The photovoltaic premium of art. 7.16.1 is a separate rule."
+    "The archive does not state the day on which art. 7.16.2 first entered into force. Even counted from the start of the current version (21 November 2025), the six months of § 3, second paragraph, ended on 21 May 2026. Art. 12.3.24 (a late-registration route for installations with a reverse-running brake) ran six months from its own entry into force and is a separate rule. Repayment duties (§ 7, including recovery where no digital meter was certified by 31 March 2026) are separate rules. Art. 7.16.2 (version 1533957 from 21 November 2025) has no archived future version and is not amended by the Government decree of 29 May 2026. Annex IV/3 (amounts) was not read. The photovoltaic premium of art. 7.16.1 is a separate rule."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-11-21",
+      "evidenceIds": ["e1", "e3", "e4"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 7.16.2. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e4", "e5"],
+      "note": "Exclusive, for new applications: the last day to register or apply was 31 December 2025 (§ 3). Applications filed in time may have been calculated and paid later under the same text. The article itself has no end date."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

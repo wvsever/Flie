@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5309b0e4-be5c-462b-ac73-1713538c8623",
   "kind": "financial",
   "title": "PC 124 travel-cost scale A (train) from 1 February 2026: weekly commuting amount and daily mobility allowance of EUR 0.0870 per km from 5 km",
   "actor": {
-    "text": "PC 124 employer of manual workers who commute by train (scale A).",
-    "evidenceIds": ["e2", "e10"]
+    "text": "PC 124 employer of manual workers, or of young people employed under a contract in a dual learning scheme (art. 1 of the travel CAO), who commute by train (scale A).",
+    "evidenceIds": ["e2", "e10", "e13"]
   },
   "action": {
     "text": "Scale A gives, per distance in km as shown on the train card or on the NMBS website (arts. 4 and 5 § 2 of the travel CAO of 30 September 2019), a weekly amount for daily travel (\"Déplacement quotidien – Montant hebdomadaire\") and a daily mobility allowance (\"Indemnité de mobilité – Montant journalier\").",
@@ -15,6 +15,14 @@
     {
       "text": "The table gives no mobility allowance amount for 1 to 4 km; the daily mobility allowance column starts at 5 km.",
       "evidenceIds": ["e5"]
+    },
+    {
+      "text": "The provisions on the mobility allowance also apply to young people employed under a contract in a dual learning scheme (art. 1, third paragraph, of the 2019 agreement). The text extends only the mobility allowance to them, not the reimbursement of travel costs. For them only the daily mobility allowance column of scale A applies, not the weekly amount.",
+      "evidenceIds": ["e13"]
+    },
+    {
+      "text": "The mobility allowance is due only where the actual total distance travelled per day is at least 10 km (art. 5, § 1, of the travel CAO).",
+      "evidenceIds": ["e14"]
     }
   ],
   "exceptions": [],
@@ -37,6 +45,7 @@
   "limitations": [
     "Research package rq-ae4b8ab095472822ecbd12198e017282 (4 passages, all read; rows 1-11, 32-44, 85-97 and 134-150 are in the assigned passages; the other rows were not individually checked). The source is a copy published by a signatory union (ABVV Algemene Centrale), authority SECONDARY; the underlying deposit and any royal decree making the scales binding are not in this source. The source page states the scales are issued under the PC 124 travel CAO of 30 September 2019 (made generally binding by the royal decree of 6 September 2020, Gazette of 7 October 2020, archived as source pc124-travel-cao-2019-binding-2020-09-06); conditions for entitlement (who receives which allowance, driver categories, 10 km rules, mode of transport) are in that CAO, not in the table.",
     "Table geometry checked against pdftotext -layout output of the archived PDF: column 1 distance in km, column 2 weekly amount, column 3 daily mobility allowance; rows 1-4 have no third value. The table ends at 150 km. Art. 5, § 2, of the travel CAO of 30 September 2019 (archived in the binding royal decree, source pc124-travel-cao-2019-binding-2020-09-06, passage p-954001785c527da755c820e5) sets the train mobility allowance at EUR 0.0870 times the kilometres shown on the train card or the NMBS website, and art. 5, § 1, makes it due only where the actual total daily distance is at least 10 km, which would fit the column starting at 5 km if the distance is one-way (an inference, not stated in the source); the amending CAOs of 26 June 2023 (pc124-cao-2023-06-26-travel: art. 5, § 4, art. 6 and art. 10) and 5 February 2026 (pc124-cao-2026-02-05-travel: arts. 1, 6 and 10) do not change these paragraphs or art. 4. Arts. 3 and 4 of the travel CAO define the scale A distance as the number of kilometres shown on the train card or on the NMBS website; neither the CAO nor the table says in so many words whether that is the one-way distance. How the weekly amount relates to the actual train-ticket price (e.g. a percentage of the season ticket) is not stated in the table and was not verified.",
+    "The deposited text of the agreement of 5 February 2026 (pc124-cao-2026-02-05-travel, arts. 3 and 6) adds to art. 1 that, from 1 January 2026, journeys to and from the place where planned winter training is given also give rise to the travel interventions, including this mobility allowance (see lk-3d1e5e0a-e48b-4dbd-bf2b-07c8f33c3a47); no royal decree making that agreement generally binding is archived.",
     "Amounts are a secondary-source copy valid from 1 February 2026; later indexation (the scales are periodically adjusted) was not verified. Flie computes no pay and must not use these figures as current rates without the company's confirmation. No executable rule; empty collections do not imply absence."
   ],
   "jurisdiction": "BE",
@@ -161,6 +170,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "is het dagbedrag van de mobiliteitsvergoeding gelijk aan 0,0870 EUR vermenigvuldigd met het aantal kilometers vermeld op de treinkaart of op de website van de NMBS."
+    },
+    {
+      "id": "e13",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-e039303bf87e4359f6a75525",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze collectieve arbeidsovereenkomst betreffende de toekenning van een mobiliteitsvergoeding zijn eveneens van toepassing op de jongeren tewerkgesteld met een overeenkomst in een stelsel van duaal leren."
+    },
+    {
+      "id": "e14",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-64c733c503a868bb4f127292",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor zover de werkelijke totale afstand die per dag wordt afgelegd minstens 10 kilometers bedraagt, is de mobiliteitsvergoeding verschuldigd voor alle werkelijk afgelegde kilometers."
     }
   ],
   "review": null,
@@ -171,5 +200,18 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-02-01",
+      "evidenceIds": ["e1"],
+      "note": "Start of the scales quoted, as printed on the archived table: valid from 1 February 2026. The allowance of EUR 0.0870 per km and the 10 km limit come from the older travel agreement of 30 September 2019. Earlier scales had other weekly amounts."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No end date on the archived scale. The amounts hold until new scales are published; none is archived."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

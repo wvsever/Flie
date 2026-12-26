@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+  "propositionDigest": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+    "flemish-vlarem-ii-1995-codex-2026-12-13": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+    "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+    "arei-amendment-royal-decree-2026-07-20-gazette": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c",
+    "electrical-installations-book-3-2025-nl": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "judicial-code-part-3-competence-1967": "6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv365c",
+  "resultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+  "resultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The value 1.25 and its wind load condition are right, but the quantity is not named and the scope is stated too widely.",
+      "reviewedScope": "Actor, action and quantity.",
+      "evidenceRefs": ["e1", "e2", "p-5cdbb51bf76a0e6569c83a70"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The definition in the unchanged paragraph of d.10, the scope rule and the commencement article were not used.",
+      "reviewedScope": "Articles 17, 28 and 36 and the former d.10.",
+      "evidenceRefs": ["e2", "p-5cdbb51bf76a0e6569c83a70", "p-22a5f98a03a3ce1da345486c"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "No quotation for the definition or commencement; both are archived.",
+      "reviewedScope": "Quotations e1 and e2.",
+      "evidenceRefs": ["e1", "e2", "p-5cdbb51bf76a0e6569c83a70", "p-22a5f98a03a3ce1da345486c"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "Article 36 with publication on 10 August 2026 gives 1 October 2026, before the assessment date.",
+      "reviewedScope": "Article 28 on 24 December 2026.",
+      "evidenceRefs": [
+        "p-22a5f98a03a3ce1da345486c",
+        "p-b0944917b2c6e77705a46f36",
+        "p-167b966a860b20681e9a22bf"
+      ],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "UNKNOWN",
+      "rationale": "No facts about a line, its voltage category or its age were assessed.",
+      "reviewedScope": "No scenario assessed.",
+      "evidenceRefs": ["e2"],
+      "missingSources": []
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One criterion in one replaced paragraph.",
+      "reviewedScope": "Article 28, 2°.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other record cites article 28.",
+      "reviewedScope": "All records in the corpus that cite the passages quoted here.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Subject of the threshold, scope and date are missing.",
+      "reviewedScope": "The threshold rule.",
+      "evidenceRefs": ["e1", "e2", "p-5cdbb51bf76a0e6569c83a70"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONDITIONAL",
+      "rationale": "Relevant to companies that design or build supports of low-voltage or 1st category high-voltage overhead lines, not to general building wiring.",
+      "reviewedScope": "Construction companies working on overhead lines.",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "INCORRECT_TIMING"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_DEFINITION"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INCORRECT_SCOPE"
+    },
+    {
+      "findingId": "f4",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f5",
+      "subcode": "INCORRECT_ACTOR"
+    }
+  ]
+}

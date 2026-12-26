@@ -3,10 +3,13 @@
  * serves. Each line has a stable key, so an earlier download can be compared with today's. The
  * file holds stable English codes whatever the interface language, and no person's name.
  */
-import type { Worksite, WorkOrder } from '../api/models';
+import type { DossierLine, Worksite, WorkOrder } from '../api/models';
+import { readCsvRows } from '../shared/csv-rows';
 import type { Snag } from '../shared/snags';
-import { quantityText } from '../shared/quotations';
+import { quantityText } from '../shared/quantity-text';
 import { csvField } from '../shared/trip-csv';
+import type { PartEvidence } from './energy-rules';
+import { EXPECTED_KINDS, RECEIVED_KIND, type ProjectDocument } from './project-document-rules';
 import type { ProjectCertificate } from './project-certificates';
 
 export const SECTIONS = [
@@ -15,19 +18,13 @@ export const SECTIONS = [
   'signatures',
   'photos',
   'materials',
+  'energy',
+  'documents',
   'snags',
-] as const;
-export type Section = (typeof SECTIONS)[number];
+] as const satisfies readonly DossierLine['section'][];
+export type Section = DossierLine['section'];
 
-export interface DossierLine {
-  readonly section: Section;
-  /** Stable over time within a section. */
-  readonly key: string;
-  /** What a person named it, or the code of a listed certificate. */
-  readonly name: string;
-  readonly state: string;
-  readonly detail: string;
-}
+export type { DossierLine };
 
 export interface BookedMaterial {
   readonly item: string;
@@ -46,6 +43,10 @@ export interface DossierSources {
   /** How many photos each order has. */
   readonly photos: ReadonlyMap<string, number>;
   readonly materials: readonly BookedMaterial[];
+  /** The trades' parts of the energy evidence (BC62), while the company keeps it. */
+  readonly energy: readonly PartEvidence[];
+  /** Product, as-built and maintenance documents (ADR 0188). */
+  readonly documents: readonly ProjectDocument[];
   readonly snags: readonly Snag[];
 }
 
@@ -58,6 +59,50 @@ const certificateLine = (kind: string, stored: ProjectCertificate | null): Dossi
     .filter((part) => part != null)
     .join(' · '),
 });
+
+/**
+ * How many records show a part, then its product and thickness. A quoted line shows no use of a
+ * product, so it does not count (ADR 0117).
+ */
+function energyLine(part: PartEvidence): DossierLine {
+  const proofs = part.links.filter(({ kind }) => kind !== 'quotation').length;
+  return {
+    section: 'energy',
+    key: part.part,
+    name: part.part,
+    state: proofs > 0 && part.product !== null ? 'present' : 'not-recorded',
+    detail: [
+      String(proofs),
+      part.product,
+      part.thicknessMm === null ? null : `${String(part.thicknessMm)} mm`,
+    ]
+      .filter((one) => one !== null)
+      .join(' · '),
+  };
+}
+
+/**
+ * Each document, then the kinds a dossier expects of which there is none, and the coordinator's
+ * post-intervention file while nobody added it (ADR 0198).
+ */
+export const documentLines = (documents: readonly ProjectDocument[]): DossierLine[] => [
+  ...documents.map(({ id, kind, title, part }) => ({
+    section: 'documents' as const,
+    key: id,
+    name: title,
+    state: 'present',
+    detail: part === null ? kind : `${kind} · ${part}`,
+  })),
+  ...[...EXPECTED_KINDS, RECEIVED_KIND]
+    .filter((kind) => !documents.some((one) => one.kind === kind))
+    .map((kind) => ({
+      section: 'documents' as const,
+      key: kind,
+      name: kind,
+      state: kind === RECEIVED_KIND ? 'not-received' : 'not-recorded',
+      detail: '',
+    })),
+];
 
 /** Every line of the dossier, by section; what is not recorded is a line too, never left out. */
 export function dossierLines(sources: DossierSources): DossierLine[] {
@@ -120,6 +165,8 @@ export function dossierLines(sources: DossierSources): DossierLine[] {
       state: unit,
       detail: quantityText(quantity),
     })),
+    ...sources.energy.map(energyLine),
+    ...documentLines(sources.documents),
     ...sources.snags.map((snag) => ({
       section: 'snags' as const,
       key: snag.id,
@@ -149,36 +196,6 @@ export function dossierCsv(
   return `${[COLUMNS.map(csvField).join(','), ...rows].join('\r\n')}\r\n`;
 }
 
-/** Reads quoted or plain CSV fields, as a spreadsheet may save them again; ',' or ';'. */
-function readRows(text: string): string[][] {
-  const source = text.replace(/^\uFEFF/, '');
-  const separator = /^"?projectId"?;/.test(source) ? ';' : ',';
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = '';
-  let quoted = false;
-  for (let i = 0; i < source.length; i++) {
-    const char = source.charAt(i);
-    if (quoted) {
-      if (char !== '"') field += char;
-      else if (source.charAt(i + 1) === '"') {
-        field += '"';
-        i++;
-      } else quoted = false;
-    } else if (char === '"') quoted = true;
-    else if (char === separator) {
-      row.push(field);
-      field = '';
-    } else if (char === '\n') {
-      rows.push([...row, field.replace(/\r$/, '')]);
-      row = [];
-      field = '';
-    } else field += char;
-  }
-  if (field !== '' || row.length > 0) rows.push([...row, field]);
-  return rows;
-}
-
 /** `csvField` puts an apostrophe before a formula sign; taken off again to compare. */
 const plain = (value: string): string => value.replace(/^'(?=[=+\-@\t\r])/, '');
 
@@ -192,7 +209,8 @@ export function readDossierCsv(
   text: string,
   projectId: string,
 ): EarlierDossier | 'not-a-dossier' | 'other-project' {
-  const [header, ...rows] = readRows(text);
+  const separator = /^\uFEFF?"?projectId"?;/.test(text) ? ';' : ',';
+  const [header, ...rows] = readCsvRows(text, separator);
   if (header?.join() !== COLUMNS.join()) return 'not-a-dossier';
   const lines: DossierLine[] = [];
   let madeOn = '';

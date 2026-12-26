@@ -9,10 +9,24 @@ import {
   signal,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { EuroStandard, Fuel, N1Class, VehicleCategory, VehicleView } from '../api/models';
+import type {
+  EuroStandard,
+  Fuel,
+  N1Class,
+  N2Mass,
+  VehicleCategory,
+  VehicleView,
+} from '../api/models';
 import { CompanyProfile } from '../company/company.service';
+import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
-import { EURO_STANDARDS, FUELS, N1_CLASSES, VEHICLE_CATEGORIES } from '../shared/low-emission';
+import {
+  EURO_STANDARDS,
+  FUELS,
+  N1_CLASSES,
+  N2_MASSES,
+  VEHICLE_CATEGORIES,
+} from '../shared/low-emission';
 import { localToday } from '../shared/today';
 import {
   categoryKey,
@@ -25,7 +39,8 @@ import {
 /**
  * A vehicle's emission facts, typed from its papers (BC21, ADR 0035): fuel, category, Euro
  * standard, and since the amendment of 5 December 2026 a van's weight class and the date of first
- * registration. The Plan page checks them against the low-emission zones the company recorded.
+ * registration; since 24 December 2026 also an N2 lorry's mass, a mobile crane, a hybrid's CO2 and
+ * the letters D and E of a heavy Euro VI. The Plan page checks them against the low-emission zones the company recorded.
  */
 @Component({
   selector: 'flie-vehicle-emissions',
@@ -113,6 +128,41 @@ import {
               </select>
             </div>
           }
+          @if (category() === 'n2') {
+            <div class="field grow">
+              <label class="field-label" [for]="'mass-' + vehicle().id">{{
+                i18n.t('emissions.n2Mass')
+              }}</label>
+              <select
+                [id]="'mass-' + vehicle().id"
+                (change)="n2Mass.set($any($event.target).value)"
+              >
+                <option value="" [selected]="n2Mass() === ''">
+                  {{ i18n.t('emissions.unknown') }}
+                </option>
+                @for (option of masses; track option) {
+                  <option [value]="option" [selected]="n2Mass() === option">
+                    {{ i18n.t(massKey(option)) }}
+                  </option>
+                }
+              </select>
+            </div>
+          }
+          <div class="field grow">
+            <label class="field-label" [for]="'co2-' + vehicle().id">{{
+              i18n.t('emissions.hybridCo2')
+            }}</label>
+            <input
+              [id]="'co2-' + vehicle().id"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="999"
+              step="1"
+              [value]="co2()"
+              (input)="co2.set($any($event.target).value)"
+            />
+          </div>
           <div class="field grow">
             <label class="field-label" [for]="'registered-' + vehicle().id">{{
               i18n.t('emissions.firstRegistered')
@@ -127,6 +177,21 @@ import {
             />
           </div>
         </div>
+        @if (category() === 'n3') {
+          <label class="check">
+            <input
+              type="checkbox"
+              name="mobileCrane"
+              [checked]="crane()"
+              (change)="crane.set($any($event.target).checked)"
+            />
+            {{ i18n.t('emissions.crane') }}
+          </label>
+          <p class="muted small">{{ i18n.t('emissions.craneHint') }}</p>
+        }
+        @if (category() === 'n2' || category() === 'n3') {
+          <p class="muted small">{{ i18n.t('emissions.lettersHint') }}</p>
+        }
         <p class="muted small">{{ i18n.t('emissions.estimateHint') }}</p>
         <div class="row-actions">
           <button
@@ -157,6 +222,8 @@ export class VehicleEmissions {
   protected readonly categories = VEHICLE_CATEGORIES;
   protected readonly euros = EURO_STANDARDS;
   protected readonly classes = N1_CLASSES;
+  protected readonly masses = N2_MASSES;
+  protected readonly massKey = (mass: N2Mass): MessageKey => `emissions.n2Mass.${mass}`;
   protected readonly n1ClassLabel = n1ClassLabel;
   protected readonly euroLabel = euroLabel;
   protected readonly fuelKey = fuelKey;
@@ -165,6 +232,9 @@ export class VehicleEmissions {
   protected readonly category = signal<VehicleCategory | ''>('');
   protected readonly euro = signal<EuroStandard | ''>('');
   protected readonly n1Class = signal<N1Class | ''>('');
+  protected readonly n2Mass = signal<N2Mass | ''>('');
+  protected readonly crane = signal(false);
+  protected readonly co2 = signal('');
   protected readonly registered = signal('');
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -176,6 +246,9 @@ export class VehicleEmissions {
       this.category() !== (vehicle.category ?? '') ||
       this.euro() !== (vehicle.euroStandard ?? '') ||
       this.classSent() !== vehicle.n1Class ||
+      this.massSent() !== (vehicle.n2Mass ?? null) ||
+      this.craneSent() !== (vehicle.mobileCrane ?? false) ||
+      this.co2() !== String(vehicle.hybridCo2 ?? '') ||
       this.registered() !== (vehicle.firstRegisteredOn ?? '')
     );
   });
@@ -187,6 +260,9 @@ export class VehicleEmissions {
       this.category.set(vehicle.category ?? '');
       this.euro.set(vehicle.euroStandard ?? '');
       this.n1Class.set(vehicle.n1Class ?? '');
+      this.n2Mass.set(vehicle.n2Mass ?? '');
+      this.crane.set(vehicle.mobileCrane ?? false);
+      this.co2.set(String(vehicle.hybridCo2 ?? ''));
       this.registered.set(vehicle.firstRegisteredOn ?? '');
     });
   }
@@ -194,6 +270,14 @@ export class VehicleEmissions {
   /** A weight class belongs to a van only; it is cleared with any other category. */
   private classSent(): N1Class | null {
     return this.category() === 'n1' && this.n1Class() !== '' ? (this.n1Class() as N1Class) : null;
+  }
+
+  /** The mass belongs to an N2 lorry and the crane to N3; each is cleared with another category. */
+  private massSent(): N2Mass | null {
+    return this.category() === 'n2' && this.n2Mass() !== '' ? (this.n2Mass() as N2Mass) : null;
+  }
+  private craneSent(): boolean {
+    return this.category() === 'n3' && this.crane();
   }
 
   protected async save(): Promise<void> {
@@ -205,6 +289,9 @@ export class VehicleEmissions {
         category: this.category() === '' ? null : this.category(),
         euroStandard: this.euro() === '' ? null : this.euro(),
         n1Class: this.classSent(),
+        n2Mass: this.massSent(),
+        mobileCrane: this.craneSent(),
+        hybridCo2: this.co2() === '' ? null : Number(this.co2()),
         firstRegisteredOn: this.registered() === '' ? null : this.registered(),
         version: this.vehicle().version,
       });

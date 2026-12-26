@@ -155,6 +155,44 @@ function readLine(raw: unknown): PremiumLine | Problem {
   return { kind: raw['kind'] as PremiumKind, values };
 }
 
+/**
+ * The product facts a quotation line can hold (BC17, ADR 0166). Left out: amounts and dates, which
+ * belong to the invoice and the works, the photo, and the numbers that name a person's certificate.
+ */
+export const QUOTED_PREMIUM_FIELDS: readonly PremiumField[] = [
+  'placement',
+  'material',
+  'brand',
+  'type',
+  'area',
+  'thickness',
+  'rd',
+  'lambda',
+  'ug',
+  'u',
+  'stsNumber',
+  'pumpType',
+  'thermalPower',
+  'compressorPower',
+  'gasPower',
+  'energyLabel',
+  'efficiency',
+  'refrigerant',
+  'litres',
+  'annexCode',
+];
+
+/** The facts typed on a quotation line: undefined when left out, null when taken off. */
+export function readQuotedPremium(raw: unknown): PremiumLine | null | undefined | Problem {
+  if (raw === undefined || raw === null) return raw;
+  const line = readLine(raw);
+  if ('field' in line) return line;
+  const other = Object.keys(line.values).find(
+    (field) => !(QUOTED_PREMIUM_FIELDS as readonly string[]).includes(field),
+  );
+  return other === undefined ? line : bad(other, 'not-on-a-quotation');
+}
+
 function choice<T extends string>(raw: unknown, allowed: readonly T[]): T | null | undefined {
   if (raw === undefined || raw === null) return null;
   return allowed.find((value) => value === raw);

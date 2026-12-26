@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
   "kind": "obligation",
   "title": "VLAREM archived geotechnical borings by recognised drilling companies",
@@ -73,8 +73,9 @@
     "Annex 5.53.1 is the code of good practice for drilling; the passage text includes amendment notes dated 2009, 2014, 2017 and 2019, so the archived consolidation may not reflect later changes, including any update of the cited ISO standards or the SB260 standard specification.",
     "Whether a construction company drilling its own geotechnical holes falls under this annex, and the scope of VLAREL discipline 6, 7°, c), were not verified; the VLAREL recognition rules were not read.",
     "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines.",
-    "VLAREL (source flemish-vlarel-2010, art. 6, 7°, a), 3), wording from 1 January 2026) lists stability and geotechnical borings as discipline 3) of the drilling company recognition of art. 6, 7°, a), except those of rubrics 55.2 and 55.3 and except foundation borings, hand borings and other excluded borings; art. 6, 7°, c) is now the fire-protection equipment company, so this annex's reference to 'artikel 6, 7°, c)' appears outdated. See lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b."
+    "Research proposition, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines.",
+    "VLAREL (source flemish-vlarel-2010, art. 6, 7°, a), 3), wording from 1 January 2026) lists stability and geotechnical borings as discipline 3) of the drilling company recognition of art. 6, 7°, a), except those of rubrics 55.2 and 55.3 and except foundation borings, hand borings and other excluded borings; art. 6, 7°, c) is now the fire-protection equipment company, so this annex's reference to 'artikel 6, 7°, c)' appears outdated. See lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b.",
+    "LR5 improvement 2026-12-25: split by requirement into lk-13ad73d3-237a-4805-87bd-f5a3e969304b (recognised drilling company, with the binding articles, the VLAREL exclusions and the outdated 'artikel 6, 7°, c)' reference), lk-17203221-bdae-40c2-9801-5a1115038f3b (staff and geotechnical expert) and lk-cceb7b8a-6c00-4faa-a499-561843c0c13e (quality system). The action of this record names the annex reference 'artikel 6, 7°, c)' as the operative discipline; the successor states the current VLAREL reading."
   ],
   "secondOpinions": [
     {
@@ -84,14 +85,14 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "42afa86b5af59afe84197787f294a7ce6116100e88e0f05aaeecc6d54c388045",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: chapter 4 of annex 5.53.1 to VLAREM II was read; it requires geotechnical borings to be done by a VLAREL-recognised drilling company under a quality system, with a geotechnical expert supervising the fieldwork. The annex still names discipline 'artikel 6, 7°, c)', which the limitations rightly flag as outdated against VLAREL art. 6, 7°, a), 3). It bears on a company doing soil investigation borings."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: annex 5.53.1, chapter 4 sets three separate requirements (recognised drilling company in point 1, staff and geotechnical expert in point 1, second paragraph, quality system in the introduction), each now a separate record. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-13ad73d3-237a-4805-87bd-f5a3e969304b",
+      "lk-17203221-bdae-40c2-9801-5a1115038f3b",
+      "lk-cceb7b8a-6c00-4faa-a499-561843c0c13e"
+    ]
   }
 }

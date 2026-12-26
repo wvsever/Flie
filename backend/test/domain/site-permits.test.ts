@@ -199,6 +199,7 @@ describe("the crew's view", () => {
     gipodReference: 'SYNTH-GIPOD-1',
     gipodRequestedOn: '2026-10-01',
     gipodEnteredOn: '2026-10-30',
+    hasFile: true,
     version: 3,
     ...over,
   });

@@ -19,6 +19,8 @@ import { I18n } from '../i18n/i18n.service';
 import { Icon } from '../shared/icon';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox, type OutboxAction } from '../offline/outbox';
+import { PhotoQueue } from '../offline/photo-queue';
+import { refusalError } from '../offline/refusal';
 import {
   queuedAction,
   withQueuedActions,
@@ -128,13 +130,8 @@ abstract class WorkOrderList {
   }
 }
 
-/** The outbox keeps a refusal's reason, or `http-<status>` when the server gave none. */
-function refusalError(reason: string | null): ApiError {
-  const status = /^http-(\d{3})$/.exec(reason ?? '')?.[1];
-  return status === undefined
-    ? new ApiError(409, reason, null)
-    : new ApiError(Number(status), null, null);
-}
+/** Whose photos go to the complaint a work order was made for (ADR 0176). */
+const JOB_PHOTOS = /^\/work-orders\/[^/]+\/job$/;
 
 const STYLES = `
   textarea {
@@ -383,6 +380,14 @@ export class WorkOrderNote {
                   }}</a>
                 </p>
               }
+              @if (order.serviceJob) {
+                <!-- The appliance or the complaint it was made for (BC57, BC64, ADR 0176). -->
+                <p>
+                  <a class="btn btn-secondary" [routerLink]="['/work-orders', order.id, 'job']">{{
+                    i18n.t('serviceJob.open')
+                  }}</a>
+                </p>
+              }
               @if (
                 insulationSites().includes(order.worksiteId) &&
                 (order.state === 'assigned' || order.state === 'in-progress')
@@ -440,6 +445,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
   private readonly cache = inject(AccountCache);
   private readonly company = inject(CompanyProfile);
   private readonly outbox = inject(Outbox);
+  private readonly photos = inject(PhotoQueue);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   /** Material booking on the worker's orders: a company choice for workers, off by default. */
   readonly materials = input(true);
@@ -495,6 +501,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
    */
   private readonly onOnline = (): void => {
     void this.sendAfterReconnect(3);
+    void this.keepJobs(this.orders());
   };
 
   ngOnInit(): void {
@@ -530,6 +537,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
       if (request !== this.reloads) return;
       this.orders.set(workOrders);
       await this.cache.put('work-orders', workOrders);
+      void this.keepJobs(workOrders);
     } catch {
       if (request !== this.reloads) return;
       // Offline: keep the list on screen, or on first load show the last list this device saw.
@@ -538,7 +546,30 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Keeps what a technician needs for each job on this phone before the signal is gone, forgets it
+   * once the order is no longer theirs, and sends the photos of a complaint that still wait.
+   */
+  private async keepJobs(orders: readonly WorkOrder[]): Promise<void> {
+    const jobs = orders.filter((order) => order.serviceJob).map(({ id }) => id);
+    for (const name of await this.cache.names('job:'))
+      if (!jobs.includes(name.slice('job:'.length))) await this.cache.drop(name);
+    for (const id of jobs)
+      try {
+        await this.cache.put(`job:${id}`, await this.api.get(`/work-orders/${id}/job`));
+      } catch {
+        // No signal, or not theirs any more: what was kept stays until the list says otherwise.
+      }
+    await this.photos.load();
+    for (const { id, owner, state } of this.photos.mine())
+      if (state === 'waiting' && owner !== undefined && JOB_PHOTOS.test(owner))
+        await this.photos.upload(id);
+  }
+
   private async keepConfirmedAndReload(): Promise<void> {
+    // A list asked for earlier may miss this action, so its answer no longer counts, also while the
+    // orders are being stored below. It would undo a completion and close the customer's signature.
+    this.reloads++;
     const confirmed = this.outbox.confirmed().filter((action) => workOrderIdOf(action) !== null);
     if (confirmed.length > 0) {
       const kept = withQueuedActions(this.orders(), confirmed);

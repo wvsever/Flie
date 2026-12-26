@@ -141,7 +141,7 @@ export const AGREEMENTS: readonly Agreement[] = [
     },
     changes: null,
     successor: '200903',
-    usedIn: [],
+    usedIn: ['calendar'],
   },
   {
     number: '196413',
@@ -161,7 +161,7 @@ export const AGREEMENTS: readonly Agreement[] = [
     },
     changes: '172954',
     successor: '200903',
-    usedIn: [],
+    usedIn: ['calendar'],
   },
   {
     number: '200903',

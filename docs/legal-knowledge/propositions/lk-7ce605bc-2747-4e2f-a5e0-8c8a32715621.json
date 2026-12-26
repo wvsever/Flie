@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7ce605bc-2747-4e2f-a5e0-8c8a32715621",
   "kind": "amendment",
   "title": "Repeal of predecessor Flemish energy and EPB legislation",
@@ -75,6 +75,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "6° het decreet van 22 december 2006 houdende eisen en handhavingsmaatregelen op het vlak van de energieprestaties en het binnenklimaat voor gebouwen en tot uitvoering van een energieprestatiecertificaat en tot wijziging van artikel 22 van het REG-decreet."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-fd302fd2e5a5eb64b350201d",
+      "versionId": "1162426",
+      "versionStart": "2011-01-01",
+      "versionEnd": "",
+      "quote": "Het Energiedecreet van 8 mei 2009, behoudens titel XIV en artikel 15.2.1, 1°, treedt in werking."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-31bbefd9eb6a515c60ccf207",
+      "versionId": "1162428",
+      "versionStart": "2011-01-01",
+      "versionEnd": "",
+      "quote": "Dit besluit, behoudens artikel 10.1.2 en artikel 10.1.6 waarvan de datum van inwerkingtreding wordt bepaald door de minister, treedt in werking op 1 januari 2011."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-577ab7366011133eb893b27a",
+      "versionId": "1136056",
+      "versionStart": "2011-01-01",
+      "versionEnd": "",
+      "quote": "De Vlaamse Regering bepaalt de datum waarop de verschillende bepalingen van dit decreet in werking treden."
     }
   ],
   "actor": {
@@ -82,25 +112,43 @@
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
   },
   "action": {
-    "text": "Repeal the listed predecessor electricity, gas, energy-efficiency, regulator and EPB enactments; the 1925 electricity law repeal is limited to Flemish energy competences.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+    "text": "Repeal the listed predecessor electricity, gas, energy-efficiency, regulator and EPB enactments (points 2° to 6°). Point 1° also repeals the law of 10 March 1925 on electricity supply, limited to Flemish energy competences, but that point was excluded from commencement and its entry into force is UNKNOWN (see timing).",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
   },
   "conditions": [],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The Flemish Government sets the date on which the different provisions of the Energy Decree enter into force (Energy Decree art. 15.3.8).",
+      "evidenceIds": ["e10"]
+    },
+    {
+      "text": "Energiebesluit of 19 November 2010 art. 12.4.1 brings the Energy Decree of 8 May 2009 into force except title XIV and art. 15.2.1, 1°; under its art. 12.4.3 that besluit enters into force on 1 January 2011 (except its arts. 10.1.2 and 10.1.6). The repeals in points 2° to 6° therefore apply from 1 January 2011.",
+      "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+    },
+    {
+      "text": "The repeal of the law of 10 March 1925 in point 1° was excluded from that commencement. No archived Flemish Government decision bringing art. 15.2.1, 1° into force was found, so whether that repeal is in force is UNKNOWN.",
+      "evidenceIds": ["e2", "e8", "e10"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Article 15.2.1. Verify commencement and surviving transitional provisions before excluding a historical source.",
-    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule.",
+    "LR5 improvement 2026-12-24: commencement added from Energy Decree art. 15.3.8 and Energiebesluit 2010 arts. 12.4.1 and 12.4.3. Points 2° to 6° apply from 1 January 2011. Point 1° (law of 10 March 1925) was excluded from commencement and its entry into force is UNKNOWN; no later commencement decision is archived. The Codex note on art. 15.2.1 says the same but is a publisher note, not law."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
-    "propositionSha256": "2925fb81f569cc888d0bd344484d2f9cd212612d8e639fcec53fc14a0c22478d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 15.2.1 of the Flemish Energy Decree and the neighbouring transitional articles were read; the seven quotes are exact and list the repealed laws, including the EPB decree of 22 December 2006. It tells a company supplying EPB data that the Energy Decree, not the 2006 decree, is the source to read; the saved text gives no commencement date and the proposition claims none."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2011-01-01",
+      "evidenceIds": ["e8", "e9", "e10"],
+      "note": "Start of the repeals in points 2° to 6° of art. 15.2.1 of the Energy Decree. Art. 12.4.1 of the Energiebesluit of 19 November 2010 brings the decree into force, and art. 12.4.3 sets 1 January 2011. The date does not cover point 1° (law of 10 March 1925): art. 12.4.1 excludes it, and no decision that starts it is archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "A repeal has no end date; no later act reviving the repealed decrees was checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

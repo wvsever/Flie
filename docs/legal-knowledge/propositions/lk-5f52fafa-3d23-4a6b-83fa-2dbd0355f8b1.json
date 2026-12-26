@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5f52fafa-3d23-4a6b-83fa-2dbd0355f8b1",
   "kind": "financial",
-  "title": "Investment deduction for fixed assets acquired or created from 1 January 2025 (Income Tax Code arts. 69 and 201 as replaced by the Act of 12 May 2024, art. 201 amended by the Act of 18 December 2025): basic deduction 10% (plus 10 points for digital assets), increased thematic deduction 40% (30% for companies that are not small, up to tax year 2026; that rule is repealed from tax year 2027) or technology deduction 13.5%, one category per asset",
+  "title": "Investment deduction for fixed assets acquired or created from 1 January 2025 (Income Tax Code arts. 69 and 201 as replaced or amended by the Acts of 12 May 2024 and 18 December 2025): basic deduction 10% (for companies: small companies; 10 points more for digital assets), or increased thematic deduction 40%, or technology deduction 13.5%, one category per asset; the lower thematic rate of 30% for companies that are not small applied only up to tax year 2026",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -245,15 +245,20 @@
       "evidenceIds": ["e5", "e13"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Past exception, up to tax year 2026 only: for companies that are not small the increased thematic deduction was 30% (art. 201 § 2). It is repealed from tax year 2027 and must not be used for that or a later tax year.",
+      "evidenceIds": ["e8", "e14", "e15"]
+    }
+  ],
   "timing": [
     {
       "text": "Applies to fixed assets acquired or created from 1 January 2025; earlier assets stay under the former rules.",
       "evidenceIds": ["e9", "e10", "e11"]
     },
     {
-      "text": "The Act of 18 December 2025 (published 30 December 2025), art. 32, 7°, repeals art. 201 § 2, the 30% thematic rate for companies that are not small, with effect from tax year 2027 (art. 33, second paragraph); the rate that then applies to those companies was not read in a consolidated Income Tax Code and is unknown here.",
-      "evidenceIds": ["e14", "e15", "e21"]
+      "text": "The Act of 18 December 2025 (published 30 December 2025), art. 32, 7°, repeals art. 201 § 2, the 30% thematic rate for companies that are not small, with effect from tax year 2027 (art. 33, second paragraph); art. 69 itself then states only the 40% rate. Whether another provision sets a different rate for those companies is unknown, because the consolidated Income Tax Code is not archived.",
+      "evidenceIds": ["e14", "e15", "e21", "e3"]
     },
     {
       "text": "For assets acquired or created from 1 January 2025 (art. 33, first paragraph), the same Act moves the 10-point digital increase for small companies from art. 201 § 1, 1° to a new art. 201 § 1, 1°/1 (art. 32, 2° and 3°) and repeals the third paragraph of art. 69/1 § 1 (art. 30). That paragraph, as inserted by art. 5 of the Act of 12 May 2024, allowed the increased thematic deduction only for fixed assets for which no regional aid is requested, except in cases set by the King; since art. 33 makes the repeal apply to assets acquired or created from 1 January 2025, the same date from which the new regime applies, the restriction does not apply to the assets this record covers.",
@@ -262,8 +267,8 @@
   ],
   "quantities": [
     {
-      "text": "Basic deduction 10% (raised by 10 percentage points for digital fixed assets); increased thematic deduction 40%, or 30% for companies that are not small (art. 201 § 2, applicable up to tax year 2026, see timing); technology deduction 13.5%. For companies the 10% basic rate read here is that of art. 201 § 1, 1° (small companies); the basic rate for companies that are not small and the rates for natural persons (art. 70) were not read.",
-      "evidenceIds": ["e2", "e3", "e4", "e6", "e8"]
+      "text": "Basic deduction 10% (raised by 10 percentage points for digital fixed assets); increased thematic deduction 40% (up to tax year 2026 it was 30% for companies that are not small, art. 201 § 2, since repealed); technology deduction 13.5%. For companies the 10% basic rate read here is that of art. 201 § 1, 1° (small companies); the basic rate for companies that are not small and the rates for natural persons (art. 70) were not read.",
+      "evidenceIds": ["e2", "e3", "e4", "e6", "e8", "e14", "e15"]
     }
   ],
   "limitations": [
@@ -272,9 +277,8 @@
     "The extracted Justel text replaces accented letters, the degree sign and the section sign with a replacement character; quotes are cut to avoid them, so some stop mid-phrase. Read the original before relying on wording or numbers.",
     "Exclusions in art. 75 (including the new climate exclusion, see the separate proposition), the carry-forward rules and the definition of a small company (Companies Code) were not read in full. Later amendments to arts. 69 and 201 after February 2026 were not checked.",
     "For Flie: no product rule; tax deductions are the company's accountant's matter. Recorded because equipment and vehicle records in Flie may feed the asset register.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "LR5 improvement 2026-12-11: two independent reviews (CURRENCY, MAJOR) found that the archived Act of 18 December 2025 on various provisions (act-2025-12-18-various-tax, arts. 30, 32 and 33) amends art. 201 after the Act of 12 May 2024, so the earlier note that later amendments were not checked missed it. The 30% rate is now bounded to tax years up to 2026 and the restructured digital increase and the art. 69/1 change are recorded as timing claims. The basic rate for companies that are not small and the rate applicable to them for the thematic deduction from tax year 2027 stay unknown; the consolidated Income Tax Code was not read. Amendments after the Act of 18 December 2025 were not checked.",
-    "LR5 improvement 2026-12-11 (run-lr5-opus-i90): review B (COVERAGE, MINOR): the repealed third paragraph of art. 69/1 § 1 (regional-aid restriction of the thematic deduction) was read in art. 5 of the Act of 12 May 2024 (p-195f694d210cc512c4eabe1f) and is now stated in timing with the scope of its repeal (art. 30 with art. 33, first paragraph, of the Act of 18 December 2025); the note that it was not read was removed."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "The basic rate for companies that are not small, and any special thematic rate for them from tax year 2027, are unknown. Amendments after the Act of 18 December 2025 were not checked."
   ],
   "secondOpinions": [
     {
@@ -284,5 +288,18 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e9", "e18"],
+      "note": "Date from which assets must be acquired or created: art. 21 of the Act of 12 May 2024, and art. 33 of the Act of 18 December 2025 for its arts. 30, 31 and 32, 1° to 6°."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived texts for the deduction; later amendments not checked. The former 30% rate ended separately: art. 201 § 2 is repealed from tax year 2027 (art. 32, 7°)."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

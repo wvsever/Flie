@@ -1,0 +1,773 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56027c15bb1aa38f446180f2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:50Z",
+  "completedAt": "2026-12-26T04:13:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+    "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+    "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+    "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+    "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+    "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+    "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+    "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+    "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+    "lk-d34183e1-c060-45d3-bc11-06835b259b8a"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10330 propositions, worktree at main 380015697522 with the ten corrections; no error or warning on the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10330 records, 4747 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-d49d624e-f1b6-414d-b44d-6e5b63e2f330 and validate.history fr-7b2735c7-0621-4394-8c8d-f3afd245919e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 10 records at main 380015697522, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-56027c15bb1aa38f446180f2, fence 3205 (scope improvement:lp-839b1c20bc6d117554f1ab97), routed by improvement.plan fr-5536f82f-018d-43cb-ad20-a6b072106099. Findings handled: the blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; the MAJOR finding (lk-b2b131dd: point 6.1.1 doubling for machinery lifting persons) and all MINOR findings resolved, none dismissed; no split, merge or supersession. Twins not edited (outside the package): lk-33d7b75e (Directive textile sling coefficient) and the Regulation records lk-23b12f89 and lk-2fe4cd3b state working coefficients without the point 6.1.1 doubling; 85 Directive 2006/42/EC records on main carry no applicationUntil.",
+  "items": [
+    {
+      "propositionId": "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+      "inputSha256": "fadb977d65299a599896b01c02988fe48b80d6a15278a673c9a63d09b5089987",
+      "outputSha256": "7cedd35835933580f2335a912d5ff5ab5c44b21c09cf56f58cb1d95f41c7a65c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8ac18cd8d1f0ca68022d498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    },
+    {
+      "propositionId": "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+      "inputSha256": "9fe6ae8274332cb6c2b0290756c88506c04e1cc993c39f05c345c2c8f642e7c3",
+      "outputSha256": "2a100d3744073db09c9cf4878383469ebf7e895cf7a100ca03e6a62ee8773ea6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Point 3.3.5 sits in Annex I Part 3, which applies only to machinery presenting hazards due to mobility (Part 3 heading and 3.1.1 a); the record does not state this scope.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition: machinery presenting hazards due to its mobility (Annex I Part 3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. Annex I Part 3 (p-59600590ae86543e3ea22cbb) is headed 'AANVULLENDE ESSENTIËLE VEILIGHEIDS- EN GEZONDHEIDSEISEN OM DE GEVAREN TE VERHELPEN TE WIJTEN AAN DE MOBILITEIT VAN MACHINES' and applies to 'Machines waaraan gevaren in verband met de mobiliteit zijn verbonden'. A condition with this scope and the point heading was added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-59600590ae86543e3ea22cbb"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: scope condition added; point 3.3.5 sits in Annex I Part 3, which covers machinery presenting hazards due to its mobility.; LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    },
+    {
+      "propositionId": "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+      "inputSha256": "5f0e7383044a76777632e89856cf1bed14a6ab96bf038f9ad3c1638d44246d8a",
+      "outputSha256": "e46ba76ccc2ceb93f9d7e7e0dc20c5ccf0d8281925e23c99c9397f9a62c2663c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. Cross-reference added to the matching Regulation record: lk-9b1d0831-cd4c-412a-844e-21181b902f62.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. Cross-reference added to the matching Regulation record: lk-9b1d0831-cd4c-412a-844e-21181b902f62.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78ba41d93c7fd1f22faeee60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    },
+    {
+      "propositionId": "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+      "inputSha256": "321d1f6f6d01964fc49ecaecb20fdb8472a373a419d6c3290b36ded9d03ed998",
+      "outputSha256": "1a962fb675ec2dea80196125e4be8c753249627e21ff7b9e739c009a4bab0fc2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e8f0b6a9500190c8da4313d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    },
+    {
+      "propositionId": "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+      "inputSha256": "68accbcd9e7c26fcd940ec0abaa8205b05136ad9ba0f21235830125a1c31dd93",
+      "outputSha256": "def9cd19a432a17294f3af1194de237e30e1329bb4bc0afa076d1ca487dde0f1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I 6.1.1 (passage p-851996009f9512abcb30cabd) states that the working coefficients for components set in points 4.1.2.4 and 4.1.2.5 are not sufficient for machinery for lifting persons and must as a rule be doubled. The record presents 4 as the general coefficient for lifting chains without this cross-referenced derogation, which is material for person-lifting machinery (construction hoists, mobile elevating work platforms); no Directive record for 6.1.1 exists to link as EXCEPTION_TO.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition/exception: for machinery for lifting persons (Annex I Part 6, point 6.1.1) the 4.1.2.4 chain coefficient is not sufficient and must as a rule be doubled; cite 6.1.1 or create and link a separate 6.1.1 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Annex I point 6.1.1 (p-851996009f9512abcb30cabd) reads 'De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruikscoëfficiënten voor componenten zijn niet voldoende voor machines die bestemd zijn voor het heffen of hijsen van personen en moeten in de regel worden verdubbeld.' Added as evidence e4, as an exception and in the quantity (as a general rule 4; as a general rule doubled for machinery intended for lifting persons).",
+          "resolutionEvidence": ["e4", "p-851996009f9512abcb30cabd"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-a f2] Point 4.1.2.4 concerns chains used on lifting machinery (sheaves, drums, rollers, ropes and chains), so the duty falls on the manufacturer of the lifting machinery; separate lifting accessories are covered by 4.1.2.5(b) (short-link welded chains, coefficient as a rule 4). 'Manufacturer of lifting chains' blurs the two.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: manufacturer of lifting machinery (or its authorised representative) for chains used directly for lifting on that machinery; mention 4.1.2.5(b) separately if wanted.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. The quoted sentence sits under '4.1.2.4. Schijven, trommels, rollen, kabels en kettingen' and the point closes with the testing duty of 'de fabrikant of diens gemachtigde' for each chain type used directly for lifting the load; chains as lifting accessories are in point 4.1.2.5(b). The actor is now the manufacturer of the machinery or its authorised representative for chains used on the machinery; a limitation names point 4.1.2.5(b) as not stated here.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-9898ac6a79d5f076470ac7ac"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f3] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. Cross-reference added to the matching Regulation record: lk-db6083d0-4362-4c6c-8afe-5574611e55eb.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex I 6.1.1 second paragraph says the working coefficients of points 4.1.2.4 and 4.1.2.5 are not sufficient for machinery for lifting persons and must as a rule be doubled; the record presents 4 as the general value without this derogation, which overstates the value for person-lifting machinery (hoists, MEWPs) used in construction.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception: for machinery intended for lifting persons, the coefficient must as a rule be doubled (Annex I 6.1.1, passage p-851996009f9512abcb30cabd).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolutionNote": "Accepted. Annex I point 6.1.1 (p-851996009f9512abcb30cabd) reads 'De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruikscoëfficiënten voor componenten zijn niet voldoende voor machines die bestemd zijn voor het heffen of hijsen van personen en moeten in de regel worden verdubbeld.' Added as evidence e4, as an exception and in the quantity (as a general rule 4; as a general rule doubled for machinery intended for lifting persons).",
+          "resolutionEvidence": ["e4", "p-851996009f9512abcb30cabd"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The quoted sentence is point 4.1.2.4 (chains on lifting machinery), so the duty falls on the manufacturer of the lifting machinery; lifting chains as accessories have a parallel rule in 4.1.2.5 b) (short-link welded chains, also 4 as a rule).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Actor: manufacturer or authorised representative of lifting machinery (Annex I 4.1.2.4); mention 4.1.2.5 b) separately if wanted.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f5",
+          "resolutionNote": "Accepted. The quoted sentence sits under '4.1.2.4. Schijven, trommels, rollen, kabels en kettingen' and the point closes with the testing duty of 'de fabrikant of diens gemachtigde' for each chain type used directly for lifting the load; chains as lifting accessories are in point 4.1.2.5(b). The actor is now the manufacturer of the machinery or its authorised representative for chains used on the machinery; a limitation names point 4.1.2.5(b) as not stated here.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-9898ac6a79d5f076470ac7ac"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f3] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f6",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. Cross-reference added to the matching Regulation record: lk-db6083d0-4362-4c6c-8afe-5574611e55eb.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9898ac6a79d5f076470ac7ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: actor narrowed to the manufacturer of the machinery on which the chains are used under point 4.1.2.4; the point 6.1.1 rule for machinery intended for lifting persons (coefficients as a general rule doubled) added as an exception and to the quantity. Chains used as lifting accessories follow point 4.1.2.5(b) (short-link welded chains, coefficient as a general rule 4), which this record does not state.; LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    },
+    {
+      "propositionId": "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+      "inputSha256": "d08ff7af8151a4456d064deeacc14dd363b3bdf5cc4190c37683e201edb673f8",
+      "outputSha256": "e8ade440b4bf7585a7ca9cc8ea4c6c7574fcf85a683ca4bfa930d955e2a62a06",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. Cross-reference added to the matching Regulation record: lk-7a950706-09c4-48b3-a0a2-f273964dbb38.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. Cross-reference added to the matching Regulation record: lk-7a950706-09c4-48b3-a0a2-f273964dbb38.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    },
+    {
+      "propositionId": "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+      "inputSha256": "a9f49e29405be002f90113db525b68f3c5268bb320eddba72e96b80904f08eb5",
+      "outputSha256": "0fb9c9415955f97a5d3bf6c97d35963ce51c492626351361672e0a7167d0a2c9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Point 4.3.2 requires the information to be borne on the lifting accessory, or on a label or equivalent securely fixed where marking on the accessory is impossible, legibly and where it does not disappear through wear (p-f035a7b7ccec3d744a6c5cea); the action says only 'identify material'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Action: mark material identification on the lifting accessory (or on a firmly attached label) where needed for safe use.",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION",
+          "id": "f2",
+          "resolutionNote": "Accepted. Point 4.3.2 reads 'Hijs- en hefgereedschappen moeten de volgende informatie dragen:', provides that where this is impossible the information goes on 'een etiket of een ander gelijkwaardig middel' securely fixed to the accessory, and requires it to be legible and placed where it cannot disappear through wear. The action and two conditions now say so.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-f035a7b7ccec3d744a6c5cea"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08e9d744b30d176880638d72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f035a7b7ccec3d744a6c5cea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: action states that the information is borne on the lifting accessory, with the label alternative and the legibility and placement requirements of point 4.3.2. The other item of point 4.3.2, the maximum working load, is not stated here.; LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    },
+    {
+      "propositionId": "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+      "inputSha256": "9b275d8e3d49329f8441f576ca6f12e20a4c2e5b3ddc7a94dacf1add4addef72",
+      "outputSha256": "c378df51856c58d360aa023592d631b977b9d315e0ff9e798cd57a844fe46eca",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Point 3.6.1 applies within Annex I Part 3 (machinery presenting hazards due to mobility, 3.1.1 a), not only 'mobile machinery' in a loose sense; the actor carries this without a cited condition.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition citing the Part 3 mobility scope (passage p-59600590ae86543e3ea22cbb).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. Annex I Part 3 (p-59600590ae86543e3ea22cbb) is headed 'AANVULLENDE ESSENTIËLE VEILIGHEIDS- EN GEZONDHEIDSEISEN OM DE GEVAREN TE VERHELPEN TE WIJTEN AAN DE MOBILITEIT VAN MACHINES' and applies to 'Machines waaraan gevaren in verband met de mobiliteit zijn verbonden'. A condition with this scope and the point heading was added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-59600590ae86543e3ea22cbb"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8ac18cd8d1f0ca68022d498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: scope condition added; point 3.6.1 sits in Annex I Part 3, which covers machinery presenting hazards due to its mobility.; LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    },
+    {
+      "propositionId": "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+      "inputSha256": "8c2e0bf854b520d5487df62db4cbc860ce61cf965155dc3326e91ab57960f989",
+      "outputSha256": "ce1c963180811522262619f40454889cf7557d7eb73e284d705d22f8d7399acd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    },
+    {
+      "propositionId": "lk-d34183e1-c060-45d3-bc11-06835b259b8a",
+      "inputSha256": "9c1e3acf2e2391d6591d751f9a22d4c346613c191a7f4f2c30e22350cc964190",
+      "outputSha256": "aac7051d4db57d30feb88da5f26f2e53b39d02ce0bbb734c87cff2185f049f7e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex I of Directive 2006/42/EC is repealed by Regulation (EU) 2023/1230 art. 51(2) from 20 January 2027 (art. 54 application date; art. 52(1) transitional making available of products placed on the market before that date), read in the archived consolidated texts. The record states no validity end; add the repeal date and a successor/replacement link to the matching Regulation Annex III record so the Directive duty is not retrieved as current for products placed on the market from 20 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing/validity: Directive 2006/42/EC Annex I applies to products placed on the market before 20 January 2027; link the successor Regulation (EU) 2023/1230 Annex III record.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The archived consolidated text (30 May 2026) is current, but Regulation (EU) 2023/1230 art. 50 repeals the directive from 20 January 2027 (art. 54) with art. 52 transition for products placed on the market before that date; the record names the transition but not the end date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027 (Regulation 2023/1230 arts. 50, 52, 54).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. The archived Dutch text of Regulation (EU) 2023/1230 reads in Article 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.' (the repeal is Article 51(2), not Article 50), in Article 54 'Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ .' and in Article 52(1) that Member States do not impede products placed on the market under the Directive before that date. The record now has timing claims, legalValidity.applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) with the transitional rule, and a title prefix 'Until 19 January 2027'. No matching ACTIVE Regulation record was identified in a title and quote search, so no successor link was added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "p-26ead602469a1923ba8f064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."],
+      "notes": "LR5 improvement 2026-12-26: end of application added from the archived Dutch text of Regulation (EU) 2023/1230 (Articles 51(2), 52(1) and 54, corrigendum C1); the Directive requirement applies until 19 January 2027. Article 52(1) covers products placed on the market before 20 January 2027; it does not mention machinery first put into service from that day without having been placed on the market."
+    }
+  ]
+}

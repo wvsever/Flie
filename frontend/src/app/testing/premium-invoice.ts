@@ -56,6 +56,7 @@ export function premiumInvoice(...nets: readonly number[]): InvoiceDetail {
       creditsLineId: null,
       releasedByLineId: null,
       creditedBy: null,
+      vat: null,
     })),
     project: {
       id: 'p1',
@@ -66,6 +67,7 @@ export function premiumInvoice(...nets: readonly number[]): InvoiceDetail {
     credited: null,
     creditNotes: [],
     earlierDocuments: [],
+    vatBefore: null,
   };
 }
 
@@ -94,6 +96,7 @@ export function premiumRecord(region: PremiumSite['region']): PremiumRecord {
           addedAt: '2026-11-20T14:00:00Z',
         },
       ],
+      quoted: {},
     },
     statements: [],
   };

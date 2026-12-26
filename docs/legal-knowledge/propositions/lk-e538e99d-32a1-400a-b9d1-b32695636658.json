@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e538e99d-32a1-400a-b9d1-b32695636658",
   "kind": "reference",
-  "title": "RSZ instructions 2026/4 (not law): since 1 April 2007 posted employees temporarily or partly working in Belgium are declared to RSZ, posted self-employed to RSVZ, feeding the Limosa register",
+  "title": "RSZ instructions 2026/4 (not law), read with Programme Act (I) 2006 art. 137: posted employees temporarily or partly working in Belgium are declared to RSZ (since 1 April 2007); posted self-employed persons are declared to RSVZ, since 1 January 2019 only when they work in a risk sector; both feed the Limosa register",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-780d9ef1-f339-41fe-8732-1c158757b304"],
   "evidence": [
@@ -45,41 +45,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De meldingen voeden, samen met andere gegevens, het kadaster « LIMOSA » dat beoogt een centrale gegevensbron te bieden voor de buitenlandse tewerkstelling in België ."
+    },
+    {
+      "id": "e5",
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+      "passageId": "p-32fb0c4d6e5f9900838228e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die in Belgi� tijdelijk of gedeeltelijk een of meerdere zelfstandige activiteiten uitoefenen, behorende tot de in punt 6� beoogde risicosectoren"
+    },
+    {
+      "id": "e6",
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5",
+      "passageId": "p-32fb0c4d6e5f9900838228e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(3)<W 2015-11-16/05, art. 47, 2), 026; Inwerkingtreding : 01-01-2019>"
     }
   ],
   "actor": {
-    "text": "Posted employees temporarily or partly working in Belgium who habitually work abroad or were recruited abroad (in principle not subject to Belgian social security); posted self-employed persons.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Posted employees temporarily or partly working in Belgium who habitually work abroad or were recruited abroad (in principle not subject to Belgian social security); posted self-employed persons who carry out an activity in Belgium that belongs to a risk sector.",
+    "evidenceIds": ["e1", "e2", "e5"]
   },
   "action": {
-    "text": "Must be declared to RSZ (employees) or RSVZ (self-employed); the declarations feed the LIMOSA cadastre of foreign employment in Belgium.",
-    "evidenceIds": ["e1", "e3", "e4"]
+    "text": "Must be declared to RSZ (employees) or RSVZ (self-employed in a risk sector); the declarations feed the LIMOSA cadastre of foreign employment in Belgium.",
+    "evidenceIds": ["e1", "e3", "e4", "e5"]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [
     {
-      "text": "From 1 April 2007.",
+      "text": "Employees: from 1 April 2007.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Self-employed persons: the definition limited to risk sectors (art. 137, 8°) is in force from 1 January 2019.",
+      "evidenceIds": ["e5", "e6"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Research package rq-71af04c0a241fb4dded16096e937e0fb. Source is an RSZ administrative instructions page (Instructies 2026/4, socialezekerheid.be), an administrative explanation and not legislation; it binds neither courts nor companies. The legal basis is the Programme Act (I) of 27 December 2006, arts. 137 et seq., and the royal decree of 20 March 2007. Effective dates of the page are not recorded.",
     "The other assigned passages of this page are site navigation (DmfA and contribution menus) and yield no claim.",
-    "Overlaps with lk-38cf0f3c-6ea5-4d9f-ba25-6357660b7059 (RSZ guidance on which employees fall under Limosa, other source); this proposition only adds the start date and the RSZ/RSVZ split. Since 1 January 2019 the self-employed declaration applies only in risk sectors (lk-f77164ce-01a4-4c8a-b8c7-1229f386296f), which this page does not mention.",
+    "Overlaps with lk-38cf0f3c-6ea5-4d9f-ba25-6357660b7059 (RSZ guidance on which employees fall under Limosa, other source); this proposition only adds the start date and the RSZ/RSVZ split. The RSZ page does not mention that the self-employed declaration is limited to risk sectors; that limit comes from art. 137, 8° of the Programme Act, and the sectors are listed in lk-f77164ce-01a4-4c8a-b8c7-1229f386296f.",
     "No executable rule; empty collections do not imply absence. Not legal advice."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "faa62ea2e9fb50ddab1dbaf513a4f6525041026ae83440b5d98688aa006ff606",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read the RSZ instructions introduction page (guidance, not law); the start on 1 April 2007, the RSZ and RSVZ split and the Limosa register match. It is reference context for posted-worker checks."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -87,5 +102,18 @@
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-01-01",
+      "evidenceIds": ["e6"],
+      "note": "Start of the risk-sector limit for posted self-employed persons, the latest start among the parts of this record. The declaration of posted employees already applies from 1 April 2007 (e1)."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

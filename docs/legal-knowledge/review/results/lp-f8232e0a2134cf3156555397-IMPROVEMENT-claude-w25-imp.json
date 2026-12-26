@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f8232e0a2134cf3156555397",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "4d9d48529667849e6af19d5f70baf5616283d6ae",
+  "startedAt": "2026-12-24T19:05:37Z",
+  "completedAt": "2026-12-24T19:14:40Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    }
+  ],
+  "assigned": ["lk-3c3483c4-5e90-427f-a9fa-965e8ccb8a75"],
+  "items": [
+    {
+      "propositionId": "lk-3c3483c4-5e90-427f-a9fa-965e8ccb8a75",
+      "inputSha256": "cdd5afac16b7d1bee106613bcb87dadac927af4559a53e8abbdaf3e44d28bf31",
+      "outputSha256": "c22431317a5f13243aa15a2ebe10335d4250e62eb272d146798fd299f23edc13",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1", "e4"],
+          "explanation": "[Opus a f1] The Ghent partly derogating provision placed directly under the heading of art. 26.2 (p-ebf7f2dbc7f56f0ed74e3fbf) states that the principles of the preceding Ghent supplementary provision of art. 26 apply to category 1 and 2 and specific works 'met inbegrip van de daarin vermelde termijnen', unless the permit or prior agreements with the City provide otherwise. That supplementary provision (p-7683de519c08418c654d433f) requires the residents' letter to be delivered at the latest 7 calendar days before the start where the works affect mobility in or accessibility of one or more streets; the 48-hour information of art. 26.2 is itself called 'deze brief' in the next sentence. So for such works the binding Ghent term is 7 calendar days, not 48 hours. The record states 'at least 48 hours' as the only term and its limitation calls the reach of the proviso 'not stated', which understates an express text and would give an office reminder that is too late for most street works; the title also labels the 48-hour Code duty itself as the 'Ghent partly derogating provision', whereas in the PDF the derogating box is the one-sentence proviso.",
+          "proposedCorrection": "Add an exception (evidence: the art. 26.2 proviso sentence and the 7-calendar-day sentence of the art. 26 supplementary provision): where the works affect mobility in or accessibility of one or more streets, the residents' letter is delivered at the latest 7 calendar days before the start (lk-9c5129b6), unless the permit or prior agreements with the City provide otherwise; keep 48 hours as the minimum for other category 1, 2 and specific works. Replace the limitation that says the reach is not stated, and describe the 48-hour list as the Code text of art. 26.2 to which the Ghent proviso applies.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified on PDF pages 26-27. The art. 26.2 'Deels afwijkende bepaling Stad Gent' reads: 'De principes van voorgaande aanvullende bepaling zijn van toepassing, met inbegrip van de daarin vermelde termijnen, tenzij anders voorzien in de vergunning of op basis van voorafgaande afspraken met de Stad Gent' (e8, p-ebf7f2dbc7f56f0ed74e3fbf), and the preceding supplementary provision requires 'de bewonersbrief uiterlijk 7 kalenderdagen vóór de start van de werken' where works affect mobility in and/or accessibility of one or more streets (e9, p-7683de519c08418c654d433f); art. 26.2 calls the 48-hour written information 'deze brief' (e10, p-f76a9bcdf6b63d95926d69d0). The express words 'met inbegrip van de daarin vermelde termijnen' support reviewer a over reviewer b's note that the interaction is rightly left open. Added the 7-calendar-day term with its permit/prior-agreement proviso to the action, a new condition, timing[0] and quantities, replaced the limitation that called the proviso's reach unstated (it now bounds only the residual point that the text does not expressly say the bewonersbrief and the 48-hour letter are one document), kept 48 hours as the minimum otherwise, and updated the Flie note.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "p-7683de519c08418c654d433f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] In the archived PDF (page 27) the Ghent 'Deels afwijkende bepaling' box under art. 26.2 holds only the sentence applying the principles and terms of the Ghent supplementary provision. The 48-hour written-information duty and its list are the reproduced VVSG Code text below the box. The title's '(... Ghent partly derogating provision)' attributes the 48-hour duty to the Ghent addition. That has no legal effect, since both parts bind in Ghent, but it misdescribes the provenance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Say 'art. 26.2 (category 1 and 2 and specific works, Code text; the Ghent partly derogating provision adds the supplementary-provision principles and terms)', or drop the parenthetical attribution.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified on PDF page 26-27: under '26.2. Werken van categorie 1 en 2 en specifieke werken' the 'Deels afwijkende bepaling Stad Gent' box holds only the sentence applying the supplementary-provision principles and terms (e8); the 48-hour duty and list follow as Code text (e1-e3). Title now reads 'Code text, to which the Ghent partly derogating provision applies the principles and terms of the Ghent supplementary provision'.",
+          "resolutionEvidence": ["e4", "e8", "e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021: no later version is archived; currency after that date stays unknown.",
+        "Decision of the Ghent college of mayor and aldermen setting the entry into force of NINF chapter III (art. 69): not archived; chapter III's force on any date stays unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-24: added the 7-calendar-day term that the art. 26.2 Ghent partly derogating provision applies to works affecting mobility or accessibility of streets (unless the permit or prior agreements provide otherwise), replaced the 'reach not stated' limitation and corrected the title's provenance; 48 hours stays the minimum otherwise. No split; no typed edges added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9755 propositions, no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9755 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-7f2a1084-c62d-4d51-a618-5b44bd6dc95e; validate.history fr-3fe9c9a9-84f8-4be3-9440-e3b1cf0edc86",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true; no ERROR diagnostics"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scr-claude-w25-imp-lp-f8232e0a2134cf3156555397/result",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Improvement of lk-3c3483c4-5e90-427f-a9fa-965e8ccb8a75 after the blind Opus initial reviews of lp-9eb604e3012365f7ae2689ae. REMARKS records lk-3706cf84-71bc-4398-9874-adf8414df3b9 and lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08 left unchanged: their MINOR remarks do not mislead about a duty. Related unassigned records not edited: lk-9c5129b6-66ae-407b-b992-a2c3e7bfaf15 (states the 7-day term; its limitation that one letter may or may not meet both terms is consistent) and lk-0c8add47-2095-4c99-b972-a5fb1f539d60 (says the term of the additional letter is unknown, although the art. 26.2 proviso applies the supplementary-provision terms to category 1, 2 and specific works)."
+}

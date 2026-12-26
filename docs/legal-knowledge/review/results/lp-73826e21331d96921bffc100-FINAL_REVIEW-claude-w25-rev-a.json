@@ -1,0 +1,667 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-73826e21331d96921bffc100",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "402baf6cb1618b4cbc48c44c93df2c6158e8b4ce",
+  "startedAt": "2026-12-24T16:47:53Z",
+  "completedAt": "2026-12-24T16:54:14Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000117",
+    "lk-7016b71a-2f4a-42a2-af92-000000000118",
+    "lk-7016b71a-2f4a-42a2-af92-000000000119",
+    "lk-7016b71a-2f4a-42a2-af92-000000000120",
+    "lk-7016b71a-2f4a-42a2-af92-000000000121",
+    "lk-7016b71a-2f4a-42a2-af92-000000000122"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000117",
+      "inputSha256": "d180139ef2b6a4c519ef548cc547640272644fd77767460254389816cfe92b31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "Soil Decree art. 31 (flemish-soil-decree-2006, version 1329949, in force from 12 February 2018 until a date to be set by the Flemish Government; the same text appears in the archived consolidation valid on 1 January 2027) imposes, for risk land on which according to the land information register no orienting soil investigation has yet been carried out, an independent one-time orienting soil investigation whose report must reach OVAM: § 1, 1° and § 2, 1°: by the operator of a risk establishment marked 'O' in VLAREBO annex 1 whose exploitation began before 29 October 1995, before 31 January 2027; § 1, 2° and § 2, 2°: by the owner of land on which annex 1 establishments with exploitation begun before 29 October 1995 were operated, before 31 December 2021 if at least one is 'B', before 31 December 2023 if 'A' and none 'B', and before 31 January 2027 if all are 'O'; § 3 exempts an owner who did not operate them, acquired the land afterwards and used it only privately, on OVAM's decision. For an A or B establishment the owner duty (§ 1, 2°) is not stated or bounded; its deadlines have passed but it remains relevant to a land owner who did not operate the establishment where no investigation is registered. The operator schedules of arts. 61 and 62 are correctly stated.",
+          "proposedCorrection": "Add to the limitation that Soil Decree art. 31 imposes a separate owner duty for land with annex 1 establishments begun before 29 October 1995 where no orienting investigation is registered (A: before 31 December 2023; B: before 31 December 2021), subject to the § 3 exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The statement that the row rarely applies to a construction company's site work because temporary and mobile establishments are excluded by art. 21 overgeneralises. DABM art. 5.1.1, 10° and 11° (archived, version from 3 November 2026) limit those categories to establishments and activities designated by the Flemish Government, and temporary ones to at most one year when linked to a construction site and without lasting effects on people and the environment. The record also lists DABM art. 5.1.1 as not read although it is archived.",
+          "proposedCorrection": "State that only Government-designated mobile or transportable establishments and Government-designated temporary establishments (at most one year for a construction site, no lasting effects) are excluded, citing DABM art. 5.1.1, 10° and 11°, and that the designation list was not read.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 1 (version 1329949, from 12 February 2018): independent orienting-investigation duty keyed to VLAREBO annex 1 letters"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 2: deadlines (O operators and O-only owners before 31 January 2027; owners A before 31 December 2023, B before 31 December 2021)"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 3: owner exemption conditions"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-dabm-decree-1995 art. 5.1.1, 10° and 11° (version from 3 November 2026): mobile and temporary establishments are those designated by the Flemish Government; temporary at most one year when linked to a construction site"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by annex I footnotes (1) to (4); not archived), so rubric remarks and exceptions stay unknown",
+        "Flemish Government designation lists of mobile/transportable and temporary establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "d180139ef2b6a4c519ef548cc547640272644fd77767460254389816cfe92b31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil rule for a permanent risk establishment begun before 1 June 2015 that a Belgian construction company may operate or own land with, outside the Government-designated temporary and mobile exclusions.",
+        "blind": true
+      },
+      "notes": "Verified against archived VLAREBO annex I item 1540291 (rubric 3.6.3 bands A/B, legend, footnotes; same text in consolidated annex I version 1356683 from 1 April 2019), art. 21 (1494946), art. 61 (1310285) and art. 62 (1310286 to 5 December 2026 and 1553778 from 6 December 2026). No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000118",
+      "inputSha256": "3b6762b9f67bb701abdc85cc04791805adba5c1aaf0c2ab1df5cab80347d4001",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Soil Decree art. 31 (flemish-soil-decree-2006, version 1329949, in force from 12 February 2018 until a date to be set by the Flemish Government; the same text appears in the archived consolidation valid on 1 January 2027) imposes, for risk land on which according to the land information register no orienting soil investigation has yet been carried out, an independent one-time orienting soil investigation whose report must reach OVAM: § 1, 1° and § 2, 1°: by the operator of a risk establishment marked 'O' in VLAREBO annex 1 whose exploitation began before 29 October 1995, before 31 January 2027; § 1, 2° and § 2, 2°: by the owner of land on which annex 1 establishments with exploitation begun before 29 October 1995 were operated, before 31 December 2021 if at least one is 'B', before 31 December 2023 if 'A' and none 'B', and before 31 January 2027 if all are 'O'; § 3 exempts an owner who did not operate them, acquired the land afterwards and used it only privately, on OVAM's decision. The record presents category O as triggering an orienting soil investigation only at transfer, closure and bankruptcy and neither states nor bounds this statutory duty keyed to the same letter, whose operator deadline falls about five weeks after the verification date (24 December 2026). The annex I legend is accurately quoted, but the duties attached to the classification are incomplete in a way that would mislead an operator or owner of a pre-29 October 1995 O establishment.",
+          "proposedCorrection": "Add, with evidence quoted from flemish-soil-decree-2006 art. 31 § 1, § 2 and § 3 (version 1329949), a condition and timing entry: where the land information register shows no orienting soil investigation yet, the operator of a category O establishment begun before 29 October 1995 must have one carried out and its report filed with OVAM before 31 January 2027, and the land owner has the parallel duty (O only: before 31 January 2027; A: before 31 December 2023; B: before 31 December 2021) subject to the § 3 exemption; or at minimum a limitation that names this duty as not stated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The statement that the row rarely applies to a construction company's site work because temporary and mobile establishments are excluded by art. 21 overgeneralises. DABM art. 5.1.1, 10° and 11° (archived, version from 3 November 2026) limit those categories to establishments and activities designated by the Flemish Government, and temporary ones to at most one year when linked to a construction site and without lasting effects on people and the environment. The record also lists DABM art. 5.1.1 as not read although it is archived.",
+          "proposedCorrection": "State that only Government-designated mobile or transportable establishments and Government-designated temporary establishments (at most one year for a construction site, no lasting effects) are excluded, citing DABM art. 5.1.1, 10° and 11°, and that the designation list was not read.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 1 (version 1329949, from 12 February 2018): independent orienting-investigation duty keyed to VLAREBO annex 1 letters"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 2: deadlines (O operators and O-only owners before 31 January 2027; owners A before 31 December 2023, B before 31 December 2021)"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 3: owner exemption conditions"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-dabm-decree-1995 art. 5.1.1, 10° and 11° (version from 3 November 2026): mobile and temporary establishments are those designated by the Flemish Government; temporary at most one year when linked to a construction site"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by annex I footnotes (1) to (4); not archived), so rubric remarks and exceptions stay unknown",
+        "Flemish Government designation lists of mobile/transportable and temporary establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "notes": "Annex I rubric 3.6.4 bands O/A and legend verified (item 1540291, same as 1356683); 100,000 inhabitant-equivalent boundary correctly assigned to A. Blocking gap: Soil Decree art. 31 one-time duty for category O (deadline 31 January 2027) not stated. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000119",
+      "inputSha256": "283d566f8e2da3b3447be18f6c9e581861e47b3638e3652f88d3b1fd8a53881c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "Soil Decree art. 31 (flemish-soil-decree-2006, version 1329949, in force from 12 February 2018 until a date to be set by the Flemish Government; the same text appears in the archived consolidation valid on 1 January 2027) imposes, for risk land on which according to the land information register no orienting soil investigation has yet been carried out, an independent one-time orienting soil investigation whose report must reach OVAM: § 1, 1° and § 2, 1°: by the operator of a risk establishment marked 'O' in VLAREBO annex 1 whose exploitation began before 29 October 1995, before 31 January 2027; § 1, 2° and § 2, 2°: by the owner of land on which annex 1 establishments with exploitation begun before 29 October 1995 were operated, before 31 December 2021 if at least one is 'B', before 31 December 2023 if 'A' and none 'B', and before 31 January 2027 if all are 'O'; § 3 exempts an owner who did not operate them, acquired the land afterwards and used it only privately, on OVAM's decision. For an A or B establishment the owner duty (§ 1, 2°) is not stated or bounded; its deadlines have passed but it remains relevant to a land owner who did not operate the establishment where no investigation is registered. The operator schedules of arts. 61 and 62 are correctly stated.",
+          "proposedCorrection": "Add to the limitation that Soil Decree art. 31 imposes a separate owner duty for land with annex 1 establishments begun before 29 October 1995 where no orienting investigation is registered (A: before 31 December 2023; B: before 31 December 2021), subject to the § 3 exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The statement that the row rarely applies to a construction company's site work because temporary and mobile establishments are excluded by art. 21 overgeneralises. DABM art. 5.1.1, 10° and 11° (archived, version from 3 November 2026) limit those categories to establishments and activities designated by the Flemish Government, and temporary ones to at most one year when linked to a construction site and without lasting effects on people and the environment. The record also lists DABM art. 5.1.1 as not read although it is archived.",
+          "proposedCorrection": "State that only Government-designated mobile or transportable establishments and Government-designated temporary establishments (at most one year for a construction site, no lasting effects) are excluded, citing DABM art. 5.1.1, 10° and 11°, and that the designation list was not read.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 1 (version 1329949, from 12 February 2018): independent orienting-investigation duty keyed to VLAREBO annex 1 letters"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 2: deadlines (O operators and O-only owners before 31 January 2027; owners A before 31 December 2023, B before 31 December 2021)"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 3: owner exemption conditions"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-dabm-decree-1995 art. 5.1.1, 10° and 11° (version from 3 November 2026): mobile and temporary establishments are those designated by the Flemish Government; temporary at most one year when linked to a construction site"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by annex I footnotes (1) to (4); not archived), so rubric remarks and exceptions stay unknown",
+        "Flemish Government designation lists of mobile/transportable and temporary establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "283d566f8e2da3b3447be18f6c9e581861e47b3638e3652f88d3b1fd8a53881c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil rule for a permanent risk establishment begun before 1 June 2015 that a Belgian construction company may operate or own land with, outside the Government-designated temporary and mobile exclusions.",
+        "blind": true
+      },
+      "notes": "Annex I rubric 3.6.6 (A, at least 10,000 m3/day, 'R' marking unknown) verified against item 1540291; 'R' column correctly left unknown. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000120",
+      "inputSha256": "8cb8b8a88fb23bd16a293d00aa3919e524703e2770c5f191d6dbccda838fb83e",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Soil Decree art. 31 (flemish-soil-decree-2006, version 1329949, in force from 12 February 2018 until a date to be set by the Flemish Government; the same text appears in the archived consolidation valid on 1 January 2027) imposes, for risk land on which according to the land information register no orienting soil investigation has yet been carried out, an independent one-time orienting soil investigation whose report must reach OVAM: § 1, 1° and § 2, 1°: by the operator of a risk establishment marked 'O' in VLAREBO annex 1 whose exploitation began before 29 October 1995, before 31 January 2027; § 1, 2° and § 2, 2°: by the owner of land on which annex 1 establishments with exploitation begun before 29 October 1995 were operated, before 31 December 2021 if at least one is 'B', before 31 December 2023 if 'A' and none 'B', and before 31 January 2027 if all are 'O'; § 3 exempts an owner who did not operate them, acquired the land afterwards and used it only privately, on OVAM's decision. The record presents category O as triggering an orienting soil investigation only at transfer, closure and bankruptcy and neither states nor bounds this statutory duty keyed to the same letter, whose operator deadline falls about five weeks after the verification date (24 December 2026). The annex I legend is accurately quoted, but the duties attached to the classification are incomplete in a way that would mislead an operator or owner of a pre-29 October 1995 O establishment.",
+          "proposedCorrection": "Add, with evidence quoted from flemish-soil-decree-2006 art. 31 § 1, § 2 and § 3 (version 1329949), a condition and timing entry: where the land information register shows no orienting soil investigation yet, the operator of a category O establishment begun before 29 October 1995 must have one carried out and its report filed with OVAM before 31 January 2027, and the land owner has the parallel duty (O only: before 31 January 2027; A: before 31 December 2023; B: before 31 December 2021) subject to the § 3 exemption; or at minimum a limitation that names this duty as not stated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The statement that the row rarely applies to a construction company's site work because temporary and mobile establishments are excluded by art. 21 overgeneralises. DABM art. 5.1.1, 10° and 11° (archived, version from 3 November 2026) limit those categories to establishments and activities designated by the Flemish Government, and temporary ones to at most one year when linked to a construction site and without lasting effects on people and the environment. The record also lists DABM art. 5.1.1 as not read although it is archived.",
+          "proposedCorrection": "State that only Government-designated mobile or transportable establishments and Government-designated temporary establishments (at most one year for a construction site, no lasting effects) are excluded, citing DABM art. 5.1.1, 10° and 11°, and that the designation list was not read.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1174c405435ddec8c976fdad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 1 (version 1329949, from 12 February 2018): independent orienting-investigation duty keyed to VLAREBO annex 1 letters"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 2: deadlines (O operators and O-only owners before 31 January 2027; owners A before 31 December 2023, B before 31 December 2021)"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 3: owner exemption conditions"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-dabm-decree-1995 art. 5.1.1, 10° and 11° (version from 3 November 2026): mobile and temporary establishments are those designated by the Flemish Government; temporary at most one year when linked to a construction site"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by annex I footnotes (1) to (4); not archived), so rubric remarks and exceptions stay unknown",
+        "Flemish Government designation lists of mobile/transportable and temporary establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "notes": "Annex I rubric 6.1 bands (industrial 5-200 kW O, more A; other 5-100 kW O, more A) verified against item 1540296. Blocking gap: Soil Decree art. 31 category O duty not stated. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000121",
+      "inputSha256": "8823e7ff76c4d4784e0e3dc8678f97e0f97f6ba8a5052e9891122a003d5afe2a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Soil Decree art. 31 (flemish-soil-decree-2006, version 1329949, in force from 12 February 2018 until a date to be set by the Flemish Government; the same text appears in the archived consolidation valid on 1 January 2027) imposes, for risk land on which according to the land information register no orienting soil investigation has yet been carried out, an independent one-time orienting soil investigation whose report must reach OVAM: § 1, 1° and § 2, 1°: by the operator of a risk establishment marked 'O' in VLAREBO annex 1 whose exploitation began before 29 October 1995, before 31 January 2027; § 1, 2° and § 2, 2°: by the owner of land on which annex 1 establishments with exploitation begun before 29 October 1995 were operated, before 31 December 2021 if at least one is 'B', before 31 December 2023 if 'A' and none 'B', and before 31 January 2027 if all are 'O'; § 3 exempts an owner who did not operate them, acquired the land afterwards and used it only privately, on OVAM's decision. The record presents category O as triggering an orienting soil investigation only at transfer, closure and bankruptcy and neither states nor bounds this statutory duty keyed to the same letter, whose operator deadline falls about five weeks after the verification date (24 December 2026). The annex I legend is accurately quoted, but the duties attached to the classification are incomplete in a way that would mislead an operator or owner of a pre-29 October 1995 O establishment.",
+          "proposedCorrection": "Add, with evidence quoted from flemish-soil-decree-2006 art. 31 § 1, § 2 and § 3 (version 1329949), a condition and timing entry: where the land information register shows no orienting soil investigation yet, the operator of a category O establishment begun before 29 October 1995 must have one carried out and its report filed with OVAM before 31 January 2027, and the land owner has the parallel duty (O only: before 31 January 2027; A: before 31 December 2023; B: before 31 December 2021) subject to the § 3 exemption; or at minimum a limitation that names this duty as not stated.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The statement that the row rarely applies to a construction company's site work because temporary and mobile establishments are excluded by art. 21 overgeneralises. DABM art. 5.1.1, 10° and 11° (archived, version from 3 November 2026) limit those categories to establishments and activities designated by the Flemish Government, and temporary ones to at most one year when linked to a construction site and without lasting effects on people and the environment. The record also lists DABM art. 5.1.1 as not read although it is archived.",
+          "proposedCorrection": "State that only Government-designated mobile or transportable establishments and Government-designated temporary establishments (at most one year for a construction site, no lasting effects) are excluded, citing DABM art. 5.1.1, 10° and 11°, and that the designation list was not read.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The same annex I item (version 1540296) continues with rubric 6.3, aboveground storage of fossil fuels with an area of 25 ha or more, category B. A solid fossil-fuel storage of 25 ha or more in other areas could fall under both 6.2, 2°, b) (A) and 6.3 (B); the record does not flag this possible overlap.",
+          "proposedCorrection": "Add a limitation noting rubric 6.3 (B) in the same item and that the overlap with 6.2 for large aboveground solid fossil-fuel storage is not resolved by the archived text.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cca06ffde6e6d0102ce2e232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1174c405435ddec8c976fdad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 1 (version 1329949, from 12 February 2018): independent orienting-investigation duty keyed to VLAREBO annex 1 letters"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 2: deadlines (O operators and O-only owners before 31 January 2027; owners A before 31 December 2023, B before 31 December 2021)"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 3: owner exemption conditions"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-dabm-decree-1995 art. 5.1.1, 10° and 11° (version from 3 November 2026): mobile and temporary establishments are those designated by the Flemish Government; temporary at most one year when linked to a construction site"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by annex I footnotes (1) to (4); not archived), so rubric remarks and exceptions stay unknown",
+        "Flemish Government designation lists of mobile/transportable and temporary establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "notes": "Annex I rubric 6.2 bands verified against item 1540296. Blocking gap: Soil Decree art. 31 category O duty not stated. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000122",
+      "inputSha256": "a6c5460f83ec562c241d5515d4b4a04e33138afa4d4fd3e45af83a9723aa3b58",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "Soil Decree art. 31 (flemish-soil-decree-2006, version 1329949, in force from 12 February 2018 until a date to be set by the Flemish Government; the same text appears in the archived consolidation valid on 1 January 2027) imposes, for risk land on which according to the land information register no orienting soil investigation has yet been carried out, an independent one-time orienting soil investigation whose report must reach OVAM: § 1, 1° and § 2, 1°: by the operator of a risk establishment marked 'O' in VLAREBO annex 1 whose exploitation began before 29 October 1995, before 31 January 2027; § 1, 2° and § 2, 2°: by the owner of land on which annex 1 establishments with exploitation begun before 29 October 1995 were operated, before 31 December 2021 if at least one is 'B', before 31 December 2023 if 'A' and none 'B', and before 31 January 2027 if all are 'O'; § 3 exempts an owner who did not operate them, acquired the land afterwards and used it only privately, on OVAM's decision. For an A or B establishment the owner duty (§ 1, 2°) is not stated or bounded; its deadlines have passed but it remains relevant to a land owner who did not operate the establishment where no investigation is registered. The operator schedules of arts. 61 and 62 are correctly stated.",
+          "proposedCorrection": "Add to the limitation that Soil Decree art. 31 imposes a separate owner duty for land with annex 1 establishments begun before 29 October 1995 where no orienting investigation is registered (A: before 31 December 2023; B: before 31 December 2021), subject to the § 3 exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The statement that the row rarely applies to a construction company's site work because temporary and mobile establishments are excluded by art. 21 overgeneralises. DABM art. 5.1.1, 10° and 11° (archived, version from 3 November 2026) limit those categories to establishments and activities designated by the Flemish Government, and temporary ones to at most one year when linked to a construction site and without lasting effects on people and the environment. The record also lists DABM art. 5.1.1 as not read although it is archived.",
+          "proposedCorrection": "State that only Government-designated mobile or transportable establishments and Government-designated temporary establishments (at most one year for a construction site, no lasting effects) are excluded, citing DABM art. 5.1.1, 10° and 11°, and that the designation list was not read.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4fa9c30b014b80824627c95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3056f4dce6665a79e492b4df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f182b2113a9786acf6eca83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 1 (version 1329949, from 12 February 2018): independent orienting-investigation duty keyed to VLAREBO annex 1 letters"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 2: deadlines (O operators and O-only owners before 31 January 2027; owners A before 31 December 2023, B before 31 December 2021)"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-soil-decree-2006 art. 31 § 3: owner exemption conditions"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "flemish-dabm-decree-1995 art. 5.1.1, 10° and 11° (version from 3 November 2026): mobile and temporary establishments are those designated by the Flemish Government; temporary at most one year when linked to a construction site"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by annex I footnotes (1) to (4); not archived), so rubric remarks and exceptions stay unknown",
+        "Flemish Government designation lists of mobile/transportable and temporary establishments under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a6c5460f83ec562c241d5515d4b4a04e33138afa4d4fd3e45af83a9723aa3b58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish soil rule for a permanent risk establishment begun before 1 June 2015 that a Belgian construction company may operate or own land with, outside the Government-designated temporary and mobile exclusions.",
+        "blind": true
+      },
+      "notes": "Annex I rubric 12.1 (more than 300 kW to 10,000 kW A, more B) verified against item 1540301 (same in 1356683); arts. 61 and 62 schedules correct. No duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 402baf6cb1618b4cbc48c44c93df2c6158e8b4ce",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 402baf6cb1618b4cbc48c44c93df2c6158e8b4ce",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "notes": "Blind final review of six VLAREBO annex I rubric records against the archived Codex JSON (current and future versions) and the linked Soil Decree and DABM texts. Records with category O are INCOMPLETE for the Soil Decree art. 31 duty."
+}

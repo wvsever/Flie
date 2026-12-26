@@ -65,6 +65,16 @@
       "versionStart": "2019-04-01",
       "versionEnd": "",
       "quote": "De termijnen verstrijken om middernacht van de laatste dag. Als de laatste dag een zaterdag, zondag of wettelijke feestdag is, verloopt de termijn de eerstvolgende werkdag."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-76be2f9b6b5921836e87a65a",
+      "versionId": "1277547",
+      "versionStart": "2016-02-01",
+      "versionEnd": "",
+      "quote": "Binnen een termijn van zestig dagen na ontvangst van die beslissing zorgt de aanvrager ervoor dat de aanvraag voldoet aan alle ontvankelijkheidsvereisten, vermeld in het eerste lid. Als dat niet het geval is, wordt de aanvraag geacht definitief onontvankelijk te zijn."
     }
   ],
   "actor": {
@@ -87,8 +97,8 @@
   ],
   "exceptions": [
     {
-      "text": "If OVAM declares the request inadmissible, it sends that decision with the reason within fourteen days after receipt (VLAREBO art. 18); the delivery term then does not run on that request.",
-      "evidenceIds": ["e1", "e4"]
+      "text": "If OVAM declares the request inadmissible, it sends that decision with the reason within fourteen days after receipt (VLAREBO art. 18, first paragraph). Within sixty days after receipt of that decision the applicant must ensure that the request meets all admissibility requirements; otherwise the request is deemed definitively inadmissible (second paragraph). The delivery term runs only from receipt of an admissible request (art. 5, § 2); when a request made compliant under art. 18 counts as an admissible request received, and so when the term starts for it, is not stated and is unknown.",
+      "evidenceIds": ["e1", "e4", "e7"]
     }
   ],
   "timing": [
@@ -117,16 +127,30 @@
     "How the request is made is in VLAREBO art. 17 (version from 1 January 2026: Vastgoedinformatieplatform, or an application form filed with the Vlaams Datanutsbedrijf), held in lk-7016b71a-2f4a-42a2-af92-000000000001 and -000000000002. When a request filed through that platform counts as received by OVAM was not found and is unknown.",
     "The duty to request the certificate and disclose it before the agreement is a separate rule, held in lk-491cdf93-6aa7-4198-9c01-4098d06cd9b5. OVAM also issues certificates of its own motion when land enters the register (first and second paragraphs); that is not recorded here.",
     "Planning use: an applicant who does not know whether the land is in the register should count on sixty days. That is advice drawn from the text, not a rule in it.",
+    "LR5 improvement 2026-12-24: after initial reviews claude-w25-rev-a and -b (package lp-06545a4367fe482f5a2e4969), the exception now quotes the sixty-day period of VLAREBO art. 18, second paragraph, to make an inadmissible request compliant, failing which it is deemed definitively inadmissible, and no longer says without text support that the delivery term 'does not run' on that request. After final review lp-a7092bf7c001ab4d56fa0cdc the applicationFrom note says that art. 4 is archived in one version only; the value is unchanged.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice, no executable rule, eligibility determination or government submission."
   ],
   "authorityType": "LEGISLATION",
-  "review": null,
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-26",
+    "registerId": "REG-1cc2f949-a294-424f-92f2-1da01744e317",
+    "propositionSha256": "130a6c7a71e7bf141d3671c3cc140500af29b337a696568965134a1b46604820",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Art. 5 § 2, art. 4 § 1, art. 101 § 1 and VLAREBO arts. 17 and 18 read. Terms, starting point, register condition and inadmissibility rule are correct; unknowns are stated. Art. 17, second paragraph (zero-fee certificates requested at OVAM) is not in the summary note but is held in the linked record. Not attested blind: the record text itself reports findings of earlier reviews.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-a",
+    "reviewedAt": "2026-12-26T05:34:18Z",
+    "result": "docs/legal-knowledge/review/results/lp-4b788780340201cdc07883f1-FINAL_REVIEW-run-opus-round9-20261226-a.json"
+  },
   "legalValidity": {
     "applicationFrom": {
       "status": "KNOWN",
       "value": "2019-04-01",
       "evidenceIds": ["e6"],
-      "note": "Start of the archived Codex Vlaanderen version of Art. 4, the latest version start among the quoted passages. An earlier version may have applied before this date."
+      "note": "Start of the archived Codex Vlaanderen version of Art. 4, the latest version start among the quoted passages; the other quoted versions start on 1 January 2015 (art. 101), 8 January 2016 (art. 5) and 1 February 2016 (VLAREBO art. 18). Only one version of art. 4 is archived (Codex 1329939, from 1 April 2019, no end date); whether the quoted art. 4, § 1 sentences read the same before that date cannot be checked against the archive and is unknown, so no earlier start is recorded."
     },
     "applicationUntil": {
       "status": "OPEN_ENDED",

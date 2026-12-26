@@ -1,0 +1,2108 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bf29ddf307ad9cab4809547c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-v5b"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:08:37Z",
+  "completedAt": "2026-12-24T17:18:27Z",
+  "assigned": [
+    "lk-01d082d6-267c-4c42-9c57-a0dc5d7b3d49",
+    "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+    "lk-11d64c79-134a-466e-877c-cc60acf721e9",
+    "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+    "lk-177442f5-965f-49d0-8615-f2000ddd5676",
+    "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62",
+    "lk-39b8ad1f-1ddb-400d-807d-d98cae8550fd",
+    "lk-43826326-b270-4e54-a22a-4af35ab12520",
+    "lk-61327fd3-8758-4ff7-8109-343267a227fe",
+    "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
+    "lk-67be3567-b749-4481-b104-157b6a8b0aef",
+    "lk-796e26dc-ad63-4c51-9d4f-ec46791d4a38",
+    "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+    "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+    "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+    "lk-a99add41-c04a-4106-b282-ef247833f08b",
+    "lk-b72da3c7-1787-403e-8da5-2afb7f553793",
+    "lk-de295ba2-36d2-4202-ab97-a43c50bc7f52",
+    "lk-fd279b78-fb81-431d-8e12-d86f1b3e9cfd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01d082d6-267c-4c42-9c57-a0dc5d7b3d49",
+      "inputSha256": "025a8e90aed15b78c466ea535aa5a7908a2007393f8dbd0aba3ca434fcfa066e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Labour Act art. 41bis makes arts. 42 and 43 applicable only from the moment the pregnant or breastfeeding worker has informed the employer of her condition. The record names no such trigger.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add a condition: 'Arts. 42 and 43 of the Labour Act apply to a pregnant or breastfeeding worker as soon as she has informed the employer of her condition (art. 41bis).' with evidence from passage p-556855eba5bccfe33a59db75."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94235bf4282dcf0d15e378cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93863a4c6610e11b24b0bfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e53b2216b60bd7b29b66a89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd4276514c0e53ab906bef52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9280169f87544978bea6bd0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93b29b1ac408c019e32cf90d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Annex X.5-2 of the Codex."],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "025a8e90aed15b78c466ea535aa5a7908a2007393f8dbd0aba3ca434fcfa066e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer, including a construction company, with a pregnant or breastfeeding worker.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+      "inputSha256": "6fe77938a2f67373b08b6479de11f195a7bc1cd7fb2f36fbc7c80b8d625bf3f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ed197da2adc8ccb9e20bcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2def108539642b26ad3b4e76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4067b01e59c94cc7e9b746",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e754293551c4721f3e247df9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dd0517f45301911b01584a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27baa1cffeed00317cdfa227",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ed90fade99ee01dc70fd89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea6425a92b9d4a2cb480f259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d05ad117aced2a9a4cbf50f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe15cea126f232f9e1b5f95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa3518853be798493d58d31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70470f4fbc7fa899e3ac5861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-378b5a1e4e41743313023759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f71a00949df3e8773d7344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcb2e46fb15c55c31980f3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc55ceb9bf0a226d98a5a442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58e4bcff87d3125e364f9e8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree under art. 30 § 2 of the Wage Protection Act, if any."],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "6fe77938a2f67373b08b6479de11f195a7bc1cd7fb2f36fbc7c80b8d625bf3f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer that receives notice of a wage assignment is the ceded debtor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-11d64c79-134a-466e-877c-cc60acf721e9",
+      "inputSha256": "7e66e847b339088c5fcca15065bbcc33a1b450cc39e7d3193179d452c606e9d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69258e4b53712e762acc1313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1142618fc5f8ec7f8ab0642e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b55a2e2c2d639a2d1ab69421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-356c3025394cc8e9456234bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b1b19126d574efa3707e54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5998899fe58a59894274c8f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c321c4a3656fc2aa98f03ac8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1155ca601a8191ea7a48d4f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0ba965b5ddf336a82b0af03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d22328da3ac76e998785adc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee3900eb7aca95b2eaf67fd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5517aa0011f42106a332a01e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6e0acba46cb3ad2b05c47d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "7e66e847b339088c5fcca15065bbcc33a1b450cc39e7d3193179d452c606e9d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on immovable property are covered works; construction principals, contractors and subcontractors bear the sanctions.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+      "inputSha256": "530435bc7233901cbdcd6da00a73dfcbe34c58bc434d8ba42175a9fb3ba6b980",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The § 4 test serves § 2, seventh paragraph (own debts) only. Under § 2, fifth, sixth and eighth paragraphs a contractor that does not pay sums claimed under the joint liability within thirty days of a registered formal notice is shown as debtor, and those sums count as social debts, even if it meets the § 4 test. The actor field hints at this limit but the record does not state it.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add an exception: 'Meeting this test does not help a contractor without personnel, or without own social debts, that is held jointly liable and does not pay the sums claimed within thirty days after a registered formal notice: it is treated or shown as a debtor, and those sums count as social debts (§ 2, fifth, sixth and eighth paragraphs).' with evidence from passage p-995d9c210ad6d865ec04df83."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No instrument postponing chapter 12 of the Act of 15 May 2024 is archived; a web search found only guidance (UNIZO reports postponement of the removals registration, no legal basis). The Belgian Official Gazette was not searched exhaustively."
+      ],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "530435bc7233901cbdcd6da00a73dfcbe34c58bc434d8ba42175a9fb3ba6b980",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals activities for a price is itself a principal; the record states this and limits its scope to removals.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-177442f5-965f-49d0-8615-f2000ddd5676",
+      "inputSha256": "e10ff8d71384b225f570a7801826a71ac979462dff833e64cda90dd67fb73bf4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The RSVZ press release cited as e26 says the RSVZ withholding takes effect at the end of October 2026, while the law has been in force since 1 July 2024, and the cited RSZ FAQ says the combined withholding is capped at 50% by not showing the RSVZ 15%. Neither guidance point is stated here. The legal trigger is right and other records hold both points.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add to the limitations: 'RSVZ guidance starts the RSVZ withholding at the end of October 2026 (lk-e93bd9f2-6752-4fd0-bff9-e8e309675362); RSZ guidance caps the combined withholding at 50% by not showing the RSVZ 15% (lk-9416e834-8d1c-4d22-897a-88eddb4c3862). Guidance, not law.'",
+          "evidenceIds": ["e26"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4cb9a08f36715be585e07a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd56ef9fff3f91ac7a313ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6e0acba46cb3ad2b05c47d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a19892e5d747a06f79f40d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36536957895e4e7b599e5155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efdaa1f225394d0a34901c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "e10ff8d71384b225f570a7801826a71ac979462dff833e64cda90dd67fb73bf4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on immovable property are covered works; construction companies withhold when paying (sub)contractors.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62",
+      "inputSha256": "fcdb662a206c0c3bed7eb6d445d3d63669c12ba012a4ae74a0f56c76b4f74c7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5e6dd55c3438e9e5ac0e2235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18cd34f3949bfd235a7ad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb8afec6307f1b31b379a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054acb0e74e41511bdc10c13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b96ed8eecb11e197539b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e777438428110c081d684b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe61edf3c28bb0671d044d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-697e132e7c3bb0be7991295f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53600d6e6dfbd82210da08f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bad5a13b0c4fa487853a39fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ce80c73366a236fcae2029c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f436b8c4d08253bf2248289e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4aeb31fe532be6672503d39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d781be73cd923d2bff0ec3e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15dfbb64c4fc9bdc94e334cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94ecfe6e9944522d82898b76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b99aed30b8f780e8b9797567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7a549161fbbfccbd2a30704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2eb84e3e94e1cd80644d0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d492200b2426ca6cc882ecaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b2c17a1290a3d0ee05aac78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-475640c7e5bb9df96eef118c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees making National Labour Council agreements no. 108, 108/2 and 108/3 generally binding (not archived)."
+      ],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "fcdb662a206c0c3bed7eb6d445d3d63669c12ba012a4ae74a0f56c76b4f74c7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer, including a construction company, that directly hires a worker for temporary work.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-39b8ad1f-1ddb-400d-807d-d98cae8550fd",
+      "inputSha256": "c3f70bed629da28b1cbf92aefd502dd93ca5df2fc9cbbf368d4727570b2c31dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9d33aedcb62812ea4d5bc82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd3fc185309b11d252f44ad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec4166fdf5f1ab63c6d56b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585fae5eb234cf519fc00fac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6248f754dc1d1100fc7dcdc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fbcf171193685f95218915b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8762642ded1f0d5e368f3131",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65e47cfa2a861006a01cfa35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05d1359daafc6e0b4957deeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c41018141022578d322ead46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 23 May 1972 as amended by the royal decree of 19 April 2026 (not archived; its reported content was checked in a Partena article only)."
+      ],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "c3f70bed629da28b1cbf92aefd502dd93ca5df2fc9cbbf368d4727570b2c31dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The decree covers five retail joint committees only; the record itself says it does not apply to a PC 124 company and is irrelevant to construction sites.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-43826326-b270-4e54-a22a-4af35ab12520",
+      "inputSha256": "eca5ec3731c36168b9554ee5970046a269486e23de83271833db9d2e9bc1587b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a98a1dacbdc691482eaab98d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "eca5ec3731c36168b9554ee5970046a269486e23de83271833db9d2e9bc1587b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals activities for a price is itself a principal; the record states this and limits its scope to removals.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-61327fd3-8758-4ff7-8109-343267a227fe",
+      "inputSha256": "65a9972c941d3c18b61d2944ab47f77b4ccae11ce6bcf2d027e969a9f09acc09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23e31f71639bc88e6a595464",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd5947d41e9a1da4ce445b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ded16eb03950c166f3d38f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No instrument postponing chapter 12 of the Act of 15 May 2024 is archived; a web search found only guidance (UNIZO reports postponement of the removals registration, no legal basis). The Belgian Official Gazette was not searched exhaustively."
+      ],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "65a9972c941d3c18b61d2944ab47f77b4ccae11ce6bcf2d027e969a9f09acc09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals activities for a price is itself a principal; the record states this and limits its scope to removals.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
+      "inputSha256": "fa5418d04fa9f9cb5b0910751db8ae94829f08920ab905184b68fa5a3cd1c561",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No instrument postponing chapter 12 of the Act of 15 May 2024 is archived; a web search found only guidance (UNIZO reports postponement of the removals registration, no legal basis). The Belgian Official Gazette was not searched exhaustively."
+      ],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "fa5418d04fa9f9cb5b0910751db8ae94829f08920ab905184b68fa5a3cd1c561",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it itself performs or subcontracts removals activities as (sub)contractor; the record states that limit.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-67be3567-b749-4481-b104-157b6a8b0aef",
+      "inputSha256": "4830661b4287cc96a2b2a7e1943a0c2b8d5f399c3d80fee59eacd8255fa65c92",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9d33aedcb62812ea4d5bc82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd3fc185309b11d252f44ad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec4166fdf5f1ab63c6d56b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-585fae5eb234cf519fc00fac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6248f754dc1d1100fc7dcdc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fbcf171193685f95218915b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8762642ded1f0d5e368f3131",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65e47cfa2a861006a01cfa35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05d1359daafc6e0b4957deeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c41018141022578d322ead46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 23 May 1972 as amended by the royal decree of 19 April 2026 (not archived; its reported content was checked in a Partena article only)."
+      ],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "4830661b4287cc96a2b2a7e1943a0c2b8d5f399c3d80fee59eacd8255fa65c92",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The decree covers five retail joint committees only; the record itself says it does not apply to a PC 124 company and is irrelevant to construction sites.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-796e26dc-ad63-4c51-9d4f-ec46791d4a38",
+      "inputSha256": "d654f973473b29b0796c17677f4437ed57525a2dbe1b70722c89b30049a49f1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No instrument postponing chapter 12 of the Act of 15 May 2024 is archived; a web search found only guidance (UNIZO reports postponement of the removals registration, no legal basis). The Belgian Official Gazette was not searched exhaustively."
+      ],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "d654f973473b29b0796c17677f4437ed57525a2dbe1b70722c89b30049a49f1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals activities for a price is itself a principal; the record states this and limits its scope to removals.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+      "inputSha256": "1b1f8f17c6c5b4153f379c44ebd2bcdff7e8ebcd9a8acfad014623d5d415d410",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27c2e51343f7ce75089fcc09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b98830cf8341554c19cd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f71a00949df3e8773d7344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcb2e46fb15c55c31980f3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc55ceb9bf0a226d98a5a442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b96be775c03d3b5544ce68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-747acc2dd3d0f91862af2a50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc44a14c0d29e01167b72927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90e60a778c8216a697caccd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3df9d7196edbf56881f4aee1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "1b1f8f17c6c5b4153f379c44ebd2bcdff7e8ebcd9a8acfad014623d5d415d410",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer under the Wage Protection Act when employment ends.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+      "inputSha256": "fb8fbd3732b03dea171b655921911800a6901ace0bebd632b277cf2cd8baa078",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Art. 56, 4° and 5° round the reference and the increased contribution percentages to the second decimal (up when the third decimal is 5 or more). This matters at the 79.3% threshold and is not stated.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add to the quantities: 'Both percentages are rounded to two decimals, up when the third decimal is 5 or more (art. 56, 4° and 5°).'",
+          "evidenceIds": ["e15", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a88afbe7a51d152f47a0e33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-586c458d4878a2334fd74dd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e30bd877c4550155cdeee4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98820bdd8b2f43f17f993f05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e40971f899372709f2ae74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2492181937206913f2ab9310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19c777947922027fe031bf38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c7638e7d7931eecfa89dc02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decrees under art. 60; Income Tax Code 1992 art. 38."],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "fb8fbd3732b03dea171b655921911800a6901ace0bebd632b277cf2cd8baa078",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any private employer subject to the Act of 5 December 1968 that raises its contribution to train season tickets.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+      "inputSha256": "30d9c0d780d816a882b45500b42e0eba6ed682281d9901d7643d35c437985423",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a45996409c242f3e3ff2b82b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b529326b285dd021b230a4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-712d507d44e2c32ea78a1e09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "30d9c0d780d816a882b45500b42e0eba6ed682281d9901d7643d35c437985423",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals activities for a price is itself a principal; the record states this and limits its scope to removals.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a99add41-c04a-4106-b282-ef247833f08b",
+      "inputSha256": "bba3de2f9b18e6c825ec58c1c87194901267e28689491ac45fa9111bcd716c1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The sanction sentence names only breaches of art. 182. Art. 137/6 of the Social Penal Code also punishes with level 3 breaches of arts. 192 to 195, duties that this record states, and multiplies the fine by the number of persons involved. A worker who does not register faces level 1 (art. 137/7).",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Replace by: 'Contractors and subcontractors that breach art. 182, art. 192, second to fourth paragraphs, art. 193, 194 or 195, second and third paragraphs, and employers that breach art. 195, first paragraph, are punished with a level 3 sanction, the fine being multiplied by the number of persons involved (Social Penal Code art. 137/6); a worker who does not register faces a level 1 sanction (art. 137/7).'",
+          "evidenceIds": ["e22", "e23"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b14b4439d4fb1ef995074b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c62810d2148c117c84e50dc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3219cbcb43cc7387bae6d9e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c24ca92970f1e79e4f7d75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22704dfbb1900e3462e8387d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c45b36694943ab18ef2cf119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46db3e17683b078b0f3ec43a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8b92e6dce678896960f4348",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24776184f99dae71a37f70a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd605190433c6de16bb1495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd32204b87b4b843c4071417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c36b53952e90e5bd98629b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No instrument postponing chapter 12 of the Act of 15 May 2024 is archived; a web search found only guidance (UNIZO reports postponement of the removals registration, no legal basis). The Belgian Official Gazette was not searched exhaustively."
+      ],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "bba3de2f9b18e6c825ec58c1c87194901267e28689491ac45fa9111bcd716c1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it itself performs or subcontracts removals activities as (sub)contractor; the record states that limit.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b72da3c7-1787-403e-8da5-2afb7f553793",
+      "inputSha256": "f75af521fcf5c166fb396322574935349f2c7ae53d2a2f1f537ae9980f42b297",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5ea62a9a9e6f17dd3935988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-451fd146a9729a9ca9b7dd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e701ad5c57d198f3e831a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941cdaff49f9648ee7c2d504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52db8eeea98f7f32638b2e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0fd7920450c2c9776a6e431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc2aaaa9cb0b0ab4a6440998",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb0677ef650701806fbc4fc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "f75af521fcf5c166fb396322574935349f2c7ae53d2a2f1f537ae9980f42b297",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals activities for a price is itself a principal; the record states this and limits its scope to removals.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-de295ba2-36d2-4202-ab97-a43c50bc7f52",
+      "inputSha256": "da0b95a31a75d2ad3bd0205dc79fe6e20edc10570a9e050df03c8def841a3547",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e701ad5c57d198f3e831a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941cdaff49f9648ee7c2d504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52db8eeea98f7f32638b2e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No instrument postponing chapter 12 of the Act of 15 May 2024 is archived; a web search found only guidance (UNIZO reports postponement of the removals registration, no legal basis). The Belgian Official Gazette was not searched exhaustively."
+      ],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "da0b95a31a75d2ad3bd0205dc79fe6e20edc10570a9e050df03c8def841a3547",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals activities for a price is itself a principal; the record states this and limits its scope to removals.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1": "519aa0704316309fddef0f1e5f9c4edba27c5c8ca49fd7cb3d6f7331bb46388e"
+      }
+    },
+    {
+      "propositionId": "lk-fd279b78-fb81-431d-8e12-d86f1b3e9cfd",
+      "inputSha256": "4ebe597ce254c7b4bfa741cd962f0deaa9cb6690adb6a84336865b77abde42eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e526e8d563d670738f83f3db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6a17ef20d0e4fb1134f48de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-009024116de38904bb74d406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27e24f991207596e4456d2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1ca2951e549d4573a3eef74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad6a99e196695e2692ab37d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0fd7920450c2c9776a6e431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc2aaaa9cb0b0ab4a6440998",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb0677ef650701806fbc4fc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c52db8eeea98f7f32638b2e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e701ad5c57d198f3e831a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941cdaff49f9648ee7c2d504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record judged against the cited articles and the neighbouring provisions in the bundle.",
+      "attestation": {
+        "propositionSha256": "4ebe597ce254c7b4bfa741cd962f0deaa9cb6690adb6a84336865b77abde42eb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals activities for a price is itself a principal; the record states this and limits its scope to removals.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.7,
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.9,
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "income-tax-code-art-393",
+      "sourceSha256": "be36f871192d03e57f8ce801cc3c63c9a6bfed6447794f71aaa2c20f63c94f68"
+    },
+    {
+      "sourceId": "income-tax-decree-art-210",
+      "sourceSha256": "cd88e51dd4e807e462b75b20d5277cda581a94487eb8f38e62c8585ed5022668"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "recovery-code-art-53",
+      "sourceSha256": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20"
+    },
+    {
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b"
+    },
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+      "sourceId": "recovery-code-art-58",
+      "sourceSha256": "3e8a5765676ae5604429454adf35f422a7ae1832b315b017fac57d89522972c7"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+      "sourceId": "rsvz-index-royal-decree-2025-11-25",
+      "sourceSha256": "cda962de8a445255f6ede8e5b57ea169988df5991f33ebf661884fb5eac86950"
+    },
+    {
+      "sourceId": "rsvz-withholding-press-release-2026-09-28",
+      "sourceSha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f"
+    },
+    {
+      "sourceId": "rsz-ciao-employer-page",
+      "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283"
+    },
+    {
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849"
+    },
+    {
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+      "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "social-security-act-1969-fr",
+      "sourceSha256": "9e288f8505a6b8c31cc9399468791e4c9f52d1e45e30b1170d97e7f6a655883c"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "sunday-work-distribution-royal-decree-1987-12-03",
+      "sourceSha256": "94d0c6ba4c8f362b52b83bbacadbb1b86035ac954ed643f4114e1600bc133b50"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ]
+}

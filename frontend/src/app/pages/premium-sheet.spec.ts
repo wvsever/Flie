@@ -133,7 +133,7 @@ describe('PremiumSheetPage (BC17, ADR 0088)', () => {
     page.button('Keep as issued').click();
     const issued = page.http.expectOne('/api/v1/invoices/i1/premium-statements');
     const body = issued.request.body as { id: string; content: PremiumContent };
-    expect(body).toMatchObject({ sheetVersion: 5, rulesVersion: 1 });
+    expect(body).toMatchObject({ sheetVersion: 5, rulesVersion: 2 });
     expect(JSON.stringify(body.content)).toContain('25 Nov 2026');
     issued.flush({ ...body, issuedAt: '2026-12-02T09:00:00Z' });
     await settle(page.fixture);
@@ -142,8 +142,67 @@ describe('PremiumSheetPage (BC17, ADR 0088)', () => {
 
   it('shows no premium questions for Wallonia', async () => {
     const page = await render(premiumRecord('wallonia'));
-    expect(page.advice()).toContain('Not supported');
+    expect(page.advice()).toContain('apply by 30 September 2027');
     expect(page.element.querySelector('#premium-kind-l1')).toBeNull();
     expect(page.element.querySelector('[data-premium-draft]')).toBeNull();
+  });
+
+  it('starts from the facts on the quotation, with the area as billed, and saves only on request', async () => {
+    const base = premiumRecord('flanders');
+    const quoted = {
+      l1: { kind: 'roof-insulation' as const, values: { rd: '4.5', area: '90', brand: 'Example' } },
+      l2: { kind: 'brussels' as const, values: { annexCode: 'B1' } },
+    };
+    const invoice = premiumInvoice(400_000, 100_000);
+    const detail = {
+      ...invoice,
+      lines: invoice.lines.map((line) => ({
+        ...line,
+        unit: 'square-metre',
+        quantityThousandths: 80_500,
+      })),
+    };
+    const page = await render({ ...base, sources: { ...base.sources, quoted } }, detail);
+    expect(page.element.textContent).toContain('The product facts come from the quotation.');
+    expect(page.control('premium-l1-area').value).toBe('80.5');
+    expect(page.control('premium-l1-rd').value).toBe('4.5');
+    // A code of the Brussels annex says nothing on a sheet for Flanders.
+    expect(page.control('premium-kind-l2').value).toBe('');
+
+    // Taken off by mistake: the quotation's facts can be put back.
+    await page.enter('premium-l1-thickness', '18');
+    await page.enter('premium-l1-rd', '4');
+    page.button('Take over from the quotation').click();
+    await settle(page.fixture);
+    expect(page.control('premium-l1-rd').value).toBe('4.5');
+    expect(page.control('premium-l1-thickness').value).toBe('18');
+
+    page.button('Save sheet').click();
+    const saved = page.http.expectOne({ url: SHEET, method: 'PUT' });
+    const body = saved.request.body as PremiumRecord['sheet'];
+    expect(body.lines).toEqual({
+      l1: {
+        kind: 'roof-insulation',
+        values: { rd: '4.5', area: '80.5', brand: 'Example', thickness: '18' },
+      },
+    });
+    saved.flush({ ...body, version: 1 });
+    await settle(page.fixture);
+  });
+
+  it('leaves a saved sheet alone and only offers the quotation’s facts', async () => {
+    const base = premiumRecord('flanders');
+    const page = await render({
+      ...base,
+      sheet: { ...base.sheet, version: 2, worksiteId: 's1' },
+      sources: {
+        ...base.sources,
+        quoted: { l1: { kind: 'solid-door', values: { u: '1.4' } } },
+      },
+    });
+    expect(page.control('premium-kind-l1').value).toBe('');
+    page.button('Take over from the quotation').click();
+    await settle(page.fixture);
+    expect(page.control('premium-l1-u').value).toBe('1.4');
   });
 });

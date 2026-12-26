@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008",
   "kind": "prohibition",
   "title": "Placing on the market of self-contained air conditioning and heat pumps up to 12 kW with F-gases of GWP 150 or more prohibited from 2027",
@@ -155,6 +155,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Voor de toepassing van deze verordening worden vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen als “split” (categorie 9) beschouwd en aan dezelfde eisen onderworpen."
+    },
+    {
+      "id": "e16",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-010a59e2abf22e1aefe376c8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Split-klimaatregelingsapparatuur en warmtepompen"
     }
   ],
   "actor": {
@@ -171,8 +181,8 @@
       "evidenceIds": ["e14", "e1"]
     },
     {
-      "text": "Fixed heat pumps and double-duct air conditioning equipment are treated as split (Annex IV category 9) and subject to the same requirements (Annex IV, footnote 1 to point 9), so they fall under point 9, not point 8(b).",
-      "evidenceIds": ["e15"]
+      "text": "Annex IV footnote (1) treats as 'split' (category 9), and subjects to the same requirements, in the Dutch text 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'. The words 'met twee luchtkanalen' (with two air ducts) can qualify only the air-conditioning equipment or also the heat pumps. Point 8 separately lists self-contained ('autonoom opererend') heat pumps, which speaks against reading every fixed heat pump as split. The exact reach stays unknown on the archived Dutch text alone. Equipment that footnote (1) does treat as split falls under point 9, not point 8(b); a self-contained heat pump up to and including 12 kW that is not split stays under point 8(b).",
+      "evidenceIds": ["e15", "e16", "e14", "e1"]
     },
     {
       "text": "'Placing on the market' means release for free circulation, first supply or making available in the Union, or use for own purposes of manufactured equipment (Article 3(6)); an installer that buys equipment already placed on the Union market does not itself place it on the market, but equipment unlawfully placed on the market after the date may not be used, supplied or made available in the Union (Article 11(1), third subparagraph).",
@@ -227,9 +237,24 @@
   ],
   "limitations": [
     "Commissioning is a separate act: Article 13(19) prohibits commissioning equipment of this Annex IV point after the prohibition date unless the operator shows that site safety requirements do not allow lower-GWP equipment or that the equipment was placed on the market before the date, with documentation kept for five years (Article 13(20), lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009). That rule is not stated in this record.",
-    "Reviewer-reported implementing act, not archived: a GPT-6.2 review reports Commission Implementing Regulation (EU) 2026/1975 granting an Article 11(5) exemption from point 8(b) for specified stationary self-contained equipment up to and including 12 kW with GWP 150 or more used as compressed-air refrigerated dryers, labelled under Article 12(2), from 1 January 2027 to 31 December 2030. Its text is not in the saved sources, so its existence, scope and dates are unverified here and stay unknown; it would not be a general heat-pump exemption.",
+    "Implementing acts under Article 11(5) that are not archived: Commission Implementing Regulation (EU) 2026/1975 is listed in the project's acquisition list (docs/texts-to-download.md) as concerning specific compressed-air drying equipment, with points 7(b), 8(b) and 8(d) to be verified; Commission Implementing Regulation (EU) 2026/2520 is listed there as concerning certain commercial laundry equipment with heat pumps and derogations from points 8(b) and 8(d); Commission Implementing Regulation (EU) 2026/2486 is listed there as concerning indoor-installed monoblock heat pumps. Their texts are not in the saved sources, so whether and how they exempt equipment from point 8(b), and their scope, periods and labelling, stay unknown; none is assumed.",
+    "Annex IV footnote (1) was read against the archived Dutch text only; no other language version is archived, so whether 'met twee luchtkanalen' also qualifies the heat pumps stays unknown (same open question in lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008 and lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005).",
     "Point 8(c) (all F-gases, from 1 January 2032) is a later, separate step. Check gas classification (Annex I, II, VI), later corrigenda and amendments, and any further Article 11(5) implementing acts before use. Research proposition, not an executable compliance rule.",
-    "LR5 improvement 2026-12-16: rebuilt on Article 11(1) as a placing-on-the-market prohibition with the Article 3(6) definition; added the point 8 chiller exclusion and the footnote 1 split classification of fixed heat pumps and double-duct units, the Article 11 exemptions and supply rules, Article 12(2) and 12(15) labelling, the Article 3(42) definition and the reported but unarchived Implementing Regulation (EU) 2026/1975 as unknown."
+    "LR5 improvement 2026-12-16: rebuilt on Article 11(1) as a placing-on-the-market prohibition with the Article 3(6) definition; added the point 8 chiller exclusion and the footnote 1 split classification of fixed heat pumps and double-duct units, the Article 11 exemptions and supply rules, Article 12(2) and 12(15) labelling, the Article 3(42) definition and the reported but unarchived Implementing Regulation (EU) 2026/1975 as unknown.",
+    "LR5 improvement 2026-12-25: footnote (1) stated as an open reading instead of moving all fixed heat pumps to point 9, with the point 9 heading; the unarchived Implementing Regulations (EU) 2026/1975, 2026/2520 and 2026/2486 stated as unknown."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e3", "e4"],
+      "note": "Art. 11(1) of Regulation (EU) 2024/573 bans placing on the market from the date in Annex IV; for point 8(b) that is 1 January 2027. The rule on further supply of equipment placed on the market earlier starts one year later. The archived text is a consolidation that includes the corrigenda of 2024 and 2025; a corrected wording is read as applying from the start of the rule."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

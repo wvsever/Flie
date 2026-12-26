@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
   "kind": "exception",
   "title": "Limited driving without driver card",
@@ -75,7 +75,8 @@
   "quantities": [],
   "limitations": [
     "Archived Dutch consolidation of 31 December 2024. Verify current law, Regulation 561/2006 scope, national procedures, derogations, amendments and cross-references; this proposition does not establish that a specific construction journey is in scope.",
-    "Research only; no effective period established. Empty claim arrays do not establish absence of conditions or exceptions."
+    "Research only; no effective period established. Empty claim arrays do not establish absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-26: split by article into lk-594a9f13-c4b1-4473-89d4-154db9b3cad2 (Article 29(5), driving without a card) and lk-9e936f87-e2d8-4f17-8f16-854c31030895 (Article 35(2), printouts while the card is damaged, defective, lost or stolen); this record keeps its original meaning and history and is no longer the record to cite."
   ],
   "secondOpinions": [
     {
@@ -85,14 +86,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
-    "propositionSha256": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 29(5) of Regulation 165/2014 was read with Art. 29(4) and Art. 35(2), now added as the printout condition while driving without a card. It concerns the company's drivers of vehicles that need a tachograph."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the Article 29(5) permission to drive without a card with the separate Article 35(2) printout obligation, stated as a condition. Split by article; original meaning and history are kept.",
+    "successorIds": [
+      "lk-594a9f13-c4b1-4473-89d4-154db9b3cad2",
+      "lk-9e936f87-e2d8-4f17-8f16-854c31030895"
+    ]
   }
 }

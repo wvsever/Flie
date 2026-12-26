@@ -30,6 +30,7 @@ import {
   type ShownFind,
 } from './asbestos-check-rules';
 import { AsbestosFollowUp, errorKey } from './asbestos-follow-up';
+import { AsbestosRemovalCard } from './asbestos-removal';
 import { AsbestosText } from './asbestos-text';
 
 /**
@@ -41,7 +42,7 @@ import { AsbestosText } from './asbestos-text';
  */
 @Component({
   selector: 'flie-asbestos-check',
-  imports: [RouterLink, AsbestosFollowUp, AsbestosText],
+  imports: [RouterLink, AsbestosFollowUp, AsbestosRemovalCard, AsbestosText],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .find {
@@ -217,6 +218,15 @@ import { AsbestosText } from './asbestos-text';
             }
             <p class="small muted">{{ i18n.t('asbestos.noClaim') }}</p>
           </section>
+
+          @if (p.removal !== undefined) {
+            <flie-asbestos-removal
+              [removal]="p.removal"
+              [order]="p.workOrder"
+              [canEdit]="p.canEdit"
+              (saved)="refresh()"
+            />
+          }
 
           <section class="card" aria-labelledby="as-finds">
             <h2 id="as-finds">{{ i18n.t('asbestos.finds') }}</h2>

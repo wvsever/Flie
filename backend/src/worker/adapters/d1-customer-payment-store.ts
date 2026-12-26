@@ -37,6 +37,12 @@ const FOLLOWED = `i.kind = 'invoice' AND i.state = 'issued' AND (i.issued_on >= 
 const CREDITED = `COALESCE((SELECT -SUM(c.gross_cents) FROM invoices c
   WHERE c.credits_invoice_id = i.id AND c.state = 'issued'), 0)`;
 
+/** Money the customer holds back from invoice `i` and has not released yet (BC68, ADR 0172). */
+export const HELD_INVOICE_CENTS = `COALESCE((
+  SELECT SUM(h.amount_cents - COALESCE((SELECT SUM(r.amount_cents) FROM held_releases r
+    WHERE r.held_id = h.id AND r.released_on IS NOT NULL), 0))
+  FROM held_amounts h WHERE h.invoice_id = i.id), 0)`;
+
 /** What is left of invoice `i` after its credit notes and entries. */
 export const OPEN_INVOICE_CENTS = `(i.gross_cents - ${CREDITED} - COALESCE((
   SELECT SUM(CASE e.kind WHEN 'refund' THEN -e.amount_cents ELSE e.amount_cents END)
@@ -62,6 +68,7 @@ export class D1CustomerPaymentStore implements CustomerPaymentStore {
              i.bill_to_address AS billToAddress, i.bill_to_vat_number AS billToVatNumber,
              i.customer_reference AS customerReference, i.issued_on AS issuedOn, i.due_on AS dueOn,
              i.gross_cents AS grossCents, ${CREDITED} AS creditedCents,
+             ${HELD_INVOICE_CENTS} AS heldCents,
              i.seller_name AS sellerName, i.seller_address AS sellerAddress,
              i.seller_vat_number AS sellerVatNumber, i.seller_bank_account AS sellerBankAccount,
              COALESCE(s.customer_kind, 'unknown') AS customerKind,

@@ -6,6 +6,7 @@ export const NOTHING_RECORDED: ContractChecks = {
   architectRequired: null,
   offPremises: null,
   newOrConverted: null,
+  urgentRepair: null,
   breyneItems: {},
   depositCents: null,
   worksDoneCents: null,
@@ -19,5 +20,9 @@ export const NOTHING_RECORDED: ContractChecks = {
   firstReleaseOn: null,
   finalOn: null,
   secondReleaseOn: null,
+  withdrawalInfoOn: null,
+  earlyStartAskedOn: null,
+  withdrawnOn: null,
+  donePercent: null,
   version: 0,
 };

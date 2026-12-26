@@ -4,7 +4,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 
 ## Context
 
-[BC8](../belgian-construction-plan.md#ticket-bc8) and [BC37](../belgian-construction-plan.md#ticket-bc37) ask for an equipment inspection register. The saved Codex (`wellbeing-at-work-code-2017`) asks that certain inspection reports are kept available for the inspection, such as those on personal fall protection by an external technical inspection body, and refers to the general regulation (ARAB) for the periodic inspection of lifting equipment. The periods in that regulation are not recorded in the project, so Flie states none.
+[BC8](../belgian-construction-plan.md#ticket-bc8) and [BC37](../belgian-construction-plan.md#ticket-bc37) ask for an equipment inspection register. The saved Codex (`wellbeing-at-work-code-2017`) asks that certain inspection reports are kept available for the inspection, such as those on personal fall protection by an external technical inspection body, and refers to the general regulation (ARAB) for the periodic inspection of lifting equipment. The periods in that regulation were not recorded in the project then, so Flie stated none. Since the [review of 24 December 2026](../legal-review-2026-12-24/11-new-texts.md) the form names them for lifting equipment (ARAB, arts. 280 and 281); Flie still works out no day.
 
 ## Decision
 
@@ -20,3 +20,20 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 Two places can hold a vehicle's inspection: [ADR 0049](0049-vehicle-papers.md)'s certificate for the road, and this register for lifting gear mounted on it.
 
 Not in this slice: a reminder on Today or by e-mail, a supervisor's view, and inspection periods, which need the ARAB articles recorded and a specialist's reading. How long reports must be kept is also for a specialist; the company sets the period for ended records itself. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
+
+## Amendment, 25 December 2026: starting from the tools list
+
+Accepted by the agent, for the link that [ADR 0138](0138-tools-and-items.md) left open. No migration.
+
+- **A line can start from a tool** the company still has. That fills in the name, number and site.
+- **The report's next day then goes to that tool**, also when the report names none, so it is typed once. An older report than the latest one for that equipment changes nothing. When the tool changed in the meantime, the inspection stands and the page says so.
+- **No stored link.** The two lists match by name and number, as the register already does for the latest inspection of one piece of equipment. The weekly e-mail counts such a day once, with the tools.
+
+## Amendment, 26 December 2026: the reports of a site, for its supervisors
+
+Accepted by the agent for [BC37](../belgian-construction/bc37.md). No migration and no personal data. It replaces "a supervisor's view" under what is not in the slice.
+
+- **Tools on this site** also shows what the latest report says for equipment inspected there (`GET /worksites/{id}/equipment-inspections`), while the company keeps the register. Administrators and the supervisors who lead the site today read it; another site is "not found".
+- **Only the latest report per name and number counts.** When it names another site, the equipment is not listed here. Equipment that moved without a new inspection therefore still shows at the old site.
+- "Remarks to deal with" and "Not to be used" are marked, as is a next day within thirty days. Who inspected it and where the report is kept stay with the office.
+- The page says that equipment without a report may still need an inspection. Flie blocks nothing.

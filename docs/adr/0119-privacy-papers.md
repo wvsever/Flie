@@ -23,10 +23,18 @@ The papers cover Flie only, not the company's other files or tools, and say so. 
 
 The company's answers appear as typed in every language. A person's request can be typed with a name that is not in Flie; an erasure request for that person means removing or editing the line by hand.
 
-Not built: a warning on the Overview for an open request or incident, the notification form of the authority, a register for processors, and the papers for the company's customers. The Dutch and French texts need a native speaker's review.
+The Overview and the weekly office e-mail warn of an open request or incident and of changed settings ([ADR 0171](0171-open-paperwork-reminders.md)). Not built: the notification form of the authority, a register for processors, and the papers for the company's customers. The Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 
 - **Storing the finished papers.** The company completes and signs them outside Flie; a second copy would go out of date.
 - **Suggesting a legal basis per kind.** It depends on the company, and a wrong suggestion would be copied unread.
 - **Counting the month and the 72 hours in working time.** Regulation 1182/71 can move a last day that falls in a weekend. The earlier day is the safe one to show.
+
+## Amendment: a notice for customers (24 December 2026)
+
+A fourth draft tells customers what is kept about them. It gives what articles 13 and 14 ask, because the data can come from the customer or from whoever asked for the work on their behalf, such as an architect or a property manager. It lists only the kinds of records about customers, and leaves out recipients that receive nothing about them.
+
+Whether a customer must give the data is a blank of its own (`customerDuty`), because the answer for workers is another one. It is stored with the other answers, without a migration.
+
+The processing record now also names customers when the company keeps after-sales files or a maintenance register or e-mails letters, and says that a photo of the work can show the customer's home. The notification form of the authority is still not built.

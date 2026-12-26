@@ -6,12 +6,13 @@
  * Flanders: Mijn VerbouwPremie, ministerial decrees of 26 June 2025 (applications from 1 July 2025
  * to 28 February 2026) and 25 February 2026 (from 1 March 2026), and arts. 5.189 to 5.191 of the
  * Besluit Vlaamse Codex Wonen van 2021. Brussels: the decree of 31 March 2022, art. 1, 9°. Wallonia
- * has no rule source Flie can read, so it is not supported. An AI reading, not legal validation.
+ * gives loans instead of premiums since 1 October 2026, so it has no sheet; one note names the last
+ * days for orders from before 14 February 2025. An AI reading, not legal validation.
  */
 import type { InvoiceDetail, InvoiceLine } from '../api/models';
 
 /** Raise it with every change to a rule or a text; a statement keeps the version it was made with. */
-export const PREMIUM_RULES_VERSION = 1;
+export const PREMIUM_RULES_VERSION = 2;
 
 export type Region = 'flanders' | 'brussels' | 'wallonia';
 export type PremiumApplied = 'before-march-2026' | 'from-march-2026';
@@ -325,7 +326,59 @@ export interface PremiumSources {
     readonly orderTitle: string;
     readonly addedAt: string;
   }[];
+  /** The product facts typed on the quotation line that an invoice line bills (ADR 0166). */
+  readonly quoted: Readonly<Record<string, PremiumLine>>;
 }
+
+/**
+ * The product facts a quotation line can hold; the server takes no others. Amounts, dates, the
+ * photo and the number of a person's certificate belong to the works and the invoice.
+ */
+export const QUOTED_FIELDS: readonly PremiumField[] = [
+  'placement',
+  'material',
+  'brand',
+  'type',
+  'area',
+  'thickness',
+  'rd',
+  'lambda',
+  'ug',
+  'u',
+  'stsNumber',
+  'pumpType',
+  'thermalPower',
+  'compressorPower',
+  'gasPower',
+  'energyLabel',
+  'efficiency',
+  'refrigerant',
+  'litres',
+  'annexCode',
+];
+/** The facts to type on a quotation line of this kind. */
+export function quotedFieldsOf(kind: PremiumKind): PremiumField[] {
+  const { asked, optional } = kindRule(kind, null);
+  return [...asked.flat(), ...optional].filter((field) => QUOTED_FIELDS.includes(field));
+}
+
+/**
+ * What an invoice line takes over from its quotation line, or null when the region does not know
+ * the kind. An area billed in square metres is the area placed, so it goes before the quoted one.
+ */
+export function takenOver(
+  line: Pick<InvoiceLine, 'unit' | 'quantityThousandths'>,
+  quoted: PremiumLine | undefined,
+  region: Region | null,
+): PremiumLine | null {
+  if (quoted === undefined || !kindsOf(region).includes(quoted.kind)) return null;
+  const billed = line.unit === 'square-metre' && quotedFieldsOf(quoted.kind).includes('area');
+  const area = Math.round(line.quantityThousandths / 10) / 100;
+  return billed && area > 0
+    ? { kind: quoted.kind, values: { ...quoted.values, area: String(area) } }
+    : quoted;
+}
+
 export interface PremiumContent {
   readonly title: string;
   readonly sections: readonly PremiumSection[];
@@ -372,7 +425,8 @@ export type PremiumNote = { readonly tone: 'missing' | 'check' | 'info' } & (
         | 'brussels-attestation'
         | 'brussels-annex'
         | 'brussels-legal-form'
-        | 'subcontractor';
+        | 'subcontractor'
+        | 'pump-apply-by';
     }
   | { readonly id: 'apply-by'; readonly region: 'flanders' | 'brussels'; readonly date: string }
   | { readonly id: 'brussels-particulars'; readonly items: readonly PremiumParticular[] }
@@ -390,7 +444,9 @@ export type PremiumNote = { readonly tone: 'missing' | 'check' | 'info' } & (
         | 'split'
         | 'photo-gone'
         | 'adaptation'
-        | 'pump-statement';
+        | 'pump-statement'
+        | 'pump-only-heating'
+        | 'asbestos-cost';
       readonly line: InvoiceLine;
     }
   | {
@@ -448,6 +504,39 @@ export function premiumEntries(
   });
 }
 
+/** The limits that a recorded value does not meet; an absent value passes none. */
+function limitsPassed({ limits }: KindRule, values: PremiumLine['values']): PremiumLimit[] {
+  return limits.filter(({ field, min, max }) => {
+    const value = values[field];
+    if (value === undefined) return false;
+    return Number(value) < (min ?? -Infinity) || Number(value) > (max ?? Infinity);
+  });
+}
+
+/**
+ * What a quotation line still lacks for the premium sheet, and the values the region would not
+ * accept, by the current rules. Only facts a quotation can hold count; the area of a line in square
+ * metres is its quantity, as in `takenOver`.
+ */
+export function quotedGaps(
+  { kind, values }: PremiumLine,
+  squareMetres: boolean,
+): {
+  readonly groups: readonly (readonly PremiumField[])[];
+  readonly limits: readonly PremiumLimit[];
+} {
+  const asked = kindRule(kind, null);
+  return {
+    groups: asked.asked.filter(
+      (group) =>
+        group.every((field) => QUOTED_FIELDS.includes(field)) &&
+        !(squareMetres && group.includes('area')) &&
+        !group.some((field) => filled(values[field])),
+    ),
+    limits: limitsPassed(asked, values),
+  };
+}
+
 /** What one marked line still lacks or should have looked at. */
 function lineNotes(
   entry: PremiumEntry,
@@ -462,13 +551,8 @@ function lineNotes(
     notes.push({ id: 'fields', tone: kind === 'brussels' ? 'check' : 'missing', line, groups });
   if (values.ventilation === 'none')
     notes.push({ id: 'ventilation-missing', tone: 'missing', line });
-  for (const limit of asked.limits) {
-    const value = values[limit.field];
-    if (value === undefined) continue;
-    const number = Number(value);
-    if (number < (limit.min ?? -Infinity) || number > (limit.max ?? Infinity))
-      notes.push({ id: 'limit', tone: 'check', line, limit });
-  }
+  for (const limit of limitsPassed(asked, values))
+    notes.push({ id: 'limit', tone: 'check', line, limit });
   const { inspectedOn, photo } = values;
   if (inspectedOn !== undefined && sheet.worksDoneOn !== null && inspectedOn < sheet.worksDoneOn)
     notes.push({ id: 'inspection-early', tone: 'check', line });
@@ -481,8 +565,20 @@ function lineNotes(
     notes.push({ id: 'together', tone: 'check', line, kinds: asked.together });
   if (kind === 'adaptation') notes.push({ id: 'adaptation', tone: 'check', line });
   if (kind === 'heat-pump') notes.push({ id: 'pump-statement', tone: 'info', line });
+  // Art. 2, 1°, i), 7), and art. 2, 7°, c), 4), of the ministerial decree of 25 February 2026.
+  if (sheet.applied !== 'before-march-2026') {
+    if (kind === 'heat-pump' && values.pumpType === 'air-water')
+      notes.push({ id: 'pump-only-heating', tone: 'info', line });
+    if (kind === 'asbestos-roof') notes.push({ id: 'asbestos-cost', tone: 'info', line });
+  }
   return notes;
 }
+
+/**
+ * Energiebesluit, art. 6.4.1/1/1, first paragraph, 2° to 5°: amounts for applications up to this day.
+ * The region's page says for whom: investors and owner-occupiers in income category 1 or 2.
+ */
+const PUMP_LAST_DAY = '2027-12-31';
 
 function flemishNotes(
   entries: readonly PremiumEntry[],
@@ -500,13 +596,17 @@ function flemishNotes(
   if (entries.some((entry) => entry.rule.form !== null))
     notes.push({ id: 'subcontractor', tone: 'info' });
   // At most two years old on the day of the application (art. 5.191, § 1).
-  if (detail.invoice.issuedOn !== null)
-    notes.push({
-      id: 'apply-by',
-      tone: 'info',
-      region: 'flanders',
-      date: monthsLater(detail.invoice.issuedOn, 24),
-    });
+  if (detail.invoice.issuedOn !== null) {
+    const date = monthsLater(detail.invoice.issuedOn, 24);
+    notes.push({ id: 'apply-by', tone: 'info', region: 'flanders', date });
+    // Not every customer: Flie never asks the income, so the office asks the customer.
+    if (
+      date > PUMP_LAST_DAY &&
+      sheet.applied !== 'before-march-2026' &&
+      entries.some(({ kind }) => kind === 'heat-pump' || kind === 'heat-pump-boiler')
+    )
+      notes.push({ id: 'pump-apply-by', tone: 'check' });
+  }
   return notes;
 }
 
@@ -597,6 +697,10 @@ export function noteSource(note: PremiumNote, applied: PremiumApplied | null): s
       ? 'Ministerieel besluit van 26 juni 2025, art. 2-3'
       : 'Ministerieel besluit van 25 februari 2026, art. 2, 3 en 6';
   switch (note.id) {
+    case 'wallonia':
+      return 'Arrêté du Gouvernement wallon du 24 septembre 2026, art. 1-2';
+    case 'pump-apply-by':
+      return 'Energiebesluit van 19 november 2010, art. 6.4.1/1/1; vlaanderen.be, Mijn VerbouwPremie voor warmtepomp';
     case 'applied-unknown':
       return 'Ministerieel besluit van 25 februari 2026, art. 8';
     case 'not-named':
@@ -636,6 +740,8 @@ export function noteSource(note: PremiumNote, applied: PremiumApplied | null): s
     case 'split':
     case 'no-works-date':
     case 'pump-statement':
+    case 'pump-only-heating':
+    case 'asbestos-cost':
       return decree;
     default:
       return null;

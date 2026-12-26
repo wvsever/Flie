@@ -25,6 +25,8 @@ export interface HeldView extends HeldAmount {
   readonly projectLabel: string;
   readonly provisionalOn: LocalDate | null;
   readonly finalOn: LocalDate | null;
+  /** The number of the invoice it was held back from, whichever side it is. */
+  readonly invoiceNumber: string | null;
   /** First request first. */
   readonly releases: readonly HeldRelease[];
 }
@@ -32,6 +34,10 @@ export interface HeldView extends HeldAmount {
 export interface HeldAmountStore extends RecordStore<HeldFields> {
   /** Every amount, by project and party. */
   list(): Promise<HeldView[]>;
+  /** Whether it is an issued invoice (no credit note) of that project. */
+  hasInvoice(id: string, projectId: string): Promise<boolean>;
+  /** Whether it is a supplier's invoice of that project, or of no project yet. */
+  hasSupplierInvoice(id: string, projectId: string): Promise<boolean>;
   releases(heldId: string): Promise<HeldRelease[]>;
   getRelease(id: string): Promise<HeldRelease | null>;
   /**
@@ -66,10 +72,18 @@ export async function listHeld(
   return allowed.ok ? ok({ amounts: await deps.held.list() }) : allowed;
 }
 
-const unknownProject =
+const unknownLink =
   (deps: HeldAmountDeps) =>
-  async (fields: HeldFields): Promise<string | null> =>
-    (await deps.store.getProject(fields.projectId)) === null ? 'projectId' : null;
+  async (fields: HeldFields): Promise<string | null> => {
+    const { projectId, invoiceId, supplierInvoiceId } = fields;
+    if ((await deps.store.getProject(projectId)) === null) return 'projectId';
+    if (invoiceId !== null && !(await deps.held.hasInvoice(invoiceId, projectId)))
+      return 'invoiceId';
+    return supplierInvoiceId !== null &&
+      !(await deps.held.hasSupplierInvoice(supplierInvoiceId, projectId))
+      ? 'supplierInvoiceId'
+      : null;
+  };
 
 export async function addHeld(
   deps: HeldAmountDeps,
@@ -83,7 +97,7 @@ export async function addHeld(
     deps.held,
     raw,
     (body) => readHeld(body, day),
-    unknownProject(deps),
+    unknownLink(deps),
     HELD_MAX,
     stamp(deps, allowed.value),
   );
@@ -108,7 +122,7 @@ export async function updateHeld(
     id,
     raw,
     (body) => readHeld(body, day),
-    unknownProject(deps),
+    unknownLink(deps),
     stamp(deps, allowed.value),
   );
   return saved.ok ? ok({ amount: saved.value.record }) : saved;

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8dc8a07a-4f6b-4d54-86d1-862c4058c95d",
   "kind": "threshold",
   "title": "Antwerp LEZ regulation arts. 5.1-5.3: every motor vehicle can get an LEZ day pass, at most 12 times per calendar year per number plate, bought at the earliest 4 months before and at the latest the calendar day after entering the zone, with plate and country of registration, possibly through an e-counter; it is valid after payment for the calendar day bought until 6:00 the next day, and is neither transferable nor refundable except in the cases of the LEZ price regulation",
@@ -65,6 +65,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§3. De aanvraag kan gebeuren via een e-loket."
+    },
+    {
+      "id": "e7",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "sourceSha256": "42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f",
+      "passageId": "p-556edeecefc82a40fa114d26",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De wijzigingen, zoals vastgesteld door de gemeenteraad in december 2023, treden in werking op 1 januari 2024."
     }
   ],
   "actor": {
@@ -114,16 +124,31 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-24",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md#run-opus-round5-20261224-c",
+      "propositionSha256": "c47e7b1bb61790200ee1ad9ff3d3cdaf1bb7256a96c59d8acd69dbd5597ae9a1",
+      "digestVersion": "2",
+      "sessionId": "run-opus-round5-20261224-c",
+      "reviewedAt": "2026-12-24T19:15:52Z",
+      "result": "docs/legal-knowledge/review/results/lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "c47e7b1bb61790200ee1ad9ff3d3cdaf1bb7256a96c59d8acd69dbd5597ae9a1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): arts. 5.1 to 5.3 of the Antwerp LEZ regulation still support the 12 day passes per year, the buying window and the validity to 6:00; the added e-counter condition is quoted exactly. It applies to a company sending a non-admitted vehicle into the zone."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-01-01",
+      "evidenceIds": ["e7"],
+      "note": "Chapter 8 of the Antwerp LEZ regulation: the changes decided in December 2023 take effect on 1 January 2024, and that is the start of the archived coordinated text. The day-pass rules in arts. 5.1 to 5.3, with the limit of 12 passes a year, may have applied earlier in the same or another wording."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text. Whether the city council changed the regulation after December 2023 was not checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

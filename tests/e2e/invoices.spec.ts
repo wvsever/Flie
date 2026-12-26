@@ -160,7 +160,7 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await expect(sheet).toContainText(/Earlier invoices for this contract: \d{4}-0001\./);
   await expect(page.getByText('Flie is not your invoice archive')).toBeVisible();
   // Between Belgian businesses the page offers the structured file, once nothing is missing
-  // (BC38, ADR 0092). The browser makes it; nothing is sent.
+  // (BC38, ADR 0092). The browser makes it.
   await expect(eInvoice.getByRole('listitem')).toHaveText('The customer’s reference');
   const makeFile = eInvoice.getByRole('button', { name: 'Download the e-invoice file' });
   await expect(makeFile).toBeDisabled();
@@ -171,6 +171,20 @@ test('an administrator bills two progress claims and corrects one with a credit 
   expect(file).toContain('<cbc:BuyerReference>Order 7 (demo)</cbc:BuyerReference>');
   expect(file).toContain('<cbc:EndpointID schemeID="0208">0888888895</cbc:EndpointID>');
   expect(file).toContain('<cbc:TaxExclusiveAmount currencyID="EUR">30135.00<');
+  await expectNoAxeViolations(page);
+  // The tests' server has a mock provider, which sends nothing (ADR 0184). The first try gets no
+  // answer, so the page does not call the invoice sent; the same file goes again.
+  await expect(eInvoice).toContainText('nothing leaves this installation');
+  await eInvoice.getByLabel('Reference your customer asked for').fill('Order 7 MOCK-OUTAGE');
+  await eInvoice.getByRole('button', { name: 'Send to the customer' }).click();
+  await expect(eInvoice).toContainText('You cannot take it back');
+  await eInvoice.getByRole('button', { name: 'Yes, send it' }).click();
+  await expect(eInvoice).toContainText('it may or may not have been sent');
+  await expect(eInvoice.getByRole('button', { name: 'Send to the customer' })).toHaveCount(0);
+  await eInvoice.getByRole('button', { name: 'Try again' }).click();
+  await expect(eInvoice).toContainText('Your provider took it.');
+  await eInvoice.getByRole('button', { name: 'Ask what happened' }).click();
+  await expect(eInvoice).toContainText('Delivered to the customer’s provider.');
   await expectNoAxeViolations(page);
 
   // A correcting credit note for the three hours, which frees them again.
@@ -294,6 +308,25 @@ test('an administrator bills an accepted quotation line, with advice above the q
   await expect(page.getByText('billed 45 m², more than the 40 m² quoted').first()).toBeVisible();
   // 45 m² at €65 is €2,925.00; 6% on it is €175.50.
   await expect(page.locator('.invoice-doc')).toContainText('Total including tax€3,100.50');
+
+  // The price revision worked out from this draft comes back as a line of its own (BC10).
+  await page.getByLabel('What to bill').selectOption('other');
+  await page.getByRole('link', { name: 'Work out a price revision for this invoice' }).click();
+  for (const [label, value] of [
+    ['Price to revise', '2925'],
+    ['Wage weight', '0.4'],
+    ['Wage index S at signing', '31'],
+    ['Wage index S at the revision', '33'],
+    ['Material weight', '0'],
+  ] as const)
+    await page.getByLabel(label).fill(value);
+  await expect(page.getByText('Line to add: €75.48, excluding VAT')).toBeVisible();
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Add to the draft' }).click();
+  await expect(page).toHaveURL(new RegExp(`/invoices/${invoiceId}$`));
+  await expect(page.locator('.invoice-doc')).toContainText(
+    'Price revision: €2,925.00 × (0.4 × 33 / 31 + 0.6) = €3,000.48',
+  );
 });
 
 test('workers and supervisors have no invoices page or menu entry', async ({ page }) => {

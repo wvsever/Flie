@@ -1,0 +1,796 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9791e5a9727f998338603c1a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round6-20261224-d",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a0faa17cfffb774ab94aa563be01b6d754458c30",
+  "startedAt": "2026-12-24T19:40:21Z",
+  "completedAt": "2026-12-24T19:43:14Z",
+  "assigned": [
+    "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+    "lk-d2a99271-c504-44ba-baf7-724a0c5115a6",
+    "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+    "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+    "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+    "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+    "lk-23abf704-cce0-4bd1-8255-ba3bb7d4ccd2",
+    "lk-6b324862-cd12-4c0c-9602-f9673b35d61d",
+    "lk-f2a55ef7-5db5-4174-aabf-348a89a9daf8",
+    "lk-30fdff6f-41b5-4fed-98b4-f773555ca489",
+    "lk-0e688ef6-ea97-4c8d-a30d-885dcc4e539f",
+    "lk-93ab5bb0-c43f-4cd2-98a5-909c488afcda",
+    "lk-832b5d93-7ef9-4f09-a400-df63109ac5af"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+      "inputSha256": "a6011b52952f3e1fc49cc424f798ce169a99e4e4a7ea57102e2a8ad8c45ce0fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 7 § 5 says that roof parts fitted with a green roof need not be connected to a rainwater tank, and form B25a (question 8) asks for no tank where the whole roof is green. The title lists the exclusions of art. 4 and art. 12 but not this one; only a limitation mentions that §§ 5-6 were read as context. Not material, because the record discloses that § 5 is outside its claims and lk-727cf6b8 states the exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception: 'Roof parts fitted with a green roof need not be connected to a rainwater tank (art. 7 § 5)', with a quote of § 5, or name lk-727cf6b8-b0e5-4268-8fee-77964b08b099 in the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-984a8ea5d8c4c9b46133884a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-369c0c446e7550f408167c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de0c7644818d7838b39f2f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab73f9f7ede5f66384a3de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a6d41f43628ca1f7ebce54c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15410bb370483c5cba08d1ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a7fac83783015e8050afec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51"
+      },
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a6011b52952f3e1fc49cc424f798ce169a99e4e4a7ea57102e2a8ad8c45ce0fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds whoever builds, rebuilds, renovates with drainage works or extends an apartment building in Flanders, which is ordinary building work.",
+        "blind": true
+      },
+      "notes": "Read arts. 2, 4, 5, 6, 7 §§ 1-7, 11, 12, 21 and 22, the report on art. 7 and form B25a questions 8 to 12. The article counts exceeded blocks and the form does the same; the report counts started blocks. The record keeps both and lets the article govern, as register row 51 does. Not triggered: a building with one dwelling (art. 7 § 1)."
+    },
+    {
+      "propositionId": "lk-d2a99271-c504-44ba-baf7-724a0c5115a6",
+      "inputSha256": "9e10885cf761007da0c571c82739488ed1b834b143b2ebb9e961497e2dcfdd72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 7 § 5 says that roof parts fitted with a green roof need not be connected to a rainwater tank, and form B25a (question 8) asks for no tank where the whole roof is green. The title lists the exclusions of art. 4 and art. 12 but not this one; only a limitation mentions that §§ 5-6 were read as context. Not material, because the record discloses that § 5 is outside its claims and lk-727cf6b8 states the exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception: 'Roof parts fitted with a green roof need not be connected to a rainwater tank (art. 7 § 5)', with a quote of § 5, or name lk-727cf6b8-b0e5-4268-8fee-77964b08b099 in the limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Law and form differ at exactly 10,000 litres: art. 7 § 3 requires the additional tank when it would have to be at least 10,000 litres, while form B25a sets the volume to nil when the difference is smaller than or equal to 10,000 litres. The record states the law correctly but cites the form without naming the difference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a limitation: 'Form B25a requires the additional tank only above 10,000 litres (L greater than 10,000); the article says at least 10,000 litres and governs.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-369c0c446e7550f408167c35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df3d7900a5b86d2279d7853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab73f9f7ede5f66384a3de0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29e80eb3963dfdedeb182dc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7c3c0f6cd4cf1c1043fac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b325da54cf5b29399eb0f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a7fac83783015e8050afec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51"
+      },
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "9e10885cf761007da0c571c82739488ed1b834b143b2ebb9e961497e2dcfdd72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Covers warehouses, workshops, offices and other buildings without a dwelling that contractors build or extend in Flanders.",
+        "blind": true
+      },
+      "notes": "Title, volume, the two alternative showings (no use, disproportionate use) and the existing-tank rule match art. 7 § 3. Not triggered: an outbuilding belonging to a main building with a dwelling, according to the form."
+    },
+    {
+      "propositionId": "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+      "inputSha256": "cd4cea20ab3947426e5b6b66e032a2707058b5e2f96f6faed6914164cc649fc6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 12 lets the permitting authority grant exceptions to 'de verplichtingen van dit besluit', so also to art. 6. The sibling records on art. 7 state this; this record, whose title says 'at all times', does not mention it. Not material: the exception needs an express decision on a reasoned request, and the baseline duty is stated correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 12 (reasoned request, specific reasons of use possibilities, legal rules or local site features) with the quote from p-e230f7c7fa07d865dd073e3a.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77c0ef9e8592b31b2bf060e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a7a414670d1896b5cdad735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c8bfc5127ad0734c6b1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b88b1fea646c38550a49a2e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80f7293c32cac4ca86e5134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36": "251e0636146c4e732bdc06cf8c17bef9c1b630fee8139fd901db5482c53bb379"
+      },
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "cd4cea20ab3947426e5b6b66e032a2707058b5e2f96f6faed6914164cc649fc6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to drainage installed with building and paving works in scope in Flanders, so to general contractors, roofers, plumbers and road builders.",
+        "blind": true
+      },
+      "notes": "Read arts. 4, 6, 12, 21 and 22 and the report on art. 6. The definition of existing buildings, the no-extra-pipes condition and the reading of the art. 22 exception for land subdivision match the text. Not triggered: an existing unseparated building where separation would need pipes under or through it."
+    },
+    {
+      "propositionId": "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+      "inputSha256": "ebc49e34e3b68f102f76f8f1aa750bc6142375e4c79fc247a6aa775e73f87d7b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d1698d4893cc97fd2612452",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506": "c3ae808e27f16240029fca90eefbd8514aed4f8fab0b10d277fecb100b78a9ac"
+      },
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)",
+        "The Wezertool manual referred to in the form (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ebc49e34e3b68f102f76f8f1aa750bc6142375e4c79fc247a6aa775e73f87d7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction dewatering (rubric 53.2) with a classified discharge in Flanders, a file that a contractor or its client submits.",
+        "blind": true
+      },
+      "notes": "Read addendum R53B questions 6 to 15 and the list of questions per rubric in the version from 3 November 2026. Both flow thresholds are exclusive ('meer dan'), the class condition attaches only to rubric 53.5, and the six-month rule applies only in those two cases, as the record says. The Water Code condition named in the form exists in art. 1.7.2.5.4 § 4 (archived version from 15 November 2026). Not triggered: a discharge outside rubric 3.8, which goes to question 12."
+    },
+    {
+      "propositionId": "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+      "inputSha256": "8dd489a61ecc00388541d0fb2d180bb0d6f4e11ba3f8a798c507546efc0f2cb8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Two claims rest on text that is in the cited passage but not in a quote: that the study in question 9 is added when the quality adjustment of art. 5.53.6.1.3 § 2 or 5.53.6.1/1.3 § 3 is wanted (e2 starts only at 'De studie bevat'), and that question 10 also requires the Q2 request ('Aanvullend moet een verzoek tot bijstelling ...' after e5). The claims are correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Extend e2 to begin at 'Als u wilt gebruikmaken van de bijstellingsmogelijkheid van artikel 5.53.6.1.3, §2, of van artikel 5.53.6.1/1.3, §3' and extend e5 with the following 'Aanvullend' sentence.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "8dd489a61ecc00388541d0fb2d180bb0d6f4e11ba3f8a798c507546efc0f2cb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the permit or notification file for temporary construction dewatering and permanent dewatering in Flanders.",
+        "blind": true
+      },
+      "notes": "Checked against the question list per rubric, questions 7 to 10 and VLAREM II arts. 5.53.6.1.3 and 5.53.6.1/1.3. The limitation to rubrics 53.2 and 53.5 is right: a test dewatering answers neither question."
+    },
+    {
+      "propositionId": "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+      "inputSha256": "e2e6345641043376f01c9fa1777b4381cbebed25873278c9f3f52f504ba81be1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd": "fe024807e451dc194919051393b0a7a4e9e9481619b6908be5b9bd70ef2e0919"
+      },
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "e2e6345641043376f01c9fa1777b4381cbebed25873278c9f3f52f504ba81be1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the file for construction dewatering whose water is discharged in Flanders.",
+        "blind": true
+      },
+      "notes": "Checked against questions 7 and 11 to 15 and VLAREM II art. 5.53.6.1.3 § 5, which is indeed stricter than the form text, as the limitation says. Question 14 only for rubric 3.8 and question 13 only for a sewer discharge with an existing contract are correct. Not triggered: water that is wholly returned underground."
+    },
+    {
+      "propositionId": "lk-23abf704-cce0-4bd1-8255-ba3bb7d4ccd2",
+      "inputSha256": "0173656aaf23e70238e58da1cd183b44062b7fa9cd1bc93abc49625b4dde26d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f06e1162a7e6fdb8df7d8e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ced3cdbb51348764a7e4a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb054a572a94415f41e95eab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)",
+        "Flemish Spatial Planning Code provisions behind the permit and notification duty in art. 2 (archived, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "0173656aaf23e70238e58da1cd183b44062b7fa9cd1bc93abc49625b4dde26d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors building or fitting out shops, sports or care buildings with public changing rooms in Flanders, through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Compared with art. 29/1, arts. 2 to 12, 22 to 26 and 33, and the 2011 report on art. 24 of the amending decree. All three subparagraphs are held; with lk-6b324862 nothing of the original arts. 29/1 and 29/2 is lost. Not triggered: changing rooms only for employees (art. 1, 15°)."
+    },
+    {
+      "propositionId": "lk-6b324862-cd12-4c0c-9602-f9673b35d61d",
+      "inputSha256": "c63b51f2ec6f8ad8757eed86a0745aafea846cb7185202b2517cf722c1f3a30e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ced3cdbb51348764a7e4a83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb054a572a94415f41e95eab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-993e580853760d429472f999",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)",
+        "Flemish Spatial Planning Code provisions behind the permit and notification duty in art. 2 (archived, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "c63b51f2ec6f8ad8757eed86a0745aafea846cb7185202b2517cf722c1f3a30e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors building or renovating public sanitary blocks in Flanders, through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Compared with art. 29/2 and arts. 1, 12, 30, 31 and 31/1. Toilets and showers are now stated as separate cases, each triggered by its own works, as in the text; the split loses nothing. Not triggered: toilets only for employees."
+    },
+    {
+      "propositionId": "lk-f2a55ef7-5db5-4174-aabf-348a89a9daf8",
+      "inputSha256": "87faef857d1bd2b19bbfbaf3af6ecceb57b78d776aa5604f9c57f74957baa050",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-34b5707db738cedf97d192f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9407f0e8cf610a47a1957f01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73efe75f1a3a58af36fa16d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)",
+        "Flemish Spatial Planning Code provisions behind the permit and notification duty in art. 2 (archived, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "87faef857d1bd2b19bbfbaf3af6ecceb57b78d776aa5604f9c57f74957baa050",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to works on access routes to publicly accessible buildings in Flanders, through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Compared with art. 13 and the report on it. Guide or guidance lines are alternatives in the text and in the record. With lk-30fdff6f nothing of the original arts. 13 and 14 is lost. Art. 3 keeps art. 13 for the access to buildings under 150 m²; that is part of the scope pointer. Not triggered: a building that is not publicly accessible."
+    },
+    {
+      "propositionId": "lk-30fdff6f-41b5-4fed-98b4-f773555ca489",
+      "inputSha256": "e10323100bddbba3c466c3276d9f31c3c22f66a996931cc839b6b821207882c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the 150 cm width of walkways not between inner walls without saying that it applies only to works within the regulation's scope (publicly accessible constructions needing a permit or notification, arts. 2 to 10). The actor and a limitation do say so, so the record as a whole is not wrong, but it has no link to the scope records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add 'for works within the scope of the regulation' to the title and a relationship to lk-9ad63b64-a1fb-40f3-8a6c-dc2016cdf78f (art. 2) and lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d (art. 3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73efe75f1a3a58af36fa16d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43046c98a50e0bbc25850a4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efaf3dd69575808fc19c0dff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)",
+        "Flemish Spatial Planning Code provisions behind the permit and notification duty in art. 2 (archived, not read)",
+        "Flemish Government decree of 29 April 1997 on ways for pedestrian traffic"
+      ],
+      "attestation": {
+        "propositionSha256": "e10323100bddbba3c466c3276d9f31c3c22f66a996931cc839b6b821207882c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to paving and access paths to publicly accessible buildings in Flanders, through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Compared with arts. 14 to 17 and the report. Widths, the 120 cm boundary (at most / more than) and the turning-space rule match. Not triggered: a corridor between inner walls (art. 15)."
+    },
+    {
+      "propositionId": "lk-0e688ef6-ea97-4c8d-a30d-885dcc4e539f",
+      "inputSha256": "434a6c3e4d562a2f2666c9f40ad55729dbc111944fd741b978c6581439387662",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ff963a30fc70ab59fab7c1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f0b0050e99b656bfede429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97773d873b07a3ac9032c856",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)",
+        "Flemish Spatial Planning Code provisions behind the permit and notification duty in art. 2 (archived, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "434a6c3e4d562a2f2666c9f40ad55729dbc111944fd741b978c6581439387662",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to door and entrance works in publicly accessible buildings in Flanders, through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Compared with art. 24, the definitions of turning space and closed stairwell in art. 1 and the 2011 amending decree with its report. All sentences of the article are held. Not triggered: a door to a closed stairwell."
+    },
+    {
+      "propositionId": "lk-93ab5bb0-c43f-4cd2-98a5-909c488afcda",
+      "inputSha256": "2bae4a4dd4db1c3efb072ee36d3a7b44d35756d09efbe4f9ca05ea5d7952823c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-86f0b0050e99b656bfede429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97773d873b07a3ac9032c856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12237fb7ea97c76d13f6a4f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bdd125452110a1e7d48877e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45938b6880e000dde2527907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d67f15a0aea1c61bae839947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42a7b46ac1307b435ce22da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bd66f4bffcc67de75d633cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c76b3c25d6654fc2586c7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)",
+        "Flemish Spatial Planning Code provisions behind the permit and notification duty in art. 2 (archived, not read)",
+        "The 2009 drawing to art. 25, not included in the archived report"
+      ],
+      "attestation": {
+        "propositionSha256": "2bae4a4dd4db1c3efb072ee36d3a7b44d35756d09efbe4f9ca05ea5d7952823c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to door openings and wall layout in publicly accessible buildings in Flanders, through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "The 45 cm shell and 50 cm finished values look reversed but are the wording of art. 25 as replaced by art. 20 of the decree of 18 February 2011, whose report says that the earlier values had been swapped; the 2009 report text (50 cm shell, 45 cm finished) is older. Not triggered: an automatically operated door."
+    },
+    {
+      "propositionId": "lk-832b5d93-7ef9-4f09-a400-df63109ac5af",
+      "inputSha256": "840e20bc8b099c5d96003d529c3d6c9e6f9bb34a772f04e70893fea1a329ac1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the outward opening of doors to adapted facilities without saying that it applies only to works within the regulation's scope (publicly accessible constructions needing a permit or notification, arts. 2 to 10). The actor and a limitation do say so, so the record as a whole is not wrong, but it has no link to the scope records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add 'for works within the scope of the regulation' to the title and a relationship to lk-9ad63b64-a1fb-40f3-8a6c-dc2016cdf78f (art. 2) and lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d (art. 3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97773d873b07a3ac9032c856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12237fb7ea97c76d13f6a4f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96a3e864a565cd357fe57997",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Gazette text of the instrument (only the Codex Vlaanderen consolidation was read)",
+        "Flemish Spatial Planning Code provisions behind the permit and notification duty in art. 2 (archived, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "840e20bc8b099c5d96003d529c3d6c9e6f9bb34a772f04e70893fea1a329ac1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to doors of adapted sanitary and changing rooms that contractors install in Flanders, through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Compared with art. 26 and the report. With lk-0e688ef6 and lk-93ab5bb0 nothing of the original arts. 24 to 26 is lost. Not triggered: a door to a non-adapted toilet."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.3,
+      "detail": "run once by the orchestrator at 1831c9a4daa430968cac15e88a7da9e301ddb65b for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.7,
+      "detail": "run once by the orchestrator at 1831c9a4daa430968cac15e88a7da9e301ddb65b for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 28
+  }
+}

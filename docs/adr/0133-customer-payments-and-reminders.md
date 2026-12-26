@@ -13,7 +13,7 @@ Flie issues invoices ([ADR 0068](0068-invoices.md)) and did not know which were 
 - **What is open** is the invoice, less its issued credit notes, payments and withheld parts, plus refunds. The browser works it out and groups the invoices: not due, 1 to 30, 31 to 60 and more than 60 days late, without a due day, disputed, paid too much, paid. The due day itself is not late.
 - **The office chooses the kind of customer** (private person, business, public authority). Until it does, the reminder follows the rules for a private person.
 - **A disputed invoice gets no reminder**, and does not count as late on the Overview.
-- **The reminder is a text to print or copy.** It names the seller and its number, the invoice, what is open and the last day to pay, and says that it is free, with no interest and no costs. Flie sends nothing; the office records that it was sent.
+- **The reminder is a text to print or copy.** It names the seller and its number, the invoice, what is open and the last day to pay, and says that it is free, with no interest and no costs. A later reminder sent while the first term still runs keeps that term's last day. The office can type what its terms claim after the term (the penalty clause); the letter then states it, as art. XIX.2, § 3, 1° asks, and Flie does not keep it. Flie sends nothing; the office records that it was sent.
 - **Administrators only.** Anyone else gets 404, as for the invoices. Audit events hold the kind of entry, never an amount or a day.
 - **Kept as long as payments to subcontractors** (`payment_years`), counted from the invoice and its last entry. The invoice stays.
 
@@ -24,16 +24,26 @@ Not checked by a specialist.
 | Text | Reading |
 | --- | --- |
 | Economic Law Code, art. XIX.2 (`economic-law-code-2013`, `p-4af995514d12ed5891750bbc`) | At least fourteen calendar days that begin on the third working day after posting, or the day after sending electronically. The first and the last day are both in the term: it ends thirteen days after it began |
+| The same Code, art. XIX.2, § 3 | A first reminder also states the amount of the penalty clause, the creditor and its number, what the debt is for, its due day and the term. Without the amount it is not complete where a penalty clause applies; whether § 3 asks all of it without such a clause is for a lawyer |
 | The same Code, art. I.1, 9° | Working days are all days but Sundays and public holidays, so a Saturday counts. A term in working days that ends on a Saturday moves to the next working day |
+| Act of 2 August 2002, art. 4, § 1 | Between businesses 30 days from the day after receipt when nothing was agreed, and at most 60 by agreement. The page says so where an invoice has no due day; it works out no day, because the day of receipt is not known |
 
 A letter posted on Wednesday 23 December 2026 gives a term from 28 December to 10 January. The text of the reminder always uses the later, postal term.
 
 ## Not in this slice
 
-Interest and costs (art. XIX.4; the law on late payment between businesses), reading a bank file, sending the reminder, asking a customer for proof of what they withheld, and an e-mailed reminder to the office. The Dutch and French texts need a native speaker's review.
+Working out interest and costs (art. XIX.4; the law on late payment between businesses), reading a bank file, sending the reminder, asking a customer for proof of what they withheld, and an e-mailed reminder to the office. The Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 
 - **A second number of years.** Rejected: one more setting for the same kind of record.
 - **"Paid" as a tick.** Rejected: it cannot hold a part payment, a withheld part or a refund.
 - **Proposing costs after the term.** Rejected: whether the contract allows them, and how much, is not something Flie can know.
+
+## Amendment: interest, costs and the bank file (24 December 2026)
+
+The office can work out interest and costs on a late invoice, with a letter ([ADR 0177](0177-interest-and-costs-on-late-payment.md)); the first reminder still asks neither. Payments can be recorded from a bank file read on the device ([ADR 0178](0178-matching-a-bank-file.md)).
+
+## Amendment: by e-mail (24 December 2026)
+
+An administrator can e-mail the reminder from the same page, as a company choice that is off by default ([ADR 0190](0190-letters-by-email.md)). It is then recorded on the invoice by itself, and its text gives the term that starts the day after sending.

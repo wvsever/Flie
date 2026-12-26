@@ -30,6 +30,14 @@ Regulation (EC) No 561/2006, Article 10 (`p-bf7ee8031c289f85a3aba260`, assigned 
 - [lk-ab54d1bc](../propositions/lk-ab54d1bc-14b6-4eda-83d0-585753c57d22.json): Regulation (EC) No 561/2006, Article 10(4): undertakings, freight forwarders, shippers, tour operators, principal contractors, subcontractors and agencies that hire out drivers ensure that contractually agreed transport time schedules comply with the Regulation
 - [lk-d6c4625b](../propositions/lk-d6c4625b-d196-4969-9282-5411e4ce8cae.json): Regulation (EC) No 561/2006, Article 10(5)(a)(i): a transport undertaking downloads the data from the vehicle unit and the driver card as often as the Member State prescribes; in Belgium at least every two months for the vehicle unit and every 21 days for the driver card
 
+## Closing state, 24 December 2026
+
+- **Coverage:** each of the 188 assigned passages is cited by a record, covered by a published review or has a recorded outcome. That does not prove that every rule in a passage was extracted.
+- **Records:** the batch has 239 current records, including successors of split records. 194 have all required independent reviews with no open objection and 45 are rejected. None is open. State computed with the Factory's review rules on main `937631fb9`.
+- **Rejected records:** they stay rejected and were not examined again in this round.
+- **Not established:** applicability to a specific company was not checked. Points that depend on a source outside the archive stay UNKNOWN or carry a limitation; the status comment on [issue #29](https://github.com/wvsever/Flie/issues/29) lists those sources.
+- **Outside this batch:** the eight current records on Article 10 of Regulation (EC) No 561/2006 also have their required reviews.
+
 ## All outcomes
 
 | Passage | Article | Outcome | Reason | Records |

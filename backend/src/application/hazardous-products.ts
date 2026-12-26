@@ -18,6 +18,7 @@ import {
 import type { LocalDate } from '../domain/dates';
 import { DEFAULT_PHOTO_POLICY, exceedsBudget } from '../domain/photos';
 import { hasPermission } from '../domain/roles';
+import { holdsVehicleOn } from '../domain/vehicles';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
@@ -25,6 +26,7 @@ import type { PhotoDeps } from './photos';
 import type { StoredObject } from './ports';
 import { fail, ok, type Result } from './result';
 import { today } from './sites';
+import type { VehicleStore } from './vehicles';
 
 export interface StoredSheet {
   readonly objectKey: string;
@@ -42,6 +44,8 @@ export interface SiteProduct extends HazardousProduct {
   readonly deliveredOn: LocalDate | null;
   /** False once the work order it was linked to is accepted: the sheet stays, the notes stop. */
   readonly inUse: boolean;
+  /** When its PDF was stored, null without one: a phone that keeps the file knows it changed. */
+  readonly fileStoredAt: string | null;
 }
 
 /** A recorded delivery at a site, for the office to recognise a product in. */
@@ -50,6 +54,20 @@ export interface SiteDelivery {
   readonly deliveredOn: LocalDate;
   readonly supplierName: string;
   readonly items: readonly string[];
+}
+
+/** A product the office recorded on board of a vehicle (BC78, ADR 0140). */
+export interface ProductOnBoard extends HazardousProduct {
+  readonly fileStoredAt: string | null;
+  readonly load: VanLoad;
+}
+export interface VanLoad {
+  readonly id: string;
+  readonly vehicleLabel: string;
+  readonly packages: number;
+  readonly amountThousandths: number;
+  readonly unit: 'l' | 'kg';
+  readonly countedOn: LocalDate;
 }
 
 export interface HazardousProductStore {
@@ -71,6 +89,8 @@ export interface HazardousProductStore {
   markSheetStored(id: string, objectKey: string, actorId: string, at: string): Promise<void>;
   /** By site and name. */
   forSites(worksiteIds: readonly string[]): Promise<SiteProduct[]>;
+  /** What is on board of these vehicles, by vehicle and name. */
+  onBoard(vehicleIds: readonly string[]): Promise<ProductOnBoard[]>;
   /** Links a product, or changes its link; 'full' above the number a site may hold. */
   link(
     link: {
@@ -92,6 +112,7 @@ export interface HazardousProductStore {
 export interface HazardousProductDeps extends PhotoDeps {
   readonly products: HazardousProductStore;
   readonly choices: CompanyChoicesStore;
+  readonly vehicles: Pick<VehicleStore, 'listAssignmentsForWorker'>;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -230,6 +251,20 @@ async function readableSites(
   return [...new Set([...supervised, ...assigned])];
 }
 
+/** What is on board of the vehicles the reader holds today; nothing while the choice is off. */
+async function ownVanLoad(deps: HazardousProductDeps, actor: Actor): Promise<ProductOnBoard[]> {
+  if (!hasPermission(actor.role, 'assignments:read-own')) return [];
+  if (!(await currentChoices(deps.choices)).workerProductSheets) return [];
+  const worker = await deps.store.findWorkerByUser(actor.userId);
+  if (worker?.active !== true) return [];
+  const date = await today(deps);
+  const assignments = await deps.vehicles.listAssignmentsForWorker(worker.id);
+  const held = assignments
+    .map(({ vehicleId }) => vehicleId)
+    .filter((vehicleId) => holdsVehicleOn(assignments, vehicleId, worker.id, date));
+  return deps.products.onBoard([...new Set(held)]);
+}
+
 export async function readSheet(
   deps: HazardousProductDeps,
   actor: Actor | null,
@@ -239,7 +274,11 @@ export async function readSheet(
   const sheet = UUID.test(id) ? await deps.products.sheet(id) : null;
   if (sheet?.stored !== true) return fail({ kind: 'not-found' });
   const sites = await readableSites(deps, actor);
-  if (sites !== null && !(await deps.products.forSites(sites)).some((each) => each.id === id))
+  if (
+    sites !== null &&
+    !(await deps.products.forSites(sites)).some((each) => each.id === id) &&
+    !(await ownVanLoad(deps, actor)).some((each) => each.id === id)
+  )
     return fail({ kind: 'not-found' });
   const object = await deps.objects.get(sheet.objectKey);
   return object === null ? fail({ kind: 'not-found' }) : ok({ sizeBytes: sheet.sizeBytes, object });
@@ -349,14 +388,33 @@ export async function unlinkProduct(
 export interface MyProductSheet {
   readonly id: string;
   readonly name: string;
-  readonly worksiteLabel: string;
+  /** Null for a product on board of a vehicle. */
+  readonly worksiteLabel: string | null;
+  readonly onBoard?: VanLoad & { readonly transportLine: string | null };
   readonly sheetUrl: string | null;
   readonly sheetOn: LocalDate | null;
   readonly sheetLanguage: string | null;
   readonly hasFile: boolean;
+  /** When the PDF was stored: a phone that keeps it for use without a signal fetches it again. */
+  readonly fileStoredAt: string | null;
 }
 
-/** The sheets for the sites the reader is assigned to today; none while the choice is off. */
+const sheetOf = (
+  product: HazardousProduct & { readonly fileStoredAt: string | null },
+): Omit<MyProductSheet, 'worksiteLabel'> => ({
+  id: product.id,
+  name: product.name,
+  sheetUrl: product.sheetUrl,
+  sheetOn: product.sheetOn,
+  sheetLanguage: product.sheetLanguage,
+  hasFile: product.hasFile,
+  fileStoredAt: product.fileStoredAt,
+});
+
+/**
+ * The sheets for the sites the reader is assigned to today, then those of what is on board of the
+ * vehicles they hold today (BC78); none while the choice is off.
+ */
 export async function readMyProductSheets(
   deps: HazardousProductDeps,
   actor: Actor | null,
@@ -366,23 +424,25 @@ export async function readMyProductSheets(
   if (!(await currentChoices(deps.choices)).workerProductSheets)
     return ok({ enabled: false, products: [] });
   const siteIds = await deps.store.worksiteIdsForUser(actor.userId, await today(deps));
-  if (siteIds.length === 0) return ok({ enabled: true, products: [] });
-  const [sites, products] = await Promise.all([
-    deps.store.listWorksites(siteIds),
+  const [sites, products, aboard] = await Promise.all([
+    siteIds.length === 0 ? [] : deps.store.listWorksites(siteIds),
     deps.products.forSites(siteIds),
+    ownVanLoad(deps, actor),
   ]);
   const labels = new Map(sites.map((site) => [site.id, site.label]));
   return ok({
     enabled: true,
-    products: products.map((product) => ({
-      id: product.id,
-      name: product.name,
-      worksiteLabel: labels.get(product.worksiteId) ?? '',
-      sheetUrl: product.sheetUrl,
-      sheetOn: product.sheetOn,
-      sheetLanguage: product.sheetLanguage,
-      hasFile: product.hasFile,
-    })),
+    products: [
+      ...products.map((product) => ({
+        ...sheetOf(product),
+        worksiteLabel: labels.get(product.worksiteId) ?? '',
+      })),
+      ...aboard.map((product) => ({
+        ...sheetOf(product),
+        worksiteLabel: null,
+        onBoard: { ...product.load, transportLine: product.transportLine },
+      })),
+    ],
   });
 }
 

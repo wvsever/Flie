@@ -29,6 +29,7 @@ const EMPTY: PrivacyAnswers = {
   officer: '',
   transfers: '',
   duty: '',
+  customerDuty: '',
   measures: '',
   bases: {},
 };
@@ -76,6 +77,70 @@ describe('privacy papers', () => {
     );
     // An own worker's pay facts are nobody else's business.
     expect(names(some)).not.toContain('Facts for the payroll office');
+  });
+
+  // GDPR, arts. 13(2)(a) and 30(1)(f): how long each kind of record is kept.
+  it('names the periods of fine letters and neighbours’ photos only while they are kept', () => {
+    const on: PrivacySettings = {
+      ...SETTINGS,
+      'choice.vehicleLetters': true,
+      'choice.vehicleLetterDays': 90,
+      'choice.vehicleLetterYears': 3,
+      'choice.neighbourPhotos': true,
+      'choice.neighbourPhotoYears': 5,
+    };
+    const html = (settings: PrivacySettings): string =>
+      paperHtml(writePaper('record', 'en', 'Demo', settings, EMPTY));
+    expect(html(on)).toMatch(/90 days after a letter about a fine was answered/);
+    expect(html(on)).toMatch(/3 years after the facts/);
+    expect(html(on)).toMatch(/5 years after the end of the year of the last round/);
+    expect(html({ ...on, 'choice.vehicleLetters': false, 'holds.vehicles': true })).not.toMatch(
+      /after the facts/,
+    );
+  });
+
+  it('lists invoices and installed devices with the customers in the processing record', () => {
+    const settings: PrivacySettings = {
+      ...SETTINGS,
+      'holds.invoices': true,
+      'holds.installedDevices': true,
+      'choice.installerNoticeYears': 5,
+    };
+    expect(kindsKept(settings)).toEqual(expect.arrayContaining(['invoices', 'installed-devices']));
+    const html = paperHtml(writePaper('record', 'en', 'Demo', settings, EMPTY));
+    expect(html).toContain('Devices installed at customers');
+    expect(html).toContain('5 years after the end of the year of installation');
+    expect(html).toContain('seven years (VAT Code, art. 60)');
+    expect(paperHtml(writePaper('workers', 'en', 'Demo', settings, EMPTY))).not.toContain(
+      'Devices installed at customers',
+    );
+  });
+
+  it('tells customers what is kept about them, and nothing about workers', () => {
+    const settings: PrivacySettings = {
+      ...SETTINGS,
+      'choice.maintenanceRegister': true,
+      'service.attendance': true,
+      'service.mail': true,
+      'holds.vehicles': true,
+    };
+    const answers = { ...EMPTY, duty: 'For workers', customerDuty: 'For customers' };
+    const paper = writePaper('customers', 'en', 'Demo Builders', settings, answers);
+    expect(names(paper)).toEqual(['Photos of the work', 'Customers']);
+    expect(row(paper, 'Customers', 'Data')?.text).toContain('name on a maintenance contract');
+    expect(row(paper, 'Customers', 'About whom')).toBeUndefined();
+    const html = paperHtml(paper);
+    expect(html).toContain('an architect, a property manager');
+    expect(html).toContain('the e-mail service');
+    expect(html).toContain('The accountant and other recipients');
+    expect(html).toContain('For customers');
+    expect(html).not.toContain('For workers');
+    expect(html).not.toContain('attendance registration');
+    const workers = paperHtml(writePaper('workers', 'en', 'Demo Builders', settings, answers));
+    expect(workers).toContain('For workers');
+    expect(workers).not.toContain('For customers');
+    // Without customers there is nothing to tell them.
+    expect(writePaper('customers', 'en', 'Demo Builders', SETTINGS, EMPTY).blocks).toEqual([]);
   });
 
   it('says what changed since the draft, and treats a missing setting as unset', () => {

@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fe1f6e58657082f806d593e9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T06:39:08Z",
+  "completedAt": "2026-12-25T06:52:59Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+    }
+  ],
+  "assigned": [
+    "lk-37e7279f-d1f8-4723-b71b-e666aec9fba3",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+    "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+    "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+    "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37e7279f-d1f8-4723-b71b-e666aec9fba3",
+      "inputSha256": "98d491a0362135ee44612a7869dd2de0abb03d3e8da3bdb4d0d82c174461c986",
+      "outputSha256": "9d4d29e8b59e69b16643d6b2d7f25f5a690a1b4c8ca0c3ba60c4bd591161e8f3",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says that no separate record states the art. 9.2.6/2 duty and that therefore no EXCEPTION_TO edge is set. That is wrong on current main: ACTIVE lk-fa710dd1-de81-4f31-94ea-a18eec06d186 states the art. 9.2.6/2 continuous-EPC duty (same passage p-5c69255d59a4c361b4c4bcc3, version 1483079) and already holds this same demolition exemption, with the same three cumulative conditions and notice content, in its exceptions (pointing to the now-SPLIT lk-c8fc7cc6). The exemption is thus stated twice without a link, and the record's statement about the graph is false. The legal content itself matches art. 9.2.6/2, third and fourth paragraphs, unchanged in the consolidation valid on 7 January 2027.",
+          "proposedCorrection": "Add EXCEPTION_TO lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (current digest ca0ab2cc68ce04c0cff40273c2bacd6ea7f728d7a9464b8b7f75bf838301a174) and replace the limitation sentence 'no separate record states the art. 9.2.6/2 duty itself, so no EXCEPTION_TO edge is set'; let lk-fa710dd1 point to this record instead of lk-c8fc7cc6. If the corpus prefers the pattern used for art. 9.2.6/3 (exemption held only in the duty record lk-25e7344b), merge this record into lk-fa710dd1 instead and keep lk-fa710dd1.",
+          "resolutionNote": "Accepted. Verified in archived art. 9.2.6/2 (version 1483079; same wording in the Codex consolidation valid on 7 January 2027): the third paragraph derogates 'In afwijking van het eerste lid' from the continuous-EPC duty, which ACTIVE lk-fa710dd1-de81-4f31-94ea-a18eec06d186 states from the same passage. Added EXCEPTION_TO lk-fa710dd1 (evidence e5) and replaced the false limitation sentence. Merge was not possible: lk-fa710dd1 is unassigned, so no MERGED_FROM back-edge can be added, and this record remains the atomic statement of the exemption. Reducing lk-fa710dd1's exceptions[0] to a pointer, and replacing its pointer to the SPLIT lk-c8fc7cc6, are left to a task assigned that record.",
+          "resolutionEvidence": ["e5", "p-5c69255d59a4c361b4c4bcc3"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f1] The record says 'no separate record states the art. 9.2.6/2 duty itself, so no EXCEPTION_TO edge is set'. That is wrong: the ACTIVE record lk-fa710dd1-de81-4f31-94ea-a18eec06d186 states the art. 9.2.6/2 duty (same passage p-5c69255d59a4c361b4c4bcc3, version 1483079) and in its exceptions[0] states this same demolition exemption in full (permit, notice one month before, proof within five years, notice content, ministerial rules). Two active records now carry the identical exemption with no edge between them, so the exception is not linked to the rule it derogates from and the two statements can drift apart. The legal content of this record is correct against art. 9.2.6/2, third and fourth paragraphs, which read the same in the consolidation valid on 7 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (evidence e5) and replace the false limitation with a pointer to that duty record. Keep this record as the atomic statement of the exemption and reduce lk-fa710dd1's exceptions[0] to a short pointer to this record (as lk-afe34239 does for the small-unit exemption), so that only one active record states the exemption in full; alternatively retire this record into lk-fa710dd1, but do not keep both full statements unlinked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in archived art. 9.2.6/2 (version 1483079; same wording in the Codex consolidation valid on 7 January 2027): the third paragraph derogates 'In afwijking van het eerste lid' from the continuous-EPC duty, which ACTIVE lk-fa710dd1-de81-4f31-94ea-a18eec06d186 states from the same passage. Added EXCEPTION_TO lk-fa710dd1 (evidence e5) and replaced the false limitation sentence. Merge was not possible: lk-fa710dd1 is unassigned, so no MERGED_FROM back-edge can be added, and this record remains the atomic statement of the exemption. Reducing lk-fa710dd1's exceptions[0] to a pointer, and replacing its pointer to the SPLIT lk-c8fc7cc6, are left to a task assigned that record.",
+          "resolutionEvidence": ["e5", "p-5c69255d59a4c361b4c4bcc3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-fa710dd1-de81-4f31-94ea-a18eec06d186": "ca0ab2cc68ce04c0cff40273c2bacd6ea7f728d7a9464b8b7f75bf838301a174"
+      },
+      "unreadSources": ["Flemish Spatial Planning Code (VCRO) art. 4.2.1: not read here."],
+      "notes": "LR5 improvement 2026-12-25: EXCEPTION_TO lk-fa710dd1 added and the false graph limitation replaced; legal content unchanged."
+    },
+    {
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "inputSha256": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+      "outputSha256": "f340d170b36b64fb37b150ca1dbcc2bd2916b2939bc751b62bb1d033002a738b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states the cavity-wall rules of the ministerial decree of 26 June 2025 as an unqualified obligation. That decree applies only to premium applications made from 1 July 2025 (art. 8 in force; art. 7 keeps the 2022 decree for earlier applications) and it is repealed by art. 7 of the ministerial decree of 25 February 2026, whose art. 8 keeps it only for applications made before 1 March 2026. The application window appears only in a limitation; title, conditions and timing give no date limit and no legalValidity, so the record reads as current law on 25 December 2026, while new applications follow the 2026 decree (stated in lk-243bac97-6d47-4970-8f25-32ddf403b652). The corpus marks such records in the title (for example lk-8751857c, 'historical, for applications before 1 July 2025').",
+          "proposedCorrection": "Mark the record as historical in the title ('for premium applications made from 1 July 2025 to 28 February 2026'), add that window as a condition or timing entry with art. 8 and art. 7 of the 2025 decree and arts. 7-8 of the 2026 decree (p-5a4c2e1b8e259c7b110d8d88, p-785b981678b3fbf508619d1c) as evidence, and refer to lk-243bac97 for later applications.",
+          "resolutionNote": "Accepted. Verified: art. 8 of the decree of 26 June 2025 ('Dit besluit treedt in werking op 1 juli 2025'), its art. 7 (2022 decree kept for applications before 1 July 2025), and arts. 7 and 8 of the ministerial decree of 25 February 2026 (repeal; 2025 rules kept only for applications made before 1 March 2026). Title now starts 'Historical, only for premium applications made from 1 July 2025 to 28 February 2026', and a timing entry states the window with e14-e17 and points to lk-243bac97 for later applications. Kind 'obligation' kept, as in the sibling premium records lk-243bac97 and lk-8751857c; the content is described as technical and evidence conditions in the limitation.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The decree of 26 June 2025 is repealed from 1 March 2026 (ministerial decree of 25 February 2026, art. 7) and stays applicable only to premium applications made before 1 March 2026 (art. 8); it entered into force on 1 July 2025 (art. 8 of the 2025 decree). The limitation says so, but the title reads as a current rule, unlike the sibling historical records (e.g. lk-8751857c), which name the application window in the title. The record also has kind 'obligation' while it states premium eligibility and evidence conditions, not a free-standing duty.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Prefix the title with 'Historical, only for premium applications made from 1 July 2025 to 28 February 2026' and describe the content as premium eligibility conditions.",
+          "resolutionNote": "Accepted. Verified: art. 8 of the decree of 26 June 2025 ('Dit besluit treedt in werking op 1 juli 2025'), its art. 7 (2022 decree kept for applications before 1 July 2025), and arts. 7 and 8 of the ministerial decree of 25 February 2026 (repeal; 2025 rules kept only for applications made before 1 March 2026). Title now starts 'Historical, only for premium applications made from 1 July 2025 to 28 February 2026', and a timing entry states the window with e14-e17 and points to lk-243bac97 for later applications. Kind 'obligation' kept, as in the sibling premium records lk-243bac97 and lk-8751857c; the content is described as technical and evidence conditions in the limitation.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree of 25 February 2026 cavity-wall rules: not compared beyond arts. 7 and 8 (held in lk-243bac97)."
+      ],
+      "notes": "LR5 improvement 2026-12-25: marked historical with its application window in title and timing."
+    },
+    {
+      "propositionId": "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+      "inputSha256": "f379d78f9e7e945119f75f4b14ed9798b14b1ef1c8dfa21e6119f5c7bb73f7fa",
+      "outputSha256": "3579a3b6a416f27dbffcfb313a32a68ae82e57affbca2c871c7adbc7c14d50cd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 9.3.2 (version from 1 September 2026, unchanged on 7 January 2027) derogates from art. 9.3.1 as a whole: non-residential buildings demolished within six years after the qualifying transfer or creation of the right are exempt from the renovation obligation, and creating or transferring a building right or long lease on the roof of a non-residential building is exempt from it; the minister may exempt temporary movable constructions (stated in lk-425dea07). This record states the § 4 renewable share with only the § 5 exception and neither states nor references these exemptions, although they remove the § 4 duty. The heritage exemption of art. 9.3.2, second paragraph covers only art. 9.3.1, §§ 1 and 2, so a protected monument transferred as a whole is not exempted from the § 4 share by that paragraph; the record should say so as a non-triggering boundary. The exemptions are stated only in the § 1 record lk-0e7f7f50, which this record does not name.",
+          "proposedCorrection": "Add exceptions citing art. 9.3.2, first and third paragraphs (demolition within six years; building right or long lease on the roof) and the ministerial temporary-construction exemption (lk-425dea07), state that the heritage exemption of the second paragraph covers §§ 1 and 2 only, not § 4, and cite p-bdb3ba48f2d6c801703815bc; add the actor rule of art. 9.3.3 (each of several owners, opstalhouders or erfpachters is bound).",
+          "resolutionNote": "Accepted. Verified in archived art. 9.3.2 (version 1546004, p-bdb3ba48f2d6c801703815bc; same wording in the Codex consolidation valid on 7 January 2027): first paragraph (demolition within six years), third (roof building right or long lease) and fourth (ministerial temporary-construction exemption, pointer to lk-425dea07) added as exceptions; the second paragraph exempts only from art. 9.3.1, § 1 and § 2, stated as a condition that the § 4 share also applies to heritage buildings. Art. 9.3.3 (each of several owners, opstalhouders or erfpachters bound) added to the actor.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-bdb3ba48f2d6c801703815bc",
+            "p-d16733db86b5d91cd6bb3562"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 9.3.2 (version 1546004 from 1 September 2026, passage p-bdb3ba48f2d6c801703815bc, same text in the consolidation valid on 7 January 2027) derogates from art. 9.3.1 as a whole: non-residential buildings demolished within six years after the sale, exchange, gift, contribution or the creation or transfer of the long lease or building right are exempt from the renovation obligation of art. 9.3.1 (first paragraph); creating or transferring a building right or long lease on the roof is exempt (third paragraph); the minister may exempt temporary movable constructions (fourth paragraph; ministerial art. 93/1, lk-425dea07). The record lists only § 5 and omits these statutory exemptions, so it applies the 5% duty to buildings the decree exempts. Negative scenario also missing: the heritage exemption of art. 9.3.2, second paragraph covers only § 1 and § 2, so a protected large non-residential building transferred as a whole is not exempted by it from the § 4 5% share.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 9.3.2 first, third and fourth-paragraph exemptions as exceptions (cite p-bdb3ba48f2d6c801703815bc; link lk-425dea07 for the ministerial exemption) and state that the heritage exemption does not reach § 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in archived art. 9.3.2 (version 1546004, p-bdb3ba48f2d6c801703815bc; same wording in the Codex consolidation valid on 7 January 2027): first paragraph (demolition within six years), third (roof building right or long lease) and fourth (ministerial temporary-construction exemption, pointer to lk-425dea07) added as exceptions; the second paragraph exempts only from art. 9.3.1, § 1 and § 2, stated as a condition that the § 4 share also applies to heritage buildings. Art. 9.3.3 (each of several owners, opstalhouders or erfpachters bound) added to the actor.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-bdb3ba48f2d6c801703815bc",
+            "p-d16733db86b5d91cd6bb3562"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The record applies the six-year period and the 1 September 2026 wording to every deed from 1 January 2023. The archived amending acts show that art. 9.3.1 said 'five' years until art. 74 of the Flemish Government decree of 12 December 2025 replaced it by 'six' with effect from 1 January 2026 (art. 95), and that art. 43, 15° of the decree of 29 May 2026 rewrote the § 4 trigger wording (from the former 'notarial transfer' terms) for the version from 1 September 2026. No transitional provision in either act says that the six-year period or the new wording applies to deeds executed before those dates; only the Vlaanderen.be page (guidance) says six years applies to all running transfers since 2022. The record notes that force on later dates was not verified but does not limit or mark unknown the earlier deed cohorts, as was done for the sibling § 1 record lk-0e7f7f50.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the six-year term and current wording are those of the version from 1 September 2026; that for deeds executed before 1 January 2026 the archived earlier text set five years and whether the extension applies to them is not settled by an archived binding provision (guidance only says it does); keep that cohort UNKNOWN.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. Verified: art. 74 of the Flemish Government decree of 12 December 2025 replaces 'vijf' by 'zes' throughout art. 9.3.1, in force 1 January 2026 under its art. 95, whose transitional rules do not concern art. 74; art. 43 (1° and 15°) of the decree of 29 May 2026 rewrote the transfer wording, in force 1 September 2026 (art. 69), and its transitional arts. 66-68 do not cover art. 43. Timing now limits the six years and the wording to the version from 1 September 2026 and marks the deed cohorts before 1 January 2026 and 1 September 2026 UNKNOWN; guidance is named as not law.",
+          "resolutionEvidence": ["e17", "e19", "e20", "e21", "e22"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d360f98437f68fcd9fc93be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0690ae9181521b68213c38a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef67659c7afa999ab347cb8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier wording of art. 9.3.2, second paragraph (before 1 January 2026): not archived.",
+        "Ministerial calculation method for the 5% renewable share: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 9.3.2 exemptions and heritage boundary, art. 9.3.3 actor rule, version-limited timing with unknown earlier deed cohorts."
+    },
+    {
+      "propositionId": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+      "inputSha256": "f4c5e3333807e54ce79fc28dd0ce751d2e63ff7d5df88b5611dd0bb9c737ac60",
+      "outputSha256": "8d2597ca73bfcda63b1f52041a052bca927525e89fe94f8c4bc1d246541761ba",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e5", "e7", "e8", "e9", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The record says that the earlier wording of Energiebesluit art. 9.4.1 is not archived and that the July 2026 wording must not be applied retroactively without that check. The amending acts are archived: art. 79 of the Flemish Government decree of 12 December 2025 (flemish-energy-climate-various-provisions-2025-12-12, codex start 8 January 2026) inserted chapter IV with art. 9.4.1 containing only the single-installation exemption, and art. 48 of the decree of 29 May 2026 (flemish-energy-climate-amending-decree-2026-05-29, in force on publication, Gazette of 10 July 2026, art. 69) added the second to fourth paragraphs: the summation of the nominal powers of connected generators, the ministerial calculation method, the duty-bearer (owner or real-right holder of the systems) and the presumption that the building owner owns them. So art. 9.4.1 did not exist on 31 December 2025, the exemption applies from 8 January 2026, and the actor, the summation condition and the presumption that the record states without a date apply only from 10 July 2026. Energiedecreet art. 11.1/1.2 itself names no duty-bearer.",
+          "proposedCorrection": "Replace 'earlier wording not archived' for art. 9.4.1 with its archived history (inserted from 8 January 2026 with the first paragraph only; paragraphs 2-4 from 10 July 2026), citing p-387e9b784799e5769207b266 and p-8ad35c8629c887f47aa568c6 with p-af3bdf0dcf39ffa497ece9d5; date the actor, the summation condition and the presumption from 10 July 2026; keep the versions of Energiedecreet art. 11.1/1.2 before 21 March 2026 as unknown.",
+          "resolutionNote": "Accepted. Verified: art. 79 of the decree of 12 December 2025 'voegt toe' chapter IV with art. 9.4.1 holding only the single-installation exemption (Codex date 08/01/2026); art. 48 of the decree of 29 May 2026 inserts the second to fourth paragraphs (summation and calculation method, duty-bearer and presumption, ministerial requirements), in force on publication (art. 69; Codex version from 10 July 2026). Energiedecreet art. 11.1/1.2 names no duty-bearer (it lets the Government impose the duty on owners, real-right holders or users). 'Earlier wording not archived' replaced with this history; actor and summation dated from 10 July 2026; pre-21 March 2026 Energiedecreet versions kept unknown.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record says the earlier wording of Energiebesluit art. 9.4.1 is not archived. The archived amending acts settle it: art. 79 of the Flemish Government decree of 12 December 2025 inserted art. 9.4.1 (only the one-installation exemption) with effect from 8 January 2026, and art. 48 of the decree of 29 May 2026 added the nominal-power calculation, the owner of the systems as duty-bearer with the presumption and the ministerial power (in force on publication; version from 10 July 2026). So on 31 December 2025 the Energiebesluit had no art. 9.4.1 at all, and the actor rule used in this record dates from 10 July 2026. The record's conclusion that the 2025 position is unknown still holds for Energiedecreet art. 11.1/1.2, whose pre-21 March 2026 versions are not archived.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace 'earlier wording not archived' with the insertion and amendment history from the two amending decrees, and state that the actor and calculation rules apply from 10 July 2026 and the one-installation exemption from 8 January 2026.",
+          "resolutionNote": "Accepted. Verified: art. 79 of the decree of 12 December 2025 'voegt toe' chapter IV with art. 9.4.1 holding only the single-installation exemption (Codex date 08/01/2026); art. 48 of the decree of 29 May 2026 inserts the second to fourth paragraphs (summation and calculation method, duty-bearer and presumption, ministerial requirements), in force on publication (art. 69; Codex version from 10 July 2026). Energiedecreet art. 11.1/1.2 names no duty-bearer (it lets the Government impose the duty on owners, real-right holders or users). 'Earlier wording not archived' replaced with this history; actor and summation dated from 10 July 2026; pre-21 March 2026 Energiedecreet versions kept unknown.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387e9b784799e5769207b266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ad35c8629c887f47aa568c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energiedecreet art. 11.1/1.2 versions before 21 March 2026: not archived.",
+        "Ministerial calculation method for nominal power: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: archived history of Energiebesluit art. 9.4.1 added; actor and summation dated from 10 July 2026."
+    },
+    {
+      "propositionId": "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7",
+      "inputSha256": "fa9b223b895da5dedc2551c2b132941d3d93e22173ef13cbf59ec849478dc7dd",
+      "outputSha256": "46f379575dbe0cb914489a9c6290984eb9fe4cdebee4c0aaf08b5ec23fa26924",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 9.3.2 (version from 1 September 2026, unchanged on 7 January 2027) exempts from art. 9.3.1, §§ 1 and 2 a non-residential building that is a protected monument, part of a protected townscape or listed in the established inventory of architectural heritage, so the § 2 label stated here does not apply to it; it also exempts from the whole renovation obligation buildings demolished within six years after the qualifying transfer and the creation or transfer of a building right or long lease on the roof, and lets the minister exempt temporary movable constructions (lk-425dea07). The record states only the § 3 option and the § 5 exception and neither states nor references these exemptions, which are held only in the § 1 record lk-0e7f7f50.",
+          "proposedCorrection": "Add exceptions citing art. 9.3.2, first to fourth paragraphs (heritage exemption from §§ 1 and 2, demolition within six years, roof building right or long lease, ministerial temporary-construction exemption in lk-425dea07) with p-bdb3ba48f2d6c801703815bc as evidence, and add the art. 9.3.3 actor rule (each of several holders is bound).",
+          "resolutionNote": "Accepted. Verified in archived art. 9.3.2 (version 1546004, p-bdb3ba48f2d6c801703815bc; same wording in the Codex consolidation valid on 7 January 2027): heritage exemption from art. 9.3.1, § 1 and § 2 (so from this § 2 label schedule), demolition within six years, roof building right or long lease, and the ministerial temporary-construction exemption (pointer to lk-425dea07) added as exceptions. Art. 9.3.3 (each of several holders bound) added to the actor.",
+          "resolutionEvidence": [
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-bdb3ba48f2d6c801703815bc",
+            "p-d16733db86b5d91cd6bb3562"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 9.3.2 (version 1546004 from 1 September 2026, p-bdb3ba48f2d6c801703815bc, unchanged on 7 January 2027) exempts from art. 9.3.1: buildings demolished within six years after the qualifying transfer (first paragraph); a non-residential building that is a protected monument, part of a protected townscape or on the established inventory of architectural heritage, from § 1 and § 2, so from this § 2 label schedule (second paragraph); and the creation or transfer of a building right or long lease on the roof (third paragraph); the minister may exempt temporary movable constructions (fourth paragraph, ministerial art. 93/1, lk-425dea07). The record lists only §§ 3 and 5 and so applies label D to C to A to units the decree exempts, e.g. a small unit in a protected building.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 9.3.2 first to fourth-paragraph exemptions as exceptions (cite p-bdb3ba48f2d6c801703815bc; link lk-425dea07), naming the heritage exemption of § 2 explicitly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in archived art. 9.3.2 (version 1546004, p-bdb3ba48f2d6c801703815bc; same wording in the Codex consolidation valid on 7 January 2027): heritage exemption from art. 9.3.1, § 1 and § 2 (so from this § 2 label schedule), demolition within six years, roof building right or long lease, and the ministerial temporary-construction exemption (pointer to lk-425dea07) added as exceptions. Art. 9.3.3 (each of several holders bound) added to the actor.",
+          "resolutionEvidence": [
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-bdb3ba48f2d6c801703815bc",
+            "p-d16733db86b5d91cd6bb3562"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The record reads the label bands and the six-year period of the version from 1 September 2026 as applying to every deed from 1 January 2023. Art. 74 of the Flemish Government decree of 12 December 2025 replaced 'five' by 'six' in art. 9.3.1 only from 1 January 2026 (art. 95), and art. 43, 4° to 14° of the decree of 29 May 2026 rewrote the point a) and b) wording of § 2 (replacing 'overgedragen') for the version from 1 September 2026. Neither act has an archived transitional rule extending the new term or wording to earlier deeds; only the Vlaanderen.be page (guidance) says six years applies to running transfers since 2022. The earlier deed cohorts are not marked unknown, unlike the sibling § 1 record lk-0e7f7f50.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Limit the stated bands and the six-year term to the version from 1 September 2026; state that for deeds before 1 January 2026 the archived earlier text set five years and that the application of the six-year term and the new b) wording to deeds before 1 January 2026 and 1 September 2026 respectively is not settled by an archived binding provision; keep those cohorts UNKNOWN.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. Verified: art. 74 of the decree of 12 December 2025 replaces 'vijf' by 'zes' throughout art. 9.3.1, in force 1 January 2026 (art. 95, no transitional rule for it); art. 43, 1° and 4° to 14°, of the decree of 29 May 2026 rewrote the § 2 transfer wording including point b), in force 1 September 2026 (art. 69), with no transitional rule for art. 43. Timing now limits the six years and the point b) wording to the version from 1 September 2026 and marks the deed cohorts before 1 January 2026 and 1 September 2026 UNKNOWN; guidance is named as not law.",
+          "resolutionEvidence": ["e24", "e26", "e27", "e28", "e29", "e30"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d360f98437f68fcd9fc93be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0690ae9181521b68213c38a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef67659c7afa999ab347cb8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier wording of art. 9.3.2, second paragraph (before 1 January 2026): not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 9.3.2 exemptions, art. 9.3.3 actor rule, version-limited timing with unknown earlier deed cohorts."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10051 propositions, worktree at main 908d450c673e with the five corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10051 records, 4374 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-c3daa6e8-d998-4870-b2de-7e2f917dc001 and validate.history fr-d3673850-fe8a-47f5-93cd-662c22c0ac8f",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main d0d5e2a87802, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-fe1f6e58657082f806d593e9, fence 2745 (scope improvement:lp-ca9abe762a6e7c92173b5dbb), routed by improvement.plan fr-6cfc6e75-e710-4595-8ec2-205c5f3d1fa2. Findings handled: the published blind Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; every MAJOR and MINOR finding on the five IMPROVE records resolved, none dismissed. No split, merge or new record. No typed edge outside SPLIT_FROM successors points to the package's split originals lk-c8fc7cc6, lk-c7c0c39d or lk-6b2cdc8b. Not edited (unassigned): lk-fa710dd1-de81-4f31-94ea-a18eec06d186 restates the art. 9.2.6/2 demolition exemption in full and names the SPLIT lk-c8fc7cc6 as its holder (should point to lk-37e7279f); lk-25e7344b-1f73-48fa-a24c-fd4d617273ec and lk-afe34239-0d12-42db-ba41-5d4e4e117c63 likewise name the SPLIT lk-c8fc7cc6 for their demolition exemptions; twin lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4 still says the act that introduced the six-year term is not archived, although art. 74 of the archived decree of 12 December 2025 does so from 1 January 2026."
+}

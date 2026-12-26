@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a21925a2-16fa-4f75-b2ac-449fba1c1880",
   "kind": "definition",
-  "title": "Antwerp LEZ tariff regulation scope, dates and definitions",
+  "title": "Antwerp LEZ fee regulation 2026-2027, arts. 1 and 2: from 1 January 2026 up to and including 31 December 2027 the city charges a fee, excluding VAT, for access of vehicles that the Flemish LEZ order does not admit; terms follow the municipal LEZ regulation",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
   "evidence": [
@@ -35,38 +35,78 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De begrippen in onderhavig reglement moeten worden begrepen in de betekenis van en volgens\nde definities van bovenvermeld LEZ-reglement en eventuele latere wijzigingen ervan."
+    },
+    {
+      "id": "e4",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De tarieven in dit reglement zijn exclusief btw en volgen de bepalingen van de geldende btw-\nregelgeving"
+    },
+    {
+      "id": "e5",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De diensten bestaan uit het verlenen van de toegang tot de lage-emissiezone,\ninclusief het daadwerkelijk faciliteren van die toegang en het waarborgen van een efficiënte en\nveilige ontsluiting van de lage-emissiezone"
     }
   ],
   "actor": {
-    "text": "Vehicles using paid access services under the Antwerp LEZ regulation.",
+    "text": "Vehicles that have no access to the Antwerp low-emission zone under the Flemish LEZ order and use a paid service of the city.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Articles 1 and 2 establish the 2026–2027 period, exclude VAT from the stated rates and incorporate definitions from the municipal LEZ regulation and later amendments.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "For 2026 and 2027 the city charges a fee for giving such vehicles access to the zone. The rates exclude VAT and follow the VAT rules in force. Terms have the meaning of the municipal LEZ regulation, including later changes to it.",
+    "evidenceIds": ["e1", "e5", "e2", "e4", "e3"]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [
     {
-      "text": "1 January 2026 through 31 December 2027.",
+      "text": "The fee regulation applies from 1 January 2026 up to and including 31 December 2027 (art. 1).",
       "evidenceIds": ["e1"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026–2027. Official five-page PDF visually cross-checked against the archived extraction.",
-    "The tariff regulation does not itself determine general admission eligibility or the applicable VAT treatment.",
-    "Independent review required. No executable rule; empty collections do not imply absence."
+    "This regulation does not decide which vehicles are admitted (Flemish LEZ order, lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a) and does not state the VAT rate.",
+    "No rule for the time after 31 December 2027 is archived; do not carry these terms or amounts over to 2028 without the next council decision.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "c2d57a22c3211378f5d96633c1ba7fe5feb18e0665d400510f493d8d1e2c09e1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the Antwerp LEZ price regulation 2026-2027 (decision 2025_GR_01030) was read in full; arts. 1 and 2 give the period 1 January 2026 to 31 December 2027, tariffs excluding VAT and definitions by reference to the LEZ regulation, which frames every Antwerp fee a company pays."
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-24",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md#run-opus-round5-20261224-c",
+      "propositionSha256": "c2d57a22c3211378f5d96633c1ba7fe5feb18e0665d400510f493d8d1e2c09e1",
+      "digestVersion": "2",
+      "sessionId": "run-opus-round5-20261224-c",
+      "reviewedAt": "2026-12-24T19:15:52Z",
+      "result": "docs/legal-knowledge/review/results/lp-a6872a7955c8f568c02ea58e-INITIAL_REVIEW-run-opus-round5-20261224-c.json"
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Art. 1 of the Antwerp fee regulation for 2026-2027 (council decision of 15 December 2025). What applied before 2026 is in an earlier fee regulation that is not archived."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2028-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Exclusive end: art. 1 sets a period that ends on 31 December 2027. No regulation for 2028 is archived."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

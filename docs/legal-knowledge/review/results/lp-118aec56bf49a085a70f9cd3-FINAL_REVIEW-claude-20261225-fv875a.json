@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-118aec56bf49a085a70f9cd3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-fv875a"
+  },
+  "baseCommit": "5c3463c4e583274e32a62b99d923c6ab9c428364",
+  "startedAt": "2026-12-25T08:16:18Z",
+  "completedAt": "2026-12-25T08:21:39Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "c378af00f92e7c6ef848c687c2fbbb2c443e263632b811fb9d20d4c81ba196e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "evidenceIds": ["e13"],
+          "explanation": "The record says who arranges the investigation at a transfer and warns that exemptions in the Soil Decree are not restated. An important exemption is in VLAREBO itself: art. 64, § 1 (p-7070783f5b21753df632941f) requires no new investigation when no risk installation has been on the land since the latest report, or when that report was signed less than a year before the transfer, unless one of its four listed situations applies. The limitation does not point to it. The rubric, the category and the periodic duty are not affected.",
+          "proposedCorrection": "Name VLAREBO art. 64, § 1 in the limitation on exemptions, or link lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad, which states them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationUntil",
+          "evidenceIds": ["e14", "e15"],
+          "explanation": "The note says the archived text shows no end date. For Soil Decree art. 122 the Codex gives an end on a date still to be set by the Flemish Government, with a pending later version. Paragraphs 1 and 2, which the record uses, read the same in that later version, so nothing in the record changes.",
+          "proposedCorrection": "Optional: mention the pending version of art. 122 in the note.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "The record restates duties that separate records also hold, among them lk-7f3e39cc-e918-4491-a7e2-f38299378b16 (art. 62) and lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a (art. 61) and lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad (transfer exemptions), without a relationship to them. The record carries its own quotations, so this is no gap in evidence.",
+          "proposedCorrection": "Optional: add relationships to these records.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64, § 1: when no new investigation is needed for a transfer."
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Point e) of rubric 20.3.2, outside this record."
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Earlier wording of art. 62: same words on Annex I and same dates."
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 122, § 3: report of the closure."
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 122, § 4."
+        },
+        {
+          "passageId": "p-154f02faff75b61c4570fb10",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 123, § 3."
+        },
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 30: transfer of a private part of a co-owned building."
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 102, § 1: transfer only after an investigation; exemption."
+        },
+        {
+          "passageId": "p-7f404921580db8fe1d0a7121",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 36: power to exempt from a new investigation."
+        },
+        {
+          "passageId": "p-3cf7ce39bb70aa31e11f6bfd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 33: basis of the periodic duty."
+        },
+        {
+          "passageId": "p-689a5098b8e5d5d439f1601d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 22: municipal inventory."
+        },
+        {
+          "passageId": "p-67350f6d784282e011da0a3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Pending later version of art. 122, § 1: same text."
+        },
+        {
+          "passageId": "p-837daf090633e0394bfb6d59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Pending later version of art. 122, § 2: same text."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I, annex 1 (classification list) as in force on 31 May 2015, rubric 20.3.2 with its explanations, remarks and exceptions: not archived. Footnote 4 of VLAREBO Annex I makes them apply; their content stays UNKNOWN."
+      ],
+      "notes": "Read blind. Rubric 20.3.2 a) reads category A up to and including 200 kW and B above it, in both archived versions of the annex. The start condition and the five exclusions of art. 21, the first dates and intervals of art. 61 and 62 and the actors and terms of Soil Decree arts. 29, 122 and 123 match the quotations and the surrounding articles. The three Soil Decree articles were compared with the archived Codex copy shown for 1 January 2027: same text for what the record uses. Negative cases: an installation begun on 1 June 2015 falls outside Annex I; one closed before 11 February 1946 or a temporary or mobile one is no risk installation; use of asbestos outside rubric 20.3.2 is not covered.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c378af00f92e7c6ef848c687c2fbbb2c443e263632b811fb9d20d4c81ba196e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "inputSha256": "b0fd0c45a1ad85378b4bbc6ac66975e2aaec7323a52530698f9f80413de58f50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "evidenceIds": ["e12"],
+          "explanation": "The record says who arranges the investigation at a transfer and warns that exemptions in the Soil Decree are not restated. An important exemption is in VLAREBO itself: art. 64, § 1 (p-7070783f5b21753df632941f) requires no new investigation when no risk installation has been on the land since the latest report, or when that report was signed less than a year before the transfer, unless one of its four listed situations applies. The limitation does not point to it. The rubric, the category and the periodic duty are not affected.",
+          "proposedCorrection": "Name VLAREBO art. 64, § 1 in the limitation on exemptions, or link lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad, which states them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationUntil",
+          "evidenceIds": ["e13", "e14"],
+          "explanation": "The note says the archived text shows no end date. For Soil Decree art. 122 the Codex gives an end on a date still to be set by the Flemish Government, with a pending later version. Paragraphs 1 and 2, which the record uses, read the same in that later version, so nothing in the record changes.",
+          "proposedCorrection": "Optional: mention the pending version of art. 122 in the note.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "The record restates duties that separate records also hold, among them lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a (art. 61) and lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad (transfer exemptions), without a relationship to them. The record carries its own quotations, so this is no gap in evidence.",
+          "proposedCorrection": "Optional: add relationships to these records.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7173ed1d6489edd21ff4997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64, § 1: when no new investigation is needed for a transfer."
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Point e) of rubric 20.3.2, outside this record."
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Earlier wording of art. 62: same words on Annex I and same dates."
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Soil Decree art. 122, § 3: report of the closure."
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 122, § 4."
+        },
+        {
+          "passageId": "p-154f02faff75b61c4570fb10",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 123, § 3."
+        },
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 30: transfer of a private part of a co-owned building."
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 102, § 1: transfer only after an investigation; exemption."
+        },
+        {
+          "passageId": "p-7f404921580db8fe1d0a7121",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 36: power to exempt from a new investigation."
+        },
+        {
+          "passageId": "p-3cf7ce39bb70aa31e11f6bfd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 33: basis of the periodic duty."
+        },
+        {
+          "passageId": "p-689a5098b8e5d5d439f1601d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 22: municipal inventory."
+        },
+        {
+          "passageId": "p-67350f6d784282e011da0a3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Pending later version of art. 122, § 1: same text."
+        },
+        {
+          "passageId": "p-837daf090633e0394bfb6d59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Pending later version of art. 122, § 2: same text."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I, annex 1 (classification list) as in force on 31 May 2015, rubric 20.3.2 with its explanations, remarks and exceptions: not archived. Footnote 4 of VLAREBO Annex I makes them apply; their content stays UNKNOWN."
+      ],
+      "notes": "Read blind. Rubric 20.3.2 b), c) and d) each read category B, in both archived versions of the annex; b) and c) only cover what d) does not. The start condition and the five exclusions of art. 21, the first dates and intervals of art. 61 and the actors and terms of Soil Decree arts. 29, 122 and 123 match the quotations and the surrounding articles. The three Soil Decree articles were compared with the archived Codex copy shown for 1 January 2027: same text for what the record uses. Negative cases: an installation begun on 1 June 2015 falls outside Annex I; one closed before 11 February 1946 or a temporary or mobile one is no risk installation; use of asbestos outside rubric 20.3.2 is not covered.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b0fd0c45a1ad85378b4bbc6ac66975e2aaec7323a52530698f9f80413de58f50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5c3463c4e583274e32a62b99d923c6ab9c428364",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5c3463c4e583274e32a62b99d923c6ab9c428364",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.6
+    }
+  ]
+}

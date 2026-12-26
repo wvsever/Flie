@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-d37e5fa9-e7c3-4ad6-a91b-d528398440b8",
+  "propositionDigest": "3402a3f944c8d8acad6fe910afeb44763b44c39fc31cac92e8164cf78255f9a9",
+  "digestVersion": "2",
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv365b",
+  "lifecycleStage": "REASSESSMENT",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "The power, the three kinds of title and the instruction to the domain manager match § 2.",
+      "reviewedScope": "Energiedecreet art. 4.1.26",
+      "evidenceRefs": ["e1", "p-edcdce3b6fbc14d5990fd1b0"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The link with § 1 is missing.",
+      "reviewedScope": "Energiedecreet art. 4.1.26",
+      "evidenceRefs": ["p-1264e0de415deb31096f9318"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The quotation is the full text of § 2.",
+      "reviewedScope": "Energiedecreet art. 4.1.26",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One power.",
+      "reviewedScope": "Energiedecreet art. 4.1.26",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Actor, power, object and beneficiary are stated.",
+      "reviewedScope": "Energiedecreet art. 4.1.26",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The archived Codex text shows this version as current. That is publisher metadata; no binding text on the start date of this exact wording is bound to the record.",
+      "reviewedScope": "Energiedecreet art. 4.1.26",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "A search of the corpus on the cited passages and articles found no other record that states this rule.",
+      "reviewedScope": "Energiedecreet art. 4.1.26",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "VERIFIED",
+      "rationale": "The power belongs to the Flemish Government for the regional public domain.",
+      "reviewedScope": "Energiedecreet art. 4.1.26",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Flemish Government",
+        "jurisdiction": "BE-VLG",
+        "facts": ["A network operator needs to use the regional public domain"]
+      }
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "It concerns the network operator and the Government; a contractor has no duty under it.",
+      "reviewedScope": "Belgian construction company active in Flanders",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+    }
+  ],
+  "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+  "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+    "be-2023047706-gazette-article": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c",
+    "flemish-energy-amending-decree-2021-12-17-codex": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499",
+    "flemish-energy-decree-2010": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+    "flemish-energy-decree-2010-codex-2027-01-07": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+    "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5",
+    "flemish-single-desk-premiums-decree-2022-02-04": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+  }
+}

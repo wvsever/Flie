@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
   "kind": "obligation",
-  "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 4 (from 1 March 2026): the ventilation provisions referred to in art. 6.4.1/1/4, § 2, sixth paragraph of the Energiebesluit, which give the higher amounts of the EPC-label renovation premium ('met ventilatievoorzieningen'), must meet the minimum ventilation provisions of part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018, as shown by the residential energy performance certificate",
+  "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 4, for EPC-label renovation premiums requested from 1 March 2026 to 30 June 2026 (no longer open for premiums under the 2025 procedure): the ventilation provisions of art. 6.4.1/1/4, § 2, sixth paragraph of the Energiebesluit, which gave the higher amounts of that premium ('met ventilatievoorzieningen'), had to meet the minimum ventilation provisions of part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018, as shown by the residential energy performance certificate",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -118,15 +118,25 @@
       "versionEnd": "",
       "quote": "en niet later dan 30 juni 2030.",
       "id": "e11"
+    },
+    {
+      "id": "e12",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-2c44e5eada698716c7a4b1b3",
+      "versionId": "1539783",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 1 maart 2026."
     }
   ],
   "actor": {
-    "text": "The applicant for the EPC-label renovation premium of art. 6.4.1/1/4 of the Energiebesluit who claims the amounts with ventilation provisions.",
-    "evidenceIds": ["e1", "e3", "e4"]
+    "text": "The applicant for the EPC-label renovation premium of art. 6.4.1/1/4 of the Energiebesluit, requested until 30 June 2026, who claimed the amounts with ventilation provisions.",
+    "evidenceIds": ["e1", "e3", "e4", "e9"]
   },
   "action": {
-    "text": "Has ventilation provisions meeting part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018, as shown by the residential EPC.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "For a premium requested until 30 June 2026, had ventilation provisions meeting part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018, as shown by the residential EPC.",
+    "evidenceIds": ["e1", "e2", "e9"]
   },
   "conditions": [
     {
@@ -165,5 +175,26 @@
       "report": "docs/legal-knowledge/research-results/p1-125-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-01",
+      "evidenceIds": ["e12", "e1"],
+      "note": "Art. 9 of the ministerial decree of 25 February 2026."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2026-07-01",
+      "evidenceIds": ["e9"],
+      "note": "Exclusive, by date of the application: premiums under the procedure as in force on 1 January 2025 could be requested until 30 June 2026 (art. 6.4.1/1/4, § 5, of the Energiebesluit). Art. 4 itself has not been repealed in the archived text."
+    },
+    "transitional": [
+      {
+        "text": "Label premiums activated before 1 January 2025 follow the older procedure and can be requested for payment until 30 June 2030 at the latest (art. 12.3.39 of the Energiebesluit). Whether art. 4 applies to them is not settled in the archived text.",
+        "evidenceIds": ["e10", "e11"]
+      }
+    ],
+    "verifiedOn": "2026-12-25"
+  }
 }

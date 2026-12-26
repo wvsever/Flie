@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-79adeec6-10f4-49f1-a575-19782ab48daa",
   "kind": "obligation",
-  "title": "ORES gas connection regulation (2014), section IV.k: the URD ensures easy access at any time to its installations and to the connection, including the meter, for the GRD and its staff, even on a simple verbal request; if for any reason the GRD cannot access an installation to carry out an intervention, it charges the URD or the building owner directly all costs of covering the resulting prejudice",
+  "title": "Access of the GRD to installations and the connection (ORES connections below 250 m³(n)/h): the binding R.T. Gaz requires the URD to give the GRD permanent access, or access immediately and at any time on a simple oral request of a qualified GRD delegate, to the installations on its site that the GRD owns or uses (art. 17, § 2, stated in lk-745c08a6), and recognises the GRD's right to access the URD's own installations, even in use, when safety, operation or network management require it (art. 20, § 3); ORES section IV.k (operator term) has the URD ensure easy access at any time to its installations and the connection, including the meter, even on a simple verbal request, and, if for any reason the GRD cannot access an installation to intervene, the GRD charges the URD or the building owner directly all costs of covering the resulting prejudice",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -38,31 +38,69 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "l’URD est le seul tenu et bénéficiaire des obligations et droits le concernant issus du\nprésent Règlement"
+    },
+    {
+      "id": "e4",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-becc2f06f23ac5612d6ba6b3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. Le GRD a le droit d'accéder à toutes les installations sur lesquelles il possède le droit de propriété ou de jouissance et qui se trouvent sur le site de l'URD. L'URD veille à ce que le GRD y ait un accès permanent ou prend les mesures nécessaires pour le lui donner immédiatement et en tout temps sur simple requête verbale d'un délégué qualifié du GRD."
+    },
+    {
+      "id": "e5",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-24e01ee4c578d8e5093daab7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. L'URD reconnaît au GRD le droit d'accéder à ses installations, même en cours d'utilisation, lorsque des raisons de sécurité, d'exploitation ou de gestion du réseau l'exigent."
+    },
+    {
+      "id": "e6",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de contradiction entre le présent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
     }
   ],
   "actor": {
-    "text": "The URD (network user), the only party bound by the regulation's obligations (section II); a contractor or the owner acting for it is bound only through its contract with the URD.",
-    "evidenceIds": ["e1", "e3"]
+    "text": "The URD (network user), bound by R.T. Gaz arts. 17, § 2 and 20, § 3 and, under ORES section II, the only party bound by the regulation's obligations; a contractor acting for it is bound only through its contract with the URD. The cost recovery may be charged to the URD or to the owner of the building concerned.",
+    "evidenceIds": ["e4", "e5", "e1", "e3", "e2"]
   },
   "action": {
-    "text": "Ensures easy access at any time to its installations and the connection, including the meter, for the GRD and its staff, even on a verbal request.",
-    "evidenceIds": ["e1"]
+    "text": "Ensures that the GRD has permanent access to the installations on its site that the GRD owns or uses, or gives it immediately and at any time on a simple oral request of a qualified GRD delegate (art. 17, § 2), and allows access to its own installations, even in use, when safety, operation or network management require it (art. 20, § 3); under ORES IV.k it ensures easy access at any time to its installations and the connection, including the meter, even on a verbal request.",
+    "evidenceIds": ["e4", "e5", "e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Binding scope: art. 17, § 2 covers installations on the URD's site over which the GRD has ownership or use; for the URD's own installations art. 20, § 3 grants access when safety, operation or network management require it. The ORES IV.k wording (access at any time to the URD's installations, without that condition) is an operator term; in case of contradiction the R.T. Gaz prevails.",
+      "evidenceIds": ["e4", "e5", "e1", "e6"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [
     {
-      "text": "If the GRD cannot access an installation to intervene, it charges the URD or owner all costs of covering the resulting prejudice.",
+      "text": "Operator term (ORES IV.k): if for any reason the GRD cannot access an installation to intervene, it charges the URD or the building owner all costs of covering the resulting prejudice; no amount is set.",
       "evidenceIds": ["e2"]
     }
   ],
   "limitations": [
-    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007, archived as walloon-gas-distribution-technical-regulation-2007), which prevails in case of conflict. The access duty has a binding basis in R.T. Gaz art. 17, § 2 (also stated, with the ≥250 m³(n)/h regulation, in lk-745c08a6-6658-4489-bc10-6a69d60a40ef) and art. 20, § 3; the extension to unconditional access to the URD's own installations and the cost recovery come from the ORES text only.",
     "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "Access by the GRD without notice on serious suspicion of fraud (p-d8a7e5958731ad1f466a1df2) was read and not claimed. Interruption of access where the connection becomes inaccessible is a separate successor of lk-4110802e-d69f-46a6-8c7e-223eb57b7be2.",
     "LR5 improvement 2026-12-24: created as an atomic successor of lk-4110802e-d69f-46a6-8c7e-223eb57b7be2 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "A manifest refusal by the URD to comply with art. 20, § 3 allows the GRD to interrupt access in accordance with art. 131 (art. 20, § 4); interruption is stated in lk-24d45954-c25a-43be-bd55-89469102e827 and was not claimed here.",
+    "LR5 improvement 2026-12-24 (claude-w25-imp, after the final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-ebbddd16d7725dd4f61b5a2f): added the binding R.T. Gaz art. 17, § 2 and art. 20, § 3 and the ORES subordination clause, stated the ORES IV.k wording and cost recovery as operator terms, named the building owner as possible debtor of the costs, and linked lk-745c08a6 for art. 17, § 2.",
+    "LR5 improvement 2026-12-24: split into lk-1c703d03-9b08-45f0-bb44-bc5104feba1c (ORES IV.k access term), lk-005dc548-e369-4c16-9360-60d667858c48 (R.T. Gaz art. 20, § 3) and lk-3bb9946b-b4c1-44aa-bd11-3bf151587d39 (IV.k cost recovery for a failed access); R.T. Gaz art. 17, § 2 stays in lk-745c08a6. This record keeps its original meaning and history and is no longer the record to cite.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": null,
@@ -72,6 +110,21 @@
       "target": "lk-4110802e-d69f-46a6-8c7e-223eb57b7be2",
       "evidenceIds": ["e1", "e2", "e3"],
       "note": "Atomic successor: IV.k, access duty and cost of a failed access."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-745c08a6-6658-4489-bc10-6a69d60a40ef",
+      "evidenceIds": ["e4", "e6"],
+      "note": "The binding access duty for GRD-owned or GRD-used installations on the URD's site (R.T. Gaz art. 17, § 2) is stated in lk-745c08a6; the ORES IV.k access duty is subordinate to it."
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining R.T. Gaz arts. 17, § 2 and 20, § 3, the ORES IV.k access term and the IV.k cost recovery, rules with different sources, triggers or consequences; the blind Opus initial review claude-w25-rev-b (package lp-8dae762669005d3d9f29992a) asked for a split. Art. 17, § 2 is not given a new record: lk-745c08a6-6658-4489-bc10-6a69d60a40ef states it. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-1c703d03-9b08-45f0-bb44-bc5104feba1c",
+      "lk-005dc548-e369-4c16-9360-60d667858c48",
+      "lk-3bb9946b-b4c1-44aa-bd11-3bf151587d39"
+    ]
+  }
 }

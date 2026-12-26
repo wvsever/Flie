@@ -147,6 +147,23 @@ test('an administrator answers a safety and health plan', async ({ page }) => {
   await expect(papers).toContainText('VGP-3');
   await expect(papers).not.toContainText('€7.77');
   await expectNoAxeViolations(page);
+
+  // Once accepted, more of a measure is ordered as extra work (ADR 0196).
+  page.once('dialog', (dialog) => void dialog.accept());
+  await page.getByRole('button', { name: 'Customer accepted' }).click();
+  const measures = page.getByRole('region', { name: 'Prevention measures ordered later' });
+  await expect(measures).not.toContainText('Roofing');
+  await expectNoAxeViolations(page);
+  const scaffold = measures.getByRole('listitem').filter({ hasText: 'Scaffold' });
+  await scaffold.getByLabel(/^Ordered later/).fill('2');
+  await scaffold.getByRole('button', { name: 'Start extra work: Scaffold' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Extra: Scaffold');
+  await expect(page.locator('[data-extra-measure]')).toContainText('Scaffold');
+  await expect(page.getByRole('region', { name: 'Totals' })).toContainText('€2,401.00');
+  await expectNoAxeViolations(page);
+  // The link back opens the first quotation on the same page.
+  await page.locator('[data-extra-measure] a').click();
+  await expect(scaffold.locator('[data-measure-extra]')).toContainText('€2,401.00');
 });
 
 test('a worker and a supervisor never reach quotations or their costs', async ({ browser }) => {

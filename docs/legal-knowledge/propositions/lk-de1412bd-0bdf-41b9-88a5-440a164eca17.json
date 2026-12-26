@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-de1412bd-0bdf-41b9-88a5-440a164eca17",
   "kind": "obligation",
-  "title": "ORES gas connection regulation (2014), section III.c.6: before the connection is put into service the URD must conclude a supply contract with a supplier holding a licence in the Walloon Region, which registers it in the GRD's access register (move-in); subject notably to the other provisions of section III and of section VIII, a connection is put into service only after the URD's supplier is registered in the access register held by the GRD",
+  "title": "Supply contract and access register before a gas connection is put into service (ORES connections below 250 m³(n)/h): under the binding R.T. Gaz the URD chooses for each access point a supplier holding a valid supply licence and concludes a contract with it (art. 110, § 1), access to the network requires a validly concluded supply contract for the access points (art. 123), and an access point is put into service only after its data are recorded in the GRD's access register and the connection code has been complied with (art. 97); ORES section III.c.6 repeats this as an operator term: before commissioning the URD must conclude a supply contract with a supplier licensed in the Walloon Region, which registers it in the GRD's access register (move-in), and, subject notably to the other provisions of sections III and VIII, a connection is put into service only after the URD's supplier is registered",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -28,20 +28,64 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Sous réserve des dispositions reprises notamment sous le\nprésent article III. et sous l’article VIII, un raccordement n’est mis en service qu’après l’enregistrement\ndu Fournisseur de l’URD dans le registre d’accès tenu par le GRD."
+    },
+    {
+      "id": "e3",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-166631024b0ff3078cc79cc7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§1er. L'URD, visé à l'article 109 , choisit pour chaque point d'accès un fournisseur, détenteur d'une licence de fourniture valable. Il conclut un contrat avec lui."
+    },
+    {
+      "id": "e4",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-fb0fe00dca7551fa38463e34",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 97.\nUn point d'accès n'est mis en service qu'après que les données relatives à ce point d'accès aient été enregistrées dans le registre d'accès du GRD et que les dispositions du présent Code aient été respectées."
+    },
+    {
+      "id": "e5",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-5ce2fbd4cd4a3dcfef548d1e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "pour les points d'accès visés par la demande d'accès, couvrant la durée d'accès, un contrat de fourniture est valablement conclu entre un fournisseur et l'URD"
+    },
+    {
+      "id": "e6",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de contradiction entre le présent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
     }
   ],
   "actor": {
-    "text": "The URD of the connection (for a new build, normally the client; a contractor only where it is itself the URD of a site connection).",
-    "evidenceIds": ["e1"]
+    "text": "The URD of the connection (a producer, storage undertaking or final customer, R.T. Gaz art. 109; for a new build normally the client, a contractor only where it is itself the URD of a site connection).",
+    "evidenceIds": ["e3", "e1"]
   },
   "action": {
-    "text": "Concludes a supply contract with a supplier licensed in the Walloon Region before the connection is put into service; the supplier registers it in the GRD's access register.",
-    "evidenceIds": ["e1"]
+    "text": "Chooses a supplier holding a valid supply licence for each access point and concludes a supply contract with it (R.T. Gaz art. 110, § 1); under ORES III.c.6 this must be done before the connection is put into service, with a supplier licensed in the Walloon Region, which registers it in the GRD's access register.",
+    "evidenceIds": ["e3", "e1"]
   },
   "conditions": [
     {
-      "text": "Subject notably to the other provisions of section III (for example the conformity certificate of III.c.3) and of section VIII, the connection is put into service only after the URD's supplier is registered in the access register held by the GRD.",
-      "evidenceIds": ["e2"]
+      "text": "Binding: an access point is put into service only after its data are recorded in the GRD's access register and the provisions of the connection code have been complied with (art. 97); access to the network requires, among other conditions, a supply contract validly concluded between a supplier and the URD for the access points concerned, covering the access period (art. 123).",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "Operator term (ORES III.c.6): subject notably to the other provisions of section III (for example the conformity certificate of III.c.3) and of section VIII, the connection is put into service only after the URD's supplier is registered in the access register held by the GRD; in case of contradiction the R.T. Gaz prevails.",
+      "evidenceIds": ["e2", "e6"]
     }
   ],
   "exceptions": [],
@@ -53,11 +97,13 @@
   ],
   "quantities": [],
   "limitations": [
-    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007, archived as walloon-gas-distribution-technical-regulation-2007), which prevails in case of conflict. The supply contract per access point (art. 110, § 1; art. 123) and commissioning only after registration in the access register (art. 97) are binding law; the Walloon-licence wording, the move-in registration by the supplier and the 'sous réserve' of sections III and VIII come from the ORES text.",
     "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "The next sentences of III.c.6 (the GRD assigns an EAN code to the access point; an access point concerns only one URD) are GRD-side rules; they were read and are not claimed here. The rules for several suppliers at one access point are in a separate successor of lk-2faff152-1a7f-4165-8de7-2af3f6c5534e.",
     "LR5 improvement 2026-12-24: created as an atomic successor of lk-2faff152-1a7f-4165-8de7-2af3f6c5534e (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "The other access conditions of R.T. Gaz art. 123 (valid access request under the GRD's procedure, application of the connection code, a convention between the supplier and a shipper, compatible capacity) were read and are not claimed here.",
+    "LR5 improvement 2026-12-24 (claude-w25-imp, after the final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-ebbddd16d7725dd4f61b5a2f): added the binding R.T. Gaz art. 110, § 1, art. 97 and art. 123 as the basis of the rule and stated the ORES III.c.6 wording as its operator-condition repetition.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": null,

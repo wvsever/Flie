@@ -17,8 +17,13 @@ test('the office marks a public contract, records a claim and sees its periods',
   await row.getByRole('button', { name: 'This is a public works contract' }).click();
   await expect(row.getByLabel('Contracting authority')).toBeFocused();
   await row.getByLabel('Contracting authority').fill('Town (synthetic)');
+  await expect(row.getByLabel('Kind of buyer')).toHaveValue('unknown');
+  await row.getByLabel('Kind of buyer').selectOption('undertaking');
+  await row.getByLabel('Contract concluded on (optional)').fill('2026-02-02');
   await row.getByRole('button', { name: 'Save' }).click();
   await expect(row).toContainText('Guarantee of 5%.');
+  await expect(row).toContainText('on claims, payment and interest do not apply');
+  await expect(row).toContainText('The thirty days to post the guarantee ended on 4 Mar 2026.');
 
   await row.getByRole('button', { name: 'Add a claim' }).click();
   // The form puts the focus on its first field; typing before that lands in the wrong one.
@@ -49,12 +54,14 @@ test('the office marks a public contract, records a claim and sees its periods',
   await page.getByLabel('Unit price without VAT (€)').fill('250');
   await page.getByLabel('Quantity in the priced list').fill('100');
   await page.getByLabel('Quantity in this claim').fill('120');
+  await page.getByLabel('Revision coefficient').fill('1.0345');
+  await expect(page.locator('[data-revision]')).toContainText('€1,035.00');
   await page.getByRole('button', { name: 'Save the statement' }).click();
-  await expect(page.getByRole('status')).toContainText('the claim is now €30,000.00');
+  await expect(page.getByRole('status')).toContainText('the claim is now €31,035.00');
   await expect(page.locator('[data-item]')).toContainText('Above the listed quantity: 20 m');
   const paper = page.getByRole('article', { name: 'Claim with detailed statement' });
   await expect(paper).toContainText('To: Town (synthetic)');
-  await expect(paper).toContainText('€30,000.00');
+  await expect(paper).toContainText('€31,035.00');
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
@@ -62,9 +69,20 @@ test('the office marks a public contract, records a claim and sees its periods',
   ).toBe(true);
   await expectNoAxeViolations(page);
 
+  // What the authority's record accepts for a line; the claim itself stays.
+  const accepted = page.getByRole('region', { name: 'What the authority accepted' });
+  await expect(accepted).toContainText('No correction noted.');
+  await accepted.getByLabel(/^Zinc gutter/).fill('28500');
+  await expect(accepted).toContainText('€29,535.00 is accepted: €1,500.00 less than claimed');
+  await accepted.getByRole('button', { name: 'Save the corrections' }).click();
+  await expect(page.getByRole('status')).toContainText('the claim itself stays €31,035.00');
+  await expectNoAxeViolations(page);
+  await page.reload();
+  await expect(accepted.getByLabel(/^Zinc gutter/)).toHaveValue(/^28500/);
+
   await page.getByRole('link', { name: 'Projects & sites' }).first().click();
   await row.getByText('Public works contract', { exact: true }).click();
-  await expect(claim).toContainText('€30,000.00');
+  await expect(claim).toContainText('€31,035.00');
   await claim.getByRole('button', { name: 'Remove Claim 1' }).click();
   await expect(row.getByRole('status')).toContainText('Claim 1 removed.');
 });

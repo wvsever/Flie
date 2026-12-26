@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0198bb11f56b694d89f6bba5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T06:39:09Z",
+  "completedAt": "2026-12-25T06:46:55Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    }
+  ],
+  "assigned": ["lk-b7fd46e5-82ff-4c3f-aad9-22749762f767"],
+  "items": [
+    {
+      "propositionId": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+      "inputSha256": "e66755397a80f6182933b24371bf5628bd92b4f30f26f32b971df999fce37e55",
+      "outputSha256": "9884c2ac4749fa55e73dd207fbf7966812bc4274ebbb1e9561f48518b845830b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Cite art. 1, 15° and state that the art. 54 exemption applies only to farm buildings that are not, among others, buildings for energy-intensive production, storage or primary processing of plant products or pig and poultry stables, so it does not apply to the buildings of arts. 58-60.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] The record says the texts read do not define a 'low energy need' and do not say whether the art. 54 exemption also covers the arts. 58-60 buildings. Art. 1, 15° of the same ministerial decree (version from 1 January 2024, p-58cdedbb6a1e4cc97a292646) defines 'landbouwgebouw met lage energiebehoefte' as every building or part of a farm that is not an EPW unit, EPN unit, greenhouse for warm crops, building for energy-intensive production, storage and/or primary processing of plant products, pig stable or poultry stable. Art. 54 therefore cannot exempt the buildings this record covers; the stated uncertainty is resolved by the binding text and misleads on scope.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 1, 15° (version from 1 January 2024, e23, e27) defines 'landbouwgebouw met lage energiebehoefte' as every building of an agricultural business that is not, among others, a 'gebouw voor energie-intensieve productie-, bewaring en/of primaire behandeling van plantaardige producten, varkensstal of pluimveestal'. The art. 54 entry is removed from exceptions and a condition now states that art. 54 (e16) does not apply to these buildings, with a cross-reference to lk-0cf09d12-dd58-4d4d-a426-fa0d67248010; a limitation says the art. 1 wording before 1 January 2024 is not archived and stays unknown.",
+          "resolutionEvidence": [
+            "e16",
+            "e23",
+            "e27",
+            "p-58cdedbb6a1e4cc97a292646",
+            "p-f769ea18e0e9b6bf410e5858"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add conditions quoting art. 1, 4°, 5° and 18° (p-58cdedbb6a1e4cc97a292646) and a negative scenario, such as a plant-product store that needs no constant temperature, which is not within arts. 58-60 on this text.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f2] The scope categories of arts. 58-60 are defined in art. 1 of the decree but the record does not state them: energy-intensive storage (4°) and production (5°) of plant products are limited to activities for which a constant temperature is required (examples: potatoes, carrots, onions; chicory, mushrooms), and primary processing (18°) means washing, cutting or packing agricultural and horticultural products. Without these, the record suggests the derogating regime applies to any storage or production building for plant products.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. A condition now quotes the art. 1 definitions (version from 1 January 2024): 4° energy-intensive storage ('waarvoor een constante temperatuur vereist is', e.g. potatoes, carrots, onions), 5° energy-intensive production (growing or forcing, e.g. chicory and mushrooms, constant temperature required) and 18° primary processing ('het wassen, snijden of inpakken van land- en tuinbouwproducten zoals witloof, champignons en groenten'), with the negative case that a store or growing building needing no constant temperature is not covered on that ground. A limitation notes that 18° has no constant-temperature criterion and the text read does not say whether 'energie-intensieve' also qualifies primary processing; pig and poultry stables are not defined in the passages read.",
+          "resolutionEvidence": ["e24", "e25", "e26", "e27", "p-58cdedbb6a1e4cc97a292646"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "proposedCorrection": "Actor: the declarant (aangifteplichtige) of the EPB file; state that the contractor carries out the works but is not named as the duty holder in these articles.",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-a f3] Arts. 58-60 name no duty holder; art. 61 refers to the declarant (aangifteplichtige). Naming 'contractors' as an actor is not supported by the passages read.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor is now the declarant (aangifteplichtige), with art. 61 quoted (e28: 'De aangifteplichtige zal in de gevallen, vermeld in artikel 57 tot en met artikel 60 ...'); arts. 58-60 name no duty holder and contractors are described as carrying out the works without being named.",
+          "resolutionEvidence": ["e28", "p-b56a1f1f17216c9b1d595ca8"]
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Title: '...in renovation and change of use new, renewed or post-insulated roofs and ceilings and new or renewed walls...'.",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-a f4] The title's 'in renovation and change of use the new, renewed or post-insulated ones' reads as if post-insulated walls are covered; arts. 59-60 list post-insulated roofs and ceilings (point 4.1.1) but only new and renewed walls not in contact with the ground. The conditions state this correctly.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now reads 'in renovation and change of use new, renewed or post-insulated roofs and ceilings and new or renewed walls', matching arts. 59-60, 1° to 3° (e18, e7, e19, e21).",
+          "resolutionEvidence": ["e7", "e18", "e19", "e21"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "proposedCorrection": "Add an EXCEPTION_TO edge from lk-412d894f-cb25-4ef8-962b-2ed92f30262d to this record, or a relationship here naming it.",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-a f5] The art. 53 exemption is held on its own in ACTIVE lk-412d894f-cb25-4ef8-962b-2ed92f30262d, which has no edge to this record; the overlap is named only in text.",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-412d894f-cb25-4ef8-962b-2ed92f30262d is outside this package and was not edited; instead this record (now schema 1.2.0) carries a DEPENDS_ON edge to it with the art. 53 evidence e11.",
+          "resolutionEvidence": ["e11", "p-e5522f5806fd40bcf597620a"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Remove art. 54 from exceptions; add a limitation, with evidence from art. 1, 15° (p-58cdedbb6a1e4cc97a292646), that buildings for energy-intensive production, storage or primary processing of plant products and pig and poultry stables are not agricultural buildings with a low energy need, so art. 54 does not exempt them (current definition from 1 January 2024; the earlier definition for files from 2015 is not archived and stays UNKNOWN). Consider adding the definitions of art. 1, 4°, 5° and 18° (energy-intensive storage and production, primary processing) as conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] The record lists art. 54 (agricultural buildings with a low energy need exempt from the EPB requirements) as an exception to the arts. 58-60 regime and says the texts read do not define a low energy need or say whether the exemption covers these buildings. Art. 1, 15° of the same ministerial decree (version from 1 January 2024) defines \"landbouwgebouw met lage energiebehoefte\" as any building of an agricultural business that is not an EPW unit, EPN unit, greenhouse for warm crops, building for energy-intensive production, storage and/or primary processing of plant products, pig stable or poultry stable. The buildings of arts. 58-60 are therefore excluded from art. 54 by definition; presenting art. 54 as a possibly applicable exception misstates the scope.",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus claude-w25-rev-a f1: art. 54 removed from exceptions and stated as not applicable on the basis of art. 1, 15° (e23, version from 1 January 2024); the earlier definition for files before 2024 is not archived and is recorded as unknown in a limitation; the art. 1, 4°, 5° and 18° definitions are added as a condition (e24-e26). The record now agrees with lk-0cf09d12-dd58-4d4d-a426-fa0d67248010.",
+          "resolutionEvidence": [
+            "e16",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "p-58cdedbb6a1e4cc97a292646"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2", "e6", "e8"],
+          "proposedCorrection": "State the declarant (aangifteplichtige) as the person for whom the requirements apply and describe contractors as executing the works, without a separate legal duty.",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-b f2] Arts. 58-60 set building requirements in derogation from the EPB requirements; the texts read name no contractor duty. Naming contractors as actors overstates the binding text (art. 61 refers to the aangifteplichtige).",
+          "id": "f7",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus claude-w25-rev-a f3: actor is the declarant (aangifteplichtige) per art. 61 (e28); contractors carry out the works without a separate duty in these articles.",
+          "resolutionEvidence": ["e28", "p-b56a1f1f17216c9b1d595ca8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56a1f1f17216c9b1d595ca8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-412d894f-cb25-4ef8-962b-2ed92f30262d": "5db1ea68a51e920bbe92495f8a13e432719d68fc7c267a5b3e8e46b41559fc51"
+      },
+      "unreadSources": [
+        "Annexes VII and X of the Energiebesluit of 19 November 2010 (values not checked).",
+        "Art. 1 of the ministerial decree in its wording before 1 January 2024, and arts. 58-60 before 1 January 2019 or any transitional rule: not archived.",
+        "Belgian Official Gazette publication not compared; Codex Vlaanderen consolidation used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 54 no longer presented as a possible exception (excluded by art. 1, 15°); art. 1, 4°, 5° and 18° definitions added as a condition; actor is the declarant per art. 61; title corrected for post-insulated elements; DEPENDS_ON lk-412d894f-cb25-4ef8-962b-2ed92f30262d added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10051 propositions, worktree at main 908d450c673e with the one correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10051 records, 4374 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-db7eb4a9-702a-4867-b695-929b192b0aba and validate.history fr-bb24a73a-2895-48ea-ae3c-9f0771293998",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main d0d5e2a87802, no errors or warnings beyond BASE_COMMIT_NOT_MAIN/DIFFERS_FROM_MAIN info; expectedDigests matched; history requires this IMPROVEMENT chain e66755397a80 -> 9884c2ac4749"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-0198bb11f56b694d89f6bba5, fence 2746 (scope improvement:lp-81b2c570b6510f9ca78d22e3), routed by improvement.plan fr-88eb4d09-9974-4205-b93c-24ccb25a4215. Findings handled: the published final reviews claude-w25-rev-a and claude-w25-rev-b of lp-81b2c570b6510f9ca78d22e3; no unpublished review this round. Both MAJOR findings (art. 54 scope, art. 1 definitions) and all MINOR findings resolved, none dismissed. No split, merge or supersession. Arts. 1, 53, 54, 58-61 re-read in the archived consolidation (SHA-256 c6b1c52a...). No twin with the same defect found: lk-0cf09d12-dd58-4d4d-a426-fa0d67248010 already states the art. 1, 15° exclusion."
+}

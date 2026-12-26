@@ -22,4 +22,8 @@ A nightly renewal, which would record a renewal nobody confirmed; a switch of it
 
 ## Consequences
 
-A contract that stopped, or ended without renewal, goes under ended-record retention; a running one keeps its site. The customer's name is free text on the contract. Not built: a customer's invoice per period, a visit planned from the contract, e-mail. For a specialist: the period between, and whether a contract with an owners' association is a consumer's. The Dutch and French texts need a native speaker's review.
+A contract that stopped, or ended without renewal, goes under ended-record retention; a running one keeps its site. The customer's name is free text on the contract. Not in this slice: a customer's invoice per period, a visit planned from the contract, e-mail (all built since, see the amendments of ADRs 0173, 0181 and 0190). For a specialist: the period between, and whether a contract with an owners' association is a consumer's. The Dutch and French texts need a native speaker's review.
+
+## Amendment: invoices per period (24 December 2026)
+
+A contract can hold how often it is invoiced and its price, and a period starts a draft invoice ([ADR 0173](0173-invoices-started-from-a-paper.md), migration 0233).

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-10b86675-59f5-4427-a0f1-9564dac988df",
+  "kind": "financial",
+  "title": "EPB reporter fine halved, with a minimum of 250 euro, for EPB declarations on buildings whose start declaration was filed in 2006 (Energy Decree art. 13.4.7 § 2)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+      "versionId": "1540876",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 2. Voor EPB-aangiften met betrekking tot gebouwen waarvan de startverklaring in 2006 werd ingediend, bedraagt de administratieve geldboete slechts de helft van het bedrag dat op basis van § 1, eerste lid, is verschuldigd, met een minimum van 250 euro."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-1a262cc0187d1d6909e27ed9",
+      "versionId": "1540876",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 1. Als bij controle blijkt dat de EPB-aangifte niet met de werkelijkheid overeenstemt, legt het VEKA tot vijf jaar na het indienen van de EPB-aangifte de verslaggever een administratieve geldboete op van :"
+    }
+  ],
+  "actor": {
+    "text": "The EPB reporter fined by VEKA under art. 13.4.7 § 1, first paragraph.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "For EPB declarations on buildings whose start declaration was filed in 2006, the administrative fine is only half of the amount due under § 1, first paragraph, with a minimum of 250 euro.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The EPB declaration concerns a building whose start declaration was filed in 2006.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Half of the amount due under § 1, first paragraph; at least 250 euro.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "P1-011 package rq-fa5b756d52c7318f0a36359912d42929 (original record lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6).",
+    "Archived Codex version 1540876 of art. 13.4.7 of the Energy Decree, in force from 21 March 2026 with no end date in the archive; the authentic Belgian Official Gazette text was not read.",
+    "Historical rule: it concerns only buildings whose start declaration was filed in 2006. The fine components are in lk-3453a663-643e-4742-badf-1a0853148f6f.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6 after blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-1e858cfaa01add3f935b7109) and a GPT-6.2 review (chatgpt-p1-011-20261214-review) found it bundled separate rules and omitted the trigger, the five-year limit and § 2; quotations re-checked against the archived Codex text.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound original, from the same archived text."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-3453a663-643e-4742-badf-1a0853148f6f",
+      "evidenceIds": ["e1"],
+      "note": "Halves the amount due under art. 13.4.7 § 1, first paragraph."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 13.4.7 of the Energy Decree. The halved fine concerns only buildings whose start declaration was filed in 2006, so an earlier wording must have applied long before this date; it is not archived."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No end date in the archived text. The rule covers only start declarations filed in 2006 and may have hardly any cases left; no last day is stated."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

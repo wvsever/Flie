@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-02c8f085995d3576deb14561",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-s1b"
+  },
+  "baseCommit": "a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7",
+  "startedAt": "2026-12-24T21:31:04Z",
+  "completedAt": "2026-12-24T21:52:51Z",
+  "assigned": [
+    "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+    "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+    "lk-2e634006-dfbf-4305-a627-793dff04b422",
+    "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+    "lk-3d5b81a2-d57b-4f18-bb1f-5579f5402d0b",
+    "lk-3f2939f6-96f3-4e51-894a-1451b3282d8d",
+    "lk-684a2e0a-a34e-43bc-96f9-35140f02993c",
+    "lk-a152829a-8c45-46fc-bb89-cc7000f202b0",
+    "lk-ba7a5c93-76ad-4980-aecd-ff3509a56d13"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+      "inputSha256": "9ddc4ae0ef4d890f8fc622604785e1517fefdc9be15750ad731a4778e76f326c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/4/text",
+          "explanation": "The exception says without qualification that part one, for seniority acquired on 31 December 2013, follows the statutory, regulatory and collectively agreed rules of that date. Art. 68, third paragraph, of the Act of 26 December 2013 (in force since 28 October 2023) derogates from that rule for white-collar workers whose annual pay exceeded EUR 32,254 on 31 December 2013: on notice by the employer, part one is one month per started year of seniority, with a minimum of three months, unless a valid clause on the notice period existed on that date, in which case the clause applies. The exception claims to give the text as it reads since 28 October 2023, but omits this paragraph; it is only named inside the change history of /limitations/5 as 'not described here', without its content. An employer dismissing such an office or site-management employee hired before 2014 would compute part one by the wrong rule. Passage p-685c522352731d4143c80b7f of unified-status-act-2013-12-26.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace /exceptions/4/text with: \"Workers whose employment contract began before 1 January 2014 (Act of 26 December 2013, arts. 67 to 69, as the text reads since 28 October 2023): on dismissal by the employer the notice period is the sum of two parts. Part one is calculated on the uninterrupted seniority acquired on 31 December 2013, under the statutory, regulatory and collectively agreed rules in force on that date for a notice notified on that date. For white-collar workers whose annual pay exceeded EUR 32,254 on 31 December 2013, part one is instead one month per started year of seniority, with a minimum of three months, unless a valid clause on the notice period existed on 31 December 2013; then that clause applies (art. 68, third paragraph). Part two is calculated on the seniority acquired from 1 January 2014 under the statutory or regulatory rules in force when notice is given, that is the art. 37/2 scale.\" Add evidence from passage p-685c522352731d4143c80b7f of unified-status-act-2013-12-26 for the third paragraph (from 'wordt die termijn, in afwijking van het tweede lid, vastgesteld op een maand per begonnen jaar' and 'tenzij op die datum van 31 december 2013 een geldige clausule inzake de opzeggingstermijn bestaat, in welk geval toepassing wordt gemaakt van die clausule.') and link it to this exception. In /limitations/5 remove 'art. 68, third paragraph (white-collar workers earning more than EUR 32,254 on 31 December 2013);' from the list 'Not described here'.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e23", "e24"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The shortened counter-notice is given as one week under six months of seniority without the transitional rule. Art. 5 of the Act of 3 June 2026 covers all periods below six months that 'the changes provided by this Act' introduce, so also art. 4 (art. 37/2, § 3); /timing/2 mentions employer and employee notice only. For contracts whose performance started before 1 August 2026 the earlier rows are one week under three months and two weeks from three to under six months. /limitations/2 says that the earlier wording of § 3 is not recorded, but it is in the archive (unified-status-act-2013-12-26, passage p-143605cc87fbda2795384171). The effect is small and ends by 31 January 2027.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to /exceptions/0/text: \"The one-week row applies only to contracts whose performance starts from 1 August 2026 (art. 5 of the Act of 3 June 2026). For contracts whose performance started earlier, the rows of the Act of 26 December 2013 stay in force: one week under three months of seniority and two weeks from three to under six months.\" Quote passage p-143605cc87fbda2795384171, and delete 'The wording of art. 37/2, § 3 before 1 August 2026 is not recorded.' from /limitations/2.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e60", "e61", "e64"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5/text",
+          "explanation": "Art. 126, third paragraph, is omitted: the employer is not bound by the open-ended conditions when it proves that the missing work schedule, or the missing reference to the applicable schedule in the work rules, caused the student no harm. The omission errs on the side of the longer notice, and the linked record lk-d669b23c states the rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add after 'the employer is bound by the conditions of an open-ended contract (art. 126)': \"; this does not apply where the employer proves that the missing work schedule, or the missing reference to the applicable schedule in the work rules, caused the student no harm\".",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e73"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c31e1b75796fc2a909e390ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-338c65a89b82c464c2010fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5924b8ff13a9595089b4c1ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c8f9a36e52ed883cc9a477",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed6a3e11f7bc9913bb85ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-230115811614637416317aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da7cae447e3176d6d4514e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-127dbfd51e6ad65aef7922ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121cac168b882ef0e255ed53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685c522352731d4143c80b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d493570f69d3307b88bc988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fa47e567caad6a41a17bc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bee939b0777ada28605c66b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3a8d9bc83da0e0a96e7d51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b5533515547a569f75a1064",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e61844f8077ddb2905fab5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d8ea4057b8711c0d292ae6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc2df2af5f63adea9f49d6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39beb5ef41a41f434b5ce2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48db36317e5d7756c02bcdec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17175eab05756527b42e3ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c275dc6a28bdc368696469ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9dc74577365114457ab1a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13374d765bda058856fcebb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-143605cc87fbda2795384171",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments after 15 June 2026 to the Employment Contracts Act other than those archived: not checked online."
+      ],
+      "notes": "Both scales, the 52-week cap, the 2013, 2018 and 2026 rows, the transitional rule and the other exceptions agree with the archived texts. One exception is wrong for a group of white-collar workers hired before 2014.",
+      "attestation": {
+        "propositionSha256": "9ddc4ae0ef4d890f8fc622604785e1517fefdc9be15750ad731a4778e76f326c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule of the Employment Contracts Act for all employees, so also for manual and office workers of PC 124 employers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+      "inputSha256": "25dd70390eaf1eafd349091814fc513f25fa96bdec14c533ce880b3b573196fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The consequences of a breach are not stated: a garnishee that releases garnished sums can be declared an ordinary debtor for the causes of the garnishment (Judicial Code, art. 1540), and one that makes no declaration in time or an inaccurate one can be declared debtor for all or part of them, with costs (art. 1542, first paragraph); art. 21, § 5, of the Recovery Code applies both articles. The duties themselves are stated correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optional limitation: \"A garnishee that releases the garnished sums, or that makes no timely or accurate declaration, can be declared debtor for the causes of the garnishment, in whole or in part (Judicial Code, arts. 1540 and 1542, first paragraph, applied by art. 21, § 5 of the Recovery Code).\"",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dec674ddf54dd15530b4453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f2804a015898004e0124fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968afc9bcc06a47fb3e40ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74941d99224006d7d4dc1895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-867cfde659a837b390bcbae5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bac61191c9b3cdb73c6e6fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10aac9517e60cb5170fa8019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b58a772c6c2b3517057ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66f3c187208becbf03be632",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3483944cf247ce5853127409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ae58a326e3bfd1fc072d13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-360138e10449a51d10bfe325",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Agrees with the circular, art. 21 of the Recovery Code, the Judicial Code and book XX as archived.",
+      "attestation": {
+        "propositionSha256": "25dd70390eaf1eafd349091814fc513f25fa96bdec14c533ce880b3b573196fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any third party that owes money to a tax debtor, including a construction employer owing wages or a contractor owing a subcontractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2e634006-dfbf-4305-a627-793dff04b422",
+      "inputSha256": "917b03d3e303996fcea46e34f1638fc0f6fbf88c7ed112e9eb756f5139b8ecf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record states no condition that the contract is validly one for a fixed term or specific work. Without a writing at the latest when the worker starts, the conditions of an open-ended contract apply (art. 9, second paragraph; the third paragraph allows an exception under a binding collective agreement); the same follows when the parties continue after the term (art. 11), and successive contracts are presumed open-ended unless justified under art. 10 or 10bis. Art. 40, § 3, itself limits its rule to succession 'justified under art. 10 or 10bis', which /exceptions/0 leaves out. In those cases ordinary art. 37/2 notice applies, not this indemnity. The rule stated for true fixed-term contracts is correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition: \"The contract is validly a contract for a fixed term or for clearly defined work. The conditions of an open-ended contract apply instead, so ordinary notice under art. 37/2, when there is no writing at the latest when the worker starts (art. 9, except where a generally binding collective agreement allows the form without a writing) or when the parties continue after the term has expired (art. 11). Successive contracts without an interruption attributable to the worker are presumed open-ended unless the employer proves that they were justified by the nature of the work or other lawful reasons (art. 10) or they meet the limits of art. 10bis.\" In /exceptions/0 write: \"for successive contracts whose succession is justified under art. 10 or 10bis, only the first one\". Quote employment-contracts-act-1978 passages p-2b08e756e6df44a641e37579, p-444497f8c536a59fe5c208af, p-0ecfef1dc816c5105dbcf78a and p-01e2236eda6aa43a6844a5cb.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/4/text",
+          "explanation": "Art. 126, third paragraph, is omitted: the open-ended conditions do not bind the employer that proves that the missing work schedule, or the missing reference to it, caused the student no harm.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence on art. 126 with: \"An employer whose student contract lacks the required writing is bound as under an open-ended contract (art. 126), except where only the work schedule or the reference to it in the work rules is missing and the employer proves that this caused the student no harm.\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc2df2af5f63adea9f49d6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856f01a076de808c8f0e307c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a6efc2a312b2e2dc3efff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17175eab05756527b42e3ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c275dc6a28bdc368696469ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f219dc6de6b8fd8e22efb4ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9dc74577365114457ab1a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d8ea4057b8711c0d292ae6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b8107523ffe4cde0dd8232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b08e756e6df44a641e37579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-444497f8c536a59fe5c208af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecfef1dc816c5105dbcf78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01e2236eda6aa43a6844a5cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The indemnity, its cap, the notice period in the first half and the special cases agree with the archived texts.",
+      "attestation": {
+        "propositionSha256": "917b03d3e303996fcea46e34f1638fc0f6fbf88c7ed112e9eb756f5139b8ecf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule of the Employment Contracts Act; applies to PC 124 employers that use fixed-term or specific-work contracts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+      "inputSha256": "80f9bf74aa0ab271d4f3e05f3e1fa534516ba6db8ac254fd9ba6bb0d7bb8a7e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5790a50c273391848dfa73b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 21 September 2004 on wages during adoption leave: not archived, not read."
+      ],
+      "notes": "Agrees with arts. 30 and 30ter as archived. The duty to pay wages during part of the leave is disclosed as resting on a decree that is not archived.",
+      "attestation": {
+        "propositionSha256": "80f9bf74aa0ab271d4f3e05f3e1fa534516ba6db8ac254fd9ba6bb0d7bb8a7e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General right under art. 30ter of the Employment Contracts Act for all employees, including those of construction employers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3d5b81a2-d57b-4f18-bb1f-5579f5402d0b",
+      "inputSha256": "5dc897f0dedf9ac6da8afe655c21064f226ae2420f133454e14767ba3e256106",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-774c94e04414badb26e18144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d4334e48577c8559e3f01d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91f1a86835650338c6caeba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9b0845db93614fff882821",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d6747837059091324eb5b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac12092e720cf7628d87a75d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1fa640e9528b2542b5f049e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8eae5c28d960c8654cbb1c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba48c78433638cc862e43df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 30 March 1967 after 18 October 2023: no newer copy archived, not checked online."
+      ],
+      "notes": "Agrees with arts. 38bis, 46, 62bis and 62ter of the royal decree, art. 23bis of the Act of 1981 and the flexi-job texts as archived.",
+      "attestation": {
+        "propositionSha256": "5dc897f0dedf9ac6da8afe655c21064f226ae2420f133454e14767ba3e256106",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "White-collar staff of construction companies; flexi-job workers have their own rule, stated in the record.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3f2939f6-96f3-4e51-894a-1451b3282d8d",
+      "inputSha256": "8b405aea350e1aed181b17ab60b118efda7504dae0a7a2ae02c060f9cef12111",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b69d524c23a6890f49b0a568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80d4a0404880fcc02827137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e83ade47b98628b706335a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a11c78fba16677e765ec1000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb7fcbc704b29d2f528c793a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85177db561baa04e1858b5e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14b82c705a9619f2b4d14511",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da948117dc4c844aaa1a1a98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b41ef1d9c9dbb31a1cc4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db79b83c9a7fec6b4d5640b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb334764c06fe82d821d13c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Agrees with book 6 arts. 6.5 to 6.8 and the related archived provisions.",
+      "attestation": {
+        "propositionSha256": "8b405aea350e1aed181b17ab60b118efda7504dae0a7a2ae02c060f9cef12111",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Extracontractual liability rules that apply to everyone, including construction employers and their workers.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-52cf6067-c3a7-4d1a-a839-714cd82ead08": "41f10ec8bd65929677e182df01d5a85e0c15708e16ec0f9f8c9b7edbdac774b4"
+      }
+    },
+    {
+      "propositionId": "lk-684a2e0a-a34e-43bc-96f9-35140f02993c",
+      "inputSha256": "e4d826f4a33b320f80f73f43df28ec59d8d7f4995d2e251e006b003bccebdb34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9320b1da518dc0c7b8915b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a231cf63d9211762fbeb98bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03278e7473ef1a459dc11485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2f7df8c9a4c79654a8dfd7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa9530e0ee3298dba839e8dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ace070b8041b840114a18cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-811f4d6e6ac2efc2cc081080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc39208605a52588abc6e84d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf0095c26c6b80d1ba89603b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-793fd2e47977112f100a43dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a107d2ce414eda5f9ebfe002",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e538f809a4e4b85b61e8572c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9288f5824146fa2b83926b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52ed319e7f2503bce49e6497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3956b09cd21ca4563e4c2df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96371dd91ef2b747cc8f07a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3086a13a61060c3e0901326d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d1eb5607305a0016896b27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9ce0b13a036bf9989e94453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bef808176ddf1be4f13d37b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95df5a7adb4050ee63344f1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a41240aee0c8a75c311d1e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1548f222b9894a3bb5179c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c5e8a131e5ccf285295b40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f2e3c300cb7f7c8014e773",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38c5046d5ec00ed801e12bb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3998df8726b8dbbcec14840",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d249156a3b94a4f121aae3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Agrees with the binding decree and with agreement no. 103 as amended. Agreements 103 ter and 103/4 to 103/7 were checked for changes to the conditions stated; none contradicts the record.",
+      "attestation": {
+        "propositionSha256": "e4d826f4a33b320f80f73f43df28ec59d8d7f4995d2e251e006b003bccebdb34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Agreement of PC 124 itself, generally binding, for the manual workers of PC 124 undertakings.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a152829a-8c45-46fc-bb89-cc7000f202b0",
+      "inputSha256": "2aee9cd3d65547aad660ae0db2f05711dfbc3a6828d7dadc9a7f5e86319dbcb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ffd5b64ded0b67d5c52ca873",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294988411f1501e59beb78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fdfba92833b0ebbe21c9624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad41b42967da3c1081679444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-709f2f04ea5fa5326245041c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6560837f44889b97e619711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513fbebe137d3401f59a5072",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ff9d35300c0a405aa66fdd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1b32dab4b0c2f889f679ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b23c9f0177075da41d696ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e94e3231a2fd2049aec1685c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0887930aeafcb8e61b6de9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e193ee9a801d2969ed8c7dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31707deff862c801a993673a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e95e3a7d1f0bdd36b33230ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb2f120467431459045c8c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c7d6cfbf113ba5f296173bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54a45c9dc22841b49021946f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8206f6ad6663c1d3fcea4358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab1a72d8fbd8ce333f618f10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2837441aa5b614180ada3f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817354f82bc777940b4e16b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3f098092307f818afbc6f9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "A royal decree making the flexi-job agreement 202768/CO/124 binding: none found in the archive."
+      ],
+      "notes": "Agrees with the statutes and the later agreements and decrees archived. The 2017 agreement replaces only the second paragraph of art. 3 of the 2004 flat-rate agreement, so the apprenticeship exception stands.",
+      "attestation": {
+        "propositionSha256": "2aee9cd3d65547aad660ae0db2f05711dfbc3a6828d7dadc9a7f5e86319dbcb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Statutes of the PC 124 fund, generally binding, for employers under PC 124.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ba7a5c93-76ad-4980-aecd-ff3509a56d13",
+      "inputSha256": "39a9a2ce5675d210779a0980a3c63803e84805ac24d8a822ad31fad1d9b9917f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd9b0845db93614fff882821",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91f1a86835650338c6caeba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d6747837059091324eb5b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac12092e720cf7628d87a75d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1fa640e9528b2542b5f049e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8eae5c28d960c8654cbb1c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba48c78433638cc862e43df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0e0d908d8fa23046b9e859",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 30 March 1967 after 18 October 2023: no newer copy archived, not checked online."
+      ],
+      "notes": "Agrees with art. 46 § 3 and the related archived provisions.",
+      "attestation": {
+        "propositionSha256": "39a9a2ce5675d210779a0980a3c63803e84805ac24d8a822ad31fad1d9b9917f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "White-collar staff of construction companies who reduce their weekly hours with the same employer.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.6,
+      "detail": "run by the remote factory executor at a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.4,
+      "detail": "run by the remote factory executor at a75bc59f2ff86d3aeb183d68965fa13c4b55dbb7"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd"
+    },
+    {
+      "sourceId": "annual-holidays-laws-1971",
+      "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8"
+    },
+    {
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c"
+    },
+    {
+      "sourceId": "cao-deposit-notice-2026-04-23",
+      "sourceSha256": "40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990"
+    },
+    {
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1"
+    },
+    {
+      "sourceId": "civil-code-book-6-extracontractual-liability-2024",
+      "sourceSha256": "39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2016",
+      "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2016-binding-royal-decree-2017-08-11",
+      "sourceSha256": "2711193ae6dcb191b51d3e040e9b3c7591543ba337f26ad5c65b9f3599868c23"
+    },
+    {
+      "sourceId": "constructiv-statutes-cao-2026-binding-royal-decree-2026-12-03",
+      "sourceSha256": "908578207747c5c6f319d72b400ad36bfa5c6dc7cecd9ea692d1daa94d5f9719"
+    },
+    {
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "sourceSha256": "edbd6fb55bc6c3128d8fe88e855a64d31372bc965cb89a9ddca6fc74b7a253c5"
+    },
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "flexi-job-act-2015-11-16",
+      "sourceSha256": "d8f45c9008f0d9de5d3d916ed3467c5236636e0a961f7e56be6f2f7de305a9d5"
+    },
+    {
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "nar-cao-103-4-time-credit-2018",
+      "sourceSha256": "a30659508b064e18c343c9cbdad3d714c8863e0d5edc3863cd62c68b0141584f"
+    },
+    {
+      "sourceId": "nar-cao-103-5-time-credit-2020",
+      "sourceSha256": "0e628c0b6fe560c76316cef3383f09e7793b4b5ab58b75ca8795f106c4a8edc5"
+    },
+    {
+      "sourceId": "nar-cao-103-6-time-credit-2022",
+      "sourceSha256": "4e95b31096afcbc492b69a8f2efdecd32bd6a900778a85e34c9263d734d49336"
+    },
+    {
+      "sourceId": "nar-cao-103-7-time-credit-2025",
+      "sourceSha256": "ff9e202d928a715caae26b61ebb4a85112faccfe6a8ef45e34746a0216fa11d9"
+    },
+    {
+      "sourceId": "nar-cao-103-ter-time-credit-2016",
+      "sourceSha256": "618703409843f8cb3aad77aa4d65253ef916fea7477945637a51ab78628dcf14"
+    },
+    {
+      "sourceId": "nar-cao-103-time-credit-coordinated",
+      "sourceSha256": "a135438bc6ac9ab4a50093358357dd1d6292559043c5861fe98e514da7141fa0"
+    },
+    {
+      "sourceId": "nar-cao-table-2026-04",
+      "sourceSha256": "f3131bbdf718f19d6974b7ca6871dd26682ae31fd259d288182ca4fa3fd7199b"
+    },
+    {
+      "sourceId": "notice-periods-act-2026-06-03",
+      "sourceSha256": "172b4fa955c375a9c027d02ea5f676d4a66b30c72182448897e69f606478d1da"
+    },
+    {
+      "sourceId": "pc124-cao-2006-02-09-fbz-contribution-binding-royal-decree-2006-08-05",
+      "sourceSha256": "65e60b3284a39d94ac4312c14afa668404b63c241e9188d3953ff457ed6e5838"
+    },
+    {
+      "sourceId": "pc124-cao-2015-12-10-time-credit-binding-royal-decree-2017-01-08",
+      "sourceSha256": "306f9ea46a47afd743eb924cf6c1656d86d55d597226c00b7fbb251288d10b84"
+    },
+    {
+      "sourceId": "pc124-cao-2017-10-12-fbz-quarterly-contribution-amendment-binding-royal-decree-2018-06-27",
+      "sourceSha256": "370eee73c67282b9e6987fd6d479fa0d66778c2daf913c99cf2c4d825e66b3f0"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-time-credit-motive-binding-royal-decree-2023-12-25",
+      "sourceSha256": "e4b5088f752656c9c64de478953136be161d8b454867ada433eeced70c36fa46"
+    },
+    {
+      "sourceId": "pc124-cao-2026-07-16-flexi-jobs",
+      "sourceSha256": "41157be2447cd0c2bbd6090d992925ec2b764692e10d4d5b06bc3b812758885a"
+    },
+    {
+      "sourceId": "pc124-cao-2026-10-15-flexi-jobs",
+      "sourceSha256": "492dcd54a43e024e5b4b5e8418a64a4807fae47a2857f2ba903abb45241dffd8"
+    },
+    {
+      "sourceId": "pc124-stamps-cao-binding-2014-04-28",
+      "sourceSha256": "29e31abb8c91a1ea1e3ffbeea666b9f53e820e74796716d5cf6e058d270856c8"
+    },
+    {
+      "sourceId": "pc124-stamps-cao-binding-2019-06-23",
+      "sourceSha256": "f17e54affe5c23848f02f409e00a7428a2701e5eaa37e5dfee60864e0d29fd06"
+    },
+    {
+      "sourceId": "pc124-time-credit-cao-binding-2026-09-15",
+      "sourceSha256": "4b36780c332c2baba5b53510d95b04d37c43ba6ab541c9e69070cdf0bf27b1dd"
+    },
+    {
+      "sourceId": "recovery-code-art-21",
+      "sourceSha256": "c0c52a3774dc8c4772960dd691f551da3b8d94f73ccef3fa9353a6a45a1f711c"
+    },
+    {
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30"
+    },
+    {
+      "sourceId": "rsz-fbz-table-2027-1",
+      "sourceSha256": "7fb7a2732bde9084a31ddca22a858032bd94eb5e99f3457f41ec7666c01a8003"
+    },
+    {
+      "sourceId": "social-security-principles-act-1981",
+      "sourceSha256": "a0cf7eec36c0708902083f0affd3dd6501b255c9686c5d988ecbb522464f3ac4"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    }
+  ]
+}

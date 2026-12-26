@@ -7,6 +7,7 @@ import {
   type Apprentice,
   type ApprenticeKind,
 } from './apprentice-rules';
+import { WorkerWelcome, welcomeEngagement } from './worker-welcome';
 import { RegisterActions, RegisterHead, RegisterPage, type Stored } from './people-register-page';
 
 interface Draft {
@@ -37,7 +38,7 @@ const SCHOOL_DAYS = [1, 2, 3, 4, 5, 6] as const;
  */
 @Component({
   selector: 'flie-apprentices',
-  imports: [RegisterActions, RegisterHead, SelectField, TextField],
+  imports: [RegisterActions, RegisterHead, SelectField, TextField, WorkerWelcome],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -149,6 +150,14 @@ const SCHOOL_DAYS = [1, 2, 3, 4, 5, 6] as const;
                   (edit)="edit(row.record)"
                   (removed)="remove(row.record)"
                 />
+                @if (row.engagementId; as engagementId) {
+                  <flie-worker-welcome
+                    [engagementId]="engagementId"
+                    [name]="row.name"
+                    [colleagues]="colleagues()"
+                    [mentor]="row.record.mentorWorkerId"
+                  />
+                }
               </li>
             } @empty {
               <li class="muted">{{ i18n.t('apprentices.empty') }}</li>
@@ -183,10 +192,16 @@ export class ApprenticesPage extends RegisterPage<Apprentice> implements OnInit 
     { value: '', label: this.i18n.t('apprentices.mentorNone') },
     ...this.workerOptions().filter(({ value }) => value !== '' && value !== this.draft().workerId),
   ]);
+  protected readonly colleagues = computed(() =>
+    this.workers()
+      .filter((worker) => worker.active && !worker.erased)
+      .map(({ id, displayName }) => ({ id, name: displayName })),
+  );
   protected readonly rows = computed(() => {
     const today = this.today();
     return this.records().map((record) => ({
       record,
+      engagementId: this.welcomeOf(record, today),
       name: this.name(record.workerId),
       what: this.i18n.t(record.endsOn === null ? 'apprentices.from' : 'apprentices.period', {
         kind: this.i18n.t(`apprentices.kind.${record.kind}`),
@@ -213,6 +228,13 @@ export class ApprenticesPage extends RegisterPage<Apprentice> implements OnInit 
           : null,
     }));
   });
+
+  /** The engagement whose welcome is recorded here (BC44, ADR 0180); none once it is over. */
+  private welcomeOf({ workerId, endsOn }: Apprentice, today: string): string | null {
+    const worker = this.workers().find(({ id }) => id === workerId);
+    if (worker === undefined || worker.erased || (endsOn ?? today) < today) return null;
+    return welcomeEngagement(worker.engagements, today)?.id ?? null;
+  }
 
   /** 5 January 2026 was a Monday. */
   protected dayName(day: number): string {

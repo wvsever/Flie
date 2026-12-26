@@ -1,0 +1,457 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-648694696f4c2f564896766f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rw1732b"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "startedAt": "2026-12-25T08:52:00Z",
+  "completedAt": "2026-12-25T08:55:40Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-cobat-194-2-notice-decree-2011-09-08",
+      "sourceSha256": "ce3156dd2d1c9c1601b9dddff9bf6c5603d12548d9fd6310da222d9b040ea801"
+    },
+    {
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d"
+    }
+  ],
+  "assigned": [
+    "lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd",
+    "lk-abdc208e-0c80-4400-9e0b-7ba2f8ea79d3",
+    "lk-b2c970c1-7804-4d19-a7c2-2bb7b87ce335",
+    "lk-bab03e64-b5f4-4431-b2f2-97666a04b421",
+    "lk-bcea4619-97f2-477a-abeb-b0d72613c049",
+    "lk-be573282-3935-44a6-9303-99645a289248",
+    "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+    "lk-c20d0686-24cb-421b-9c76-8a520382fdf7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9d974b1f-41fe-4f7c-8cb7-070d4c9f90fd",
+      "inputSha256": "62be832eec2cf162d573d5763d650785c2bc2ff71b845c2d8424447e9824101b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d27c977a2832a0bf3b76b3ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ebc83d321beb25e785d3f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6d25077a1ee4c445524486a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the Code and any amendment after 27 October 2026: not archived, so their effect stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "62be832eec2cf162d573d5763d650785c2bc2ff71b845c2d8424447e9824101b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article was read in full with its Justel notes in the archived consolidation updated to 27 October 2026. It states the rule for the Brussels-Capital Region, the persons and the cases given in the record. What the archive does not show stays unknown, as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-abdc208e-0c80-4400-9e0b-7ba2f8ea79d3",
+      "inputSha256": "fbeb72e1606afbf9a3274151c92e68bf65500253b1faf762cab71a259faceb7c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "The known date of 1 January 2010 is that of art. 194/2. The contents of the notice and the eight-day period come from the decree of 8 September 2011. The archived page shows publication on 21 September 2011 and gives 1 October 2011 as the start; the decree has no commencement article. The date for those parts is therefore not 2010, and the limitation that the start was not verified can be updated.",
+          "proposedCorrection": "Add an application date for the decree-based parts, and say that it comes from the Justel header.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e6"],
+          "resolution": "OPEN",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "For acts other than works, the title gives only the preparation as the starting point. Art. 4 of the decree also requires at least eight days before those acts are carried out, as the timing field says.",
+          "proposedCorrection": "Apply the eight days to both cases in the title and quantities.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e5"],
+          "resolution": "OPEN",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39a571f7a095f377980efdff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bcf474ee53daf30302e1a53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e656cd7159e9f1de6127cefb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f10391c172b243652dedd857",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the Code and any amendment after 27 October 2026: not archived, so their effect stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "fbeb72e1606afbf9a3274151c92e68bf65500253b1faf762cab71a259faceb7c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article was read in full with its Justel notes in the archived consolidation updated to 27 October 2026. It states the rule for the Brussels-Capital Region, the persons and the cases given in the record. What the archive does not show stays unknown, as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b2c970c1-7804-4d19-a7c2-2bb7b87ce335",
+      "inputSha256": "22240a29bf47df489b58991922147f3e11c7cd74f1fc6d5a5ffe233d152c4ddf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 197/21, third paragraph, excludes art. 191 for chapter IIIter applications since 20 August 2026. The record says so only in a limitation, while the title and exceptions state the rule without it.",
+          "proposedCorrection": "Move it to the exceptions with a quotation and link lk-ec53492b-3e83-4a90-ab4c-c4ff77db4858.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The timing gives the start of the suspension but not its end: under § 4 the period resumes when the acknowledgement of the complete amended file is sent, under § 5 a new full period starts then, and under § 3 it resumes after 30 days of silence.",
+          "proposedCorrection": "Add the three endings.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "resolution": "OPEN",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e30bc7d353ac0c5c8c47970d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9749a58b754ce73a6f3aaa39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the Code and any amendment after 27 October 2026: not archived, so their effect stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "22240a29bf47df489b58991922147f3e11c7cd74f1fc6d5a5ffe233d152c4ddf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article was read in full with its Justel notes in the archived consolidation updated to 27 October 2026. It states the rule for the Brussels-Capital Region, the persons and the cases given in the record. What the archive does not show stays unknown, as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bab03e64-b5f4-4431-b2f2-97666a04b421",
+      "inputSha256": "22d60d6610eb6529c6944018350e1e29bd10bb45db4e2be75707fbfc9265cb85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 176/1 also covers simultaneous applications for an urban planning certificate and an environmental certificate; the record states only the permit route.",
+          "proposedCorrection": "Mention the certificate route.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "resolution": "OPEN",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0eba18ae3ff0f073948c471",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5e28fa8a21723a23c902f22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9bdd010f499e9e996d5c6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the Code and any amendment after 27 October 2026: not archived, so their effect stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "22d60d6610eb6529c6944018350e1e29bd10bb45db4e2be75707fbfc9265cb85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article was read in full with its Justel notes in the archived consolidation updated to 27 October 2026. It states the rule for the Brussels-Capital Region, the persons and the cases given in the record. What the archive does not show stays unknown, as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bcea4619-97f2-477a-abeb-b0d72613c049",
+      "inputSha256": "1beffdb24da2259d21fab06d81ca4ccfafb8a0710560fbe242956a45123f646b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-11d433fa985feb906a92b875",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1401d4044114cd1543b979d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2a17a4ac5bd5316e3089bcd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the Code and any amendment after 27 October 2026: not archived, so their effect stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "1beffdb24da2259d21fab06d81ca4ccfafb8a0710560fbe242956a45123f646b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article was read in full with its Justel notes in the archived consolidation updated to 27 October 2026. It states the rule for the Brussels-Capital Region, the persons and the cases given in the record. What the archive does not show stays unknown, as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-be573282-3935-44a6-9303-99645a289248",
+      "inputSha256": "2b34bb0e848d6de7e3d792d4c06f809f558cef878259687558d8fd25954fe318",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition limits the rule to projects in annex A. Under art. 175/21 the Government may also order an impact study for an annex B project, in exceptional circumstances and on a reasoned recommendation of the consultation committee; the procedure then continues under arts. 175/5 and following, which include art. 175/8. The minimum contents therefore also apply to that study, but the record excludes it.",
+          "proposedCorrection": "Add the art. 175/21 route to the condition and title, with its quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e7"],
+          "resolution": "OPEN",
+          "id": "f1"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The art. 205 § 2 exemption (certificate already assessed) and the art. 175/1 § 6 limit on what must be assessed again are not mentioned.",
+          "proposedCorrection": "Refer to lk-50472125-f40c-4fac-849b-855fe40a869f and add art. 175/1 § 6.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cf84f0e196c86d1cb10fcee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b30b4a2b7a457310c52c1338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2935b3554a9df53d7a722a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e695e24fd2478a02ea3febe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6ac01a69d6f69ae2216960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa9ca006f8b4ddc3a1c3ce9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the Code and any amendment after 27 October 2026: not archived, so their effect stays unknown."
+      ]
+    },
+    {
+      "propositionId": "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+      "inputSha256": "4a1079d96063bb4eac41cea5e6fe4c521ac566f404fc7e49e9d2a6a11dd7fb84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The simplified regularisation permit of art. 330 § 3 follows its own procedure, in derogation from title IV, chapter III: the applicant's file must already contain the fire service opinion, unless exempt under art. 126 § 4 or 177 § 4. The authority therefore does not request it in the way the record describes. The substance (no permit without the opinion) stays the same.",
+          "proposedCorrection": "Mention art. 330 § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29201f2b12cd9975d529ee4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9749a58b754ce73a6f3aaa39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e9678ea956102302ea351b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-005e7a01954ee91d154b0028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f6b1848ef591e6fe8e1e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d27dd99ca5c6a788b325d5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the Code and any amendment after 27 October 2026: not archived, so their effect stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "4a1079d96063bb4eac41cea5e6fe4c521ac566f404fc7e49e9d2a6a11dd7fb84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article was read in full with its Justel notes in the archived consolidation updated to 27 October 2026. It states the rule for the Brussels-Capital Region, the persons and the cases given in the record. What the archive does not show stays unknown, as the limitations say.",
+        "blind": false
+      },
+      "notes": "The limitations of this record describe findings of earlier reviews of the record itself, so blindness is not claimed."
+    },
+    {
+      "propositionId": "lk-c20d0686-24cb-421b-9c76-8a520382fdf7",
+      "inputSha256": "175d3dd1367de7a5f06421348c777cb5c2d4d57a179712c4e0956eaee979d611",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The quotation(s) e6 still stop where the earlier damaged file had lost a character: e6 ends at \"de onder\", before the words \"§ 1 bedoelde termijn verlengen\", so it does not show the power to extend that the timing field takes from it. The new copy has the full, readable sentence, so the cut is no longer needed.",
+          "proposedCorrection": "Quote the full sentence from the new copy.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e6"],
+          "resolution": "OPEN",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2a17a4ac5bd5316e3089bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb315d43a5e8faecf09c0c46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c5890565f28d0e208021f5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2275c83eee44a49f5435abc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The equally authentic French text of the Code and any amendment after 27 October 2026: not archived, so their effect stays unknown."
+      ],
+      "dependencyDigests": {
+        "lk-d22378bb-cc9b-4783-9e04-b51919e8763d": "e02393d253f1142bfb5eb14647460ccb409f955412fb7944d74de46669581e19"
+      },
+      "attestation": {
+        "propositionSha256": "175d3dd1367de7a5f06421348c777cb5c2d4d57a179712c4e0956eaee979d611",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article was read in full with its Justel notes in the archived consolidation updated to 27 October 2026. It states the rule for the Brussels-Capital Region, the persons and the cases given in the record. What the archive does not show stays unknown, as the limitations say.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.9,
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.8,
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62"
+    }
+  ]
+}

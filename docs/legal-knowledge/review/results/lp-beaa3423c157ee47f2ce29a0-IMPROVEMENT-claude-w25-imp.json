@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-beaa3423c157ee47f2ce29a0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:13:23Z",
+  "completedAt": "2026-12-24T22:24:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+    "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+    "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
+    "lk-c2aa8b65-c10e-4897-920d-812c06035795"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+      "inputSha256": "fd41b6cdf55b06a59fbf58541a046ebc572f14b70c6f6e384f9655003c9481c9",
+      "outputSha256": "86d64731192058b2ea64c575ddbb5da8bbc509aec6e70da29cb379433feecde0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.1.11/5 §3 contains two separate rules with different actors and consequences: the network user must file the claim with the distribution network operator within 30 days after the prolonged interruption on pain of inadmissibility, and the operator must pay a well-founded claim within 60 days after filing. The record merges both into one action and one actor.",
+          "proposedCorrection": "Split into (1) network user: claim within 30 days after the interruption, late claim inadmissible; (2) distribution network operator: pay within 60 days after the claim if well founded. Keep §1 (unplanned technical interruption of at least four hours) as condition and §2 (emergency or force majeure as defined in the technical regulations) as exception in each.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1"],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; rev-b (PASS) did not raise atomicity, and the binding text supports rev-a: art. 4.1.11/5 § 3 (version 1540832) puts the filing duty on 'De netgebruiker ... op straffe van onontvankelijkheid binnen dertig dagen' and the payment duty on 'de distributienetbeheerder' 'Binnen zestig dagen die volgen op de indiening van de aanvraag ... als de aanvraag gegrond is'. Split into lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87 (network user, 30 days, late claim inadmissible) and lk-980fbcef-94d1-415d-b74d-63853d1810e8 (operator, 60 days, if well founded); each carries the § 1 condition, the § 2 exclusion and the § 4 second-paragraph implementing power, and a SPLIT_FROM edge. The original is SPLIT with successorIds and keeps its text.",
+          "resolutionEvidence": [
+            "p-e76a59148df89d5c3826137c",
+            "p-e87e8275531ddfa07544884c",
+            "p-bcac16dd30d64c7b461160b9",
+            "p-aa72138201df27a64d741adc"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The qualifying interruption is defined in §1 of the same article (unplanned, technical cause, at least four hours) and §2 excludes emergencies and force majeure; the record defers both to separate verification although they are in the archived text.",
+          "proposedCorrection": "State the §1 condition and the §2 exclusion with quotes from p-e87e8275531ddfa07544884c and p-bcac16dd30d64c7b461160b9.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors quote § 1 ('niet-geplande stroomonderbreking met technische oorzaak van minstens vier uur', network user connected to the distribution network) as condition and § 2 (no compensation for 'een noodsituatie of overmacht, zoals omschreven in de technische reglementen') as exception; the technical regulations were not read, so their definitions stay UNKNOWN.",
+          "resolutionEvidence": ["p-e87e8275531ddfa07544884c", "p-bcac16dd30d64c7b461160b9"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] The trigger and exclusion are in the same archived article but are left to 'separate verification': §1 requires an unplanned outage with a technical cause of at least four hours for a user connected to the distribution network; §2 excludes emergencies and force majeure as defined in the technical regulations; §4 second paragraph lets the Government set conditions and procedure for the claim.",
+          "proposedCorrection": "State the §1 trigger, the §2 exclusion and the §4 implementing power in conditions/limitations; 'late claim inadmissible' is a consequence, not an exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "§ 1 trigger and § 2 exclusion quoted in both successors; the § 4 second-paragraph power of the Flemish Government to set the conditions and procedure for filing is a condition with UNKNOWN content (implementing rules not checked); 'late claim inadmissible' is now the consequence in the network user's action, not an exception.",
+          "resolutionEvidence": [
+            "p-e87e8275531ddfa07544884c",
+            "p-bcac16dd30d64c7b461160b9",
+            "p-aa72138201df27a64d741adc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e76a59148df89d5c3826137c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87e8275531ddfa07544884c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac16dd30d64c7b461160b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa72138201df27a64d741adc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Technical regulations defining emergency and force majeure, and the Flemish Government's implementing rules on the conditions and procedure of the claim (art. 4.1.11/5 § 4, second paragraph): not read."
+      ],
+      "notes": "Split into lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87 and lk-980fbcef-94d1-415d-b74d-63853d1810e8; no typed edge in the corpus points to this record.",
+      "successorIds": [
+        "lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87",
+        "lk-980fbcef-94d1-415d-b74d-63853d1810e8"
+      ]
+    },
+    {
+      "propositionId": "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+      "inputSha256": "38f499176c574f85d2179b685603ef1ef8ee6044c2cb7779b4bc6cd871865f8e",
+      "outputSha256": "06ca8bd621567e128a9cce4763cb36ef853363e28c6bebb8c750f005c109eadf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 13.4.6 §2 applies only where the EPB requirements of art. 11.1.1 §1/1 (stricter municipal requirements) are also unmet and the municipality can sanction under art. 13.6.1 §1. In the archived consolidated text art. 13.6.1 (version 1312313, from 30 March 2017) reads only \"...\" (repealed) and the current art. 11.1.1 (version 1312295, from 30 March 2017) has no §1/1. The record presents the derogation and the added municipal sanction as an operative rule without stating that both referenced provisions are absent from the text in force, so the condition cannot currently be met on the archived text.",
+          "proposedCorrection": "Add the dependency: art. 13.6.1 is repealed and art. 11.1.1 contains no §1/1 in the archived version in force since 30 March 2017; state that §2 has no identifiable current field of application on the archived text (keep as dormant/UNKNOWN, cite p-cb757de971148096687e75a3 and p-b711e41ae1517a940d4c4f17), and do not present a municipal EPB sanction as current law.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: in the archived Codex JSON art. 11.1.1 (version 1312295, from 2017-03-30, no end) has only §§ 1 and 2 and no § 1/1, and art. 13.6.1 (version 1312313, from 2017-03-30, no end) reads only '...'; no other version of either article is archived. Added evidence e2 (art. 13.6.1) and e3 (art. 11.1.1 § 1), a condition stating that the municipal requirements and sanction that § 2 presupposes have no identifiable current basis and that its field of application is UNKNOWN, and an action text that forbids presenting the mechanism as current law. Review set to null.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-cb757de971148096687e75a3",
+            "p-b711e41ae1517a940d4c4f17",
+            "p-ae682ffec70ff4ff862bf4ff"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f1] The record presents the regional/municipal sanction coordination of art. 13.4.6 §2 as operative, but both provisions it depends on have no operative text in the archived versions in force: art. 11.1.1 (version 1312295, from 30 March 2017) contains no §1/1 on stricter municipal EPB requirements, and art. 13.6.1 (version 1312313, from 30 March 2017) consists only of '...'. Whether municipalities can still set or sanction stricter EPB requirements is therefore unknown from the archive, and §2 may be without object; the record does not say so.",
+          "proposedCorrection": "Add a limitation: in the archived Codex versions in force art. 11.1.1 has no §1/1 and art. 13.6.1 shows no text, so the condition of §2 (unmet municipal requirements and a municipal sanction under art. 13.6.1 §1) cannot be verified and the operative effect of §2 is UNKNOWN; do not present the combined municipal/VEKA sanction as current law until the repeal history of arts. 11.1.1 §1/1 and 13.6.1 is archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as rev-a f1; the limitation also records that the amending act is not archived and that art. 11.1.14 § 2 (version 1443348) still refers to 'artikel 11.1.1, § 1/1', so the status of stricter municipal EPB requirements stays UNKNOWN.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-cb757de971148096687e75a3",
+            "p-b711e41ae1517a940d4c4f17",
+            "p-214b4d1298619976687b3c3d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a5dd6497585204cfd8687e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb757de971148096687e75a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b711e41ae1517a940d4c4f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae682ffec70ff4ff862bf4ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-214b4d1298619976687b3c3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b0d3c668ddc8c562597b08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb6a1a2525d03ee23247fc14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Pre-2017 versions of Energy Decree arts. 11.1.1 and 13.6.1 and the amending act behind versions 1312295 and 1312313: not archived."
+      ],
+      "notes": "Administrative fine; Criminal Code art. 78 not relevant."
+    },
+    {
+      "propositionId": "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
+      "inputSha256": "92559ba9503fa886fa64ddd41eeb262fa9dd2dd5c4b013e55cb7795d318741df",
+      "outputSha256": "a3aa4b373a06639f801afa89e4f06ec3e73eac82fc4d1e461ab23289ba2c9f0a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 11.1.9 §2 second paragraph, in the cited passage, extends the first paragraph to every contract to which the Housing Construction Act (Woningbouwwet) applies or is made applicable by contract. The record limits the actor to a promoter-builder (defined in art. 1.1.3, 103° as someone who regularly builds or renovates for sale) and only says to verify Housing Construction Act applicability, so a contractor under a Woningbouwwet contract who is not a promoter-builder would wrongly read itself as outside the rule.",
+          "proposedCorrection": "Quote the second paragraph of §2 and state that the same rule applies to every contract governed by, or contractually subjected to, the Housing Construction Act.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (rev-b raised the same point as MINOR; the text supports MAJOR because the actor was limited): art. 11.1.9 § 2 second paragraph reads 'Het eerste lid is ook van toepassing op elke overeenkomst waarbij de Woningbouwwet van toepassing is of contractueel van toepassing is gemaakt.' Quoted as e5; actor and action now state the extension. The article does not name which party of such a contract takes the promoter-builder's place and the Woningbouwwet was not analysed, so that allocation is stated as UNKNOWN. Also quoted § 2 third paragraph (e6, Government rules on the interim report). Review set to null.",
+          "resolutionEvidence": ["e5", "e6", "p-3d8f30a5d798ef5271921ad0"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 11.1.9 §2 second paragraph states expressly that the first paragraph also applies to every contract governed by, or contractually made subject to, the Woningbouwwet; the record treats this as something to verify rather than stating it.",
+          "proposedCorrection": "Add to scope: also applies to every contract to which the Woningbouwwet applies or is contractually made applicable (art. 11.1.9 §2, second paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as rev-a f1: the Woningbouwwet extension of § 2 second paragraph is quoted (e5) and stated in actor and action instead of left to verification.",
+          "resolutionEvidence": ["e5", "p-3d8f30a5d798ef5271921ad0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Woningbouwwet (archived as breyne-act-1971): not analysed for which party takes the promoter-builder's place; Flemish implementing rules on the interim report: not checked."
+      ],
+      "notes": "Art. 11.1.9 version 1462758 (from 2023-04-01, no end)."
+    },
+    {
+      "propositionId": "lk-c2aa8b65-c10e-4897-920d-812c06035795",
+      "inputSha256": "644c50fa9416913223657f19ea4d7528574640a57a7ecda03a20ec06e830ef31",
+      "outputSha256": "219641931acf317d9ea0c1228b3ecae824734ec30d9199769c70e435e73f6b3d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.4.18 refers to the legal person on whom the art. 11.2.1 notification duty rests. Art. 11.2.1 §4 specifically empowers government to impose annual energy-consumption and customer identification reports on listed electricity/gas/heat/cooling/hydrogen network and storage operators. The generic actor reference omits the decisive distinction from building owners and EPC experts.",
+          "proposedCorrection": "Identify §4, its exhaustive statutory operator categories and relevant energy flows; link exact source evidence and the implementing duty. Do not assume every EPC holder or enterprise is the reporting legal person.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 11.2.1 (version 1540860): the only 'meldingsplicht' in the article is § 4, which the Flemish Government 'kan ... aan de volgende rechtspersonen ... opleggen' (the nine listed network and storage operators) for annual energy consumption per EAN code, including identification of the customers. Quoted as e4 and e5; the actor now names those operators and states that construction companies, EPC holders and building owners are not addressees.",
+          "resolutionEvidence": ["e4", "e5", "p-d1c469c6587af2b12a81e5a4"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] The enabling provision is not itself proof that every listed entity has an operative notification duty. The EUR 100/day mandatory coercive fine follows expiry of a specific VEKA notice, derogating from art. 13.4.11 §1 3°; art. 13.4.8 procedure applies.",
+          "proposedCorrection": "Retain the notice and persistent default triggers, cross-reference the actual implementing reporting obligation, and keep construction relevance conditional/contextual.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "id": "f2",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Conditions now list that the § 4 duty exists only once the Government has imposed it, VEKA's finding and notice with a set period, and continued default after expiry (art. 13.4.18); timing and the EUR 100/day amount are explicit. The implementing decision imposing the duty was not identified: a search of the archived Energiebesluit (flemish-energy-decree-2010) for EAN-code reporting and references to art. 11.2.1 § 4 found none, so whether and on whom it has been imposed is kept as UNKNOWN in the condition and a limitation.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "p-8d7f090abb031386d317df53",
+            "p-d1c469c6587af2b12a81e5a4"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The only notification duty in art. 11.2.1 (version 1540860) is the §4 duty that the Government may impose on network operators and similar operators (distribution, local transport, closed distribution, heat/cold, gas and hydrogen network operators) to report annual consumption per EAN code; the record leaves the liable entity open instead of naming them, and does not say that the duty exists only once the Government has imposed it.",
+          "proposedCorrection": "Name the art. 11.2.1 §4 legal persons as the actor, add that the duty depends on a Government decision, and note that construction companies are not addressees.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor names the art. 11.2.1 § 4 legal persons, the condition says the duty depends on a Government decision, and the actor says construction companies are not addressees.",
+          "resolutionEvidence": ["e4", "p-d1c469c6587af2b12a81e5a4"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f1] The notification duty in art. 11.2.1 is that of §4: the Government can impose annual consumption reporting on distribution, transmission, closed-distribution, heat/cold and hydrogen network operators. The record leaves the liable entity open although the referenced article identifies it.",
+          "proposedCorrection": "Actor: the network operators listed in art. 11.2.1 §4 on whom the Government has imposed the reporting duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor is now the network operators listed in art. 11.2.1 § 4 on whom the Government has imposed the reporting duty.",
+          "resolutionEvidence": ["e4", "p-d1c469c6587af2b12a81e5a4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d7f090abb031386d317df53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3de825b086e947dd67c7336a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing decision imposing the art. 11.2.1 § 4 notification duty: not identified in the archived Energiebesluit (searched only for EAN-code reporting and references to art. 11.2.1 § 4)."
+      ],
+      "notes": "Art. 13.4.18 version 1540887 and art. 11.2.1 version 1540860 (both from 2026-03-21, no end). Administrative coercive fine; Criminal Code art. 78 not relevant."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9795 propositions, worktree at main 53460f639680 with the 4 corrections and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9795 records, 4035 edges, 0 errors, 0 dependency cycles, 48 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-26f559cf-49f5-49fe-ab28-d68e5856602b and validate.history fr-59660950-3788-49e5-831d-9390ccdf29fb",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main f8fae55dc4b5, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-beaa3423c157ee47f2ce29a0, fence 2354 (scope improvement:lp-feccf9c63ed91fe97fce590b), routed by improvement.plan fr-83c72834-c62e-4236-a743-bf72e20df9ec. Findings handled: the published INITIAL_REVIEW results claude-w25-rev-a, claude-w25-rev-b and chatgpt-p1-011-20261214-review; all MAJOR and MINOR findings resolved except GPT f2 on lk-c2aa8b65 (BOUNDED: implementing decision not identified, kept UNKNOWN); none dismissed. lk-b4a25a39 split into lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87 and lk-980fbcef-94d1-415d-b74d-63853d1810e8 (review null, no secondOpinions). No typed edge in the corpus points to lk-b4a25a39. Twin not edited (outside the package): lk-20462924-fad4-43c3-b28b-78b69c1de3de (art. 13.4.5 § 5) describes the art. 11.1.9 § 2 declarant without the Woningbouwwet extension of § 2, second paragraph, and says a contractor is the declarant only if it holds one of the listed roles. No twin found for the defects on arts. 4.1.11/5, 13.4.6 § 2 or 13.4.18."
+}

@@ -19,6 +19,13 @@ export const SAFETY_KINDS = [
   'first-aid',
   // The training for work with diisocyanates (PU foam, glue, coating), BC49, ADR 0114.
   'diisocyanate-training',
+  // Placing road signs; contracts on SB250 ask proof of at most five years (BC87, ADR 0151).
+  'road-signs',
+  // Removing asbestos (Code of well-being at work, arts. VI.3-67 and VI.3-68; BC48, ADR 0198): the
+  // basic training, the shorter one for simple operations only, and the yearly refresher.
+  'asbestos-training',
+  'asbestos-simple-training',
+  'asbestos-refresher',
   'other',
 ] as const;
 export type SafetyKind = (typeof SAFETY_KINDS)[number];
@@ -49,6 +56,14 @@ export const isExemptionGround = (value: unknown): value is ExemptionGround =>
 /** The level a certificate of diisocyanate training names; which one a task needs, the office decides. */
 export const TRAINING_LEVELS = ['general', 'intermediate', 'advanced'] as const;
 export type TrainingLevel = (typeof TRAINING_LEVELS)[number];
+
+/** Trainings a text asks of everyone who does the work, without an exemption Flie read. */
+const NO_EXEMPTION: readonly SafetyKind[] = [
+  'diisocyanate-training',
+  'asbestos-training',
+  'asbestos-simple-training',
+  'asbestos-refresher',
+];
 
 /** Current (not withdrawn) records per worker. */
 export const QUALIFICATIONS_PER_WORKER = 30;
@@ -160,9 +175,11 @@ export function readQualification(
   if (ground !== null && (exemption.value === null || kind !== 'basic-safety'))
     return bad('exemptionGround', 'not-allowed');
 
-  // Flie records no exemption from the diisocyanate training, and a level belongs to it only.
+  // Flie records no exemption from the diisocyanate and asbestos trainings; a level belongs to the
+  // first only.
   const diisocyanates = kind === 'diisocyanate-training';
-  if (diisocyanates && exemption.value !== null) return bad('exemptionReason', 'not-allowed');
+  if (NO_EXEMPTION.includes(kind) && exemption.value !== null)
+    return bad('exemptionReason', 'not-allowed');
   const rawLevel =
     body['trainingLevel'] === undefined
       ? diisocyanates
@@ -199,12 +216,12 @@ export function readQualification(
   };
 }
 
-const UNREQUIRABLE: readonly SafetyKind[] = ['diisocyanate-training', 'other'];
+const UNREQUIRABLE: readonly SafetyKind[] = [...NO_EXEMPTION, 'other'];
 
 /**
  * Reads the kinds a company requires on a site: a list of known kinds without repeats, returned
  * in the fixed order. 'other' cannot be required: it has no meaning the plan could check. Nor can the
- * diisocyanate training: the products recorded for the site say whether it matters there.
+ * diisocyanate training or an asbestos one: the site's products and work orders say whether it matters.
  */
 export function readRequiredKinds(
   raw: unknown,

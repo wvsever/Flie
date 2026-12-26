@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-3d2f7bed-768b-4789-bf2b-48925229b4c3",
+  "kind": "exception",
+  "title": "Energiedecreet art. 12.5.1, § 3 (version from 21 March 2026): by derogation from § 2, VEKA may make anonymised data from the database for energy use and energy production available to interested bodies for statistical and scientific purposes, and sets the conditions for their use",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-eb020533096177daaadc3140",
+      "versionId": "1540864",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 3. In afwijking van paragraaf 2 kan het VEKA in het kader van statistische en wetenschappelijke doeleinden geanonimiseerde gegevens uit de databank voor energiegebruik en energieproductie ter beschikking stellen van belanghebbende instanties. Het VEKA bepaalt de voorwaarden voor het gebruik van die gegevens."
+    }
+  ],
+  "actor": {
+    "text": "VEKA.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May make anonymised data from the database for energy use and energy production available to interested bodies (belanghebbende instanties) for statistical and scientific purposes, and sets the conditions for the use of those data.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The data are anonymised and released for statistical and scientific purposes.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Energiedecreet (flemish-energy-decree-2009), art. 12.5.1, Codex Vlaanderen version 1540864 from 21 March 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+    "Only anonymised data; this does not allow release of personal data. The conditions VEKA sets were not located in the archive.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-3d7e5b10-34c7-4af0-9d8b-479ece923758, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 12.5.1 with different actors and consequences; this record states VEKA's power to release anonymised data for statistical and scientific purposes (§ 3). Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: VEKA's power to release anonymised data for statistical and scientific purposes (§ 3)"
+    },
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-29509f3e-b1ae-4902-b79d-996a23c66c11",
+      "evidenceIds": ["e1"],
+      "note": "'In afwijking van paragraaf 2': anonymised data may be released to interested bodies outside the access list."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 12.5.1 of the Energy Decree, whose § 3 lets VEKA release anonymised data. An earlier version may have held the same power. The start is the publisher's version date; the amending decree is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date and no later version of the article is archived; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

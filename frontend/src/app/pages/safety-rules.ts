@@ -34,14 +34,29 @@ export const SAFETY_KINDS: readonly SafetyKind[] = [
   'crane',
   'first-aid',
   'diisocyanate-training',
+  'road-signs',
+  'asbestos-training',
+  'asbestos-simple-training',
+  'asbestos-refresher',
   'other',
 ];
+/** Removing asbestos: the basic training, the short one and the refresher (BC48, ADR 0198). */
+const ASBESTOS_KINDS: readonly SafetyKind[] = [
+  'asbestos-training',
+  'asbestos-simple-training',
+  'asbestos-refresher',
+];
+export const isAsbestosKind = (kind: SafetyKind): boolean => ASBESTOS_KINDS.includes(kind);
+/** Trainings without an exemption Flie read. */
+export const noExemption = (kind: SafetyKind): boolean =>
+  kind === 'diisocyanate-training' || isAsbestosKind(kind);
 /**
- * 'other' has no meaning a plan could check, so a site cannot require it; nor the diisocyanate
- * training, since the site's recorded products say whether it matters there (BC49, ADR 0114).
+ * 'other' has no meaning a plan could check, so a site cannot require it; nor the diisocyanate and
+ * asbestos trainings, since the site's products and work orders say whether they matter there (BC49,
+ * ADR 0114; BC48, ADR 0198).
  */
 export const REQUIRABLE_KINDS: readonly SafetyKind[] = SAFETY_KINDS.filter(
-  (kind) => kind !== 'other' && kind !== 'diisocyanate-training',
+  (kind) => kind !== 'other' && !noExemption(kind),
 );
 export const TRAINING_LEVELS: readonly TrainingLevel[] = ['general', 'intermediate', 'advanced'];
 
@@ -50,6 +65,26 @@ export const TRAINING_LEVELS: readonly TrainingLevel[] = ['general', 'intermedia
  * is renewed at least every five years (Flie's reading, not checked by a specialist, ADR 0114).
  */
 export const trainingEnds = (obtainedOn: string): string => shiftDays(addYears(obtainedOn, 5), -1);
+
+/**
+ * The day five years after a training in placing road signs, for the form to suggest: contracts on
+ * the Flemish standard specification SB250 ask proof of at most five years (BC87, ADR 0151).
+ */
+export const signTrainingEnds = (obtainedOn: string): string => addYears(obtainedOn, 5);
+
+/**
+ * The last day of one year: the asbestos refresher is yearly (Code of well-being at work, art.
+ * VI.3-68). Whether that means twelve months or a calendar year is not said; Flie takes the earlier.
+ */
+export const yearlyEnd = (obtainedOn: string): string => shiftDays(addYears(obtainedOn, 1), -1);
+
+/** The last day a form fills in for a kind obtained on a day; '' where Flie suggests none. */
+export function suggestedEnd(kind: SafetyKind, obtainedOn: string): string {
+  if (obtainedOn === '') return '';
+  if (kind === 'road-signs') return signTrainingEnds(obtainedOn);
+  if (isAsbestosKind(kind)) return yearlyEnd(obtainedOn);
+  return kind === 'diisocyanate-training' ? trainingEnds(obtainedOn) : '';
+}
 
 /** How a record stands on a day: the dossier's four states, with the same 30-day window. */
 export function safetyValidity(record: SafetyValidity, day: string): Validity {

@@ -1,5 +1,5 @@
 import { letterOf } from './public-event-letter';
-import { eventState, figuresBy, sendBy, type PublicEvent } from './public-event-rules';
+import { endsOn, eventState, figuresBy, sendBy, type PublicEvent } from './public-event-rules';
 
 // BC43, ADR 0097: royal decree of 14 January 2013, arts. 38/14 to 38/16, 44, 80 and 83.
 const ZONE = 'Europe/Brussels';
@@ -14,6 +14,7 @@ const event = (over: Partial<PublicEvent>): PublicEvent => ({
   answerBy: null,
   sentOn: null,
   figuresSentOn: null,
+  siteLabel: null,
   version: 1,
   ...over,
 });
@@ -52,6 +53,23 @@ describe('public event periods', () => {
     expect(at('2026-12-01T08:00:00Z', { sentOn: '2026-10-02' })).toBe('sent-late');
   });
 
+  it('has a period that ends in a weekend run on to the next working day, not the 48 hours', () => {
+    const state = (over: Partial<PublicEvent>, iso: string) =>
+      eventState(event(over), ZONE, Date.parse(iso));
+    // Thirty days after Thursday 1 October 2026 is Saturday 31 October.
+    const saturday = { occurredOn: '2026-10-01' };
+    expect(sendBy(event(saturday), ZONE).day).toBe('2026-10-31');
+    expect(endsOn(event(saturday), ZONE)).toBe('2026-11-02');
+    expect(state(saturday, '2026-11-02T12:00:00Z')).toBe('open');
+    expect(state(saturday, '2026-11-03T12:00:00Z')).toBe('passed');
+    expect(state({ ...saturday, sentOn: '2026-11-02' }, '2026-12-01T12:00:00Z')).toBe('sent');
+    expect(state({ ...saturday, sentOn: '2026-11-03' }, '2026-12-01T12:00:00Z')).toBe('sent-late');
+    const order = { kind: 'oral-order', occurredOn: '2026-10-09', occurredAt: '10:00' } as const;
+    expect(state(order, '2026-10-12T07:00:00Z')).toBe('passed');
+    const own = { kind: 'failure-record', ...saturday, answerBy: '2026-10-10' } as const;
+    expect(endsOn(event(own), ZONE)).toBe('2026-10-10');
+  });
+
   it('gives ninety days for the figures after the acceptance, or after the warranty', () => {
     const contract = { completedOn: null, provisionalOn: '2026-10-01', warrantyMonths: 12 };
     expect(figuresBy(event({}), contract)).toEqual({ day: '2026-12-30', after: 'acceptance' });
@@ -84,6 +102,7 @@ describe('public event periods', () => {
     expect(letter.paragraphs.join(' ')).toContain('[aan te vullen');
     const order = letterOf({ ...facts, kind: 'oral-order', time: '10:00' }, 'fr');
     expect(order.paragraphs.join(' ')).toContain('Le 1 september 2026 à 10:00');
-    expect(order.paragraphs.join(' ')).not.toContain('[');
+    expect(order.paragraphs).toContain('À l’attention du fonctionnaire dirigeant : [à compléter]');
+    expect(letter.paragraphs.join(' ')).not.toContain('leidend ambtenaar');
   });
 });

@@ -1,0 +1,1126 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4e339547c44dc9356aa6de4c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-walloon-road-20261224-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e8a5a508bbe04b03f0f6b23b1f7e419aaa375af7",
+  "startedAt": "2026-12-24T17:31:33Z",
+  "completedAt": "2026-12-24T17:33:53Z",
+  "assigned": [
+    "lk-27e84be5-894d-41e9-85c6-da4f40ff97c2",
+    "lk-0e16b0d8-0a10-4676-b79e-52a618e60773",
+    "lk-0befad91-dfc8-4b06-85ed-204aa48f9f0d",
+    "lk-dd2de094-6e1f-4553-b95c-f8b30ba3d684",
+    "lk-badc54ef-d499-4302-bad7-961fc4827b92",
+    "lk-01a22645-431c-489b-84c2-1437b1cba919",
+    "lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be",
+    "lk-81d03c7a-d3aa-46e0-a692-5337abd1ff07",
+    "lk-91ca667c-bcf3-4255-9006-16e4d6150853",
+    "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+    "lk-75469581-41da-4951-a192-887e41753b5c",
+    "lk-da46466a-07a5-4537-a504-5b6440fabed5",
+    "lk-9d09d282-515f-4ae8-ad61-86956e5bf097",
+    "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+    "lk-aa861ba6-a95f-46ae-8710-87a3d9beef61",
+    "lk-7499e3d1-c016-4b0d-822d-125d083cc8a8",
+    "lk-81db6f2b-7859-4f36-82d8-28aeb7276abb",
+    "lk-642c1eb1-cbfe-4638-b01c-1e24380cc685"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-27e84be5-894d-41e9-85c6-da4f40ff97c2",
+      "inputSha256": "f2a20ddbc0d476ce478dc2486a2a9a07eaef22a65dd8cfe52c7b6793721140df",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two actors have separate duties with separate triggers: the applicant sends the minutes within seven days of the meeting (§ 7); every person present or invited answers within seven days of receipt (§ 8). One actor and action field cannot assign either deadline.",
+          "proposedCorrection": "Split into a record for § 7 and a record for § 8, the second depending on the first.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-caf10d43940fcf158ebac4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a7d691934f5e41cc71f70f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ace0dbe1dc846348ebbc010",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b2aa9939672cc2a3a59824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3000ca45-8060-4e8e-be2d-b10253976ad8": "11ffc635831cd714e642d50358202337e8631cb842100f3b74c1703fefb7fb0f",
+        "lk-524b45f3-15a3-4da1-860f-6085edc46408": "4aca4858b4771c4c8ba9ed0728b70566db03d59464b0eb3b03a1c206b257384c"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f2a20ddbc0d476ce478dc2486a2a9a07eaef22a65dd8cfe52c7b6793721140df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-0e16b0d8-0a10-4676-b79e-52a618e60773",
+      "inputSha256": "9085e55510b6a4d995f2af28314422ebc81aa2de5173df0beba68562d6a80e23",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two actors have separate duties with separate triggers: the pilot coordinator sends the file within thirty days of appointment (§ 1); the recipients comment within seven days of receipt (§ 2). The fifteen-day extension for school holidays applies only to the first.",
+          "proposedCorrection": "Split into a record for § 1 (with the extension) and a record for § 2; repeat § 3 (other periods by agreement) in both.",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98b2aa9939672cc2a3a59824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a449a3ecb89331befd74e9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8bd88afe0af768955f986bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d91b5bee9ca7c40c75163ce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43815c8fc0ebb159aa223641",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-524b45f3-15a3-4da1-860f-6085edc46408": "4aca4858b4771c4c8ba9ed0728b70566db03d59464b0eb3b03a1c206b257384c"
+      },
+      "unreadSources": ["Code of good practice (reference document A-5, not archived)"],
+      "attestation": {
+        "propositionSha256": "9085e55510b6a4d995f2af28314422ebc81aa2de5173df0beba68562d6a80e23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-0befad91-dfc8-4b06-85ed-204aa48f9f0d",
+      "inputSha256": "01e099bff4168c7633abc9dbac58579422621f304ed4922af060a77fd5fd213a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the regulation may require more. The archived regulation (rules decree, art. 8) does require more: among others the coordinator's details, plans at 1/500 with cross-sections at 1/100, and the minutes of the coordination meeting.",
+          "proposedCorrection": "Say that art. 8 of the regulation requires more, and name or link those items.",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98b2aa9939672cc2a3a59824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a449a3ecb89331befd74e9ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8bd88afe0af768955f986bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0e16b0d8-0a10-4676-b79e-52a618e60773": "9085e55510b6a4d995f2af28314422ebc81aa2de5173df0beba68562d6a80e23"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "01e099bff4168c7633abc9dbac58579422621f304ed4922af060a77fd5fd213a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-dd2de094-6e1f-4553-b95c-f8b30ba3d684",
+      "inputSha256": "969fc2d3e6840f57c3e355108d62e0579e7cb5ca3df0e09fb70527444c4e98b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The title claims the duration and period, but no quote covers item 4° ('la durée et la période d'exécution'); it stands in the cited passage.",
+          "proposedCorrection": "Add a quote of item 4°.",
+          "evidenceIds": ["e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived regulation (rules decree, art. 9) does require more, among others the ground for using the simplified file and plans at 1/500.",
+          "proposedCorrection": "Say so, and link the exemption record lk-66dc6d4e for sites that need no file.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d91b5bee9ca7c40c75163ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43815c8fc0ebb159aa223641",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3480c4aefa14aa77c481b5b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Code of good practice (reference document A-5, not archived)"],
+      "attestation": {
+        "propositionSha256": "969fc2d3e6840f57c3e355108d62e0579e7cb5ca3df0e09fb70527444c4e98b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-badc54ef-d499-4302-bad7-961fc4827b92",
+      "inputSha256": "82e660441c6474b97d310fa347110f00027d23022e9afd9e91e7a5c66973b045",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-43815c8fc0ebb159aa223641",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3480c4aefa14aa77c481b5b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f004dccb03670c2ec929bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-dd2de094-6e1f-4553-b95c-f8b30ba3d684": "969fc2d3e6840f57c3e355108d62e0579e7cb5ca3df0e09fb70527444c4e98b8"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "82e660441c6474b97d310fa347110f00027d23022e9afd9e91e7a5c66973b045",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the road or watercourse manager; it affects a construction company as applicant, as beneficiary or as contractor of one.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-01a22645-431c-489b-84c2-1437b1cba919",
+      "inputSha256": "56bc5a1369bc23842a150af819f1440802b5cb75d560d03e19b9998a6cdad353",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f004dccb03670c2ec929bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4113d48b9b397997514ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5215386e08d8b3f5dca046e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0e16b0d8-0a10-4676-b79e-52a618e60773": "9085e55510b6a4d995f2af28314422ebc81aa2de5173df0beba68562d6a80e23"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "56bc5a1369bc23842a150af819f1440802b5cb75d560d03e19b9998a6cdad353",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be",
+      "inputSha256": "3087b4e38f5f3cf7c3dfba02258f63440e7449defadfede9a68442ee8939a08d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4113d48b9b397997514ccfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5215386e08d8b3f5dca046e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5c15fea1221fd771bef5dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-01a22645-431c-489b-84c2-1437b1cba919": "56bc5a1369bc23842a150af819f1440802b5cb75d560d03e19b9998a6cdad353"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3087b4e38f5f3cf7c3dfba02258f63440e7449defadfede9a68442ee8939a08d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the road or watercourse manager; it affects a construction company as applicant, as beneficiary or as contractor of one.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-81d03c7a-d3aa-46e0-a692-5337abd1ff07",
+      "inputSha256": "455b5bf0a644e81fc37e47af696d1641c9d67d9516b0d8fcfb665791f000a6ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d5c15fea1221fd771bef5dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9101c433dcbda9f981db3c77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e943388fe00bc4962a05b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805e320200d853112addb742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "455b5bf0a644e81fc37e47af696d1641c9d67d9516b0d8fcfb665791f000a6ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the road or watercourse manager; it affects a construction company as applicant, as beneficiary or as contractor of one.",
+        "blind": true
+      },
+      "notes": "Not split: the choice of manager and the consultation are steps of one referral."
+    },
+    {
+      "propositionId": "lk-91ca667c-bcf3-4255-9006-16e4d6150853",
+      "inputSha256": "116f40862abd3bc5bb2bcc2715de8f26c10fe3a361da142eb8919d58a59ea331",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39e943388fe00bc4962a05b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805e320200d853112addb742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89208988b16d8950fd78edf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-81d03c7a-d3aa-46e0-a692-5337abd1ff07": "455b5bf0a644e81fc37e47af696d1641c9d67d9516b0d8fcfb665791f000a6ce"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "116f40862abd3bc5bb2bcc2715de8f26c10fe3a361da142eb8919d58a59ea331",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the road or watercourse manager; it affects a construction company as applicant, as beneficiary or as contractor of one.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d",
+      "inputSha256": "f15f42750b5f02a9851269b21ac77cfa189a398c2f19bfaae02da9fbe0e6f8d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The thirty days run from the sending of the acknowledgement ('de l'envoi de l'accusé de réception'), not simply from the acknowledgement.",
+          "proposedCorrection": "Write 'from the sending of the acknowledgement'.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2dea38022a6c79513532be44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cad1700d1f0ebf47248893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d5df10078e56ca83bd12b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d19aa3ae462c528f8a594f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d13679b2f331635db0ae9e18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be": "3087b4e38f5f3cf7c3dfba02258f63440e7449defadfede9a68442ee8939a08d"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f15f42750b5f02a9851269b21ac77cfa189a398c2f19bfaae02da9fbe0e6f8d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Not split: decision period, reminder and deemed refusal form one chain with one result."
+    },
+    {
+      "propositionId": "lk-75469581-41da-4951-a192-887e41753b5c",
+      "inputSha256": "de7ce8ca8de61d60597676b3079cc9c3487ddb54e0b84d87bbb90c34690ee8d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c6cad1700d1f0ebf47248893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d5df10078e56ca83bd12b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d19aa3ae462c528f8a594f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d": "f15f42750b5f02a9851269b21ac77cfa189a398c2f19bfaae02da9fbe0e6f8d1"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "de7ce8ca8de61d60597676b3079cc9c3487ddb54e0b84d87bbb90c34690ee8d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the road or watercourse manager; it affects a construction company as applicant, as beneficiary or as contractor of one.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-da46466a-07a5-4537-a504-5b6440fabed5",
+      "inputSha256": "dd43288d2bb60b484a2a32bcd8ad060347521f8e17fb2920acfe88a6f72f64f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d13679b2f331635db0ae9e18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bde97b65b40f4741f8406e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a7f5eef6ad072c2988cf3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dd43288d2bb60b484a2a32bcd8ad060347521f8e17fb2920acfe88a6f72f64f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-9d09d282-515f-4ae8-ad61-86956e5bf097",
+      "inputSha256": "2f0d0914aec99c80ccaa039bda34c2bd71d810e00122bac400d378a6733e23bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5bde97b65b40f4741f8406e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a7f5eef6ad072c2988cf3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65953c242ab51f985c9aaa21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-da46466a-07a5-4537-a504-5b6440fabed5": "dd43288d2bb60b484a2a32bcd8ad060347521f8e17fb2920acfe88a6f72f64f8"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2f0d0914aec99c80ccaa039bda34c2bd71d810e00122bac400d378a6733e23bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-0a178ba0-0920-48af-bbe0-d95680b21948",
+      "inputSha256": "96103e26f0f99acce9a76924520de44137455242c10040a838becd5f085bf9df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "The title names a refused extension and a ban, but the quotes stop before those words of art. 26, § 1.",
+          "proposedCorrection": "Extend the quote with 'ou de refus de prolongation ... ou d'interdiction d'exécution de chantier'.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 26, §§ 3 and 4, lets the Commission refer telecommunications disputes to another dispute body; this is not mentioned.",
+          "proposedCorrection": "Add a limitation or an exception.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65953c242ab51f985c9aaa21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87425f423ad5e19401b9687a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83b3ddbf6652c4453f253090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee5af9a4dfcf2c6ae09c7d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2403c56ef088d374ecd3aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25d4c729ed8ccd3aa5c3d8d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3daa29fc4e1793c3b8d9d56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5857f75e-244c-4f26-9899-9fb6ee8b5f8d": "f15f42750b5f02a9851269b21ac77cfa189a398c2f19bfaae02da9fbe0e6f8d1"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "96103e26f0f99acce9a76924520de44137455242c10040a838becd5f085bf9df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-aa861ba6-a95f-46ae-8710-87a3d9beef61",
+      "inputSha256": "b798b5ec0b0f5f4efcb01fe7a566cccb80ce2e307dcfbc94d164e4b6beb30489",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3daa29fc4e1793c3b8d9d56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3686ec04047e88aadf3ce25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-596ddc6366f88d14d01a0f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0a178ba0-0920-48af-bbe0-d95680b21948": "96103e26f0f99acce9a76924520de44137455242c10040a838becd5f085bf9df"
+      },
+      "unreadSources": ["Commission regulation on the appeal under art. 28 (not archived)"],
+      "attestation": {
+        "propositionSha256": "b798b5ec0b0f5f4efcb01fe7a566cccb80ce2e307dcfbc94d164e4b6beb30489",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-7499e3d1-c016-4b0d-822d-125d083cc8a8",
+      "inputSha256": "3a87240e313888cd223a75ddbb163743be3ccbd0b02e616f2a7d73eec18b42b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24f20a5f29e08c79c934745e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb9f325422c55b5d2967860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50565b6c4fd4489e4e7a0da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2e68696d5526ef6cc19690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c48e33e9c96cfd632d53bb23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ffd02063ff88a5dcf81195f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3a87240e313888cd223a75ddbb163743be3ccbd0b02e616f2a7d73eec18b42b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-81db6f2b-7859-4f36-82d8-28aeb7276abb",
+      "inputSha256": "fac8d7136a4815c21ec725f36920fa0ea5acbdf71db8703c20c96875b4b216b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'Adversarial' does not convey 'contradictoire': the survey counts as drawn up with both parties.",
+          "proposedCorrection": "Write 'counts as drawn up jointly by both parties'.",
+          "evidenceIds": ["e3"],
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50565b6c4fd4489e4e7a0da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30824bea384fe99f6ed7d3aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e278bd318d70b3af733a231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97bad964b7e524f654e4c71c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fac8d7136a4815c21ec725f36920fa0ea5acbdf71db8703c20c96875b4b216b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    },
+    {
+      "propositionId": "lk-642c1eb1-cbfe-4638-b01c-1e24380cc685",
+      "inputSha256": "6fc7381c751fabf612daaa1ec126db22609371ea518a2b968a79822ebe5c4d12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 5 of the archived technical regulation of 20 March 2015 on exemptions (walloon-site-coordination-exemptions-decree-2015-07-16-fr) treats persons exempt from the prior authorisation under art. 4 (urgent works, small openings and others) as beneficiaries of an authorisation for arts. 29, 32 and 34 to 42 of the decree (it lists each article; art. 38bis is not listed). The limitation says that exempt sites have their own notice rules, but not that art. 5 also treats exempt persons as beneficiaries for art. 32.",
+          "proposedCorrection": "Add art. 5 to that limitation and link lk-66dc6d4e.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97bad964b7e524f654e4c71c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f1a38132ea4009f5c296a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f868a229804a9ede7290e89c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e96fd45bc9b0f656a38d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0620ab8c13c49fc2b51e1d28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6fc7381c751fabf612daaa1ec126db22609371ea518a2b968a79822ebe5c4d12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region where the construction company has the role that the record names; otherwise it reaches the company through its client.",
+        "blind": true
+      },
+      "notes": "Title and claims compared with the full article and the surrounding provisions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 24.4,
+      "detail": "run once by the orchestrator at e8a5a508bbe04b03f0f6b23b1f7e419aaa375af7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.3,
+      "detail": "run once by the orchestrator at e8a5a508bbe04b03f0f6b23b1f7e419aaa375af7 for the wave"
+    }
+  ]
+}

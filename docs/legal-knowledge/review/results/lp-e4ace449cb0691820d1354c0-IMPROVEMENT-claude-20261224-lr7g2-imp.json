@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e4ace449cb0691820d1354c0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+  "startedAt": "2026-12-24T20:48:40Z",
+  "completedAt": "2026-12-24T20:48:40Z",
+  "assigned": [
+    "lk-24408323-d8ea-4863-bf50-2b201af34679",
+    "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+    "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+    "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+    "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-24408323-d8ea-4863-bf50-2b201af34679",
+      "inputSha256": "09fc3829eb336024ae92b368dddd56ff7cfe75e254d85ed3bc99b05e43e600fc",
+      "outputSha256": "702bb65ddd369ed33bb94581083d6d9f6bb20de32557a864b7a50de56442e6b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The ban was shown as lifted for student workers of 18 without the separate ban of art. X.3-11/1 on motorised handling equipment, and without the matching field of study.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The first exception is corrected and a second one states art. X.3-11/1 with its two derogations; title, dates and limitations are adapted. The open reach on construction sites is stated in a limitation.",
+          "resolutionEvidence": ["p-016aa41f3613553dd0a09e31"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Same point from a second reader: art. X.3-11/1 was not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Covered by the new exception on art. X.3-11/1.",
+          "resolutionEvidence": ["p-016aa41f3613553dd0a09e31"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The definition limits pupils to work in the educational institution, so trainees working with an employer seemed to be outside the ban; art. X.4-3 applies arts. X.3-8 and X.3-10, § 2, to them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition adds trainees; the actor names their employer.",
+          "resolutionEvidence": ["p-56cafdfa486867570ea6d84a", "p-a285b3ee1871242eaedecc3d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-016aa41f3613553dd0a09e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56cafdfa486867570ea6d84a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a285b3ee1871242eaedecc3d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+      "inputSha256": "2237368724f43463b8aa13573d75bf5520fb1f023c586d716ff9f0e239852cfd",
+      "outputSha256": "0a1a894f5eaea28b7d7d6bc041892ffc8df78323fbc9dd561a1cb0a4a022fc24",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The entries were stated for all workers; art. 6/2 replaces them for the alternating-week regime.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 6/2; title and action refer to it.",
+          "resolutionEvidence": ["p-6570aad551552c3a6f6946f0"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "The further entries and the annex for flexitime (art. 6/1) were missing. They are added to the normal entries, so they are a condition and no exception.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states art. 6/1.",
+          "resolutionEvidence": ["p-53e118b1a4f71c40a5cc9329"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "PC 124 agreement 78810 requires the term of notice for schedule changes, and the sectoral flexible schedules, in the work rules.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states arts. 7, § 2, and 47, § 1, of the agreement; another names the part-time entries.",
+          "resolutionEvidence": [
+            "p-6ba13dbf3f90aa4f3e23ad1e",
+            "p-bbca4ea927b4351ad55967ff",
+            "p-9d7b8f1f72cfec6d4f68f80c",
+            "p-f4ba973c8d0872ff68229ba0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba13dbf3f90aa4f3e23ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbca4ea927b4351ad55967ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d7b8f1f72cfec6d4f68f80c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ba973c8d0872ff68229ba0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+      "inputSha256": "e544471d43f6bde7063711b250185d2b12b0383841217830dad8d48554f5865a",
+      "outputSha256": "97691d01b6fd46596b401263c8fe5436721a4a5620e2ab2c3c00a71d53d14d4f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/4/text",
+          "explanation": "The duty was stated for every employer; art. 8 of the Posting Act exempts posting employers. The period that the finding called unarchived is twelve months: royal decree of 1 April 2007, art. 1, which is in the archive.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 8 with the twelve months; title and actor refer to it. A limitation says that the start of the period is not settled.",
+          "resolutionEvidence": [
+            "p-963fa7e66d09dced1b8bf5f7",
+            "p-c0aab8adae346513a98dcd85",
+            "p-f04b6fa963e2b9ea466e9cbf"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5",
+          "explanation": "Posting employers of road-transport drivers have a separate exemption in art. 7/3 of the Posting Act.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A separate exception states it.",
+          "resolutionEvidence": ["p-f249017e6f302403c854b228", "p-963fa7e66d09dced1b8bf5f7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-963fa7e66d09dced1b8bf5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0aab8adae346513a98dcd85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f249017e6f302403c854b228",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+      "inputSha256": "a24cff6a27a866d42dbc7357dca106c01f2f7f58a550bbc65e3335fe347be87a",
+      "outputSha256": "22fdb9b6250959bdcbdc3a84bd2a18bd57d127e39c4a03029e4da5e73827d8ef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "Pay for extra hours was tied to art. 9bis only; for PC 124 manual workers art. 7 of royal decree no. 213 has its own payment moments, and with the 20% supplement the normal pay dates apply.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception states art. 7, §§ 1 and 2; title and action refer to it, and a limitation says what is read from the wording.",
+          "resolutionEvidence": ["p-5ba80df940dd8236e42b830c", "p-20dca576856104e5d0c74265"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3",
+          "explanation": "The same mistake exists for hours that give no catch-up rest under art. 26bis: arts. 25bis and 26, § 1, 1° and 2°, and the hours waived under § 2bis.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception says that these hours are paid on the art. 9 dates; the title is limited to hours that give catch-up rest.",
+          "resolutionEvidence": ["p-75a485429338605511a09961", "p-121770d601780853e9c32a7a"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The overtime premium was always payable in money; art. 29, § 4, lets a collective agreement allow its conversion into catch-up rest.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition states the conversion.",
+          "resolutionEvidence": ["p-75a485429338605511a09961", "p-1457fc4996abf1e76d9c1b92"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a485429338605511a09961",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde",
+      "inputSha256": "c0bb893c04f7dd0c17bfe695220f7bcd0cdabb021353e553c2b73e71c6186dee",
+      "outputSha256": "57853ef73026bb59a78a9500e516a897ca4ff785619e0f99d3fe6f6dcae4e796",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3/text",
+          "explanation": "Nine hours a day and forty-five hours a week were stated without the limit of art. 31 for young workers.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states art. 31; condition and quantity refer to it.",
+          "resolutionEvidence": [
+            "p-d0b525ae0915dfbbda2ec0e4",
+            "p-5159e3ed5a47f964ed97d39d",
+            "p-3187d811727ce7eb439c21fa"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5",
+          "explanation": "The record said that the PC 124 agreements on flexible schedules were not read; agreement 78810 has an alternative regime with its own notice.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states arts. 7, § 2, 12, 14 and 47, § 2, of the agreement; a limitation says what is read from art. 14bis.",
+          "resolutionEvidence": [
+            "p-4c6755daf3ddabd1c4e30fa6",
+            "p-95efa71ecbf6996162f5d611",
+            "p-6ba13dbf3f90aa4f3e23ad1e",
+            "p-badb52f22fad658b3165838c",
+            "p-9d7b8f1f72cfec6d4f68f80c",
+            "p-f4ba973c8d0872ff68229ba0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c6755daf3ddabd1c4e30fa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95efa71ecbf6996162f5d611",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba13dbf3f90aa4f3e23ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-badb52f22fad658b3165838c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d7b8f1f72cfec6d4f68f80c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ba973c8d0872ff68229ba0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-08132672-5212-41cf-a9ce-cbaf0503df78 and validate.history fr-62745165-3afa-4958-a45a-44623c22a5ab",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

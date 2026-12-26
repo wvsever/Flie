@@ -61,7 +61,7 @@ Report through the private channel above. The maintainers identify the affected 
 **Personal data breaches** — added 6 December 2026 from the saved GDPR text (`gdpr-2016-679`); an AI reading, not legal advice ([reading](legal-analysis-2026-12-06.md)). The company is the controller of its installation, so these duties are the company's, not the maintainers':
 
 - **The supervisory authority, within 72 hours.** The company notifies a personal data breach to the supervisory authority without undue delay and, where feasible, at the latest 72 hours after it became aware of it, unless the breach is unlikely to result in a risk to people's rights and freedoms; a later notice gives the reasons for the delay (art. 33(1)). In Belgium that authority is the [Data Protection Authority](https://www.dataprotectionauthority.be/).
-- **The people concerned.** Where the breach is likely to result in a high risk to them, the company tells them without undue delay (art. 34(1)). This is not required where the data was made unintelligible to anyone not authorised to read it, for example by encryption (art. 34(3)(a)). Flie seals national numbers at rest ([SEC-a812b1a4-1f0e-47cd-86ba-7949090b05a3](#sec-a812b1a4-1f0e-47cd-86ba-7949090b05a3)); names, working times and photos are not sealed in that way.
+- **The people concerned.** Where the breach is likely to result in a high risk to them, the company tells them without undue delay (art. 34(1)). This is not required where the data was made unintelligible to anyone not authorised to read it, for example by encryption (art. 34(3)(a)). Flie seals national numbers at rest ([SEC-a812b1a4-1f0e-47cd-86ba-7949090b05a3](#sec-a812b1a4-1f0e-47cd-86ba-7949090b05a3)); and, since [ADR 0153](adr/0153-encrypted-personal-records.md), the facts in lists built under that decision; names, working times and photos are not sealed in that way.
 - **Processors.** The hosting provider and the company's other processors tell the company of a breach without undue delay (art. 33(2)); the company's contracts with them should say how ([deployment guide](company-deployment.md#privacy-before-real-data)).
 - **A breach log.** The company documents every breach, with its facts, effects and the remedial action, whether or not it was notified (art. 33(5)). Flie's audit trail helps establish what happened; it is not that log.
 
@@ -90,6 +90,8 @@ A worker's national number, which an official attendance registration needs, is 
 - **Decryption:** only the official attendance adapter decrypts it, when it sends.
 
 Losing the key makes the stored numbers unreadable; they are then entered again. Generate the key with `openssl rand -base64 32` and store it as a secret, never in a file.
+
+**Other sealed records** use a key derived from the same secret ([ADR 0153](adr/0153-encrypted-personal-records.md)): the facts about flexi-jobs, student contracts and written requests. Unlike a national number, an administrator reads them back in the application. Losing the secret loses them too; they can still be deleted.
 
 ## SEC-44e6e12d-8104-4318-af17-f49e25e54e70
 

@@ -22,13 +22,24 @@ import {
   type ContractFields,
   type MaintenanceContract,
 } from './contract-rules';
+import { LetterMail } from './letter-mail';
 import { MaintenanceContractForm } from './maintenance-contract-form';
+import { MaintenanceContractInvoices } from './maintenance-contract-invoices';
+import { MaintenanceContractVisits } from './maintenance-contract-visits';
 import type { Appliance } from './maintenance-rules';
 
 /** One maintenance contract (BC76, ADR 0132): what its renewal asks, its papers and its facts. */
 @Component({
   selector: 'flie-maintenance-contract',
-  imports: [FormField, MaintenanceContractForm, PrintPaper, RouterLink],
+  imports: [
+    FormField,
+    LetterMail,
+    MaintenanceContractForm,
+    MaintenanceContractInvoices,
+    MaintenanceContractVisits,
+    PrintPaper,
+    RouterLink,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @for (line of advice(); track line) {
@@ -84,10 +95,8 @@ import type { Appliance } from './maintenance-rules';
       <article class="paper-doc" [attr.aria-label]="i18n.t('contracts.papers')">
         @if (paper() === 'clause') {
           <div class="paper-box">
-            <p>{{ i18n.t('contracts.doc.renews', values()) }}</p>
-            <p>{{ i18n.t('contracts.doc.object', values()) }}</p>
-            @if (contract().customerKind !== 'business') {
-              <p>{{ i18n.t('contracts.doc.after', values()) }}</p>
+            @for (line of terms(); track line) {
+              <p>{{ line }}</p>
             }
           </div>
         } @else {
@@ -99,23 +108,33 @@ import type { Appliance } from './maintenance-rules';
             }
           </p>
           <h3>{{ i18n.t('contracts.doc.title') }}</h3>
-          <p>
-            {{
-              i18n.t('contracts.doc.about', {
-                label: contract().label,
-                reference: contract().reference ?? dots,
-              })
-            }}
-          </p>
-          <p>{{ i18n.t('contracts.doc.renews', values()) }}</p>
-          <p>{{ i18n.t('contracts.doc.object', values()) }}</p>
-          @if (contract().customerKind !== 'business') {
-            <p>{{ i18n.t('contracts.doc.after', values()) }}</p>
+          <p>{{ about() }}</p>
+          @for (line of terms(); track line) {
+            <p>{{ line }}</p>
           }
           <p class="paper-sign">{{ company.name() }}</p>
         }
       </article>
+      @if (paper() === 'letter' && contract().endedOn === null) {
+        <flie-letter-mail
+          kind="contract-renewal"
+          [subjectId]="contract().id"
+          [title]="i18n.t('contracts.doc.title')"
+          [paragraphs]="mail()"
+          [writtenOn]="today()"
+          (sent)="reload()"
+        />
+      }
     }
+
+    <flie-maintenance-contract-visits [contract]="contract()" [today]="today()" [run]="run()" />
+
+    <flie-maintenance-contract-invoices
+      [contract]="contract()"
+      [sites]="sites()"
+      [today]="today()"
+      [run]="run()"
+    />
 
     <h3>{{ i18n.t('contracts.change') }}</h3>
     <flie-maintenance-contract-form
@@ -174,6 +193,21 @@ export class MaintenanceContractDetail {
       notice: noticeMonths === null ? this.dots : Math.min(noticeMonths, LONGEST_NOTICE),
     };
   });
+  protected readonly about = computed(() => {
+    const { label, reference } = this.contract();
+    return this.i18n.t('contracts.doc.about', { label, reference: reference ?? this.dots });
+  });
+  /** What the renewal means for the customer, in the letter and in the clause. */
+  protected readonly terms = computed(() => {
+    const lines = [
+      this.i18n.t('contracts.doc.renews', this.values()),
+      this.i18n.t('contracts.doc.object', this.values()),
+    ];
+    return this.contract().customerKind === 'business'
+      ? lines
+      : [...lines, this.i18n.t('contracts.doc.after', this.values())];
+  });
+  protected readonly mail = computed(() => [this.about(), ...this.terms(), this.company.name()]);
   protected readonly advice = computed(() => {
     const contract = this.contract();
     const advice = reminderAdvice(contract);
@@ -203,6 +237,11 @@ export class MaintenanceContractDetail {
     return date === null ? this.dots : this.i18n.formatLocalDate(date);
   }
 
+  /** The server recorded the day of the reminder on the contract. */
+  protected reload(): void {
+    void this.run().do(() => Promise.resolve());
+  }
+
   protected reminded(): void {
     this.save({ ...this.contract(), remindedOn: this.today() });
   }
@@ -211,6 +250,7 @@ export class MaintenanceContractDetail {
     const { id, version } = this.contract();
     const { worksiteId, label, reference, customer, customerKind, startsOn, endsOn } = fields;
     const { renewalMonths, objectBy, noticeMonths, remindedOn, endedOn } = fields;
+    const { billingMonths, priceCents, visitMonths } = fields;
     void this.run().do(
       () =>
         this.api.send('PUT', `/maintenance-contracts/${id}`, {
@@ -226,6 +266,9 @@ export class MaintenanceContractDetail {
           noticeMonths,
           remindedOn,
           endedOn,
+          billingMonths,
+          priceCents,
+          visitMonths,
           version,
         }),
       'records.saved',

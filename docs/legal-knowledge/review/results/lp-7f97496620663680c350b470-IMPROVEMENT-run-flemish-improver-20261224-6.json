@@ -1,0 +1,505 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7f97496620663680c350b470",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-flemish-improver-20261224-6",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1831c9a4daa430968cac15e88a7da9e301ddb65b",
+  "startedAt": "2026-12-24T19:35:33Z",
+  "completedAt": "2026-12-24T19:39:30Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-accessibility-amendment-decree-2011-02-18",
+      "sourceSha256": "981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0"
+    },
+    {
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    }
+  ],
+  "assigned": [
+    "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+    "lk-d2a99271-c504-44ba-baf7-724a0c5115a6",
+    "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+    "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+    "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+    "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+    "lk-d74b5936-bea3-4b9c-a074-37391c18fbd0",
+    "lk-fabccf74-5ee0-4e2e-9851-61c11a3a5342",
+    "lk-ffee1d46-d531-4b4d-be68-60103ecb03df"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+      "inputSha256": "3242246128584c9e86d1bee0361ff3a256b440e00394b93e3c612becb36ae83b",
+      "outputSha256": "a6011b52952f3e1fc49cc424f798ce169a99e4e4a7ea57102e2a8ad8c45ce0fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round5-20261224-a f1] The title and claims state the tank duty without the scope exclusion of art. 4, first and second paragraphs: the regulation does not apply where the rainwater infiltrates on own land in an unpaved zone of at least a quarter of the draining surface without a drainage system other than gutters and downpipes. The exception that the authority may grant on a reasoned request (art. 12) is missing too. Neither the limitations nor a relationship points to them, so the record read alone makes a tank compulsory where the regulation does not apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception for the art. 4 exclusion and one for the art. 12 exception on reasoned request, both quoted from the regulation, and add DEPENDS_ON lk-278071f6-16fb-4e55-9016-5439013ddf0f (scope, art. 4).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Accepted after reading the archived text. The scope exclusion of art. 4 and the exception of art. 12 are added, and the open-question register is referred to as it stands.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round5-20261224-a f2] The limitation says the difference between exceeded and started blocks should be recorded in the open-question register. It is recorded there: docs/open-questions-details.md, row 51.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Refer to the existing register entry instead.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolutionNote": "Accepted after reading the archived text. The scope exclusion of art. 4 and the exception of art. 12 are added, and the open-question register is referred to as it stands.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a6d41f43628ca1f7ebce54c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d2a99271-c504-44ba-baf7-724a0c5115a6",
+      "inputSha256": "be62def7a82b931f421d1e7c424b8f9a78ffc67c049c00f0d08aa77cde5c9442",
+      "outputSha256": "9e10885cf761007da0c571c82739488ed1b834b143b2ebb9e961497e2dcfdd72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round5-20261224-a f1] The tank duty is stated without the scope exclusion of art. 4, first and second paragraphs (rainwater that infiltrates on own land in an unpaved zone of at least a quarter of the draining surface, without a drainage system other than gutters and downpipes), and without the exception that the authority may grant under art. 12. Nothing in the limitations or relationships points to them. The gap matters here because sheds and carports fall under § 3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both exceptions with quotes from arts. 4 and 12, and add DEPENDS_ON lk-278071f6-16fb-4e55-9016-5439013ddf0f (scope, art. 4).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Accepted after reading the archived text. The scope exclusion of art. 4, the exception of art. 12 and the condition on future use are added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round5-20261224-a f2] The article sends the water to infiltration or buffering when there are no use possibilities \"en ook in de toekomst redelijkerwijze niet beschikbaar zullen zijn\". The exception and the title leave out the part on the future.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add \"and none can reasonably be expected in the future\".",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted after reading the archived text. The scope exclusion of art. 4, the exception of art. 12 and the condition on future use are added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-369c0c446e7550f408167c35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab73f9f7ede5f66384a3de0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+      "inputSha256": "95b744be4f19e774a6c5a0de67b75258913c42d0b08fd155ee29095ff727289a",
+      "outputSha256": "cd4cea20ab3947426e5b6b66e032a2707058b5e2f96f6faed6914164cc649fc6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-a f1] The title gives \"in force from 2 October 2023\" for the whole rule, including the rule on public domain. Art. 22, second paragraph, applies the obligations on public domain only to environmental permit applications filed from 7 January 2025, except public domain that is part of an application for subdividing land. Art. 21 also leaves out applications, notifications and exempt acts from before 2 October 2023. The record mentions neither.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the title and to timing that on public domain the obligations apply to permit applications filed from 7 January 2025 (except public domain in a subdivision application), quote art. 22, and link lk-af24bb53-dc42-4d59-bed9-dac3b857de36 and the scope record lk-278071f6-16fb-4e55-9016-5439013ddf0f.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Accepted after reading the archived text. The later date for public domain and the transitional rules of arts. 21 and 22 are added.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a7a414670d1896b5cdad735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80f7293c32cac4ca86e5134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+      "inputSha256": "baa08828d3283d293dda784b9f9b073b4ec1b57f93fe5d09c30efb416a219520",
+      "outputSha256": "ebc49e34e3b68f102f76f8f1aa750bc6142375e4c79fc247a6aa775e73f87d7b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round5-20261224-a f1] The form lists question 15 only for \"een lozing van bemalingswater (indelingsrubriek 3.8)\", and question 11 sends an unclassified discharge to question 12 instead. Title, actor and conditions present the concentrations and the Wezertool calculation as due for every discharge of dewatering water above the flows. A discharge above 2,500 m³ per day without hazardous substances above the test values is not classified in rubric 3.8 and does not answer question 15.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the condition \"only where the discharge is classified in rubric 3.8 (question 11 answered yes)\" to title, actor and conditions, quoting the question list in p-ad48a4af4c997e9ac0b3dca8, and link lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Accepted after reading the archived text. The question is limited to discharges classified in rubric 3.8.",
+          "resolutionEvidence": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+      "inputSha256": "9e33d1d683a8036ab3c437cd66bd65c59a13c6c24167beefaa62e026d7cc7e02",
+      "outputSha256": "8dd489a61ecc00388541d0fb2d180bb0d6f4e11ba3f8a798c507546efc0f2cb8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round5-20261224-a f1] The title says the dewatering file states the minimum flow to be returned underground and its quality, and the actor is any applicant or notifier for a dewatering. Question 7 asks for question 9 only when water is returned underground and for question 10 only when it is put to use, and the question list leaves both out for a test dewatering (rubric 53.1.1°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit actor and title to temporary and permanent dewatering (rubrics 53.2 and 53.5) and add the conditions \"question 9 only where water is returned underground\" and \"question 10 only where it is put to use\", quoting p-1e1387f6ab0fb476f20e5e6d and p-ad48a4af4c997e9ac0b3dca8.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Accepted after reading the archived text. The two questions are limited to the dewaterings that must answer them, and the quote on the content of the study is extended.",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus run-opus-round5-20261224-a f2] The first condition lists the quality of the aquifer and of the water, the surroundings and the expected effects, but quote e2 starts after that sentence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 with the sentence \"De studie bevat minstens de volgende gegevens: ...\".",
+          "rootCause": "EXTRACTION",
+          "id": "f2",
+          "resolutionNote": "Accepted after reading the archived text. The two questions are limited to the dewaterings that must answer them, and the quote on the content of the study is extended.",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+      "inputSha256": "610f70a720c611b4f3f7474b6c59465f2728aa6f97947d2621b5fd84fe4a9ddd",
+      "outputSha256": "e2e6345641043376f01c9fa1777b4381cbebed25873278c9f3f52f504ba81be1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round5-20261224-a f1] The record joins two duties with different actors and triggers: the operator's ban on discharging into the public sewer (a rule of VLAREM II art. 5.53.6.1.3 § 5 that the form restates and lk-a1f28b26 already holds) and the applicant's duty to list discharge points and add a Q2 request.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split: keep one record on the file contents of questions 13 and 14 and the Q2 request (applicant or notifier), and leave the ban to lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd, or keep it as a separate record that points to that one as the legal rule.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolutionNote": "Accepted after reading the archived text. The record now states only what the file must contain; the ban on discharging into the sewer is left to the VLAREM II record, and the discharge points are limited to rubric 3.8.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round5-20261224-a f2] \"Each discharge point is listed\" has no condition. The form asks question 14 only for a discharge classified in rubric 3.8; an unclassified discharge answers question 12 and, for the public sewer, question 13.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add \"only where the discharge is classified in rubric 3.8\" to the title and the condition, quoting the question list in p-ad48a4af4c997e9ac0b3dca8.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted after reading the archived text. The record now states only what the file must contain; the ban on discharging into the sewer is left to the VLAREM II record, and the discharge points are limited to rubric 3.8.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round5-20261224-a f3] The form leaves out the first sentence of art. 5.53.6.1.3 § 5: discharge into the public sewer is allowed only if no other way is possible under the best available techniques. Read alone, the record suggests that the sewer is free beyond 200 m.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the limitations that VLAREM II sets this stricter rule and that it prevails.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Accepted after reading the archived text. The record now states only what the file must contain; the ban on discharging into the sewer is left to the VLAREM II record, and the discharge points are limited to rubric 3.8.",
+          "resolutionEvidence": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d74b5936-bea3-4b9c-a074-37391c18fbd0",
+      "inputSha256": "1e8a970d4a3a46bfe946a0383509e57eb2ed28d62236c7c5826eb204552cbe08",
+      "outputSha256": "fe45f415436dbf9e1048356578671ae0fa6c466dc77543b00fc0f6c0fca0efcb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-a f1] Two articles with separate triggers and results are in one record: art. 29/1 (works on changing rooms or cubicles, 4% and at least one, with its own limit for small works) and art. 29/2 (works on toilets or showers, one per sanitary block). Each can be amended alone, and the 4% limit has no counterpart in art. 29/2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Split into one record on art. 29/1 and one on art. 29/2, each with its own exception for mixed zones.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-23abf704-cce0-4bd1-8255-ba3bb7d4ccd2, lk-6b324862-cd12-4c0c-9602-f9673b35d61d because it combined separate articles.",
+          "resolutionEvidence": ["p-7ced3cdbb51348764a7e4a83", "p-eb054a572a94415f41e95eab"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ced3cdbb51348764a7e4a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb054a572a94415f41e95eab",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-23abf704-cce0-4bd1-8255-ba3bb7d4ccd2",
+        "lk-6b324862-cd12-4c0c-9602-f9673b35d61d"
+      ]
+    },
+    {
+      "propositionId": "lk-fabccf74-5ee0-4e2e-9851-61c11a3a5342",
+      "inputSha256": "b78dddcfec84cd93fe3f377d81ce27e5724eb15a80efed78b83a8ff13cd25315",
+      "outputSha256": "fda574aaa3ed75b798dee2aa6ecccbff47380cdb7a6da539072a0161f9300ef9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-a f1] Art. 13 (marking the route for blind and partially sighted people) and art. 14 (width of walkways) are separate duties with separate subjects, triggers and version dates (31 March 2011 and 1 March 2010).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split into one record on art. 13 and one on art. 14.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-f2a55ef7-5db5-4174-aabf-348a89a9daf8, lk-30fdff6f-41b5-4fed-98b4-f773555ca489 because it combined separate articles.",
+          "resolutionEvidence": ["p-9407f0e8cf610a47a1957f01", "p-43046c98a50e0bbc25850a4c"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round5-20261224-a f2] Actor and action speak of outdoor paths. Art. 14 covers every walkway that is not between inner walls; the report says these are mostly, not only, access paths.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Write \"walkways not between inner walls\" in actor and action, as the title does.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f2",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-f2a55ef7-5db5-4174-aabf-348a89a9daf8, lk-30fdff6f-41b5-4fed-98b4-f773555ca489 because it combined separate articles.",
+          "resolutionEvidence": ["p-9407f0e8cf610a47a1957f01", "p-43046c98a50e0bbc25850a4c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9407f0e8cf610a47a1957f01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43046c98a50e0bbc25850a4c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-f2a55ef7-5db5-4174-aabf-348a89a9daf8",
+        "lk-30fdff6f-41b5-4fed-98b4-f773555ca489"
+      ]
+    },
+    {
+      "propositionId": "lk-ffee1d46-d531-4b4d-be68-60103ecb03df",
+      "inputSha256": "4b7cdd07ecf587718a896b3c6a7dfa80eb7f0ec3b630a0b746a6adf8b30224dd",
+      "outputSha256": "aa4ac288e08ec996191b8ccddc55aaf75bc26559ac138882329367761414d090",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round5-20261224-a f1] Three articles are in one record: turning spaces on both sides of doors (art. 24), the free strip beside the handle of manual doors (art. 25) and the outward opening of doors to adapted facilities (art. 26). They have different triggers, exceptions and version dates; the stairwell exception does not apply to art. 26.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Split into three records, one for each article.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-0e688ef6-ea97-4c8d-a30d-885dcc4e539f, lk-93ab5bb0-c43f-4cd2-98a5-909c488afcda, lk-832b5d93-7ef9-4f09-a400-df63109ac5af because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-86f0b0050e99b656bfede429",
+            "p-97773d873b07a3ac9032c856",
+            "p-12237fb7ea97c76d13f6a4f9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86f0b0050e99b656bfede429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97773d873b07a3ac9032c856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12237fb7ea97c76d13f6a4f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45938b6880e000dde2527907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bd66f4bffcc67de75d633cb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-0e688ef6-ea97-4c8d-a30d-885dcc4e539f",
+        "lk-93ab5bb0-c43f-4cd2-98a5-909c488afcda",
+        "lk-832b5d93-7ef9-4f09-a400-df63109ac5af"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}

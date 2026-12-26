@@ -78,6 +78,10 @@ export const zeroKey = (line: Pick<InvoiceLine, 'taxLabel' | 'taxNote'>): string
 export const isZeroRated = (line: Pick<InvoiceLine, 'taxRateBasisPoints'>): boolean =>
   line.taxRateBasisPoints === 0;
 
+/** A 0% line whose reason the office did not confirm as its VAT treatment (ADR 0165). */
+export const needsZeroReason = (line: Pick<InvoiceLine, 'taxRateBasisPoints' | 'vat'>): boolean =>
+  isZeroRated(line) && line.vat?.treatment !== 'reverse-charge';
+
 /** The units on the invoice that were typed by hand, once each. */
 export const typedUnits = (lines: readonly Pick<InvoiceLine, 'unit'>[]): string[] => [
   ...new Set(lines.map((line) => line.unit).filter((unit) => !Object.hasOwn(UNIT_CODES, unit))),
@@ -133,6 +137,7 @@ interface VatGroup {
 
 const categoryOf = (line: InvoiceLine, choices: EInvoiceChoices): VatGroup['category'] | null => {
   if (!isZeroRated(line)) return 'S';
+  if (line.vat?.treatment === 'reverse-charge') return 'AE';
   const reason = choices.zeroReasons[zeroKey(line)];
   return reason === undefined ? null : reason === 'exempt' ? 'E' : 'AE';
 };

@@ -1,0 +1,624 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d9c61e9d802e82e7f0178cea",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:47Z",
+  "completedAt": "2026-12-26T04:08:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-68c4ec77-b73d-4c36-ac6b-f3ea345e8a73",
+    "lk-69eb6370-4885-4454-b328-19230e547a59",
+    "lk-6c5a74fa-f7b1-42b8-8f37-dc4c571a3ce0",
+    "lk-6c649520-de8b-44c8-8b10-a7542e0d4413",
+    "lk-6f99ac32-8755-4db4-bd5e-a7f9627844ae",
+    "lk-719298bb-6914-4ca5-a449-b68b27d4d714",
+    "lk-71d104b8-d8a2-4c3a-b03b-71d808b9695d",
+    "lk-7454d601-637b-49e3-9208-13713e327380",
+    "lk-74878828-cc8b-43f3-988a-12053678439c",
+    "lk-7a34be22-cc90-4d10-98ca-1b9a7e10f630"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10330 propositions, worktree at main 380015697522 with the one correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10330 records, 4747 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-e0cc3f86-13c9-4c0e-805b-c12602ac546a and validate.history fr-f48b0b59-5565-4843-ae2f-b67de49a8962",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 380015697522, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 08fc8acc606d -> 47001a58a8d9"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-d9c61e9d802e82e7f0178cea, fence 3210 (scope improvement:lp-6399a6ce89ffd719b1ca426e). Findings handled: the published results named in the improvement plan (two blind Opus INITIAL_REVIEW results and earlier GPT-6.2 results). One record corrected (lk-719298bb); nine unchanged. GPT-6.2 NEEDS_HUMAN relevance questions are left open for a human decision; MINOR atomicity remarks are left open because they do not mislead about a duty. No Machinery Directive 2006/42/EC record is in the package, so the Directive end-of-application note did not apply. No split, merge or supersession.",
+  "items": [
+    {
+      "propositionId": "lk-68c4ec77-b73d-4c36-ac6b-f3ea345e8a73",
+      "inputSha256": "beb3c3d5f704ebae036c557a5cccf7ca51ef396a61704f031e8e12e29523a1c5",
+      "outputSha256": "beb3c3d5f704ebae036c557a5cccf7ca51ef396a61704f031e8e12e29523a1c5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Construction and manufacturing firms integrating partly completed machinery need product-scope assessment; no blanket CE declaration duty for partly completed machinery follows from Article 2.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0ec898dd83f2c6b195b09ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d07a6a8c47cda6892dbfd0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "No edit. Quotations re-read against the archived Regulation (EU) 2023/1230 and found accurate in context; the open relevance question is left for a human decision."
+    },
+    {
+      "propositionId": "lk-69eb6370-4885-4454-b328-19230e547a59",
+      "inputSha256": "65d2afddbd4ed8c2bdb5fc2dc7ccf65d4bd45680110aa4eee28109a6cf28a062",
+      "outputSha256": "65d2afddbd4ed8c2bdb5fc2dc7ccf65d4bd45680110aa4eee28109a6cf28a062",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to construction firms that manufacture or substantially modify machinery; ordinary use does not alone trigger manufacturer duties.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN",
+          "resolutionNote": "Left open, not split in this round: every part keeps its own condition and the text is accurate against the archived passage, so the compound wording does not mislead about a duty; a split stays possible later."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-175441637636aa3749e2e1e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d8be7600869dad41c8bf733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "No edit. Quotations re-read against the archived Regulation (EU) 2023/1230 and found accurate in context; the open relevance question is left for a human decision."
+    },
+    {
+      "propositionId": "lk-6c5a74fa-f7b1-42b8-8f37-dc4c571a3ce0",
+      "inputSha256": "9bccf3c5735192e7d1f020921c4f6fd8298e69692938c0284aa478c35ef71e39",
+      "outputSha256": "9bccf3c5735192e7d1f020921c4f6fd8298e69692938c0284aa478c35ef71e39",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to remotely controlled construction machinery and automated plant.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-408fbc5a955f22c12f08ff08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "No edit. Quotations re-read against the archived Regulation (EU) 2023/1230 and found accurate in context; the open relevance question is left for a human decision."
+    },
+    {
+      "propositionId": "lk-6c649520-de8b-44c8-8b10-a7542e0d4413",
+      "inputSha256": "8f9d44a54de860c9831c27425a21fe6b2574ecb5bf8eb13626e91ec45fc9cce5",
+      "outputSha256": "8f9d44a54de860c9831c27425a21fe6b2574ecb5bf8eb13626e91ec45fc9cce5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to machinery installation and equipment documentation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Left open, not split in this round: every part keeps its own condition and the text is accurate against the archived passage, so the compound wording does not mislead about a duty; a split stays possible later."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c94b12455d63895e3c5dcb9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-568d707fac43f00eb3ea2fca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "No edit. Quotations re-read against the archived Regulation (EU) 2023/1230 and found accurate in context; the open relevance question is left for a human decision."
+    },
+    {
+      "propositionId": "lk-6f99ac32-8755-4db4-bd5e-a7f9627844ae",
+      "inputSha256": "135a6196fea2ca39313e7b6638aa55c829fe0a8d19d5213b18125e333d3b633c",
+      "outputSha256": "135a6196fea2ca39313e7b6638aa55c829fe0a8d19d5213b18125e333d3b633c",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to lifting-equipment specifications and supplier compliance; not a substitute for in-service inspection and retirement criteria.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bca7cd1444230586cce761ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6494963134e48457d868aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "No edit. Quotations re-read against the archived Regulation (EU) 2023/1230 and found accurate in context; the open relevance question is left for a human decision."
+    },
+    {
+      "propositionId": "lk-719298bb-6914-4ca5-a449-b68b27d4d714",
+      "inputSha256": "08fc8acc606d73c5821b49ebf49c0294b00d7413b641a8eaae0b8229008ea194",
+      "outputSha256": "47001a58a8d9e8edb0422ff09856a8a2a5af1de9e43f278dcb266ee6d168035c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The adaptable-installation exception belongs only to Annex III point 4.1.2.4. Point 4.1.2.5(a) and (c) separately limit splices in metal rope assemblies and textile slings of lifting accessories to the ends without that exception, so a reader could over-extend the exception to lifting accessories.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the exception applies only to point 4.1.2.4 and that point 4.1.2.5(a) and (c) set separate splice limits for lifting accessories without it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in the archived Annex III: point 4.1.2.4 holds the rope splice rule with its exception ('Splitsen zijn echter wel toegelaten in installaties die door hun ontwerp bestemd zijn om regelmatig aan andere gebruiksdoeleinden te worden aangepast.'), while point 4.1.2.5(a) reads 'De kabels mogen alleen aan de uiteinden een splits of lus hebben;' and point 4.1.2.5(c) reads 'Kabels, stroppen of banden van textielvezel mogen geen knopen, splitsen of verbindingen hebben, behalve aan het uiteinde van de strop of aan de verbinding van een gesloten strop/lus;', neither with that exception. A dated limitation now states this; review set to null because the digest changed.",
+          "resolutionEvidence": ["e1", "p-eb6494963134e48457d868aa"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to lifting machinery specifications and conformity checks.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bca7cd1444230586cce761ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6494963134e48457d868aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "Limitation added: the adaptable-installation exception is confined to Annex III point 4.1.2.4; points 4.1.2.5(a) and (c) set splice limits for lifting accessories without it. Review set to null. The relevance question stays open for a human."
+    },
+    {
+      "propositionId": "lk-71d104b8-d8a2-4c3a-b03b-71d808b9695d",
+      "inputSha256": "c1bf7693e8a4d5db50428b55248702381b5d8085e4362f8b66595fb78ae495c5",
+      "outputSha256": "c1bf7693e8a4d5db50428b55248702381b5d8085e4362f8b66595fb78ae495c5",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to conformity declarations in equipment procurement and to firms issuing declarations as manufacturers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09320fff757e20c748f67c46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e08b0506fe2aa93d2aeaca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bf2a541758b9d75ddae6c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "No edit. Quotations re-read against the archived Regulation (EU) 2023/1230 and found accurate in context; the open relevance question is left for a human decision."
+    },
+    {
+      "propositionId": "lk-7454d601-637b-49e3-9208-13713e327380",
+      "inputSha256": "c9ad040f0d9e63dad48d16456a8789b0e1fdf806cf21e24c8b1d6945cb7c7121",
+      "outputSha256": "c9ad040f0d9e63dad48d16456a8789b0e1fdf806cf21e24c8b1d6945cb7c7121",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Construction firms manufacturing equipment for own use or otherwise acting as manufacturers may owe both duties; ordinary operators do not.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The extracted text combines distinct separately testable duties; no substantive legal error established.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Left open, not split in this round: every part keeps its own condition and the text is accurate against the archived passage, so the compound wording does not mislead about a duty; a split stays possible later."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "No edit. Quotations re-read against the archived Regulation (EU) 2023/1230 and found accurate in context; the open relevance question is left for a human decision."
+    },
+    {
+      "propositionId": "lk-74878828-cc8b-43f3-988a-12053678439c",
+      "inputSha256": "52736dccfd38add913059f750cf84c5657704e2538ef909a097de83479561161",
+      "outputSha256": "52736dccfd38add913059f750cf84c5657704e2538ef909a097de83479561161",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to equipment selection and checking signage on construction goods hoists.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4f513a48512a6b07adf031c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43e020f01514d9e143ea46b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b764e56f1e9ffee04e66bd25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "No edit. Quotations re-read against the archived Regulation (EU) 2023/1230 and found accurate in context; the open relevance question is left for a human decision."
+    },
+    {
+      "propositionId": "lk-7a34be22-cc90-4d10-98ca-1b9a7e10f630",
+      "inputSha256": "a5a11d0a49b8771ea6350244b2471db13e1f339b346aa2779401dd8b0e820c81",
+      "outputSha256": "a5a11d0a49b8771ea6350244b2471db13e1f339b346aa2779401dd8b0e820c81",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 10(4) second subparagraph contains two duties with different triggers: sampling and investigating results 'where appropriate in view of the risks', and keeping a complaints/non-conformity/recall register and informing distributors 'where necessary'. The record keeps both triggers, so it is not wrong, but the two duties would be cleaner as separate records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally split into (a) risk-based sampling and investigation of marketed products and (b) register of complaints, non-conforming and recalled products with information to distributors, each with its own condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Left open, not split in this round: every part keeps its own condition and the text is accurate against the archived passage, so the compound wording does not mislead about a duty; a split stays possible later."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Manufacturers and own-brand suppliers need risk-dependent post-market processes. Product users may benefit indirectly from recall information.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Not decided by the improver: the reviewer asks a human to settle construction-industry relevance. The record already limits itself to manufacturer design duties under Regulation (EU) 2023/1230 and states that manufacturer duties are not automatically site employer duties, so it does not present a site duty; the relevance question stays open for a human decision."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The extracted text combines distinct separately testable duties; no substantive legal error established.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "resolutionNote": "Left open, not split in this round: every part keeps its own condition and the text is accurate against the archived passage, so the compound wording does not mislead about a duty; a split stays possible later."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f7bfe7e2f4d3ad7ad45c1be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 18 substantial modification"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 EU declaration of conformity"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 entry into force and application dates"
+        }
+      ],
+      "notes": "No edit. Quotations re-read against the archived Regulation (EU) 2023/1230 and found accurate in context; the open relevance question is left for a human decision."
+    }
+  ]
+}

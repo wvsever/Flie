@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-7812c760-17a2-479d-919d-3921be09d27c",
+  "kind": "exception",
+  "title": "Energiedecreet art. 11.2/2.1, § 1 (version from 1 September 2026): no obligation under the first paragraph arises for a sale, exchange, gift or contribution to a legal person in full ownership of part of the full ownership between natural persons who all already own the one residential building concerned, at least one of whom has and keeps the main residence there",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+      "versionId": "1540861",
+      "versionStart": "2026-09-01",
+      "versionEnd": "",
+      "quote": "Als een verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom van een deel van die volle eigendom plaatsvindt tussen natuurlijke personen die allen reeds eigenaar zijn van één residentieel gebouw in kwestie, en waarbij minstens een van hen daar zijn hoofdverblijfplaats heeft en behoudt, dan is er geen verplichting, vermeld in het eerste lid."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+      "versionId": "1540861",
+      "versionStart": "2026-09-01",
+      "versionEnd": "",
+      "quote": "§ 1. De Vlaamse Regering kan bepalen dat residentiële gebouwen en niet-residentiële gebouwen of gebouweenheden bij een verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom, of bij het vestigen of overdragen van een opstalrecht of erfpacht op een residentieel gebouw of niet-residentieel gebouw of de niet-residentiële gebouweenheid, binnen een gestelde termijn na het verlijden van de authentieke akte aan een minimaal energieprestatieniveau voldoen."
+    }
+  ],
+  "actor": {
+    "text": "Natural persons who all already own the one residential building concerned.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "No obligation under § 1, first paragraph, arises from the sale, exchange, gift or contribution to a legal person in full ownership of part of the full ownership.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "It concerns part of the full ownership of one residential building and takes place between natural persons who all already own that building.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "At least one of them has the main residence (hoofdverblijfplaats) in the building and keeps it.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Energiedecreet (flemish-energy-decree-2009), art. 11.2/2.1, § 1, Codex Vlaanderen version 1540861 from 1 September 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+    "Residential buildings only; the text does not extend this case to non-residential buildings or units, to legal persons as co-owners, or to the creation or transfer of a building right or long lease.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 11.2/2.1, § 1 with different actors, triggers and consequences; this record states the no-obligation case for transfers between existing co-owners of one residential building (§ 1, seventh paragraph). Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the no-obligation case for transfers between existing co-owners of one residential building (§ 1, seventh paragraph)"
+    },
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d",
+      "evidenceIds": ["e1", "e2"],
+      "note": "States a case in which there is 'geen verplichting, vermeld in het eerste lid'."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-09-01",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 11.2/2.1 of the Energy Decree, which holds the exception for transfers between people who already own the same home. The act that made this version is not archived, so a transitional rule for deeds signed before this date was not checked. Whether the exception existed before outside divorce or separation is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

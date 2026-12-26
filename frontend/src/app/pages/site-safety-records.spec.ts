@@ -72,6 +72,12 @@ describe('SiteSafetyRecords', () => {
     expect(root.querySelectorAll('button')).toHaveLength(0);
   });
 
+  it('no longer asks to review an assessment that a later one of its subject replaced', async () => {
+    const later = { ...ROOF, id: 'r2', subject: ' work on the flat ROOF', doneOn: '2026-02-02' };
+    await render(false, [ROOF, { ...later, reviewOn: null }], false);
+    expect(text()).not.toContain('Due for review');
+  });
+
   it('lets a supervisor record a talk of the last days, and sends the same id on a retry', async () => {
     await render(false, []);
     expect(text()).toContain('None recorded for this site.');

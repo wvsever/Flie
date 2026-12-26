@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aaeec2fc5e6f61c9174811c1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "a1e375f364ef201d015b6f6a1c66078b04528960",
+  "startedAt": "2026-12-25T16:14:17Z",
+  "completedAt": "2026-12-25T16:20:05Z",
+  "assigned": [
+    "lk-0c201edd-7150-4234-b63b-2f3b0cd9bb7d",
+    "lk-38e4f0f7-36a8-4e65-b837-f57575ef2c0f",
+    "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12",
+    "lk-5330707d-f3f9-4867-adaf-19901f1f3faf",
+    "lk-5a5fff11-acd7-456a-a4a3-deae62d18378",
+    "lk-98d52685-15c2-439f-ae59-63b42699ae2f",
+    "lk-a120f31b-fff7-4e1e-87d4-d856975f6961",
+    "lk-ad220bef-ecc8-4694-83ad-5763ff18a250",
+    "lk-fed8c22b-f362-4d88-a6cc-41aec3abc573"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c201edd-7150-4234-b63b-2f3b0cd9bb7d",
+      "inputSha256": "a948ba2c4ec3052a27f1cecd666bc490acba0a8f66e42ab14d1b164109efae0f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states that the meter requirement covers every groundwater extraction except one operated only by a hand, foot or nose pump. VLAREM II art. 5.53.6.1/2.3 (version from 6 October 2024, open-ended, passage p-64c0d467e1dd4c0c24f6dcdb, subsection 5.53.6.1/2 on drainages) provides, in derogation from art. 5.53.3.1, that the obligation to provide a measuring device does not apply to drainages of subrubric 53.3. The record omits this statutory exception and affirmatively states a narrower one, so it wrongly extends the rule to subrubric 53.3 drainages (relevant to construction, e.g. drainage around underground constructions).",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the exceptions (and to the scope condition) that, under art. 5.53.6.1/2.3, no measuring device is required for drainages of subrubric 53.3 of the classification list (non-gravitational drainage falls under other subrubrics per rubric 53.3), citing passage p-64c0d467e1dd4c0c24f6dcdb; reword the condition so it no longer says the hand/foot/nose-pump case is the only exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e134a9e5c214bd1d237095e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee5286c659bd263c4a4e843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-428476a844aaeede9f702335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea4f02aaa79d9a12b535ce6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b2349def96e30da584c932b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic text of VLAREM II and its amending decrees (only the archived Codex consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a948ba2c4ec3052a27f1cecd666bc490acba0a8f66e42ab14d1b164109efae0f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction dewatering and drainage classified under rubric 53 are carried out by construction companies, who then operate the extraction and its meter."
+      },
+      "notes": "Art. 5.53.3.2 § 1 wording, permit exception, version from 6 October 2024 and chapter scope art. 5.53.1.1 § 1 verified; only the subrubric 53.3 drainage exception (art. 5.53.6.1/2.3) is missing. No active duplicate (lk-fbb90ab0 states art. 5.53.6.1.4, a different rule)."
+    },
+    {
+      "propositionId": "lk-38e4f0f7-36a8-4e65-b837-f57575ef2c0f",
+      "inputSha256": "33b7d8fbf946d55c2cfbce472a8d040892aee8053962cef2bb2a0f162a574239",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic text of VLAREM II and its amending decrees (only the archived Codex consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "33b7d8fbf946d55c2cfbce472a8d040892aee8053962cef2bb2a0f162a574239",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Geotechnical borings for ground-stability investigation are routinely carried out for construction projects in Flanders; annex 5.53.1 binds them through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, chapter 6.9 scope art. 6.9.0.1)."
+      },
+      "notes": "Quotations and summary of point 5 (sketch, photo, technical sheet) match the archived text. Checked against annex 5.53.1, chapter 4 (inserted from 4 October 2014 by BVR 16 May 2014, art. 568; later notes of 2017 and 2019 do not touch chapter 4; the 2024 water amendment decree states it does not amend annex 5.53.1), arts. 5.55.1.1-5.55.1.2, 6.9.0.1 and 6.9.1.1 in the archived Codex text; same wording in the 2026-12-13 copy. No active duplicate found in propositions/."
+    },
+    {
+      "propositionId": "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12",
+      "inputSha256": "9d573d02d6a49265b3e27c7b624700f288965337495c054115ee46a7ab18459c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c31035d6bd16f1f0309ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6590ee880f7a94eb9e9b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7731d5b223eff5621f830f7f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic text of VLAREM II and its amending decrees (only the archived Codex consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)",
+        "Dates of final adoption of the municipal zoning plans (not archived; the deadline cannot be computed for a given municipality)"
+      ],
+      "attestation": {
+        "propositionSha256": "9d573d02d6a49265b3e27c7b624700f288965337495c054115ee46a7ab18459c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company operating a site or yard that discharges company wastewater without dangerous substances under subsection 4.2.2.3 is covered as discharger."
+      },
+      "notes": "Art. 4.2.2.3.3 (from 1 August 2008), arts. 4.2.2.3.1 (from 19 April 2014), 4.2.2.3.2, the subsection heading and section scope art. 4.2.2.1 read; open-ended in both archived copies; no later amending act found among archived 2024-2026 VLAREM amendments. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-5330707d-f3f9-4867-adaf-19901f1f3faf",
+      "inputSha256": "075917ca97e2435e40855c5c02d3fbfa026ebdfcbe4677d7cbbb354eda15c008",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins art. 5.53.3.2 § 1 (meter types, with a permit exception) and art. 5.53.3.3 § 2 (meter function, with no permit clause): two independently amendable rules with different exception structures.",
+          "evidenceIds": ["e2", "e4"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already split into lk-0c201edd-7150-4234-b63b-2f3b0cd9bb7d and lk-ad220bef-ecc8-4694-83ad-5763ff18a250; the composite is retained with lifecycle SPLIT and successor edges.",
+          "resolutionEvidence": ["e2", "e4"]
+        }
+      ],
+      "successorIds": [
+        "lk-0c201edd-7150-4234-b63b-2f3b0cd9bb7d",
+        "lk-ad220bef-ecc8-4694-83ad-5763ff18a250"
+      ],
+      "passages": [
+        {
+          "passageId": "p-e134a9e5c214bd1d237095e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee5286c659bd263c4a4e843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5829ddef002ea86939b960f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380d3c87ca72fe574fc7b03a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b2349def96e30da584c932b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic text of VLAREM II and its amending decrees (only the archived Codex consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "075917ca97e2435e40855c5c02d3fbfa026ebdfcbe4677d7cbbb354eda15c008",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Construction dewatering under rubric 53 is operated by construction companies."
+      },
+      "notes": "Retained historical composite; review limited to confirming the split. Blind false: listed in knownReviewExposure and its own text names an earlier reviewer ('reviewed by Fable'). Both successors share the missing subrubric 53.3 drainage exception (see their items)."
+    },
+    {
+      "propositionId": "lk-5a5fff11-acd7-456a-a4a3-deae62d18378",
+      "inputSha256": "3e351178590ab90eed55531a96fe90df360760ca4e5bf9116e3e4d7fe3143999",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins four requirements of annex 5.53.1, chapter 4 with different triggers and deadlines: point 5 (sketch, photo, technical sheet immediately after the tests), the field boring log within a week, the campaign report within fifteen working days, and the DOV data delivery.",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already split into lk-38e4f0f7-36a8-4e65-b837-f57575ef2c0f, lk-a120f31b-fff7-4e1e-87d4-d856975f6961, lk-fed8c22b-f362-4d88-a6cc-41aec3abc573 and lk-98d52685-15c2-439f-ae59-63b42699ae2f; the composite is retained with lifecycle SPLIT and successor edges.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e5"]
+        }
+      ],
+      "successorIds": [
+        "lk-38e4f0f7-36a8-4e65-b837-f57575ef2c0f",
+        "lk-a120f31b-fff7-4e1e-87d4-d856975f6961",
+        "lk-fed8c22b-f362-4d88-a6cc-41aec3abc573",
+        "lk-98d52685-15c2-439f-ae59-63b42699ae2f"
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic text of VLAREM II and its amending decrees (only the archived Codex consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)",
+        "DOV (Databank Ondergrond Vlaanderen) guidelines and website referred to in annex 5.53.1, chapter 4: guidance, not archived and not read"
+      ],
+      "attestation": {
+        "propositionSha256": "3e351178590ab90eed55531a96fe90df360760ca4e5bf9116e3e4d7fe3143999",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Geotechnical borings for ground-stability investigation are routinely carried out for construction projects in Flanders; annex 5.53.1 binds them through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, chapter 6.9 scope art. 6.9.0.1)."
+      },
+      "notes": "Retained historical composite; review limited to confirming the split. Blind false: listed in knownReviewExposure and its own text names an earlier reviewer ('reviewed by Fable')."
+    },
+    {
+      "propositionId": "lk-98d52685-15c2-439f-ae59-63b42699ae2f",
+      "inputSha256": "f80f619bfee23e234d961364211c0431f0dc9c0f694709ae2d2520adf85643e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic text of VLAREM II and its amending decrees (only the archived Codex consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)",
+        "DOV (Databank Ondergrond Vlaanderen) guidelines and website referred to in annex 5.53.1, chapter 4: guidance, not archived and not read"
+      ],
+      "attestation": {
+        "propositionSha256": "f80f619bfee23e234d961364211c0431f0dc9c0f694709ae2d2520adf85643e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Geotechnical borings for ground-stability investigation are routinely carried out for construction projects in Flanders; annex 5.53.1 binds them through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, chapter 6.9 scope art. 6.9.0.1)."
+      },
+      "notes": "Quotations and summary of point 6, last paragraph (DOV data delivery) match the archived text. Checked against annex 5.53.1, chapter 4 (inserted from 4 October 2014 by BVR 16 May 2014, art. 568; later notes of 2017 and 2019 do not touch chapter 4; the 2024 water amendment decree states it does not amend annex 5.53.1), arts. 5.55.1.1-5.55.1.2, 6.9.0.1 and 6.9.1.1 in the archived Codex text; same wording in the 2026-12-13 copy. No active duplicate found in propositions/."
+    },
+    {
+      "propositionId": "lk-a120f31b-fff7-4e1e-87d4-d856975f6961",
+      "inputSha256": "5dabe723479f124308f1f72aaf821b30d1989f482da18dbd7bcbff94a44628ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic text of VLAREM II and its amending decrees (only the archived Codex consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "5dabe723479f124308f1f72aaf821b30d1989f482da18dbd7bcbff94a44628ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Geotechnical borings for ground-stability investigation are routinely carried out for construction projects in Flanders; annex 5.53.1 binds them through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, chapter 6.9 scope art. 6.9.0.1)."
+      },
+      "notes": "Quotations and summary of point 6, first sentence (field boring log) match the archived text. Checked against annex 5.53.1, chapter 4 (inserted from 4 October 2014 by BVR 16 May 2014, art. 568; later notes of 2017 and 2019 do not touch chapter 4; the 2024 water amendment decree states it does not amend annex 5.53.1), arts. 5.55.1.1-5.55.1.2, 6.9.0.1 and 6.9.1.1 in the archived Codex text; same wording in the 2026-12-13 copy. No active duplicate found in propositions/."
+    },
+    {
+      "propositionId": "lk-ad220bef-ecc8-4694-83ad-5763ff18a250",
+      "inputSha256": "a90405f65064e5c0ff81d170971064981326af30a3649bf190c7c6c9eaf775d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states that the meter requirement covers every groundwater extraction except one operated only by a hand, foot or nose pump. VLAREM II art. 5.53.6.1/2.3 (version from 6 October 2024, open-ended, passage p-64c0d467e1dd4c0c24f6dcdb, subsection 5.53.6.1/2 on drainages) provides, in derogation from art. 5.53.3.1, that the obligation to provide a measuring device does not apply to drainages of subrubric 53.3. The record omits this statutory exception and affirmatively states a narrower one, so it wrongly extends the rule to subrubric 53.3 drainages (relevant to construction, e.g. drainage around underground constructions).",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the exceptions (and to the scope condition) that, under art. 5.53.6.1/2.3, no measuring device is required for drainages of subrubric 53.3 of the classification list (non-gravitational drainage falls under other subrubrics per rubric 53.3), citing passage p-64c0d467e1dd4c0c24f6dcdb; reword the condition so it no longer says the hand/foot/nose-pump case is the only exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5829ddef002ea86939b960f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380d3c87ca72fe574fc7b03a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-428476a844aaeede9f702335",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea4f02aaa79d9a12b535ce6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b2349def96e30da584c932b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic text of VLAREM II and its amending decrees (only the archived Codex consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a90405f65064e5c0ff81d170971064981326af30a3649bf190c7c6c9eaf775d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction dewatering and drainage classified under rubric 53 are carried out by construction companies, who then operate the extraction and its meter."
+      },
+      "notes": "Art. 5.53.3.3 § 2 wording (first three sentences; sealing power correctly kept as a limitation) and version from 6 October 2024 verified; only the subrubric 53.3 drainage exception (art. 5.53.6.1/2.3) is missing. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-fed8c22b-f362-4d88-a6cc-41aec3abc573",
+      "inputSha256": "b9c532e2cdafb2028e8ee5b4556cb542b5b9532a303a11b21171cd46ff4282d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic text of VLAREM II and its amending decrees (only the archived Codex consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b9c532e2cdafb2028e8ee5b4556cb542b5b9532a303a11b21171cd46ff4282d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Geotechnical borings for ground-stability investigation are routinely carried out for construction projects in Flanders; annex 5.53.1 binds them through art. 5.55.1.2 (rubric 55) or art. 6.9.1.1 (non-classified borings, chapter 6.9 scope art. 6.9.0.1)."
+      },
+      "notes": "Quotations and summary of point 6, second sentence and list (campaign report) match the archived text. Checked against annex 5.53.1, chapter 4 (inserted from 4 October 2014 by BVR 16 May 2014, art. 568; later notes of 2017 and 2019 do not touch chapter 4; the 2024 water amendment decree states it does not amend annex 5.53.1), arts. 5.55.1.1-5.55.1.2, 6.9.0.1 and 6.9.1.1 in the archived Codex text; same wording in the 2026-12-13 copy. No active duplicate found in propositions/."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a1e375f364ef201d015b6f6a1c66078b04528960",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a1e375f364ef201d015b6f6a1c66078b04528960",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.0
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW of changed revisions against the archived VLAREM II Codex text (flemish-vlarem-ii-1995, sha256 1acee144...; unchanged between base commit and origin/main aac12ffe). Prepared checks copied unchanged."
+}

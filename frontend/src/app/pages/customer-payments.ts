@@ -15,11 +15,14 @@ import { formatEuro } from '../shared/expense-receipts';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import {
+  askableCents,
   consumerTerm,
   CUSTOMER_KINDS,
   ENTRY_KINDS,
   GROUPS,
   groupOf,
+  heldOpenCents,
+  letterTerm,
   openCents,
   remindersOf,
   type Channel,
@@ -30,6 +33,8 @@ import {
   type Group,
   type PaymentEntry,
 } from './customer-payment-rules';
+import { LateClaimPanel } from './late-claim';
+import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
 
 const REFUSALS: ReadonlySet<string> = new Set([
@@ -48,12 +53,13 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
 
 /**
  * What customers paid on issued invoices and what is late (BC66, ADR 0133), for administrators,
- * while the company records it. The office types each payment and each reminder; Flie reads no bank
- * account, sends nothing and adds no interest or costs. The reminder is a text to print or copy.
+ * while the company records it. The office types each payment and each reminder, or confirms a
+ * payment found in a bank file (ADR 0178); Flie reads no bank account and sends nothing. The
+ * reminder is a text to print or copy; interest and costs are worked out on request (ADR 0177).
  */
 @Component({
   selector: 'flie-customer-payments',
-  imports: [RouterLink, OfficePaper],
+  imports: [LateClaimPanel, LetterMail, RouterLink, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -93,6 +99,11 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
           </p>
         } @else {
           <p class="notice small" role="note">{{ i18n.t('customerPayments.never') }}</p>
+          <p>
+            <a class="btn btn-secondary" routerLink="/invoices/bank-file">{{
+              i18n.t('bankFile.title')
+            }}</a>
+          </p>
           @if (listed.truncated) {
             <p class="notice small" role="note">{{ i18n.t('customerPayments.truncated') }}</p>
           }
@@ -108,6 +119,9 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                   {{ i18n.t('customerPayments.total', { amount: euro(group.cents) }) }}
                 </p>
               }
+              @if (group.name === 'no-day') {
+                <p class="muted small">{{ i18n.t('customerPayments.noDayHint') }}</p>
+              }
               <ul class="rows">
                 @for (invoice of group.invoices; track invoice.id) {
                   <li class="row" [attr.data-invoice]="invoice.number">
@@ -120,6 +134,12 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                         }}</span>
                       </span>
                       <span class="row-meta">{{ meta(invoice) }}</span>
+                      @if (heldBack(invoice); as line) {
+                        <span class="small"
+                          >{{ line }}
+                          <a routerLink="/held-amounts">{{ i18n.t('held.title') }}</a></span
+                        >
+                      }
                       @if (termLine(invoice); as line) {
                         <span class="small">{{ line }}</span>
                       }
@@ -281,7 +301,7 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                           </div>
                         </div>
 
-                        @if (group.cents > 0) {
+                        @if (askable(invoice) > 0) {
                           <h3>{{ i18n.t('customerPayments.letter') }}</h3>
                           @if (invoice.disputedSince !== null) {
                             <p class="notice small" role="note">
@@ -294,11 +314,52 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                               </p>
                             }
                             <p class="muted small">{{ i18n.t('customerPayments.letterHint') }}</p>
+                            @if (asksClause(invoice)) {
+                              <div class="field">
+                                <label class="field-label" for="letter-clause">{{
+                                  i18n.t('customerPayments.clause')
+                                }}</label>
+                                <input
+                                  id="letter-clause"
+                                  maxlength="160"
+                                  autocomplete="off"
+                                  aria-describedby="letter-clause-hint"
+                                  [value]="clause()"
+                                  (input)="clause.set($any($event.target).value)"
+                                />
+                                <span id="letter-clause-hint" class="muted small">{{
+                                  i18n.t('customerPayments.clauseHint')
+                                }}</span>
+                              </div>
+                            }
                             <flie-office-paper
                               [label]="i18n.t('customerPayments.letter')"
                               [paragraphs]="letter()"
                             />
+                            <flie-letter-mail
+                              kind="payment-reminder"
+                              [subjectId]="invoice.id"
+                              [title]="
+                                i18n.t('customerPayments.doc.subject', { number: invoice.number })
+                              "
+                              [paragraphs]="mailText()"
+                              [writtenOn]="today()"
+                              (sent)="refresh()"
+                            />
                           }
+                        }
+
+                        <h3>{{ i18n.t('lateClaim.title') }}</h3>
+                        @if (claiming()) {
+                          <flie-late-claim [invoice]="invoice" [today]="today()" />
+                        } @else {
+                          <button
+                            type="button"
+                            class="btn btn-secondary"
+                            (click)="claiming.set(true)"
+                          >
+                            {{ i18n.t('lateClaim.open') }}
+                          </button>
                         }
                       </div>
                     }
@@ -330,10 +391,14 @@ export class CustomerPaymentsPage implements OnInit {
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   /** The one invoice that is open, so its fields and its letter appear once. */
   protected readonly opened = signal<string | null>(null);
+  /** Whether the open invoice shows its interest and costs. */
+  protected readonly claiming = signal(false);
   protected readonly kind = signal<EntryKind>('payment');
   protected readonly day = signal('');
   protected readonly amount = signal('');
   protected readonly channel = signal<Channel>('post');
+  /** What the company's terms claim after the first reminder; printed in it and never sent. */
+  protected readonly clause = signal('');
   /** Kept until the entry is saved or edited, so sending the same one again adds it once. */
   private sendId: string = crypto.randomUUID();
 
@@ -358,6 +423,11 @@ export class CustomerPaymentsPage implements OnInit {
     const invoice = this.listed()?.invoices.find(({ id }) => id === this.opened());
     return invoice === undefined ? [] : this.letterFor(invoice);
   });
+  /** The same reminder for an e-mail: the term of a first one starts the day after it was sent. */
+  protected readonly mailText = computed(() => {
+    const invoice = this.listed()?.invoices.find(({ id }) => id === this.opened());
+    return invoice === undefined ? [] : this.letterFor(invoice, 'electronic');
+  });
 
   ngOnInit(): void {
     void this.run(() => Promise.resolve());
@@ -365,6 +435,14 @@ export class CustomerPaymentsPage implements OnInit {
 
   protected euro(cents: number): string {
     return formatEuro(cents, this.i18n.locale());
+  }
+  protected askable(invoice: CollectedInvoice): number {
+    return askableCents(invoice);
+  }
+  /** What the customer holds back, so nobody asks for it as if it were late. */
+  protected heldBack(invoice: CollectedInvoice): string | null {
+    const held = heldOpenCents(invoice);
+    return held === 0 ? null : this.i18n.t('customerPayments.held', { amount: this.euro(held) });
   }
   protected groupKey(group: Group): MessageKey {
     return `customerPayments.group.${group}`;
@@ -389,16 +467,18 @@ export class CustomerPaymentsPage implements OnInit {
 
   protected toggle(invoice: CollectedInvoice): void {
     this.message.set(null);
+    this.clause.set('');
+    this.claiming.set(false);
     this.opened.update((id) => (id === invoice.id ? null : invoice.id));
     this.fresh(invoice);
   }
 
-  /** The likeliest entry: all that is open, paid today; or paid back when too much was paid. */
+  /** The likeliest entry: all that is open and not held back, paid today; or paid back when too much was paid. */
   private fresh(invoice: CollectedInvoice): void {
     const open = openCents(invoice);
     this.change(this.kind, open < 0 ? 'refund' : 'payment');
     this.day.set(this.today());
-    this.amount.set(open === 0 ? '' : amountText(Math.abs(open)));
+    this.amount.set(open === 0 ? '' : amountText(Math.abs(askableCents(invoice) || open)));
   }
 
   protected status(invoice: CollectedInvoice, group: Group): string {
@@ -429,7 +509,7 @@ export class CustomerPaymentsPage implements OnInit {
   /** The reminders sent, and for a private customer until when the first one gives time. */
   protected termLine(invoice: CollectedInvoice): string | null {
     const [first, ...later] = remindersOf(invoice);
-    if (first === undefined || openCents(invoice) <= 0) return null;
+    if (first === undefined || askableCents(invoice) <= 0) return null;
     const last = later.at(-1) ?? first;
     const reminded = this.i18n.t('customerPayments.reminded', {
       count: later.length + 1,
@@ -444,6 +524,11 @@ export class CustomerPaymentsPage implements OnInit {
     )}`;
   }
 
+  /** Only a first reminder with a term has to name the amount of the penalty clause. */
+  protected asksClause(invoice: CollectedInvoice): boolean {
+    return letterTerm(invoice, this.today()) !== null;
+  }
+
   protected entryText(entry: PaymentEntry): string {
     const day = this.i18n.formatLocalDate(entry.happenedOn);
     return entry.kind === 'reminder'
@@ -454,17 +539,18 @@ export class CustomerPaymentsPage implements OnInit {
   }
 
   /** The reminder's text: the facts of the invoice, what is open, the term, and no costs. */
-  private letterFor(invoice: CollectedInvoice): string[] {
+  private letterFor(invoice: CollectedInvoice, channel: Channel = 'post'): string[] {
     const { i18n } = this;
     const day = (value: string): string => i18n.formatLocalDate(value);
     const today = this.today();
     const lines = (...parts: (string | null)[]): string =>
       parts.filter((part) => part !== null && part !== '').join('\n');
     const earlier = remindersOf(invoice);
-    const open = this.euro(openCents(invoice));
+    const open = this.euro(askableCents(invoice));
+    const held = heldOpenCents(invoice);
     const paid = invoice.grossCents - openCents(invoice);
-    const { until } = consumerTerm(today, 'post');
-    const consumer = invoice.customerKind === 'consumer' || invoice.customerKind === 'unknown';
+    const until = letterTerm(invoice, today, channel);
+    const clause = this.clause().trim();
     return [
       lines(
         invoice.sellerName,
@@ -485,6 +571,7 @@ export class CustomerPaymentsPage implements OnInit {
           : i18n.t('customerPayments.doc.due', { day: day(invoice.dueOn) }),
         i18n.t('customerPayments.doc.gross', { amount: this.euro(invoice.grossCents) }),
         paid === 0 ? null : i18n.t('customerPayments.doc.paid', { amount: this.euro(paid) }),
+        held === 0 ? null : i18n.t('customerPayments.doc.held', { amount: this.euro(held) }),
         i18n.t('customerPayments.doc.left', { amount: open }),
         invoice.customerReference === null
           ? null
@@ -497,9 +584,10 @@ export class CustomerPaymentsPage implements OnInit {
               days: earlier.map((entry) => day(entry.happenedOn)).join(', '),
             }),
           ]),
-      consumer && earlier.length === 0
-        ? i18n.t('customerPayments.doc.term', { day: day(until) })
-        : i18n.t('customerPayments.doc.now'),
+      until === null
+        ? i18n.t('customerPayments.doc.now')
+        : i18n.t('customerPayments.doc.term', { day: day(until) }),
+      until === null || clause === '' ? '' : i18n.t('customerPayments.doc.clause', { clause }),
       ...(invoice.sellerBankAccount === null
         ? []
         : [
@@ -576,6 +664,11 @@ export class CustomerPaymentsPage implements OnInit {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /** A reminder that was e-mailed is recorded by the server. */
+  protected refresh(): void {
+    void this.reload();
   }
 
   private async reload(): Promise<void> {

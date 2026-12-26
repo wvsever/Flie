@@ -1,0 +1,336 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-453b643f5d5d202ba5c16f23",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-227"
+  },
+  "baseCommit": "7af0f307c027db97ebf94c2d997fabf9b4083058",
+  "startedAt": "2026-12-25T17:12:38Z",
+  "completedAt": "2026-12-25T17:19:33Z",
+  "assigned": [
+    "lk-26809330-af43-4a4c-b272-767107832885",
+    "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+    "lk-7016b71a-2f4a-42a2-af92-000000000034"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-26809330-af43-4a4c-b272-767107832885",
+      "inputSha256": "6b722ab7a28158ccc9d50461febf9c3b24668048add79fd3041be8edb413971c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The practical point says that a certificate holder with quarter-hour readings by the network operator 'avoids' ground 1. Art. 6.1.3/2, third paragraph, only asks whether the production can be calculated unambiguously from the operator's readings; it does not name quarter-hour metering. The same sentence does say that sufficient metering is undefined, so the reader is warned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'should normally avoid ground 1 (inference, not in the text)'.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cecdc5700d4b124c4a10ce32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90dfdb131f812d849c0c7bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cddfc91c6c86e121c0db5633",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f474f39f87c56e8e5237458",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e23a406631f1739405a0ee7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96007c69d09fd61d224daf8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7879e97f303e07a246d87543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2390aefe683dad093559bc8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88287c8ca7f8844a161b441e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abf8cd4186c1810f33ac6f25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-923d4e83d916477823739f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3363f70ac64f5cd87eb51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02d968e15785b16773c49b09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80e1b45ce9aa9418908553fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af08705a3e8baaa83f72ac03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4617250ed6ff00c586262c7b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 11 September 2026 (only the Codex text was read)"
+      ],
+      "notes": "Read in full: Energiebesluit art. 6.1.3/2 in the version from 1 January 2027 (1551287) and the version 2021-01-01 to 2026-12-31 (1414434), art. 6.1.9, the definitions 97/1° and 40°/3/1°, and arts. 1 to 5 of the decree of 11 September 2026. The third paragraph gives the power to the network operator for standard files and to VEKA for expertise files; the fifth gives VEKA the second ground (operator not impartial, or data supplied directly by the certificate holder). The monthly formula and f = 4 / 1 / 0.5 match the fourth paragraph, and the 400 kW and 200 kW exclusions match the seventh. Standard file means solar, so the actor text is right. The old version has no estimate (six consecutive hours, 500 kW), and art. 1, 2° inserts the three paragraphs, so the timing claim holds. Start 1 January 2027 follows from arts. 3 and 4, and art. 3 brings in ongoing projects. The record correctly presents this as future law on 25 December 2026. No end date is printed; OPEN_ENDED holds. The separately archived Codex print dated 7 January 2027 has the same wording. Of the parent lk-2d59dacc only title, conditions, exceptions, timing and validity were read; no earlier conclusion was seen.",
+      "attestation": {
+        "propositionSha256": "6b722ab7a28158ccc9d50461febf9c3b24668048add79fd3041be8edb413971c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "From 1 January 2027 it concerns a construction company in Flanders only as certificate holder of its own green electricity installation of at least 400 kW, or 200 kW if commissioned from 1 January 2026.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-2d59dacc-316d-43b8-8aa5-df50206d408b": "74c728d10c009605b1d6a888095cb88e64f89a7ba9b7a19aa8c25d1d5b7395f5"
+      }
+    },
+    {
+      "propositionId": "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+      "inputSha256": "680ee9c4c3dddbc0070afd242fd18bea8238e86c6da9a4852d205a0c499fda4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor is any party that refinishes vehicles outside the factory. Art. 5.4.3.2.1 (passage p-e8e9ccdbc3482429f339e048) limits the subdivision to classified installations of subheading 59.3, 2°, and of subheading 4.3 where this activity is carried out, and excludes spraying directly linked to the production of new vehicles in the same establishment. The record states neither limit; its general limitation only says that scope must be verified. Subheading 4.3 itself excludes work with a roller, spray can or brush.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: 'Operator of a classified installation (subheading 59.3, 2°, or 4.3) that coats vehicles outside the factory for repair, protection or decoration', with art. 5.4.3.2.1 quoted as evidence and the new-vehicle production exclusion as an exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3649200ba22cc5b5e8e6d832",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c350a43fa02988eb67a60c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-504e52366d15d5a8e253f2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c13b371ebebfbed3a0a77cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-906ba682b5d3ea8c33b64ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78acb17fb6b870a69317541",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9d314b0245f46dd32ca2225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b46e1205ecb04117ad12ed5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II art. 5.4.3.2.3 § 4 in its complete wording of 2010 (not archived)",
+        "The decree that inserted art. 5.4.3.2.5 in 2009 (not read in the original)"
+      ],
+      "notes": "Read: VLAREM II arts. 5.4.3.2.1, 5.4.3.2.3 §§ 1-8, 5.4.3.2.4 and 5.4.3.2.5, subheadings 4.3 and 59.3 of the classification list, and arts. 87-89 of the decree of 3 May 2019. Art. 5.4.3.2.5 (version from 7 September 2009) says that art. 5.4.3.2.3 § 4 applies to vehicle refinishing 'pas vanaf 1 januari 2010': a deferred start, not an end or a new deadline, as the record says. 2010-01-01 is later than the article's version start, so the date is not earlier than its wording. The present § 4 (no periodic measuring for spraying if a report shows 10 mg/Nm³ is met) dates from 1 October 2019; art. 88 of the 2019 decree replaced the sentence that required a report for each spray booth, and the record dates both layers correctly. That the report must come from a recognised air laboratory, and that an identical booth's report may be used, is openly left out. Arts. 5.4.3.2.3 and 5.4.3.2.5 are unchanged in the archived print of 13 December 2026, and the archived amending decree of 1 October 2026 does not name them. The missing scope of art. 5.4.3.2.1 is a MINOR finding: the claim about the date stays right.",
+      "attestation": {
+        "propositionSha256": "680ee9c4c3dddbc0070afd242fd18bea8238e86c6da9a4852d205a0c499fda4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns a construction company in Flanders that operates a classified spraying installation for the repair or decoration of its vehicles; it does not concern ordinary site work.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000034",
+      "inputSha256": "c7d09832f222579fbcdfde5912814ed6d2310ed0cfadf1e777f083afc8125948",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The limitation points to lk-10a9832a-5e8e-4a71-9496-e9da61b37b3a and lk-bd62db85-b202-47f2-be85-d3ba2b67c161 for current duties. Both records now have lifecycle state SPLIT, so a reader has to go on to their successors. The legal content described for art. 4.2.1.3 §§ 1 and 4 matches the archived text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the successor records of the two split records.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76fa8e39ff9dd555ac127553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-379daac53469eedce8a058f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5169e76334764cb7f9491eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09551c0421e96ed133027ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b749efec27c5d65606202d98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f23aefc5662f85a6e11b0703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d4d08decd7e29b9eed66276",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6919978d6af842816898b81e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc59bd65a745cd0f7e4ec24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44b50ab7535ae4b0a658377d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ab144842a5066600edded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6ee01ba2629ecd67edd4db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2f8bcc6679ec37218cf662c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette of 21 March 2012, original of the decree of 23 December 2011",
+        "Amending decrees of 19 January 1999, 9 May 2008 and 19 September 2008, for the last wording of art. 6.2.1.2"
+      ],
+      "notes": "Not blind: the first limitation of the record recounts an earlier correction and what was wrong with the earlier title. Judged again from the texts. Read: both undated versions of VLAREM II art. 6.2.1.2 (one with §§ 1-3, one '...'), the contents heading of section 6.2.1, arts. 6.2.1.1 and 6.2.1.3, art. 6.2.2.1.2, art. 4.2.1.3, arts. 197, 198 and 217-220 of the decree of 23 December 2011, and art. 84 of the Special Act of 8 August 1980. The quotation holds both halves of § 1. Art. 197 repeals section 6.2.1, arts. 6.2.1.1 to 6.2.1.4. Arts. 218 and 219 defer only arts. 19 and 22-25, so the general rule of art. 84, 2° applies: publication on 21 March 2012 (archive header, numac 2012035294) plus ten days is 31 March 2012, the date Codex prints. applicationUntil 2012-03-31 as an exclusive end and the same repeal date are right; the start is rightly UNKNOWN. A search of the archived VLAREM II for 'gescheiden riolering' found no current two-way ban; art. 6.2.2.1.2 § 2 reads '...' and § 3 only requires separation at (re)laying. The record's short account of § 1 there leaves out the 250 m / third-party-land derogation, but only as a pointer. The text is presented as historical throughout.",
+      "attestation": {
+        "propositionSha256": "c7d09832f222579fbcdfde5912814ed6d2310ed0cfadf1e777f083afc8125948",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The quoted wording was repealed from 31 March 2012, so it applies to no construction company today; the record is a historical one and says so.",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.9,
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.5,
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "sourceSha256": "d138d41d37382c74da9674a7e66d67a50f557501c066e88e204ecfa15b903a3f"
+    },
+    {
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+      "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+    },
+    {
+      "sourceId": "flemish-environment-technical-update-decree-2011-12-23",
+      "sourceSha256": "e7f68d998da0765a5378f6fffc2c0d73552966a639e4441e124a9d70cd1afcbc"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ]
+}

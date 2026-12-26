@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e4426f80-5022-47a1-b895-15987bc028f6",
   "kind": "deadline",
-  "title": "CPR Article 96: staged application dates",
+  "title": "CPR Article 96: Regulation (EU) 2024/3110 applies from 8 January 2026, some listed provisions already from 7 January 2025, and Article 92 (penalties) only from 8 January 2027",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"],
   "evidence": [
@@ -18,34 +18,46 @@
     }
   ],
   "actor": {
-    "text": "Regulatory applicability assessor",
+    "text": "Anyone who must establish from when a provision of Regulation (EU) 2024/3110 applies.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Distinguish the general application date, early enumerated provisions and the later penalties article.",
+    "text": "Use 8 January 2026 as the general date of application; use 7 January 2025 for the provisions and annexes listed in Article 96 and 8 January 2027 for Article 92 (penalties).",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [
     {
-      "text": "General 8 January 2026; enumerated early provisions and annexes 7 January 2025; Article 92 on 8 January 2027.",
+      "text": "General date of application: 8 January 2026.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "From 7 January 2025: Articles 1 to 4, Article 5(1) to (7), Article 7(1), Article 9, Article 10, Article 12(1), first subparagraph, Article 16(3), Article 37(4), Article 63, Article 89 and Article 90, and Annexes I, II, III, IV, VII, IX and X.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "From 8 January 2027: Article 92 (penalties). It is a future rule until that day.",
       "evidenceIds": ["e1"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Draft reading of archived CPR Dutch text as published; package rq-db3a4a62ac3baba2696fa378f5967364. Verify authentic publication, amendments, referenced annexes and role-specific applicability.",
-    "Article 20 scope, Article 95 product-family transition and implementing acts, and Article 96 dates require separate verification. No verified product-specific effective period or executable rule. Empty arrays do not establish absence of conditions or exceptions."
+    "Article 20 scope and the Article 95 product-family transition and implementing acts require separate verification: a general date of application does not show from when a duty applies to a particular product family. No executable rule. Empty arrays do not establish absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4",
-    "propositionSha256": "ce43f69f78d6b283f512ee36148b4782a988ec2fedb13453fd5f306592f5ee75",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Arts. 95 and 96 of Regulation (EU) 2024/3110 were read in the saved Dutch text; the general date of 8 January 2026, the listed provisions from 7 January 2025 and Art. 92 from 8 January 2027 match. It fits the register entry, whose application dates it supplies."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-08",
+      "evidenceIds": ["e1"],
+      "note": "General date of application in Article 96, second paragraph. The listed early provisions apply from 7 January 2025; Article 92 (penalties) is a future rule until 8 January 2027."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

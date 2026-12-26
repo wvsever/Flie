@@ -1,0 +1,659 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-73d0f0f468ce48177893e83b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-fp1a"
+  },
+  "baseCommit": "a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+  "startedAt": "2026-12-25T02:31:00Z",
+  "completedAt": "2026-12-25T02:40:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    },
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "sourceSha256": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c"
+    },
+    {
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-0db511a2-727e-41f5-b144-526c6d900ecc",
+    "lk-2b7a85b3-4b7a-431c-bb8d-24b4a45391af",
+    "lk-589faf0f-8db4-4d20-95f9-9790de51c98f",
+    "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+    "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+    "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+    "lk-d4df1852-dff6-481a-b5a2-6c8e9a1d86f7",
+    "lk-f2e10be3-5150-4a3e-9cf2-701cf0181448",
+    "lk-fcf9a78d-f55b-4a0e-8b88-bc47d828e364"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0db511a2-727e-41f5-b144-526c6d900ecc",
+      "inputSha256": "665bb388dee986b27964f474bb6187c37288021b87a06f12c6dda8ab988bc113",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-927258782300066d2303876b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83e0d08655584ec53710c2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529410c9bf64c567f14a77e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "665bb388dee986b27964f474bb6187c37288021b87a06f12c6dda8ab988bc113",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The archived text addresses the operator of a closed distribution network and applies when: the network is a closed distribution network under article 1.1.3, 56°/2; it serves fewer than 100,000 downstream customers."
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-2b7a85b3-4b7a-431c-bb8d-24b4a45391af",
+      "inputSha256": "cdb78734e36c3f8041ebb4029c9dda6daf4a128654ae92e507b96d95d396735c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not mention that the eligible costs themselves are limited by article 8.7.2 §2, fourth paragraph. The sibling record lk-a2486e4f covers that rule.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that points to the rule on eligible costs.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d66bafffb7190909ca0425c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2810816b518b890a08cd77e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce32ac96281cee46b8ea16df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f124988ab0396b28cfffa2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64df17611362610e20d49c07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1227713a1370f5d9372cfe3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adcc1c07d759bae56b9c51c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1aa2e84f527437f3e7728db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f160816f90d0a736ae0cac30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6d3f98ed4390595b6caeb72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "cdb78734e36c3f8041ebb4029c9dda6daf4a128654ae92e507b96d95d396735c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The archived text addresses the authority granting support under title VIII and applies when: the support goes to an enterprise; it is not for building improvement, greenhouse gas reduction or district heating or cooling."
+      },
+      "dependencyDigests": {},
+      "notes": "Not archived and not read: European Commission guidelines on State aid for climate, environmental protection and energy 2022 (2022/C 80/01): not archived. The record states these gaps itself. They do not affect whether it states the archived text correctly, but they limit how far it can be applied."
+    },
+    {
+      "propositionId": "lk-589faf0f-8db4-4d20-95f9-9790de51c98f",
+      "inputSha256": "614a889e65230f386f7168abfddd4983ddd9fbe3a3a09afe51de0004af56015b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-927258782300066d2303876b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83e0d08655584ec53710c2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529410c9bf64c567f14a77e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6252877070c7aa6127bc6086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44849e3efcb7c61a2f614a21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a16ab1ee73d81c9cefec5a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "614a889e65230f386f7168abfddd4983ddd9fbe3a3a09afe51de0004af56015b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The archived text addresses the operator of a closed distribution network for electricity and applies when: the operator has no exemption from the regulator."
+      },
+      "dependencyDigests": {},
+      "notes": "Not archived and not read: Procedure and decisions of the Flemish Utilities Regulator on exemptions under article 4.6.1 of the Energy Decree: not archived. The record states these gaps itself. They do not affect whether it states the archived text correctly, but they limit how far it can be applied."
+    },
+    {
+      "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+      "inputSha256": "1394c31eeabe33b866db76013103f56236a90eb498b632e3447ddb0a3d1ac55a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The publication date of 10 August 2026 rests on e12, a passage of the Gazette copy that is registered as a secondary source. The verified Justel page of the same decree states \"Publicatie: 10 augustus 2026\" (passage p-b0944917b2c6e77705a46f36). The start date itself is right.",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Cite the Justel passage p-b0944917b2c6e77705a46f36 for the publication date.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7424b8cb0225f1f5d562c4dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6db403200fb7de955e2c989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7da455f2ad6172d83b58a7a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6150b9715ee7f61d4ea7bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43a419b99cb925f7dee013ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3582fc9841b941f41f82390",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cdbb51bf76a0e6569c83a70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de6b702bcbb263318d0de40c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-163de6604b830f67bf4d09d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e93ce65b2ae657aaaaac973b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78518074a30c1f232e1ecfe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcf1609e0e3e078d498675c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41f5adf44e85955ebb5413f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98e891945eb14fc361af3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-226a1e217a2fe787e9ba62ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7892f7b644bffa3d1931edd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c75010924bcb5af24624f945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528c294136df55aebbe1b2b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cca744d5272151192c9abab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cfe9a0ecc7596d79f15260d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2524cd2f109f4b3b3c2a05a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1394c31eeabe33b866db76013103f56236a90eb498b632e3447ddb0a3d1ac55a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The archived text addresses the designer or builder of overhead line supports and applies when: the support carries a low-voltage or first-category high-voltage overhead line; the situation is on or after 1 October 2026."
+      },
+      "dependencyDigests": {},
+      "notes": "Not archived and not read: Royal decree of 5 March 2023 amending AREI Book 3: not archived; Official consolidated AREI Book 3 with the text in force from 1 October 2026: not archived. The record states these gaps itself. They do not affect whether it states the archived text correctly, but they limit how far it can be applied."
+    },
+    {
+      "propositionId": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+      "inputSha256": "decd49cad19d811e1dcb7661184a34941bdc9d7564ce4a577455bec5874cfccc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The publication date of 10 August 2026 rests on e11, a passage of the Gazette copy that is registered as a secondary source. The verified Justel page of the same decree states \"Publicatie: 10 augustus 2026\" (passage p-b0944917b2c6e77705a46f36). The start date itself is right.",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Cite the Justel passage p-b0944917b2c6e77705a46f36 for the publication date.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The note says that article 20 \"now\" requires a calculation only for normal maximum wind and reduced wind. This suggests a change for first-category lines, but the old point d.2 already asked only for these two for the first category (passage p-c75010924bcb5af24624f945).",
+          "proposedCorrection": "Say that these two wind cases remain the ones to calculate for these lines.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8561c9d579ec47e868d24e1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1733c44866731c63e4306ee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e13d9cb3a07979bae0b41847",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6150b9715ee7f61d4ea7bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43a419b99cb925f7dee013ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-163de6604b830f67bf4d09d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e93ce65b2ae657aaaaac973b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78518074a30c1f232e1ecfe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcf1609e0e3e078d498675c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41f5adf44e85955ebb5413f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98e891945eb14fc361af3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-226a1e217a2fe787e9ba62ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-528c294136df55aebbe1b2b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad0eb3901db285a83294aee8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fb4b40ba18b0e7e8222144c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f4c67393bf7676b404aa15d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cca744d5272151192c9abab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cfe9a0ecc7596d79f15260d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2524cd2f109f4b3b3c2a05a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1ce09d63685d8c210626579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c75010924bcb5af24624f945",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "decd49cad19d811e1dcb7661184a34941bdc9d7564ce4a577455bec5874cfccc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The archived text addresses the designer or builder of overhead lines and applies when: the line is a low-voltage or first-category high-voltage overhead line; the situation is on or after 1 October 2026."
+      },
+      "dependencyDigests": {},
+      "notes": "Not archived and not read: Royal decree of 5 March 2023 amending AREI Book 3: not archived; Official consolidated AREI Book 3 with the text in force from 1 October 2026: not archived; Ministerial decree setting values for conductors with a special structure, if one exists: not found. The record states these gaps itself. They do not affect whether it states the archived text correctly, but they limit how far it can be applied."
+    },
+    {
+      "propositionId": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+      "inputSha256": "ff23eca0de5307fea54f3c98980b5445467272ab2fe421b93168799e8be7fef8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/authorityType",
+          "explanation": "The optional field authorityType is absent, while the related records state LEGISLATION.",
+          "proposedCorrection": "Add authorityType LEGISLATION.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3f613257eaab63d48fce4fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7acb51fee039c93c0d61c2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6252877070c7aa6127bc6086",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ff23eca0de5307fea54f3c98980b5445467272ab2fe421b93168799e8be7fef8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The archived text addresses the applicant for a closed distribution network and applies when: the network goes beyond the boundaries of the own site; it is not yet laid."
+      },
+      "dependencyDigests": {},
+      "notes": "Not archived and not read: Rules of the Flemish Utilities Regulator under article 4.6.1 §3 on notification and authorisation: not archived. The record states this gap itself."
+    },
+    {
+      "propositionId": "lk-d4df1852-dff6-481a-b5a2-6c8e9a1d86f7",
+      "inputSha256": "5ec68258c3af3f8103e34c9a4d73ab38deaf03df42fc6ac0ab2e2d17e3dcd1ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-927258782300066d2303876b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83e0d08655584ec53710c2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529410c9bf64c567f14a77e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6252877070c7aa6127bc6086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44849e3efcb7c61a2f614a21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a16ab1ee73d81c9cefec5a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5ec68258c3af3f8103e34c9a4d73ab38deaf03df42fc6ac0ab2e2d17e3dcd1ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The archived text addresses the operator of a closed distribution network for electricity and applies when: the charging points are not private points only for own use; the operator has no exemption from the regulator."
+      },
+      "dependencyDigests": {},
+      "notes": "Not archived and not read: Procedure and decisions of the Flemish Utilities Regulator on exemptions under article 4.6.1 of the Energy Decree: not archived. The record states these gaps itself. They do not affect whether it states the archived text correctly, but they limit how far it can be applied."
+    },
+    {
+      "propositionId": "lk-f2e10be3-5150-4a3e-9cf2-701cf0181448",
+      "inputSha256": "96e20625079b80ab18d2e74bb6b314802755b99bc41822cce63e1339e539cdb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3b2c95046670002285af0e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5f6bb7c19b6c336645e7c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78bd27882ef3bd0999971848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f8db692afae375b98edef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8dac971950db921e6e7e752",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "96e20625079b80ab18d2e74bb6b314802755b99bc41822cce63e1339e539cdb9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The archived text addresses the electricity or natural gas network operator and applies when: the land is private and undeveloped; the Flemish Government has declared public utility for the case; two months' notice was given."
+      },
+      "dependencyDigests": {},
+      "notes": "Not archived and not read: Decisions of the Flemish Government declaring public utility in individual cases: not archived. The record states these gaps itself. They do not affect whether it states the archived text correctly, but they limit how far it can be applied."
+    },
+    {
+      "propositionId": "lk-fcf9a78d-f55b-4a0e-8b88-bc47d828e364",
+      "inputSha256": "0fdce879dd79e6b8303beb182b58a11a8622acdabc222602945c30750e9d7c21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ecdc97e70d28a2591f55cf0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a07e59abe6ce6a257cf4663e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a516c142be9f0ba47cdf26b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b2c95046670002285af0e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5f6bb7c19b6c336645e7c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78bd27882ef3bd0999971848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f8db692afae375b98edef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8dac971950db921e6e7e752",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0fdce879dd79e6b8303beb182b58a11a8622acdabc222602945c30750e9d7c21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The archived text addresses the distribution network operator and applies when: the installation is part of the distribution network; all five conditions of article 3.1.41/1 are met; two months' notice was given."
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.2,
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.3,
+      "detail": "run by the remote factory executor at a7fa2c33067a41a11af2931a37f8e1e34ffb01d6"
+    }
+  ],
+  "notes": "Judged from the blind bundle and the archived sources only. No earlier reviews, corrections notes or issues were opened."
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7db4f69107d2d929a815f354",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T06:39:09Z",
+  "completedAt": "2026-12-25T06:46:33Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ],
+  "assigned": ["lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd"],
+  "items": [
+    {
+      "propositionId": "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd",
+      "inputSha256": "7b2e935a9291323df4034465cec1c863eae3bd6c2c5d02a408a851e27c38650a",
+      "outputSha256": "723b6c7c76e72cb88e605c03bf5b00fa095a9d228fe2e439daf8599e817eee0b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.2.8.11 VLAREMA (version 1191427, from 2012-06-01) provides that devices and parts of devices containing less than 1 litre of PCBs must be removed at the end of their useful life. That is a specific timing rule for small devices that differs from the general 'as soon as possible' of art. 5.2.8.4, § 1, 5°. The record mentions only the stricter rule for inventoried devices over 1 litre (art. 5.2.8.5). Read alone, it tells a holder of small PCB capacitors (common in buildings a contractor works on or occupies) to remove them as soon as possible. The relation between the two articles is not stated, and the active record lk-7b268826-51fe-4b74-b1d7-5428d26e8dcb is not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation (or an exception with a quotation of art. 5.2.8.11, passage p-c5b6bd54ce2227a44c9f78ec) stating that devices with less than 1 litre of PCBs must be removed at the end of their useful life under art. 5.2.8.11 (lk-7b268826). State that how this combines with the 'as soon as possible' duty of § 1, 5° is not settled, rather than present § 1, 5° as applying unqualified to every device.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Archived art. 5.2.8.11 (Codex version 1191427, from 1 June 2012, no end date) reads 'Apparaten en onderdelen van toestellen die minder dan 1 liter pcb's bevatten, moeten worden verwijderd op het einde van hun gebruiksduur.' Neither art. 5.2.8.4 nor art. 5.2.8.11 says how the two relate. Added it as evidence e6 and a second timing entry stating the end-of-useful-life rule for devices under 1 litre and that its relation to the 'as soon as possible' duty of § 1, 5° is left open (§ 1, 5° not stated as applying unqualified to such devices); added a limitation pointing to lk-7b268826-51fe-4b74-b1d7-5428d26e8dcb. No typed relationship added, since the text does not state an exception.",
+          "resolutionEvidence": ["e6", "p-c5b6bd54ce2227a44c9f78ec", "p-3111f2c840b02baaa6de3ca8"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says it was not verified whether the version is still in force 'on 9 December 2026', while verifiedOn is 2026-12-24. The archived consolidation shows no end date and no future version of art. 5.2.8.4.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Align the date with verifiedOn and state that the archived consolidation shows no end date or future version.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. The archived Codex table of contents shows art. 5.2.8.4 only as '5.2.8.4. (01/06/2012 - ...)' (version 1191420, EindDatum null). Limitation 0 now says the archive records no end date and no later version, and that amendments after the archived consolidation were not checked; the '9 December 2026' wording is removed and verifiedOn set to 2026-12-25.",
+          "resolutionEvidence": ["e1", "p-3111f2c840b02baaa6de3ca8"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f3] The definition of a PCB-containing device (art. 1.2.1 § 2, 63°) presumes devices that may contain PCBs to be PCB-containing unless the contrary can reasonably be assumed. That widens who is a holder and is worth stating.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the 63° presumption to the actor or the limitations, with a quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 1.2.1, § 2, 63° (version 1546414, from 23 July 2026) is quoted as e5, including 'Tenzij redelijkerwijs het tegendeel kan worden aangenomen, worden toestellen die mogelijk pcb's bevatten als pcb-houdende apparaten beschouwd'; the actor text now states the definition and this presumption.",
+          "resolutionEvidence": ["e5", "p-0356f74ee647624047d716e0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b6bd54ce2227a44c9f78ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c9c0ada545d8e0344a64f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3e2a93dd504db865be6e2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREMA and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 5.2.8.11 and the 63° presumption added; currency note corrected."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10051 propositions, worktree at main 908d450c673e with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10051 records, 4373 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-d63eb51e-bdbc-4793-b565-7648aacf7e5f and validate.history fr-ce84c701-d89d-454f-a7ce-12d1f4c92aea",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main d0d5e2a87802, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 7b2e935a9291 -> 723b6c7c76e7"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-7db4f69107d2d929a815f354, fence 2742 (scope improvement:lp-96d5986099707e9848a6df39), routed by improvement.plan fr-00ff3a1c-0e7e-49d0-bf37-051fc7aa1747. Findings handled: claude-w25-rev-b INITIAL_REVIEW f1 (MAJOR), f2 and f3 (MINOR), all resolved; claude-w25-rev-a had no findings. No split or merge. Twins not edited (outside the package): lk-815cb006-c17d-4baf-b8bb-92787a73684e, lk-1d9be1b2-6f99-488f-800f-fcf7f7354251 and lk-7b268826-51fe-4b74-b1d7-5428d26e8dcb keep the stale 'still in force on 9 December 2026 ... not verified' note; lk-815cb006 and lk-1d9be1b2 also lack the 63° presumption."
+}

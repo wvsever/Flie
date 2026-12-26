@@ -25,4 +25,19 @@ Reusing a work order's photos, which would keep them past their period or lose t
 
 ## Consequences
 
-A photo of a place can still show a person; the page asks for none. Not built: a supervisor's report from the site, letters to the insurer, and terms counted in hours. For a specialist: how long a settled claim should stay.
+A photo of a place can still show a person; the page asks for none. Not built: a supervisor's report from the site, letters to the insurer and terms counted in hours (both built later, see the amendments). For a specialist: how long a settled claim should stay.
+
+## Amendment: a letter to the insurer (25 December 2026)
+
+Accepted by the agent for [BC73](../belgian-construction/bc73.md) under the decision above. No migration.
+
+- An open file offers one draft letter, to print or copy. Until the day the insurer was told is recorded, it is the report; after that it asks how far the claim is, for the claim number when there is none, or how a paid amount was worked out.
+- It holds only what the office typed. A missing insurer or policy number stays a dotted line. The company's own share and own days are left out.
+- Flie sends nothing, stores no letter and does not say whether the policy covers the damage or which form it asks for. The office checks that with its policy.
+
+## Amendment: a term in hours (25 December 2026)
+
+Accepted by the agent for [BC73](../belgian-construction/bc73.md) under the decision above. No migration.
+
+- The count also takes hours, from a day and a time. It counts the hours that really pass in the company's time zone, so a clock change moves the time on the clock by an hour. Nights, weekends and public holidays count; a day off is named and never moves the end.
+- The file still keeps only the last day to tell the insurer. The time is shown and not stored, and the page says so.

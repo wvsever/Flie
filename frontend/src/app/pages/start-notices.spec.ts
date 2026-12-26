@@ -31,6 +31,7 @@ const START: ComingStart = {
       gipodReference: null,
       gipodRequestedOn: null,
       gipodEnteredOn: null,
+      hasFile: false,
       version: 3,
     },
   ],

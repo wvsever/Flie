@@ -23,6 +23,8 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
   const workerContext = await browser.newContext();
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  // Today's cards still load after the greeting and push the button down, away from a click.
+  await worker.waitForLoadState('networkidle');
   const timeOff = worker.getByRole('region', { name: 'Time off' });
   await timeOff.getByRole('button', { name: 'Ask for time off' }).click();
   await timeOff.getByLabel('Reason').selectOption({ label: 'Holiday' });
@@ -60,8 +62,15 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
   await mapping.getByLabel('Name of the payroll format').fill('Example payroll CSV');
   await mapping.getByLabel('Hours worked', { exact: true }).fill('EX-100');
   await mapping.getByLabel('Holiday', { exact: true }).fill('EX-200');
+  // What the file would hold with these codes, on a made-up week, before anything is saved.
+  await mapping.getByText('Try the codes with an example').click();
+  await mapping.locator('[data-code="EX-100"] input').fill('1:00');
+  await expect(mapping.locator('[data-code="EX-100"] [data-state="different"]')).toBeVisible();
+  await expectNoAxeViolations(admin);
   await mapping.getByRole('button', { name: 'Save as new version' }).click();
-  await expect(mapping.getByRole('status')).toContainText(/Version \d+ saved\./);
+  await expect(
+    mapping.getByRole('status').filter({ hasText: /Version \d+ saved\./ }),
+  ).toBeVisible();
   await expect(mapping).toContainText('Holiday: EX-200');
   await expectNoAxeViolations(admin);
 
@@ -83,7 +92,7 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
   expect(download.suggestedFilename()).toMatch(/^flie-payroll-\d{4}-\d{2}-\d{2}-v\d+\.csv$/);
   const csv = await readFile(await download.path(), 'utf8');
   expect(csv.split('\r\n')[0]).toBe(
-    '"week_start","worker_id","worker_name","date","kind","code","minutes","hours","whole_day","mapping_version","format_name","day_off","wage_category","crew_leader","minutes_over_8h_day","minutes_over_9h_day","minutes_over_40h_week","day_type"',
+    '"week_start","worker_id","worker_name","date","kind","code","minutes","hours","whole_day","mapping_version","format_name","day_off","wage_category","crew_leader","minutes_over_8h_day","minutes_over_9h_day","minutes_over_40h_week","day_type","minutes_20h_22h","minutes_22h_06h"',
   );
   expect(csv).toContain(`"Robin Worker (demo)","${day}","holiday","EX-200"`);
 

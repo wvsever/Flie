@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9357d3ca-2b90-4708-91bf-53b088598a04",
   "kind": "threshold",
   "title": "Omgevingsvergunningsbesluit addendum B25a questions 22-28 (version from 1 December 2025): the form sizes the infiltration facility at a minimum of 33 litres per m² of draining surface Z and a minimum area of 8% of Z (Z divided by 12.5), requires a groundwater-level measurement and at least three infiltration tests when Z exceeds 1000 m² and the facility is deeper than 50 cm, asks for justification of an underground facility, and where infiltration is technically impossible and Z exceeds 1000 m² requires a buffer of at least 43 litres per m² with a maximum discharge of 5 l/s/ha",
@@ -65,6 +65,16 @@
       "versionStart": "2025-12-01",
       "versionEnd": "",
       "quote": "Als uw voorziening het minimale volume of de minimale oppervlakte, vermeld in vraag 23, niet bereikt, toont u gemotiveerd aan dat de oplossing die u voorstelt, een afdoende buffer- en infiltratiecapaciteit heeft."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-permit-annexes-ministerial-amendment-2025-11-21",
+      "sourceSha256": "b70ae8cbce8a9665782c21276e0c2457d643f2a2e1f34d8e028adac8bbba80c8",
+      "passageId": "p-ae27f9f84c4f58008ac03cef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op vergunningsaanvragen die zijn ingediend vóór 1 december 2025, zijn de bijlagen bij het besluit van de Vlaamse Regering van 27 november 2015 tot uitvoering van het decreet van 25 april 2014 betreffende de omgevingsvergunning, zoals van kracht op 30 november 2025, van toepassing."
     }
   ],
   "actor": {
@@ -120,5 +130,26 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-12-01",
+      "evidenceIds": ["e1", "e4", "e7"],
+      "note": "Start of the archived Codex Vlaanderen version of annex 2 of the Environmental Permit Government Decree of 27 November 2015 that holds addendum B25a. Under Art. 8 of the Ministerial Decree of 21 November 2025, permit applications filed before 1 December 2025 keep the earlier annexes. The sizing rules in Arts. 8 and 9 of the Rainwater Regulation 2023 are older, and the earlier form may have asked the same."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  },
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Split by form branch: questions 22 to 26 (infiltration facility, mirroring art. 8 of the Rainwater Regulation 2023) and questions 22, 27 and 28 (buffer facility where infiltration is technically impossible and Z exceeds 1000 m², mirroring art. 9) have separate triggers and consequences. Original text and history are kept.",
+    "successorIds": [
+      "lk-52be1a2a-50e5-4df6-aacf-57b2f1316c3f",
+      "lk-c3f4bec7-a797-4768-b4d0-394e484ab431"
+    ]
+  }
 }

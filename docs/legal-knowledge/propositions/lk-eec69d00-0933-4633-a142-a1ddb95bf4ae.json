@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae",
   "kind": "deadline",
-  "title": "AI Act Article 73(4): in the event of a person's death, the report must be made immediately once a causal link with the high-risk AI system is established or suspected, and at the latest ten days after awareness of the serious incident",
+  "title": "AI Act Article 73(4), future rule (high-risk classification starts on 2 December 2027 for Annex III systems and on 2 August 2028 for Annex I systems): in the event of a person's death, the report must be made immediately once a causal link with the high-risk AI system is established or suspected, and at the latest ten days after awareness of the serious incident",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
   "evidence": [
@@ -145,6 +145,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I als AI-systemen met een hoog risico zijn aangemerkt"
+    },
+    {
+      "id": "e15",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onverminderd de toepassing van artikel 5 als bedoeld in artikel 113, derde alinea, punt a), is deze verordening alleen van toepassing op operatoren van AI-systemen met een hoog risico, met uitzondering van de in lid 1 van dit artikel bedoelde systemen, die vóór de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III in de handel zijn gebracht of in gebruik zijn gesteld, indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan."
+    },
+    {
+      "id": "e16",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In ieder geval ondernemen de aanbieders en gebruiksverantwoordelijken van AI-systemen met een hoog risico die bedoeld zijn om door overheidsinstanties te worden gebruikt, de nodige stappen om uiterlijk op 2 augustus 2030 aan de eisen en verplichtingen van deze verordening te voldoen."
+    },
+    {
+      "id": "e17",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden AI-systemen die componenten zijn van de bij de in bijlage X vermelde rechtshandelingen opgezette grootschalige IT-systemen die vóór 2 augustus 2027 in de handel zijn gebracht of in gebruik zijn gesteld, uiterlijk op 31 december 2030 in overeenstemming met deze verordening gebracht."
     }
   ],
   "actor": {
@@ -177,6 +207,14 @@
     {
       "text": "High-risk systems under Article 6(1) related to products under Annex I, section B: Article 73 is not among the provisions that apply to them (Article 2(2)).",
       "evidenceIds": ["e9"]
+    },
+    {
+      "text": "Existing systems (Article 111(2)): where a high-risk system was placed on the market or put into service before the application date for Chapter III given in Article 113, the Regulation applies to its operators only if the design of the system is significantly changed from that date. Providers and deployers of high-risk systems intended for use by public authorities must in any case take the necessary steps to comply by 2 August 2030.",
+      "evidenceIds": ["e15", "e16"]
+    },
+    {
+      "text": "Article 111(2) does not cover the systems of Article 111(1): AI components of the large-scale IT systems set up under the acts in Annex X, placed on the market or put into service before 2 August 2027. These must be brought into line with the Regulation by 31 December 2030.",
+      "evidenceIds": ["e15", "e17"]
     }
   ],
   "timing": [
@@ -204,7 +242,7 @@
     "The general duty and the 15-day limit are in lk-3cda3b61-f1c4-474f-8cea-5184bca443e5; the staged dates in lk-a0e931a9-797c-4080-8aa1-289a836b9dc2. Article 73(6) (investigation after the report), Article 60(7) (testing in real-world conditions) and the deployer duty to inform the provider in Article 26(5) are not restated. The Commission guidance announced in Article 73(7) was not found in the archive or read. The text counts in days and does not say here how the period is calculated.",
     "Read in the archived Dutch consolidated text of 27 July 2026 (source eu-ai-act-regulation-2024-1689). The amending Regulation (EU) 2026/1744 was read only through its effect in that text (mark M1); the authentic Official Journal texts are not archived and were not read. No classification of Flie is inferred.",
     "Research proposition, not validated; no executable compliance rule. Empty arrays do not establish absence of other conditions or exceptions.",
-    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b26-im2): created as an atomic successor of lk-ecc3f7f8-290d-4268-9af6-9e8ccf735c4f, which joined the two accelerated reporting deadlines. Not yet independently reviewed."
+    "UNKNOWN: Article 111(2) refers to one application date for Chapter III, but Article 113 gives that chapter more than one. The archived text does not say in words which date counts for which system."
   ],
   "relationships": [
     {
@@ -220,5 +258,18 @@
       "note": "Same report as in that record; this time limit applies notwithstanding the general limit of Article 73(2)."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2028-08-02",
+      "evidenceIds": ["e12", "e13", "e14"],
+      "note": "Future rule. Article 73 itself applies from the general date, 2 August 2026 (Article 113, second paragraph), but this duty needs a high-risk AI system, and the rules that classify systems as high-risk apply only from 2 December 2027 (Annex III systems) and 2 August 2028 (Annex I systems). The record covers both groups, so the later date is given: for Annex III systems the duty already applies from 2 December 2027. Whether Article 73 has any effect before then is uncertain; Article 113 does not say so."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

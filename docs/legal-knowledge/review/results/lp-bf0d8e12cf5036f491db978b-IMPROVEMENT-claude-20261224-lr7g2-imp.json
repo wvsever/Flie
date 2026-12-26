@@ -1,0 +1,958 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bf0d8e12cf5036f491db978b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "beacd6b594dfe302d502810ac99fc183288ae357",
+  "startedAt": "2026-12-24T16:13:14Z",
+  "completedAt": "2026-12-24T16:13:14Z",
+  "assigned": [
+    "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+    "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+    "lk-39b8ad1f-1ddb-400d-807d-d98cae8550fd",
+    "lk-43826326-b270-4e54-a22a-4af35ab12520",
+    "lk-4d4df839-871a-46bc-9d47-8934e505843d",
+    "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+    "lk-6540f0df-2a16-4299-956e-722ddb0b395c",
+    "lk-67be3567-b749-4481-b104-157b6a8b0aef",
+    "lk-68f21792-e93a-4de1-aff5-e97061e467a2",
+    "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+    "lk-93f9a781-c4fd-4afe-a204-10c0b8a4ce01",
+    "lk-a737f6c1-ce47-48ab-839e-67a4e89d8b45",
+    "lk-b18f1288-1abf-4994-9411-b8616a268719",
+    "lk-b72da3c7-1787-403e-8da5-2afb7f553793",
+    "lk-b8c62e17-d86d-4673-86d4-9ed69327d93c",
+    "lk-b9f52ff1-9433-4230-af34-ef4c5945fe34",
+    "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+    "lk-cac3c222-329a-44f3-9796-ba332ae18595",
+    "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+    "lk-dc71afc9-dcf8-4124-b83e-682be982db41",
+    "lk-e2f6b108-a02e-4c99-b57d-175d8ec57e2a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+      "inputSha256": "70390c60a6cb3fd77e01fd7bd0763cc35a1b2010b53dee1776c4cda79c6c17f0",
+      "outputSha256": "f164876f69f6a5b3f23d191d2a521cf54b459c057b464784eb446d162a9bc6af",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 30ter, § 5, treats the user of an agency worker as the employer, so the user can owe the three months of pay; the record did not say so. The duty to give written reasons on request was also missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both added to the exception on non-renewal.",
+          "resolutionEvidence": ["p-2c0fc8ccebccaa5327cf0782"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The dismissal ban lacked the burden of proof on the employer, and the six-month sum lacked its relation to other indemnities (art. 30ter, § 4).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action and quantity completed.",
+          "resolutionEvidence": ["p-2c0fc8ccebccaa5327cf0782"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+      "inputSha256": "4dcb543de7e2ac88018ab249c68a1b8c446953e11391d1fe7aa80505432508ba",
+      "outputSha256": "842726837d8f704731d4bb5f0f87b7127d4401517d3e4537be732cfdc12bec91",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "Art. 12 allows the work of 3° and 4° on Sunday only in so far as normal operation does not make it possible on another day; the exception for young workers left that condition out.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition is added with its quote.",
+          "resolutionEvidence": ["p-cb2041321b97f068b281ac6e"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation left open whether a decree under art. 32, § 2, exists.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names the decree of 23 May 1972 as reported by secondary sources and not verified in the archive.",
+          "resolutionEvidence": ["p-267d9e455235e379c9137f5f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-39b8ad1f-1ddb-400d-807d-d98cae8550fd",
+      "inputSha256": "cf02bd37d876d9560f95358b5aed559d31020ba0242a9641ec46d7cfc38c57bf",
+      "outputSha256": "c3f70bed629da28b1cbf92aefd502dd93ca5df2fc9cbbf368d4727570b2c31dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The King has reportedly used art. 32, § 2, for young workers in retail shops, the very subject of the record, while the record said this was not checked and concluded that the work is closed to them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception points to the reported decree; the limitation reports the decree of 23 May 1972 as amended by that of 19 April 2026 as secondary and unverified, because neither is archived, so nothing of it is stated as law.",
+          "resolutionEvidence": ["p-267d9e455235e379c9137f5f"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The opening condition of Labour Act art. 12 (work not possible on another day of the week) was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition added with a quotation of art. 12.",
+          "resolutionEvidence": ["p-cb2041321b97f068b281ac6e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-43826326-b270-4e54-a22a-4af35ab12520",
+      "inputSha256": "f190ba3a4a6ac6b0d0c26cef2f89c82444b2a182832e662acd501b48ad88fc2b",
+      "outputSha256": "eca5ec3731c36168b9554ee5970046a269486e23de83271833db9d2e9bc1587b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation said the rule matters only by analogy or to companies that perform removals, although art. 35/15, § 3, opens the database to anyone who has, or considers having, removals done by a contractor.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation says that it applies directly to such a construction company; the action states the purposes of the consultation.",
+          "resolutionEvidence": ["p-4ee3ee9cb436da1745fa55c1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4d4df839-871a-46bc-9d47-8934e505843d",
+      "inputSha256": "df8b3a3efcea5de6e60488a054a0a35976ab920abd674f7654a0d8fab6927ad0",
+      "outputSha256": "e9492e9b1ad390091241bd8ccf480434fec46a3e6c2dd5d0346d92c696137f4c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The King has reportedly used art. 32, § 2, for young workers in retail shops, the subject of the record, while the record said this was not checked and concluded that the work is closed to them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception points to the reported decree; the limitation reports it as secondary and unverified, because it is not archived, and leaves hairdressing salons UNKNOWN.",
+          "resolutionEvidence": ["p-267d9e455235e379c9137f5f"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The opening condition of Labour Act art. 12 (work not possible on another day of the week) was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition added with a quotation of art. 12.",
+          "resolutionEvidence": ["p-cb2041321b97f068b281ac6e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+      "inputSha256": "d69f9412b4b00647e5490fa73d11f77b7354cb2259226b1ef5dd08e98f69c6bf",
+      "outputSha256": "c8a5e9cc7e8e65f4a975d832a8c42d98ef17a202c73e4293a791df771f9099ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 11, fourth paragraph, forbids overlap with any catch-up rest granted under chapter III of the Labour Act. The record limited this to catch-up rest for Sunday work, so one rest day could wrongly be counted for both a holiday and overtime.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now names all catch-up rest of chapter III, with arts. 16 and 26bis as examples.",
+          "resolutionEvidence": [
+            "p-ea43371c55879a264aada94d",
+            "p-b1b2620b0375fa0dd3c87764",
+            "p-56896541c7333c44d793c993"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The opening condition of art. 12 (not possible on another day of the week) was missing for young workers.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition added.",
+          "resolutionEvidence": ["p-cb2041321b97f068b281ac6e"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/8",
+          "explanation": "The limitation said it was not checked whether a decree under art. 32, § 2, exists. Secondary sources report one, but its text is not archived.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation names the decree as reported by secondary sources and not verified in the archive.",
+          "resolutionEvidence": ["p-fa4504dd88c364e53a767f6e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea43371c55879a264aada94d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa4504dd88c364e53a767f6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6540f0df-2a16-4299-956e-722ddb0b395c",
+      "inputSha256": "98de77cdb6264bca0ae2b0fc00a249bd9a61a6b166df178ab902ae43af5498b2",
+      "outputSha256": "1c80f16fee9463cc1e10061e3b986742c5c60d9604465a8a88ef00fca2549355",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 26bis, § 2bis was missing: at the worker's timely request 91 hours a year (130 or 143 by procedure) need no catch-up rest, so the duty was stated too widely.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exceptions state § 2bis with its time limit and the PC 124 rules of agreement 123050; title, action, quantities and limitations refer to them.",
+          "resolutionEvidence": ["p-121770d601780853e9c32a7a", "p-ad8134cffde1053909ca2b1b"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 26bis, § 2bis was missing: at the worker's timely request 91 hours a year (130 or 143 by procedure) need no catch-up rest, so the duty was stated too widely.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exceptions state § 2bis with its time limit and the PC 124 rules of agreement 123050; title, action, quantities and limitations refer to them.",
+          "resolutionEvidence": ["p-121770d601780853e9c32a7a", "p-ad8134cffde1053909ca2b1b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad8134cffde1053909ca2b1b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-67be3567-b749-4481-b104-157b6a8b0aef",
+      "inputSha256": "d269d1a7ffe280019f61ba131d8712b38f16da9c0160d7c94f9361ac4951af78",
+      "outputSha256": "4830661b4287cc96a2b2a7e1943a0c2b8d5f399c3d80fee59eacd8255fa65c92",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The King has reportedly used art. 32, § 2, for young workers in retail shops, the very subject of the record, while the record said this was not checked and concluded that the work is closed to them.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception points to the reported decree; the limitation reports the decree of 23 May 1972 as amended by that of 19 April 2026 as secondary and unverified, because neither is archived, so nothing of it is stated as law.",
+          "resolutionEvidence": ["p-267d9e455235e379c9137f5f"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The condition presented the Act of 22 June 1960 as current; it is reported to be repealed by the Act of 10 November 2006.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition marks the reference as the wording of art. 3 and a limitation reports the repeal as secondary and unverified, because the 2006 Act is not archived.",
+          "resolutionEvidence": ["p-585fae5eb234cf519fc00fac"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The opening condition of Labour Act art. 12 (work not possible on another day of the week) was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition added with a quotation of art. 12.",
+          "resolutionEvidence": ["p-cb2041321b97f068b281ac6e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585fae5eb234cf519fc00fac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-68f21792-e93a-4de1-aff5-e97061e467a2",
+      "inputSha256": "86cb1f4f592386eb3d4cabf8db3638d325dabbd5fe160feb73739bf670ae6be8",
+      "outputSha256": "f5a3e2d979b01a9c223dc38cf86fcea75e8681eabf351544506bdfd52abaab02",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The exception allowed holiday work wherever Sunday work is allowed and referred to the linked record for catch-up rest only. Young workers (Labour Act art. 32) and construction works under the Act of 6 April 1960 (arts. 4 and 5) have narrower rules, so a construction company could rely on too wide an exception.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both narrower rules added with quotations; the linked record is named for the details.",
+          "resolutionEvidence": [
+            "p-267d9e455235e379c9137f5f",
+            "p-986609faabbe7913c762783c",
+            "p-fe1d1ca5e81626ec3fc990c0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+      "inputSha256": "91b1c416d4c983d978001c3f6599df4621c6beec340e9d6bbf38bfcd3e9f6420",
+      "outputSha256": "30d9c0d780d816a882b45500b42e0eba6ed682281d9901d7643d35c437985423",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 35/14, 2°, defines as principal anyone who orders the work for payment, so also a construction company that orders removals.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor and limitation state this.",
+          "resolutionEvidence": ["p-1ff764d49b8bd4664402c844"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-93f9a781-c4fd-4afe-a204-10c0b8a4ce01",
+      "inputSha256": "d9aa066306b2d2bcf0f777bdfb35861073b3827035300351bf78fedbb4296017",
+      "outputSha256": "754134b5c2e690c9f01af0c7578974bca8170a7809dc3f35e39505ffd129c328",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation let a reader conclude that no construction company meets a listed committee, while art. 35, § 5, 2° also lists the auxiliary committee for white-collar workers.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation and /exceptions/1 name that committee; how an undertaking with only part of its staff under a listed committee is treated stays UNKNOWN, because the text does not say.",
+          "resolutionEvidence": ["p-d2468476d92d8240d8cc36be"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2468476d92d8240d8cc36be",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a737f6c1-ce47-48ab-839e-67a4e89d8b45",
+      "inputSha256": "d131d036c7a046754cff51519d04e6064428980e8aee07da9587ea427183aa48",
+      "outputSha256": "63bc2197ba3f45f23b83fd53d4179fbda6959c1b8e46bbace550be8c0c9f2976",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6 of the PC 124 flexi-job agreement of 15 October 2026 says that no sectoral fund contributions are due for flexi-job workers; the record gave amounts for all manual workers without this exception.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "An exception states the exemption, its period and the RSZ table. A limitation states that no decree making the agreement generally binding is archived.",
+          "resolutionEvidence": [
+            "p-e14c380063eee24b2bc23893",
+            "p-aa28c3572e19e38f7dad0588",
+            "p-81adee40570179287ab541c3",
+            "p-43803c41e23c3814476710f5",
+            "p-e94e3231a2fd2049aec1685c",
+            "p-d0887930aeafcb8e61b6de9f",
+            "p-e193ee9a801d2969ed8c7dda"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The RSZ tables show 13.27% and 14.77%, more than the 10.27% + 0.40% stated. The link of the remaining 2.60 points to the rest-day contribution is not in the table.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The quantity gives both totals as RSZ instruction; the limitation marks the match with the 2.6% contribution as an inference.",
+          "resolutionEvidence": [
+            "p-acf4ef56f163ec57aaf8c09c",
+            "p-f62dfb786e1af6068d8b30cb",
+            "p-38f4bc3f882cf86bc8b4c4f1",
+            "p-14076ff1293f4eedae72d238"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The archived RSZ table for the first quarter of 2027 gives the amounts, a new reduced contribution and the end of the under-25 reduction for new hirings.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A quantity gives the amounts for the first quarter of 2027, marked as RSZ instruction because the agreement itself is not archived.",
+          "resolutionEvidence": ["p-38f4bc3f882cf86bc8b4c4f1", "p-e193ee9a801d2969ed8c7dda"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e94e3231a2fd2049aec1685c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0887930aeafcb8e61b6de9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e193ee9a801d2969ed8c7dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acf4ef56f163ec57aaf8c09c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f62dfb786e1af6068d8b30cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f4bc3f882cf86bc8b4c4f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+      "inputSha256": "f0b78860a088ed2a68f6a1e5c5ec7bb264ab4f8bca713643c7a930d2aa49be88",
+      "outputSha256": "f1687f8ad43f30f8a605b2b56bee05f50f1b0352f9d94109db6b21e2685f6b77",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 5 of the CLA of 22 December 2005 limits all its provisions to workers employed full-time; the record allowed the longer week for any manual worker.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor and a condition state the limit; an outdated limitation on the accession procedures was removed.",
+          "resolutionEvidence": ["p-4cbccd595557cf3aa1728443"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b72da3c7-1787-403e-8da5-2afb7f553793",
+      "inputSha256": "42d7aa1e18c0d6ebbac0d66a58d5c8a3eae6340448702fad739829b9624eed25",
+      "outputSha256": "f75af521fcf5c166fb396322574935349f2c7ae53d2a2f1f537ae9980f42b297",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation said the rule matters only by analogy or to companies that perform removals, although art. 35/6/6 makes anyone who orders removals work for payment a principal.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation and the actor say that a construction company ordering removals is itself a principal; the private-purposes exclusion of art. 35/6/8, § 7, was added.",
+          "resolutionEvidence": ["p-451fd146a9729a9ca9b7dd23", "p-e628128c617d74346879ad0d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-451fd146a9729a9ca9b7dd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b8c62e17-d86d-4673-86d4-9ed69327d93c",
+      "inputSha256": "40f3390e37e1fc4d4de32654974cb52fb8ba0e7359ec696ba795fb12f12f1087",
+      "outputSha256": "60559e8222cf371d2ce296690f69f4aa60446c9f35ff2da4fdc423e4ef760242",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 53, second paragraph, of the Recovery Code does not count sums under a correctly observed instalment plan or suspended in a judicial reorganisation as debts; a principal could expect liability where there is none.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception added with its quotation.",
+          "resolutionEvidence": ["p-8bce7cf4f3abf43d13f95723"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 55, § 3, limits the withholding to the debts at the moment of payment; the record named the 15% without that limit, so a payer could withhold too much.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception gives the base (excluding VAT) and the limit of § 3.",
+          "resolutionEvidence": ["p-ca666b97bb201a4a20e8cb9b", "p-0092b24d6492a5a0f04cfbbd"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exclusion of the private principal (art. 58) was missing, and limitations described earlier versions of the record.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception added; limitations reduced to the legal points.",
+          "resolutionEvidence": ["p-54dfe4105857b24085801843"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b9f52ff1-9433-4230-af34-ef4c5945fe34",
+      "inputSha256": "002d892542437cb9196a38350b5a511df448a305314f342c1ea1af7173695b66",
+      "outputSha256": "b8d11113b59e1b179d0e73237aec3611f47c67486d0be0b865b50992ab9b4ad9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action gave three of the four undertakings in art. 9 of the model agreement and left out maintaining the employment level.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The undertaking was added, with the schedules document and the attachment to the work rules (arts. 6 and 8 of the form).",
+          "resolutionEvidence": [
+            "p-c9f442b0abdf03a5b4927ceb",
+            "p-d050abf11ea8d4ea91c1eae8",
+            "p-54cefeb0979dbce8e3a684c4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "\"Signed by the representative unions\" did not say which unions must sign.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The signatories are stated as in the form, including that the unions must sit in the joint committee.",
+          "resolutionEvidence": ["p-cf7c66e1a3dbc376f16d5cdb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9f442b0abdf03a5b4927ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d050abf11ea8d4ea91c1eae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54cefeb0979dbce8e3a684c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7c66e1a3dbc376f16d5cdb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+      "inputSha256": "cb35f0edaf52a21c08f504a6c775e6376310c2fef98aa1c63c729197c0d9cda8",
+      "outputSha256": "f71c5a36e329a5098ba7e19e2edd0afbf61b2b55526dfe78727e1bcea29676e2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The record tied the capacity of contractor to undertaking works for a price and left out art. 22, 5°, second indent: the contractor that is its own principal and has the works done for its own account before selling.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states who is a contractor or subcontractor, with the text of art. 30bis, § 7, a) and b); the limitation is corrected in line with it.",
+          "resolutionEvidence": ["p-c5fc14d2c5c093cce4712085", "p-d256381376ae461ceb970f84"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cac3c222-329a-44f3-9796-ba332ae18595",
+      "inputSha256": "2d95959dd14f299dc3bb0c0252517dc8159beee7f97d8c6c81c14c295457b0fc",
+      "outputSha256": "8b76587918ead6d5dd1183e3ed2852e66792c44b8dbac37a6efbf87e0e14816b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record applied the average to every employer, although art. 26bis stands in chapter III, section 2, which does not apply to the groups excluded by arts. 3 to 3quater, such as designated managers and commercial representatives.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor is limited to the scope of section 2; the exclusions, the powers of the King and a limitation on the decrees were added.",
+          "resolutionEvidence": [
+            "p-486dd6ab912ed2a5e57e6811",
+            "p-a4d828ee38eeebc38b66f114",
+            "p-652c3ddbd48a1e971a078a4a",
+            "p-f7e82da32a5c0b51abd959f6",
+            "p-f1b8c62efd02123abf4c32cf",
+            "p-0a57ed0212a3f3bb5ba3e222"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The hours left out at the worker's request (§ 2bis), the excess of 65 hours (§ 3) and the internal limit (§ 1bis) stood only in the limitations, without quotes and without the deadline for the request.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "§§ 2bis and 3 are now exceptions and § 1bis is a condition, each with quotes; the limitations were reduced accordingly.",
+          "resolutionEvidence": ["p-121770d601780853e9c32a7a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-486dd6ab912ed2a5e57e6811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+      "inputSha256": "105c1b1f1e1e39dd57d026aa7dd7adef293e214387b3475fcfea32744035ff26",
+      "outputSha256": "d059417fb804b0efe96ef2777c72dfaee6d9e59277313aebbe7b2f17d5a875fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The duty was stated for employees only, while art. 23, 1° equates apprentices, trainees, persons in vocational training and others with employees, and art. 23, 2° equates persons with employers.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, actor, action and scope condition name the equated persons; a new condition lists them with the art. 90 exclusion.",
+          "resolutionEvidence": ["p-b4dba33c250c01ca9294a416"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dc71afc9-dcf8-4124-b83e-682be982db41",
+      "inputSha256": "b658aeb0a4f153261f52b15d523dd84e8a5a3e5218288dabb63e16b8eb70605d",
+      "outputSha256": "be2272a36c7b4249c02c5f514971229fbabcb1685038cd8e1913b96264f1e3cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The conditions left out the contract type (art. 36) and the commitment on the employment level (art. 38), so the regime could be applied to workers with an ordinary fixed-term contract.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both conditions were added with quotes, and the 40-hour average over 12 months with rest days (arts. 17 and 48).",
+          "resolutionEvidence": [
+            "p-9d7b8f1f72cfec6d4f68f80c",
+            "p-ac96c6fd42bc4b2bc5562810",
+            "p-ff4fab2d9dc9040a3b4f4f8e",
+            "p-a20fc9ad7ae77bdaffa6e630",
+            "p-914ef690f303c9b0135d8c17"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d7b8f1f72cfec6d4f68f80c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac96c6fd42bc4b2bc5562810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff4fab2d9dc9040a3b4f4f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20fc9ad7ae77bdaffa6e630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e2f6b108-a02e-4c99-b57d-175d8ec57e2a",
+      "inputSha256": "4bf88eb6c141dd96c1a4bf1b99afa00d8174a15d0bdb53340266fe63eed36320",
+      "outputSha256": "ebdeee1a9b659b416eea6322b593b288637fc2ecbdf79a42dbe9bc12f242f3d0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/7",
+          "explanation": "The record left unchecked whether the King allows Sunday work for young workers in shops; secondary sources report that the decree of 23 May 1972, as amended in 2026, does so for retail shops.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Reported in the limitation as not verified in the archive; the exception refers to it and no longer reads as a closed door.",
+          "resolutionEvidence": ["p-267d9e455235e379c9137f5f"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "The cases of art. 12 apply only in so far as normal operation does not allow the work on another weekday; that condition was missing for young workers.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition added.",
+          "resolutionEvidence": ["p-cb2041321b97f068b281ac6e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-8ce68479-bd4c-462e-8508-528d393cb339 and validate.history fr-2cd850af-b5ed-49dd-bad5-d8e6050d2bcf",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

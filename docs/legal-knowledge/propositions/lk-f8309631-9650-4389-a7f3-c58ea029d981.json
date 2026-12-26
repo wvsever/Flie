@@ -55,6 +55,16 @@
       "versionStart": "2026-03-21",
       "versionEnd": "",
       "quote": "Als door de aanleg van een privédistributienet het openbaar domein of een gemeenteweg moet worden doorkruist, zijn de procedure en de voorwaarden, vermeld in artikel 4.1.27 en artikel 4.1.28, van overeenkomstige toepassing. De procedure kan door de beheerder van het privédistributienet pas worden aangevat als de toelating van de distributienetbeheerder, vermeld in het tweede lid, verworven is."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-f087d6bd40bd71aa217d0238",
+      "versionId": "1547365",
+      "versionStart": "2026-08-13",
+      "versionEnd": "",
+      "quote": "101°/2 privédistributienet : een elektriciteitslijn, aardgasleiding of net voor distributie van elektriciteit of aardgas dat niet wordt uitgebaat door een door de Vlaamse Nutsregulator aangewezen distributienetbeheerder noch door de beheerder van het plaatselijk vervoersnet, en dat geen gesloten distributienet, directe lijn of directe leiding is;"
     }
   ],
   "actor": {
@@ -67,14 +77,18 @@
   },
   "conditions": [
     {
-      "text": "If a permitted private distribution network crosses a public road, waterway, railway or other public domain, obtain distribution-network-operator consent. Where the public domain or a municipal road is crossed by its construction, follow the procedures and conditions of arts. 4.1.27 and 4.1.28 only after obtaining that consent.",
+      "text": "The prohibition and its exceptions concern only a 'privédistributienet' as defined in art. 1.1.3, 101°/2 (version from 13 August 2026): an electricity line, gas pipe or network for distributing electricity or gas that is not operated by a distribution network operator designated by the Vlaamse Nutsregulator or by the local transmission network operator, and that is not a closed distribution network, direct line or direct pipe.",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Separate rule, not part of the exceptions: a permitted private distribution network may cross a public road, waterway, railway or other public domain only with the distribution network operator's consent, and the procedure of arts. 4.1.27 and 4.1.28 for crossing the public domain or a municipal road may start only after that consent (art. 4.7.1, § 2, second and third paragraphs). The crossing rule, including the operator's decision period, is stated in lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f.",
       "evidenceIds": ["e4", "e5"]
     }
   ],
   "exceptions": [
     {
-      "text": "Article 4.7.1 §2 permits construction and operation of private distribution networks where distribution is inherent and subordinate to the operator's total services to the downstream customer, and vehicle charging points. The permitted categories do not waive crossing conditions.",
-      "evidenceIds": ["e2", "e3", "e4"]
+      "text": "Art. 4.7.1, § 2, first paragraph permits, by way of derogation from § 1, the construction and operation of private distribution networks where the distribution of electricity or gas is inherent and subordinate to the whole of the services the operator provides to the downstream customer, and of vehicle charging points.",
+      "evidenceIds": ["e2", "e3"]
     }
   ],
   "timing": [],
@@ -83,7 +97,21 @@
     "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026, as indexed. Verify authentic, current version and special implementing provisions.",
     "Do not equate every shared temporary construction-site supply with a permitted private distribution network. Establish network classification and check current implementing requirements.",
     "Independent review required. No executable rule; empty collections do not imply absence.",
+    "LR5 improvement 2026-12-24: review chatgpt-p1-011-20261214-review (INCOMPLETE, scope) and blind Opus reviews claude-w25-rev-a and -b (atomicity, crossing decision period) led to adding the art. 1.1.3, 101°/2 definition of a private distribution network as a condition, and to stating the public-domain crossing consent as a separate rule held in lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f instead of part of the exception. Whether a given installation is such a network still depends on the facts; arts. 4.1.27 and 4.1.28 and their versions were not assessed.",
     "Scope: a construction or electrical-installation company only where it actually undertakes construction or operation of a legally classified private distribution network. A temporary site connection, direct line, closed distribution network or ordinary customer installation is not classified by this proposition. The crossing consent record lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f remains rejected as a standalone construction-relevance claim; this amendment states the prerequisite of the permitted-network exception, not an independent authorization procedure. Check network classification, related articles 4.7.2–4.7.3 and the full applicable crossing procedures before relying on the exception. No general contractor duty inferred."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-08-13",
+      "evidenceIds": ["e6"],
+      "note": "Latest start among the parts used: the definition of a private distribution network (Energy Decree art. 1.1.3, 101°/2) is quoted from the Codex version from 13 August 2026. The prohibition, its two exceptions and the crossing consent in art. 4.7.1 are archived from 21 March 2026, so they already applied before this date; earlier wording is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

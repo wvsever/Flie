@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dfdd0010e9fc602e71871ba4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "startedAt": "2026-12-25T05:12:35Z",
+  "completedAt": "2026-12-25T05:24:18Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brugel-decision-414-2026-gas-technical-regulation",
+      "sourceSha256": "c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c"
+    },
+    {
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e"
+    }
+  ],
+  "assigned": [
+    "lk-2675fa18-245b-4520-90b1-38834b50905e",
+    "lk-57124d01-35b5-4919-ace4-8ce71e59cd3c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2675fa18-245b-4520-90b1-38834b50905e",
+      "inputSha256": "7e382f6913a8ff1870a39d15ff925abe63cfa1e4a98f5e02978ea70f433ae917",
+      "outputSha256": "2d53e2face925ab171b7396360bb8a02c9899b55978b4c2e92759e0ebe4f73ef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-ce253569-d9cd-46c4-b1f6-beac1690f912",
+        "lk-a4423e8e-6f8a-42ba-811e-7cf7d156fd53"
+      ],
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "proposedCorrection": "Split into (a) the two-hour on-site and diligent-repair duty after an unplanned interruption (art. 7 al. 1 / art. 1.8 al. 1) and (b) the 24-hour emergency service and as-quickly-as-possible attendance for risk situations, gas smells and leaks (art. 7 al. 2 / art. 1.8 al. 2), each with the 2019 start, the 1 January 2027 renumbering and the existing limitations.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 7 (from 1 January 2027 art. 1.8) holds two separate duties with different triggers and timing: paragraph 1, on site within two hours of the user's call after an unplanned interruption and diligent repair until gas flows again; paragraph 2, a permanent 24-hour emergency service and attendance 'le plus rapidement possible' when warned of a risk situation, gas smell or detected leak, in cooperation with the other emergency services. One record joins both (actor, action and timing each carry both).",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after checking the archived text; the other blind review (claude-w25-rev-b) passed the record without discussing atomicity, and the text supports the split. Art. 7 of annex B to Brugel decision 80 (p-ea937608c5fa1a21b777eaef) and art. 1.8 of the decision 414 annex (p-5df4be33d619f87cc615dda6) have two paragraphs with different triggers and timing: the first, 'En cas d’interruption non planifiée ... dans les deux heures qui suivent l'appel de l'utilisateur du réseau', the second, 'Le gestionnaire du réseau de distribution maintient une permanence 24h/24 ... dès que le gestionnaire du réseau de distribution est averti d'une situation de risque, de perception d'odeur de gaz et de fuite détectée, il se rend sur les lieux le plus rapidement possible'. Split into lk-ce253569-d9cd-46c4-b1f6-beac1690f912 (first paragraph, with the 2019 start and the 1 January 2027 renumbering, and the art. 1.8 sentence on diligent repairs now quoted) and lk-a4423e8e-6f8a-42ba-811e-7cf7d156fd53 (second paragraph, with the full 2027 wording now quoted); the original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e5",
+            "e6",
+            "p-ea937608c5fa1a21b777eaef",
+            "p-5df4be33d619f87cc615dda6"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say 'the distribution system operator (in Brussels, Sibelga)' and note that the designation is not quoted.",
+          "explanation": "[Opus claude-w25-rev-a f2] The regulation names 'le gestionnaire du réseau de distribution'; Sibelga's designation rests on the gas ordinance, which is not among the cited evidence.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 7 / art. 1.8 name 'le gestionnaire du réseau de distribution'. Both successors now state the actor as 'The distribution system operator (in Brussels, Sibelga)' and quote Brugel decision 414, which refers to the operator as Sibelga ('Le gestionnaire du réseau de distribution (ci-après « GRD » ou « Sibelga »)', p-717c1358bf7e4bb7c90ed33d); a limitation says the designation itself rests on the gas ordinance of 1 April 2004, which is not archived and was not read.",
+          "resolutionEvidence": ["e1", "p-717c1358bf7e4bb7c90ed33d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9978989c2abee6854408fbf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea937608c5fa1a21b777eaef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dfdfb3bd42abdff58d33953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97f3aa7b32e0fe71dd0b880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df4be33d619f87cc615dda6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8157a5834602165b84d1a086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-717c1358bf7e4bb7c90ed33d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decision 414 context: the DSO referred to as Sibelga"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (legal basis of the regulation and designation of the DSO): not archived, not read.",
+        "Belgian Official Gazette publication of Brugel decision 414: not archived.",
+        "Brugel decision 136 of 17 June 2020: not archived; brugel-decision-260-2024-gas-technical-regulation-gazette has no usable text layer and was not re-read in this improvement (its content is summarised in the records' existing limitations)."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-ce253569-d9cd-46c4-b1f6-beac1690f912 (art. 7 / art. 1.8, first paragraph: two-hour on-site and repair duty) and lk-a4423e8e-6f8a-42ba-811e-7cf7d156fd53 (second paragraph: 24-hour emergency service and as-quickly-as-possible response); original marked SPLIT. The second blind review (claude-w25-rev-b) passed the record; the split follows the text, whose two paragraphs have different triggers and timing."
+    },
+    {
+      "propositionId": "lk-57124d01-35b5-4919-ace4-8ce71e59cd3c",
+      "inputSha256": "a733a895c6e97dae633fe80d3d7150bd2f1d0f6e562f9645c332763238ff4912",
+      "outputSha256": "3872b610e883c9930211e5f56a37ffbd61be1ba0286dd4ada4d8e349541562ff",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-1e2267b6-65d2-4e31-8b07-31e83016d792",
+        "lk-ca489ba9-afa1-4720-92de-d79b380b06d5"
+      ],
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e4", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into (a) the compliance of connections, installations and appliances with the legal provisions and the NBN standards in force at placement or connection (arts. 65, 66 § 1 / 3.19, 3.20 § 1) and (b) the pre-commissioning proof by a report of an authorised installer (definition art. 2 § 2, 33° / art. 1.2 § 2, 35°) or an approved inspection body (art. 66 § 2 / art. 3.20 § 2).",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two rules: the continuing substantive duty that every connection and user installation complies with legal provisions (RGPT, Codex) and NBN standards (art. 65 and art. 66 § 1; from 2027 arts. 3.19 and 3.20 § 1), which also covers the connection the DSO owns, and the one-off duty of the network user to give the DSO, before an access point is put into service, proof by a report of an authorised installer or approved inspection body (art. 66 § 2; art. 3.20 § 2). They differ in actor scope, trigger and timing.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both blind reviews agree and the text supports them: art. 65 ('Tout raccordement, ainsi que toute installation de l'utilisateur du réseau de distribution, doit répondre aux dispositions légales et réglementaires', p-1b4ee9cd204f33ea49e46b94) and art. 66, first paragraph (p-ffeb0dbab0d0e0ebd6a1e758) set a standing duty on the connection and installations, while art. 66 § 2 ('Avant la mise en service d'un point d'accès, l'utilisateur du réseau de distribution fournit au gestionnaire du réseau de distribution la preuve', p-bc4404874dcf459d59b535dd) sets a one-off duty on the network user; the same holds for arts. 3.19 and 3.20 of the decision 414 annex. Split into lk-1e2267b6-65d2-4e31-8b07-31e83016d792 (arts. 65 and 66, first paragraph, of annex B to decision 80, from 1 January 2027 arts. 3.19 and 3.20, first paragraph: standing compliance of the connection and the user's installations and appliances) and lk-ca489ba9-afa1-4720-92de-d79b380b06d5 (art. 66 § 2, from 1 January 2027 art. 3.20 § 2: proof by a report of an authorised installer or approved inspection body before an access point is put into service); the original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e7",
+            "e8",
+            "e9",
+            "p-1b4ee9cd204f33ea49e46b94",
+            "p-ffeb0dbab0d0e0ebd6a1e758",
+            "p-bc4404874dcf459d59b535dd",
+            "p-f0e214cfe05a52db9226ac60",
+            "p-f4498d7dbfce2de37f2d46d7",
+            "p-9d4881e2e1f129223824745f"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e4", "e7", "e8", "e9"],
+          "proposedCorrection": "SPLIT into (a) arts. 65 and 66 § 1 (from 2027 arts. 3.19 and 3.20 § 1): substantive compliance of connections and user installations, with the existing-installation regime of section 5.3; and (b) art. 66 § 2 with art. 2 § 2, 33° and 48° (from 2027 art. 3.20 § 2 with art. 1.2 § 2, 35° and the matching inspection-body definition): proof of conformity before commissioning of an access point.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two rules with different actors, triggers and timing: the standing substantive duty of art. 65 / art. 66 § 1 (from 2027 arts. 3.19 / 3.20 § 1) that every connection (owned by the DSO) and every user installation comply with legal and regulatory provisions and the NBN standards in force at placement, and the procedural duty of art. 66 § 2 (art. 3.20 § 2) on the network user to give the DSO, before an access point is put into service, proof of conformity by a report of an authorised installer or approved inspection body. The action field holds only the second; the title states both.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same split as for the first reviewer's f1. Split into lk-1e2267b6-65d2-4e31-8b07-31e83016d792 (arts. 65 and 66, first paragraph, of annex B to decision 80, from 1 January 2027 arts. 3.19 and 3.20, first paragraph: standing compliance of the connection and the user's installations and appliances) and lk-ca489ba9-afa1-4720-92de-d79b380b06d5 (art. 66 § 2, from 1 January 2027 art. 3.20 § 2: proof by a report of an authorised installer or approved inspection body before an access point is put into service); the original is marked SPLIT and keeps its text. The compliance successor lk-1e2267b6-65d2-4e31-8b07-31e83016d792 also quotes the rest of art. 66, first paragraph (ventilation and flue standards, the DSO's particular technical conditions) and the DSO's ownership of the connection (art. 52, from 2027 art. 3.3).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e7",
+            "e8",
+            "e9",
+            "p-ffeb0dbab0d0e0ebd6a1e758",
+            "p-e3b6a08949faee76df39b68e",
+            "p-d00bc241370109c1223659e1"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the substantive-compliance successor add the art. 50 / art. 122 (from 2027 the matching section of the decision 414 annex) existing-installation derogation as an exception, or link the records that hold arts. 122-123 and their 2027 counterparts (lk-f825e0eb-851a-4260-ab9e-e1f2831566f4, lk-4fcb211e-bedc-4174-89a6-7122c8e49930) by EXCEPTION_TO after verifying them.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f2] The title states that every user installation must comply, but art. 50, last subparagraph, makes existing installations subject to Title III only 'sans préjudice des dispositions de la section 5.3', and art. 122 § 1 lets a user installation existing on 29 November 2006 that does not meet the regulation be used as long as its non-conformity causes or may cause no damage or nuisance to the DSO's or other users' installations (§ 2: otherwise conformity within a period set by the DSO; art. 123: costs and disconnection after formal notice). The record omits this derogation, which bounds the compliance duty for existing installations.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived text: art. 50, last paragraph, makes existing user installations subject to Title III 'sans préjudice des dispositions de la section 5.3.' (p-1ec798e0dc7c00c104e2b68f), and art. 122 § 1 lets an installation existing on 29 November 2006 that does not comply be used 'aussi longtemps que sa non-conformité ne provoque ou n'est susceptible de provoquer aucun dommage ou aucune nuisance' (p-de39cddfaee6ee6ec3eac3e2); from 1 January 2027 art. 3.1 refers to section 4.4 (p-a41d93f6d195cd27a55d2147) and art. 3.76 § 2 keeps the derogation, adds the DSO's staff and requires conformity at the first substantial modification or extension (p-6a23bf195f3151923d055cf4). These are quoted (e4, e5, e11, e12) and stated as an exception in lk-1e2267b6-65d2-4e31-8b07-31e83016d792, which names lk-f825e0eb-851a-4260-ab9e-e1f2831566f4 and lk-4fcb211e-bedc-4174-89a6-7122c8e49930 for the rest of the regime. No typed EXCEPTION_TO edge was added: such an edge would sit on those unassigned records, which were not edited.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e11",
+            "e12",
+            "p-1ec798e0dc7c00c104e2b68f",
+            "p-de39cddfaee6ee6ec3eac3e2",
+            "p-a41d93f6d195cd27a55d2147",
+            "p-6a23bf195f3151923d055cf4"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the art. 2 § 2, 48° definition (and its 2027 counterpart) to the proof-before-commissioning successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f3] The record defines 'installateur habilité' but not 'organisme de contrôle agréé' (art. 2 § 2, 48°: body recognised under art. 8 of the royal decree of 11 March 1966 or BELAC-accredited after 15 October 2003), the other admissible author of the report.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The definition of 'organisme de contrôle agréé' (art. 2 § 2, 48°, of annex B, p-f5aa9faef98bccd34f70c626 and p-0352518271515298835fd479; art. 1.2 § 2, 48°, of the decision 414 annex, p-7014f6cede406bc125847ce1) is quoted and stated as a condition in lk-ca489ba9-afa1-4720-92de-d79b380b06d5, together with the definition of 'mise en service d'un point d'accès' (45°: pressurisation by the DSO).",
+          "resolutionEvidence": [
+            "p-f5aa9faef98bccd34f70c626",
+            "p-0352518271515298835fd479",
+            "p-7014f6cede406bc125847ce1",
+            "p-11fea4c3c713d35be8df5617"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e98c0163195fdbcba07082a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b4ee9cd204f33ea49e46b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffeb0dbab0d0e0ebd6a1e758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc4404874dcf459d59b535dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f89ca107fab35ddba7f7a690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e83d7af180d2ea28ffea27a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-778c791d4d126a4f8f1c2787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5aa9faef98bccd34f70c626",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83411fce9b3f65aea7fe6e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a95581f99253ed223ead086",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3143b2b453878a0263d8f9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9fbdee04caf202bd029c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6acbe183a7517c0dae80a5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87914c3f2f3146b8bdbbb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce3f3215428000e04372440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e214cfe05a52db9226ac60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4498d7dbfce2de37f2d46d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d4881e2e1f129223824745f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c243553d4e83bef0043e86d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dd242c622cfa265d8f16fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898987424591c7b0b576d7a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fea4c3c713d35be8df5617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec798e0dc7c00c104e2b68f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 50 (scope of Title III, existing installations subject to section 5.3)"
+        },
+        {
+          "passageId": "p-de39cddfaee6ee6ec3eac3e2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 122 § 1 (installations existing on 29 November 2006)"
+        },
+        {
+          "passageId": "p-e3b6a08949faee76df39b68e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 52 (DSO owns the connection)"
+        },
+        {
+          "passageId": "p-a41d93f6d195cd27a55d2147",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 3.1 (2027 scope of Title III, section 4.4)"
+        },
+        {
+          "passageId": "p-6a23bf195f3151923d055cf4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 3.76 § 2 (2027 existing-installation derogation)"
+        },
+        {
+          "passageId": "p-d00bc241370109c1223659e1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 3.3 (2027 DSO owns the connection)"
+        },
+        {
+          "passageId": "p-0352518271515298835fd479",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 2 § 2, 48° continued"
+        },
+        {
+          "passageId": "p-7014f6cede406bc125847ce1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 1.2 § 2, 48° (2027 definition)"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels gas ordinance of 1 April 2004 (legal basis of the regulation and designation of the DSO): not archived, not read.",
+        "Belgian Official Gazette publication of Brugel decision 414: not archived.",
+        "Brugel decision 136 of 17 June 2020: not archived; brugel-decision-260-2024-gas-technical-regulation-gazette has no usable text layer and was not re-read in this improvement (its content is summarised in the records' existing limitations)."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-1e2267b6-65d2-4e31-8b07-31e83016d792 (arts. 65, 66 first paragraph / 3.19, 3.20 first paragraph, with the existing-installation derogation of arts. 50 and 122 § 1 / 3.1 and 3.76 § 2) and lk-ca489ba9-afa1-4720-92de-d79b380b06d5 (art. 66 § 2 / 3.20 § 2 with the 33°/35°, 45° and 48° definitions); original marked SPLIT."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0, no error or warning on the changed or new records; worktree at main 1ff93b67c13b with the two corrections and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10033 records, 4351 edges, 0 errors, 0 dependency cycles, 62 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-ede98524-4fb7-4f3d-97b7-363940a5ddf1 and validate.history fr-d43297da-61a7-4fad-aba6-2f3d9c7a363a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main 3e3301e8bc97, no error; expectedDigests matched main; history requires this IMPROVEMENT chain from the starting digests; the 4 successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-dfdd0010e9fc602e71871ba4, fence 2718 (scope improvement:lp-c13cbf320d3188094ddd860b), routed by improvement.plan fr-8053709d-ec15-4d15-b9a5-f7334ee87acc. Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings on the two IMPROVE records resolved, none dismissed. Where the reviews disagreed on lk-2675fa18-245b-4520-90b1-38834b50905e (rev-a SPLIT, rev-b PASS), the split follows art. 7 / art. 1.8, whose paragraphs have different triggers and timing. No typed edge in the corpus points to either split original. Not edited (unassigned): lk-f825e0eb-851a-4260-ab9e-e1f2831566f4 and lk-4fcb211e-bedc-4174-89a6-7122c8e49930 hold the existing-installation regime and could carry an EXCEPTION_TO edge to lk-1e2267b6-65d2-4e31-8b07-31e83016d792. The REMARKS record lk-8e51606a-7bf3-44d1-8367-6ea503857a44 (rev-a MINOR actor remark) was left unchanged as routed."
+}

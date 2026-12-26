@@ -6,6 +6,7 @@ import type { I18n } from '../i18n/i18n.service';
 import {
   acceptancePeriods,
   claimPeriods,
+  type PaymentTerm,
   type PublicClaim,
   type PublicContract,
 } from './public-contract-rules';
@@ -35,13 +36,17 @@ export function acceptanceLines(contract: AcceptanceDays, i18n: I18n): string[] 
 
 export function claimLines(
   claim: ClaimDays,
-  processingDays: number,
+  term: PaymentTerm,
   today: string,
   i18n: I18n,
+  /** False when the estimate or the buyer says that the decree's art. 69 does not apply. */
+  decree = true,
 ): { readonly lines: readonly string[]; readonly late: boolean } {
   const day = (date: string): string => i18n.formatLocalDate(date);
-  const periods = claimPeriods(claim, processingDays, today);
+  const periods = claimPeriods(claim, term, today);
   const lines = [i18n.t('publicContract.received', { day: day(claim.receivedOn) })];
+  if (periods.checkBy !== null && claim.paidOn === null)
+    lines.push(i18n.t('publicContract.checkBy', { day: day(periods.checkBy) }));
   if (claim.invoiceOn !== null)
     lines.push(i18n.t('publicContract.invoiced', { day: day(claim.invoiceOn) }));
   else if (periods.invoiceDue !== null && claim.paidOn === null)
@@ -56,6 +61,11 @@ export function claimLines(
     }),
   );
   const late = periods.lateDays > 0;
-  if (late) lines.push(i18n.t('publicContract.lateBy', { count: periods.lateDays }));
+  if (late)
+    lines.push(
+      i18n.t(decree ? 'publicContract.lateBy' : 'publicContract.lateCount', {
+        count: periods.lateDays,
+      }),
+    );
   return { lines, late };
 }

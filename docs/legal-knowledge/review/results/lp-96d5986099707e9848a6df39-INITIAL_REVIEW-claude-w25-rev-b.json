@@ -1,0 +1,629 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-96d5986099707e9848a6df39",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:45:47Z",
+  "completedAt": "2026-12-25T04:51:23Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ],
+  "assigned": [
+    "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2",
+    "lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0",
+    "lk-b965a777-3469-46a7-a1e6-2bf116960c10",
+    "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+    "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd",
+    "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef",
+    "lk-dc842b32-fd3e-4308-b671-1444d5b69e64",
+    "lk-df45988d-de70-4dbf-a08b-545769de3fa3",
+    "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00",
+    "lk-fce8ee9a-2183-40f1-987d-baacb275bedd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2",
+      "inputSha256": "41936cdf5759d58f9f72bb27529b17da31d1a66ba80e0c3f9d13ad6a04d37dc7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-41f333ba6ef8fde3150dd9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c76c5fb466405c4563607efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a68b3057812380804efa82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "41936cdf5759d58f9f72bb27529b17da31d1a66ba80e0c3f9d13ad6a04d37dc7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that offers business residual waste in containers is a waste producer under art. 5.3.13.2 VLAREMA, in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Quotations match art. 5.3.13.2 (version 1472037, from 2023-06-03, no future version). Art. 1.2.1 § 7 defines afvalzak and § 2, 6°/1 defines bedrijfsrestafval. The amending decree of 5 June 2026 touches art. 5.3.13.1 but not 5.3.13.2. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0",
+      "inputSha256": "d745cefe2161d5c097eacc85c358973f90c17402f24dbb53098687ac98b2398d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not mention that section 5.5 does not apply in the cases of art. 5.5.1.1 (comparable waste collected through municipal channels and charged under art. 10 of the Materials Decree, medical waste, ship waste and others). It also does not mention that a licensed processor accepting business residual waste directly follows subsection 5.5.4 (art. 5.5.5.1), and so also art. 5.5.4.3. The sibling records lk-c7425d13 and lk-fce8ee9a carry the scope limitation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation naming the art. 5.5.1.1 exclusions and the art. 5.5.5.1 extension to direct-accepting processors.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20bf80a7d81f9007a355e5a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b55085cb1296314994b909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4125a6f86801415c79de18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.5.1.1 scope and exclusions of section 5.5."
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.5.5.1: direct-accepting processor follows subsection 5.5.4."
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d745cefe2161d5c097eacc85c358973f90c17402f24dbb53098687ac98b2398d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that has business residual waste collected in Flanders receives this notice as waste producer.",
+        "blind": true
+      },
+      "notes": "Arts. 5.5.3.5 and 5.5.4.3 (versions 1431681 and 1431688, from 2021-09-01) match the quotations; the notice is not subject to the sole-trader register exception. The non-transparent bag non-conformity (arts. 5.5.3.5/1 and 5.5.4.3/1) triggers the same notice. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-b965a777-3469-46a7-a1e6-2bf116960c10",
+      "inputSha256": "5d1d16cd64aefbbebde8af1a31f848cd377ab294c8bb1bfb1f58ef64cd1a8cea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the holder must discard the vehicle 'among others' in the listed cases. In art. 5.2.4.2, 'onder meer' belongs to § 1 (when a holder discards or intends to discard). The duty in § 1/1 is a closed list of four cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop 'among others' from the § 1/1 duty or state that the list of § 1/1 is closed.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The conditions omit case 3° of § 1/1: from two years after the date on which the vehicle should first have been inspected had it stayed in use. The timing (§ 3, 3°) does cover it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add case 3° of § 1/1 to the conditions, with a quotation.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is KNOWN 2026-07-23, the start of the Codex version of art. 1.2.1. That version arose from amendments to other points (the 5 June 2026 decree inserts points into § 2), while art. 5.2.4.2 applies in the quoted wording from 2024-04-08. The note explains the choice, but the date is not the date from which the rule applies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Use 2024-04-08 for art. 5.2.4.2, with a note that the vehicle definition is quoted from the 2026-07-23 version and its earlier text is not archived, or set the status to reflect that uncertainty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bda9289aa04fe10a78989d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc115d6bdc95b7aee7c4c32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d585393023cc67dd9b3f34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec773b0b7caac6e1107dcca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06df79b2f6e813d17dac967f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-855d0b822fb1935f64ff627a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9d4d2c74ca966eba96fb16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee962683c649d99c82bd30bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 15 March 1968 (technical requirements for vehicles), referred to in § 1/1, 1°, b): not read; which vehicles need no inspection was not checked.",
+        "Regulation (EU) 2018/858 and Regulation (EU) 168/2013 (vehicle categories): not read."
+      ],
+      "attestation": {
+        "propositionSha256": "5d1d16cd64aefbbebde8af1a31f848cd377ab294c8bb1bfb1f58ef64cd1a8cea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding M1/N1 company cars and vans in Flanders is a holder under art. 5.2.4.2 with art. 1.2.1 § 3, 7°.",
+        "blind": true
+      },
+      "notes": "The text of art. 5.2.4.2 (version 1499361) matches the quotations, including the § 1/1 exceptions and the § 3 periods. Only MINOR findings."
+    },
+    {
+      "propositionId": "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+      "inputSha256": "ffdd2e4cc91ee177b864deb0578ccf50d8019bc1dad5603a98e15fc5bd9f4daa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-20bf80a7d81f9007a355e5a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f486e231faa8f3a68ee0e09b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.5.1.1 scope and exclusions of section 5.5."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-fce8ee9a-2183-40f1-987d-baacb275bedd": "79867a26790c60681710a8ad0206a370a0fc07faeb92fff1b0c9eb4f70de54ee"
+      },
+      "attestation": {
+        "propositionSha256": "ffdd2e4cc91ee177b864deb0578ccf50d8019bc1dad5603a98e15fc5bd9f4daa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Actor is the collector of business residual waste; a construction company is affected as the waste producer whose container is refused or reported.",
+        "blind": true
+      },
+      "notes": "Arts. 5.5.3.6-5.5.3.8 and 5.5.6.1 match the quotations, including the mandatory refusal for hazardous waste, the three options for non-hazardous waste, the zero tolerance wording and the sole-trader exception under option 2°. Art. 5.5.4.4 has a future version from 2027-01-01 (adds items s and t); the record does not state its content. dependencyDigests binds lk-fce8ee9a at its current digest."
+    },
+    {
+      "propositionId": "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd",
+      "inputSha256": "7b2e935a9291323df4034465cec1c863eae3bd6c2c5d02a408a851e27c38650a",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Art. 5.2.8.11 VLAREMA (version 1191427, from 2012-06-01) provides that devices and parts of devices containing less than 1 litre of PCBs must be removed at the end of their useful life. That is a specific timing rule for small devices that differs from the general 'as soon as possible' of art. 5.2.8.4, § 1, 5°. The record mentions only the stricter rule for inventoried devices over 1 litre (art. 5.2.8.5). Read alone, it tells a holder of small PCB capacitors (common in buildings a contractor works on or occupies) to remove them as soon as possible. The relation between the two articles is not stated, and the active record lk-7b268826-51fe-4b74-b1d7-5428d26e8dcb is not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation (or an exception with a quotation of art. 5.2.8.11, passage p-c5b6bd54ce2227a44c9f78ec) stating that devices with less than 1 litre of PCBs must be removed at the end of their useful life under art. 5.2.8.11 (lk-7b268826). State that how this combines with the 'as soon as possible' duty of § 1, 5° is not settled, rather than present § 1, 5° as applying unqualified to every device.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says it was not verified whether the version is still in force 'on 9 December 2026', while verifiedOn is 2026-12-24. The archived consolidation shows no end date and no future version of art. 5.2.8.4.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Align the date with verifiedOn and state that the archived consolidation shows no end date or future version.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The definition of a PCB-containing device (art. 1.2.1 § 2, 63°) presumes devices that may contain PCBs to be PCB-containing unless the contrary can reasonably be assumed. That widens who is a holder and is worth stating.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the 63° presumption to the actor or the limitations, with a quotation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22bd2265465864ebf8c63819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a3d93033e508f43fe5eac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b6bd54ce2227a44c9f78ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.2.8.11 (devices under 1 litre of PCBs removed at end of useful life); basis of f1."
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7b2e935a9291323df4034465cec1c863eae3bd6c2c5d02a408a851e27c38650a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that has PCB-containing devices in its possession in Flanders is a holder under art. 1.2.1 § 2, 40°.",
+        "blind": false
+      },
+      "notes": "Attested non-blind: this member is listed under knownReviewExposure. The law was verified independently against art. 5.2.8.4 (version 1191420) and arts. 5.2.8.1-5.2.8.13."
+    },
+    {
+      "propositionId": "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef",
+      "inputSha256": "fe59d444ec6bcac9e82cdbe9e027be9fe10556e9b00e304207570e5a395a1a61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc71289d54a6887fa5d70a19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-867f74acdd7bc689d2ffdc24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e18ce4fe9471b877a7668d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-98967093-2fbd-482e-8a41-02c99d9e0050": "d525ef2694012df2f0c07dbf314c46ca298372a195a25411b718c5609227ace5"
+      },
+      "attestation": {
+        "propositionSha256": "fe59d444ec6bcac9e82cdbe9e027be9fe10556e9b00e304207570e5a395a1a61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it professionally transports waste for third parties (carrier definition, art. 1.2.1 § 2, 85°), as the linked record states.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.2.3 (version 1333900, from 2018-03-05) matches the quotation. No future version exists, and the 5 June 2026 decree does not amend subsection 6.1.2. Art. 6.1.2.4 (changes, non-transferability, cancellation) is a separate rule and is not required here. dependencyDigests binds lk-98967093 at its current digest."
+    },
+    {
+      "propositionId": "lk-dc842b32-fd3e-4308-b671-1444d5b69e64",
+      "inputSha256": "df2bc23f8f204521754f3dbf338de6377d2a401b217236e22b4c5cb37523f8ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says it was not verified whether the version is still in force 'on 9 December 2026', while verifiedOn is 2026-12-24. The archived consolidation shows no end date and no future version of art. 4.6.1.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Align the date with verifiedOn and state that the archive shows no end date or future version.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95dce2c497d24ac81a6416f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6903efacd8a7d94611490d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483a7feb88a9f61dad92e702",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Omgevingshandhavingsbesluit annexes on competences and sanctions: not read for this record; sanctions are not claimed."
+      ],
+      "attestation": {
+        "propositionSha256": "df2bc23f8f204521754f3dbf338de6377d2a401b217236e22b4c5cb37523f8ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The prohibition applies to anyone in the Flemish Region, including a construction company and its workers.",
+        "blind": false
+      },
+      "notes": "Attested non-blind: this member is listed under knownReviewExposure. Verified independently: art. 4.6.1 (version 1431636) and the definition in art. 1.2.1 § 2, 77°/2 (version 1546414) match the quotations."
+    },
+    {
+      "propositionId": "lk-df45988d-de70-4dbf-a08b-545769de3fa3",
+      "inputSha256": "b88ec135d622657311794583e7e7750ec018fccdc8217e1b7cee9cec0bfa15c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d20245a7032a40666e3a4b65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d36d7d7d0e10300824aebc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65935d2c3645ac4327a4c323",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure for the traceability system under art. 4.3.5 § 3: not archived; the record states it as unread."
+      ],
+      "attestation": {
+        "propositionSha256": "b88ec135d622657311794583e7e7750ec018fccdc8217e1b7cee9cec0bfa15c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns the demolition traceability system that applies to demolition, renovation and dismantling works of art. 4.3.3 § 1 carried out by construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 4.3.5 § 3, third paragraph, 5° and 6° (version 1499355, from 2024-04-08) matches the quotations. The record correctly presents them as contents of the ministerial standard procedure, not as direct duties."
+    },
+    {
+      "propositionId": "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00",
+      "inputSha256": "adf6447f2a46f57bcc3e0537f4c8160930a3d2a14cc60674ab8343b2430e7270",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aeeb06b1a4b0111849e023c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc71289d54a6887fa5d70a19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-867f74acdd7bc689d2ffdc24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-98967093-2fbd-482e-8a41-02c99d9e0050": "d525ef2694012df2f0c07dbf314c46ca298372a195a25411b718c5609227ace5"
+      },
+      "attestation": {
+        "propositionSha256": "adf6447f2a46f57bcc3e0537f4c8160930a3d2a14cc60674ab8343b2430e7270",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it applies for registration as a carrier of waste for third parties.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.2.2 (version 1333899) matches the quotation, including the fax number and the enterprise/VAT number. dependencyDigests binds lk-98967093 at its current digest."
+    },
+    {
+      "propositionId": "lk-fce8ee9a-2183-40f1-987d-baacb275bedd",
+      "inputSha256": "79867a26790c60681710a8ad0206a370a0fc07faeb92fff1b0c9eb4f70de54ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the visual-check rules (arts. 5.5.3.1, 5.5.3.2 and 5.5.3.5/1) with the register content (art. 5.5.3.4) and the register update and retention duties (art. 5.5.3.9). The actor is the same and the rules form one check-and-record procedure, so this is not blocking. The articles can, however, be amended separately (two are from 2024, three from 2021).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider moving the register update and five-year retention of art. 5.5.3.9 into a separate record if these articles are amended separately.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c62fef5512df8eed5efd084",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2066c36fb08e4da78d182688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56807515f260a3ab92c9b1ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17213489d33d9f37626cffc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20bf80a7d81f9007a355e5a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f486e231faa8f3a68ee0e09b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.5.1.1 scope and exclusions of section 5.5."
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "79867a26790c60681710a8ad0206a370a0fc07faeb92fff1b0c9eb4f70de54ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Actor is the collector of business residual waste; a construction company is affected as the waste producer whose containers are checked.",
+        "blind": true
+      },
+      "notes": "Arts. 5.5.3.1, 5.5.3.2, 5.5.3.4, 5.5.3.5/1, 5.5.3.9 and 5.5.6.1 match the quotations. The scope heading of subsection 5.5.3 was checked in the archived table of contents."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.1,
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.6,
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae"
+    }
+  ],
+  "notes": "Blind Opus initial review. Each member was checked against the archived Codex Vlaanderen VLAREMA JSON (flemish-vlarema-2012, SHA-256 b36642e6...ab20b5a, identical on origin/main): the cited articles in full, the scope article 5.5.1.1, the art. 1.2.1 definitions, and the subsection headings in the table of contents. The VLAREMA amending decree of 5 June 2026 was searched for the articles concerned. Members lk-cfb5da7d and lk-dc842b32 are attested non-blind because the Factory listed them under knownReviewExposure. The other records carry their own improvement notes about reviews of earlier revisions or of their parents; no conclusions on these digests were seen."
+}

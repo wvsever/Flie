@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
   "kind": "deadline",
-  "title": "Heat or cooling network operator reports to VEKA per network, annually before 31 March, the data of Energiebesluit art. 10.1.1/1 on the previous calendar year (first report due by 1 July 2019)",
+  "title": "Heat or cooling network operator reports to VEKA per network, annually before 31 March, the data of Energiebesluit art. 10.1.1/1 on the previous calendar year, with thermal energy in MWh from 7 January 2027 and in TJ before (first report due by 1 July 2019)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -75,6 +75,56 @@
       "versionStart": "2021-01-01",
       "versionEnd": "",
       "quote": "6° het aantal huishoudelijke en niet-huishoudelijke afnemers van thermische energie van het warmte of koudenet, zowel het totaal aantal als opgesplitst per warmte- of koudeleverancier."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+      "passageId": "p-8280df3dacff23f376c292fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 10.1.1/1. ( 07/01/2027 - ... )"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+      "passageId": "p-8280df3dacff23f376c292fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De warmte- of koudenetbeheerder meldt voor het eerst tegen uiterlijk 1 juli 2019 en vervolgens jaarlijks voor 31 maart per apart warmte- of koudenet de volgende gegevens over het voorgaande kalenderjaar aan het VEKA:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+      "passageId": "p-8280df3dacff23f376c292fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° de netto productie van thermische energie, in MWh, geleverd aan het warmte- of koudenet in totaliteit en opgesplitst enerzijds volgens de vloeistof in warm water, stoom en koudetransportmedium en anderzijds volgens de technologie of opwekkingseenheid die de thermische energie aan het warmte- of koudenet levert;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+      "passageId": "p-8280df3dacff23f376c292fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3° voor efficiënte warmte- of koudenetten de netto thermische energie geleverd aan de afnemers van thermische energie, in MWh, in totaliteit en opgesplitst enerzijds in warm water, stoom en koudetransportmedium en anderzijds volgens de sector waaraan wordt geleverd;"
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+      "passageId": "p-8280df3dacff23f376c292fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4° voor niet-efficiënte warmte- of koudenetten de netto thermische energie geleverd aan de afnemers van thermische energie, in MWh, in totaliteit en opgesplitst enerzijds in warm water, stoom en koudetransportmedium en anderzijds volgens de sector waaraan wordt geleverd;"
     }
   ],
   "actor": {
@@ -82,8 +132,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Reports to VEKA, separately for each heat or cooling network, the following data on the previous calendar year: 1° net installed thermal capacity in MW, in total and by technology or generating unit; 2° net thermal energy produced and supplied to the network in TJ, in total and split by medium (hot water, steam, cooling medium) and by technology or generating unit; 3° for efficient networks, and 4° for non-efficient networks, net thermal energy delivered to customers in TJ, in total and split by medium and by customer sector; 5° network length in km; 6° number of household and non-household customers, in total and per heat or cooling supplier.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+    "text": "Reports to VEKA, separately for each heat or cooling network, the following data on the previous calendar year: 1° net installed thermal capacity in MW, in total and by technology or generating unit; 2° net thermal energy produced and supplied to the network, in total and split by medium (hot water, steam, cooling medium) and by technology or generating unit; 3° for efficient networks, and 4° for non-efficient networks, net thermal energy delivered to customers, in total and split by medium and by customer sector; 5° network length in km; 6° number of household and non-household customers, in total and per heat or cooling supplier. Items 2°, 3° and 4° are reported in MWh from 7 January 2027 and in TJ before that date.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e10", "e11", "e12"]
   },
   "conditions": [],
   "exceptions": [],
@@ -91,19 +141,24 @@
     {
       "text": "Annually before 31 March (31 March itself is too late), on the previous calendar year. The first report was due by 1 July 2019; that date is historical.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The unit for thermal energy changes from TJ to MWh in the version from 7 January 2027. Read from that date, the report due before 31 March 2027 on calendar year 2026 is already in MWh; the article itself has no transitional rule for that report.",
+      "evidenceIds": ["e3", "e8", "e9", "e10", "e11", "e12"]
     }
   ],
   "quantities": [
     {
-      "text": "Units: MW for installed thermal capacity, TJ for thermal energy produced and delivered, km for network length, number of customers.",
-      "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"]
+      "text": "Units: MW for installed thermal capacity, km for network length, number of customers. Thermal energy produced and delivered: TJ up to and including 6 January 2027, MWh from 7 January 2027.",
+      "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7", "e10", "e11", "e12"]
     }
   ],
   "limitations": [
-    "Archived article 10.1.1/1., publisher version 1414534; start metadata 2021-01-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
     "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
     "The minister may further specify and add to the list of data (art. 10.1.1/1, second paragraph); no ministerial decree doing so was researched. The definitions of heat or cooling network operator and of efficient networks are in other provisions and were not checked here. Relevance to a construction company: only if it operates a heat or cooling network.",
-    "LR5 improvement 2026-12-16: after two blind Opus initial reviews (run-lr5-opus-w22-ae41-a and -b, package lp-ae41e0ca4d9bca07ea85c058) and the GPT-6.2 review chatgpt-p1012-20261213-1922, the six statutory data items and their units are now stated (the former limitation saying they required separate review is removed), the first 2019 deadline is marked historical and the ministerial power to add data is noted. Quotations re-checked against version 1414534 (from 1 January 2021, no end date or future version)."
+    "Quoted in the version from 1 January 2021 and in the version from 7 January 2027. Apart from the unit of items 2° to 4° the two wordings are the same.",
+    "The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read.",
+    "LR7 improvement 2026-12-24: added the version from 7 January 2027, which asks for thermal energy in MWh instead of TJ, with its evidence; the earlier note that no later version was known is removed."
   ],
   "review": null,
   "legalValidity": {
@@ -111,11 +166,11 @@
       "status": "KNOWN",
       "value": "2021-01-01",
       "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
-      "note": "Start of the archived Codex Vlaanderen version of Art. 10.1.1/1, the latest version start among the quoted passages. An earlier version may have applied before this date."
+      "note": "Start of the archived Codex Vlaanderen version of art. 10.1.1/1 that holds the rule, with thermal energy in TJ. The wording in MWh starts on 7 January 2027. An earlier version may have applied before 1 January 2021."
     },
     "applicationUntil": {
       "status": "OPEN_ENDED",
-      "note": "The archived Codex version shows no end date; later amendments not checked."
+      "note": "The archived Codex version from 7 January 2027 shows no end date."
     },
     "verifiedOn": "2026-12-24"
   }

@@ -4,8 +4,8 @@
  *
  * Sources: the rates and dates on Constructiv's page on financing training
  * (constructiv.be/fr/formation/financements-pour-les-formations), read on 24 December 2026;
- * 4 and 140 hours, the year from 1 September and the training plan in the PC 124 agreement of
- * 26 June 2023, arts. 20, 21 and 38 (legal-sources/pc124-cao-2023-06-26-training-employment). Its
+ * 4 hours, the caps, the year from 1 September and the training plan in the PC 124 agreement of
+ * 26 June 2023, arts. 20, 21, 38, 41, 43 and 44 (legal-sources/pc124-cao-2023-06-26-training-employment). Its
  * extension ends on 31 December 2026 and no later one was found. Pure functions.
  */
 export const TRAINING_KINDS = [
@@ -44,15 +44,29 @@ export interface Training {
 export const RATES_READ_ON = '2026-12-24';
 /** The last day of the agreement behind the refunds, as extended. */
 export const AGREEMENT_ENDS_ON = '2026-12-31';
-/** Euro per hour and worker to the company. Evening courses and `other` have no such rate. */
+/** Euro per hour and worker to the company (arts. 38, 41 and 43); `other` has no such rate. */
 const RATES: Readonly<Partial<Record<TrainingKind, number>>> = {
   'in-company': 25,
   weekday: 25,
   winter: 10,
   saturday: 10,
+  evening: 10,
 };
 const SHORTEST = 4 * 60;
-const MOST_A_YEAR = 140 * 60;
+/**
+ * The most Constructiv pays per worker and year from 1 September: 140 hours for weekday and
+ * in-company training together (arts. 21 and 44), 160 a winter (art. 41) and 40 in the evening
+ * (art. 43). The agreement sets none for Saturdays.
+ */
+const CAPS = [
+  { remark: 'over-most', kinds: ['weekday', 'in-company'], minutes: 140 * 60 },
+  { remark: 'over-winter', kinds: ['winter'], minutes: 160 * 60 },
+  { remark: 'over-evening', kinds: ['evening'], minutes: 40 * 60 },
+] as const satisfies readonly {
+  remark: string;
+  kinds: readonly TrainingKind[];
+  minutes: number;
+}[];
 /** One training day in the overview: eight hours. Flie's choice; the texts read give none. */
 export const DAY_MINUTES = 8 * 60;
 
@@ -74,8 +88,11 @@ export function claimAmount(training: Training): { rate: number; euro: number } 
 export type TrainingRemark =
   | { readonly kind: 'plan-not-sent' | 'plan-not-approved' | 'after-agreement' }
   | { readonly kind: 'winter-dates' | 'no-proof' }
-  /** Workers under four hours in this training, or over 140 hours in Constructiv's year. */
-  | { readonly kind: 'too-short' | 'over-most'; readonly workerIds: readonly string[] };
+  /** Workers under four hours in this training, or over a cap in Constructiv's year. */
+  | {
+      readonly kind: 'too-short' | (typeof CAPS)[number]['remark'];
+      readonly workerIds: readonly string[];
+    };
 
 const inWinter = (date: string): boolean => date.slice(5) >= '12-01' || date.slice(5) <= '03-31';
 
@@ -105,15 +122,19 @@ export function trainingRemarks(
   const tooShort =
     endsOn < today ? people.filter((id) => total(linesOf(training.attendance, id)) < SHORTEST) : [];
   if (tooShort.length > 0) remarks.push({ kind: 'too-short', workerIds: tooShort });
-  const claimed = all.filter(({ kind }) => kind !== 'other').flatMap((one) => one.attendance);
-  const overMost = people.filter((id) => {
-    const years = new Set(linesOf(training.attendance, id).map(({ date }) => sectorYear(date)));
-    return [...years].some(
-      (year) =>
-        total(linesOf(claimed, id).filter(({ date }) => sectorYear(date) === year)) > MOST_A_YEAR,
-    );
-  });
-  if (overMost.length > 0) remarks.push({ kind: 'over-most', workerIds: overMost });
+  for (const { remark, kinds, minutes } of CAPS) {
+    const capped = (kind: TrainingKind): boolean => kinds.some((one) => one === kind);
+    if (!capped(training.kind)) continue;
+    const claimed = all.filter(({ kind }) => capped(kind)).flatMap((one) => one.attendance);
+    const over = people.filter((id) => {
+      const years = new Set(linesOf(training.attendance, id).map(({ date }) => sectorYear(date)));
+      return [...years].some(
+        (year) =>
+          total(linesOf(claimed, id).filter(({ date }) => sectorYear(date) === year)) > minutes,
+      );
+    });
+    if (over.length > 0) remarks.push({ kind: remark, workerIds: over });
+  }
   return remarks;
 }
 

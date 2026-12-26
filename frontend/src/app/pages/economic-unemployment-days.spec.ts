@@ -101,7 +101,7 @@ describe('EconomicUnemploymentDays (BC42 Part B)', () => {
     const root = fixture.nativeElement as HTMLElement;
     const text = root.textContent;
     expect(root.querySelector('[data-testid="econ-label"]')?.textContent).toContain(
-      'Days planned in Flie; Constructiv counts all employers and accepted frost periods.',
+      'Days planned in Flie, not the days for which Constructiv paid an allowance.',
     );
     expect(root.querySelector('[data-testid="econ-if"]')?.textContent).toContain(
       'If this worker is a PC 124 manual worker',

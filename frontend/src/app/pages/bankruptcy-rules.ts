@@ -1,9 +1,11 @@
 /**
  * The file for a claim in a bankruptcy (BC77, ADR 0136), arranged in the browser. The last day to
  * enter the claim is typed from the judgment (art. XX.155 of the Economic Law Code); Flie works
- * out only the year of art. XX.165, § 1. Pure functions.
+ * out only the year of art. XX.165, third paragraph. Own goods on site are reclaimed in court, not
+ * with the claim, and earlier (art. XX.194): the page says so, without a day. Pure functions.
  */
 import { shiftDays } from '../shared/today';
+import { isClosed, type AfterSalesFile } from './after-sales-rules';
 
 export const PARTY_KINDS = ['customer', 'subcontractor'] as const;
 export type PartyKind = (typeof PARTY_KINDS)[number];
@@ -43,7 +45,11 @@ export function claimState(file: BankruptcyFile, today: string): ClaimState {
   return file.claimBy <= shiftDays(today, 30) ? 'soon' : 'open';
 }
 
-/** One year after the judgment, when the right to have a late claim admitted ends. */
+/**
+ * One year after the judgment, when the right to have a late claim admitted ends at the latest. The
+ * call for the closing meeting can end it sooner; claims that another court fixed can have longer
+ * (art. XX.165).
+ */
 export function lateUntil(judgmentOn: string): string {
   const year = String(Number(judgmentOn.slice(0, 4)) + 1);
   return judgmentOn.endsWith('-02-29') ? `${year}-02-28` : `${year}${judgmentOn.slice(4)}`;
@@ -65,6 +71,7 @@ export interface OwedInvoice {
   readonly id: string;
   readonly number: string;
   readonly customer: string;
+  readonly projectLabel: string;
   readonly cents: number;
 }
 
@@ -80,5 +87,35 @@ export function owedBy(
   return invoices.filter(
     ({ id, customer, cents }) =>
       cents > 0 && !used.has(id) && plain(partyName) !== '' && plain(customer) === plain(partyName),
+  );
+}
+
+export type OpenRemark = Pick<
+  AfterSalesFile,
+  'id' | 'state' | 'reportedOn' | 'description' | 'employerName' | 'projectLabel'
+>;
+
+/**
+ * The complaints after handover (BC64) that nobody closed and that concern this party: the work of
+ * a subcontractor of that name, or a project that was invoiced to a customer of that name.
+ */
+export function remarksAbout<T extends OpenRemark>(
+  party: Pick<BankruptcyFile, 'partyKind' | 'partyName'>,
+  remarks: readonly T[],
+  invoices: readonly OwedInvoice[],
+): T[] {
+  const name = plain(party.partyName);
+  if (name === '') return [];
+  const projects = new Set(
+    invoices
+      .filter(({ customer }) => plain(customer) === name)
+      .map(({ projectLabel }) => projectLabel),
+  );
+  return remarks.filter(
+    ({ state, employerName, projectLabel }) =>
+      !isClosed(state) &&
+      (party.partyKind === 'subcontractor'
+        ? employerName !== null && plain(employerName) === name
+        : projectLabel !== null && projects.has(projectLabel)),
   );
 }

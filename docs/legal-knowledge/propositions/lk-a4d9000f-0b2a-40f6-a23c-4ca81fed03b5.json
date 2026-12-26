@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
   "kind": "obligation",
   "title": "Flemish VLAREM II art. 5.6.1.1.7 (storage of flammable liquids, rubric 6.4): the operator of a class 1 installation keeps a register or alternative information carrier with at least the nature and quantities of the stored flammable liquids, kept so that the quantities present can be determined at any moment, and holds it on site for the supervisor for at least one month",
@@ -105,6 +105,56 @@
       "versionStart": "2026-11-03",
       "versionEnd": "",
       "quote": "17.3.2.1.1. | | b) | | | 100 kg tot en met 20 ton voor andere inrichtingen dan de inrichtingen, vermeld in punt a | | 3\n17.3.2.1.1. | 2° | meer dan 20 ton tot en met 500 ton | | | | | 2 | | | | A*\n17.3.2.1.1. | 3° | meer dan 500 ton | | | | | 1 | | B | M2 | B*"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-6ed2c2c1a5ff86665f3982d6",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De exploitant houdt de gegevens met betrekking tot de door dit reglement of de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit opgelegde meet- en registratieverplichtingen, met inbegrip van de registers en balansen, ter beschikking van de toezichthouder en bewaart ze gedurende ten minste 5 jaar."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-6ed2c2c1a5ff86665f3982d6",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "ART. 4.1.4.2. (vanaf 2017-02-23)"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-3635f90ffdd36990cb507b64",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§1. Deze afdeling is van toepassing op de opslagplaatsen voor brandbare vloeistoffen zoals ingedeeld in rubriek 6.4 van de indelingslijst."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-deeabd71f8da32adc8be24fc",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§2. De kortstondige opslag samenhangend met het vervoer over de weg, per spoor, over binnenwateren of zeewateren of door de lucht, met inbegrip van laden en lossen en de overbrenging naar of van een andere tak van vervoer in havens, op kaden of in spoorwegemplacementen is niet onderworpen aan de voorschriften van dit besluit."
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-deeabd71f8da32adc8be24fc",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "Wanneer de vloeistoffen, vermeld in dit besluit, echter worden opgeslagen in opslagplaatsen die gelegen zijn in havens, langs kaden of spoorwegemplacementen en die bestemd zijn om regelmatig dergelijke vloeistoffen kortstondig op te slaan, dan zijn deze opslagplaatsen wel onderworpen aan de voorschriften van dit besluit."
     }
   ],
   "actor": {
@@ -117,25 +167,38 @@
   },
   "conditions": [
     {
-      "text": "Only for an installation classified in class 1.",
+      "text": "Only for an installation classified in class 1; whether this is the class of the rubric 6.4 store itself or of the classified installation as a whole is not settled (see limitations).",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Section 5.6.1 applies to stores of flammable liquids classified under rubric 6.4 of the classification list (art. 5.6.1.1.1 § 1).",
+      "evidenceIds": ["e13"]
     },
     {
       "text": "Rubric 6.4 covers stores of 'brandbare vloeistoffen': liquids not labelled with a CLP hazard pictogram, and liquid fuels not labelled with GHS02, with a flash point above 60 °C up to 250 °C. Liquid fuels labelled GHS02 are classified under rubric 17.3 instead (diesel, gas oil, light heating oil and similar liquids with a flash point of 55 °C or more under rubric 17.3.2.1.1).",
       "evidenceIds": ["e7", "e8", "e9"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading and unloading and transfer to or from another mode of transport in ports, on quays or in railway yards, is not subject to the decree's rules (art. 5.6.1.1.1 § 2); stores in ports, along quays or in railway yards intended for regular short-term storage of such liquids are subject to them.",
+      "evidenceIds": ["e14", "e15"]
+    }
+  ],
   "timing": [
     {
-      "text": "The data must allow the quantities present to be determined at any moment; the register is held on site for at least one month.",
+      "text": "The data must allow the quantities present to be determined at any moment; the register is held available on site to the supervisor for at least one month (art. 5.6.1.1.7 § 2).",
       "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "Art. 4.1.4.2 (version from 23 February 2017) requires the operator to keep the data of the registration duties imposed by VLAREM II or the environmental permit, registers included, available to the supervisor and to retain them for at least 5 years.",
+      "evidenceIds": ["e11", "e12"]
     }
   ],
   "quantities": [
     {
-      "text": "Retention on site: at least 1 month.",
-      "evidenceIds": ["e3"]
+      "text": "On-site availability to the supervisor: at least 1 month (art. 5.6.1.1.7 § 2); retention of the register data: at least 5 years (art. 4.1.4.2).",
+      "evidenceIds": ["e3", "e11"]
     },
     {
       "text": "Rubric 6.4 classes by total storage capacity: 200 l up to 50,000 l class 3 (except joint storage of less than 5 tonnes of gas oil, diesel, light heating oil and similar fuels serving a building used mainly as a dwelling); more than 50,000 l up to 5,000,000 l class 2; more than 5,000,000 l class 1. For comparison, rubric 17.3.2.1.1: 100 kg up to 20 tonnes class 3 (5 to 20 tonnes when serving a dwelling), more than 20 up to 500 tonnes class 2, more than 500 tonnes class 1.",
@@ -146,10 +209,11 @@
     "Research package rq-3bbb36bcb5d1053d4266ad364c46e1cb (flemish-vlarem-ii-1995). Assigned passages p-572f98e7f93f53e03073c68a, p-c2299fb3f49a03d011abafa7; context passage p-b9f61c82ddf76f187b9da439.",
     "Source: VLAREM II (Flemish government decree of 1 June 1995, numac 1995035883), Codex Vlaanderen open-data copy converted to plain text; the passages carry no version ID. Force check (phase-2 follow-up of 9 December 2026): Codex Vlaanderen's consolidation of 9 December 2026 shows art. 5.6.1.1.7 (version from 1 June 2015) as the current version, with no later or announced future version. A consolidation is not the Official Gazette: the Gazette texts of the amending decrees were not read.",
     "Afdeling 5.6.1 applies to storage of flammable liquids classified under rubric 6.4 of the classification list (art. 5.6.1.1.1 § 1, context passage p-3635f90ffdd36990cb507b64). Classification (phase-2 follow-up): annex 1 (classification list, version from 3 November 2026, Codex article versions 1553163 for rubrics 4-7.14 and 1553166 for rubrics 16-18.7, archived as readable per-rubric copies) is now quoted for rubrics 6.4 and 17.3.2.1.1; Codex shows no later or announced version of these parts on 9 December 2026. Which rubric a stored fuel falls under depends on its label (GHS02 or not) and flash point as stated on its label or safety data sheet, which Flie does not know; whether a particular depot, yard or site tank is classified, and in which class, is not concluded here. The definition of 'brandbare vloeistoffen' sits under an art. 1.1.2 heading that names chapters 4.1, 5.17 and 6.5 and sections 5.6.2 and 5.6.3 but not section 5.6.1; reading it as the definition used by rubric 6.4 and section 5.6.1 rests on the rubric 17 note that sends liquid fuels without GHS02 to rubric 6.4. The art. 1.1.2 versions of 11 and 12 December 2026 leave these definitions unchanged (compared word for word with the saved copies on 10 December 2026); the version from 12 December 2026 is quoted. A GHS02-labelled diesel, gas oil or heating oil stored in the same depot falls under rubric 17.3.2.1.1, for which chapter 5.17 has its own rules (for example lk-a8c8df04 on bund capacity).",
-    "Whether the one-month period means the register covers at least the last month or must be kept for one month after each entry is not stated; the reading was not checked against guidance.",
+    "Whether the one-month period means the register covers at least the last month or must be kept for one month after each entry is not stated; the reading was not checked against guidance. The one month concerns availability on site to the supervisor; the general retention of at least 5 years of art. 4.1.4.2 for data of registration duties imposed by VLAREM II also covers this register, and the text does not otherwise settle how the two periods relate.",
     "The text says 'een inrichting, die ingedeeld is in klasse 1' and does not say whether that is the class of the rubric 6.4 store alone (more than 5,000,000 l, which is unusual for a small construction company) or the class of the classified installation as a whole, which can be class 1 because of another rubric; this was not settled. For Flie: if a company keeps a fuel stock list in Flie it remains the company's own record; Flie must not claim it satisfies this article.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "Art. 1.1.2 is quoted from its version from 12 December 2026 (Codex article version 1533300, saved as flemish-vlarem-ii-art-1-1-2-2026-12-12, no end date when read on 10 December 2026). The follow-up of 10 December 2026 compared it word for word with the version from 3 November to 10 December 2026 (in flemish-vlarem-ii-1995) and with the version for 11 December 2026 only (flemish-vlarem-ii-art-1-1-2-2026-12-11): the definitions quoted here read the same in all three. The version of 11 December 2026 replaces only the air-quality definitions under \"Luchtverontreiniging: milieukwaliteitsnormen en beleidstaken (deel 2)\" (decree of 1 October 2026 on air quality); the version from 12 December 2026 also changes the fugitive-VOC definitions (section 4.4.6) and corrects the hyphenation typo \"uitge-voerd\" in the definition of \"locatie\". The one-day version of 11 December 2026 is not quoted separately; until 12 December 2026 the quoted version is not yet in force, and the wording that applies up to then is the same."
+    "Art. 1.1.2 is quoted from its version from 12 December 2026 (Codex article version 1533300, saved as flemish-vlarem-ii-art-1-1-2-2026-12-12, no end date when read on 10 December 2026). The follow-up of 10 December 2026 compared it word for word with the version from 3 November to 10 December 2026 (in flemish-vlarem-ii-1995) and with the version for 11 December 2026 only (flemish-vlarem-ii-art-1-1-2-2026-12-11): the definitions quoted here read the same in all three. The version of 11 December 2026 replaces only the air-quality definitions under \"Luchtverontreiniging: milieukwaliteitsnormen en beleidstaken (deel 2)\" (decree of 1 October 2026 on air quality); the version from 12 December 2026 also changes the fugitive-VOC definitions (section 4.4.6) and corrects the hyphenation typo \"uitge-voerd\" in the definition of \"locatie\". The one-day version of 11 December 2026 is not quoted separately; until 12 December 2026 the quoted version is not yet in force, and the wording that applies up to then is the same.",
+    "LR5 improvement 2026-12-25: added the 5-year retention of art. 4.1.4.2 (with a DEPENDS_ON link to lk-ad3e1b94), the scope of art. 5.6.1.1.1 § 1 as a quoted condition, the transport-storage exclusion of art. 5.6.1.1.1 § 2, and the open class-1 question in the condition. The archived Codex Vlaanderen consolidation of 13 December 2026 lists art. 5.6.1.1.7 and art. 5.6.1.1.1 only as '01/06/2015 - ...' and art. 4.1.4.2 only as '23/02/2017 - ...', with the same wording."
   ],
   "secondOpinions": [
     {
@@ -159,14 +223,40 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-p1-076-080-follow-up.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "cad3d0b48ce68e5bb09e85def3bf92f9fb312f785ab028b1cdd42fc8e8da3dba",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5.6.1.1.7 §§ 1 and 2 was read with rubric 6.4 and the art. 1.1.2 definition; the register, its content and the one-month availability match. Corrected first: the limitation read 'class 1' as a store above 5,000,000 l only, while the text speaks of an installation classified in class 1; both readings are now recorded and neither is chosen. It applies to a company operating a class 1 installation with a flammable-liquid store. The art. 1.1.2 quote comes from the version from 12 December 2026, with the same wording as before."
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-ad3e1b94-394b-447d-a5f3-f3181d59fe07",
+      "evidenceIds": ["e11"],
+      "note": "The register is a registration duty imposed by VLAREM II; its retention for at least 5 years and availability to the supervisor follow from art. 4.1.4.2, stated in that record."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-12-12",
+      "evidenceIds": [
+        "e7",
+        "e5",
+        "e6",
+        "e8",
+        "e9",
+        "e10",
+        "e1",
+        "e3",
+        "e4",
+        "e11",
+        "e12",
+        "e13",
+        "e14"
+      ],
+      "note": "Later than strictly necessary. Latest start among the quoted parts: the definition of flammable liquids in art. 1.1.2 of VLAREM II is quoted from the version from 12 December 2026; rubrics 6.4 and 17.3 are quoted from the version from 3 November 2026. The register duty of art. 5.6.1.1.7 itself starts on 1 June 2015 and the 5-year retention of art. 4.1.4.2 stands in the version from 23 February 2017, so the duty applied before 12 December 2026."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

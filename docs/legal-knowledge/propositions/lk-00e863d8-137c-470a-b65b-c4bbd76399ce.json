@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
   "kind": "obligation",
-  "title": "Flemish public-facing EPC display area thresholds",
+  "title": "Flemish Energy Decree art. 11.2.1, § 2: a valid energy performance certificate is displayed in a prominent place clearly visible to the public in buildings with a usable floor area greater than 250 m² (from 1 January 2015) that house public services and institutions providing public services to a large number of persons, and from 1 January 2013 in non-residential buildings with a total usable floor area of more than 500 m² frequently visited by the public; the decree names no duty-holder",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -55,24 +55,72 @@
       "versionStart": "2026-03-21",
       "versionEnd": "",
       "quote": "De Vlaamse Regering kan bepalen welke delen van het energieprestatiecertificaat aangebracht worden op een opvallende plaats die duidelijk zichtbaar is voor het publiek."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+      "versionId": "1483140",
+      "versionStart": "2023-09-07",
+      "versionEnd": "",
+      "quote": "De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2 hangt het voorblad van een geldig energieprestatiecertificaat niet-residentiële gebouwen op een plaats die voor het publiek zichtbaar is in het gebouw of de niet-residentiële gebouweenheid waarop het betrekking heeft."
     }
   ],
   "actor": {
-    "text": "Buildings occupied by public-service institutions serving many people and frequently visited by the public; separately, qualifying frequently visited non-residential buildings.",
-    "evidenceIds": ["e1"]
+    "text": "Not named: art. 11.2.1, § 2 is worded in the passive ('wordt ... aangebracht') and names no duty-holder. It concerns buildings housing public services and institutions that provide public services to a large number of persons and are therefore often visited by the public, and non-residential buildings frequently visited by the public. The implementing Energy Decision, art. 9.2.10/2, puts the display duty on the user of a public building of at least 250 m² (stated in lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75).",
+    "evidenceIds": ["e1", "e3", "e6"]
   },
   "action": {
-    "text": "Article 11.2.1(2) requires a valid EPC visibly displayed in a prominent place. The public-service building floor-area threshold fell to 250 m² on 1 January 2015; the separate frequently visited non-residential threshold is above 500 m² from 1 January 2013.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "A valid energy performance certificate is displayed in a prominent place clearly visible to the public, in buildings housing public services with a usable floor area greater than 250 m² (from 1 January 2015) and in non-residential buildings with a total usable floor area of more than 500 m² frequently visited by the public (from 1 January 2013).",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The Flemish Government sets the detailed rules for determining the usable floor area.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "The Flemish Government may determine which parts of the certificate are displayed; the Energy Decision, art. 9.2.10/2 requires the front page of a valid non-residential certificate.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
-  "quantities": [],
+  "timing": [
+    {
+      "text": "For buildings housing public services the floor-area limit (originally greater than 1,000 m²) was lowered to 500 m² from 1 January 2013 and to 250 m² from 1 January 2015; the non-residential limb applies from 1 January 2013.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Buildings housing public services: usable floor area greater than ('groter dan') 250 m² from 1 January 2015.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Non-residential buildings frequently visited by the public: total usable floor area of more than ('meer dan') 500 m².",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "limitations": [
-    "P1-011 package rq-488c35400f00d975c1a4601850509aad. Archived Codex version identifiers preserved; verify authentic current text and commencement, including 1 September 2026 for article 11.2/2.1.",
+    "P1-011 package rq-488c35400f00d975c1a4601850509aad. Art. 11.2.1 is read in the archived Codex version 1540860 (from 21 March 2026, no end date); the archived Codex JSON lists no other version of this article. Art. 11.2/2.1 is a separate article and does not change art. 11.2.1.",
+    "The decree's public-service limit is 'groter dan' 250 m² (strictly greater), while the implementing Energy Decision, art. 9.2.10/2 applies to public buildings with a usable floor area of 'minstens' 250 m² (at least); a public building of exactly 250 m² is covered by the Energy Decision. The user's display duty, the alternative of a valid certificate from construction covering the whole building or unit, and the owner's or right holder's duty to give the user a copy are stated in lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 and lk-f38892ba-f78b-4ede-9c7c-35de470f567c and are not repeated here. Art. 9.2.10/2 as read regulates public buildings only; whether another implementing provision covers the decree's non-residential limb (more than 500 m²) was not checked.",
     "Check actual usable floor area, public-visit and institutional conditions, certificate type and implementing rules on visible portions. Do not apply to every office or construction site.",
+    "LR5 improvement 2026-12-24: the decree's passive wording is stated (no duty-holder), the two area tests are given as worded ('groter dan' 250 m², 'meer dan' 500 m²) and separated from the implementing rule's 'at least 250 m²', the implementing records are referenced, and the stale commencement note on art. 11.2/2.1 was replaced.",
     "Independent review required. No executable rule; empty collections do not imply absence."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 11.2.1 of the Energy Decree. The thresholds themselves are older: the text dates the 250 m² limit from 1 January 2015 and the 500 m² limit for non-residential buildings from 1 January 2013. Art. 9.2.10/2 of the Energiebesluit, on the front page of the certificate, is quoted in its version from 7 September 2023."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date and no later version of the article is archived; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

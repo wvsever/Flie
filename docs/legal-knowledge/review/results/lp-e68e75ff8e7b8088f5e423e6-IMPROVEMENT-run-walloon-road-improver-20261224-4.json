@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e68e75ff8e7b8088f5e423e6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-walloon-road-improver-20261224-4",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cf6cd7a5ca7004ca98e6309b084f14d62788570d",
+  "startedAt": "2026-12-24T18:38:09Z",
+  "completedAt": "2026-12-24T18:38:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-works-decree-2009",
+      "sourceSha256": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+    }
+  ],
+  "assigned": ["lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be"],
+  "items": [
+    {
+      "propositionId": "lk-5e6225e7-d390-4e02-8d5e-affa3fafb5be",
+      "inputSha256": "3087b4e38f5f3cf7c3dfba02258f63440e7449defadfede9a68442ee8939a08d",
+      "outputSha256": "5df86ec58f7b6cbe115ed86708f216a4cdb2ba204bc8e0a418fe27f5a79a06de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-d f1] Art. 21 sets the fifteen days only for the sending 'visé à l'article 20, alinéa 1er', the common application file sent by the pilot coordinator, and sends the list of missing documents to the pilot coordinator. The title ('the application') and the action and timing claims state the rule for every application; the conditions array is empty. A simplified file (art. 20, second paragraph, and art. 17), the route for every site without coordination, is therefore covered by the claims although the text sets no period for it. Only the first limitation says so, against the title. That limitation also says the regulation sets the handling of a simplified file: art. 17 leaves this to a regulation, but the archived regulation of 20 March 2015 gives only the form and content of that file (art. 9) and of the decision (art. 11), no handling period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: 'within fifteen days of receiving the common application file the manager sends the pilot coordinator a list of missing documents, or acknowledges a complete application; ...'. Add a condition, with e2: 'Applies to the common application file that the pilot coordinator sends under art. 20, first paragraph.' Name the pilot coordinator as recipient of the list in the action, and write 'within fifteen days of receipt of the common file' in the timing. In the first limitation write that art. 17 leaves the handling of a simplified file to a regulation and that the archived regulation of 20 March 2015 states no period for it.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The rule is now limited to the common application file, and the pilot coordinator is named as the recipient of the list.",
+          "resolutionEvidence": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5215386e08d8b3f5dca046e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4113d48b9b397997514ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session is also the session that authored the records; it reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}

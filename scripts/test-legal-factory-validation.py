@@ -749,7 +749,30 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("needs.publish.outputs.bulk_more == '1'", follow["if"])
         self.assertIn("github.ref == 'refs/heads/main'", follow["if"])
         self.assertNotIn("inputs.mode == 'bulk'", follow["if"])  # a bulk run continues only after progress
-        self.assertIn("legal-factory-bulk-wake.py dispatch", follow["steps"][-1]["run"])
+        # A failed main run or any request-branch publication run must not end the chain; a cancelled one never runs.
+        self.assertIn("!cancelled()", follow["if"])
+        self.assertIn("(needs.publish.result == 'success' || needs.publish.result == 'failure')", follow["if"])
+        self.assertNotIn("'cancelled'", follow["if"])
+        condition = " ".join(follow["if"].split())
+        self.assertIn("(github.ref == 'refs/heads/main' && (needs.publish.result == 'failure' ||", condition)
+        self.assertIn("github.event_name == 'push' ||", follow["if"])
+        self.assertIn("vars.FLIE_FACTORY_BULK_PUBLICATION_ENABLED != 'false'", follow["if"])
+        self.assertTrue(follow["continue-on-error"])
+        self.assertEqual(follow["timeout-minutes"], 5)
+        self.assertEqual(follow["concurrency"], {"group": "legal-factory-bulk-wake", "cancel-in-progress": False})
+        follow_hint = next(step for step in follow["steps"] if step.get("id") == "bulk_hint")
+        self.assertEqual(follow_hint["if"],
+                         "needs.publish.result != 'success' || needs.publish.outputs.bulk_more != '1'")
+        self.assertTrue(follow_hint["continue-on-error"])
+        follow_dispatch = follow["steps"][-1]
+        self.assertIn("legal-factory-bulk-wake.py dispatch", follow_dispatch["run"])
+        # bulk_more of a failed publish is untrusted: only the durable hint may dispatch then.
+        self.assertIn("(needs.publish.result == 'success' && needs.publish.outputs.bulk_more == '1')",
+                      follow_dispatch["if"])
+        self.assertIn("(steps.bulk_hint.outcome == 'success' && steps.bulk_hint.outputs.ready == '1')",
+                      follow_dispatch["if"])
+        self.assertIn("needs.publish.result == 'failure'", follow_dispatch["env"]["BULK_CURRENT_FAILED"])
+        self.assertIn("inputs.mode == 'bulk'", follow_dispatch["env"]["BULK_CURRENT_FAILED"])
         recovery = jobs["recover-publication-prs"]
         self.assertIn("inputs.mode == 'publication'", recovery["if"])
         recovery_step = recovery["steps"][-1]

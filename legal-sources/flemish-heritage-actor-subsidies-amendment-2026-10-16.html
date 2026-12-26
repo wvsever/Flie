@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Besluit van de Vlaamse Regering tot wijziging van het Onroerenderfgoedbesluit van 16 mei 2014, wat betreft subsidies aan actoren</title>
+
+    <style type="text/css">
+        html {
+            font-family: sans-serif;
+            -ms-text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary {
+            display: block;
+        }
+
+        audio, canvas, progress, video {
+            display: inline-block;
+            vertical-align: baseline;
+        }
+
+            audio:not([controls]) {
+                display: none;
+                height: 0;
+            }
+
+        [hidden], template {
+            display: none;
+        }
+
+        a {
+            background-color: transparent;
+        }
+
+            a:active, a:hover {
+                outline: 0;
+            }
+
+        abbr[title] {
+            border-bottom: 1px dotted;
+        }
+
+        b, strong {
+            font-weight: bold;
+        }
+
+        dfn {
+            font-style: italic;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin: 0.67em 0;
+        }
+
+        mark {
+            background: #ff0;
+            color: #000;
+        }
+
+        small {
+            font-size: 80%;
+        }
+
+        sub, sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+        }
+
+        sup {
+            top: -0.5em;
+        }
+
+        sub {
+            bottom: -0.25em;
+        }
+
+        img {
+            border: 0;
+        }
+
+        svg:not(:root) {
+            overflow: hidden;
+        }
+
+        figure {
+            margin: 1em 40px;
+        }
+
+        hr {
+            box-sizing: content-box;
+            height: 0;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        code, kbd, pre, samp {
+            font-family: monospace, monospace;
+            font-size: 1em;
+        }
+
+        table {
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        td, th {
+            padding: 0;
+        }
+
+        @media print {
+            a, a:visited {
+                text-decoration: underline;
+            }
+
+            pre, blockquote {
+                border: 1px solid #999;
+                page-break-inside: avoid;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+
+            tr, img {
+                page-break-inside: avoid;
+            }
+
+            img {
+                max-width: 100% !important;
+            }
+
+            p, h2, h3 {
+                orphans: 3;
+                widows: 3;
+            }
+
+            h2, h3 {
+                page-break-after: avoid;
+            }
+        }
+
+        /*** CUSTOM **/
+
+        body {
+            font-size: 14px;
+            padding: 20px;
+        }
+
+        .document-date {
+            margin-bottom: 20px;
+        }
+
+        .document-versionalert {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .info-tabel > *:first-child {
+            margin-top: 0;
+        }
+
+        .info-tabel > *:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-tabel table {
+            width: 100%;
+        }
+
+            .info-tabel table td {
+                vertical-align: top;
+                padding: 4px 0;
+            }
+
+                .info-tabel table td:first-child {
+                    width: 200px;
+                }
+
+        .inhoudstafel {
+            margin-bottom: 20px;
+        }
+
+            .inhoudstafel ol {
+                list-style: none;
+            }
+
+            .inhoudstafel li {
+                margin-bottom: 10px;
+            }
+
+            .inhoudstafel ol ol {
+                margin-top: 10px;
+                margin-bottom: 20px;
+            }
+
+        .inhoud {
+            margin-top: 20px;
+        }
+
+            .inhoud h1 {
+                font-size: 16px;
+            }
+
+            .inhoud h2 {
+                font-size: 15px;
+            }
+
+            .inhoud h3 {
+                font-size: 15px;
+            }
+
+            .inhoud h4 {
+                font-size: 14px;
+            }
+
+            .inhoud h5 {
+                font-size: 14px;
+            }
+
+            .inhoud h6 {
+                font-size: 14px;
+            }
+
+        .document-relaties {
+            margin-bottom: 20px;
+        }
+
+            .document-relaties table {
+                width: 100%;
+            }
+
+                .document-relaties table thead {
+                    border-bottom: 1px solid #ddd;
+                }
+
+                .document-relaties table th {
+                    vertical-align: top;
+                    text-align: left;
+                    padding: 4px 0;
+                }
+
+                .document-relaties table td {
+                    vertical-align: top;
+                    padding: 4px 0;
+                }
+
+        .document-relaties__type {
+            width: 200px;
+        }
+
+        .document-relaties__datum {
+            width: 120px;
+        }
+
+        .document-relaties__bsdatum {
+            width: 120px;
+        }
+
+        .document-relaties__pagina {
+            width: 120px;
+        }
+
+        .artikelversie-relaties table {
+            width: 100%;
+        }
+
+            .artikelversie-relaties table thead {
+                border-bottom: 1px solid #ddd;
+            }
+
+            .artikelversie-relaties table th {
+                vertical-align: top;
+                text-align: left;
+                padding: 4px 0;
+            }
+
+            .artikelversie-relaties table td {
+                vertical-align: top;
+                padding: 4px 0;
+            }
+
+        .artikelversie-relaties__type {
+            width: 200px;
+        }
+
+        .artikelversie-relaties__datum {
+            width: 120px;
+        }
+
+        .artikelversie-relaties__datum {
+            width: 120px;
+        }
+
+        .artikelversie-relaties__pagina {
+            width: 120px;
+        }
+
+        .artikelversie-relaties__artnr {
+            width: 120px;
+        }
+
+        .sectie-titel {
+            text-transform: uppercase;
+            background: #dedede;
+            border: 1px solid #c8c8c8;
+            padding: 10px;
+        }
+
+        .artikel {
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 24px;
+        }
+
+        .artikelversie-documentrelaties,
+        .artikelversie-artikelversierelaties,
+        .artikelversie-hoofdstukversierelaties,
+        .artikelversie-commentaar,
+        .artikelversie-documenten,
+        .artikelversie-inhoud {
+            text-transform: uppercase;
+            background: #efefef;
+            border: 1px solid #ddd;
+            padding: 2px 10px;
+        }
+
+        .hoofdstukversie-relaties {
+            margin-bottom: 20px;
+        }
+
+            .hoofdstukversie-relaties table {
+                width: 100%;
+            }
+
+                .hoofdstukversie-relaties table thead {
+                    border-bottom: 1px solid #ddd;
+                }
+
+                .hoofdstukversie-relaties table th {
+                    vertical-align: top;
+                    text-align: left;
+                    padding: 4px 0;
+                }
+
+                .hoofdstukversie-relaties table td {
+                    vertical-align: top;
+                    padding: 4px 0;
+                }
+
+        .hoofdstukversie-relaties__type {
+            width: 200px;
+        }
+
+        .hoofdstukversie-relaties__datum {
+            width: 120px;
+        }
+    </style>
+    <script id="codex-print-links">
+        // Turns the links to other codex documents / article versions into working links. Plain JavaScript on
+        // purpose: no external script has to be loaded, so the page can run with a strict Content-Security-Policy.
+        document.addEventListener("DOMContentLoaded", function () {
+            var artikelVersieLink = "/PrintArtikelVersie.ashx?id=#artikelversieid#";
+            var documentLink = "/PrintDocument.ashx?id=#documentid#";
+
+            // Not replaced by the site that shows this page: link to the API itself. The tokens are written in two parts
+            // here because that site replaces every occurrence of the complete token, including the ones in this check.
+            if (artikelVersieLink.indexOf("#ARTIKELVERSIE" + "LINK#") === 0) { artikelVersieLink = "/api/WetgevingArtikelVersie/#artikelversieid#/VolledigeArtikelVersie"; }
+            if (documentLink.indexOf("#DOCUMENT" + "LINK#") === 0) { documentLink = "/api/WetgevingDocument/#documentid#/VolledigDocument"; }
+
+            var links = document.querySelectorAll("a");
+            for (var i = 0; i < links.length; i++) {
+                var link = links[i];
+                var artikelVersieId = link.getAttribute("data-codex-params-artikelversieid");
+                var artikelId = link.getAttribute("data-codex-params-artikelid");
+                var documentId = link.getAttribute("data-codex-params-documentid");
+
+                if (artikelVersieId !== null) {
+                    link.setAttribute("href", artikelVersieLink
+                        .replace("#artikelversieid#", encodeURIComponent(artikelVersieId))
+                        .replace("#artikelid#", encodeURIComponent(artikelId || ""))
+                        .replace("#documentid#", encodeURIComponent(documentId || "")));
+                    link.setAttribute("target", "_blank");
+                }
+                else if (documentId !== null) {
+                    link.setAttribute("href", documentLink.replace("#documentid#", encodeURIComponent(documentId)));
+                    link.setAttribute("target", "_blank");
+                }
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div class="titel">
+        <h1>Besluit van de Vlaamse Regering tot wijziging van het Onroerenderfgoedbesluit van 16 mei 2014, wat betreft subsidies aan actoren</h1>
+        <div class="document-date">Datum 16/10/2026</div>
+
+
+    </div>
+
+    <!-------------ALGEMENE INFO------------->
+    <!--------------------------------------->
+    <!-------------INHOUDSTABEL-------------->
+    <!---------------------------------->
+    <!-------------RELATIES------------->
+    <!--------------------------------------->
+    <!-------------INHOUD-------------->
+        <h2 class="sectie-titel">Inhoud</h2>
+        <div class="inhoud">
+
+                            <p>
+                                    <span class="artikel"> </span>
+                            <span class="artikel-versie-datum">
+
+                                (
+                                ...
+                                 - 
+                                ...
+                                )
+
+                            </span>
+                            </p>
+                                <p><span class="artikelversie">Rechtsgronden<br>
+Dit besluit is gebaseerd op:<br>
+- het Onroerenderfgoeddecreet van 12 juli 2013, artikel 10.1.1 en 10.2.1 gewijzigd bij het decreet van 5 juni 2026;<br>
+- het decreet van 5 juni 2026 tot wijziging van het Onroerenderfgoeddecreet van 12 juli 2013, wat betreft de subsidies aan actoren en de Erfgoedlening, artikel 6.<br>
+<br>
+Vormvereisten<br>
+De volgende vormvereisten zijn vervuld:<br>
+- De Vlaamse minister, bevoegd voor het budgettair beleid, heeft zijn akkoord gegeven op 29 juni 2026.<br>
+- De Strategische Adviesraad voor Onroerend Erfgoed heeft advies gegeven op 26 augustus 2026.<br>
+- De Raad van State heeft advies 80.042/1 gegeven op 30 september 2026, met toepassing van artikel 84, §3, eerste lid, van de wetten op de Raad van State, gecoördineerd op 12 januari 1973.<br>
+<br>
+Initiatiefnemer<br>
+Dit besluit wordt voorgesteld door de Vlaamse minister van Begroting en Financiën, Vlaamse Rand, Onroerend Erfgoed en Dierenwelzijn.<br>
+<br>
+Na beraadslaging,<br>
+<br>
+DE VLAAMSE REGERING BESLUIT:</span></p>
+                            <p>
+                                    <span class="artikel">Artikel 1.</span>
+                            <span class="artikel-versie-datum">
+
+                                (
+                                03/12/2026
+                                 - 
+                                ...
+                                )
+
+                            </span>
+                            </p>
+                                <p><span class="artikelversie">In hoofdstuk 10 van het Onroerenderfgoedbesluit van 16 mei 2014, het laatst gewijzigd bij het besluit van de &nbsp;Vlaamse Regering van 3 april 2026, wordt het opschrift van afdeling 1 vervangen door wat volgt:<br>
+<br>
+“Afdeling 1. Werkingssubsidies”.</span></p>
+                            <p>
+                                    <span class="artikel">Artikel 2.</span>
+                            <span class="artikel-versie-datum">
+
+                                (
+                                03/12/2026
+                                 - 
+                                ...
+                                )
+
+                            </span>
+                            </p>
+                                <p><span class="artikelversie">Aan hoofdstuk 10, afdeling 1, van hetzelfde besluit, gewijzigd bij de besluiten van de Vlaamse Regering van 14 december 2018 en 2 september 2022, wordt een onderafdeling 5, die bestaat uit artikel 10.1.44 tot en met 10.1.55, toegevoegd, die luidt als volgt:&nbsp;<br>
+<br>
+“Onderafdeling 5. Werkingssubsidies aan actoren die bijdragen aan het Vlaamse onroerenderfgoedbeleid<br>
+<br>
+Art. 10.1.44. Binnen de perken van de kredieten die daarvoor ingeschreven zijn op de begroting van de Vlaamse Gemeenschap, kan de minister op eigen initiatief een werkingssubsidie toekennen aan een stichting of vereniging met rechtspersoonlijkheid waarvan de structurele werking onder meer tot doel heeft om bij te dragen aan het Vlaamse onroerenderfgoedbeleid.<br>
+<br>
+De volgende rechtspersonen komen ongeacht hun rechtsvorm niet in aanmerking:<br>
+1° de Belgische staat, federale instellingen en andere deelstaten dan de Vlaamse overheid;<br>
+2° de Vlaamse overheid;<br>
+3° een provincie of een autonoom provinciebedrijf;<br>
+4° een gemeente;<br>
+5° de erkende Vlaamse Erfgoednetwerken die zijn erkend conform het decreet van 23 november 2023 over Vlaamse erfgoednetwerken;<br>
+6° de erkende onroerenderfgoedgemeenten, de erkende intergemeentelijke onroerenderfgoeddiensten en de erkende onroerenderfgoeddepots, die zijn erkend conform het Onroerenderfgoeddecreet van 12 juli 2013.<br>
+<br>
+Art. 10.1.45. De werkingssubsidie, vermeld in artikel 10.1.44, kan toegekend worden voor een periode van minimaal een jaar en maximaal vijf jaar.<br>
+<br>
+Art. 10.1.46. Voor de werkingssubsidie, vermeld in artikel 10.1.44, kunnen aantoonbare personeels- en werkingskosten die aansluiten bij de structurele werking van de begunstigde, in aanmerking komen.&nbsp;<br>
+<br>
+De werkingssubsidie, vermeld in artikel 10.1.44 van dit besluit, kan niet aangewend worden voor kosten die in aanmerking kunnen komen voor:&nbsp;<br>
+1° de erfgoedlening, vermeld in hoofdstuk 10, afdeling 6, van het Onroerenderfgoeddecreet van 12 juli 2013;<br>
+2° de premies, vermeld in hoofdstuk 11 van dit besluit;<br>
+3° een erfgoedpremie volgens de bijzondere procedure;<br>
+4° een restauratiepremie die wordt afgehandeld conform het besluit van de Vlaamse Regering van 14 december 2001 houdende vaststelling van het premiestelsel voor restauratiewerkzaamheden aan beschermde monumenten;<br>
+5° de subsidies in het kader van een beheersovereenkomst, vermeld in hoofdstuk 10, afdeling 2, van dit besluit.<br>
+<br>
+De minister kan in het toekenningsbesluit, vermeld in artikel 10.1.48 de personeels- en werkingskosten bepalen die in aanmerking komen voor de werkingssubsidie, vermeld in artikel 10.1.44.<br>
+<br>
+Art. 10.1.47. De begunstigde van de werkingssubsidie, vermeld in artikel 10.1.44, eerste lid, bezorgt de volgende stukken voorafgaand aan de toekenning schriftelijk aan het agentschap:&nbsp;<br>
+1° een actieplan, dat minstens een beschrijving bevat van de doelstellingen en de activiteiten, en waarin de indicatoren zijn opgenomen;&nbsp;<br>
+2° een globale kostenraming. Als ook andere overheidsbijdragen aangevraagd worden, voegt de begunstigde een volledig overzicht van die andere overheidsbijdragen bij de globale kostenraming.<br>
+<br>
+Art. 10.1.48. Het toekenningsbesluit van de werkingssubsidie, vermeld in artikel 10.1.44, bevat minstens de volgende elementen:<br>
+1° de beoogde doelstellingen die met de subsidie ondersteund worden;&nbsp;<br>
+2° de activiteiten waarmee de beoogde doelstellingen gerealiseerd worden;<br>
+3° de indicatoren voor de evaluatie;<br>
+4° de periode waarin de gesubsidieerde activiteiten plaatsvinden;&nbsp;<br>
+5° het bedrag van de subsidie en de eventuele indexering van de subsidie;<br>
+6° de subsidiabele en niet-subsidiabele kosten;<br>
+7° de eventuele nadere regels voor de rapportering, het toezicht en de evaluatie van de subsidie;<br>
+8° de eventuele specifieke modaliteiten over de uitbetaling;<br>
+9° de eventuele nadere voorwaarden voor het gebruik van de subsidie en voor de gesubsidieerde activiteiten.<br>
+<br>
+Bij de bepaling van het bedrag van de werkingssubsidie, vermeld in het eerste lid, 5°, worden minstens de volgende criteria in overweging genomen:<br>
+1° de wijze waarop en mate waarin de gesubsidieerde activiteiten bijdragen aan het Vlaamse onroerenderfgoedbeleid;<br>
+2° de haalbaarheid, het realiteitsgehalte en de transparantie van de kostenraming, vermeld in artikel 10.1.47, 2°.<br>
+<br>
+Gedurende de looptijd van een subsidieperiode kan de begunstigde het actieplan en de kostenraming, vermeld in artikel 10.1.47, aanpassen na goedkeuring of op verzoek van de minister. Als de aanpassing geen budgettaire impact heeft en als alleen het actieplan gewijzigd wordt, is alleen de toelating van het agentschap vereist.<br>
+<br>
+De minister kan de bedragen, vermeld in het eerste lid, 5°, gedurende de looptijd van een meerjarige subsidie bijstellen omdat er beleidswijzigingen of besparingsmaatregelen zijn.&nbsp;<br>
+<br>
+Art. 10.1.49. De begunstigde van de werkingssubsidie, vermeld in artikel 10.1.44, eerste lid, engageert zich om het belang van het gebruik van het Nederlands te erkennen bij de uitvoering van de gesubsidieerde activiteiten.<br>
+<br>
+Art. 10.1.50. Dubbele subsidiëring is niet toegelaten. Als de begunstigde voor dezelfde activiteiten naast de werkingssubsidie, vermeld in artikel 10.1.44, ook nog andere financieringen van andere overheden ontvangt, met inbegrip van eventuele Europese middelen, kunnen de gezamenlijke overheidsbijdragen niet meer bedragen dan de totale en aangetoonde kosten.<br>
+<br>
+Als blijkt dat de gezamenlijke overheidsbijdragen 100% overschrijden, wordt de subsidie verminderd tot de gezamenlijke overheidsbijdrage gelijk is aan 100% van de totale en aanvaarde kosten. Het agentschap brengt de aanvrager op de hoogte van de beslissing om die vermindering toe te passen.<br>
+<br>
+Voor dezelfde activiteiten, werken of diensten is een cumulatie tussen premies, subsidies en fiscale voordelen op basis van het Onroerenderfgoeddecreet van 12 juli 2013 uitgesloten.<br>
+<br>
+Art. 10.1.51. De werkingssubsidie, vermeld in artikel 10.1.44, wordt uitbetaald op de momenten die zijn vastgelegd in het toekenningsbesluit conform artikel 10.1.48, eerste lid, 8°, en de subsidie wordt beschikbaar gesteld in de vorm van:<br>
+1° een of meer voorschotten;<br>
+2° een saldo na de uitvoering van het toezicht op het gebruik van de subsidie, vermeld in artikel 10.1.55.&nbsp;<br>
+<br>
+De minister kan in het toekenningsbesluit, vermeld in artikel 10.1.48, specifieke modaliteiten voor de uitbetaling bepalen.<br>
+<br>
+Art. 10.1.52. De begunstigde van de werkingssubsidie, vermeld in artikel 10.1.44, eerste lid, dient bij het opvragen van het subsidiesaldo, vermeld in artikel 10.1.51, de volgende rapporten in bij het agentschap over het gebruik van de subsidie:<br>
+1° een inhoudelijk rapport met daarin minstens de volgende elementen:<br>
+&nbsp; a) een overzicht van de gesubsidieerde activiteiten;<br>
+&nbsp; b) een verantwoording die aantoont dat de doelstellingen en de indicatoren die zijn opgenomen in het toekenningsbesluit, vermeld in 10.1.48, zijn behaald, met een duidelijke toelichting bij de doelstellingen en indicatoren die niet zijn behaald;<br>
+2° een financieel rapport met daarin minstens de volgende elementen:<br>
+&nbsp; a) een gedetailleerde financiële afrekening;<br>
+&nbsp; b) een staat van de werkelijke inkomsten die betrekking hebben op de gesubsidieerde activiteiten;<br>
+&nbsp; c) als de begunstigde voor dezelfde gesubsidieerde activiteiten ook subsidies van andere overheden ontvangt, worden die in dit rapport opgenomen;<br>
+&nbsp; d) bijkomende stavingstukkenstukken als het agentschap die opvraagt.<br>
+<br>
+De minister kan in het toekenningsbesluit, vermeld in artikel 10.1.48, specifieke modaliteiten voor de rapportering, het toezicht en de evaluatie van de subsidie bepalen. De minister kan ook tussentijdse rapportering opvragen. De nadere modaliteiten voor tussentijdse rapportering worden bepaald in het toekenningsbesluit, vermeld in artikel 10.1.48.<br>
+<br>
+Art. 10.1.53. De begunstigde van de werkingssubsidie, vermeld in artikel 10.1.44, eerste lid, verbindt zich ertoe om op elk moment, op eigen initiatief, ook buiten de rapporteringsdata en rapporteringsverplichtingen, vermeld in artikel 10.1.54 de Vlaamse overheid te informeren over dreigende afwijkingen ten opzichte van het toekenningsbesluit.<br>
+<br>
+Art. 10.1.54. Het agentschap voert het toezicht uit op het gebruik van de werkingssubsidie, vermeld in artikel 10.1.44, en evalueert de subsidie op momenten die zijn vastgelegd in het toekenningsbesluit, vermeld in artikel 10.1.48.<br>
+<br>
+Als het agentschap vaststelt dat de begunstigde de voorwaarden in de toekenningsbeslissing niet naleeft of de werkingssubsidie, vermeld in artikel 10.1.44, aanwendt voor andere doelstellingen dan waarvoor ze is toegekend conform het toekenningsbesluit, zal de subsidie integraal worden ingetrokken, worden nog niet uitbetaalde delen ingehouden en worden reeds uitbetaalde bedragen teruggevorderd.&nbsp;<br>
+<br>
+Als de begunstigde van de werkingssubsidie, vermeld in artikel 10.1.44, eerste lid, geen verantwoording kan geven over een deel van die subsidie, betaalt het agentschap dat deel niet uit en vordert het agentschap de te veel uitbetaalde bedragen terug.<br>
+<br>
+Als het totaal van de aangetoonde kosten in de stavingstukken lager is dan het totaal van de toegekende subsidies, wordt de werkingssubsidie, vermeld in artikel 10.1.44, met toepassing van dit besluit proportioneel verminderd ten opzichte van het totaal van de aangetoonde kosten, en worden te veel uitbetaalde bedragen teruggevorderd.&nbsp;<br>
+<br>
+Het agentschap kan alle maatregelen nemen die het noodzakelijk acht om het toezicht en de evaluatie uit te voeren.<br>
+<br>
+Art. 10.1.55. De opbouw van reserve met de werkingssubsidie, vermeld in artikel 10.1.44 van dit besluit, gebeurt conform artikel 72 van het besluit Vlaamse Codex Overheidsfinanciën van 17 mei 2019.”.</span></p>
+                            <p>
+                                    <span class="artikel">Artikel 3.</span>
+                            <span class="artikel-versie-datum">
+
+                                (
+                                03/12/2026
+                                 - 
+                                ...
+                                )
+
+                            </span>
+                            </p>
+                                <p><span class="artikelversie">In artikel 11.2.27/2 van hetzelfde besluit, ingevoegd bij het besluit van 11 december 2020, wordt de zinsnede “uiterlijk op 1 oktober” opgeheven.</span></p>
+                            <p>
+                                    <span class="artikel">Artikel 4.</span>
+                            <span class="artikel-versie-datum">
+
+                                (
+                                03/12/2026
+                                 - 
+                                ...
+                                )
+
+                            </span>
+                            </p>
+                                <p><span class="artikelversie">In artikel 11.2.27/5 van hetzelfde besluit, ingevoegd bij het besluit van 11 december 2020, worden de volgende wijzigingen aangebracht:&nbsp;<br>
+1° in het eerste lid wordt de zinsnede “op 1 februari van het jaar dat volgt op het jaar waarin de oproep is gelanceerd” vervangen door de zinsnede “op de indieningsdatum bepaald in de oproep”;<br>
+2° in het vijfde lid wordt de zinsnede “uiterlijk op 1 juni van het jaar na de oproep” opgeheven.</span></p>
+                            <p>
+                                    <span class="artikel">Artikel 5.</span>
+                            <span class="artikel-versie-datum">
+
+                                (
+                                03/12/2026
+                                 - 
+                                ...
+                                )
+
+                            </span>
+                            </p>
+                                <p><span class="artikelversie">In artikel 11.2.28, derde lid van hetzelfde besluit, gewijzigd door het besluit van 11 december 2020, wordt de zinsnede “De uiterste indieningsdatum wordt telkens vastgelegd op 1 februari van een jaar dat volgt op het jaar waarin de oproep is gelanceerd” opgeheven.</span></p>
+                            <p>
+                                    <span class="artikel">Artikel 6.</span>
+                            <span class="artikel-versie-datum">
+
+                                (
+                                03/12/2026
+                                 - 
+                                ...
+                                )
+
+                            </span>
+                            </p>
+                                <p><span class="artikelversie">Artikel 2 van het wijzigingsdecreet van 5 juni 2026 tot wijziging van het Onroerenderfgoeddecreet van 12 juli 2013, wat betreft de subsidies aan actoren en de Erfgoedlening treedt in werking op de dag van inwerkingtreding van dit besluit.<br>
+&nbsp;</span></p>
+                            <p>
+                                    <span class="artikel">Artikel 7.</span>
+                            <span class="artikel-versie-datum">
+
+                                (
+                                03/12/2026
+                                 - 
+                                ...
+                                )
+
+                            </span>
+                            </p>
+                                <p><span class="artikelversie">De Vlaamse minister, bevoegd voor het onroerend erfgoed, is belast met de uitvoering van dit besluit.</span></p>
+
+
+
+        </div>
+    <!---------------------------------->
+<br><p style='font-style:italic;color:darkgray;'>Vlaamse Codex, officiële website van de Vlaamse Overheid - <a href='https://codex.vlaanderen.be'>https://codex.vlaanderen.be</a><br>Geconsolideerde versie die geldt op 24/12/2026</p></body>
+
+</html>

@@ -3,8 +3,8 @@
  *
  * Who: an administrator for every site, a supervisor for a site they supervise on the stop's day.
  * Workers are forbidden; anyone else, and any other site, gets not-found. Derived from the
- * session's role and assignments, never from the request body. The month list and the payroll
- * week are for administrators.
+ * session's role and assignments, never from the request body. The list over a period follows the
+ * same rule per day; the payroll week is for administrators.
  *
  * What: the server keeps the stop, its crew and the planned times of that day, and returns each
  * worker's recorded time of the day. The browser works out the hours lost and words the advice.
@@ -456,7 +456,8 @@ export async function actOnStop(
 }
 
 /**
- * The records of the days `from` to `to` at every site, withdrawn ones left out, with each
+ * The records of the days `from` to `to` at every site, or at a supervisor's own when `mine` says
+ * which (with the time at that site only), withdrawn ones left out, with each
  * worker's recorded time. Time is read only when there is one. The payroll week takes `stopped`
  * only: the file's weather kind is for a day that started (ADR 0091).
  */
@@ -465,18 +466,24 @@ export async function stopsWithTime(
   from: LocalDate,
   to: LocalDate,
   wholeDays = false,
+  mine: ((stop: WeatherStop) => Promise<boolean>) | null = null,
 ): Promise<WeatherStopJson[]> {
-  const stops = (await deps.weatherStops.between(from, to)).filter(
-    (stop) => !stop.withdrawn && (wholeDays || stop.kind === 'stopped'),
-  );
+  const stops: WeatherStop[] = [];
+  for (const stop of await deps.weatherStops.between(from, to)) {
+    if (stop.withdrawn || (!wholeDays && stop.kind !== 'stopped')) continue;
+    if (mine === null || (await mine(stop))) stops.push(stop);
+  }
   const first = stops[0];
   const last = stops[stops.length - 1];
   if (first === undefined || last === undefined) return [];
   const time = await timeByDay(deps, first.date, last.date);
-  return stops.map((stop) => stopJson(stop, time, true));
+  return stops.map((stop) => stopJson(stop, time, mine === null));
 }
 
-/** The office's list for a month sheet. Administrators only. */
+/**
+ * The stops of a period: the office's month sheet, and the note beside time to approve. A
+ * supervisor gets the sites they supervised on each stop's day, with the time at that site only.
+ */
 export async function listStops(
   deps: WeatherStopDeps,
   actor: Actor | null,
@@ -484,9 +491,58 @@ export async function listStops(
   to: string | null,
 ): Promise<Result<WeatherStopJson[]>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
-  if (!hasPermission(actor.role, 'sites:manage')) return fail({ kind: 'forbidden' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
   if (!isLocalDate(from)) return fail({ kind: 'invalid', field: 'from', reason: 'date' });
   if (!isLocalDate(to) || to < from || to >= addDays(from, STOP_LIST_DAYS))
     return fail({ kind: 'invalid', field: 'to', reason: 'range' });
-  return ok(await stopsWithTime(deps, from, to, await absencesOn(deps)));
+  const wholeDays = await absencesOn(deps);
+  if (admin) return ok(await stopsWithTime(deps, from, to, wholeDays));
+  const supervised = new Map<LocalDate, readonly string[]>();
+  const mine = async (stop: WeatherStop): Promise<boolean> => {
+    let sites = supervised.get(stop.date);
+    if (sites === undefined) {
+      sites = await deps.store.worksiteIdsForUser(actor.userId, stop.date, 'supervisor');
+      supervised.set(stop.date, sites);
+    }
+    return sites.includes(stop.worksiteId);
+  };
+  return ok(await stopsWithTime(deps, from, to, wholeDays, mine));
+}
+
+/** How long after a day not worked a worker still reads the note on Today. */
+const RETURN_DAYS = 31;
+
+/**
+ * The signed-in worker's own last whole day not worked because of the weather, for the note on
+ * Today before they go back to work (ADR 0091, amendment of 24 December 2026). Null while the
+ * company does not record such days or does not show the note, while today is such a day too, and
+ * once they recorded time on a day since. Nobody reads another worker's.
+ */
+export async function myWeatherReturn(
+  deps: WeatherStopDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly lastDay: LocalDate | null }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const choices = await deps.choices.get();
+  if (choices?.weatherReturn !== true || !choices.weatherAbsences) return ok({ lastDay: null });
+  const [worker, now, timeZone] = await Promise.all([
+    deps.store.findWorkerByUser(actor.userId),
+    today(deps),
+    deps.companyTimeZone(),
+  ]);
+  if (worker === null) return ok({ lastDay: null });
+  const lastDay = await deps.weatherStops.lastWholeDay(
+    worker.id,
+    addDays(now, -RETURN_DAYS),
+    addDays(now, 1),
+  );
+  if (lastDay === null || lastDay === now) return ok({ lastDay: null });
+  const since = await deps.time.eventsBetween(
+    worker.id,
+    new Date(startOfLocalDay(addDays(lastDay, 1), timeZone)).toISOString(),
+    new Date(startOfLocalDay(now, timeZone)).toISOString(),
+  );
+  return ok({ lastDay: since.length === 0 ? lastDay : null });
 }

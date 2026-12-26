@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-9d39d231effccf01e1b97ff0ccb534ea7381b158a9512a318549e0b83176c0b3",
+        "assessmentSha256": "9d39d231effccf01e1b97ff0ccb534ea7381b158a9512a318549e0b83176c0b3",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json"
+      },
+      {
+        "assessmentId": "qa-c04a9a8c77decb205b955f3b5f3fbde52bcd4fd6fa4f90f3442d93e9298e3c01",
+        "assessmentSha256": "c04a9a8c77decb205b955f3b5f3fbde52bcd4fd6fa4f90f3442d93e9298e3c01",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-c9a67a1119d201bcbe247c3d85a7813b1cfadd4a33683366bd748a1027b768fb",
+        "assessmentSha256": "c9a67a1119d201bcbe247c3d85a7813b1cfadd4a33683366bd748a1027b768fb",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "8b8e0e4d6ce8c546cac648e471af46b6842c73498cefe22af83104cd4abb478f",
+    "propositionId": "lk-9bb4c712-ddd2-48c6-a69d-636bd18a58e0",
+    "results": [
+      {
+        "completedAt": "2026-12-24T21:47:17Z",
+        "disposition": "PASS",
+        "itemSha256": "cb2c19fc0b9af03dbbe274e0b3ab5389870bcb3d731cac526883bea0b5a729f2",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+        "resultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+        "reviewerSession": "claude-20261224-rv365b"
+      },
+      {
+        "completedAt": "2026-12-17T16:27:19Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "ec5f329ed558da760e5e6eff19eed326867263a36e0d2ae796788800fd171488",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "f0b82e4f7cb9bc57da3e17f96661bb2a688a4fcf6fe63262b1e4536db29df5c9",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "REJECT",
+        "itemSha256": "53dd2af0e7f8b07432ae81b6a233e09cde737a698693d20c507dc94bc2df4ce4",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-fd3e9f8be30215ba4ff4ce55",
+  "fence": 2490,
+  "reviewerSession": "claude-20261224-rc365b",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["SCOPE", "EVIDENCE_AVAILABILITY", "LEGISLATIVE_VERSION", "REVIEW_PHASE"],
+  "scope": "Article 11.2.3 §§1 to 3 of the Flemish Energy Decree in the archived Codex copy (version from 13 June 2024), and article 12 of the amending decree of 17 December 2021 in its archived Codex copy. Not assessed: authentic publication and the full amendment chain (the version dates are Codex metadata), duplicates in the whole corpus, and use in a real case.",
+  "conclusion": "The quoted sentence settles the meaning: the energy expert and the owner have access only to the data of their own files. No review disputes that. The first keeps the rejection because the rule is context for particular roles and gives no database access to Flie or to installers. The second does not object to the content but leaves the record incomplete until the amendment history is known. The third passes the wording and adds a point about versions: the amending decree of 2021 would insert a paragraph 2/1 that makes some certificate data public, but the archived article has no such paragraph. The archive confirms both facts and does not explain them. That question concerns data that would be public for everyone and does not change the quoted sentence, so it does not cause the disagreement. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It says the restriction is correct as archived and rejects on relevance, because a contractor is concerned only when acting as expert or owner. The text supports that reading, and §3 does give other bodies their own access. Its label follows usefulness and the earlier rejection, not an error in the wording.",
+    "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It reads the sentence in the same way and has no objection to the content. Its only finding is that the present legal force is not verified. The archive does lack proof of the full amendment chain, so INCOMPLETE reflects missing evidence.",
+    "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json": "It passes because the action repeats the sentence exactly. It adds that article 12 of the decree of 17 December 2021 inserts a paragraph 2/1 on public data that is absent from the archived article 11.2.3. The archive confirms this, and also that the Government sets the starting date. It treats this as a warning and not as an error."
+  },
+  "evidence": [
+    {
+      "passageId": "p-198001c87f135bd004c5b58f",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504701",
+      "provision": "Article 11.2.3 §3 of the Energy Decree: access to the certificate database",
+      "passageSha256": "16713c2c66ecdb1097641afcc7006b1aed15cf6c5f2bd80785d47374e8cf0410"
+    },
+    {
+      "passageId": "p-12b52cf37a3dff0d80286659",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504701",
+      "provision": "Article 11.2.3 §2 of the Energy Decree: submission of certificate data",
+      "passageSha256": "e280a8e4b44dcad1ed6578bae011e44b35e376724cec43a1c5d89cd7c2d190f4"
+    },
+    {
+      "passageId": "p-2d2394936a0b270e3ad935c5",
+      "sourceId": "flemish-energy-amending-decree-2021-12-17-codex",
+      "sourceSha256": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499",
+      "versionId": "",
+      "provision": "Article 12 of the decree of 17 December 2021: insertion of paragraph 2/1 on public certificate data",
+      "passageSha256": "4dc1cbdd0011bddd262f73c7225fe743359575f2839182b65971fd7eca61b6b5"
+    },
+    {
+      "passageId": "p-5f383b20131d90f94327cebb",
+      "sourceId": "flemish-energy-amending-decree-2021-12-17-codex",
+      "sourceSha256": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499",
+      "versionId": "",
+      "provision": "Decree of 17 December 2021: article 12 starts on a date set by the Government",
+      "passageSha256": "c1c4bed1b07f489f7e10438fa77e29d72001bc40d1f4d859ebcdf8e5351185be"
+    }
+  ],
+  "blockers": []
+}

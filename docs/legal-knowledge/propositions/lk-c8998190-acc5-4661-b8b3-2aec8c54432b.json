@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c8998190-acc5-4661-b8b3-2aec8c54432b",
   "kind": "obligation",
-  "title": "Besluit Vlaamse Codex Wonen arts. 5.187, 5.188 and 5.190 (versions from 1 July 2025): the renovation allowance (tegemoetkoming) of this chapter is applied for at the single window (uniek loket) after the works of art. 5.189 § 2, 1° to 6° have been carried out, all categories in one application; only occupants in income categories 3 and 4 qualify (category 3: at most 42,340 euro for a single person, 59,270 euro otherwise plus 4,320 euro per dependant; category 4: 24,230 and 36,340 euro), the occupant may own no other full dwelling or building plot, and an allowance to a landlord who lets to a housing company is de minimis aid",
+  "title": "Besluit Vlaamse Codex Wonen arts. 5.187, 5.188 and 5.190 (versions from 1 July 2025): the renovation allowance (tegemoetkoming) of this chapter is applied for at the single window (uniek loket) after the works of art. 5.189 § 2, 1° to 6° have been carried out, and all categories may be requested in one application; only occupants in income categories 3 and 4 qualify; the income ceilings in the text are base amounts that applied unchanged only until 31 December 2025 and are adapted every 1 January, so for applications in 2026 and from 1 January 2027 the adapted amounts count; the occupant may own no other full dwelling or building plot, and an allowance to a landlord who lets to a housing company is de minimis aid",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -75,6 +75,16 @@
       "versionStart": "2022-07-01",
       "versionEnd": "",
       "quote": "8° verhuurder: de meerderjarige particulier of vennootschap die de premiewoning op de aanvraagdatum voor de duur van minstens negen jaar verhuurt aan een woonmaatschappij met het oog op de onderverhuring ervan."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-ea8475f82e7225f793621610",
+      "versionId": "1527418",
+      "versionStart": "2025-07-01",
+      "versionEnd": "",
+      "quote": "De bedragen vermeld in het tweede lid, worden gekoppeld aan het gezondheidsindexcijfer 132,96 van oktober 2024 (basisjaar 2013). Ze worden jaarlijks op 1 januari aangepast aan het gezondheidsindexcijfer van de maand oktober die voorafgaat aan de aanpassing en afgerond naar het hogere tiental."
     }
   ],
   "actor": {
@@ -87,8 +97,8 @@
   },
   "conditions": [
     {
-      "text": "Income ceilings per category, indexed (category 3 and 4 amounts as quoted).",
-      "evidenceIds": ["e3"]
+      "text": "The income stays within the ceiling of category 3 or 4 as adapted on 1 January of the year of the application; the amounts under quantities are the base amounts.",
+      "evidenceIds": ["e3", "e8"]
     },
     {
       "text": "On the application date the occupant owns no other full dwelling (unless declared unfit) and no full building plot besides the premium dwelling; otherwise the occupant is placed in income category 1 and does not qualify.",
@@ -105,17 +115,25 @@
     {
       "text": "Application after the works of categories 1° to 6° are carried out.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The amounts in the text are tied to the health index of October 2024. They are adapted every 1 January to the index of the preceding October and rounded up to the next ten euros. They applied as printed to applications from 1 July 2025 to 31 December 2025. Applications in 2026 fall under the amounts adapted on 1 January 2026, and applications from 1 January 2027 under those adapted on that day; neither set is archived.",
+      "evidenceIds": ["e8"]
     }
   ],
   "quantities": [
     {
-      "text": "Category 3: 42,340 euro single, 59,270 euro otherwise; category 4: 24,230 euro single, 36,340 euro otherwise; plus 4,320 euro per dependant as specified.",
-      "evidenceIds": ["e3"]
+      "text": "Base amount, not the amount for 2026 or 2027. Category 3: 42,340 euro for a single person; 59,270 euro for a single person with one dependant, plus 4,320 euro from the second dependant; 59,270 euro for other persons, plus 4,320 euro per dependant.",
+      "evidenceIds": ["e3", "e8"]
+    },
+    {
+      "text": "Base amount, not the amount for 2026 or 2027. Category 4: 24,230 euro for a single person; 36,340 euro for a single person with one dependant, plus 4,320 euro from the second dependant; 36,340 euro for other persons, plus 4,320 euro per dependant.",
+      "evidenceIds": ["e3", "e8"]
     }
   ],
   "limitations": [
-    "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); arts. 5.187, 5.188 and 5.190 are shown in their versions from 1 July 2025 (version IDs 1527418, 1527419 and 1527421); the indexation paragraph of art. 5.187 (passage p-ea8475f82e7225f793621610, health index of October 2024) was read as context, so later indexed amounts may differ. Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
-    "Art. 5.186 (definitions, version from 1 July 2022, passage p-0022a405b68319ea46e11655) belongs to batch P1-107 and is cited only as context for the landlord definition.",
+    "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); arts. 5.187, 5.188 and 5.190 are shown in their versions from 1 July 2025 (version IDs 1527418, 1527419 and 1527421); the indexation paragraph of art. 5.187 (passage p-ea8475f82e7225f793621610, health index of October 2024) is quoted. The adapted amounts for 2026 and 2027 are not archived. Later amendments were not verified.",
+    "Art. 5.186 (definitions, version from 1 July 2022, passage p-0022a405b68319ea46e11655) is cited only as context for the landlord definition.",
     "The register entry REG-4a1509f9 says Flie shows the office what the customer will need and never applies for a premium, computes an amount or tells a customer that works qualify; the income test is the customer's business and must not be collected by Flie.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
@@ -127,5 +145,18 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-07-01",
+      "evidenceIds": ["e1", "e2", "e5", "e6", "e8"],
+      "note": "Start of the archived Codex Vlaanderen versions of arts. 5.187, 5.188 and 5.190. The landlord definition of art. 5.186 is older (1 July 2022)."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked. The rule goes on, but its income ceilings change every 1 January: the printed base amounts applied as such only until 31 December 2025."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

@@ -145,15 +145,25 @@
       "versionStart": "2024-02-12",
       "versionEnd": "",
       "quote": "5° inrichtingen in het kader van bodemsaneringswerken waarvoor het conformiteitsattest van het bodemsaneringsproject of beperkt bodemsaneringsproject geldt als meldingsakte of omgevingsvergunning."
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-a5a6deb19383915e82380568",
+      "versionId": "1540435",
+      "versionStart": "2016-02-01",
+      "versionEnd": "",
+      "quote": "4.5. Opslagplaatsen voor meer dan 10 ton bedekkingsmiddelen met uitzondering van deze bedoeld in rubrieken 17 en 48. A"
     }
   ],
   "actor": {
     "text": "Installation matching archived rubric 4.5.: Opslagplaatsen voor meer dan 10 ton bedekkingsmiddelen met uitzondering van deze bedoeld in rubrieken 17 en 48.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e15"]
   },
   "action": {
     "text": "The archived table lists category A for this rubric.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e15"]
   },
   "conditions": [
     {
@@ -177,12 +187,39 @@
       "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "More than 10 tonnes of coating products in storage.",
+      "evidenceIds": ["e2", "e15"]
+    }
+  ],
   "limitations": [
     "Draft from archived Codex version 1356683. Verify authentic legislation, effective period, other provisions and specific facts; empty arrays do not establish absence of conditions or exceptions.",
     "No executable rule, independent review or applicability determination.",
     "Physical HTML table 5, row 25 (global row 204); direct three-cell classification. Rubric numbers are indicative under Annex I footnote (1).",
-    "The historical category alone does not determine the actual investigation due date or whether a new investigation is required. Check the operative schedule (Articles 61–62 as applicable), Article 64 transfer exemptions, site history and the full historical rubric text. No generic construction-site obligation is inferred."
+    "The historical category alone does not determine the actual investigation due date or whether a new investigation is required. Check the operative schedule (Articles 61–62 as applicable), Article 64 transfer exemptions, site history and the full historical rubric text. No generic construction-site obligation is inferred.",
+    "LR5 improvement 2026-12-25: lk-7016b71a-2f4a-42a2-af92-000000000151, which stated the same Annex I rubric 4.5 category A row from the per-rubric Codex item version 1540435 (from 2016-02-01, no end date), was merged into this record; its quotation is carried over as e15. Its quantity (more than 10 t) is now stated under quantities. The stated rule and its dates did not change."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-02-12",
+      "evidenceIds": ["e8"],
+      "note": "Art. 21 of VLAREBO, which decides which installations are on the list and which are excluded, is archived in the Codex Vlaanderen version from 12 February 2024: the latest start among the quoted parts. The quoted parts of annex I are archived in versions that start earlier, at the latest on 1 April 2019. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "relationships": [
+    {
+      "type": "MERGED_FROM",
+      "target": "lk-7016b71a-2f4a-42a2-af92-000000000151",
+      "evidenceIds": ["e1", "e2", "e3", "e15"],
+      "note": "lk-7016b71a-2f4a-42a2-af92-000000000151 stated the same VLAREBO Annex I rubric 4.5 category A row from the per-rubric Codex item version 1540435 (from 2016-02-01), whose row text and category match the Annex I table version 1356683 quoted here; merged into this record."
+    }
+  ]
 }

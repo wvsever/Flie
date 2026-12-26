@@ -40,6 +40,7 @@ const chain = (relationships: ReturnType<typeof related>[]): CatenaChain => ({
     reference: 'R',
     status: null,
     sector: null,
+    purpose: null,
     place: null,
     client: null,
     startsOn: null,

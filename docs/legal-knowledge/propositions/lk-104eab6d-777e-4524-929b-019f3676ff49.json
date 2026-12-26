@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-104eab6d-777e-4524-929b-019f3676ff49",
   "kind": "deadline",
-  "title": "Incomplete work authorisation application: the authority tells the applicant in writing which documents are missing",
+  "title": "Work authorisation applications under chapter 10 (work permit and work card: at most 90 days, frontier workers, au pairs): if documents are missing the Flemish authority tells the applicant in writing which ones; if they are not supplied within the term of art. 72 § 2 the application is inadmissible",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [],
   "evidence": [
@@ -35,6 +35,56 @@
       "versionStart": "2025-10-01",
       "versionEnd": "",
       "quote": "Als de aanvullende documenten of inlichtingen niet binnen de termijn, vermeld in paragraaf 2, geleverd werden"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "versionId": "1532207",
+      "versionStart": "2025-10-01",
+      "versionEnd": "",
+      "quote": "De bepalingen van hoofdstuk 10 zijn van toepassing op de aanvragen van toelating tot arbeid als vermeld in het eerste lid."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "versionId": "1532207",
+      "versionStart": "2025-10-01",
+      "versionEnd": "",
+      "quote": "1° hij wordt toegelaten tot arbeid voor een aaneengesloten periode van maximaal negentig dagen, of voor een periode van maximaal negentig dagen binnen een periode van honderdtachtig dagen"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "versionId": "1532207",
+      "versionStart": "2025-10-01",
+      "versionEnd": "",
+      "quote": "2° hij wordt toegelaten tot arbeid voor een bepaalde duur als grensarbeider;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "versionId": "1532207",
+      "versionStart": "2025-10-01",
+      "versionEnd": "",
+      "quote": "3° hij wordt toegelaten als au pair"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-5bacf62f4b5535a32ca43ffa",
+      "versionId": "1532212",
+      "versionStart": "2025-10-01",
+      "versionEnd": "",
+      "quote": "Een onvolledige aanvraag kan aangevuld worden conform artikel 19, § 2 van het samenwerkingsakkoord van 2 februari 2018."
     }
   ],
   "actor": {
@@ -42,11 +92,21 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Informs the applicant in writing which additional information or documents must be provided when documents are missing or incomplete.",
+    "text": "Informs the applicant for a chapter 10 authorisation in writing which additional information or documents must be provided when documents are missing or incomplete.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Only for chapter 10 applications: work for at most ninety days (in a row or within 180 days), frontier workers for a fixed duration, and au pairs (art. 2 § 1).",
+      "evidenceIds": ["e4", "e5", "e6", "e7"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Applications under chapter 9 (combined permit for longer stays) follow art. 66 of the decree and art. 19 §§ 2 and 3 of the cooperation agreement of 2 February 2018.",
+      "evidenceIds": ["e8"]
+    }
+  ],
   "timing": [
     {
       "text": "The text says \"within fifteen days after service of the letter in which those documents are requested\". Read alone the sentence is ambiguous (\"Ze\" points to the authority), but §3 treats the period of §2 as the period within which the additional documents or information must be delivered; if they are not, the application is declared inadmissible.",
@@ -58,6 +118,7 @@
     "Research package rq-a222e851e38b9ee0c3ab1e38a87cf88b; Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreign workers (Codex Vlaanderen consolidated), art. 72, §2 (version 1532213 from 1 October 2025).",
     "Current applicability and effective period are unverified beyond the publisher's version metadata cited here; the authentic publication (Belgisch Staatsblad) was not read.",
     "Second-reader check 2026-12-08: art. 72, §1 and §3 (same version 1532213) were read. §3 was added as evidence e3 and the timing claim now says that §3 reads the fifteen days as the period for delivering the missing documents, with inadmissibility as the consequence. The wording of §2 itself stays ambiguous, so confirm with official guidance before any reminder is built. §1 (completeness check within ten days of receipt) is not turned into a claim here.",
+    "LR5 improvement 2026-12-25: the scope limited to chapter 10 applications. The cooperation agreement of 2 February 2018 was not read.",
     "No executable rule; empty collections do not imply absence of conditions, exceptions or timing."
   ],
   "review": null,

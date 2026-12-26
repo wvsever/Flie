@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-7d214b18-f2c3-4f7f-9f35-1dab2381c4ef",
   "kind": "obligation",
-  "title": "Archaeological excavation extent and execution conditions",
+  "title": "Ordinary archaeology-note route (onderafdeling 6): excavation extent and execution conditions (art. 5.4.11)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],
   "evidence": [
@@ -25,28 +25,66 @@
       "versionStart": "2019-04-01",
       "versionEnd": "",
       "quote": "Bij verkavelingsdossiers heeft de opgraving in voorkomend geval betrekking op de volledige zone die voor ontwikkeling in aanmerking komt en op het volledige projectgebied."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+      "passageId": "p-7eabe0505115ef06a717755c",
+      "versionId": "1455668",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "In voorkomend geval geldt de aktename als toelating voor de in de archeologienota omschreven archeologische opgraving in de mate dat de vergunde werken, vermeld in artikel 5.4.1 en 5.4.2, overeenstemmen met de werken zoals omschreven in de archeologienota waarvan akte is genomen. De Vlaamse Regering kan de nadere regels daarvoor bepalen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+      "passageId": "p-347826421f26f6b4c7328013",
+      "versionId": "1223527",
+      "versionStart": "2016-04-01",
+      "versionEnd": "",
+      "quote": "De erkende archeoloog meldt in voorkomend geval de aanvang van de archeologische opgraving aan het agentschap en in voorkomend geval aan de erkende onroerend-erfgoedgemeente. De Vlaamse Regering kan de nadere regels daarvoor bepalen."
     }
   ],
   "actor": {
-    "text": "Party executing archaeological excavation",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Recognised archaeologist carrying out the excavation (art. 5.4.11 is impersonal; onderafdeling 6 sets out the duties of the appointed recognised archaeologist when carrying out an acknowledged archaeology note, and art. 5.4.10 has that archaeologist report the start of the excavation)",
+    "evidenceIds": ["e1", "e4"]
   },
   "action": {
-    "text": "Limit excavation to zone actually disturbed by planned ground intervention; follow acknowledgement conditions and code of good practice.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Limit the excavation to the zone actually disturbed by the planned ground intervention, and carry it out in accordance with the conditions of the acknowledgement and the code of good practice.",
+    "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [
+  "conditions": [
     {
-      "text": "For subdivision dossiers excavation may concern entire developable zone and project area.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Applies in the ordinary route: the excavation is the one described in an archaeology note acknowledged under art. 5.4.9; where applicable the acknowledgement counts as authorisation for that excavation to the extent that the permitted works of arts. 5.4.1 and 5.4.2 correspond to the works described in the acknowledged note.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "For subdivision files, where applicable, the excavation covers the whole zone eligible for development and the whole project area.",
+      "evidenceIds": ["e2"]
     }
   ],
+  "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Unreviewed research from archived Art. 5.4.11; version 1349475 (2019-04-01T00:00:00 to ?); batch P1-015 package rq-b805ead88cd2b27fb6742c4abec1cea5. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
-    "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination."
+    "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+    "LR5 improvement 2026-12-25: the subdivision sentence is now a condition that widens the excavation area where applicable (it was wrongly an optional exception); the ordinary route (onderafdeling 6, art. 5.4.9 acknowledgement) and the appointed recognised archaeologist are added. The same wording in the deferred route (onderafdeling 7) is art. 5.4.19 (lk-7999e7e1-9a5c-414c-a6d2-caf083e25c46)."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-01-01",
+      "evidenceIds": ["e3"],
+      "note": "Start of the archived version of art. 5.4.9 of the Heritage Decree, quoted for the acknowledged archaeology note that governs the excavation. The rule on the extent and execution of the excavation (art. 5.4.11) is quoted from a version that starts on 1 April 2019, and art. 5.4.10 from 1 April 2016, so the rule may have applied in the same way earlier."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

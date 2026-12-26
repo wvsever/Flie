@@ -47,10 +47,12 @@ import type { StoredObject } from './ports';
 import { fail, ok, type Result } from './result';
 import { today } from './sites';
 
-/** What a stored receipt has once the company recorded that it paid the person back. */
-interface Repayment {
+/** What the company recorded about paying the person back. */
+export interface Repayment {
   /** The day the person was paid back, as an administrator recorded it; null when not recorded. */
   readonly repaidOn: string | null;
+  /** The company paid it itself, as an administrator recorded it; never together with a day. */
+  readonly repaymentNotNeeded: boolean;
 }
 
 /** One receipt as stored. The image fields are null when it has no image (erased, or a demo row). */
@@ -156,13 +158,16 @@ export interface ExpenseReceiptStore {
     at: string,
     corrections: readonly InvoiceFieldCorrection[],
   ): Promise<boolean>;
+  /** Approved receipts with nothing recorded about their repayment, oldest expense first. */
+  listToRepay(limit: number): Promise<ExpenseReceiptRow[]>;
   /**
-   * Records the day these approved receipts were paid back, or clears it with null, with one
-   * audit event per receipt that changes, in one batch. Other receipts are left alone.
+   * Records the day these approved receipts were paid back, or that they need no repayment, or
+   * clears both, with one audit event per receipt that changes, in one batch. Other receipts are
+   * left alone.
    */
   setRepaid(
     ids: readonly string[],
-    repaidOn: LocalDate | null,
+    repayment: Repayment,
     actorId: string,
     at: string,
   ): Promise<void>;
@@ -180,6 +185,11 @@ export interface ExpenseReceiptStore {
    * audit event, in one batch. False when it is no longer rejected at `expectedVersion`.
    */
   resubmit(change: ResubmissionChange): Promise<boolean>;
+  /**
+   * Turns a waiting receipt that was never rejected back into a reservation the nightly sweep may
+   * remove at once, and deletes its audit events, in one batch. False when it changed meanwhile.
+   */
+  withdraw(id: string, expectedVersion: number): Promise<boolean>;
   /** Reservations created before the instant, oldest first. */
   staleReservations(before: string, limit: number): Promise<ExpenseReceipt[]>;
   deleteReservation(id: string): Promise<void>;
@@ -247,6 +257,8 @@ export interface ExpenseReceiptView {
   readonly decidedAt: string | null;
   /** The day the company paid the person back, as recorded; null when not recorded. */
   readonly repaidOn: string | null;
+  /** The company paid it itself, so nothing is paid back. */
+  readonly repaymentNotNeeded: boolean;
   readonly version: number;
   readonly submittedAt: string | null;
   readonly submitterName: string;
@@ -288,6 +300,7 @@ function view(row: ExpenseReceiptRow, actor: Actor): ExpenseReceiptView {
     decidedByName: row.decidedByName,
     decidedAt: row.decidedAt,
     repaidOn: row.repaidOn,
+    repaymentNotNeeded: row.repaymentNotNeeded,
     version: row.version,
     submittedAt: row.submittedAt,
     submitterName: row.submitterName,
@@ -421,6 +434,7 @@ export async function submitReceipt(
     workOrderTitle: null,
     decidedByName: null,
     repaidOn: null,
+    repaymentNotNeeded: false,
     rejections: [],
   };
   if ((await deps.expenseReceipts.reserve(receipt)) === 'duplicate-id')
@@ -675,12 +689,31 @@ export async function decideReceipt(
   return ok({ receipt: view(stored, me), replayed: false });
 }
 
+/**
+ * What is still to pay back, whatever the day of the expense (ADR 0037 amendment of 26 December
+ * 2026): approved receipts with neither a day of repayment nor "no repayment needed", oldest
+ * first. Administrators only.
+ */
+export async function receiptsToRepay(
+  deps: ExpenseReceiptDeps,
+  actor: Actor | null,
+): Promise<Result<{ complete: boolean; receipts: ExpenseReceiptView[] }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'sites:manage')) return fail({ kind: 'forbidden' });
+  const rows = await deps.expenseReceipts.listToRepay(RECEIPTS_PER_LIST + 1);
+  return ok({
+    complete: rows.length <= RECEIPTS_PER_LIST,
+    receipts: rows.slice(0, RECEIPTS_PER_LIST).map((row) => view(row, actor)),
+  });
+}
+
 /** Most receipts one repayment covers; a person rarely has more in a month. */
 export const REPAYMENT_MAX_RECEIPTS = 200;
 
 /**
- * Records that the company paid these approved receipts back on a day, or clears that again with
- * null (ADR 0037 amendment of 24 December 2026). Administrators only. All or nothing: an unknown
+ * Records that the company paid these approved receipts back on a day, or with `notNeeded` that
+ * it paid them itself, or clears both with null (ADR 0037 amendments of 24 and 26 December 2026).
+ * Administrators only. All or nothing: an unknown
  * receipt or one that is not approved changes none. Sending the same again changes nothing. Flie
  * makes no payment.
  */
@@ -688,7 +721,9 @@ export async function recordRepayment(
   deps: ExpenseReceiptDeps,
   actor: Actor | null,
   raw: unknown,
-): Promise<Result<{ receiptIds: readonly string[]; repaidOn: LocalDate | null }>> {
+): Promise<
+  Result<{ receiptIds: readonly string[]; repaidOn: LocalDate | null; notNeeded: boolean }>
+> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   if (!hasPermission(actor.role, 'sites:manage')) return fail({ kind: 'forbidden' });
   const body = asBody(raw);
@@ -705,6 +740,9 @@ export async function recordRepayment(
   const repaidOn = body['repaidOn'];
   if (repaidOn !== null && !isLocalDate(repaidOn))
     return fail({ kind: 'invalid', field: 'repaidOn', reason: 'date' });
+  const notNeeded = body['notNeeded'] ?? false;
+  if (typeof notNeeded !== 'boolean' || (notNeeded && repaidOn !== null))
+    return fail({ kind: 'invalid', field: 'notNeeded', reason: 'choice' });
   if (repaidOn !== null && repaidOn > (await today(deps)))
     return fail({ kind: 'invalid', field: 'repaidOn', reason: 'not-after-today' });
   const stored = await deps.expenseReceipts.statesOf(receiptIds);
@@ -716,11 +754,11 @@ export async function recordRepayment(
     return fail({ kind: 'invalid', field: 'repaidOn', reason: 'before-expense' });
   await deps.expenseReceipts.setRepaid(
     receiptIds,
-    repaidOn,
+    { repaidOn, repaymentNotNeeded: notNeeded },
     actor.userId,
     new Date(deps.clock.now()).toISOString(),
   );
-  return ok({ receiptIds, repaidOn });
+  return ok({ receiptIds, repaidOn, notNeeded });
 }
 
 /**
@@ -821,6 +859,34 @@ export async function resubmitReceipt(
 }
 
 /** The sites a person may file a receipt for, by day, over the days a receipt may cover. */
+/**
+ * Takes back a receipt sent by mistake, while nobody has decided about it (ADR 0037 amendment of
+ * 26 December 2026). The receipt, its photo and its audit events go. One that was rejected before
+ * stays, since its history says what somebody decided. Only the person who sent it.
+ */
+export async function withdrawReceipt(
+  deps: ExpenseReceiptDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<{ readonly withdrawn: true }>> {
+  const found = await visibleReceipt(deps, actor, id);
+  if (!found.ok) return found;
+  const { receipt, relation } = found.value;
+  if (!relation.owner) return fail({ kind: 'forbidden' });
+  const version = asBody(raw)['version'];
+  if (typeof version !== 'number' || !Number.isSafeInteger(version) || version < 1)
+    return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  if (!decidable(receipt.state) || receipt.rejections.length > 0)
+    return fail({ kind: 'conflict', reason: 'already-decided' });
+  // From here nobody can decide about it any more, so the photo of a decided receipt never goes.
+  if (!(await deps.expenseReceipts.withdraw(receipt.id, version)))
+    return fail({ kind: 'conflict', reason: 'version-mismatch' });
+  if (receipt.objectKey !== null) await deps.objects.delete(receipt.objectKey);
+  await deps.expenseReceipts.deleteReservation(receipt.id);
+  return ok({ withdrawn: true });
+}
+
 export interface ReceiptSites {
   readonly from: LocalDate;
   readonly to: LocalDate;

@@ -20,6 +20,7 @@ import {
   groupOf,
   GROUPS,
   sourcesFor,
+  type FiledInvoice,
   type Group,
   type ListedSettlement,
   type PayableDocument,
@@ -40,7 +41,7 @@ const REFUSALS: ReadonlySet<string> = new Set([
 /**
  * Supplier invoices to pay this week (BC70, ADR 0135), for administrators: what is still open by
  * due day, the withholding check beside it, and which payment settled which invoice. Flie pays
- * nothing, prepares no transfer and never says that a payment may be made.
+ * nothing and never says that a payment may be made; a payment file has its own page (ADR 0179).
  */
 @Component({
   selector: 'flie-supplier-to-pay',
@@ -70,6 +71,13 @@ const REFUSALS: ReadonlySet<string> = new Set([
         </p>
       </header>
       <p class="notice small" role="note">{{ i18n.t('toPay.never') }}</p>
+      <p>
+        <a
+          class="btn btn-secondary"
+          routerLink="/withholding-checks/supplier-invoices/payment-file"
+          >{{ i18n.t('paymentFile.title') }}</a
+        >
+      </p>
       @if (message(); as message) {
         <p
           class="notice"
@@ -91,6 +99,9 @@ const REFUSALS: ReadonlySet<string> = new Set([
           <h2 [id]="'group-' + group.name">{{ i18n.t(groupKey(group.name)) }}</h2>
           @if (group.name !== 'settled') {
             <p class="amount">{{ i18n.t('toPay.total', { amount: euro(group.cents) }) }}</p>
+          }
+          @if (group.name === 'no-day') {
+            <p class="muted small">{{ i18n.t('toPay.noDayHint') }}</p>
           }
           <ul class="rows">
             @for (item of group.items; track item.id) {
@@ -117,6 +128,16 @@ const REFUSALS: ReadonlySet<string> = new Set([
                       }
                     } @else {
                       <span class="small">{{ i18n.t('supplierInvoices.notKnown') }}</span>
+                    }
+                  }
+                  @if (item.openCents > 0) {
+                    @for (one of filedOf(item); track one.fileId) {
+                      <span class="small" data-filed>{{
+                        i18n.t('paymentFile.filed', {
+                          day: i18n.formatLocalDate(one.payOn),
+                          amount: euro(one.amountCents),
+                        })
+                      }}</span>
                     }
                   }
                   @for (link of settlementsOf(item); track link.id) {
@@ -336,6 +357,10 @@ export class SupplierToPay implements OnInit {
 
   protected settlementsOf(item: PayableDocument): readonly ListedSettlement[] {
     return (this.listed()?.settlements ?? []).filter(({ invoiceId }) => invoiceId === item.id);
+  }
+
+  protected filedOf(item: PayableDocument): readonly FiledInvoice[] {
+    return (this.listed()?.filed ?? []).filter(({ invoiceId }) => invoiceId === item.id);
   }
 
   protected settlementText(link: ListedSettlement): string {

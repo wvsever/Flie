@@ -1,0 +1,931 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7218ae5bab8a3610c7f47b74",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:36:27Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "sourceSha256": "42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f"
+    },
+    {
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c"
+    },
+    {
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    },
+    {
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882"
+    }
+  ],
+  "assigned": [
+    "lk-11bf393c-b725-4c53-b050-41230876b7d1",
+    "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+    "lk-5db1e461-55a2-4c75-9a20-827d81df9be9",
+    "lk-7fe79637-f68b-4f63-8e9b-a0bbda69e187",
+    "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+    "lk-bf26c826-f563-4391-bec1-8a9a22fab90f",
+    "lk-c28f33ef-a8e3-40c3-839f-f2b9c196a810",
+    "lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6",
+    "lk-db8e482f-172c-4c85-912d-74f7118d2ea9",
+    "lk-f65e4d8c-fec2-4c84-a17d-d7b6acddbd2f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-11bf393c-b725-4c53-b050-41230876b7d1",
+      "inputSha256": "e4dbf20f48b68c7c5753690c7b016180ecc480c34d775e5eb563e92debf9cb60",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation relies on 'the documents of annex 3', but annexes 2 and 3 of the Antwerp LEZ regulation are not in the archived DOCX; art. 4.2 § 2 only says the applicant proves the category with the relevant documents listed there.",
+          "proposedCorrection": "Say that annex 3 is not archived and that art. 4.2 § 2 requires proof that the vehicle falls under art. 4.1.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b0321358c230a427b9b32be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f451aa8fc7099384b55078d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c922ed41020a8c584fa75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad9a08bd98f2cbf3bf19d37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd6cb7880f3e8e8ebd182b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca4c649b13ea736c84b7dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af25e6e1ed296fa68da9646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0939a7c89af2812a376ea3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db8190a6341970ad632f4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-481d1d85147663c1ad2c4a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a": "374d42dc55fe900496ef12f1af93aab557c3e6317d600db72e35da5cdaade5a7"
+      },
+      "unreadSources": [
+        "Antwerp LEZ regulation annexes 2 and 3 (lists of supporting documents; not in the archived DOCX)",
+        "Any amendment of the Antwerp LEZ regulation after the coordinated text of 18 December 2023 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e4dbf20f48b68c7c5753690c7b016180ecc480c34d775e5eb563e92debf9cb60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Verified against art. 4.1 §§ 1 and 4 (DOCX paragraphs 79, 98-104), art. 1.3, 4°, art. 4.3 § 2 and the Flemish LEZ order art. 2 § 1 in version 1535122 (from 15 December 2025, no end date; the amending decree of 28 November 2025 carries a pending Council of State annulment action in its Codex comment). The 2° list is read as alternatives, as the record says. The divergence with fee regulation art. 4 for sales vehicles is flagged in the limitations."
+    },
+    {
+      "propositionId": "lk-29bdf983-193c-40df-b0f2-19f0f3b24cde",
+      "inputSha256": "42745fff6f55da6fd9cca1b36beaa75e675e8fe05ee40e5927be7985efede126",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom 2026-07-15 is the start of the eBox notification rule of art. 14/2, a separate provision, not of the 62-day period and refusal by silence of art. 8, which are older. The note explains this, but a structured start date that is later than the rule itself can mislead a consumer of the field.",
+          "proposedCorrection": "Set applicationFrom to the start of art. 8, third and fourth paragraphs (UNKNOWN if not established) and keep the eBox rule as a dated condition or a linked record.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The limitation names lk-81aea9df-539a-4573-9f86-473fe6a61a75 (COBRACE art. 3.2.23 § 1, second paragraph) as setting the same effect of silence, but no relationship records it. Not a duplicate: a different, higher instrument.",
+          "proposedCorrection": "Add a relationship to lk-81aea9df-539a-4573-9f86-473fe6a61a75 with a note that the ordinance sets the same tacit refusal.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1f5bee5814e62d1fd64763c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b48fca1c29a01c1fee4e64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa82446d7246fa19a251258",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebe422b496f183e3712dfc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0ca8afe16d6b981922df71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c4495a53d3f7230d872dda9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07cadd71f198a9ebb05dc3a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c607b823e188b555f77704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f678d05191f5f7381ef98ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b40343b9edc2fcfa3c93f431",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12dd24cd3b3d42ecfe0dedd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40345026e13b47144db22bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23871f36bee008d4aa44184",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of art. 8 of the Brussels LEZ decree of 25 January 2018 (not compared)",
+        "Any ministerial decision fixing an integration date for Atlas.brussels before 1 January 2027 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "42745fff6f55da6fd9cca1b36beaa75e675e8fe05ee40e5927be7985efede126",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Verified against art. 8 (third, fourth and tenth paragraphs), art. 1, 2°, art. 14/2 (inserted from 15 July 2026; the third-paragraph eBox registered-mail rule is future law with undetermined date) of the consolidated text, and arts. 29, 30, 48 and the recitals of the amending decree of 17 September 2026. Only arts. 29-30 of that decree amend the LEZ decree."
+    },
+    {
+      "propositionId": "lk-5db1e461-55a2-4c75-9a20-827d81df9be9",
+      "inputSha256": "93d454188b357c8d30d650f9f2c1a0022bcb469fa9f3956ed9f675a7edee856b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "'From 1 January 2027 this regulation gives no permission to M2 and M3 vehicles of class I, II or A with Euro 5' is too broad: from 1 January 2028 art. 4.1 § 4 again admits to a permission category M vehicles (so also M2/M3 of any class) with Euro 5 that are special vehicles (infrastructure, emergency, sales).",
+          "proposedCorrection": "Add 'except, from 1 January 2028 to 31 December 2030, as special vehicles under the 2° list (lk-7fe79637-f68b-4f63-8e9b-a0bbda69e187)'.",
+          "resolution": "OPEN",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b0321358c230a427b9b32be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f451aa8fc7099384b55078d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c922ed41020a8c584fa75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad9a08bd98f2cbf3bf19d37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd6cb7880f3e8e8ebd182b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca4c649b13ea736c84b7dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af25e6e1ed296fa68da9646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0939a7c89af2812a376ea3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db8190a6341970ad632f4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-481d1d85147663c1ad2c4a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a": "374d42dc55fe900496ef12f1af93aab557c3e6317d600db72e35da5cdaade5a7"
+      },
+      "unreadSources": [
+        "Antwerp LEZ regulation annexes 2 and 3 (lists of supporting documents; not in the archived DOCX)",
+        "Any amendment of the Antwerp LEZ regulation after the coordinated text of 18 December 2023 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "93d454188b357c8d30d650f9f2c1a0022bcb469fa9f3956ed9f675a7edee856b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Verified against art. 4.1 § 4, DOCX paragraphs 96-97, and the Flemish order art. 2 § 1, 2°, b) in version 1535122."
+    },
+    {
+      "propositionId": "lk-7fe79637-f68b-4f63-8e9b-a0bbda69e187",
+      "inputSha256": "07f0f6259281cd3015a62dad7ce6751ecea4776e77605be45901761cc116553f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b0321358c230a427b9b32be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f451aa8fc7099384b55078d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c922ed41020a8c584fa75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad9a08bd98f2cbf3bf19d37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd6cb7880f3e8e8ebd182b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca4c649b13ea736c84b7dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af25e6e1ed296fa68da9646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0939a7c89af2812a376ea3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db8190a6341970ad632f4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-481d1d85147663c1ad2c4a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a": "374d42dc55fe900496ef12f1af93aab557c3e6317d600db72e35da5cdaade5a7"
+      },
+      "unreadSources": [
+        "Antwerp LEZ regulation annexes 2 and 3 (lists of supporting documents; not in the archived DOCX)",
+        "Any amendment of the Antwerp LEZ regulation after the coordinated text of 18 December 2023 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "07f0f6259281cd3015a62dad7ce6751ecea4776e77605be45901761cc116553f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Verified against art. 4.1 § 4, DOCX paragraphs 105-111 (window 1 January 2028 to 31 December 2030, Euro 6/VI and special Euro 5/V), art. 4.3 § 2 and the Flemish order art. 2 § 1 version 1535122."
+    },
+    {
+      "propositionId": "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+      "inputSha256": "2d3022f8dc6568663c192b1cd59659eff7ef5ea4b7bdad02505ba3c51d4b66ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8cc0195d918f2709bf13580e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08548d3c7884c36666f3d063",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1f313d8137a2155ef34b6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a022cc548459e00d17749a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6154b78493be8af4fc34c5d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2d3022f8dc6568663c192b1cd59659eff7ef5ea4b7bdad02505ba3c51d4b66ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Verified against the fee regulation 2026-2027 arts. 1, 6 and 9 (PDF text) and LEZ regulation arts. 3.2 § 2, 3.4 § 2, 6.2 § 2 and 6.3 § 2. The late-registration fee is collected by the LEZ manager in the name and for account of the city (arts. 3.4 § 3, 6.3 § 3)."
+    },
+    {
+      "propositionId": "lk-bf26c826-f563-4391-bec1-8a9a22fab90f",
+      "inputSha256": "771b4fe647e4cf997bed71e4ed96d50eeb8dd4a2194fa86e34a92a8caacc89f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b0321358c230a427b9b32be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f451aa8fc7099384b55078d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ad9a08bd98f2cbf3bf19d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4f5487d786496df1bbb203f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd6cb7880f3e8e8ebd182b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca4c649b13ea736c84b7dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af25e6e1ed296fa68da9646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a": "374d42dc55fe900496ef12f1af93aab557c3e6317d600db72e35da5cdaade5a7"
+      },
+      "unreadSources": [
+        "Antwerp LEZ regulation annexes 2 and 3 (lists of supporting documents; not in the archived DOCX)",
+        "Any amendment of the Antwerp LEZ regulation after the coordinated text of 18 December 2023 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "771b4fe647e4cf997bed71e4ed96d50eeb8dd4a2194fa86e34a92a8caacc89f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Verified against art. 4.1 § 4, DOCX paragraphs 112-117 (from 1 January 2031, Euro 6d or VI; special vehicles Euro 6 or VI; no end date) and the Flemish order art. 2 § 1 version 1535122."
+    },
+    {
+      "propositionId": "lk-c28f33ef-a8e3-40c3-839f-f2b9c196a810",
+      "inputSha256": "4ba587274f5b8a3144a703f9c9b55694d6d7c6ffd9afd1bd8e32bf6a87ed0b60",
+      "digestVersion": "2",
+      "disposition": "CONFLICT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e6"],
+          "explanation": "The record presents fee regulation art. 4 ('Een LEZ-toelating kan aangevraagd worden voor volgende voertuigen', a tariff article) as the exhaustive eligibility rule ('only'), without citing the instrument that sets eligibility: LEZ regulation art. 4.1 (chapter 4; art. 4.2 § 2 requires proof that the vehicle falls under art. 4.1). For 2026-2027 art. 4.1 § 4 admits Euro 4 sales vehicles 'bedoeld voor ambulante handel en foren' with inseparable sales and engine parts, without the fee regulation's extra condition that they are used for activities under one of three municipal fee regulations. The two council regulations diverge for group 3 and the record neither states nor flags the divergence; the word 'only' has no textual basis.",
+          "proposedCorrection": "Drop 'only' or bound it; cite LEZ regulation art. 4.1 §§ 3-4 as the eligibility rule and record the divergence for sales vehicles as an unresolved conflict between two municipal regulations (both readings, no default), following the company-choice procedure.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aea498f7f7111420d5ba8503",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cce1677d77bfe637d8cc2b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cc0195d918f2709bf13580e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c922ed41020a8c584fa75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb52474262069199763a8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Antwerp fee regulations for markets/itinerant trade, events and fairs named in fee regulation art. 4 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4ba587274f5b8a3144a703f9c9b55694d6d7c6ffd9afd1bd8e32bf6a87ed0b60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Fee regulation art. 4 quotations are exact (PDF page 2). Conflict with LEZ regulation art. 4.1 § 4 (DOCX paragraphs 98-104) for sales vehicles; ceremonial group matches art. 4.1 § 3."
+    },
+    {
+      "propositionId": "lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6",
+      "inputSha256": "552ffda6e752dce4f15c6834d6f65c9ced1cd78e5595a06c4a58a96ce5bae08a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The action says 'the city can claim the whole fee from each of them' and the limitations say 'This is liability towards the city'. Under LEZ regulation arts. 4.4 and 5.4 the LEZ manager imposes and collects the fees for LEZ permissions and day passes in its own name and for its own account; only the late-registration fee is collected in the name and for account of the city (arts. 3.4 § 3 and 6.3 § 3). The creditor is therefore misstated for most of the fees.",
+          "proposedCorrection": "State that the debtors are jointly and severally liable for the fee; the LEZ manager collects permission and day-pass fees in its own name and for its own account, and late-registration fees in the name and for account of the city (LEZ regulation arts. 3.4 § 3, 4.4, 5.4, 6.3 § 3).",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The late-registration time limit is cited only for art. 3.2 § 2; art. 6.2 § 2 sets the same 30 calendar days for the late registration of art. 2.2, 5° (data adjustment), which fee regulation art. 6 also covers.",
+          "proposedCorrection": "Cite arts. 3.2 § 2 and 6.2 § 2.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Joint and several liability (art. 9) and the payment terms (art. 10 with the LEZ regulation time limits) are separately amendable rules; acceptable together only if the non-split is explained.",
+          "proposedCorrection": "Explain the non-split in the limitations or split art. 10 into its own record.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a022cc548459e00d17749a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6154b78493be8af4fc34c5d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822b256fea8db51c10bad058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594b2b399f479d615f20a0ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bb52474262069199763a8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ece6d3a7948c3e6bc2ba072c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a0ed24eab28eb131d0e4d5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac3123306a4e33e25b073f9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0182cda47a80d26e0be7e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31884373f85a421b191677e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fa8b0a513bf78ba52e6b3cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66c04797018020469c1cdc2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4b31eb2d1e5d0fe6ea85523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b582b21e4753162338ff70e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ae85ce09688ab66be4e744f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76bc73b03b2b4788fb1ecec5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128276644a968606f0ba0504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59e7dd92ff01d412d73abfa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-966277e218c3c7383724f229",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3d8f424702879365ff7bbf4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "552ffda6e752dce4f15c6834d6f65c9ced1cd78e5595a06c4a58a96ce5bae08a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Fee regulation arts. 9-10 and LEZ regulation arts. 3.2 § 2, 4.2 § 2, 5.2 § 1 and 5.3 § 1 quotations verified; creditor misstated."
+    },
+    {
+      "propositionId": "lk-db8e482f-172c-4c85-912d-74f7118d2ea9",
+      "inputSha256": "93158c829d983fbeff9bcbb7eefa0f785f2c109922d71203facf91c001de39bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-368b586e36a1599b62874a00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aea498f7f7111420d5ba8503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cce1677d77bfe637d8cc2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cc0195d918f2709bf13580e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "93158c829d983fbeff9bcbb7eefa0f785f2c109922d71203facf91c001de39bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Verified against fee regulation art. 3 table (PDF pages 1-2) and the class labels in art. 4. Not a duplicate of lk-910c345d-ab13-491f-a033-b7c545c75b20, which states the amounts."
+    },
+    {
+      "propositionId": "lk-f65e4d8c-fec2-4c84-a17d-d7b6acddbd2f",
+      "inputSha256": "a4dd628b66d203ac75e12485ffd30519129ea9cd42d1a7a040865547478cd644",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 7 § 2 also provides that the person requesting the refund is deemed to have obtained the consent of the plate holder or the initial applicant; not stated.",
+          "proposedCorrection": "Add the deemed-consent sentence.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c7b7e0d84b6e567eb498bd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67c12f165b9ca6bba5b3f8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9d8f384b4f4ee8a5a9dcf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5f702dbe38a0f589df5ad3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a4dd628b66d203ac75e12485ffd30519129ea9cd42d1a7a040865547478cd644",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Antwerp or Brussels LEZ rule that applies to the vehicles a Belgian construction company drives into the zone.",
+        "blind": true
+      },
+      "notes": "Verified against fee regulation art. 7 § 2 (PDF pages 3-4), art. 1, and LEZ regulation art. 4.3 § 3 (non-refundable except as the fee regulation provides)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.5,
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 10.1,
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

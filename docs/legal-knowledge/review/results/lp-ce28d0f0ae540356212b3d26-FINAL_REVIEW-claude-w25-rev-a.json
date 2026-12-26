@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ce28d0f0ae540356212b3d26",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "937631fb930fad1edfe3cc6628e459856a8b67a7",
+  "startedAt": "2026-12-24T18:29:15Z",
+  "completedAt": "2026-12-24T18:35:45Z",
+  "assigned": [
+    "lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3",
+    "lk-0cf09d12-dd58-4d4d-a426-fa0d67248010",
+    "lk-11d1d0ba-5602-446b-80f3-815fce998bd2",
+    "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+    "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
+    "lk-4c18fbe1-300a-40b7-a59f-87df4672f489",
+    "lk-95728c1e-019a-4182-af22-1bacffeb82ea",
+    "lk-d22ccca8-cf49-43d4-b073-6b73af54f764",
+    "lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3",
+      "inputSha256": "920a14c0d0c62d3124720f52e8524eb75c1b24b6917d090564385d9cb16b13c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e": "c843a8ebbc44a17f5c3d941ba7b73a1dc2aa8b7f1262fba9351b248b81a0df8d"
+      },
+      "unreadSources": [
+        "Flemish rules on periodic inspection of heating and air-conditioning systems (VLAREM and related implementing decrees), where an exemption might be laid down: not researched, record keeps this UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "920a14c0d0c62d3124720f52e8524eb75c1b24b6917d090564385d9cb16b13c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish-region enabling power; the record correctly says it creates no duty for a construction company until exercised.",
+        "blind": true
+      },
+      "notes": "Read Energiedecreet art. 11.1/1.2 in full (only archived version 1540859 from 21 March 2026, no future version), neighbouring arts. 11.1/1.1, 11.1/1.3, 11.1/1.4 and 13.4.9/3; Energiebesluit art. 9.4.1 in the 2010 archive and the Codex consolidation of 7 January 2027 lays down no inspection exemption. The fourth paragraph is quoted exactly; actor (Government power, no duty on owners or contractors), scope of the 70 kW inspection categories and the reference to the first and second paragraphs are correct. No other ACTIVE record holds this power; dependency lk-dada9d71 digest recomputed with legal-review.py proposition_digest and matches."
+    },
+    {
+      "propositionId": "lk-0cf09d12-dd58-4d4d-a426-fa0d67248010",
+      "inputSha256": "f6f190b8d219679020c189f0f3de4cb7d143ff805f3dff7f535aceeb3174dd89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the Government order of 19 November 2010 (Energiebesluit) the 'Energy Decree of 19 November 2010', while the conditions call it the 'Energy Order' and use 'Energy Decree' for the decree of 8 May 2009 (Energiedecreet). Art. 54 itself says 'het Energiebesluit van 19 november 2010'. The inconsistent naming can confuse the two instruments of different rank.",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Use 'Energiebesluit (Government order) of 19 November 2010' in the title, consistently with the conditions.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The second condition is context from the higher rules (Energiedecreet art. 11.1.4, 8°, and Energiebesluit art. 9.1.22/1), not a condition of art. 54; it is correctly labelled as context but would sit better in limitations.",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Move the higher-rule context to limitations.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7baaf2b6af4214a392e95e10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861e5094a466b0dcb66f7439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c960768fc6ef558498d9b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-158fb67c86e039bc42fb7c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f515228711689769dde7cf2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1cf240bbdbc69cf70923f55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9a95db33ddb36e0d082c828",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree art. 1, 15° wording before 1 January 2024 (not archived)",
+        "Linked annex files of the ministerial decree (not acquired)"
+      ],
+      "attestation": {
+        "propositionSha256": "f6f190b8d219679020c189f0f3de4cb7d143ff805f3dff7f535aceeb3174dd89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish EPB exemption that matters to a contractor only in that EPB requirements do not apply to the qualifying agricultural building; the record says so.",
+        "blind": true
+      },
+      "notes": "Read ministerial decree arts. 1 (definition 15° landbouwgebouw met lage energiebehoefte), 53, 54 and 55 in the archived Codex consolidation; Energiedecreet art. 11.1.4 in full; Energiebesluit art. 9.1.22/1 (2010 archive and 2027-01-07 consolidation, same wording). Art. 54 quote and the definition match exactly; the exemption, its exclusions (EPW/EPN units, warm-cultivation greenhouses, energy-intensive plant-product buildings, pig and poultry houses) and the unarchived pre-2024 definition are stated correctly. Energiebesluit art. 9.1.22/1 is held by lk-33906a1a (a different rule: the enabling exemption), so no duplicate."
+    },
+    {
+      "propositionId": "lk-11d1d0ba-5602-446b-80f3-815fce998bd2",
+      "inputSha256": "64916543797c544ebfac8cf71191784c3bb58ce854bffb71616ae5a5cb593dfb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32b0b14fbc64615be3792dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f95961eaf57a25587615715b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ebc76bae98def117f7d8528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8602650a37c0bfd62c5d6480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0646adc542ed9ee05ad71865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24546719eb4616f617c6803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e8b18df85f5b378bf72b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4a823dbdc8570525ded8d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac3aae2d53446616626b8c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821cde95edd32b050da68657",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing Government decrees, loan agreements and the art. 8.2.3, § 2 cooperation protocol setting the actual loan and subsidy conditions (not archived; record keeps them UNKNOWN)"
+      ],
+      "attestation": {
+        "propositionSha256": "64916543797c544ebfac8cf71191784c3bb58ce854bffb71616ae5a5cb593dfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish administrative fine on borrowers of Government energy loans or interest subsidies; applies to a construction company only as such a borrower, as the record says.",
+        "blind": true
+      },
+      "notes": "Read Energiedecreet art. 13.4.13 in full (version 1540883 from 21 March 2026, no future version), arts. 8.2.2 (version from 23 January 2023) and 8.2.3 (version from 22 April 2021) in full, and art. 13.4.4 (its remission procedure does not list art. 13.4.13). Quotes, the bracket amounts, borrower as addressee, notice-then-default sequence and the limitation that this is not ordinary loan default are correct. No other record states this fine. Administrative fine, so Criminal Code art. 78 multiplication does not apply."
+    },
+    {
+      "propositionId": "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+      "inputSha256": "76364ddb808de0439726c3f7edc06ac15cd066fd93c0d87a7577bb447e419218",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not mention the procedure of Energiedecreet art. 13.4.8 (version from 21 March 2026) that governs these EPB fines: notice by registered mail, counter-arguments within thirty days after which the decision is final, VEKA may revoke or adjust the amount, payment within sixty days, five-year limitation. It is not a condition of § 5, so the omission does not change the claim.",
+          "proposedCorrection": "Add a limitation that the art. 13.4.8 procedure (counter-arguments within thirty days, possible revocation or adjustment) applies and is not claimed here.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59bba2c9e71928c630db4b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10d34c303408476458c499da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fec35aa385277d88b870c83e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7b2b1d538e7eaf6bd0d364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8bcc74ff7873c4df4fdd11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb6a1a2525d03ee23247fc14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29b0d3c668ddc8c562597b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a5dd6497585204cfd8687e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d5a7db94426f6be2a769d04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038f77b021a70c7b45a68ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b6fd0d3ae6c2299b1d87e95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiedecreet art. 13.4.8, § 1: notice, counter-arguments within thirty days, revocation or adjustment"
+        }
+      ],
+      "unreadSources": [
+        "Earlier versions of art. 13.4.5, § 5 for older files (not archived; record says so)"
+      ],
+      "attestation": {
+        "propositionSha256": "76364ddb808de0439726c3f7edc06ac15cd066fd93c0d87a7577bb447e419218",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company when it is the EPB declarant (permit holder, notifier or promotor-bouwheer under art. 11.1.9); the record states that role test.",
+        "blind": true
+      },
+      "notes": "Read Energiedecreet art. 13.4.5 in full (version 1540875 from 21 March 2026, no future version), art. 13.4.6 in full (version from 17 December 2023, incl. § 2 on municipal sanctions), art. 11.1.9 in full, art. 11.1.8 (filing deadlines), art. 13.4.8 and annex point 1.9. All quotes match; the three steps (declaration fine after the first period with EUR 10,000 cap, EUR 10 daily coercive fine after the second period, doubled art. 13.4.6 fine on default after the first period plus a control) are correctly separated and the open question on the art. 13.4.6 minimum and maximum is kept open. The three steps share one addressee and one violation in one paragraph, so keeping them in one record is acceptable. No other ACTIVE record states § 5."
+    },
+    {
+      "propositionId": "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
+      "inputSha256": "e7f2805492d850fa6e7a6b4605aaf5883989f164961921966572d41b0f393c25",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record joins three independently amendable rules from two instruments with different actors and triggers: the Government's enabling power in Energiedecreet art. 11.1.4, 6° and 7° (actor: Flemish Government), the exemption of Energiebesluit art. 9.1.22, first paragraph, for detached buildings under 50 m² (no actor; applies to the building; just amended by art. 37 of the Government decree of 29 May 2026 with the file-date transitional rule of art. 68), and the separate exemption of Energiebesluit art. 9.1.21 for buildings with an urban-development permit of limited duration of at most two years. The implementing exemptions are operative law, not exceptions to the Government's power, and the timing rule applies to only one of them; under the protocol a distinct actor, trigger or independently amendable consequence gets its own record.",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep this record (as SPLIT history) and create successors: (1) the enabling power of art. 11.1.4, 6° and 7° (Government actor), with a limitation that the power has been exercised in Energiebesluit arts. 9.1.21 and 9.1.22; (2) Energiebesluit art. 9.1.22, first paragraph (version from 20 July 2026), with the art. 37/art. 68 transitional rule (care-dwelling exclusion for files notified or applied for before 1 January 2027); (3) Energiebesluit art. 9.1.21 (version from 23 February 2017). Check first that no ACTIVE record already holds (2) or (3); in this review none was found. Consider noting in (2) that art. 9.1.22, second paragraph (EPN units under 50 m² in industrial or agricultural buildings) is not covered.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-158fb67c86e039bc42fb7c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f515228711689769dde7cf2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e771738d0b44dd7e21f5c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a724682977772969e0e18a10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete wording of Energiebesluit art. 9.1.22 before the deletion by art. 37 of the Government decree of 29 May 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e7f2805492d850fa6e7a6b4605aaf5883989f164961921966572d41b0f393c25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish EPB exemptions relevant to construction companies building small detached buildings or temporary-permit buildings.",
+        "blind": true
+      },
+      "notes": "Read Energiedecreet art. 11.1.4 in full (version from 9 April 2022); Energiebesluit arts. 9.1.20, 9.1.21, 9.1.22 (both paragraphs) and 9.1.22/1 in the 2010 archive and the Codex consolidation of 7 January 2027 (same wording, no later version); Government decree of 29 May 2026 arts. 36, 37, 38, 68 and 69. The quotes and the transitional reading (care-dwelling exclusion still applies to files notified or applied for before 1 January 2027) are correct; the only blocking problem is atomicity."
+    },
+    {
+      "propositionId": "lk-4c18fbe1-300a-40b7-a59f-87df4672f489",
+      "inputSha256": "4b914fb03df6785493cfafa7af57ac3702d02318db35cf0f1ffc92e72313c06a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16da8dfe6a2187ba8f4ebe7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.1, § 1 (version from 1 September 2026): non-residential renovation obligation"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.2: exemptions"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.4: residential renovation obligation"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.5: exemptions"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 8 May 2009 and its amending decrees for art. 11.2/2.1 (not archived; Codex consolidation read)"
+      ],
+      "attestation": {
+        "propositionSha256": "4b914fb03df6785493cfafa7af57ac3702d02318db35cf0f1ffc92e72313c06a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that drafts a private agreement for a covered sale or right on a building it owns or sells.",
+        "blind": true
+      },
+      "notes": "Read Energiedecreet art. 11.2/2.1 in full (§§ 1 and 2, only archived version 1540861 from 1 September 2026, no future version) and Energiebesluit arts. 9.3.1 to 9.3.6. The § 2, second paragraph quote is exact; actor (whoever draws up the private agreement), content (state that § 1 obligations apply, not which), covered legal acts and the UNKNOWN on the § 1 no-obligation cases are correct. Atomic successor of SPLIT record lk-0b4e14e1; the government guidance record lk-489c04b5 is a different source kind, not a duplicate. Dependency lk-37c6c3a9 digest recomputed and matches."
+    },
+    {
+      "propositionId": "lk-95728c1e-019a-4182-af22-1bacffeb82ea",
+      "inputSha256": "09c5f861c93c3669ef6620ccd454b9ed8a52f5824819f7759f2a664fe3f955e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16da8dfe6a2187ba8f4ebe7b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 8 May 2009 and its amending decrees for art. 11.2/2.1 (not archived; Codex consolidation read)"
+      ],
+      "attestation": {
+        "propositionSha256": "09c5f861c93c3669ef6620ccd454b9ed8a52f5824819f7759f2a664fe3f955e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Government power; creates no duty for a construction company by itself, as the record says.",
+        "blind": true
+      },
+      "notes": "Read Energiedecreet art. 11.2/2.1 in full (version 1540861 from 1 September 2026). The § 2, fourth paragraph quote is exact; the record states an enabling power only. Searched the archived Energiebesluit (2010 archive and the Codex consolidation of 7 January 2027) and the ministerial decree: no reference to art. 11.2/2.1, so the UNKNOWN on exercise stands. Atomic successor of SPLIT record lk-0b4e14e1; no duplicate."
+    },
+    {
+      "propositionId": "lk-d22ccca8-cf49-43d4-b073-6b73af54f764",
+      "inputSha256": "0a9a46e2fbb971deb08f813728bd36d1e77ba5ddec443251f540b55eb9c0c611",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16da8dfe6a2187ba8f4ebe7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.1, § 1 (version from 1 September 2026): non-residential renovation obligation"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.2: exemptions"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.4: residential renovation obligation"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.5: exemptions"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 8 May 2009 and its amending decrees for art. 11.2/2.1 (not archived; Codex consolidation read)"
+      ],
+      "attestation": {
+        "propositionSha256": "0a9a46e2fbb971deb08f813728bd36d1e77ba5ddec443251f540b55eb9c0c611",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Duty of the instrumenting official (notary); relevant to a construction company only as a party to the deed, as the record says.",
+        "blind": true
+      },
+      "notes": "Read Energiedecreet art. 11.2/2.1 in full (version 1540861 from 1 September 2026) and Energiebesluit arts. 9.3.1 to 9.3.6. The § 2, third paragraph quote is exact; the instrumenting official must state which § 1 obligations apply, correctly contrasted with the other two mention duties. Atomic successor of SPLIT record lk-0b4e14e1; no duplicate. Dependency lk-37c6c3a9 digest recomputed and matches."
+    },
+    {
+      "propositionId": "lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171",
+      "inputSha256": "af7c382c5676ba17c2d764cb0a6b638989eb5f154119df40829c67048e3b4280",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16da8dfe6a2187ba8f4ebe7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c469c6587af2b12a81e5a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.1, § 1 (version from 1 September 2026): non-residential renovation obligation"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.2: exemptions"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.4: residential renovation obligation"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.5: exemptions"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 8 May 2009 and its amending decrees for art. 11.2/2.1 (not archived; Codex consolidation read)"
+      ],
+      "attestation": {
+        "propositionSha256": "af7c382c5676ba17c2d764cb0a6b638989eb5f154119df40829c67048e3b4280",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company (for instance a promoter) that sells or grants rights on a building it advertises.",
+        "blind": true
+      },
+      "notes": "Read Energiedecreet art. 11.2/2.1 in full (version 1540861 from 1 September 2026) and Energiebesluit arts. 9.3.1 to 9.3.6. The § 2, first paragraph quote is exact; actor (transferor or person creating or transferring the building right or long lease), advertising content (that obligations apply) and the limitation that agents are not named are correct. Atomic successor of SPLIT record lk-0b4e14e1; the guidance record lk-489c04b5 is not a law duplicate. Dependency lk-37c6c3a9 digest recomputed and matches."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "notes": "Blind final review of nine changed or successor records against the archived Codex Vlaanderen texts (Energiedecreet, Energiebesluit incl. the 7 January 2027 consolidation, ministerial decree of 28 December 2018, Government decree of 29 May 2026). Record limitations summarise earlier reviews of previous digests; no review of these exact digests was read."
+}

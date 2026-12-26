@@ -5,7 +5,7 @@
  * erasure and retention still cover it. Supervisors and workers are refused.
  */
 import type { CompanyChoiceValues } from '../domain/company-choices';
-import { localDateIn } from '../domain/dates';
+import { localDateIn, type LocalDate } from '../domain/dates';
 import {
   readOwnTools,
   readSupplementHours,
@@ -20,6 +20,9 @@ import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
+import { approvedSessions } from './team-work';
+import type { TimeDeps } from './time';
+import type { TimesheetStore } from './time-ports';
 
 type Added = 'added' | 'duplicate' | 'taken';
 
@@ -41,11 +44,10 @@ export interface PayRecordStore {
   removeTools(id: string, actorId: string, at: string): Promise<boolean>;
 }
 
-export interface PayRecordDeps {
+export interface PayRecordDeps extends Pick<TimeDeps, 'time' | 'clock' | 'companyTimeZone'> {
   readonly records: PayRecordStore;
   readonly store: Pick<SiteStore, 'getWorker'>;
-  readonly clock: { now(): string };
-  readonly companyTimeZone: () => Promise<string>;
+  readonly timesheets: Pick<TimesheetStore, 'approvedWeeks'>;
   readonly choices: CompanyChoicesStore;
 }
 
@@ -74,6 +76,33 @@ export interface SupplementMonth {
   readonly specialWork: boolean;
   readonly shiftHours: boolean;
   readonly hours: readonly SupplementHours[];
+  /** The approved time that started on each listed worker's day; a day without any is left out. */
+  readonly approved: readonly ApprovedDay[];
+}
+
+export interface ApprovedDay {
+  readonly workerId: string;
+  readonly date: LocalDate;
+  readonly minutes: number;
+}
+
+/** Only for the days with a supplement, so the page can compare the two. */
+async function approvedDays(
+  deps: PayRecordDeps,
+  hours: readonly SupplementHours[],
+): Promise<ApprovedDay[]> {
+  const dates = hours.map(({ date }) => date).sort();
+  const [first, last] = [dates[0], dates.at(-1)];
+  if (first === undefined || last === undefined) return [];
+  const { approved } = await approvedSessions(deps, first, last);
+  const wanted = new Set(hours.map(({ workerId, date }) => `${workerId} ${date}`));
+  const days = new Map<string, ApprovedDay>();
+  for (const { workerId, date, minutes } of approved) {
+    const key = `${workerId} ${date}`;
+    if (!wanted.has(key)) continue;
+    days.set(key, { workerId, date, minutes: (days.get(key)?.minutes ?? 0) + minutes });
+  }
+  return [...days.values()];
 }
 
 export async function listSupplementHours(
@@ -87,12 +116,14 @@ export async function listSupplementHours(
     return fail({ kind: 'invalid', field: 'month', reason: 'month' });
   const choices = await currentChoices(deps.choices);
   const { paySpecialWork: specialWork, payShiftHours: shiftHours } = choices;
-  const hours = specialWork || shiftHours ? await deps.records.hours(month) : [];
+  const all = specialWork || shiftHours ? await deps.records.hours(month) : [];
+  const hours = all.filter((one) => takes(choices, one.supplement));
   return ok({
     month,
     specialWork,
     shiftHours,
-    hours: hours.filter((one) => takes(choices, one.supplement)),
+    hours,
+    approved: await approvedDays(deps, hours),
   });
 }
 

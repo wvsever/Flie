@@ -1,0 +1,500 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dc0e5730cf64ad9cc2411116",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "2e2b3e5ec43de28cb9d24b4bd2b230f57edf676b",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:36:12Z",
+  "assigned": [
+    "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+    "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+    "lk-71ab2027-9cc1-4dbe-a380-faa6c9e62d03",
+    "lk-71ca146c-b2fa-4d7f-8918-9f212466083d",
+    "lk-7275746f-5db5-4080-bd8b-5c69d900fcef",
+    "lk-739215dc-2830-4a00-ac77-a3a4a7c49b2a",
+    "lk-77429acd-ab90-4d1a-ae5f-00cda7c49b17",
+    "lk-77af8bae-1566-44b4-b304-d689b8d51c01",
+    "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+    "lk-78dd78e3-5866-4572-a7ff-e1e0a7c49b29"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+      "inputSha256": "82e1e1a65b1540dbd9886d18ca4ed8de1aeb0f408286bc9024c7fbc1fe9f71fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 6.5.1.2 sits in Part 6 chapter 6.5, which art. 6.5.1.1 (version from 1 January 2025) limits to private storage installations whose heating-oil tank holds less than 5,000 kg and that serve the heating of a building used mainly as a dwelling. The title \"Fuel storage protection\" and the actor (\"in scope of chapter 6.5\") do not say this, so the record reads wider than the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name VLAREM II art. 6.5.1.2 (version from 1 March 2009, unchanged in the current consolidation) and state the chapter 6.5 scope of art. 6.5.1.1 in the title and actor.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1087e678330f8392145bde",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "82e1e1a65b1540dbd9886d18ca4ed8de1aeb0f408286bc9024c7fbc1fe9f71fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Checked art. 6.5.1.1 scope: private heating-oil tanks under 5,000 kg heating mainly residential buildings, so rarely a construction-company installation but the reading is correct.",
+        "blind": true
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; quote matches art. 6.5.1.2; TOC shows 6.5.1.2 (01/03/2009 - ...) still current; chapter scope art. 6.5.1.1 read."
+    },
+    {
+      "propositionId": "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+      "inputSha256": "1b211531ad890715a928f94e30a2a43d272ce5a42ad2168b30adeeb9267817b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.19.2.2.3 is a sectoral condition in Part 5 chapter 5.19 (rubric 19 classified wood installations), subsection 5.19.2.2 which art. 5.19.2.2.1 limits to wood-impregnation installations treating by immersion in liquids at atmospheric pressure. The actor \"Party using carbolineum or creosote\" is wider than that scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the prohibition applies to operators of classified wood-treatment installations (rubric 19) within subsection 5.19.2.2 (art. 5.19.2.2.1), and cite art. 5.19.2.2.3 (version from 7 September 2009, current); mention the related creosote emission rule of art. 5.19.2.1.2 (from 3 September 2022) only as context.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71a5cd3ca7099c51655d3138",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba729b31cbce6eb359a17988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a672e2bbb41219d98cbca47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1b211531ad890715a928f94e30a2a43d272ce5a42ad2168b30adeeb9267817b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Checked chapter 5.19 and art. 5.19.2.2.1 scope: applies to classified wood-impregnation installations, of limited construction relevance.",
+        "blind": true
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; art. 5.19.2.2.3 current (07/09/2009 - ...); arts. 5.19.1.1, 5.19.2.1.1, 5.19.2.1.2, 5.19.2.2.1-2 read. EU biocide/REACH limits on creosote were not checked.",
+      "unreadSources": [
+        "EU biocidal-products and REACH rules on creosote use: not checked, outside this provision"
+      ]
+    },
+    {
+      "propositionId": "lk-71ab2027-9cc1-4dbe-a380-faa6c9e62d03",
+      "inputSha256": "4e858454dc36fa38c59b604e04054e66c325bc67b3e3c928656d453fc302cd02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The passage is point 3.2.2 of VLAREM II annex 5.17.5 (corrosion and corrosion protection, replaced by BVR 19 January 1999). Point 3.1 says the listed standards or equivalent guidelines are acceptable as code of good practice and that the annex summarises concrete guidelines; the record's hedge \"exact annex and scope require verification\" can now be resolved.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Identify the source as annex 5.17.5, point 3.2.2, a code-of-good-practice annex referred to by the underground-tank articles, with equivalent codes accepted under points 2.4 and 3.1; keep the \"normally\" (normaliter) modality.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32476da2d24a6789c56f3572",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4e858454dc36fa38c59b604e04054e66c325bc67b3e3c928656d453fc302cd02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to designers and installers of cathodic protection for underground tanks under VLAREM, relevant where a construction company installs such tanks.",
+        "blind": true
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; the sentence is in BIJLAGE 5.17.5 point 3.2.2; record correctly keeps it as a reference with normal-practice modality."
+    },
+    {
+      "propositionId": "lk-71ca146c-b2fa-4d7f-8918-9f212466083d",
+      "inputSha256": "f6cde13aa18054c589ba9961c6a2cc68f2c05b8ad0b93963a824e1653f0736dc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins three separately numbered requirements of annex 5.53.1 chapter 4 (point 2 casing advance with the 0.5 m limit, point 3 borehole water level in sand below groundwater, point 4 sealing and immediate bottom-up backfilling), each with its own condition or exception (the sand/artesian condition only for point 3, the contract-documents exception only for point 4), so one record carries several rules whose conditions do not apply to all of them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record per point: (a) point 2 casing advanced continuously, tool never more than 0.5 m below the casing; (b) point 3 water level in sand below groundwater, higher with artesian water; (c) point 4 all geotechnical borings sealed unless the contract documents specify otherwise, and each boring backfilled immediately after the test, bottom-up while withdrawing the casing, with a technique ensuring complete filling.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Annex 5.53.1 chapter 4 (inserted from 4 October 2014) is applied through arts. 5.55.1.2 and 6.9.1.1 (versions from 6 October 2024), and rubric 55.1 leaves geotechnical borings to 2.5 m, and deeper ones outside protection zone type III, unclassified, so they fall under Part 6 chapter 6.9 (art. 6.9.0.1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the route by which chapter 4 applies (art. 6.9.1.1 for non-classified borings, art. 5.55.1.2 for classified ones).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f6cde13aa18054c589ba9961c6a2cc68f2c05b8ad0b93963a824e1653f0736dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical soil-stability borings are directly relevant to construction site investigation; the applicable route is via art. 6.9.1.1 or 5.55.1.2.",
+        "blind": false
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; chapter 4 points 2-4 identical in the current consolidation; no later amendment after 1 October 2019 shown for the annex. Attested blind false: the record text itself carries an earlier review conclusion (\"reviewed by Fable against the saved texts\") and the prepared response lists it in knownReviewExposure; the law was still verified independently.",
+      "unreadSources": [
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and SB260 chapter 22 referenced by chapter 4: not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-7275746f-5db5-4080-bd8b-5c69d900fcef",
+      "inputSha256": "2aaa158c93c02c8120435b981959eabca5c2131be7345e0df83a8aa396cd0999",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The annex 5.53.1 chapter 2, 2.3 sentence restates the requirement that taking a groundwater extraction out of service is reserved from 1 January 2015 to a VLAREL-recognised drilling company, which arts. 5.53.1.2 and 6.9.1.1 (versions from 6 October 2024) state as articles and which records lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80 and lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f already carry. It is a related annex provision, not a true duplicate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a relationship to the article-level records and note that the operative rule is in arts. 5.53.1.2 / 6.9.1.1 and art. 5.53.5.1 (decommissioning per annex 5.53.1).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2aaa158c93c02c8120435b981959eabca5c2131be7345e0df83a8aa396cd0999",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction companies that encounter abandoned wells on sites; backfilling must be left to a recognised drilling company.",
+        "blind": false
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; and the archived amending decree BVR 3 May 2019 (flemish-environment-agriculture-amendment-decree-2019-05-03-codex) art. 209, 3° (in force 1 October 2019), which matches the quoted note. Attested blind false: the record text itself carries an earlier review conclusion (\"reviewed by Fable against the saved texts\") and the prepared response lists it in knownReviewExposure; the law was still verified independently."
+    },
+    {
+      "propositionId": "lk-739215dc-2830-4a00-ac77-a3a4a7c49b2a",
+      "inputSha256": "3f1ec4eddcc27d941fbc212c9f326cb471e27164ac3881f1fb676505907587fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4.2.8.2.1 § 2 sits in section 4.2.8 (municipalities whose zoning plan is final) of chapter 4.2, which art. 4.2.1.1 (version from 8 April 2025) limits to rubric 3.2 household wastewater and moves to Part 6 household wastewater from dwellings and other household wastewater up to 600 m3/year; for those, art. 6.2.2.2.1 § 2 gives the parallel rule (college of mayor and aldermen, \"voorbehandelingsinstallatie\"). The record states neither the final-zoning-plan condition nor this split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition \"in a municipality with a final zoning plan\" and the chapter 4.2 scope (classified rubric 3.2 discharges), and point to art. 6.2.2.2.1 § 2 for non-classified discharges.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-739215dc2830ba007c77a3a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dd78e358667572e7ffe1e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe1c419dcdd3e2b1f23129a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3f1ec4eddcc27d941fbc212c9f326cb471e27164ac3881f1fb676505907587fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to site sanitary discharges; for most construction sites Part 6 art. 6.2.2.2.1 is the applicable parallel provision.",
+        "blind": true
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; art. 4.2.8.2.1 (05/03/2010 - ...) current; arts. 4.2.1.1, 4.2.8.1.1, 4.2.8.2.2, 6.2.2.1.1 and 6.2.2.2.1 read. Transitional art. 4.2.8.4.1 is archived only as \"...\".",
+      "unreadSources": [
+        "VLAREM II art. 4.2.8.4.1 (transitional rules, version from 5 March 2010): text not archived in any local consolidation"
+      ]
+    },
+    {
+      "propositionId": "lk-77429acd-ab90-4d1a-ae5f-00cda7c49b17",
+      "inputSha256": "ee2c99bc7a1783630216d13615e512a503e18fafc89c23e5b1ab66a7519b7409",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.2.2.3.4 applies only within subsection 5.2.2.3 (storage and composting of green waste, VFG waste and organic-biological industrial waste), whose art. 5.2.2.3.1 limits it to installations in subrubrics 2.2.3 a), b) and c); \"Composting facility operator\" is wider.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 5.2.2.3.4 and the subrubric 2.2.3 a)-c) scope of art. 5.2.2.3.1.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77429acdab900d1a1e5f00cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ee2c99bc7a1783630216d13615e512a503e18fafc89c23e5b1ab66a7519b7409",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to classified composting installations (subrubric 2.2.3 a-c); low construction relevance.",
+        "blind": true
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; art. 5.2.2.3.4 (01/03/2009 - ...) current."
+    },
+    {
+      "propositionId": "lk-77af8bae-1566-44b4-b304-d689b8d51c01",
+      "inputSha256": "5483048774cf22199d6c936a6e7864ab23d9fd47b77e8b0546945d2014b085b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.32.3.9 is in section 5.32.3 (spectacle halls); art. 5.32.3.1 (version from 4 October 2014) limits it to halls of rubric 32.1.2° and the cinemas, theatres, halls for sports events and polyvalent halls of rubric 32.2. The actor \"hall within article 5.32.3.9 scope\" is circular and the title \"halls\" is wider.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the section 5.32.3 scope from art. 5.32.3.1 (spectacle halls) and cite art. 5.32.3.9; keep \"without prejudice to chapter 4.5\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77af8bae1566e4b42304d689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f11dbeca1cf713857882727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53fc571570c220c1f8f84a0f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5483048774cf22199d6c936a6e7864ab23d9fd47b77e8b0546945d2014b085b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to operators of classified spectacle halls; no direct construction relevance.",
+        "blind": true
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; art. 5.32.3.9 listed without a version date but in force in the current table of contents; art. 5.32.3.1 read."
+    },
+    {
+      "propositionId": "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+      "inputSha256": "f2220499c4fc289b80d5020f881f2df5f40959b106e42525fb7a1e34603fb3c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The passage is VLAREM II art. 4.7.0.1 § 5 (Part 4, general environmental conditions for classified installations, version from 1 March 2009, current). The same wording for non-classified installations is art. 6.4.0.1 § 5, carried by lk-b41805ad-658b-48e7-9833-2a7f554db564, so the two are siblings with different scopes, not duplicates. The record names neither the article nor the Part 4 scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 4.7.0.1 § 5, state that it applies within classified installations (Part 4), and relate the record to lk-b41805ad (art. 6.4.0.1 § 5) and to the federal Codex art. VI.3-14 workers' rule with its own exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4674998e6944cee176d40a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f2220499c4fc289b80d5020f881f2df5f40959b106e42525fb7a1e34603fb3c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos work during demolition or renovation is construction-relevant; this Part 4 text binds within classified installations, while art. 6.4.0.1 § 5 covers the rest.",
+        "blind": true
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; art. 4.7.0.1 (01/03/2009 - ...) and art. 6.4.0.1 (05/09/2016 - ...) read in full."
+    },
+    {
+      "propositionId": "lk-78dd78e3-5866-4572-a7ff-e1e0a7c49b29",
+      "inputSha256": "28dd1cefd02a2fa6283dda1c367030f634024b7c0867364e47ba112967cf2939",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 4.2.8.2.1 § 1 is limited by chapter 4.2 scope art. 4.2.1.1 (version from 8 April 2025) to rubric 3.2 household wastewater; household wastewater from dwellings and other household wastewater up to 600 m3/year fall under Part 6 art. 6.2.2.2.1 § 1, which has the same composition conditions. The record does not state that split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 4.2.8.2.1 § 1 and the chapter 4.2 scope, and point to art. 6.2.2.2.1 § 1 for non-classified discharges.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78dd78e358667572e7ffe1e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-702c0552d8fcfc3f14a01661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739215dc2830ba007c77a3a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "28dd1cefd02a2fa6283dda1c367030f634024b7c0867364e47ba112967cf2939",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to site sanitary discharges; Part 6 art. 6.2.2.2.1 states the same conditions for the usual non-classified case.",
+        "blind": true
+      },
+      "notes": "Read locally the archived current consolidation flemish-vlarem-ii-1995-codex-2026-12-13 (TOC version markers and article text) and the archived base text flemish-vlarem-ii-1995; art. 4.2.8.2.1 current (05/03/2010 - ...); arts. 4.2.1.1, 6.2.2.1.1 and 6.2.2.2.1 read. Transitional art. 4.2.8.4.1 archived only as \"...\".",
+      "unreadSources": [
+        "VLAREM II art. 4.2.8.4.1 (transitional rules, version from 5 March 2010): text not archived in any local consolidation"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 2e2b3e5ec43de28cb9d24b4bd2b230f57edf676b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 2e2b3e5ec43de28cb9d24b4bd2b230f57edf676b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.9
+    }
+  ],
+  "notes": "Blind review of the prepared bundle fr-748521be-224a-409d-a13a-fc20116accf4; two members attested blind false because of known exposure."
+}

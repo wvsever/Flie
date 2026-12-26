@@ -52,6 +52,11 @@ import { GRID_HEIGHT, GRID_WIDTH, strokePath } from './signatures';
       body.printing-copy * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-copy:has(.customer-copy)
+        :not(:has(.customer-copy), .customer-copy, .customer-copy *) {
+        display: none;
+      }
       body.printing-copy .customer-copy,
       body.printing-copy .customer-copy * {
         visibility: visible;

@@ -246,6 +246,59 @@ test("the crew reads today's site permits on Today, and nothing of another site"
   }
 });
 
+// ADR 0167: the permit itself, encrypted, for the office and the site's supervisor; and the
+// checklist for the person who guides traffic, which the company turns on.
+test('the office stores the permit as a PDF, the supervisor downloads it, and the crew reads the checklist', async ({
+  page,
+  browser,
+}) => {
+  const choose = async (answer: RegExp): Promise<void> => {
+    await page.goto('/settings/choices');
+    const card = page.getByRole('region', { name: 'Checklist for guiding traffic' });
+    await card.getByRole('radio', { name: answer }).check();
+    await page.getByRole('button', { name: 'Save the choices' }).click();
+    await expect(page.getByRole('status')).toContainText('Choices saved.');
+  };
+  await signInAs(page, /Alex Admin/);
+  await choose(/^Yes, beside a permit/);
+  await page.goto(`/sites/${HARBOUR}`);
+  const permits = page.getByRole('region', { name: 'Permits' });
+  await permits.getByLabel('PDF of “Parking ban”').setInputFiles({
+    name: 'permit.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.4\n% synthetic permit\n%%EOF\n'),
+  });
+  await expect(permits.getByRole('status')).toContainText('PDF stored, encrypted.');
+  await expect(permits).toContainText('The PDF is a copy to read.');
+  await permits.getByText('Checklist for the person who guides traffic').click();
+  await expect(permits.getByRole('button', { name: 'Print', exact: false })).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  const context = await browser.newContext();
+  try {
+    const supervisor = await context.newPage();
+    await signInAs(supervisor, /Sam Supervisor/);
+    await supervisor.goto(`/sites/${HARBOUR}`);
+    const link = supervisor.getByRole('link', { name: 'Download “Parking ban” (PDF)' });
+    const [download] = await Promise.all([supervisor.waitForEvent('download'), link.click()]);
+    expect(await download.failure()).toBeNull();
+    const file = (await link.getAttribute('href')) ?? '';
+    await context.clearCookies();
+
+    await signInAs(supervisor, /Robin Worker/);
+    await supervisor.goto('/');
+    const card = supervisor.getByRole('region', { name: 'Permits for this site' });
+    await card.getByText('Checklist for the person who guides traffic').click();
+    await expect(card).toContainText('Work starts only when the signs are up.');
+    await expect(card).not.toContainText('PDF');
+    await expectNoAxeViolations(supervisor);
+    expect(await supervisor.evaluate(async (url) => (await fetch(url)).status, file)).toBe(403);
+  } finally {
+    await context.close();
+    await choose(/^No/);
+  }
+});
+
 // ADR 0052: permit expiry reminders by e-mail, a sub-page of Settings. The browser-test server
 // configures no mail provider, so the page says nothing can be sent; the setting still saves.
 test('the administrator turns permit and vehicle paper e-mails on from Settings; a supervisor is refused', async ({

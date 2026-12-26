@@ -38,6 +38,7 @@ const LINE: InvoiceLine = {
   creditsLineId: null,
   releasedByLineId: null,
   creditedBy: null,
+  vat: null,
 };
 const line = (over: Partial<InvoiceLine>): InvoiceLine => ({ ...LINE, ...over });
 const DISCOUNT = line({
@@ -115,6 +116,7 @@ function issued(
     credited: null,
     creditNotes: [],
     earlierDocuments: [],
+    vatBefore: null,
     ...over,
   };
 }
@@ -303,6 +305,9 @@ describe('the e-invoice card', () => {
       if (contract === 'fails')
         request.flush({}, { status: 500, statusText: 'Internal Server Error' });
       else request.flush({ contract, claims: [] });
+    // No provider is configured here; `e-invoice-send.spec.ts` covers the rest.
+    for (const request of http.match(`/api/v1/invoices/${detail.invoice.id}/sends`))
+      request.flush({ provider: null, sends: [] });
     await settle(fixture);
     return fixture.nativeElement as HTMLElement;
   }

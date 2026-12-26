@@ -78,7 +78,26 @@ describe('WageNotices (BC46)', () => {
     expect(text()).toContain('if Saturday counts');
     expect(text()).toContain('Talk to your adviser before');
     expect(text()).toContain('Town hall');
+    expect(text()).not.toContain('you can already be liable');
+    expect(text()).toContain('interest runs from the fifth working day');
     expect(text()).toContain('Put up a copy of the notice where the works are done.');
+  });
+
+  it('gives no 14 working days or one year for a company hired directly', async () => {
+    const hired = ANSWER.companies.map((company) => ({ ...company, direct: true }));
+    await answer({ ...ANSWER, companies: hired });
+    expect(text()).toContain('you can already be liable for the wages for your works');
+    expect(text()).toContain('Talk to your adviser now');
+    expect(text()).not.toContain('if Saturday counts');
+    expect(text()).not.toContain('It lasts one year at most');
+    expect(text()).not.toContain('Talk to your adviser before');
+  });
+
+  it('shows both rules for a company in no recorded chain', async () => {
+    await answer({ ...ANSWER, companies: [] });
+    expect(text()).toContain('if Saturday counts');
+    expect(text()).toContain('you can already be liable for the wages for your works');
+    expect(text()).toContain('Talk to your adviser now');
   });
 
   it('follows the period the notice names, and says when it has begun', async () => {

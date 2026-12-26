@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3a2f8271b6b8c6afae25316a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:13:22Z",
+  "completedAt": "2026-12-24T22:20:06Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "road-discs-ministerial-decree-1975-12-01",
+      "sourceSha256": "5db9360c11d644262b06b57728fbd785ee2fcaec290197633b5977a8fcfadf6c"
+    }
+  ],
+  "assigned": ["lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873",
+      "inputSha256": "ce32f3bacc81a5545b00d2fc53cd8b5cb176b921bce25a404069f640805de544",
+      "outputSha256": "59cdfdfde70188a033eca6a7a6aea137d9605602ba6ee752a0bad27cb34c1ecc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f1] The record says the ministerial decree of 1 December 1975 is not archived in any form and that art. 2 being the disc article is only inferred; the title repeats that the 1975 decree and the disc's characteristics are not archived. The Justel consolidation road-discs-ministerial-decree-1975-12-01 is archived and registered (VERIFIED, also at the base commit). Its art. 2 (passage p-69e15485620553d69be40e91) is headed as the disc used to stop traffic by authorised supervisors, soldiers, flaggers, road captains, group leaders and (with the 1999 note MB 1999-05-07/47, art. 1, in force 21-05-1999) site supervisors, and sets the disc of arts. 40bis 3 and 41.3.2 of the Road Code: diameter at least 0.15 m, sign C3 on both sides, with reflective products, its own lighting in the red border, or both. The record states as unknown, and as not archived, evidence that the archive holds and that confirms the amendment's effect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Remove 'the 1975 decree and the disc's characteristics are not archived' from the title and replace limitation 3: cite road-discs-ministerial-decree-1975-12-01 art. 2 (Justel, text update to 31 May 2002) as showing that art. 2 is the disc article and that its heading now includes site supervisors (MB 1999-05-07/47, art. 1, in force 21 May 1999), and state that the Justel consolidation was last updated on 31 May 2002, so later amendments, replacement or regionalisation remain unverified. Stating the disc characteristics themselves belongs in a separate record, if wanted.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The Justel consolidation road-discs-ministerial-decree-1975-12-01 (VERIFIED, sha 5db9360c) is archived; its art. 2 (p-69e15485620553d69be40e91) is headed 'Schijf die door de gemachtigde opzichters, de militairen, de signaalgevers, de wegkapiteins (, de groepsleiders en de werkopzichters) gebruikt wordt om het verkeer stil te leggen' with the note '<MB 1999-05-07/47, art. 1, 004; Inwerkingtreding : 21-05-1999>', and its title (p-89f154081b20a7f9345592f3) reads 'tekstbijwerking tot 31-05-2002'. The title no longer says the 1975 decree is not archived; limitation 2 now cites the consolidation (new evidence e12 to e14), states that art. 2 is the disc article this decree amends, notes that Justel prints 'werkopzichters' where the Gazette Dutch text reads 'werfopzichters', and keeps as unknown the 1975 decree's original Gazette text and annexes and anything after the 31 May 2002 update. The disc characteristics in art. 2's second paragraph are named but not stated, as the reviewer suggested.",
+          "resolutionEvidence": [
+            "p-69e15485620553d69be40e91",
+            "p-89f154081b20a7f9345592f3",
+            "p-34ea0f2769bf9db3863bb059"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The only condition is the ministerial decree's recital (the royal decree empowers site supervisors and the disc's characteristics must be fixed immediately); a recital is not a condition of art. 1. The sibling record lk-b89e0523 moved the equivalent recital to its limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Move the recital text from conditions to limitations, leaving conditions empty.",
+          "resolutionNote": "Accepted. The recital (p-af27bb28aad58c5b5bf51d65: 'Considérant que l'arrêté royal du 7 mai 1999 ... habilite les surveillants de chantiers ... que l'on doit immédiatement fixer quelles sont les caractéristiques de ce disque') states the reason for the decree, not a condition of art. 1. It moved to a new limitation marked 'Preamble (not a condition of art. 1)'; conditions are now empty, and the evidence stays referenced from the actor, action and timing.",
+          "resolutionEvidence": ["p-af27bb28aad58c5b5bf51d65", "p-3330610e7c3435e8e8bf56fe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3330610e7c3435e8e8bf56fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af27bb28aad58c5b5bf51d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ea0f2769bf9db3863bb059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54296e676f09d4a8ced7b778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de8cfa0e5451e499a3567f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69e15485620553d69be40e91",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "1975 ministerial decree art. 2 (disc), Justel consolidation"
+        },
+        {
+          "passageId": "p-89f154081b20a7f9345592f3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Justel title and text update to 31-05-2002"
+        },
+        {
+          "passageId": "p-e82d437faa4dde05ce7dc1a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel list of amending decrees"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Original Official Gazette text of the ministerial decree of 1 December 1975 and its annexes, amendments after the Justel update of 31 May 2002, and its fate under the codes applying from 1 June 2027: not archived, not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: title and limitation on the 1975 ministerial decree corrected from its archived Justel consolidation; recital moved from conditions to limitations."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9793 propositions, worktree at main 53460f639680 with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9793 records, 4033 edges, 0 errors, 0 dependency cycles, 48 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-42249ea0-a229-414e-ba1a-1a023cf3753b and validate.history fr-c6cd68df-d2c0-4645-b98d-6df583bf722f",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 1 record at main f8fae55dc4b5, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain ce32f3bacc81 -> 59cdfdfde701"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-3a2f8271b6b8c6afae25316a, fence 2348 (scope improvement:lp-c4f1069141bef8fff65a40f8), routed by improvement.plan fr-8299d4a9-bedc-425f-92f5-fa8522cacaae. Findings handled: the Opus INITIAL_REVIEW results claude-w25-rev-a (f1 EVIDENCE MAJOR, CORRECT) and claude-w25-rev-b (f1 CONDITIONS MINOR, PASS) of package lp-c4f1069141bef8fff65a40f8; both resolved, none dismissed. The FINAL_REVIEW results of lp-a3595d837b819a0fd228b3b8 had no findings on this record. Twin: the SPLIT original lk-4a088aa2-8167-448e-a87e-8b8eeba144f8 also says the consolidated 1975 ministerial decree is not saved; not edited (not assigned, SPLIT)."
+}

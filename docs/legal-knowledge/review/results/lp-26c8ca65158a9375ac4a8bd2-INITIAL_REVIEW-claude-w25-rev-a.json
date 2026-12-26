@@ -1,0 +1,791 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-26c8ca65158a9375ac4a8bd2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:53:34Z",
+  "completedAt": "2026-12-24T17:58:07Z",
+  "assigned": [
+    "lk-33d30d1c-1af4-4f11-8643-afda8253d24f",
+    "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+    "lk-3e068617-1ede-4e16-86ae-c75e2000bb60",
+    "lk-49029b87-510d-4139-a8ec-2843b3f8a47b",
+    "lk-4e35447f-196b-46da-bd7c-312d9e7e6229",
+    "lk-4efa1a27-de38-4a99-8056-59082053c66b",
+    "lk-51b4dae5-ca4f-4b1f-ad09-49ee198af8d3",
+    "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd",
+    "lk-68706600-f7e7-4dca-b037-3ec9b218a030",
+    "lk-6a9298e1-6304-4f2a-b2ed-74073663fd07"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-33d30d1c-1af4-4f11-8643-afda8253d24f",
+      "inputSha256": "de8f47c29915bc47de79313b2abdf67289880da43b2836daebfad8b16f877cb6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e4"],
+          "explanation": "Art. 53, third paragraph, of the archived text also requires that the side marking separating pedestrians, cyclists and moped riders from the other road users is placed and lit with type II means of annex 2 ('De zijdelingse afbakening die het verkeer van de voetgangers, de fietsers en de bestuurders van tweewielige bromfietsen scheidt van dat van de andere weggebruikers, wordt aangebracht en verlicht door middel van de middelen van type II bedoeld in bijlage 2.'). The record lists the other duties of arts. 51 to 53 but omits this one, and no other record states it, so a user following the record would leave out a mandatory separation.",
+          "proposedCorrection": "Add an evidence quote of art. 53, third paragraph, and a condition or action element: the separation from other road users is placed and lit with type II means of annex 2; mention it in the title.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0369eace5c5d6223d7b7cccd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be8dd1174233b80ad0bd0a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0872781f185ddbad4e2107b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea844d37269a374b97995ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27fe2d53e57eb810eafce51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021, pp. 13101 ff.): images not included in the archived copy"
+      ],
+      "attestation": {
+        "propositionSha256": "de8f47c29915bc47de79313b2abdf67289880da43b2836daebfad8b16f877cb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read arts. 51 to 56 in full in the archived Dutch consolidation; other elements match. Exactly 0.20 m level difference is indeed unaddressed."
+    },
+    {
+      "propositionId": "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+      "inputSha256": "41f9fa76b5af5dc00bf34295d96c9cf41246c48c7484a891aa4c2400f5995f63",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "explanation": "The quantities state that the A31 sign on the signalling vehicle has a side of at least 0.70 m, but art. 68, § 1, sixth and seventh paragraphs, let that A31 be reduced to 0.40 m where a vehicle-mounted type IV FLR device replaces the type III device ('In dat geval mag het signaal A31 op het voertuig worden verkleind tot 0,40 m') and where, at 50 km/h or less, a D1 sign replaces the FLR device ('In dit geval kan op het voertuig het signaal A31 worden verkleind tot 0,40 m'). The record records both replacements as exceptions but presents the 0.70 m minimum as unconditional.",
+          "proposedCorrection": "Quote both reduction sentences and add to the two replacement exceptions (and to the quantities) that the A31 on the vehicle may then be reduced to 0.40 m.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 68, § 1, second and third paragraphs, which the title and action cover ('the vehicle carries red-white stripes front and rear'), also require the stripes to meet at least retroreflection class RA1 of NBN EN 12899-1 or equivalent, and, where the vehicle cannot carry at least 1.00 m2 of stripes or the stripes are less than 0.50 m high, a striped board at least 0.50 m high and about as wide as the vehicle fixed to it. These mandatory elements are omitted and are not recorded elsewhere; art. 8, § 3, also makes the stripes retroreflective.",
+          "proposedCorrection": "Add evidence and conditions/quantities for the RA1 retroreflection class and the striped board of at least 0.50 m high; optionally note the LED screen option (NBN EN 12966) for the FLR device.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-948ba31ead883ce38531bb42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825b96195398292e33b87c4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061b8a5dd8cc7c107e90a36c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the 2020 decree: not archived; earlier wording not compared",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021, pp. 13101 ff.): images not included in the archived copy"
+      ],
+      "attestation": {
+        "propositionSha256": "41f9fa76b5af5dc00bf34295d96c9cf41246c48c7484a891aa4c2400f5995f63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read arts. 8, 14, 64 to 69 in full. The § 2 scope slip limitation is accurate in the Dutch text."
+    },
+    {
+      "propositionId": "lk-3e068617-1ede-4e16-86ae-c75e2000bb60",
+      "inputSha256": "d67b3b6fdb6b04eeea8c5ddb4de258e4aa38897197f1de7cfaec2b935d6508c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation discloses that the guidance of art. 35, third paragraph, is not recorded, but no other record states it: where lanes are reduced or shifted, guidance starts 50 m before the works with type I means of annex 2, beacons at most 5 m apart, one in three with an L8L or L8M yellow C1 light flashing in sequence. The optional type I frame device holding A31 and C43 is also not mentioned.",
+          "proposedCorrection": "Record the guidance of art. 35, third paragraph, here or in a separate linked record.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d53d5699178bf2a77fe10029",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79c91353db83aceb316b4a61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eacd28d115750989af3d293a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd": "202dbc74e5b9aaac63cc01a34a2bf031ce156ebb17ae8d387edeab4ff49bc829",
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the 2020 decree: not archived; earlier wording not compared"
+      ],
+      "attestation": {
+        "propositionSha256": "d67b3b6fdb6b04eeea8c5ddb4de258e4aa38897197f1de7cfaec2b935d6508c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read art. 35 in full with arts. 1, 5, 18 and 39; distances, C43 placement under the second A31 and exceptions match."
+    },
+    {
+      "propositionId": "lk-49029b87-510d-4139-a8ec-2843b3f8a47b",
+      "inputSha256": "49736fd88e2527795c85b154ebf5607f0c6a17da256e6367f0cf3b932bb7c94f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fc3b42fbad7322320da1c863",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-550eb15a38239f86431e3e8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b03eb1351327424a04d44b0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8da5281d96a95417861c90b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af6ce3c4393e6c9fa9ab3f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de18d24c3ebfed499b75aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the 2020 decree: not archived; earlier wording not compared"
+      ],
+      "attestation": {
+        "propositionSha256": "49736fd88e2527795c85b154ebf5607f0c6a17da256e6367f0cf3b932bb7c94f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read arts. 43 and 47 in full; the 30 km/h gap is correctly kept unknown."
+    },
+    {
+      "propositionId": "lk-4e35447f-196b-46da-bd7c-312d9e7e6229",
+      "inputSha256": "b6f8bad85421bd95c70da2dc97966e425cb247fe5c81d97744c97f9a9e586725",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5bbc4b784641c801bd7e987b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ec2059d1a2ef087414d1a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56b8fb716d110f804377e155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c7864451-2bf3-4b7c-914e-c27394cdc26d": "365f8468d9a6d1e9a13743f5dba6f43ff44a743232706ab73d7661e4190f21a5"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b6f8bad85421bd95c70da2dc97966e425cb247fe5c81d97744c97f9a9e586725",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read art. 2 and the 2007 decree art. 10."
+    },
+    {
+      "propositionId": "lk-4efa1a27-de38-4a99-8056-59082053c66b",
+      "inputSha256": "3509a473e85714d4403110f4cdeb79cb562032d62a8d87a6ee45f7d87f96f6fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01a91e73c25f345f8a420354",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68f803e141b406415c219f33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb2801a44ab8afd1a4b68f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-68706600-f7e7-4dca-b037-3ec9b218a030": "6356d8800491a779cd36b57179325db151687be5f8ae266e7dce859b40e9fc74",
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681",
+        "lk-f5e44a5c-f7fa-4e50-86f3-a7e270584295": "2608ef5f5904312e257ec0f33b53064a1bfd9f0cc11b082f254b1b3fc93079ff"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the 2020 decree: not archived; earlier wording not compared",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021, pp. 13101 ff.): images not included in the archived copy"
+      ],
+      "attestation": {
+        "propositionSha256": "3509a473e85714d4403110f4cdeb79cb562032d62a8d87a6ee45f7d87f96f6fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read arts. 44 to 50 and 57 to 63; relaxations and the D1 condition match art. 60 (5° repeats 2°)."
+    },
+    {
+      "propositionId": "lk-51b4dae5-ca4f-4b1f-ad09-49ee198af8d3",
+      "inputSha256": "ae8c912e7e409c4654195523a51ecdbd69626107a3b175a0a773297f8ecff7ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7581ab99f488e12bf2cdd249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-948ba31ead883ce38531bb42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825b96195398292e33b87c4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ae8c912e7e409c4654195523a51ecdbd69626107a3b175a0a773297f8ecff7ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read arts. 64 to 68."
+    },
+    {
+      "propositionId": "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd",
+      "inputSha256": "69742a3234074c70603a452a518a396c5c73b134cd35db85cdaffbd5d0adc19c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1", "e4"],
+          "explanation": "Art. 27, § 2, 1°, requires, where the works narrow the carriageway, the A31 and D1 signs at the reference point of art. 5 in a type I frame device of annex 3, and the same paragraph requires guidance from the C39 sign (where the layout allows, or from a farther A31 with a distance plate) with type Ia.2 or Ib.2 beacons at most 5 m apart, one in three with an L8L or L8M yellow light. The title, action and quantities list the narrowing series without these mandatory elements, and no other record states them.",
+          "proposedCorrection": "Quote art. 27, § 2, 1°, and the guidance sentences, and add the A31 and D1 in a type I frame at the reference point and the guidance beacons to the action, quantities and title.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e5", "e6"],
+          "explanation": "Art. 27, § 2, second paragraph, adds that the 90 km/h C43 at 400 m is announced at 200 m by an identical sign with a distance plate ('op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord'), and the third paragraph places the 1,000 m A7 announcement in a type I frame device completed with an F81 sign. The record quotes the sentences around them but omits the announcing C43 and the frame/F81, so the sign series is incomplete.",
+          "proposedCorrection": "Add the announcing 90 km/h C43 at 200 m with distance plate (and the same placement ambiguity limitation used for arts. 19 and 35), and the type I frame with F81 for the A7 announcement.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Unlike its sibling records, this record has no DEPENDS_ON links to the category definition (lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9), the hindrance definition (lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd) or the art. 5 reference point (lk-ad1b4ac6-c5e6-4481-94ce-0dfa0057dc64), all of which its distances and scope rely on.",
+          "proposedCorrection": "Add the three DEPENDS_ON relationships.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f0564062b04625a8c7e15c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64908e6d6c793104815fdcca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28a2799318ac3073d4b6a988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the 2020 decree: not archived; earlier wording not compared",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021, pp. 13101 ff.): images not included in the archived copy"
+      ],
+      "attestation": {
+        "propositionSha256": "69742a3234074c70603a452a518a396c5c73b134cd35db85cdaffbd5d0adc19c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read arts. 5, 19, 27 and 31 in full."
+    },
+    {
+      "propositionId": "lk-68706600-f7e7-4dca-b037-3ec9b218a030",
+      "inputSha256": "6356d8800491a779cd36b57179325db151687be5f8ae266e7dce859b40e9fc74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-550eb15a38239f86431e3e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03eb1351327424a04d44b0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9ef99be37047537ec613503",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af6ce3c4393e6c9fa9ab3f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de18d24c3ebfed499b75aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b94ad34ddb4c3a52767d5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd": "202dbc74e5b9aaac63cc01a34a2bf031ce156ebb17ae8d387edeab4ff49bc829",
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021, pp. 13101 ff.): images not included in the archived copy"
+      ],
+      "attestation": {
+        "propositionSha256": "6356d8800491a779cd36b57179325db151687be5f8ae266e7dce859b40e9fc74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read arts. 36, 40, 44 and 48 in full; C1/C3 paragraphs are in lk-03f56a5b. Not a duplicate of the category 2 record lk-8af90c2d."
+    },
+    {
+      "propositionId": "lk-6a9298e1-6304-4f2a-b2ed-74073663fd07",
+      "inputSha256": "107355e6d790f5fc28605251dc42d32b5c6a5444f44265884d2cf66b03658d95",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e7"],
+          "explanation": "Art. 19, § 6, places the A51 sign with a 1100 x 900 mm sub-plate showing a queue of vehicles, in a type I frame device of annex 3; the record gives only the 3,000 to 1,500 m range.",
+          "proposedCorrection": "Add the sub-plate and the type I frame device to the A51 element.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c539a44171a080966995fcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87fc31bd42327643e7953d71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af6dc1d5055a69b1f4426d3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ad1b4ac6-c5e6-4481-94ce-0dfa0057dc64": "5c0fb36ba99b1172b6c126d3d2516cb9db81ba673ef10dcce2377ed80ce02117",
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the 2020 decree: not archived; earlier wording not compared",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021, pp. 13101 ff.): images not included in the archived copy"
+      ],
+      "attestation": {
+        "propositionSha256": "107355e6d790f5fc28605251dc42d32b5c6a5444f44265884d2cf66b03658d95",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that carries out works on the public road in Wallonia is the person executing the works on whom the signalling falls (decree of 19 December 2007, art. 10, § 2, first paragraph).",
+        "blind": true
+      },
+      "notes": "Read arts. 5, 19 and 24 in full; § 2 is recorded in lk-45bb4baf and art. 24 in lk-913f5771, so no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ]
+}

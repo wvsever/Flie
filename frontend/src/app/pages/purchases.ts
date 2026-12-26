@@ -433,7 +433,12 @@ export default class Purchases implements OnInit {
   );
   /** Matched invoices a person still has to approve; administrators only. */
   protected readonly unapproved = computed(() =>
-    (this.list()?.invoices ?? []).filter((invoice) => invoice.state === 'open'),
+    // One that covers several orders is listed with each of them, and waits once.
+    (this.list()?.invoices ?? []).filter(
+      (invoice, index, all) =>
+        invoice.state === 'open' &&
+        all.findIndex((each) => each.invoiceId === invoice.invoiceId) === index,
+    ),
   );
   protected readonly differences = computed(() => differences(this.orders()));
   /** The request being ordered, 'new' for an order without one, or null. */

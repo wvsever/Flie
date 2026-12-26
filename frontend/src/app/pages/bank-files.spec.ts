@@ -1,0 +1,347 @@
+import { localToday, shiftDays } from '../shared/today';
+import { API, render } from '../testing/office-page';
+import { settle } from '../testing/settle';
+import { codaFile, codaMovement, csvFile } from '../testing/synthetic-bank-file';
+import { syntheticUbl } from '../testing/synthetic-ubl';
+import { BankFilePage } from './bank-file';
+import { CustomerPaymentsPage } from './customer-payments';
+import type { CollectedInvoice } from './customer-payment-rules';
+import { PaymentFilePage } from './payment-file';
+import type { PayableDocument, ToPay } from './supplier-to-pay-rules';
+
+// BC66 and BC70 (ADRs 0177 to 0179). Every party, number and amount is invented.
+const TODAY = localToday('Europe/Brussels');
+const invoice = (over: Partial<CollectedInvoice> = {}): CollectedInvoice => ({
+  id: 'i1',
+  number: '2026-0001',
+  projectLabel: 'House (synthetic)',
+  billToName: 'Customer Example',
+  billToAddress: 'Example Street 1',
+  billToVatNumber: null,
+  customerReference: null,
+  issuedOn: '2026-08-01',
+  dueOn: '2026-08-31',
+  grossCents: 100_000,
+  creditedCents: 0,
+  heldCents: 0,
+  sellerName: 'Company Example',
+  sellerAddress: 'Example Street 2',
+  sellerVatNumber: null,
+  sellerBankAccount: null,
+  customerKind: 'business',
+  disputedSince: null,
+  version: 0,
+  entries: [],
+  ...over,
+});
+const listed = (...invoices: CollectedInvoice[]) => ({
+  enabled: true,
+  years: 7,
+  truncated: false,
+  invoices,
+});
+
+/** Gives a file input its files, as a person who chose them. */
+async function chooseFiles(
+  page: { readonly root: HTMLElement; readonly fixture: Parameters<typeof settle>[0] },
+  id: string,
+  ...contents: string[]
+): Promise<void> {
+  const input = page.root.querySelector<HTMLInputElement>(id);
+  if (input === null) throw new Error(id);
+  const files = contents.map((content, index) => new File([content], `${String(index)}.xml`));
+  Object.defineProperty(input, 'files', { value: files, configurable: true });
+  input.dispatchEvent(new Event('change'));
+  // Reading a file and naming its payments take turns of their own.
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  await settle(page.fixture);
+}
+
+describe('interest and costs on a late invoice', () => {
+  const open = async (over: Partial<CollectedInvoice> = {}, rates: object[] = []) => {
+    const page = await render(CustomerPaymentsPage, ['/customer-payments', listed(invoice(over))]);
+    page.click('Payment or reminder for 2026-0001');
+    page.click('Work out interest and costs');
+    await page.answer('/interest-rates', { rates });
+    return page;
+  };
+
+  it('shows each line and writes the letter, and sends nothing', async () => {
+    const page = await open({ dueOn: null });
+    expect(page.text('[data-claim-state]')).toContain('Type the last day to pay.');
+    page.fill('#field-claim-day', shiftDays(TODAY, -1));
+    // One day, at the rate of the period today is in when this version knows it.
+    if (TODAY < '2027-01-01') {
+      expect(page.text('[data-interest]')).toContain('Interest at 10.5% on €1,000.00');
+      expect(page.text('[data-costs]')).toContain('€40.00');
+      expect(page.text('flie-late-claim article')).toContain('Late payment of invoice 2026-0001');
+    }
+    // The page only asks whether letters can be e-mailed (ADR 0190).
+    page.http.expectOne({
+      method: 'GET',
+      url: '/api/v1/letter-mails?kind=payment-reminder&subjectId=i1',
+    });
+    page.http.verify();
+  });
+
+  it('asks once for a rate that nobody knows yet, and stores it', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-02T12:00:00Z') });
+    try {
+      const page = await open({ dueOn: '2026-12-31', issuedOn: '2026-12-01' });
+      expect(page.text()).toContain('from 1 Jan 2027 yet');
+      expect(page.root.querySelector('flie-late-claim article')).toBeNull();
+      page.fill('[id^=field-rate-commercial]', '9,9');
+      page.click('Save the rate');
+      const request = page.http.expectOne({ method: 'PUT', url: `${API}/interest-rates` });
+      const rate = { kind: 'commercial', startsOn: '2027-01-01', rateBp: 990 };
+      expect(request.request.body).toEqual(rate);
+      request.flush({ rates: [rate] });
+      await settle(page.fixture);
+      expect(page.text('[data-interest]')).toContain('9.9%');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('asks nothing of a private person without a reminder', async () => {
+    const page = await open({ customerKind: 'consumer' });
+    page.fill('#field-claim-rate', '8');
+    expect(page.text('[data-claim-state]')).toContain('Send a first, free reminder');
+    page.fill('#field-claim-rate', 'eight');
+    expect(page.text('flie-late-claim [role=alert]')).toContain('Type an amount or a percentage');
+  });
+});
+
+describe('BankFilePage', () => {
+  const statement = codaFile([
+    codaMovement({ cents: 100_000, payer: 'Customer Example', text: 'Invoice 2026-0001' }),
+    codaMovement({ sequence: 2, cents: 2_500, payer: 'Somebody Else' }),
+  ]);
+
+  it('asks which column is what in a CSV file, and shows the payments after that', async () => {
+    const page = await render(BankFilePage, ['/customer-payments', listed(invoice())]);
+    await chooseFiles(
+      page,
+      '#bank-file',
+      csvFile([
+        ['01/12/2026', '1.000,00', 'Customer Example', 'BE00000000000000', 'Invoice 2026-0001'],
+        ['02/12/2026', '-25,00', 'Shop Example', 'BE00000000000000', ''],
+      ]),
+    );
+    const column = (field: string): string =>
+      page.root.querySelector<HTMLSelectElement>(`#field-column-${field}`)?.value ?? 'none';
+    expect(['day', 'amount', 'payer', 'text', 'status'].map(column)).toEqual([
+      '0',
+      '1',
+      '2',
+      '4',
+      '',
+    ]);
+    expect(page.text('[data-csv-preview]')).toContain('1 Dec 2026 · €1,000.00 · Customer Example');
+    expect(page.text('[data-csv-preview]')).not.toContain('no negative amounts');
+    expect(page.text()).not.toContain('BE0000');
+    expect(page.root.querySelector('[data-payment]')).toBeNull();
+
+    page.fill('#field-column-day', '4', 'change');
+    expect(page.text('[data-csv-preview]')).toContain('cannot read “Invoice 2026-0001” as a day');
+    expect(page.button('The columns are right').disabled).toBe(true);
+    page.fill('#field-column-day', '0', 'change');
+    page.click('The columns are right');
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    await settle(page.fixture);
+    expect(page.root.querySelector('flie-bank-csv-columns')).toBeNull();
+    expect(page.text('[data-payment]')).toContain('The message names this invoice.');
+    page.http.verify();
+  });
+
+  it('proposes the invoice, records what the office confirms and never sends the file', async () => {
+    const page = await render(BankFilePage, ['/customer-payments', listed(invoice())]);
+    await chooseFiles(page, '#bank-file', statement);
+    expect(page.text()).toContain('Payments in the file: 2. Fully recorded: 0.');
+    expect(page.text('[data-payment]')).toContain('The message names this invoice.');
+    expect(page.root.querySelector<HTMLSelectElement>('#field-invoice-1')?.value).toBe('');
+    page.http.verify();
+
+    page.fill('#field-amount-0', '1000,01');
+    expect(page.button('Record the payment').disabled).toBe(true);
+    page.fill('#field-amount-0', '1000');
+    page.click('Record the payment');
+    const request = page.http.expectOne({
+      method: 'POST',
+      url: `${API}/invoices/i1/payment-entries`,
+    });
+    const body = request.request.body as { id: string };
+    expect(body).toEqual({
+      id: body.id,
+      kind: 'payment',
+      happenedOn: '2026-12-01',
+      amountCents: 100_000,
+      channel: null,
+    });
+    request.flush({});
+    await settle(page.fixture);
+    const entry = { ...body, kind: 'payment', happenedOn: '2026-12-01', channel: null } as const;
+    await page.answer(
+      '/customer-payments',
+      listed(invoice({ entries: [{ ...entry, amountCents: 100_000 }] })),
+    );
+    expect(page.text('[data-recorded]')).toContain('€1,000.00 recorded on 2026-0001');
+    expect(page.text()).toContain('Fully recorded: 1.');
+  });
+
+  it('says what is wrong with a file', async () => {
+    const page = await render(BankFilePage, ['/customer-payments', listed()]);
+    await chooseFiles(page, '#bank-file', 'day;amount');
+    expect(page.text('[role=alert]')).toContain('not a CODA, camt.053 or CSV file');
+    await chooseFiles(page, '#bank-file', statement.slice(0, 400));
+    expect(page.text('[role=alert]')).toContain('not complete');
+  });
+
+  it('opens no file while the company does not follow payments', async () => {
+    const page = await render(BankFilePage, [
+      '/customer-payments',
+      { ...listed(), enabled: false },
+    ]);
+    expect(page.root.querySelector('#bank-file')).toBeNull();
+  });
+});
+
+describe('PaymentFilePage', () => {
+  const payable = (over: Partial<PayableDocument> = {}): PayableDocument => ({
+    id: 's1',
+    kind: 'invoice',
+    companyNumber: '0876543270',
+    supplierName: 'Roofing Example (synthetic)',
+    number: 'SYNTH-UBL-1',
+    issuedOn: shiftDays(TODAY, -40),
+    dueOn: shiftDays(TODAY, -1),
+    projectId: null,
+    netCents: 100_000,
+    vatCents: 21_000,
+    openCents: 121_000,
+    approval: null,
+    ...over,
+  });
+  const toPay = (over: Partial<ToPay> = {}): ToPay => ({
+    documents: [payable()],
+    settlements: [],
+    payments: [],
+    filed: [],
+    truncated: false,
+    ...over,
+  });
+  const PATH = '/supplier-invoices-to-pay';
+  const open = (list: ToPay, checks: object[] = []) =>
+    render(
+      PaymentFilePage,
+      [
+        '/withholding-checks',
+        { checks, counterparties: [], projects: [], staleAfterDays: 7, settingsVersion: 1 },
+      ],
+      [
+        '/invoices',
+        {
+          invoices: [],
+          settings: { sellerName: 'Builders Example', sellerBankAccount: 'BE68 5390 0754 7034' },
+        },
+      ],
+      [PATH, list],
+    );
+  /** Ticks the invoice; the page then asks whether a creditor claims this money (BC82). */
+  const tick = async (page: Awaited<ReturnType<typeof open>>, claims = 0): Promise<void> => {
+    page.root.querySelector<HTMLInputElement>('[data-invoice] input[type=checkbox]')?.click();
+    page.fixture.detectChanges();
+    await page.answer('/payment-holds/companies', {
+      companies: claims === 0 ? [] : [{ companyNumber: '0876543270', claims }],
+    });
+  };
+  const read = async (blob: Blob | undefined): Promise<string> => (await blob?.text()) ?? '';
+
+  it('reads the account number from the invoice file and keeps it off the server', async () => {
+    let made: Blob | undefined;
+    vi.stubGlobal(
+      'URL',
+      Object.assign(URL, {
+        createObjectURL: (blob: Blob) => ((made = blob), 'blob:x'),
+        revokeObjectURL: () => undefined,
+      }),
+    );
+    const page = await open(toPay());
+    const ubl = syntheticUbl({
+      replace: [
+        [
+          '<cac:TaxTotal>',
+          [
+            '<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>',
+            '<cbc:PaymentID>+++010/8068/17183+++</cbc:PaymentID><cac:PayeeFinancialAccount>',
+            '<cbc:ID>BE68539007547034</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans>',
+            '<cac:TaxTotal>',
+          ].join(''),
+        ],
+      ],
+    });
+    await tick(page);
+    expect(page.text('[data-problem]')).toContain('account number');
+    expect(page.button('Make the file').disabled).toBe(true);
+    await chooseFiles(page, '#payment-invoice-files', ubl);
+    expect(page.text('[role=status]')).toContain('read from 1 of 1 files');
+    expect(page.root.querySelector('[data-problem]')).toBeNull();
+
+    page.click('Make the file');
+    const request = page.http.expectOne({ method: 'POST', url: `${API}/supplier-payment-files` });
+    const body = request.request.body as { id: string };
+    expect(body).toEqual({
+      id: body.id,
+      payOn: TODAY,
+      lines: [{ invoiceId: 's1', amountCents: 121_000 }],
+    });
+    expect(made).toBeUndefined();
+    request.flush({});
+    await settle(page.fixture);
+    const xml = await read(made);
+    expect(xml).toContain('<Ref>010806817183</Ref>');
+    expect(xml).toContain('<InstdAmt Ccy="EUR">1210.00</InstdAmt>');
+    await page.answer(PATH, toPay());
+    expect(page.text('[role=status]')).toContain('File made with 1 transfers');
+  });
+
+  it('leaves the amount open for a duty to withhold and warns of a creditor’s claim', async () => {
+    const page = await open(toPay(), [
+      {
+        id: 'c1',
+        companyNumber: '0876543270',
+        counterpartyName: 'Roofing Example',
+        checkedAt: new Date().toISOString(),
+        recordedAt: new Date().toISOString(),
+        outcome: 'obligation',
+      },
+    ]);
+    await tick(page, 1);
+    expect(page.text('[data-claim-warning]')).not.toBe('');
+    expect(page.root.querySelector<HTMLInputElement>('#field-amount-s1')?.value).toBe('');
+    expect(page.text('[data-invoice]')).toContain('Type only what goes to the supplier');
+  });
+
+  it('warns before an invoice goes into a second file, and forgets an unused one', async () => {
+    const filed = [
+      { fileId: 'f1', invoiceId: 's1', amountCents: 121_000, payOn: TODAY, madeAt: 'x' },
+    ];
+    const page = await open(toPay({ filed }));
+    expect(page.text('[data-filed]')).toContain('Already in a payment file');
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await tick(page);
+    page.fill('#field-iban-s1', 'BE68539007547034');
+    page.click('Make the file');
+    await settle(page.fixture);
+    expect(confirm).toHaveBeenCalledOnce();
+    page.http.verify();
+
+    confirm.mockReturnValue(true);
+    page.click('That file was not used');
+    page.http.expectOne({ method: 'DELETE', url: `${API}/supplier-payment-files/f1` }).flush(null);
+    await settle(page.fixture);
+    await page.answer(PATH, toPay());
+    expect(page.text('[role=status]')).toContain('Forgotten');
+    confirm.mockRestore();
+  });
+});

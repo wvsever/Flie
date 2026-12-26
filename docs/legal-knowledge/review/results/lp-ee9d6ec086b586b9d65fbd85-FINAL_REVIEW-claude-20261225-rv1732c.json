@@ -1,0 +1,595 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ee9d6ec086b586b9d65fbd85",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rv1732c"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "startedAt": "2026-12-25T08:47:00Z",
+  "completedAt": "2026-12-25T08:56:33Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2"
+    },
+    {
+      "sourceId": "economic-law-code-2013-recopy-2026-12",
+      "sourceSha256": "6844be59ba3f345f350f409604ddee0bd827b25046963be128ccca1990f21cc1"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "assigned": [
+    "lk-097d0a00-9550-4a7a-9981-9e426e99d3d6",
+    "lk-2b364c61-9285-422e-811b-1236fd9081ea",
+    "lk-5976040d-b174-4945-9125-c4cc4f8054ba",
+    "lk-75b130a9-87f5-4c55-92a7-255e0d6788cd",
+    "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+    "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+    "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+    "lk-bde6ae5c-0b64-4ca1-82d7-de24809e2f6f",
+    "lk-dc04cf35-9863-4808-8bd2-bf47e087581e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-097d0a00-9550-4a7a-9981-9e426e99d3d6",
+      "inputSha256": "2a250ee37581cdb54f7b1e634145bd985879c8cf74f4eb19609b740d88a3dc3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence",
+          "explanation": "Quotations e10 and e12 are identical (same passage, same marker).",
+          "proposedCorrection": "Keep one of the two and point both references to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce69a865fffd15197878fd0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1836ade0abd901ead64b5c24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fd6b861ec7c5013b53d862d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "3cfbfdc0fb4c9b41dc476934598fac35d1ae231b33352519bdafcdf5414d572f"
+      },
+      "attestation": {
+        "propositionSha256": "2a250ee37581cdb54f7b1e634145bd985879c8cf74f4eb19609b740d88a3dc3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 1 June 2026) read in full for the cited articles; employer, user and scope in the record match it. Federal rule.",
+        "blind": false
+      },
+      "notes": "No other session's review was opened. The record's own limitations mention findings of earlier reviews of its predecessor text, so this review is not attested as blind."
+    },
+    {
+      "propositionId": "lk-2b364c61-9285-422e-811b-1236fd9081ea",
+      "inputSha256": "75d727fe934cffc53dcf922d8e42e3dd2daac7be69c25eafc561040727a5feb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence",
+          "explanation": "Quotation e6 is a cut-off copy of e7, left over from the earlier file with lost characters.",
+          "proposedCorrection": "Use e7 for the timing entry and drop e6.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "3cfbfdc0fb4c9b41dc476934598fac35d1ae231b33352519bdafcdf5414d572f"
+      },
+      "attestation": {
+        "propositionSha256": "75d727fe934cffc53dcf922d8e42e3dd2daac7be69c25eafc561040727a5feb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 1 June 2026) read in full for the cited articles; employer, user and scope in the record match it. Federal rule.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5976040d-b174-4945-9125-c4cc4f8054ba",
+      "inputSha256": "3cfbfdc0fb4c9b41dc476934598fac35d1ae231b33352519bdafcdf5414d572f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence",
+          "explanation": "Quotation e8 is a cut-off copy of e9, left over from the earlier file with lost characters.",
+          "proposedCorrection": "Use e9 for the timing entry and drop e8.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74deed30c992bece48b4a3a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {
+        "lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0": "1ac13dcf6119e2c35ac8c5b93a70bcdefd8f136ce0aacdbf2491e6195d8f016c"
+      },
+      "attestation": {
+        "propositionSha256": "3cfbfdc0fb4c9b41dc476934598fac35d1ae231b33352519bdafcdf5414d572f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 1 June 2026) read in full for the cited articles; employer, user and scope in the record match it. Federal rule.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-75b130a9-87f5-4c55-92a7-255e0d6788cd",
+      "inputSha256": "30a262583432b2950f3ccf9805eebcde0f25e2abf42a024e4bb025308863f046",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that describes the evidence still says the archived copy is updated to 4 August 2026; the quotations now come from a copy updated to 3 December 2026, as the last limitation says. Read together they are not misleading.",
+          "proposedCorrection": "Update the older limitation to the new copy.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b05ec840cbc7fc4d9bc67a64",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "30a262583432b2950f3ccf9805eebcde0f25e2abf42a024e4bb025308863f046",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 3 December 2026) read in full for the cited articles; actor and scope in the record match it. Federal rule.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+      "inputSha256": "d719da555aecb23ec5f565363c6c17a84c590589ed588cd8c1ad1b23149ae320",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The start of the 14 days is not stated: the period runs from the day after the day on which the enterprise is informed of the consumer's decision to withdraw (art. VI.70 § 1). The timing list is empty and the quotation stops before that word, for an extraction reason that the new copy no longer has.",
+          "proposedCorrection": "Add a timing entry with the start of the period and extend quotation e1 to the end of the sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The record says the consumer pays nothing if the withdrawal information 'or' the cost information was not given. Art. VI.71 § 4, 1°, a) refers to the information under art. VI.64 § 1, '7° en 9°'. That missing either item is enough is the natural reading (the parallel art. VI.51 § 4 says '8° of 10°'), but it is a reading and is not marked as one.",
+          "proposedCorrection": "Quote '7° en 9°' and note that the either-or reading is an interpretation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title speaks of 'bulky goods delivered at home'. The duty to collect covers only goods that were delivered at the consumer's home when the contract was concluded and that cannot be returned by ordinary post; the action states this correctly.",
+          "proposedCorrection": "Add 'at the conclusion of the contract' to the title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that describes the evidence still says the archived copy is updated to 4 August 2026; the quotations now come from a copy updated to 3 December 2026, as the last limitation says. Read together they are not misleading.",
+          "proposedCorrection": "Update the older limitation to the new copy.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5ad2e77eeb94a4bdd877fb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3083ab1b79348293a692cb1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e28e8c0d15aa40ca40fba88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85abd74a619034f7d0c975a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72432ac8a5af5c2ad3aebb1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ad6e5fcf508f997d572cf57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5663281e7a6de40539bfb9e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared",
+        "Art. VII.92 of the Code: not read"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d719da555aecb23ec5f565363c6c17a84c590589ed588cd8c1ad1b23149ae320",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 3 December 2026) read in full for the cited articles; actor and scope in the record match it. Federal rule.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+      "inputSha256": "3ee924a6b3fb5b4f73395bb6c9ff601088df31d9e5e5280dd87271c01f9100d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The start of the 14 days is not stated: the period runs from the day after the day on which the enterprise is informed of the consumer's decision to withdraw (art. VI.50 § 1). The timing list is empty and the quotation stops before it.",
+          "proposedCorrection": "Add a timing entry with the start of the period and extend quotation e1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that describes the evidence still says the archived copy is updated to 4 August 2026; the quotations now come from a copy updated to 3 December 2026, as the last limitation says. Read together they are not misleading.",
+          "proposedCorrection": "Update the older limitation to the new copy.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb4920b185c09f261392a29c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-350ef3259d2621b5281e88e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5390ae183f4e06fbe19989bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dbe5bde2cc3358a31af2001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fcf1647a26e5dd21bfc4374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee579fb27398146d10dedba5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2779f49d59929399481fd2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared",
+        "Art. VII.92 of the Code: not read"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3ee924a6b3fb5b4f73395bb6c9ff601088df31d9e5e5280dd87271c01f9100d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 3 December 2026) read in full for the cited articles; actor and scope in the record match it. Federal rule.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+      "inputSha256": "d7515ac3f2b0f32e38a45310ebc9ad1acbf2a74a73b6b037bb26c3a1739772b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins the access rule of art. VI.4-20 with the eleven conditions of art. VI.4-21, including the separate two-year period for validating the work methods. One record is defensible, because the conditions are cumulative and define one status, but the record does not explain why it was not split.",
+          "proposedCorrection": "State in the limitations why the conditions stay in one record, or split off the validation period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc5cfe930ce3c27fa8ff9673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724010f7078cfeb44b4529a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e2318c5150cb3df83bb4440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68a7ada5eed0bc0e21a3165a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d5e1f238306a45eb0e9092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-815fa7730379833a757b4fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared",
+        "Annexes VI.4-2 and VI.4-3 of the Codex: not read in full; the record only refers to annex VI.4-2",
+        "Codex amendments after 3 June 2026: not checked"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d7515ac3f2b0f32e38a45310ebc9ad1acbf2a74a73b6b037bb26c3a1739772b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Codex arts. VI.4-19 to VI.4-24 (updated to 3 June 2026) and arts. 59 to 64 of the inserting royal decree of 19 December 2025 read; the companies covered, the own-company exception and the start date match.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bde6ae5c-0b64-4ca1-82d7-de24809e2f6f",
+      "inputSha256": "b5c49fc93397c7a065be2daf3c0fd3fb6ad7202276ed89fed58d990425c66cfe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says a breach is punished with a level-2 sanction. Quotation e17 shows only that art. VI.91/4 is on the list of art. XV.83; the opening words that set level 2 ('Met een sanctie van niveau 2 worden gestraft') stand in the preceding passage of the article and are not quoted. The statement is correct.",
+          "proposedCorrection": "Add the opening words of art. XV.83 as evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that describes the evidence still says the archived copy is updated to 4 August 2026; the quotations now come from a copy updated to 3 December 2026, as the last limitation says. Read together they are not misleading.",
+          "proposedCorrection": "Update the older limitation to the new copy.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-691d383836241627855e41eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ee52b016ac5121dceac459",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86b29c39fdd398f40c836e56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883bc60480c86a2f6c209ef5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared",
+        "Transitional rules of the Acts of 4 April 2019 and 9 February 2024: not archived"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b5c49fc93397c7a065be2daf3c0fd3fb6ad7202276ed89fed58d990425c66cfe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 3 December 2026) read in full for the cited articles; actor and scope in the record match it. Federal rule.",
+        "blind": false
+      },
+      "notes": "No other session's review was opened. The record's own limitations mention findings of earlier reviews of its predecessor text, so this review is not attested as blind."
+    },
+    {
+      "propositionId": "lk-dc04cf35-9863-4808-8bd2-bf47e087581e",
+      "inputSha256": "201c161831fff4f4fc3962f9f7bb0874e221a52732edb39c5c76d405896cf520",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that describes the evidence still says the archived copy is updated to 4 August 2026; the quotations now come from a copy updated to 3 December 2026, as the last limitation says. Read together they are not misleading.",
+          "proposedCorrection": "Update the older limitation to the new copy.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0fcd07ba76f4f1e6c1e2c18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c57af54d9ca1033c359171b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a07fb61a7eafd6bd07f6308",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d88b6e44a4da68a04aaa396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2779f49d59929399481fd2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the cited provisions: not archived, not compared"
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "201c161831fff4f4fc3962f9f7bb0874e221a52732edb39c5c76d405896cf520",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived text (Justel, Dutch, updated to 3 December 2026) read in full for the cited articles; actor and scope in the record match it. Federal rule.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.0
+    }
+  ]
+}

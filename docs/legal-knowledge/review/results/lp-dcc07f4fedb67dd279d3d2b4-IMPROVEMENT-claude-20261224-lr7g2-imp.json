@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dcc07f4fedb67dd279d3d2b4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "a12623409a66535fe32f0886c4454e2aa76477e8",
+  "startedAt": "2026-12-24T17:55:21Z",
+  "completedAt": "2026-12-24T17:55:22Z",
+  "assigned": [
+    "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+    "lk-b18f1288-1abf-4994-9411-b8616a268719"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+      "inputSha256": "c8a5e9cc7e8e65f4a975d832a8c42d98ef17a202c73e4293a791df771f9099ac",
+      "outputSha256": "c77b60d6301ed1ac018c96ba62e429ef27707855c0fa7e0b7193427a58fa7534",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action said that catch-up rest for holiday work is 'not treated as hours worked', while Labour Act art. 26bis, § 1, counts the rest days of the Public Holidays Act as working time for the average weekly working time.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The gloss now says the rest is counted against working time and names the art. 26bis rule, with evidence; the limitation states what is read from which text.",
+          "resolutionEvidence": ["p-121770d601780853e9c32a7a", "p-ea43371c55879a264aada94d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea43371c55879a264aada94d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+      "inputSha256": "f1687f8ad43f30f8a605b2b56bee05f50f1b0352f9d94109db6b21e2685f6b77",
+      "outputSha256": "1c47b5839a9ce09554983e958faee2fe38e2d59bed4d7533f15b4497deb23d6c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1/text",
+          "explanation": "The 65-hour and 130-hour internal limits of the 2005 agreement were given as current, although the 2005 agreement behind the 130 hours was repealed from 1 January 2014 and the Labour Act has set 143 hours since 1 February 2017.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing now marks the 130 hours as historical, names the 143 hours of the Act and leaves the reading of the 65 hours UNKNOWN; the limitation and validity note say the same.",
+          "resolutionEvidence": [
+            "p-121770d601780853e9c32a7a",
+            "p-d5e1d28f638854e61cbfb27a",
+            "p-7608da496ba98b97c7b804da",
+            "p-b1b2620b0375fa0dd3c87764"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e1d28f638854e61cbfb27a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-d5075a35-e842-4da9-8a9d-d4d3b136e8dd and validate.history fr-9b7bf529-d9b7-4540-b886-f8ba1b8cfb53",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

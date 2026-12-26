@@ -13,7 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { holdFocus } from '../shared/focus';
-import { formatMoney, parseDecimal } from './invoice-rules';
+import { formatMoney } from './invoice-rules';
 import {
   choiceText,
   isChoice,
@@ -21,6 +21,8 @@ import {
   isDecimal,
   noteText,
   premiumContent,
+  readPremiumValue,
+  shownPremiumValue,
   type PremiumInput,
 } from './premium-content';
 import { PremiumDocument } from './premium-document';
@@ -33,6 +35,7 @@ import {
   premiumNotes,
   PREMIUM_RULES_VERSION,
   siteOf,
+  takenOver,
   type ChoiceField,
   type PremiumField,
   type PremiumKind,
@@ -247,6 +250,13 @@ const REFUSALS = ['not-issued', 'too-many-statements'] as const;
                     }
                   </select>
                 </div>
+                @if (offered()[line.id]) {
+                  <p>
+                    <button type="button" class="btn btn-secondary" (click)="takeOver(line.id)">
+                      {{ i18n.t('premium.takeOver') }}
+                    </button>
+                  </p>
+                }
                 @if (input.sheet.lines[line.id]; as marked) {
                   <div class="premium-fields">
                     @for (field of fields(marked); track field) {
@@ -380,6 +390,18 @@ export class PremiumSheetPage implements OnInit {
     return input === null ? null : (siteOf(input.sheet, input.sources)?.region ?? null);
   });
   protected readonly kinds = computed(() => kindsOf(this.region()));
+  /** Facts typed on the quotation that a line's facts do not hold yet, by line (ADR 0166). */
+  protected readonly offered = computed<Readonly<Record<string, PremiumLine>>>(() => {
+    const input = this.input();
+    if (input === null) return {};
+    const { sheet, sources, detail } = input;
+    return Object.fromEntries(
+      detail.lines.flatMap((line) => {
+        const quoted = takenOver(line, sources.quoted[line.id], this.region());
+        return quoted === null || holds(sheet.lines[line.id], quoted) ? [] : [[line.id, quoted]];
+      }),
+    );
+  });
   protected readonly notes = computed<PremiumNote[]>(() => {
     const input = this.input();
     return input === null
@@ -485,27 +507,30 @@ export class PremiumSheetPage implements OnInit {
     this.patch({ lines: kind === '' ? others : { ...others, [lineId]: { kind, values: {} } } });
   }
 
+  /** Puts the quotation's facts on a line; what was typed beside them for that kind stays. */
+  protected takeOver(lineId: string): void {
+    const input = this.input();
+    const quoted = this.offered()[lineId];
+    if (input === null || quoted === undefined) return;
+    const line = input.sheet.lines[lineId];
+    const values =
+      line?.kind === quoted.kind ? { ...line.values, ...quoted.values } : quoted.values;
+    const lines = { [lineId]: { kind: quoted.kind, values } };
+    this.typed.update((typed) => ({ ...typed, ...this.typedOf(lines) }));
+    this.patch({ lines: { ...input.sheet.lines, ...lines } });
+  }
+
   protected fill(lineId: string, field: PremiumField, entered: string): void {
     const lines = this.input()?.sheet.lines ?? {};
     const line = lines[lineId];
     if (line === undefined) return;
     this.typed.update((typed) => ({ ...typed, [this.fieldId(lineId, field)]: entered }));
-    const value = this.valueOf(field, entered);
+    const value = readPremiumValue(field, entered);
     const others = Object.fromEntries(
       Object.entries(line.values).filter(([name]) => name !== field),
     );
     const values = value === null ? others : { ...others, [field]: value };
     this.patch({ lines: { ...lines, [lineId]: { ...line, values } } });
-  }
-
-  /** What is recorded for an entry; null when it is empty or a number that cannot be read. */
-  private valueOf(field: PremiumField, entered: string): string | null {
-    const value = entered.trim();
-    if (!isDecimal(field)) return value === '' ? null : value;
-    // The forms take two decimals; a lambda value such as 0.035 needs more.
-    const places = field === 'lambda' ? 4 : 2;
-    const units = parseDecimal(value, places);
-    return units === null || units >= 10 ** (places + 7) ? null : String(units / 10 ** places);
   }
 
   private unreadable(input: PremiumInput): PremiumField | null {
@@ -593,17 +618,30 @@ export class PremiumSheetPage implements OnInit {
 
   private show(input: PremiumInput): void {
     this.input.set(input);
-    this.typed.set(
-      Object.fromEntries(
-        Object.entries(input.sheet.lines).flatMap(([lineId, line]) =>
-          (Object.entries(line.values) as [PremiumField, string][]).map(([field, value]) => [
-            this.fieldId(lineId, field),
-            isDecimal(field) && this.i18n.language() !== 'en' ? value.replace('.', ',') : value,
-          ]),
-        ),
+    this.typed.set(this.typedOf(input.sheet.lines));
+    this.dirty.set(false);
+  }
+
+  private typedOf(lines: PremiumSheet['lines']): Record<string, string> {
+    return Object.fromEntries(
+      Object.entries(lines).flatMap(([lineId, line]) =>
+        (Object.entries(line.values) as [PremiumField, string][]).map(([field, value]) => [
+          this.fieldId(lineId, field),
+          shownPremiumValue(this.i18n, field, value),
+        ]),
       ),
     );
-    this.dirty.set(false);
+  }
+
+  /** A sheet never saved starts with what the quotation says; the office checks and saves it. */
+  private startFromQuotation(): void {
+    const input = this.input();
+    if (input?.sheet.version !== 0) return;
+    const offered = this.offered();
+    if (Object.keys(offered).length === 0) return;
+    this.show({ ...input, sheet: { ...input.sheet, lines: offered } });
+    this.dirty.set(true);
+    this.notice.set({ text: this.i18n.t('premium.takenOver'), error: false });
   }
 
   private async load(): Promise<void> {
@@ -626,6 +664,7 @@ export class PremiumSheetPage implements OnInit {
         settings: overview.settings,
         timeZone: this.company.timeZone(),
       });
+      this.startFromQuotation();
     } catch (error: unknown) {
       this.fail(error, false);
     }
@@ -640,4 +679,14 @@ export class PremiumSheetPage implements OnInit {
     }
     this.notice.set({ text: this.i18n.t(key), error: true });
   }
+}
+
+/** Whether a line's facts already say what the quotation says. */
+function holds(line: PremiumLine | undefined, quoted: PremiumLine): boolean {
+  return (
+    line?.kind === quoted.kind &&
+    (Object.entries(quoted.values) as [PremiumField, string][]).every(
+      ([field, value]) => line.values[field] === value,
+    )
+  );
 }

@@ -1,0 +1,398 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e24750aeb5d4b9375e3343de",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:01:26Z",
+  "completedAt": "2026-12-24T20:13:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d"
+    },
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    },
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    }
+  ],
+  "assigned": [
+    "lk-44df486b-ec12-4a22-97fc-fa34f9162b75",
+    "lk-79adeec6-10f4-49f1-a575-19782ab48daa",
+    "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-44df486b-ec12-4a22-97fc-fa34f9162b75",
+      "inputSha256": "138dafdcdc16bb1b56f1ea8885a7b27a6bd988996261558fbbc6ae7169da7694",
+      "outputSha256": "16220f7d2f28856b01ca7868192d186d1c6491536156bf8708b4822ad14c1af2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1, lp-689aa27eeea4b1353ac9d2fd FINAL_REVIEW] R.T. Gaz art. 105 (consultation of the GRD before changes to the connection room affecting accessibility or visibility) is a separate binding rule, already stated in lk-1e2de4d7; it is not a condition of the ORES IV.b duty to keep the connection works usable, though it is listed under conditions and in the title.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move the art. 105 sentence from conditions to a limitation or a relationship naming lk-1e2de4d7 as the binding counterpart, and shorten the title accordingly.",
+          "resolutionNote": "Accepted (the four reviews agree; rev-b initial rated it MAJOR). R.T. Gaz art. 105 (p-aef29745394a5365abdde89c) has its own trigger (a change in or to the room holding the connection) and action (consultation with the GRD) and no named actor; ORES IV.b (p-388df628274d6eee5a393b92) sets the URD's or owner's duty to keep the connection works usable and not to damage them or make access substantially harder. Art. 105 and its quotation were removed from the title, conditions and evidence (it stays quoted in lk-1e2de4d7) and kept as related binding context in a limitation pointing to lk-1e2de4d7 and lk-3878be20, with the R.T. Gaz precedence (ORES II, p-afcd98fd8fa896f903c85aaa) stated for any stricter ORES reading; R.T. Gaz arts. 54, § 1 and 57 were read and noted as not stating the IV.b duty. The IV.b duty is unchanged.",
+          "resolutionEvidence": [
+            "p-388df628274d6eee5a393b92",
+            "p-aef29745394a5365abdde89c",
+            "p-afcd98fd8fa896f903c85aaa",
+            "p-4ecf10dd07e1487be84b8c9c",
+            "p-4862f4c9f106164e806e8253"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1, lp-689aa27eeea4b1353ac9d2fd FINAL_REVIEW] R.T. Gaz art. 105 (consultation of the GRD before a change in or to the room holding the connection that affects its accessibility or visibility) is a separate binding rule with its own trigger, already stated for every Walloon connection in active record lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0; listed as a 'condition' it reads as if it qualified the ORES IV.b duty. It is labelled as binding and cross-referenced, so it does not block.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Present art. 105 as binding context (for example in limitations, with the pointer to lk-1e2de4d7) rather than as a condition of the IV.b duty, and note that art. 105 allows accessibility-affecting room changes after consultation, which bounds the ORES 'not substantially more difficult' wording.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (the four reviews agree; rev-b initial rated it MAJOR). R.T. Gaz art. 105 (p-aef29745394a5365abdde89c) has its own trigger (a change in or to the room holding the connection) and action (consultation with the GRD) and no named actor; ORES IV.b (p-388df628274d6eee5a393b92) sets the URD's or owner's duty to keep the connection works usable and not to damage them or make access substantially harder. Art. 105 and its quotation were removed from the title, conditions and evidence (it stays quoted in lk-1e2de4d7) and kept as related binding context in a limitation pointing to lk-1e2de4d7 and lk-3878be20, with the R.T. Gaz precedence (ORES II, p-afcd98fd8fa896f903c85aaa) stated for any stricter ORES reading; R.T. Gaz arts. 54, § 1 and 57 were read and noted as not stating the IV.b duty. The IV.b duty is unchanged.",
+          "resolutionEvidence": [
+            "p-388df628274d6eee5a393b92",
+            "p-aef29745394a5365abdde89c",
+            "p-afcd98fd8fa896f903c85aaa",
+            "p-4ecf10dd07e1487be84b8c9c",
+            "p-4862f4c9f106164e806e8253"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1, lp-8dae762669005d3d9f29992a INITIAL_REVIEW] R.T. Gaz art. 105 (changes to the connection room affecting accessibility or visibility only in consultation with the GRD) is a separate rule, already stated for every Walloon connection in lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 and as the ORES IV.k term in lk-3878be20-9e02-496e-98b7-f290f1eb4c52; it is not a condition of the ORES IV.b duty to keep the connection works usable and accessible, and the title states it as a second rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Keep art. 105 as related binding context in a limitation (or a relationship to lk-1e2de4d7) rather than as a condition, and drop it from the title's rule statement.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (the four reviews agree; rev-b initial rated it MAJOR). R.T. Gaz art. 105 (p-aef29745394a5365abdde89c) has its own trigger (a change in or to the room holding the connection) and action (consultation with the GRD) and no named actor; ORES IV.b (p-388df628274d6eee5a393b92) sets the URD's or owner's duty to keep the connection works usable and not to damage them or make access substantially harder. Art. 105 and its quotation were removed from the title, conditions and evidence (it stays quoted in lk-1e2de4d7) and kept as related binding context in a limitation pointing to lk-1e2de4d7 and lk-3878be20, with the R.T. Gaz precedence (ORES II, p-afcd98fd8fa896f903c85aaa) stated for any stricter ORES reading; R.T. Gaz arts. 54, § 1 and 57 were read and noted as not stating the IV.b duty. The IV.b duty is unchanged.",
+          "resolutionEvidence": [
+            "p-388df628274d6eee5a393b92",
+            "p-aef29745394a5365abdde89c",
+            "p-afcd98fd8fa896f903c85aaa",
+            "p-4ecf10dd07e1487be84b8c9c",
+            "p-4862f4c9f106164e806e8253"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1, lp-8dae762669005d3d9f29992a INITIAL_REVIEW] The record joins the ORES IV.b duty of the URD or land owner to keep the connection works usable and not to damage them or make access substantially harder with the separate rule of R.T. Gaz art. 105 (any change in or to the room housing the connection that affects its accessibility or visibility only in consultation with the GRD; surveillance must stay possible). Art. 105 has a different trigger (a change to the room), a different action (prior consultation) and no named actor; it is not a condition of the IV.b duty and is already stated as a rule in lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 and, as the ORES IV.k term, in lk-3878be20-9e02-496e-98b7-f290f1eb4c52. Presenting it in the title and as a 'binding rule' condition makes the record compound and partly duplicative.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Remove R.T. Gaz art. 105 from the title and conditions (and drop e2 or keep it only for a limitation); keep the record as the ORES IV.b duty alone and point to lk-1e2de4d7 and lk-3878be20 in the limitations or a relationship. If a binding basis is wanted, note that no R.T. Gaz article states the IV.b duty itself (art. 54 § 1 only makes the URD maintain its own installations; art. 57 covers works near the connection).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (the four reviews agree; rev-b initial rated it MAJOR). R.T. Gaz art. 105 (p-aef29745394a5365abdde89c) has its own trigger (a change in or to the room holding the connection) and action (consultation with the GRD) and no named actor; ORES IV.b (p-388df628274d6eee5a393b92) sets the URD's or owner's duty to keep the connection works usable and not to damage them or make access substantially harder. Art. 105 and its quotation were removed from the title, conditions and evidence (it stays quoted in lk-1e2de4d7) and kept as related binding context in a limitation pointing to lk-1e2de4d7 and lk-3878be20, with the R.T. Gaz precedence (ORES II, p-afcd98fd8fa896f903c85aaa) stated for any stricter ORES reading; R.T. Gaz arts. 54, § 1 and 57 were read and noted as not stating the IV.b duty. The IV.b duty is unchanged.",
+          "resolutionEvidence": [
+            "p-388df628274d6eee5a393b92",
+            "p-aef29745394a5365abdde89c",
+            "p-afcd98fd8fa896f903c85aaa",
+            "p-4ecf10dd07e1487be84b8c9c",
+            "p-4862f4c9f106164e806e8253"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-388df628274d6eee5a393b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef29745394a5365abdde89c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 105, kept as related binding context; stated in lk-1e2de4d7"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "ORES II subordination to the R.T. Gaz"
+        },
+        {
+          "passageId": "p-4ecf10dd07e1487be84b8c9c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 54, § 1, read for a binding basis; does not state the IV.b duty"
+        },
+        {
+          "passageId": "p-4862f4c9f106164e806e8253",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 57, § 1, read for a binding basis; does not state the IV.b duty"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later ORES versions published on the ORES website after the 2014 text: not archived, not read.",
+        "Amendments of the R.T. Gaz after the archived Wallex text, if any: not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: R.T. Gaz art. 105 removed from title, conditions and evidence and kept as related binding context in a limitation; R.T. Gaz arts. 54, § 1 and 57 (read in the archived Wallex text) noted as not stating the IV.b duty."
+    },
+    {
+      "propositionId": "lk-79adeec6-10f4-49f1-a575-19782ab48daa",
+      "inputSha256": "9858fb2269c2d895d83a266e6eafd1ad9164e4246119c269be0d47dcb372866f",
+      "outputSha256": "80adefd55f308d11a8f0970610cc8d30c1eaab4c1917fb6a29280ad91ce1dbd7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f1, lp-3aa73c15845aeade736cf917 FINAL_REVIEW] The cost-recovery consequence of a failed access sets no amount; it is a contractual consequence rather than a quantity (the parallel record lk-745c08a6 states it as a condition). ORES IV.k also has a separate cost rule where the GRD cannot reach the meter to cut off supply (including energy unduly taken), which is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Optionally move the cost recovery to conditions as a contractual consequence and add a limitation noting the separate IV.k cut-off cost rule (read, not claimed).",
+          "resolutionNote": "Accepted. The cost recovery is now its own financial successor lk-3bb9946b-b4c1-44aa-bd11-3bf151587d39, whose only quantity says that no amount or method is set; the separate IV.k rule on a failed cut-off at the meter (costs including energy unduly taken and compensation for damage, p-d8a7e5958731ad1f466a1df2) is named in lk-1c703d03-9b08-45f0-bb44-bc5104feba1c and lk-3bb9946b-b4c1-44aa-bd11-3bf151587d39 as read and not claimed.",
+          "resolutionEvidence": ["p-30601f05a5444b8100abacbe", "p-d8a7e5958731ad1f466a1df2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1, lp-3aa73c15845aeade736cf917 FINAL_REVIEW] The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. Verified in the archived CWaPE register (agency page, not law): the 'Règlement Synergrid raccordement < 250 m³ (n)/h (distribution)' is listed for all GRDs with approved version 24 April 2014 (p-b17dd867d56c7ae49f12b0c6) and the R.T. Gaz of 12 July 2007 as in force since its publication on 21 August 2007 (p-a0edf921fa738b43fc5fde28); the Wallex text shows 'En vigueur du 21/08/2007 au ...' (p-5cb545f752aeec27fe2d2753). The successors lk-1c703d03-9b08-45f0-bb44-bc5104feba1c and lk-3bb9946b-b4c1-44aa-bd11-3bf151587d39 carry this in-force limitation, lk-005dc548-e369-4c16-9360-60d667858c48 the R.T. Gaz part; unchecked points (a newer ORES version on its website, later R.T. Gaz amendments) stay stated.",
+          "resolutionEvidence": [
+            "p-b17dd867d56c7ae49f12b0c6",
+            "p-a0edf921fa738b43fc5fde28",
+            "p-5cb545f752aeec27fe2d2753"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1, lp-8dae762669005d3d9f29992a INITIAL_REVIEW] ORES IV.k is not unconditional: the sentence quoted in e1 continues 'afin de lui permettre d'accomplir des manœuvres d'exploitation, d'exercer son droit de contrôle et d'exécuter en général ses obligations', a purpose limitation close to art. 20, § 3. The condition and the first limitation describe the operator term as access 'without that condition' / 'unconditional access', which overstates the difference from the binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Extend e1 to the purpose clause and describe ORES IV.k as access at any time for operating manoeuvres, control and the GRD's obligations in general, rather than as unconditional access.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. The IV.k sentence continues 'afin de lui permettre d'accomplir des manœuvres d'exploitation, d'exercer son droit de contrôle et d'exécuter en général ses obligations' (p-30601f05a5444b8100abacbe). The successor lk-1c703d03-9b08-45f0-bb44-bc5104feba1c quotes the full sentence, states the purpose as a condition and no longer calls the term unconditional access; whether it reaches further than art. 20, § 3 is left undetermined, with the R.T. Gaz precedence (ORES II).",
+          "resolutionEvidence": ["p-30601f05a5444b8100abacbe"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1, lp-8dae762669005d3d9f29992a INITIAL_REVIEW] The record joins rules with distinct scope, trigger or consequence: (1) R.T. Gaz art. 17, § 2 (unconditional permanent or on-request access to installations on the URD's site that the GRD owns or uses; already stated in lk-745c08a6), (2) R.T. Gaz art. 20, § 3 (access to the URD's own installations, even in use, only when safety, operation or network management require it, with its own sanction in art. 20, § 4), (3) the ORES IV.k access term, and (4) the ORES IV.k cost recovery from the URD or the building owner when the GRD cannot access an installation, an independently amendable financial consequence with a different possible debtor. Under the protocol a distinct trigger or independently amendable consequence gets its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Keep this record as the ORES IV.k access term with DEPENDS_ON lk-745c08a6 (art. 17, § 2); state R.T. Gaz art. 20, § 3 (access to the URD's own installations when safety, operation or network management require it) in its own record or link an existing one; move the IV.k cost recovery for a failed access to a separate financial record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Verified: R.T. Gaz art. 17, § 2 (p-becc2f06f23ac5612d6ba6b3) covers installations on the URD's site that the GRD owns or uses; art. 20, § 3 (p-24e01ee4c578d8e5093daab7) the URD's own installations when safety, operation or network management require it; ORES IV.k (p-30601f05a5444b8100abacbe) the operator access term and, separately, the invoice of the prejudice when the GRD cannot access an installation. Split into lk-1c703d03-9b08-45f0-bb44-bc5104feba1c (ORES IV.k access term, DEPENDS_ON lk-745c08a6 for art. 17, § 2 and on lk-005dc548-e369-4c16-9360-60d667858c48), lk-005dc548-e369-4c16-9360-60d667858c48 (R.T. Gaz art. 20, § 3) and lk-3bb9946b-b4c1-44aa-bd11-3bf151587d39 (IV.k cost recovery, financial); art. 17, § 2 stays in lk-745c08a6, which already states it.",
+          "resolutionEvidence": [
+            "p-becc2f06f23ac5612d6ba6b3",
+            "p-24e01ee4c578d8e5093daab7",
+            "p-30601f05a5444b8100abacbe"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e01ee4c578d8e5093daab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35d7d00b841e32540fbc7cee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-becc2f06f23ac5612d6ba6b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b17dd867d56c7ae49f12b0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0edf921fa738b43fc5fde28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cb545f752aeec27fe2d2753",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-745c08a6-6658-4489-bc10-6a69d60a40ef": "20c3cc6d422e74b701a05dcb2c86eef5b2d3d5563c2ddfb120add6af4d2a5997"
+      },
+      "unreadSources": [
+        "Later ORES versions published on the ORES website after the 2014 text: not archived, not read.",
+        "Amendments of the R.T. Gaz after the archived Wallex text, if any: not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-1c703d03-9b08-45f0-bb44-bc5104feba1c (ORES IV.k access term with its purpose clause, DEPENDS_ON lk-745c08a6 and lk-005dc548-e369-4c16-9360-60d667858c48), lk-005dc548-e369-4c16-9360-60d667858c48 (R.T. Gaz art. 20, § 3) and lk-3bb9946b-b4c1-44aa-bd11-3bf151587d39 (IV.k cost recovery for a failed access); R.T. Gaz art. 17, § 2 stays in lk-745c08a6; original marked SPLIT.",
+      "successorIds": [
+        "lk-1c703d03-9b08-45f0-bb44-bc5104feba1c",
+        "lk-005dc548-e369-4c16-9360-60d667858c48",
+        "lk-3bb9946b-b4c1-44aa-bd11-3bf151587d39"
+      ]
+    },
+    {
+      "propositionId": "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6",
+      "inputSha256": "403439b89b3484b7bdd1cee85668a62390be26f6eb15d78b33b519eb51fd1560",
+      "outputSha256": "1047a286a44c3d9583fe17bbbeb904de2a8bc555ff45abf27082afaed199fa59",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1, lp-1c6177728123709205cc5bf8 FINAL_REVIEW] The GRD setting the connection type on the basis of the R.T. Gaz and the existing network (ORES III.a, e2) is a GRD power with a different actor from the URD cost liability; it is kept here as a condition. Acceptable because the costs depend on the type and flow, but it could be stated as context rather than a condition of the cost rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Optionally move the connection-type sentence to a limitation or a separate record; no change to the legal meaning.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (the four reviews agree; rev-b initial rated it MAJOR). ORES III.a (p-c5d4c5c2af0631f5aeed6dbb) has three separate sentences: the GRD defines the connection type according to the requested flow on the basis of the R.T. Gaz and the existing network; the flow is defined by mutual agreement of GRD and URD within the R.T. Gaz capacity threshold; the costs are set 'notamment' according to the requested flow and borne by the URD. Split into lk-73f6ecdd-a732-496c-a873-4abb0c2ac29d (cost liability with the unchanged standard-connection exception), lk-f2ef716c-ecff-4445-a681-d7bb7e996eb0 (GRD defines the connection type) and lk-a36d82fe-f058-4728-a667-cdf2c4a39c42 (flow agreed between GRD and URD); none of these is presented as a condition of another.",
+          "resolutionEvidence": ["p-c5d4c5c2af0631f5aeed6dbb"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1, lp-1c6177728123709205cc5bf8 FINAL_REVIEW] The record joins the URD's cost liability with two closely linked III.a rules that have the GRD (or both parties) as actor: the GRD sets the connection type according to the requested flow, and the flow is agreed within the R.T. Gaz capacity threshold. They are presented as conditions of the cost rule although they are not conditions of it; the coupling is tolerable because the cost depends on the requested flow, but the two rules could stand as their own records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Optionally state the connection-type and flow-agreement rules as context in a limitation or as separate records, keeping only the URD's cost liability (and its standard-connection exception) as the rule here.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (the four reviews agree; rev-b initial rated it MAJOR). ORES III.a (p-c5d4c5c2af0631f5aeed6dbb) has three separate sentences: the GRD defines the connection type according to the requested flow on the basis of the R.T. Gaz and the existing network; the flow is defined by mutual agreement of GRD and URD within the R.T. Gaz capacity threshold; the costs are set 'notamment' according to the requested flow and borne by the URD. Split into lk-73f6ecdd-a732-496c-a873-4abb0c2ac29d (cost liability with the unchanged standard-connection exception), lk-f2ef716c-ecff-4445-a681-d7bb7e996eb0 (GRD defines the connection type) and lk-a36d82fe-f058-4728-a667-cdf2c4a39c42 (flow agreed between GRD and URD); none of these is presented as a condition of another.",
+          "resolutionEvidence": ["p-c5d4c5c2af0631f5aeed6dbb"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1, lp-8dae762669005d3d9f29992a INITIAL_REVIEW] The GRD's determination of the connection type and the agreement of the connection flow within the R.T. Gaz capacity threshold are separate III.a rules presented as conditions of the URD's cost liability; only the requested flow conditions the costs.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Keep the cost rule with the flow as its basis and move the connection-type and flow-agreement sentences to a limitation or a separate record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (the four reviews agree; rev-b initial rated it MAJOR). ORES III.a (p-c5d4c5c2af0631f5aeed6dbb) has three separate sentences: the GRD defines the connection type according to the requested flow on the basis of the R.T. Gaz and the existing network; the flow is defined by mutual agreement of GRD and URD within the R.T. Gaz capacity threshold; the costs are set 'notamment' according to the requested flow and borne by the URD. Split into lk-73f6ecdd-a732-496c-a873-4abb0c2ac29d (cost liability with the unchanged standard-connection exception), lk-f2ef716c-ecff-4445-a681-d7bb7e996eb0 (GRD defines the connection type) and lk-a36d82fe-f058-4728-a667-cdf2c4a39c42 (flow agreed between GRD and URD); none of these is presented as a condition of another.",
+          "resolutionEvidence": ["p-c5d4c5c2af0631f5aeed6dbb"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1, lp-8dae762669005d3d9f29992a INITIAL_REVIEW] Besides the URD's liability for connection costs (ORES III.a), the record states as 'conditions' two separate rules with other actors: the GRD alone determines the connection type on the basis of the R.T. Gaz and the existing network according to the requested flow, and the GRD and the URD agree the connection flow within the R.T. Gaz capacity threshold. These are not conditions of the cost liability (the costs are only set 'notamment' according to the requested flow); they are independently amendable rules on who decides the connection type and flow, and they also appear in the title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Keep this record as the cost-liability rule (costs set notably according to the requested flow, borne by the URD, subject to the free standard connection whose scope is unknown); move the GRD's determination of the connection type and the agreed connection flow to their own record(s).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (the four reviews agree; rev-b initial rated it MAJOR). ORES III.a (p-c5d4c5c2af0631f5aeed6dbb) has three separate sentences: the GRD defines the connection type according to the requested flow on the basis of the R.T. Gaz and the existing network; the flow is defined by mutual agreement of GRD and URD within the R.T. Gaz capacity threshold; the costs are set 'notamment' according to the requested flow and borne by the URD. Split into lk-73f6ecdd-a732-496c-a873-4abb0c2ac29d (cost liability with the unchanged standard-connection exception), lk-f2ef716c-ecff-4445-a681-d7bb7e996eb0 (GRD defines the connection type) and lk-a36d82fe-f058-4728-a667-cdf2c4a39c42 (flow agreed between GRD and URD); none of these is presented as a condition of another.",
+          "resolutionEvidence": ["p-c5d4c5c2af0631f5aeed6dbb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2491b7580082840cc68759d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cba9f02b5d2d5036e6ef8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74f05af0f3e377ebee5f36d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later ORES versions published on the ORES website after the 2014 text: not archived, not read.",
+        "Amendments of the R.T. Gaz after the archived Wallex text, if any: not verified.",
+        "Walloon gas decree of 19 December 2002, art. 32 (free standard connection): not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-73f6ecdd-a732-496c-a873-4abb0c2ac29d (connection costs borne by the URD, with the standard-connection exception), lk-f2ef716c-ecff-4445-a681-d7bb7e996eb0 (GRD defines the connection type) and lk-a36d82fe-f058-4728-a667-cdf2c4a39c42 (connection flow agreed between GRD and URD within the R.T. Gaz threshold); original marked SPLIT.",
+      "successorIds": [
+        "lk-73f6ecdd-a732-496c-a873-4abb0c2ac29d",
+        "lk-f2ef716c-ecff-4445-a681-d7bb7e996eb0",
+        "lk-a36d82fe-f058-4728-a667-cdf2c4a39c42"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9793 propositions, worktree at main e035a736678c with the 3 corrections and 6 new successor records; no warning on the changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9793 records, 4031 edges, 0 errors, 0 dependency cycles, 48 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-2f6fe02f-6f73-43aa-91cc-13c67f59bd7f and validate.history fr-fa6082ea-4cb9-4a13-a31c-f5380fbf2de4",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 9 records at main e035a736678c, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-e24750aeb5d4b9375e3343de, fence 2194 (scope improvement:lp-8dae762669005d3d9f29992a), routed by improvement.plan fr-02760ac0-22f0-4555-84fe-a615326f7762. Findings handled: the published INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-8dae762669005d3d9f29992a and the final reviews named in the plan; all three MAJOR and all MINOR findings resolved, none dismissed. No typed relationship in the corpus targets lk-79adeec6-10f4-49f1-a575-19782ab48daa or lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6 (only their parents lk-4110802e and lk-94da6fb3 name them, in lifecycle.successorIds and limitations). Twin not edited (outside the package): lk-745c08a6-6658-4489-bc10-6a69d60a40ef joins R.T. Gaz art. 17, § 2 with the ≥250 m³(n)/h IV.k access extension, the cost recovery for a failed access and the interruption of access, the same compound pattern as lk-79adeec6-10f4-49f1-a575-19782ab48daa."
+}

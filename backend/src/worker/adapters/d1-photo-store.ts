@@ -70,6 +70,10 @@ const PHOTO_TABLES = [
   'after_sales_photos',
   // Damage and theft files (BC73, ADR 0139).
   'damage_photos',
+  // Visits by an inspectorate (BC92, ADR 0159).
+  'inspection_visit_photos',
+  // Pollution on a site and rounds of the signs (BC84, BC87, ADRs 0150 and 0151).
+  'site_log_photos',
 ] as const;
 /** Tables whose images and documents count in the same budget, but are no photos of work. */
 const FILE_TABLES = [
@@ -81,6 +85,10 @@ const FILE_TABLES = [
   'hazardous_products',
   // Waste receipts (BC52, ADR 0115).
   'waste_removals',
+  // Permits (BC16, ADR 0167).
+  'site_permits',
+  // Files attached to a record (BC40, BC43, BC61 and BC62, ADRs 0188 and 0189).
+  'attached_files',
 ] as const;
 
 export class D1PhotoStore implements PhotoStore {

@@ -1,0 +1,871 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca9abe762a6e7c92173b5dbb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T01:58:24Z",
+  "completedAt": "2026-12-25T02:08:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-climate-various-provisions-2025-12-12",
+      "sourceSha256": "6f1dedd32998682e49b4c0d5895cce7843d943bbb465ed3bd376732bb61dc01a"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "brussels-renovation-premiums-decree-2022-recopy-2026-12",
+      "sourceSha256": "6134a3b08282de49130cb0e9e3c1b0c71591f3feb870646d7a3936cb4f9b08f3"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+    }
+  ],
+  "assigned": [
+    "lk-37e7279f-d1f8-4723-b71b-e666aec9fba3",
+    "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+    "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+    "lk-77df1db1-c8a7-47f9-9391-f72662287b27",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+    "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+    "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+    "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+    "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+    "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+    "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+    "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37e7279f-d1f8-4723-b71b-e666aec9fba3",
+      "inputSha256": "98d491a0362135ee44612a7869dd2de0abb03d3e8da3bdb4d0d82c174461c986",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The record says 'no separate record states the art. 9.2.6/2 duty itself, so no EXCEPTION_TO edge is set'. That is wrong: the ACTIVE record lk-fa710dd1-de81-4f31-94ea-a18eec06d186 states the art. 9.2.6/2 duty (same passage p-5c69255d59a4c361b4c4bcc3, version 1483079) and in its exceptions[0] states this same demolition exemption in full (permit, notice one month before, proof within five years, notice content, ministerial rules). Two active records now carry the identical exemption with no edge between them, so the exception is not linked to the rule it derogates from and the two statements can drift apart. The legal content of this record is correct against art. 9.2.6/2, third and fourth paragraphs, which read the same in the consolidation valid on 7 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (evidence e5) and replace the false limitation with a pointer to that duty record. Keep this record as the atomic statement of the exemption and reduce lk-fa710dd1's exceptions[0] to a short pointer to this record (as lk-afe34239 does for the small-unit exemption), so that only one active record states the exemption in full; alternatively retire this record into lk-fa710dd1, but do not keep both full statements unlinked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-699d0fa4901312a54e95c50f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Vlaamse Codex Ruimtelijke Ordening art. 4.2.1, 1°, c) (permit aspect demolition) not read; any ministerial rules on the form of the VEKA notice are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "98d491a0362135ee44612a7869dd2de0abb03d3e8da3bdb4d0d82c174461c986",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish building-energy rule that a Belgian construction company meets as owner or holder of a real right of its own non-residential buildings (offices, depots, workshops) and that bears on works it plans or carries out for clients.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.6/2 (version 1483079 from 7 September 2023) checked in flemish-energy-decree-2010 and unchanged in flemish-energy-decree-2010-codex-2027-01-07. Quotations, actor, cumulative conditions and timing are correct; only the graph/duplication defect blocks."
+    },
+    {
+      "propositionId": "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+      "inputSha256": "4cecf488faad52b8da3e515e1ce91d9d593b4bd3574678d33f8f48c840277030",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0e5b2721f2481c544cd412b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e8b69c236978988e8886e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No Brussels instrument on how 'dagen' are counted was read; the record keeps this unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "4cecf488faad52b8da3e515e1ce91d9d593b4bd3574678d33f8f48c840277030",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels premium procedure for the contractor's customer; the construction company issues the final-settlement invoice and attestation and may inform the customer, but is not the applicant.",
+        "blind": true
+      },
+      "notes": "Art. 16 §§ 1-2 quoted exactly; the suspension and inadmissibility sentences are correctly rendered. The text of the decree in brussels-renovation-premiums-decree-2022-recopy-2026-12 is identical to the cited copy (no amendment shown). No other active record states art. 16."
+    },
+    {
+      "propositionId": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+      "inputSha256": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d513a628d35a72b06873c154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0e5b2721f2481c544cd412b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels premium procedure for the contractor's customer; the construction company issues the final-settlement invoice and attestation and may inform the customer, but is not the applicant.",
+        "blind": false
+      },
+      "notes": "Retained as SPLIT history; the lifecycle names both successors (lk-afcdf027 for art. 12, § 1 and lk-3b55890d for art. 16), which exist and together cover the original claims. Not the current statement; no further change needed. Listed in knownReviewExposure, attested non-blind."
+    },
+    {
+      "propositionId": "lk-77df1db1-c8a7-47f9-9391-f72662287b27",
+      "inputSha256": "4a1f4ba32300f4082e18c8318e86c2b7fe09919d0125d8da7997dbf78b95f0b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/1",
+          "explanation": "The EXCEPTION_TO target lk-afe34239-0d12-42db-ba41-5d4e4e117c63 still says in its exceptions[1] that 'the detailed demolition exemption is held in lk-c8fc7cc6', which is now a SPLIT record; the pointer should name this successor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "In lk-afe34239, point the demolition-exemption pointer to lk-77df1db1-c8a7-47f9-9391-f72662287b27 instead of the split original."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c53cbccebb173cf83853ed",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-afe34239-0d12-42db-ba41-5d4e4e117c63": "161991a382d438a971eb115a77401642a261d64e9c659e46a33bbe93ad12fbde"
+      },
+      "unreadSources": [
+        "Vlaamse Codex Ruimtelijke Ordening art. 4.2.1, 1°, c) not read; no ministerial rules on the VEKA notice archived."
+      ],
+      "attestation": {
+        "propositionSha256": "4a1f4ba32300f4082e18c8318e86c2b7fe09919d0125d8da7997dbf78b95f0b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish building-energy rule that a Belgian construction company meets as owner or holder of a real right of its own non-residential buildings (offices, depots, workshops) and that bears on works it plans or carries out for clients.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.7/3, fourth and fifth paragraphs (version 1508363 from 5 July 2024) quoted exactly; same text in the consolidation valid on 7 January 2027; exemption derogates only from the first paragraph and is correctly linked to the duty record. No other active record states it in full."
+    },
+    {
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "inputSha256": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The decree of 26 June 2025 is repealed from 1 March 2026 (ministerial decree of 25 February 2026, art. 7) and stays applicable only to premium applications made before 1 March 2026 (art. 8); it entered into force on 1 July 2025 (art. 8 of the 2025 decree). The limitation says so, but the title reads as a current rule, unlike the sibling historical records (e.g. lk-8751857c), which name the application window in the title. The record also has kind 'obligation' while it states premium eligibility and evidence conditions, not a free-standing duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Prefix the title with 'Historical, only for premium applications made from 1 July 2025 to 28 February 2026' and describe the content as premium eligibility conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0d82d27d97c82f95c9bc70f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbcc3e8af818211a685ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caf03d8689a4368b86adcbd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ed0be3a58bfa7ee522a6b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bacfb937ffb253147e8ab90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "STS 71-1 and the royal decree of 1 February 2018 on Technical Specifications are not archived; Flemish Government decree of 4 February 2022 (single desk) art. 3, second paragraph, 7° not read."
+      ],
+      "attestation": {
+        "propositionSha256": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Premium technical conditions an insulation contractor must meet and attest for a client's cavity-wall premium application made between 1 July 2025 and 28 February 2026.",
+        "blind": false
+      },
+      "notes": "Art. 2, 2°, a) to i) and art. 1, 2° and 3° checked word for word in the archived Gazette text; all points now stated. Repeal and transitional rule verified in mvp-technical-ministerial-decree-2026 arts. 7-8. Listed in knownReviewExposure, attested non-blind."
+    },
+    {
+      "propositionId": "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+      "inputSha256": "f379d78f9e7e945119f75f4b14ed9798b14b1ef1c8dfa21e6119f5c7bb73f7fa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 9.3.2 (version 1546004 from 1 September 2026, passage p-bdb3ba48f2d6c801703815bc, same text in the consolidation valid on 7 January 2027) derogates from art. 9.3.1 as a whole: non-residential buildings demolished within six years after the sale, exchange, gift, contribution or the creation or transfer of the long lease or building right are exempt from the renovation obligation of art. 9.3.1 (first paragraph); creating or transferring a building right or long lease on the roof is exempt (third paragraph); the minister may exempt temporary movable constructions (fourth paragraph; ministerial art. 93/1, lk-425dea07). The record lists only § 5 and omits these statutory exemptions, so it applies the 5% duty to buildings the decree exempts. Negative scenario also missing: the heritage exemption of art. 9.3.2, second paragraph covers only § 1 and § 2, so a protected large non-residential building transferred as a whole is not exempted by it from the § 4 5% share.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 9.3.2 first, third and fourth-paragraph exemptions as exceptions (cite p-bdb3ba48f2d6c801703815bc; link lk-425dea07 for the ministerial exemption) and state that the heritage exemption does not reach § 4.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The record applies the six-year period and the 1 September 2026 wording to every deed from 1 January 2023. The archived amending acts show that art. 9.3.1 said 'five' years until art. 74 of the Flemish Government decree of 12 December 2025 replaced it by 'six' with effect from 1 January 2026 (art. 95), and that art. 43, 15° of the decree of 29 May 2026 rewrote the § 4 trigger wording (from the former 'notarial transfer' terms) for the version from 1 September 2026. No transitional provision in either act says that the six-year period or the new wording applies to deeds executed before those dates; only the Vlaanderen.be page (guidance) says six years applies to all running transfers since 2022. The record notes that force on later dates was not verified but does not limit or mark unknown the earlier deed cohorts, as was done for the sibling § 1 record lk-0e7f7f50.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the six-year term and current wording are those of the version from 1 September 2026; that for deeds executed before 1 January 2026 the archived earlier text set five years and whether the extension applies to them is not settled by an archived binding provision (guidance only says it does); keep that cohort UNKNOWN.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Earlier versions of Energiebesluit art. 9.3.1 (before 1 September 2026) are not archived as consolidated text; only the amending decrees of 12 December 2025 and 29 May 2026 were read. No ministerial method for the 5% renewable share is archived."
+      ],
+      "attestation": {
+        "propositionSha256": "f379d78f9e7e945119f75f4b14ed9798b14b1ef1c8dfa21e6119f5c7bb73f7fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish building-energy rule that a Belgian construction company meets as owner or holder of a real right of its own non-residential buildings (offices, depots, workshops) and that bears on works it plans or carries out for clients.",
+        "blind": true
+      },
+      "notes": "§ 4 and § 5 quotations, actor and trigger are correct against version 1546003 (same text on 7 January 2027); art. 9.3.3 (each of several owners bears the duty) could be added. Blocking: omitted art. 9.3.2 exemptions and the unflagged five-to-six-year change for earlier deeds."
+    },
+    {
+      "propositionId": "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+      "inputSha256": "9a5e87ecfcd2533260fad27bde956e60126601012718a409098691269c7960a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 23, second paragraph of the decree (same text in the December 2026 recopy) limits the decree to applications filed from 31 March 2022 and to invoices dated 2022 or later, and art. 1, 7° defines the 'aannemer' whose final-settlement invoice starts the twelve months (KBO-registered, VAT-liable, contracting with the applicant as bouwheer, with regulated access to the profession). Neither is stated; both bound when the twelve-month rule applies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 23, second paragraph as a scope condition and mention the art. 1, 7° contractor definition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d513a628d35a72b06873c154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e8b69c236978988e8886e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 10, § 3 (income categories) not read; no Brussels rule on counting the twelve months was read."
+      ],
+      "attestation": {
+        "propositionSha256": "9a5e87ecfcd2533260fad27bde956e60126601012718a409098691269c7960a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels premium procedure for the contractor's customer; the construction company issues the final-settlement invoice and attestation and may inform the customer, but is not the applicant.",
+        "blind": true
+      },
+      "notes": "Art. 12, § 1 quoted exactly, cumulative 'op straffe van niet-ontvankelijkheid' conditions correctly rendered; art. 13 last paragraph correctly stated. Decree text identical in brussels-renovation-premiums-decree-2022-recopy-2026-12. No duplicate active record."
+    },
+    {
+      "propositionId": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+      "inputSha256": "3d89704555abb86627793273999070adbf406bfa21f337ac8b0e3c846b9094e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The record has no relationships, while the duties it defers are stated in lk-07983445-3234-4059-8f52-dec13f724d77 (art. 6.7.3, § 1) and lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa (art. 6.7.8, § 1). It also joins the parallel general (art. 6.7.5, § 1) and public-organisation (art. 6.7.10, § 1) deferrals; their wording is identical, so the joint statement is acceptable, but they are separately amendable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add EXCEPTION_TO edges to lk-07983445 and lk-3d38da12 (binding their digests); consider splitting by regime if either article is amended."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deda41d559a8b5b6a7f0934b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ed911f692bebcb705ef0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b2e2bc79c2d47c91312df3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94ef88f7259fac125f3fa6fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede52e90e3340a2fd650a4f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66a0edf05becc1915f8f41a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9e19caa951e6b012c020bda2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": ["Energiedecreet art. 7.7.3 before 21 March 2026 not archived."],
+      "attestation": {
+        "propositionSha256": "3d89704555abb86627793273999070adbf406bfa21f337ac8b0e3c846b9094e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish rooftop PV duty deferral that a construction company may use as owner of a large-consumption building or that its client uses when it carries out demolition-rebuild or roof-replacement works.",
+        "blind": true
+      },
+      "notes": "Arts. 6.7.5, § 1 and 6.7.10, § 1 (versions from 16 April 2026) and Energiedecreet art. 7.7.3, § 1 (version from 21 March 2026) quoted exactly; arts. 6.7.5 and 6.7.10 read the same in the consolidation valid on 7 January 2027. The suspension-versus-cap interaction is correctly kept unknown."
+    },
+    {
+      "propositionId": "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+      "inputSha256": "c4cf93a559ddb8de17efdc83083b2fbd1ce372ee2f95cb61d06cc2c88df40613",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c4cf93a559ddb8de17efdc83083b2fbd1ce372ee2f95cb61d06cc2c88df40613",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish building-energy rule that a Belgian construction company meets as owner or holder of a real right of its own non-residential buildings (offices, depots, workshops) and that bears on works it plans or carries out for clients.",
+        "blind": true
+      },
+      "notes": "Retained as SPLIT history with successors lk-a9d363f1 (§ 4) and lk-ffc94f5c (§ 2, second paragraph, b)), which exist and cover its claims; the defects found in the successors (art. 9.3.2 exemptions, five-to-six-year change) are to be fixed there, not in this historical record."
+    },
+    {
+      "propositionId": "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+      "inputSha256": "c153b1563a1fd8c91a18c0691b25cc574a4ffed37442ff3bc018c6d1488f6b9c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-699d0fa4901312a54e95c50f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c53cbccebb173cf83853ed",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a080dff007baf40de1a3cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c153b1563a1fd8c91a18c0691b25cc574a4ffed37442ff3bc018c6d1488f6b9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish building-energy rule that a Belgian construction company meets as owner or holder of a real right of its own non-residential buildings (offices, depots, workshops) and that bears on works it plans or carries out for clients.",
+        "blind": true
+      },
+      "notes": "Retained as SPLIT history; successors lk-37e7279f (art. 9.2.6/2) and lk-77df1db1 (art. 9.2.7/3) exist, and the art. 9.2.6/3 exemption is held in lk-25e7344b as the lifecycle states. The art. 9.2.6/2 exemption is also held in full in lk-fa710dd1 (see the finding on lk-37e7279f)."
+    },
+    {
+      "propositionId": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+      "inputSha256": "f4c5e3333807e54ce79fc28dd0ce751d2e63ff7d5df88b5611dd0bb9c737ac60",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The record says the earlier wording of Energiebesluit art. 9.4.1 is not archived. The archived amending acts settle it: art. 79 of the Flemish Government decree of 12 December 2025 inserted art. 9.4.1 (only the one-installation exemption) with effect from 8 January 2026, and art. 48 of the decree of 29 May 2026 added the nominal-power calculation, the owner of the systems as duty-bearer with the presumption and the ministerial power (in force on publication; version from 10 July 2026). So on 31 December 2025 the Energiebesluit had no art. 9.4.1 at all, and the actor rule used in this record dates from 10 July 2026. The record's conclusion that the 2025 position is unknown still holds for Energiedecreet art. 11.1/1.2, whose pre-21 March 2026 versions are not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'earlier wording not archived' with the insertion and amendment history from the two amending decrees, and state that the actor and calculation rules apply from 10 July 2026 and the one-installation exemption from 8 January 2026."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a080dff007baf40de1a3cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1c703115fa52a9af372800f9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Energiedecreet art. 11.1/1.2 before 21 March 2026 not archived; no ministerial calculation method or BACS requirements archived."
+      ],
+      "attestation": {
+        "propositionSha256": "f4c5e3333807e54ce79fc28dd0ce751d2e63ff7d5df88b5611dd0bb9c737ac60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building automation duty for a construction company that owns or holds a real right over HVAC systems in non-residential buildings, and relevant to HVAC works it carries out.",
+        "blind": true
+      },
+      "notes": "Decree art. 11.1/1.2 (version 1540859) and Energiebesluit art. 9.4.1 (version 1546008, same text on 7 January 2027) quoted exactly; thresholds, strict 'more than', capabilities and actor correct; guidance is not stated as law."
+    },
+    {
+      "propositionId": "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7",
+      "inputSha256": "fa9b223b895da5dedc2551c2b132941d3d93e22173ef13cbf59ec849478dc7dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 9.3.2 (version 1546004 from 1 September 2026, p-bdb3ba48f2d6c801703815bc, unchanged on 7 January 2027) exempts from art. 9.3.1: buildings demolished within six years after the qualifying transfer (first paragraph); a non-residential building that is a protected monument, part of a protected townscape or on the established inventory of architectural heritage, from § 1 and § 2, so from this § 2 label schedule (second paragraph); and the creation or transfer of a building right or long lease on the roof (third paragraph); the minister may exempt temporary movable constructions (fourth paragraph, ministerial art. 93/1, lk-425dea07). The record lists only §§ 3 and 5 and so applies label D to C to A to units the decree exempts, e.g. a small unit in a protected building.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 9.3.2 first to fourth-paragraph exemptions as exceptions (cite p-bdb3ba48f2d6c801703815bc; link lk-425dea07), naming the heritage exemption of § 2 explicitly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The record reads the label bands and the six-year period of the version from 1 September 2026 as applying to every deed from 1 January 2023. Art. 74 of the Flemish Government decree of 12 December 2025 replaced 'five' by 'six' in art. 9.3.1 only from 1 January 2026 (art. 95), and art. 43, 4° to 14° of the decree of 29 May 2026 rewrote the point a) and b) wording of § 2 (replacing 'overgedragen') for the version from 1 September 2026. Neither act has an archived transitional rule extending the new term or wording to earlier deeds; only the Vlaanderen.be page (guidance) says six years applies to running transfers since 2022. The earlier deed cohorts are not marked unknown, unlike the sibling § 1 record lk-0e7f7f50.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the stated bands and the six-year term to the version from 1 September 2026; state that for deeds before 1 January 2026 the archived earlier text set five years and that the application of the six-year term and the new b) wording to deeds before 1 January 2026 and 1 September 2026 respectively is not settled by an archived binding provision; keep those cohorts UNKNOWN.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Earlier consolidated versions of Energiebesluit art. 9.3.1 (before 1 September 2026) are not archived; only the amending decrees of 12 December 2025 and 29 May 2026 were read."
+      ],
+      "attestation": {
+        "propositionSha256": "fa9b223b895da5dedc2551c2b132941d3d93e22173ef13cbf59ec849478dc7dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish building-energy rule that a Belgian construction company meets as owner or holder of a real right of its own non-residential buildings (offices, depots, workshops) and that bears on works it plans or carries out for clients.",
+        "blind": true
+      },
+      "notes": "Point b) labels (D 2023, C 2028, C 2035, B 2040, A 2045), condition wording, § 3 option and § 5 exception are correct against version 1546003 (same on 7 January 2027). Blocking: omitted art. 9.3.2 exemptions and the unflagged five-to-six-year and wording changes for earlier deeds."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.5,
+      "detail": "run by the remote factory executor at 726c20695c3f1d61bc45541da464e5dbe41ed2e1"
+    }
+  ],
+  "notes": "Blind final review of the changed revisions and split successors. Sources read beyond the bundle passages: the consolidated Energiebesluit valid on 7 January 2027, the Flemish Government amending decrees of 12 December 2025 and 29 May 2026, the December 2026 recopy of the Brussels premium decree and arts. 7-8 of the ministerial decree of 25 February 2026. lk-6b2cdc8b and lk-992bb2c9 were listed in knownReviewExposure and are attested non-blind; the others blind."
+}

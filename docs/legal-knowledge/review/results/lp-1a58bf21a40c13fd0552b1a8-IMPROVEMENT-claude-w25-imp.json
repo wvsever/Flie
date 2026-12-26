@@ -1,0 +1,398 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1a58bf21a40c13fd0552b1a8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T06:39:10Z",
+  "completedAt": "2026-12-25T06:47:04Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ],
+  "assigned": [
+    "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+    "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+    "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+    "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+      "inputSha256": "3bf6d81f6f9c193f4528331b1a9ba86c4963d998fcc0c210e21654a11b080181",
+      "outputSha256": "ca6efbc7c459b4ee901feef31d00491f0c37d100a3675820adce43d2f73c4c82",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states the nominal DABM art. 16.6.3quater, first and second paragraphs ranges (one month to five years and EUR 100 to 500,000 intentional; one month to three years and EUR 100 to 350,000 negligent) as the punishment and, in a limitation, says no Criminal Code conversion or surcharge applies because none is stated in the DABM. That is not the law in force: under art. 11 of the Special Act of 8 August 1980 Book I of the Criminal Code applies to decree penalties, and from 1 September 2026 Book I art. 78, § 1 (Act of 29 February 2024, commencement set by the Act of 30 March 2026) reads a special-law penalty without a level by its maximum: more than three up to five years as a level 3 penalty (6°) and one up to three years as a level 2 penalty (7°); the minimum and maximum fine amounts set in the special law are multiplied by 8 (second paragraph; art. 1, third paragraph, of the Act of 5 March 1952 sends such laws there; open question 49 settles the factor 8, the 10 reading is not law). For facts before 1 September 2026 the amounts are raised by the surcharge decimes then applicable. So the fine for facts from 1 September 2026 is EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (negligent), within a level 3 or level 2 penalty, not the nominal ranges presented. The alternative administrative fine of art. 16.6.5 is an administrative fine and is not affected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the nominal ranges labelled as the amounts in the decree, and add (with evidence from criminal-code-book-1-introduction-act-2024-02-29 art. 78, § 1, 6° and 7° and second paragraph, and special-act-institutional-reform-1980-08-08 art. 11) that for facts from 1 September 2026 the intentional offence is read as a level 3 penalty and the negligent offence as a level 2 penalty, with fine amounts multiplied by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000); for earlier facts the surcharge decimes applicable at the time. Remove the limitation that no conversion or surcharge applies, and align the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both blind reviews agree and the binding texts support them. Art. 11 of the Special Act of 8 August 1980 applies Book I of the Criminal Code to decree penalties ('de bepalingen van Boek I van het Strafwetboek zijn hierop van toepassing'), Book I art. 77 applies it to special laws, and the archived DABM text contains no exception (it does not mention the Criminal Code). Art. 16.6.3quater, first and second paragraphs sets no penalty level, so from 1 September 2026 (art. 38 of the Act of 29 February 2024) art. 78, § 1 reads a maximum of five years' imprisonment as level 3 (6°) and of three years as level 2 (7°), and its second paragraph multiplies the decree's minimum and maximum fines by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000), with the surcharges in force at the time for earlier facts; § 6 bars a heavier penalty than the decree's. Art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) sends such laws to art. 78, § 1, second paragraph (open question 49: x8). The nominal ranges are kept and labelled as decree amounts, the limitation saying no conversion or surcharge applies was replaced, the title aligned, and the art. 16.6.5 administrative fine left without multiplication or surcharge.",
+          "resolutionEvidence": [
+            "p-93ad8555336ac0ef889b6e32",
+            "p-7b56c866e068f62df50747eb",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states the DABM fine ranges as the penalty and its limitation says no Criminal Code conversion or surcharge applies because none is stated in the DABM text. Decree penalties are governed by Book I of the Criminal Code (Special Act of 8 August 1980, art. 11; Criminal Code art. 77). From 1 September 2026, art. 1, third paragraph, of the Act of 5 March 1952 sends special laws that set no penalty level to Criminal Code art. 78, § 1, and art. 78, § 1 reads the penalty as a level penalty (maximum of five years' imprisonment: level 3, 6°; maximum of three years: level 2, 7°) and sets the minimum and maximum fine at the amount in the special law multiplied by 8, unless the facts predate the Code, when the opdeciemen in force at the time of the facts apply. So for facts from 1 September 2026 the criminal fines are EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (lack of foresight or care), not the bare decree amounts; the judge may not impose a heavier penalty than the special law (§ 6). Open question 49 settles the multiplication by 8; the x10 reading is not law. The alternative administrative fine of art. 16.6.5 is not a criminal fine and is not multiplied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Keep the decree ranges as the base amounts but state, citing Criminal Code art. 78, § 1 and art. 1, third paragraph, of the Act of 5 March 1952 (archived sources criminal-code-book-1-introduction-act-2024-02-29 and criminal-surcharges-act-1952-03-05), that for facts from 1 September 2026 the penalties read as level 3 (intentional) and level 2 (negligent) penalties with fines of EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (lack of foresight or care), and that earlier facts carry the opdeciemen in force at the time; replace the limitation that no conversion or surcharge applies; leave the art. 16.6.5 administrative fine unchanged.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both blind reviews agree and the binding texts support them. Art. 11 of the Special Act of 8 August 1980 applies Book I of the Criminal Code to decree penalties ('de bepalingen van Boek I van het Strafwetboek zijn hierop van toepassing'), Book I art. 77 applies it to special laws, and the archived DABM text contains no exception (it does not mention the Criminal Code). Art. 16.6.3quater, first and second paragraphs sets no penalty level, so from 1 September 2026 (art. 38 of the Act of 29 February 2024) art. 78, § 1 reads a maximum of five years' imprisonment as level 3 (6°) and of three years as level 2 (7°), and its second paragraph multiplies the decree's minimum and maximum fines by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000), with the surcharges in force at the time for earlier facts; § 6 bars a heavier penalty than the decree's. Art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) sends such laws to art. 78, § 1, second paragraph (open question 49: x8). The nominal ranges are kept and labelled as decree amounts, the limitation saying no conversion or surcharge applies was replaced, the title aligned, and the art. 16.6.5 administrative fine left without multiplication or surcharge.",
+          "resolutionEvidence": [
+            "p-93ad8555336ac0ef889b6e32",
+            "p-7b56c866e068f62df50747eb",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts of the DABM amending decrees and of the Act of 29 February 2024, the Act of 5 March 1952 and the Special Act of 8 August 1980: not read; the archived Codex Vlaanderen and Justel consolidations were used.",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023: not read in full for an exception to Book I of the Criminal Code."
+      ],
+      "notes": "LR5 improvement 2026-12-25: Criminal Code Book I art. 78 reading (level 3/level 2, fines x8) and surcharges for earlier facts added to the DABM art. 16.6.3quater, first and second paragraphs penalties."
+    },
+    {
+      "propositionId": "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+      "inputSha256": "d0ac43e63a3a9fd98fcd56df79e28ef8ebd5384c2409f434933d6e77698e7081",
+      "outputSha256": "0d16d70a3b81646b309f7ae96e720900ccbd847e4382d48a83df7f98c7c30256",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states the nominal DABM art. 16.6.2 ranges (one month to five years and EUR 100 to 500,000 intentional; one month to three years and EUR 100 to 350,000 negligent) as the punishment and, in a limitation, says no Criminal Code conversion or surcharge applies because none is stated in the DABM. That is not the law in force: under art. 11 of the Special Act of 8 August 1980 Book I of the Criminal Code applies to decree penalties, and from 1 September 2026 Book I art. 78, § 1 (Act of 29 February 2024, commencement set by the Act of 30 March 2026) reads a special-law penalty without a level by its maximum: more than three up to five years as a level 3 penalty (6°) and one up to three years as a level 2 penalty (7°); the minimum and maximum fine amounts set in the special law are multiplied by 8 (second paragraph; art. 1, third paragraph, of the Act of 5 March 1952 sends such laws there; open question 49 settles the factor 8, the 10 reading is not law). For facts before 1 September 2026 the amounts are raised by the surcharge decimes then applicable. So the fine for facts from 1 September 2026 is EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (negligent), within a level 3 or level 2 penalty, not the nominal ranges presented. The same applies to the default fine of at most EUR 43.75 for small public nuisance (art. 16.6.2, § 2): a fine above EUR 25 is read as a level 1 penalty (art. 78, § 1, 9°), with the amount multiplied by 8 (at most EUR 350). The alternative administrative fine of art. 16.6.5 is an administrative fine and is not affected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the nominal ranges labelled as the amounts in the decree, and add (with evidence from criminal-code-book-1-introduction-act-2024-02-29 art. 78, § 1, 6° and 7° and second paragraph, and special-act-institutional-reform-1980-08-08 art. 11) that for facts from 1 September 2026 the intentional offence is read as a level 3 penalty and the negligent offence as a level 2 penalty, with fine amounts multiplied by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000); for earlier facts the surcharge decimes applicable at the time. Remove the limitation that no conversion or surcharge applies, and align the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both blind reviews agree and the binding texts support them. Art. 11 of the Special Act of 8 August 1980 applies Book I of the Criminal Code to decree penalties ('de bepalingen van Boek I van het Strafwetboek zijn hierop van toepassing'), Book I art. 77 applies it to special laws, and the archived DABM text contains no exception (it does not mention the Criminal Code). Art. 16.6.2 sets no penalty level, so from 1 September 2026 (art. 38 of the Act of 29 February 2024) art. 78, § 1 reads a maximum of five years' imprisonment as level 3 (6°) and of three years as level 2 (7°), and its second paragraph multiplies the decree's minimum and maximum fines by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000), with the surcharges in force at the time for earlier facts; § 6 bars a heavier penalty than the decree's. The fine-only default of at most EUR 43.75 for small public nuisance (§ 2) reads as level 1 (9°), at most EUR 350. Art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) sends such laws to art. 78, § 1, second paragraph (open question 49: x8). The nominal ranges are kept and labelled as decree amounts, the limitation saying no conversion or surcharge applies was replaced, the title aligned, and the art. 16.6.5 administrative fine left without multiplication or surcharge.",
+          "resolutionEvidence": [
+            "p-065ee08b19c7a23df7637018",
+            "p-daf1097ce8b543e91d5e7451",
+            "p-7b56c866e068f62df50747eb",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states the DABM fine ranges as the penalty and its limitation says no Criminal Code conversion or surcharge applies because none is stated in the DABM text. Decree penalties are governed by Book I of the Criminal Code (Special Act of 8 August 1980, art. 11; Criminal Code art. 77). From 1 September 2026, art. 1, third paragraph, of the Act of 5 March 1952 sends special laws that set no penalty level to Criminal Code art. 78, § 1, and art. 78, § 1 reads the penalty as a level penalty (maximum of five years' imprisonment: level 3, 6°; maximum of three years: level 2, 7°; the EUR 43.75 fine-only penalty of § 2: level 1, 9°) and sets the minimum and maximum fine at the amount in the special law multiplied by 8, unless the facts predate the Code, when the opdeciemen in force at the time of the facts apply. So for facts from 1 September 2026 the criminal fines are EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (lack of foresight or care), and at most EUR 350 for small public nuisance without municipal sanctions (art. 16.6.2, § 2: fine only, level 1 under art. 78, § 1, 9°), not the bare decree amounts; the judge may not impose a heavier penalty than the special law (§ 6). Open question 49 settles the multiplication by 8; the x10 reading is not law. The alternative administrative fine of art. 16.6.5 is not a criminal fine and is not multiplied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "proposedCorrection": "Keep the decree ranges as the base amounts but state, citing Criminal Code art. 78, § 1 and art. 1, third paragraph, of the Act of 5 March 1952 (archived sources criminal-code-book-1-introduction-act-2024-02-29 and criminal-surcharges-act-1952-03-05), that for facts from 1 September 2026 the penalties read as level 3 (intentional) and level 2 (negligent) penalties with fines of EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (lack of foresight or care), and at most EUR 350 for small public nuisance without municipal sanctions (art. 16.6.2, § 2: fine only, level 1 under art. 78, § 1, 9°), and that earlier facts carry the opdeciemen in force at the time; replace the limitation that no conversion or surcharge applies; leave the art. 16.6.5 administrative fine unchanged.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both blind reviews agree and the binding texts support them. Art. 11 of the Special Act of 8 August 1980 applies Book I of the Criminal Code to decree penalties ('de bepalingen van Boek I van het Strafwetboek zijn hierop van toepassing'), Book I art. 77 applies it to special laws, and the archived DABM text contains no exception (it does not mention the Criminal Code). Art. 16.6.2 sets no penalty level, so from 1 September 2026 (art. 38 of the Act of 29 February 2024) art. 78, § 1 reads a maximum of five years' imprisonment as level 3 (6°) and of three years as level 2 (7°), and its second paragraph multiplies the decree's minimum and maximum fines by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000), with the surcharges in force at the time for earlier facts; § 6 bars a heavier penalty than the decree's. The fine-only default of at most EUR 43.75 for small public nuisance (§ 2) reads as level 1 (9°), at most EUR 350. Art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) sends such laws to art. 78, § 1, second paragraph (open question 49: x8). The nominal ranges are kept and labelled as decree amounts, the limitation saying no conversion or surcharge applies was replaced, the title aligned, and the art. 16.6.5 administrative fine left without multiplication or surcharge.",
+          "resolutionEvidence": [
+            "p-065ee08b19c7a23df7637018",
+            "p-daf1097ce8b543e91d5e7451",
+            "p-7b56c866e068f62df50747eb",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts of the DABM amending decrees and of the Act of 29 February 2024, the Act of 5 March 1952 and the Special Act of 8 August 1980: not read; the archived Codex Vlaanderen and Justel consolidations were used.",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023: not read in full for an exception to Book I of the Criminal Code."
+      ],
+      "notes": "LR5 improvement 2026-12-25: Criminal Code Book I art. 78 reading (level 3/level 2, fines x8, nuisance fine level 1) and surcharges for earlier facts added to the DABM art. 16.6.2 penalties."
+    },
+    {
+      "propositionId": "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+      "inputSha256": "5ec0acbbf66fffcc6049f35ecf0ee0d4fe9809bcf74a81172a43d8ad262a7fd8",
+      "outputSha256": "618f4e5d6cf491fd2610d91049204a8f5808be19121d708e303240af5dfc41b7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states the nominal DABM art. 16.6.3ter ranges (one month to five years and EUR 100 to 500,000 intentional; one month to three years and EUR 100 to 350,000 negligent) as the punishment and, in a limitation, says no Criminal Code conversion or surcharge applies because none is stated in the DABM. That is not the law in force: under art. 11 of the Special Act of 8 August 1980 Book I of the Criminal Code applies to decree penalties, and from 1 September 2026 Book I art. 78, § 1 (Act of 29 February 2024, commencement set by the Act of 30 March 2026) reads a special-law penalty without a level by its maximum: more than three up to five years as a level 3 penalty (6°) and one up to three years as a level 2 penalty (7°); the minimum and maximum fine amounts set in the special law are multiplied by 8 (second paragraph; art. 1, third paragraph, of the Act of 5 March 1952 sends such laws there; open question 49 settles the factor 8, the 10 reading is not law). For facts before 1 September 2026 the amounts are raised by the surcharge decimes then applicable. So the fine for facts from 1 September 2026 is EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (negligent), within a level 3 or level 2 penalty, not the nominal ranges presented. The alternative administrative fine of art. 16.6.5 is an administrative fine and is not affected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the nominal ranges labelled as the amounts in the decree, and add (with evidence from criminal-code-book-1-introduction-act-2024-02-29 art. 78, § 1, 6° and 7° and second paragraph, and special-act-institutional-reform-1980-08-08 art. 11) that for facts from 1 September 2026 the intentional offence is read as a level 3 penalty and the negligent offence as a level 2 penalty, with fine amounts multiplied by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000); for earlier facts the surcharge decimes applicable at the time. Remove the limitation that no conversion or surcharge applies, and align the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both blind reviews agree and the binding texts support them. Art. 11 of the Special Act of 8 August 1980 applies Book I of the Criminal Code to decree penalties ('de bepalingen van Boek I van het Strafwetboek zijn hierop van toepassing'), Book I art. 77 applies it to special laws, and the archived DABM text contains no exception (it does not mention the Criminal Code). Art. 16.6.3ter sets no penalty level, so from 1 September 2026 (art. 38 of the Act of 29 February 2024) art. 78, § 1 reads a maximum of five years' imprisonment as level 3 (6°) and of three years as level 2 (7°), and its second paragraph multiplies the decree's minimum and maximum fines by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000), with the surcharges in force at the time for earlier facts; § 6 bars a heavier penalty than the decree's. Art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) sends such laws to art. 78, § 1, second paragraph (open question 49: x8). The nominal ranges are kept and labelled as decree amounts, the limitation saying no conversion or surcharge applies was replaced, the title aligned, and the art. 16.6.5 administrative fine left without multiplication or surcharge.",
+          "resolutionEvidence": [
+            "p-97417583151a27219344547c",
+            "p-7b56c866e068f62df50747eb",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states the DABM fine ranges as the penalty and its limitation says no Criminal Code conversion or surcharge applies because none is stated in the DABM text. Decree penalties are governed by Book I of the Criminal Code (Special Act of 8 August 1980, art. 11; Criminal Code art. 77). From 1 September 2026, art. 1, third paragraph, of the Act of 5 March 1952 sends special laws that set no penalty level to Criminal Code art. 78, § 1, and art. 78, § 1 reads the penalty as a level penalty (maximum of five years' imprisonment: level 3, 6°; maximum of three years: level 2, 7°) and sets the minimum and maximum fine at the amount in the special law multiplied by 8, unless the facts predate the Code, when the opdeciemen in force at the time of the facts apply. So for facts from 1 September 2026 the criminal fines are EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (lack of foresight or care), not the bare decree amounts; the judge may not impose a heavier penalty than the special law (§ 6). Open question 49 settles the multiplication by 8; the x10 reading is not law. The alternative administrative fine of art. 16.6.5 is not a criminal fine and is not multiplied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Keep the decree ranges as the base amounts but state, citing Criminal Code art. 78, § 1 and art. 1, third paragraph, of the Act of 5 March 1952 (archived sources criminal-code-book-1-introduction-act-2024-02-29 and criminal-surcharges-act-1952-03-05), that for facts from 1 September 2026 the penalties read as level 3 (intentional) and level 2 (negligent) penalties with fines of EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (lack of foresight or care), and that earlier facts carry the opdeciemen in force at the time; replace the limitation that no conversion or surcharge applies; leave the art. 16.6.5 administrative fine unchanged.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both blind reviews agree and the binding texts support them. Art. 11 of the Special Act of 8 August 1980 applies Book I of the Criminal Code to decree penalties ('de bepalingen van Boek I van het Strafwetboek zijn hierop van toepassing'), Book I art. 77 applies it to special laws, and the archived DABM text contains no exception (it does not mention the Criminal Code). Art. 16.6.3ter sets no penalty level, so from 1 September 2026 (art. 38 of the Act of 29 February 2024) art. 78, § 1 reads a maximum of five years' imprisonment as level 3 (6°) and of three years as level 2 (7°), and its second paragraph multiplies the decree's minimum and maximum fines by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000), with the surcharges in force at the time for earlier facts; § 6 bars a heavier penalty than the decree's. Art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) sends such laws to art. 78, § 1, second paragraph (open question 49: x8). The nominal ranges are kept and labelled as decree amounts, the limitation saying no conversion or surcharge applies was replaced, the title aligned, and the art. 16.6.5 administrative fine left without multiplication or surcharge.",
+          "resolutionEvidence": [
+            "p-97417583151a27219344547c",
+            "p-7b56c866e068f62df50747eb",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts of the DABM amending decrees and of the Act of 29 February 2024, the Act of 5 March 1952 and the Special Act of 8 August 1980: not read; the archived Codex Vlaanderen and Justel consolidations were used.",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023: not read in full for an exception to Book I of the Criminal Code."
+      ],
+      "notes": "LR5 improvement 2026-12-25: Criminal Code Book I art. 78 reading (level 3/level 2, fines x8) and surcharges for earlier facts added to the DABM art. 16.6.3ter penalties."
+    },
+    {
+      "propositionId": "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f",
+      "inputSha256": "bf66120a2a69cdaf43eeb4a4c850d512d671dd9c4131e49e72200bd369cdfe56",
+      "outputSha256": "86562b207bcbfcca012152a930ea459dc1966e535dccff963f669f249a5d81f2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states the nominal DABM art. 16.6.3 ranges (one month to five years and EUR 100 to 500,000 intentional; one month to three years and EUR 100 to 350,000 negligent) as the punishment and, in a limitation, says no Criminal Code conversion or surcharge applies because none is stated in the DABM. That is not the law in force: under art. 11 of the Special Act of 8 August 1980 Book I of the Criminal Code applies to decree penalties, and from 1 September 2026 Book I art. 78, § 1 (Act of 29 February 2024, commencement set by the Act of 30 March 2026) reads a special-law penalty without a level by its maximum: more than three up to five years as a level 3 penalty (6°) and one up to three years as a level 2 penalty (7°); the minimum and maximum fine amounts set in the special law are multiplied by 8 (second paragraph; art. 1, third paragraph, of the Act of 5 March 1952 sends such laws there; open question 49 settles the factor 8, the 10 reading is not law). For facts before 1 September 2026 the amounts are raised by the surcharge decimes then applicable. So the fine for facts from 1 September 2026 is EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (negligent), within a level 3 or level 2 penalty, not the nominal ranges presented. The alternative administrative fine of art. 16.6.5 is an administrative fine and is not affected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Keep the nominal ranges labelled as the amounts in the decree, and add (with evidence from criminal-code-book-1-introduction-act-2024-02-29 art. 78, § 1, 6° and 7° and second paragraph, and special-act-institutional-reform-1980-08-08 art. 11) that for facts from 1 September 2026 the intentional offence is read as a level 3 penalty and the negligent offence as a level 2 penalty, with fine amounts multiplied by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000); for earlier facts the surcharge decimes applicable at the time. Remove the limitation that no conversion or surcharge applies, and align the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both blind reviews agree and the binding texts support them. Art. 11 of the Special Act of 8 August 1980 applies Book I of the Criminal Code to decree penalties ('de bepalingen van Boek I van het Strafwetboek zijn hierop van toepassing'), Book I art. 77 applies it to special laws, and the archived DABM text contains no exception (it does not mention the Criminal Code). Art. 16.6.3 sets no penalty level, so from 1 September 2026 (art. 38 of the Act of 29 February 2024) art. 78, § 1 reads a maximum of five years' imprisonment as level 3 (6°) and of three years as level 2 (7°), and its second paragraph multiplies the decree's minimum and maximum fines by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000), with the surcharges in force at the time for earlier facts; § 6 bars a heavier penalty than the decree's. Art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) sends such laws to art. 78, § 1, second paragraph (open question 49: x8). The nominal ranges are kept and labelled as decree amounts, the limitation saying no conversion or surcharge applies was replaced, the title aligned, and the art. 16.6.5 administrative fine left without multiplication or surcharge.",
+          "resolutionEvidence": [
+            "p-1b6696bfc95224bb78290dae",
+            "p-7b56c866e068f62df50747eb",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states the DABM fine ranges as the penalty and its limitation says no Criminal Code conversion or surcharge applies because none is stated in the DABM text. Decree penalties are governed by Book I of the Criminal Code (Special Act of 8 August 1980, art. 11; Criminal Code art. 77). From 1 September 2026, art. 1, third paragraph, of the Act of 5 March 1952 sends special laws that set no penalty level to Criminal Code art. 78, § 1, and art. 78, § 1 reads the penalty as a level penalty (maximum of five years' imprisonment: level 3, 6°; maximum of three years: level 2, 7°) and sets the minimum and maximum fine at the amount in the special law multiplied by 8, unless the facts predate the Code, when the opdeciemen in force at the time of the facts apply. So for facts from 1 September 2026 the criminal fines are EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (lack of foresight or care), not the bare decree amounts; the judge may not impose a heavier penalty than the special law (§ 6). Open question 49 settles the multiplication by 8; the x10 reading is not law. The alternative administrative fine of art. 16.6.5 is not a criminal fine and is not multiplied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Keep the decree ranges as the base amounts but state, citing Criminal Code art. 78, § 1 and art. 1, third paragraph, of the Act of 5 March 1952 (archived sources criminal-code-book-1-introduction-act-2024-02-29 and criminal-surcharges-act-1952-03-05), that for facts from 1 September 2026 the penalties read as level 3 (intentional) and level 2 (negligent) penalties with fines of EUR 800 to 4,000,000 (intentional) and EUR 800 to 2,800,000 (lack of foresight or care), and that earlier facts carry the opdeciemen in force at the time; replace the limitation that no conversion or surcharge applies; leave the art. 16.6.5 administrative fine unchanged.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both blind reviews agree and the binding texts support them. Art. 11 of the Special Act of 8 August 1980 applies Book I of the Criminal Code to decree penalties ('de bepalingen van Boek I van het Strafwetboek zijn hierop van toepassing'), Book I art. 77 applies it to special laws, and the archived DABM text contains no exception (it does not mention the Criminal Code). Art. 16.6.3 sets no penalty level, so from 1 September 2026 (art. 38 of the Act of 29 February 2024) art. 78, § 1 reads a maximum of five years' imprisonment as level 3 (6°) and of three years as level 2 (7°), and its second paragraph multiplies the decree's minimum and maximum fines by 8 (EUR 800 to 4,000,000 and EUR 800 to 2,800,000), with the surcharges in force at the time for earlier facts; § 6 bars a heavier penalty than the decree's. Art. 1, third paragraph, of the Act of 5 March 1952 (in force 1 September 2026) sends such laws to art. 78, § 1, second paragraph (open question 49: x8). The nominal ranges are kept and labelled as decree amounts, the limitation saying no conversion or surcharge applies was replaced, the title aligned, and the art. 16.6.5 administrative fine left without multiplication or surcharge.",
+          "resolutionEvidence": [
+            "p-1b6696bfc95224bb78290dae",
+            "p-7b56c866e068f62df50747eb",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1",
+            "p-ffcd467d4bd7204ab2e43494"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts of the DABM amending decrees and of the Act of 29 February 2024, the Act of 5 March 1952 and the Special Act of 8 August 1980: not read; the archived Codex Vlaanderen and Justel consolidations were used.",
+        "Kaderdecreet Vlaamse Handhaving of 14 July 2023: not read in full for an exception to Book I of the Criminal Code."
+      ],
+      "notes": "LR5 improvement 2026-12-25: Criminal Code Book I art. 78 reading (level 3/level 2, fines x8) and surcharges for earlier facts added to the DABM art. 16.6.3 penalties."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10051 propositions, worktree at main 908d450c673e with the four corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10051 records, 4373 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-594da31b-c9c5-414f-8611-f5a63b85a1e3 and validate.history fr-91375db8-0154-4b10-8d29-535cfb69e4a2",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main d0d5e2a87802, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-1a58bf21a40c13fd0552b1a8, fence 2739 (scope improvement:lp-577c61984f239c623a45e510), routed by improvement.plan fr-a9df3dad-151d-418d-baab-a4204ccde077. Findings handled: the MAJOR QUANTITY finding f1 of the blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b on each of the four IMPROVE records; all resolved, none dismissed; no split, merge or new record. Twins not edited (outside the package): lk-2787c4a1-8685-4f65-8790-c384e9dded92 (art. 16.6.3quinquies) and lk-804d6d04-3f89-47a6-abfe-30f900f8a162 (art. 16.6.3quater, third and fourth paragraphs) carry the same 'applies no Criminal Code conversion or surcharge' limitation; lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb (art. 16.6.1) states its nominal criminal range without the art. 78 reading."
+}

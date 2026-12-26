@@ -120,7 +120,7 @@ describe('AgencyInvoices', () => {
     expect(text()).toContain('Roofing (synthetic)');
 
     // Reminders, not checks (amendment of 24 December 2026).
-    expect(root.querySelectorAll('[data-agency-limits] li').length).toBe(5);
+    expect(root.querySelectorAll('[data-agency-limits] li').length).toBe(9);
     expect(text()).toContain('Whether the agreement changed after 2015 was not verified');
 
     // Dispute needs a note.

@@ -1,0 +1,355 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-388c0201da7b506f9fd90ef4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-walloon-road-improver-20261224",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9b128cbf09ef85fedc92acc9e374a127f8f96709",
+  "startedAt": "2026-12-24T18:21:00Z",
+  "completedAt": "2026-12-24T18:23:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-3a6cf537-2fd5-42ce-b3d1-9348b86fe458",
+    "lk-aae535e6-af51-4c9c-b094-7cbdb12fd945",
+    "lk-90f6d82c-d6ca-484a-b53e-422e22e666e8",
+    "lk-b7b0fa78-b0e7-477e-9230-09b6eda08cea",
+    "lk-de7e5c44-a249-4b6e-88e9-4b1247d05981",
+    "lk-4c1a212a-d544-44c9-a394-4978a3781257",
+    "lk-1738a439-4136-43c3-a39e-223c34ad3555"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a6cf537-2fd5-42ce-b3d1-9348b86fe458",
+      "inputSha256": "72f8a243fd4da688bc83eee21ff8596976eec4e01017ba8c372d9bb147ba1974",
+      "outputSha256": "e61840c5ea4f8b8771cff7b8b783eaef586c761c02b90b345a7eea0b02dc62aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The limitation says art. 16 applies the penalties to breaches of art. 10, § 1, 'only'. Art. 16 reads 'à l'article 10, § 1er, du présent décret ou à ses règlements d'application'. The implementing-regulations limb is left out, and it may reach the signalling decree of 16 December 2020. Record lk-53c40f2d already states that limb.",
+          "proposedCorrection": "Quote art. 16 in full, drop 'only', and state that it is unresolved whether 'ses règlements d'application' covers the decree of 16 December 2020 for works.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limitation on art. 16 now gives both limbs of the text.",
+          "resolutionEvidence": ["p-c5c5255fe54fb54356153af5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-aae535e6-af51-4c9c-b094-7cbdb12fd945",
+      "inputSha256": "bf77be185ce7bb06d6e77f03b38efcebdc97156619dcd24b7d7907d34333bebd",
+      "outputSha256": "b766fff126c3a6da3634d9f16f4ab816860ca30c90e7bdc1b3467be70db66dfb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Art. 4 holds a care and maintenance duty for the whole duration (first paragraph) and a separate check duty, daily and after damaging weather (third paragraph). The timing claim mixes the two.",
+          "proposedCorrection": "Prefer a separate record for the check of the third paragraph, or at least separate timing claims.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The timing of the upkeep duty and of the check duty is now stated in separate claims.",
+          "resolutionEvidence": [
+            "p-0b5add49cf7bc46a71e797bd",
+            "p-c5c5255fe54fb54356153af5",
+            "p-70e9d5bce4b787b270be14a3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b5add49cf7bc46a71e797bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-90f6d82c-d6ca-484a-b53e-422e22e666e8",
+      "inputSha256": "bee3a77525b97ec0d5a901e3df515bd8daf2aea7e85677c0e30c7fd0c5f7f74b",
+      "outputSha256": "98b0c3ebe735dada13e94ba5b68a2902fe66dc198a0a908c8ab69181761240b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] Art. 8, § 1, sets class R2A of NBN EN 13422 for beacons and cones, but annex 2 of the same decree (archived, passage p-dd0a394e64a459594b089656) requires class RA2 of NBN EN 12899-1 for the stripes of beacons of types Ia.2, Ib.2 and IIc and keeps R2A of NBN EN 13422 for cones only (type IId). The record gives only the first rule for beacons and does not disclose the divergence.",
+          "proposedCorrection": "Add the annex 2 requirement as evidence and state that art. 8, § 1, and annex 2 name different standards for beacons, unresolved until the French text is read. Restrict the unqualified R2A statement to cones.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Annex 2 added. Art. 8, § 1, and annex 2 name different standards for beacons; which one prevails is unresolved until the French text is read.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f2] The minimum values of table 2-3A of PTV 662, and of table 2-3C for fluorescent film, are left out, although that is the wording the 2024 amendment changed.",
+          "proposedCorrection": "Add the two table references, or name them in the limitations.",
+          "evidenceIds": ["e2", "e6"],
+          "resolutionNote": "Accepted after reading the archived text. Annex 2 added. Art. 8, § 1, and annex 2 name different standards for beacons; which one prevails is unresolved until the French text is read.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5981c65423195e56c3c9277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b7b0fa78-b0e7-477e-9230-09b6eda08cea",
+      "inputSha256": "1dc8c8aa4cb18b6c8192dbdc8db8568f404a5fd6eb729353128221b94800f140",
+      "outputSha256": "d6bf915b5e71d170562dfc1bc824dcdbe3c6fc095852f63be455468aa51c9de2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The article restricts the place ('slechts'); the action leaves out 'only' and the kind is reference.",
+          "proposedCorrection": "Action: 'Place the advance signalling only on the road of the works.' Consider kind obligation.",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted after reading the archived text. The action now carries the restriction \"slechts\" (only), and the kind is obligation instead of reference.",
+          "resolutionEvidence": [
+            "p-727e576ff0dd8a504f559e76",
+            "p-c5c5255fe54fb54356153af5",
+            "p-70e9d5bce4b787b270be14a3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-727e576ff0dd8a504f559e76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-de7e5c44-a249-4b6e-88e9-4b1247d05981",
+      "inputSha256": "baec4b9f2174cddd8b38a33d702cf2636fd5f0bebb4b9e1ff4e6de8b38f06429",
+      "outputSha256": "b59bba47d2cd86ba446468e2679f376dc4a2ae7bdde70289bc8ce0253bfab7e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The text measures the 50 m from the end of the works or from the last marker ('of voorbij het laatste afbakeningsmiddel'); the alternative is left out.",
+          "proposedCorrection": "Add 'or past the last side marker'.",
+          "evidenceIds": ["e1", "e5"],
+          "resolutionNote": "Accepted after reading the archived text. The alternative \"past the last marker\" added.",
+          "resolutionEvidence": [
+            "p-c36180163c89dc9bc8fe3862",
+            "p-8ba029449523e9b5aad72abc",
+            "p-d53d5699178bf2a77fe10029"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c36180163c89dc9bc8fe3862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba029449523e9b5aad72abc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d53d5699178bf2a77fe10029",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4c1a212a-d544-44c9-a394-4978a3781257",
+      "inputSha256": "923a2bb717b088cec8398cb74083ed1a7a4bcd50b9d0f13b258810487a49aa2e",
+      "outputSha256": "bd8d633aabf7852b8d6cac65d23f0ca3b16a790cc33a899dc6da55967111721b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The record says art. 71 was amended with effect from 28 November 2024, and the amendment marks stand in the first paragraph, but legalValidity has no applicationFrom, unlike the other amended articles.",
+          "proposedCorrection": "Add applicationFrom 2024-11-28 on evidence e6.",
+          "evidenceIds": ["e6"],
+          "resolutionNote": "Accepted after reading the archived text. Date of the current wording added.",
+          "resolutionEvidence": [
+            "p-c696257c0b650bf5f79dc836",
+            "p-2b557b142f8cfaa1ada797d5",
+            "p-c5c5255fe54fb54356153af5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c696257c0b650bf5f79dc836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b557b142f8cfaa1ada797d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-1738a439-4136-43c3-a39e-223c34ad3555",
+      "inputSha256": "c24e243c09292aacc404735e5338c5249ab442f32efef7f02667767369fae641",
+      "outputSha256": "2da354fc7b78658a8cd7e2a0ef4bd182ab7ee571854d805f30219a40b8a10ffd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f1] The record gives T3 as the level for temporary barriers and calls the table garbled. The archived row is legible: for works of more than 7 days, a device upstream or downstream of the works (X) needs level H2 with ASI A; a device along the works (Y) needs at least T3, W5 at most and ASI A or B; for works of up to 7 days, X and Y need at least T3, W5 at most and ASI A or B. H2 is stricter, so the title suggests a level that is too low for longer works.",
+          "proposedCorrection": "Record the table with its two conditions (duration and position), state H2 for position X above 7 days, and replace the 'garbled' limitation by a note to check the layout against the French text.",
+          "evidenceIds": ["e3"],
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The table by duration and position and the one-kilometre rule added; the earlier title suggested that T3 is always enough.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-a f2] The title covers the fourth to eighth paragraphs, but the rule on devices longer than one kilometre ('elke kilometer een kantelbeveiliging') is not recorded.",
+          "proposedCorrection": "Add it, or list it as not recorded.",
+          "evidenceIds": ["e4"],
+          "resolutionNote": "Accepted after reading the archived text. The table by duration and position and the one-kilometre rule added; the earlier title suggested that T3 is always enough.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f646fb03753ac6d9fda60492",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session is also the session that authored the records; it reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}

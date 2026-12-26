@@ -1,31 +1,47 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
   "kind": "obligation",
-  "title": "Circular: simplified third-party garnishment by registered letter; garnishee declaration within 15 days and payment over to the receiver",
+  "title": "Circular: simplified third-party garnishment by registered letter; garnishee declaration within 15 days and payment over to the receiver (wages only up to the attachable part; no payment over while a collective debt settlement, judicial reorganisation or bankruptcy suspends the garnishment)",
   "actor": {
     "text": "Third party garnishee (derde-beslagene) holding sums owed to a debtor or co-debtor, for example an employer owing wages or a principal owing a contractor.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Must not release the garnished sums from the moment the garnishment takes effect; must make a garnishee declaration to the receiver and the debtor; must pay the sums over to the receiver against a copy of the notification to the debtor.",
-    "evidenceIds": ["e2", "e3", "e4"]
+    "text": "Must not release the garnished sums from the moment the garnishment takes effect; must make a garnishee declaration to the receiver and the debtor; must pay the sums over to the receiver against a copy of the notification to the debtor, subject to the conditions and exceptions below (for wages only the attachable part).",
+    "evidenceIds": ["e2", "e3", "e4", "e12"]
   },
   "conditions": [
     {
       "text": "Garnishment takes effect when the document is handed to the addressee (or on electronic acknowledgement where laid electronically).",
       "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Payment over is due only where the garnishee's own debt to the debtor is certain and due, and in accordance with its declaration (Judicial Code, art. 1543, applied by art. 21, § 5 of the Recovery Code).",
+      "evidenceIds": ["e15", "e16"]
     }
   ],
   "exceptions": [
     {
       "text": "Where the garnishee cannot pay over because the debtor or co-debtor opposes the simplified garnishment, the garnishee disputes its debt to the debtor or co-debtor, another creditor has earlier opposed or garnished the sums or items, or items must be realised, the receiver must proceed by ordinary bailiff garnishment within one month from the posting of the opposition or of the garnishee declaration; the simplified garnishment then keeps its conservatory effect and the garnished sums and items remain unavailable.",
       "evidenceIds": ["e5", "e7", "e8", "e9", "e10"]
+    },
+    {
+      "text": "Wages (Judicial Code, arts. 1409 to 1412): an employer may not withhold and pay over the whole wage. The net monthly wage up to a protected amount cannot be seized at all, the next slices only in part and only the part above the highest amount without limit; the remainder is paid to the worker. The slices, the indexed amounts, the reduction per dependent child and the exceptions, mainly for maintenance, are in lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4.",
+      "evidenceIds": ["e17", "e12"]
+    },
+    {
+      "text": "Collective debt settlement of the debtor, for example a worker (Judicial Code, arts. 1675/7 and 1675/9): once the request is declared admissible, all means of enforcement to obtain payment of a sum of money are suspended, also seizures made before; those keep only their conservatory effect. This runs from the day after the notice of collective debt settlement is drawn up (art. 1675/7, § 6). The court registry notifies the debtor's own debtors concerned, such as the employer; from receipt every payment goes into the account that the debt mediator has opened for this, not to the receiver.",
+      "evidenceIds": ["e11", "e13", "e14", "e18"]
+    },
+    {
+      "text": "Judicial reorganisation or bankruptcy of the debtor, for example a contractor (Code of Economic Law, book XX). During the suspension of a judicial reorganisation no means of enforcement may be continued or used for claims in the suspension, and earlier seizures keep only their conservatory character (arts. XX.50 and XX.51, § 1). After a bankruptcy judgment the seizures made before it are suspended, enforcement can continue only against the bankruptcy trustees, and payments made to the bankrupt cannot be relied on against the estate (arts. XX.110, § 2, XX.118 and XX.120, § 1).",
+      "evidenceIds": ["e19", "e20", "e21", "e22", "e23"]
     }
   ],
   "timing": [
     {
-      "text": "Garnishee declaration within 15 days of the garnishment; payment over at the earliest 2 days after expiry of the 15-day opposition period of the debtor.",
+      "text": "Garnishee declaration within 15 days of the garnishment; payment over at the earliest 2 days after expiry of the 15-day opposition period of the debtor, unless an exception below prevents it.",
       "evidenceIds": ["e3", "e4"]
     },
     {
@@ -36,13 +52,12 @@
   "quantities": [],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
-    "Source is FOD Financiën circular 2024/C/88 of 23.12.2024 (replacing circular 2024/C/11): administrative guidance of the General Administration for Collection and Recovery, not law. It paraphrases the Code on amicable and forced recovery of fiscal and non-fiscal claims (WMGI, law of 13 April 2019) and its royal decree; the WMGI articles and implementing royal decree themselves (researched separately) and their current consolidated versions must be checked before any reliance.",
+    "Source is FOD Financiën circular 2024/C/88 of 23.12.2024 (replacing circular 2024/C/11): administrative guidance of the General Administration for Collection and Recovery, not law. It paraphrases the Code on amicable and forced recovery of fiscal and non-fiscal claims (WMGI, law of 13 April 2019), here art. 21, and its royal decree; check their current consolidated versions before any reliance.",
     "Recorded effective period of the archived circular is unknown; current force, later amendments and replacement by a newer circular are unverified.",
-    "Circular cites art. 21 WMGI. Garnishment limits on wages (Judicial Code arts. 1409 ff.) are not addressed in this passage and must be checked. The example actors (employer, principal) are a research reading, not stated in the passage. Flie does not process garnishments.",
-    "Cross-check 2026-12-08: WMGI art. 21 is not archived (only arts. 53 to 59 of the recovery code are archived, as recovery-code-art-53 to recovery-code-art-59). The Judicial Code wage-garnishment limits (arts. 1409 ff.) are not archived; they are only referred to in other archived texts such as wage-protection-act-1965 (e.g. art. 31bis).",
-    "Cross-check 2026-12-09: the earlier line saying the Judicial Code wage-garnishment limits are not archived is superseded. judicial-code-part-5-seizure-1967 (Justel consolidated text) art. 1409, § 1 (passage p-909881aa5c4c86e7ca8eabb9) sets the non-attachable part and the 20%, 30% and 40% bands of monthly pay and a reduction per dependent child, with base amounts of EUR 1,316, 1,414, 1,560 and 1,706 and EUR 81 per child; attachable-wage-amounts-royal-decree-2025-12-03 arts. 1 and 2 (p-3feac6f7500d37d111cf7ff5, p-c2ed3987868894e8634e2c68) index them to EUR 1,419, 1,524, 1,682, 1,839 and EUR 88, in effect from 1 January 2026 under art. 1409, § 2 (note, p-cf088cdd027ef4c683a74bc9). Whether and how these limits apply to a garnishment under WMGI art. 21 was not checked, as WMGI art. 21 is still not archived. Current force not certified.",
-    "Cross-check 2026-12-09: this settles the statements above that WMGI art. 21 is not archived and that its link with the wage-garnishment limits was not checked. recovery-code-art-21 (FisconetPlus; in force 1 January 2020 according to its note, p-f20f9d75b088bcf538055aa0) § 1 lets the receiver lay an executory garnishment with a third party by registered letter, effective from the handing of the document to the addressee (p-7bf625a65f7affbf6103eb11); § 3 requires notice to the debtor or co-debtor by registered letter, gives the debtor or co-debtor 15 days from posting to oppose, and, where the garnishment concerns income within arts. 1409, §§ 1 and 1bis, and 1410 of the Judicial Code, requires the notice to include, on pain of nullity, the dependent-child declaration form of art. 1409ter (p-dc965d9cdb4dcb31f4c13287), which refers to that income but does not itself say that the limits apply (art. 1409 does that in general terms); § 5 applies Judicial Code arts. 1539, 1540, 1542, first and second paragraphs, and 1543, with payment over into the receiver's hands (p-867cfde659a837b390bcbae5). Art. 21 does not itself state the 15-day period for the garnishee declaration; it follows from the Judicial Code articles that § 5 applies: art. 1539, fourth paragraph, applies arts. 1452 to 1455 (judicial-code-part-5-seizure-1967 p-4911d46653085f38af8a1eb3), art. 1452 requires the declaration within fifteen days of the garnishment (p-deea7e6cdd3102e45e10ec94), and art. 1543 requires payment over at the earliest two days after the fifteen days counted from the notice to the debtor (p-74941d99224006d7d4dc1895); Justel consolidation, current force not certified. This matches the circular. The archived text shows future wording ('Toekomstig recht') from the Act of 26 January 2021, given as in force on 1 January 2025, and the Act of 12 May 2024, in force 1 January 2028, notably on garnishment through a secured electronic platform (p-f20f9d75b088bcf538055aa0, p-3a9ce814d42eee873cb294eb); which wording applies on a given date is not certified. Flie does not process garnishments. Current force not certified. (Corrected after the Fable review of 9 December 2026.)",
-    "LR5 improvement 2026-12-10: after review run-lr5-opus-bd58-a, the exception now lists the circular's four grounds that prevent payment over instead of 'other attachments exist', and adds the one-month period for the bailiff garnishment and that the simplified garnishment keeps its conservatory effect (p-6dec674ddf54dd15530b4453)."
+    "The passage of the circular does not mention the limits on the garnishment of wages, a collective debt settlement, a judicial reorganisation or a bankruptcy; the exceptions on these points rest on the Judicial Code and the Code of Economic Law. The example actors (employer, principal) are a research reading, not stated in the passage. Flie does not process garnishments.",
+    "Statutory basis: recovery-code-art-21 (FisconetPlus; in force 1 January 2020 according to its note, p-f20f9d75b088bcf538055aa0) § 1 lets the receiver lay an executory garnishment with a third party by registered letter, effective from the handing of the document to the addressee (p-7bf625a65f7affbf6103eb11); § 3 requires notice to the debtor or co-debtor by registered letter, gives the debtor or co-debtor 15 days from posting to oppose, and, where the garnishment concerns income within arts. 1409, §§ 1 and 1bis, and 1410 of the Judicial Code, requires the notice to include, on pain of nullity, the dependent-child declaration form of art. 1409ter (p-dc965d9cdb4dcb31f4c13287), which refers to that income but does not itself say that the limits apply (art. 1409 does that in general terms); § 5 applies Judicial Code arts. 1539, 1540, 1542, first and second paragraphs, and 1543, with payment over into the receiver's hands (p-867cfde659a837b390bcbae5). Art. 21 does not itself state the 15-day period for the garnishee declaration; it follows from the Judicial Code articles that § 5 applies: art. 1539, fourth paragraph, applies arts. 1452 to 1455 (judicial-code-part-5-seizure-1967 p-4911d46653085f38af8a1eb3), art. 1452 requires the declaration within fifteen days of the garnishment (p-deea7e6cdd3102e45e10ec94), and art. 1543 requires payment over at the earliest two days after the fifteen days counted from the notice to the debtor (p-74941d99224006d7d4dc1895); Justel consolidation, current force not certified. This matches the circular. The archived text shows future wording ('Toekomstig recht') from the Act of 26 January 2021, given as in force on 1 January 2025, and the Act of 12 May 2024, in force 1 January 2028, notably on garnishment through a secured electronic platform (p-f20f9d75b088bcf538055aa0, p-3a9ce814d42eee873cb294eb); which wording applies on a given date is not certified. Flie does not process garnishments. Current force not certified.",
+    "The archived articles on judicial reorganisation and bankruptcy do not say what a garnishee must do with sums that were already garnished but not yet paid over when the suspension or the bankruptcy begins; this is UNKNOWN here.",
+    "The exception on payments that cannot be made lists the circular's four grounds, with the one-month period for the bailiff garnishment and the conservatory effect of the simplified garnishment (p-6dec674ddf54dd15530b4453)."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": [
@@ -149,6 +164,156 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In dat geval behoudt het vereenvoudigd derdenbeslag van de ontvanger zijn bewarend effect en blijft de onbeschikbaarheid van de beslagen sommen en zaken voortduren."
+    },
+    {
+      "id": "e11",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-a6f2804a015898004e0124fe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Alle middelen van tenuitvoerlegging die strekken tot de betaling van een geldsom worden geschorst. Hetzelfde geldt voor de beslagen die vóór de beschikking van toelaatbaarheid gelegd werden."
+    },
+    {
+      "id": "e13",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-a6f2804a015898004e0124fe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De gevolgen van de beschikking van toelaatbaarheid vangen aan de eerste dag die volgt op het opmaken van het bericht van collectieve schuldenregeling"
+    },
+    {
+      "id": "e14",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-968afc9bcc06a47fb3e40ceb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij worden ervan op de hoogte gebracht dat iedere betaling, vanaf ontvangst van de beschikking, op een door de schuldbemiddelaar daartoe geopende rekening moet worden gestort"
+    },
+    {
+      "id": "e12",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "per kalendermaand niet te boven gaat, is niet vatbaar voor overdracht of beslag."
+    },
+    {
+      "id": "e15",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-74941d99224006d7d4dc1895",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is de derde beslagene wiens schuld vaststaande en eisbaar is, ertoe gehouden, overeenkomstig zijn verklaring"
+    },
+    {
+      "id": "e16",
+      "sourceId": "recovery-code-art-21",
+      "sourceSha256": "c0c52a3774dc8c4772960dd691f551da3b8d94f73ccef3fa9353a6a45a1f711c",
+      "passageId": "p-867cfde659a837b390bcbae5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zijn op dit beslag onder derden de bepalingen toepasselijk van de artikelen 1539, 1540, 1542, eerste en tweede lid en 1543 van het Gerechtelijk Wetboek"
+    },
+    {
+      "id": "e17",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kunnen onbeperkt overgedragen of in beslag genomen worden voor het gedeelte van hun totaal bedrag boven"
+    },
+    {
+      "id": "e18",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-a6f2804a015898004e0124fe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze laatste behouden evenwel hun bewarend karakter."
+    },
+    {
+      "id": "e19",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-2bac61191c9b3cdb73c6e6fd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan voor schuldvorderingen in de opschorting geen enkel middel van tenuitvoerlegging op de roerende of onroerende goederen van de schuldenaar worden voortgezet of aangewend."
+    },
+    {
+      "id": "e20",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-10aac9517e60cb5170fa8019",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De reeds eerder gelegde beslagen behouden hun bewarend karakter"
+    },
+    {
+      "id": "e21",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-e6b58a772c6c2b3517057ca2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het vonnis van faillietverklaring worden geschorst."
+    },
+    {
+      "id": "e22",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-e66f3c187208becbf03be632",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een middel van tenuitvoerlegging op de roerende of onroerende goederen niet voortgezet, ingesteld of aangewend worden dan tegen de curatoren."
+    },
+    {
+      "id": "e23",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-3483944cf247ce5853127409",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "alle betalingen aan de gefailleerde gedaan vanaf de dag van het vonnis van faillietverklaring, kunnen niet aan de boedel worden tegengeworpen."
+    },
+    {
+      "id": "e24",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-968afc9bcc06a47fb3e40ceb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(7)<W 2019-05-05/19, art. 117, 131; Inwerkingtreding : 08-11-2023>"
+    },
+    {
+      "id": "e25",
+      "sourceId": "recovery-code-art-21",
+      "sourceSha256": "c0c52a3774dc8c4772960dd691f551da3b8d94f73ccef3fa9353a6a45a1f711c",
+      "passageId": "p-f20f9d75b088bcf538055aa0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 21 treedt in werking op 01.01.2020"
     }
   ],
   "secondOpinions": [
@@ -165,5 +330,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-9-december-2026"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-11-08",
+      "evidenceIds": ["e24", "e25"],
+      "note": "Latest start among the statutory parts the record uses: art. 1675/9, § 1, of the Judicial Code (payments into the debt mediator's account), present wording in force 8 November 2023 according to Justel. The garnishment itself rests on art. 21 of the Recovery Code, in force 1 January 2020; as a rule it does not apply where an enforceable title already existed before that date (circular 2024/C/88, part IV). The quoted rules of the Code of Economic Law start on 1 May 2018 and 1 September 2023. The circular is guidance and does not set the date."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No end date recorded. The archived page of art. 21 lists later amendments as future law (Act of 26 January 2021 from 1 January 2025, Act of 12 May 2024 from 1 January 2028), mainly on garnishment through an electronic platform; the archive does not confirm that they took effect."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

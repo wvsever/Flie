@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { settle } from '../testing/settle';
 import { SitePublicContractCard, type SitePublicContract } from './site-public-contract';
 
@@ -15,6 +16,9 @@ const FOUND: SitePublicContract = {
     completedOn: '2026-08-20',
     provisionalOn: null,
     finalOn: null,
+    verificationDays: null,
+    buyer: 'authority',
+    decree: 'yes',
   },
   claims: [
     {
@@ -26,6 +30,7 @@ const FOUND: SitePublicContract = {
       paidOn: '2026-04-04',
     },
   ],
+  recordsEvents: true,
   subcontractors: [
     { name: 'Roofing (synthetic)', level: 1, recognition: 'recorded' },
     { name: 'Painting (synthetic)', level: 3, recognition: 'not-recorded' },
@@ -41,7 +46,7 @@ describe('SitePublicContractCard (BC25)', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(SitePublicContractCard);
@@ -52,6 +57,16 @@ describe('SitePublicContractCard (BC25)', () => {
     fixture.destroy();
   });
 
+  it('says when the payment days are not the decree’s own', async () => {
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    const { contract } = FOUND;
+    http.expectOne(PATH).flush({ ...FOUND, contract: { ...contract, buyer: 'undertaking' } });
+    await settle(fixture);
+    expect(text()).toContain('the payment days here count only if the contract documents set them');
+    expect(text()).not.toContain('art. 69');
+  });
+
   it('shows the acceptance and claim days', async () => {
     fixture.componentRef.setInput('projectId', 'p1');
     fixture.detectChanges();
@@ -59,6 +74,9 @@ describe('SitePublicContractCard (BC25)', () => {
     await settle(fixture);
     expect(text()).toContain('Town (synthetic)');
     expect(text()).toContain('due by 4 Sept 2026');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('a[href="/sites/s1/public-events"]'),
+    ).not.toBeNull();
     expect(text()).toContain('Claim 1 Late');
     expect(text()).toContain('Payment due by 3 Apr 2026.');
     expect(text()).toContain('Late by (days): 1.');
@@ -71,12 +89,26 @@ describe('SitePublicContractCard (BC25)', () => {
     expect(parties[2]).toContain('level not recorded · recorded recognition ended');
   });
 
+  it('says when the royal decree does not apply by itself, and leaves its art. 69 out', async () => {
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    const { contract } = FOUND;
+    if (contract === null) throw new Error('no contract');
+    http.expectOne(PATH).flush({ ...FOUND, contract: { ...contract, decree: 'no' } });
+    await settle(fixture);
+    expect(text()).toContain('does not apply to this contract by itself');
+    expect(text()).toContain('Late by (days): 1.');
+    expect(text()).not.toContain('interest and €40 are due');
+  });
+
   it('shows nothing for another contract, and asks nothing without a project', async () => {
     fixture.detectChanges();
     http.expectNone(PATH);
     fixture.componentRef.setInput('projectId', 'p1');
     fixture.detectChanges();
-    http.expectOne(PATH).flush({ contract: null, claims: [], subcontractors: [] });
+    http
+      .expectOne(PATH)
+      .flush({ contract: null, claims: [], subcontractors: [], recordsEvents: false });
     await settle(fixture);
     expect(text()).toBe('');
   });

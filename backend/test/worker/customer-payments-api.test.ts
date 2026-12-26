@@ -105,6 +105,56 @@ describe('what customers paid', () => {
     expect((await remove(paid.id)).status).toBe(404);
   });
 
+  it('leaves what the customer holds back out of what is late (BC68, ADR 0172)', async () => {
+    await choose(true);
+    const id = await invoice();
+    const credit = await invoice({ credits: id });
+    const held = {
+      id: crypto.randomUUID(),
+      projectId: PROJECT,
+      side: 'ours',
+      party: 'Customer Example (synthetic)',
+      form: 'money',
+      amountCents: 70_000,
+      rule: 'contract',
+      invoiceId: id,
+    };
+    const send = (path: string, method: string, body: unknown) =>
+      call(`/api/v1${path}`, { method, cookie: admin, body });
+    for (const [over, field, reason] of [
+      [{ invoiceId: credit }, 'invoiceId', 'unknown'],
+      [{ invoiceId: crypto.randomUUID() }, 'invoiceId', 'unknown'],
+      [{ projectId: '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a02' }, 'invoiceId', 'unknown'],
+      [{ form: 'deposit' }, 'invoiceId', 'not-allowed'],
+      [{ side: 'theirs' }, 'invoiceId', 'not-allowed'],
+      [{ supplierInvoiceId: id }, 'supplierInvoiceId', 'not-allowed'],
+    ] as const)
+      expect(await reasonOf(await send('/held-amounts', 'POST', { ...held, ...over }))).toEqual([
+        422,
+        field,
+        reason,
+      ]);
+    expect(await late()).toBe(1);
+    expect((await send('/held-amounts', 'POST', held)).status).toBe(201);
+    // 700 is open after the credit note, and all of it is held back.
+    expect(await late()).toBe(0);
+    expect((await list()).invoices[0]).toMatchObject({ creditedCents: 30_000, heldCents: 70_000 });
+    const { amounts } = await json<{ amounts: unknown[] }>(
+      await call('/api/v1/held-amounts', { cookie: admin }),
+    );
+    expect(amounts).toMatchObject([{ invoiceId: id, invoiceNumber: 'SYNTH-1' }]);
+    const release = {
+      id: crypto.randomUUID(),
+      part: 'other',
+      amountCents: 20_000,
+      askedOn: today,
+      releasedOn: today,
+    };
+    expect((await send(`/held-amounts/${held.id}/releases`, 'POST', release)).status).toBe(201);
+    expect((await list()).invoices[0]).toMatchObject({ heldCents: 50_000 });
+    expect(await late()).toBe(1);
+  });
+
   it('keeps each entry once, with the credit notes beside it, and audits no amount', async () => {
     await choose(true);
     const id = await invoice();

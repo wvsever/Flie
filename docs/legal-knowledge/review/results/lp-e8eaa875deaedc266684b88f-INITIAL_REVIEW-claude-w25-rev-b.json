@@ -1,0 +1,1023 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e8eaa875deaedc266684b88f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:58:20Z",
+  "completedAt": "2026-12-24T14:03:22Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "road-code-1975",
+      "sourceSha256": "3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+    "lk-38edc5f9-dccd-4ba4-bde9-a92cd3c63e7a",
+    "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+    "lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f",
+    "lk-4a088aa2-8167-448e-a87e-8b8eeba144f8",
+    "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+    "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+    "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07",
+    "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3",
+    "lk-f74d15f1-dd26-485a-b540-f56eba0b8d07"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+      "inputSha256": "188072ec3a2b91e1e8eb1b9266bee231ad8f4aae652f9328374b73172614291d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date). Art. 13 of the decree, as published in the Gazette of 21 May 1999, puts arts. 3 to 7 into force on the first day of the fifth month after publication, so 1 October 1999. Art. 2 and art. 1 started on 1 July 1999. Both dates are long past, so current application does not change, but the historical start date of this article is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that this article (arts. 3-7 group) entered into force on 1 October 1999 under art. 13, and that 1 July 1999 is the date for the rest of the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, read in full (7.1 to 7.5) to check wording and the absence of amendments"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b"
+      },
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes annexes 1 to 4 (drawings of panels, beacons, devices and barrier): not captured by the text extraction; the device types they define were not checked",
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the record's stated unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "188072ec3a2b91e1e8eb1b9266bee231ad8f4aae652f9328374b73172614291d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors that carry out or signal works on public roads in Belgium are actors of this rule where the 1999 decree still applies (Flanders and Brussels; in Wallonia only under the art. 73 transitional rule); regional force after 1 June 2027 is an open limitation.",
+        "blind": true
+      },
+      "notes": "Art. 7.1.2 checked against the Gazette (FR/NL) and the Justel consolidation: 'de plus/bovendien' D1 (diameter >= 0.70 m) showing the mandatory direction, F21 (>= 0.60 x 0.40 m) in the middle where traffic passes both sides, facing traffic, where possible >= 1.50 m high; art. 7.3 escort and art. 7.5 derogation correctly linked. No duplicate ACTIVE record; parent lk-cb40d343 is SPLIT."
+    },
+    {
+      "propositionId": "lk-38edc5f9-dccd-4ba4-bde9-a92cd3c63e7a",
+      "inputSha256": "8edfb614173202f4274712ced6c09eb904d3f2beb8fb69c4028b4227bb7b3dd8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e12", "e13", "e14", "e15", "e16", "e17", "e20", "e21"],
+          "explanation": "The record joins four regimes of art. 2 that each have their own trigger and can be amended on their own: 2.1.1 strongly hindering works on motorways, 2.1.2 strongly hindering works on other public roads (its own F79-F85 and C43 distances and the annex 4 barrier for local traffic), 2.2.1 hardly hindering works on motorways (split again into with and without narrowing) and 2.2.2 hardly hindering works on other roads (with the 1.00 m corridor). Each regime has its own advance, start, lateral and end signalling. The action ('place the signalling art. 2 prescribes') cannot be checked as one rule. Its sibling art. 3, 5 and 7 records were split for the same reason.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep this record as SPLIT and write atomic successors at least for art. 2.1.1 (motorways, strongly hindering, with 2.1.1.5 lane markings), art. 2.1.2 (other roads, strongly hindering), art. 2.2.1 (motorways, hardly hindering) and art. 2.2.2 (other roads, hardly hindering, with the 2.2.2.3 b corridor). Each successor should state its full start signalling (type II annex 3 device or annex 4 barrier, D1 above the barrier, amber lights) and end signalling (F47 about 50 m beyond the works), and link lk-f2c2d730 (categories, strongly/hardly hindering) and lk-00efb3a4 (name panel).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e14", "e15", "e16", "e17"],
+          "explanation": "The hardly hindering condition mixes the two cases of art. 2.2.1.1 ('C43 90 km/h at 400 m ... or without narrowing an A31 about 300 m ahead'). In the text the C43 at 400 m (with A7 signs) applies where the works narrow the carriageway (A), and the A31 at about 300 m with a type I panel applies where they do not (B). The text also leaves out the D1 signs above the guidance beacons (2.1.1.1 b), the amber light on the first F79-F85 and on the A51, and the F47 at about 50 m beyond the works. In art. 2.2.2.3 b the users leave the pavement and follow the carriageway, and the 2.1.1.3 safety zone is then not required.",
+          "resolution": "OPEN",
+          "proposedCorrection": "In the successors, state the narrowing / no-narrowing alternative of art. 2.2.1.1 A and B separately, and add the omitted signs.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d845e94398cbbba81845289c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af17c467258e4f7d8ebfc0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee49b85d050e6f92a2c3c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145f3aa091593e9553ce16a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f753677747a271babdc0b4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0746902fc970ffdc8eb241b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5f38303d781b1e33c4870de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-799b0716c296a5594799a738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 incl. 1.11 category definitions"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 incl. 1.11 category definitions"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 2 read in full"
+        },
+        {
+          "passageId": "p-186b5b51ba86cadcc7612ea6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 2 read in full"
+        },
+        {
+          "passageId": "p-d13cd54c4b59c61c7d59f1c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 2 read in full"
+        },
+        {
+          "passageId": "p-ffc71982070e188bdff3fc2d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 2 read in full"
+        },
+        {
+          "passageId": "p-b07c3d36c57c8303e9bf24b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 2 read in full"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header and art. 13 (art. 2 in force 1 July 1999)"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header and art. 13 (art. 2 in force 1 July 1999)"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree arts. 72-73: transition excludes category 1 works"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree arts. 72-73: transition excludes category 1 works"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes annexes 1 to 4 (drawings of panels, beacons, devices and barrier): not captured by the text extraction; the device types they define were not checked",
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the record's stated unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "8edfb614173202f4274712ced6c09eb904d3f2beb8fb69c4028b4227bb7b3dd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors that carry out or signal works on public roads in Belgium are actors of this rule where the 1999 decree still applies (Flanders and Brussels; in Wallonia only under the art. 73 transitional rule); regional force after 1 June 2027 is an open limitation.",
+        "blind": true
+      },
+      "notes": "Quoted distances verified against the Gazette and Justel text (A31 >= 150 m, beacons <= 5 m, F79-F85 1,500/1,000/250 m, C43 90 at 1,100 m and 70 at 500 m repeated at 150 m, A51 3,000-1,500 m, lateral 30 m with 0.50 m safety zone, lane markings > 7 calendar days only in 2.1.1.5). The individual figures are right; the defect is that four regimes are joined in one record. No ACTIVE duplicate: lk-f2c2d730 covers only the classification."
+    },
+    {
+      "propositionId": "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+      "inputSha256": "f8b2382afee2ffe9b6dfbdaf2495dcc1a85ed2320e2167ba2163a499d5c697bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date). Art. 13 of the decree, as published in the Gazette of 21 May 1999, puts arts. 3 to 7 into force on the first day of the fifth month after publication, so 1 October 1999. Art. 2 and art. 1 started on 1 July 1999. Both dates are long past, so current application does not change, but the historical start date of this article is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that this article (arts. 3-7 group) entered into force on 1 October 1999 under art. 13, and that 1 July 1999 is the date for the rest of the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5 read in full (5.1 to 5.3) and art. 6.4"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5 read in full (5.1 to 5.3) and art. 6.4"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5 read in full (5.1 to 5.3) and art. 6.4"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header and art. 13"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header and art. 13"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, arts. 72-73"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, arts. 72-73"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes annexes 1 to 4 (drawings of panels, beacons, devices and barrier): not captured by the text extraction; the device types they define were not checked",
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the record's stated unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "f8b2382afee2ffe9b6dfbdaf2495dcc1a85ed2320e2167ba2163a499d5c697bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors that carry out or signal works on public roads in Belgium are actors of this rule where the 1999 decree still applies (Flanders and Brussels; in Wallonia only under the art. 73 transitional rule); regional force after 1 June 2027 is an open limitation.",
+        "blind": true
+      },
+      "notes": "Art. 5.1 checked in full: A31 with type I panel 50 m ahead; annex 4 device with at least one amber flashing light; corridor 1.50 m / 2 m, exceptionally 1 m; type II annex 2 separation, lit, cones >= 0.40 m; > 0.20 m level difference solid device or net, otherwise type II cones <= 5 m apart; lighting with white or yellowish lamps (FR 'blanche ou jaunâtre'; NL 'witte of gele'); F47 about 25 m. Name panel and art. 6.4 are correctly pointed to other records. Category 4 definition in art. 1.11 matches the actor."
+    },
+    {
+      "propositionId": "lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f",
+      "inputSha256": "95861d3a4480d47b628ff8969967db8607972ba3cb16528a3f335dd7e02daca7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e8", "e9"],
+          "explanation": "Arts. 1.3.1, 1.3.2 and 1.4 are separate provisions with different triggers and duties: 1.3.1 makes every road sign retroreflective or self-lit and the stripes of arts. 7.1.1 and 8.1 and of the annexes retroreflective; 1.3.2 applies the dimension and placement rules of the ministerial decree of 11 October 1976; 1.4 applies only where a lighting device is provided and sets its operating hours, a 150 m visibility rule and the option to use amber flashing lights. Each can be amended on its own, and the lighting rule has its own trigger.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into a record for art. 1.3 (sign and stripe material, with the 1976 decree reference marked as not read) and a record for art. 1.4 (operation of lighting where it is provided). Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e3"],
+          "explanation": "The title says 'red-white stripes are retroreflective' in general. Art. 1.3.1, second paragraph, covers only the alternating stripes of arts. 7.1.1 and 8.1 and of the annexes. Evidence e3 is a Dutch fragment that names those articles but does not itself carry the retroreflective requirement; the French text says 'sont munies de produits rétro-réfléchissants'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the stripe rule to the stripes of arts. 7.1.1 and 8.1 and of the annexes, and cite the line that states the requirement.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5af106413a10011a784f2ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 1 read in full"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 1 read in full"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header and art. 13"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header and art. 13"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 11 October 1976 on minimum dimensions and placement of road signs: not archived/read; art. 1.3.2 depends on it",
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the record's stated unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "95861d3a4480d47b628ff8969967db8607972ba3cb16528a3f335dd7e02daca7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors that carry out or signal works on public roads in Belgium are actors of this rule where the 1999 decree still applies (Flanders and Brussels; in Wallonia only under the art. 73 transitional rule); regional force after 1 June 2027 is an open limitation.",
+        "blind": false
+      },
+      "notes": "Not blind: listed in knownReviewExposure; assessed independently against the Gazette and Justel text. The wording of 1.3 and 1.4 is quoted correctly (dusk to dawn and visibility below about 200 m; 150 m in clear weather; white/yellowish lamps may be replaced by amber flashing lights). The defect is that separate rules are joined in one record. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-4a088aa2-8167-448e-a87e-8b8eeba144f8",
+      "inputSha256": "14b5bdfe8d618507a8e5baa43ba2bbbe7873b034b3c4792ab6b1b0c7e524ac09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "explanation": "Conditions 0 and 1 are not legal prerequisites. Condition 0 is the preamble's stated reason for urgency, and condition 1 describes the consolidated Road Code. Neither limits when the power applies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the stated reason and the consolidation finding to limitations or notes. Leave conditions empty, or state the real scope: works on the public road and directions given for the safety of the site personnel.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7078c24e26ff3a89f14faaf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8875a5526389ddeb131e82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51fd0ba4617bd5628b303c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38cdee08379e3c52bce4be27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e693efaac58e58cf22b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d091fbc5ecbbbad776e35a8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3330610e7c3435e8e8bf56fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af27bb28aad58c5b5bf51d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ea0f2769bf9db3863bb059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54296e676f09d4a8ced7b778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e27dcb0ecfa6fc4664e45d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ae36c76a22aa3c19693cc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea986bb1b8baed4349586721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3091697348cc6a913acca4c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df2333e24d397afd71b646c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated ministerial decree of 1 December 1975 (disc characteristics): not archived",
+        "Flemish traffic regulation of 19 July 2024 arts. 61-62 and Brussels code of the public road: not re-read for successor flagger rules from 1 June 2027"
+      ],
+      "attestation": {
+        "propositionSha256": "14b5bdfe8d618507a8e5baa43ba2bbbe7873b034b3c4792ab6b1b0c7e524ac09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site supervisors of construction firms working on public roads in Belgium hold this power to direct and stop traffic while the 1975 Road Code applies.",
+        "blind": true
+      },
+      "notes": "RD art. 2 (amending Road Code art. 41 heading, 41.3.1 d) and 41.3.2) and MD art. 1 (amending the heading of art. 2 of the MD of 1 December 1975) checked in the Gazette; both enter into force on publication (RD art. 4, MD art. 2). The consolidated Road Code (road-code-1975) still holds 41.3.1 d) and 41.3.2. Joining the two amending acts is justified: the MD only carries out the disc power of the RD. Replacement of the Road Code from 1 June 2027 is correctly kept as a limitation."
+    },
+    {
+      "propositionId": "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+      "inputSha256": "68b5044e09d7f9f786d5326247389423f882942732b2af7b913b6d25cf9e1cef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date). Art. 13 of the decree, as published in the Gazette of 21 May 1999, puts arts. 3 to 7 into force on the first day of the fifth month after publication, so 1 October 1999. Art. 2 and art. 1 started on 1 July 1999. Both dates are long past, so current application does not change, but the historical start date of this article is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that this article (arts. 3-7 group) entered into force on 1 October 1999 under art. 13, and that 1 July 1999 is the date for the rest of the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, read in full (7.1 to 7.5) to check wording and the absence of amendments"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec": "188072ec3a2b91e1e8eb1b9266bee231ad8f4aae652f9328374b73172614291d",
+        "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b",
+        "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3": "c735d67e5a2c531226804059db12bbdc664e4bf4a76610dd4bd46f1a69559093"
+      },
+      "unreadSources": [
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the record's stated unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "68b5044e09d7f9f786d5326247389423f882942732b2af7b913b6d25cf9e1cef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors that carry out or signal works on public roads in Belgium are actors of this rule where the 1999 decree still applies (Flanders and Brussels; in Wallonia only under the art. 73 transitional rule); regional force after 1 June 2027 is an open limitation.",
+        "blind": true
+      },
+      "notes": "Art. 7.5 checked: road maintenance vehicles whose size and structure do not allow the art. 7 signalling carry at least two amber flashing lights on top and an A31 sign with a side of at least 0.40 m. EXCEPTION_TO edges to the 7.1.1, 7.1.2 and 7.1.3 records are bound to the current digests. The record keeps open how 7.5 relates to the 7.3 escort, as the text leaves it open."
+    },
+    {
+      "propositionId": "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+      "inputSha256": "607674b24cbd85fa3613df0bad9cb8837d21ebe552a5a84521eb5a8df2932d44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date). Art. 13 of the decree, as published in the Gazette of 21 May 1999, puts arts. 3 to 7 into force on the first day of the fifth month after publication, so 1 October 1999. Art. 2 and art. 1 started on 1 July 1999. Both dates are long past, so current application does not change, but the historical start date of this article is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that this article (arts. 3-7 group) entered into force on 1 October 1999 under art. 13, and that 1 July 1999 is the date for the rest of the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, read in full (7.1 to 7.5) to check wording and the absence of amendments"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        }
+      ],
+      "unreadSources": [
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the record's stated unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "607674b24cbd85fa3613df0bad9cb8837d21ebe552a5a84521eb5a8df2932d44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction or road-maintenance firms running winter-service vehicles on Belgian public roads are actors where the 1999 decree applies; regional force after 1 June 2027 is an open limitation.",
+        "blind": true
+      },
+      "notes": "Art. 7.4 checked (FR 'viabilité hivernale', NL 'berijdbaar houden van de wegen in de winter'): at least two amber flashing lights on top. The open question of other art. 7 equipment is kept as a limitation. No duplicate."
+    },
+    {
+      "propositionId": "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07",
+      "inputSha256": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date). Art. 13 of the decree, as published in the Gazette of 21 May 1999, puts arts. 3 to 7 into force on the first day of the fifth month after publication, so 1 October 1999. Art. 2 and art. 1 started on 1 July 1999. Both dates are long past, so current application does not change, but the historical start date of this article is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that this article (arts. 3-7 group) entered into force on 1 October 1999 under art. 13, and that 1 July 1999 is the date for the rest of the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, read in full (7.1 to 7.5) to check wording and the absence of amendments"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        }
+      ],
+      "unreadSources": [
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the record's stated unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors that carry out or signal works on public roads in Belgium are actors of this rule where the 1999 decree still applies (Flanders and Brussels; in Wallonia only under the art. 73 transitional rule); regional force after 1 June 2027 is an open limitation.",
+        "blind": true
+      },
+      "notes": "Arts. 7.1.1, 7.2 and 7.3 checked: stripes >= 0.10 m at about 45 degrees, panel >= 0.50 m high where the stripe area is below 1.00 m2 or stripes are below 0.50 m high; two amber flashing lights on top; A31 side >= 0.70 m, lower edge where possible >= 1.50 m. Art. 7.2 applies the same equipment by reference, and the 7.3 escort is an alternative to that equipment, so keeping them in one record is a justified non-split. No duplicate."
+    },
+    {
+      "propositionId": "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3",
+      "inputSha256": "c735d67e5a2c531226804059db12bbdc664e4bf4a76610dd4bd46f1a69559093",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date). Art. 13 of the decree, as published in the Gazette of 21 May 1999, puts arts. 3 to 7 into force on the first day of the fifth month after publication, so 1 October 1999. Art. 2 and art. 1 started on 1 July 1999. Both dates are long past, so current application does not change, but the historical start date of this article is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that this article (arts. 3-7 group) entered into force on 1 October 1999 under art. 13, and that 1 July 1999 is the date for the rest of the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, read in full (7.1 to 7.5) to check wording and the absence of amendments"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header (entry into force note, Walloon repeal) and art. 13"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, art. 72 repeal and art. 73 transitional rule"
+        }
+      ],
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes annexes 1 to 4 (drawings of panels, beacons, devices and barrier): not captured by the text extraction; the device types they define were not checked",
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the record's stated unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "c735d67e5a2c531226804059db12bbdc664e4bf4a76610dd4bd46f1a69559093",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors that carry out or signal works on public roads in Belgium are actors of this rule where the 1999 decree still applies (Flanders and Brussels; in Wallonia only under the art. 73 transitional rule); regional force after 1 June 2027 is an open limitation.",
+        "blind": true
+      },
+      "notes": "Art. 7.1.3 checked: type II annex 3 device on the works vehicle; warning vehicle about 500 m ahead with the type I annex 3 device, A31 and possibly F79. The open question of cumulation with 7.1.1/7.1.2 is kept as a limitation. The annex 3 device content is not text-extracted."
+    },
+    {
+      "propositionId": "lk-f74d15f1-dd26-485a-b540-f56eba0b8d07",
+      "inputSha256": "762ba1a28864c37ab42efaad1c6517695466dfc91bab8de746a855028b485ccf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date). Art. 13 of the decree, as published in the Gazette of 21 May 1999, puts arts. 3 to 7 into force on the first day of the fifth month after publication, so 1 October 1999. Art. 2 and art. 1 started on 1 July 1999. Both dates are long past, so current application does not change, but the historical start date of this article is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that this article (arts. 3-7 group) entered into force on 1 October 1999 under art. 13, and that 1 July 1999 is the date for the rest of the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abafdf72cefc4c0239451b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5 read in full (5.1 to 5.3) and art. 6.4"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5 read in full (5.1 to 5.3) and art. 6.4"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5 read in full (5.1 to 5.3) and art. 6.4"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header and art. 13"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header and art. 13"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, arts. 72-73"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree of 16 December 2020, arts. 72-73"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-452e9784-44b3-46c1-b228-00a94cebaa3a": "f8b2382afee2ffe9b6dfbdaf2495dcc1a85ed2320e2167ba2163a499d5c697bd"
+      },
+      "unreadSources": [
+        "gazette-1999-05-21-works-signalling-annexes annexes 1 to 4 (drawings of panels, beacons, devices and barrier): not captured by the text extraction; the device types they define were not checked",
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the record's stated unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "762ba1a28864c37ab42efaad1c6517695466dfc91bab8de746a855028b485ccf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors that carry out or signal works on public roads in Belgium are actors of this rule where the 1999 decree still applies (Flanders and Brussels; in Wallonia only under the art. 73 transitional rule); regional force after 1 June 2027 is an open limitation.",
+        "blind": true
+      },
+      "notes": "Art. 5.2 checked in full: lighter signalling only with a corridor of at least 1.00 m, otherwise art. 5.1; 5.2.1 (> about 20 m) and 5.2.2 (< about 20 m) are the two length branches of the same regime with the shared 1.00 m gate, so they are kept together (justified non-split). DEPENDS_ON lk-452e9784 is bound to its current digest. Name panel is in lk-00efb3a4."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.2
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle fr-a5d23565-f725-4896-991e-242d3adcaeca. The Gazette PDF text, the Justel consolidated decree (full text), the cited Road Code passage and Walloon decree arts. 72-73 were read. lk-48ffbf0a was attested non-blind because of known review exposure."
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e8b08a8a210d39b4c91bad3a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "a7fa2c33067a41a11af2931a37f8e1e34ffb01d6",
+  "startedAt": "2026-12-25T02:29:35Z",
+  "completedAt": "2026-12-25T02:36:19Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": ["lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9938 propositions (worktree at main a7fa2c33067a with the correction); no warning names the changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9938 records, 4244 edges: 0 error(s), 60 warning(s), 0 dependency cycle(s); no warning names the changed record"
+    },
+    {
+      "command": "validate.proposition fr-5f004d3c-2081-453c-8367-b2bfea2068b5 and validate.history fr-b0ced476-43db-41f7-8cc2-c21134618cd9",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main a7fa2c33067a (expectedDigests matched, only INFO DIFFERS_FROM_MAIN); history requires an IMPROVEMENT chain 8a1507096388 -> 8591f903eb74"
+    }
+  ],
+  "notes": "Only lk-9324ce56 is assigned (IMPROVE). Both Opus final reviews raised the same MAJOR finding on /limitations/2; both are resolved by quoting the archived Energy Decree art. 11.1/1.2. No split or merge; no twin record found with the same false limitation (lk-0bb54cf8 and the SPLIT original lk-e4f5b18a do not state it).",
+  "items": [
+    {
+      "propositionId": "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328",
+      "inputSha256": "8a15070963880aae80233deb3f921fb81f6414bed500fdcecfcd372262fcc235",
+      "outputSha256": "8591f903eb74abe7006327d73aea4862b4f66825356c0678bea7c510819af4bd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "evidenceIds": ["e11"],
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation states that the archived flemish-energy-decree-2009 holds only the table-of-contents entry of Energy Decree art. 11.1/1.2 and not its text, and that the qualifying building automation and control systems must therefore not be inferred. That is wrong: the archived Codex JSON holds the full text of art. 11.1/1.2 in its version from 21 March 2026 (passage p-919799b66148ab8069308a60, the same passage that lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3 cites). Its first and second subparagraphs say which systems are meant. Non-residential buildings with heating, air-conditioning or combined systems above 290 kW must have them by 31 December 2025, and above 70 kW from 31 December 2029. The systems must at least be able to monitor, log and analyse energy use continuously, benchmark efficiency and detect losses, communicate and interoperate with connected technical building systems, and monitor indoor environmental quality. Exemption c) of art. 5.16.3.3, § 3, 4° refers to exactly these systems. So the record calls archived binding evidence for its exemption condition unavailable and leaves that condition unstated.",
+          "proposedCorrection": "Replace the Energy Decree sentence in the limitations. Cite flemish-energy-decree-2009 p-919799b66148ab8069308a60 (art. 11.1/1.2, version from 21 March 2026) and state in exception c) that the building automation and control systems meant are those of art. 11.1/1.2, first and second subparagraphs (the required capabilities 1° to 4°). Optionally link lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3. Keep open whether a given building's system meets them. Keep the statement that VLAREL art. 6, 1°, f) was not read if that remains true.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Replaced the false limitation (/limitations/2) with a dated LR5 line stating that flemish-energy-decree-2009 holds the full text of Energy Decree art. 11.1/1.2 in its version from 21 March 2026 (version 1540859, passage p-919799b66148ab8069308a60). Exception c) and the title now state the systems meant: those that 'kunnen ten minste' 1° to 4° of the second paragraph (e15-e19), with the first paragraph's 290 kW/70 kW requirement (e14) and the fourth paragraph's exemption power for air-conditioning systems above 70 kW (e20, e21) quoted. Following claude-w25-rev-b, whether exemption c) also requires the building to fall within the first paragraph's output thresholds is kept open, as is whether a given system meets the capabilities; no earlier version of art. 11.1/1.2 is archived, so its wording from 1 January to 20 March 2026 is stated as unknown. VLAREL art. 6, 1°, f) remains unread and is still stated as such.",
+          "resolutionEvidence": [
+            "e11",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "p-919799b66148ab8069308a60"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says the archived flemish-energy-decree-2009 holds only the table-of-contents entry of art. 11.1/1.2 and not its text, so the building automation and control systems that qualify for exemption c) are not stated and must not be inferred. That is wrong: the archived source holds the full text of art. 11.1/1.2 (passage p-919799b66148ab8069308a60, version from 21 March 2026). Its second paragraph defines the systems referred to in the first paragraph as able at least to (1°) continuously monitor, log, analyse and allow adjustment of energy use, (2°) benchmark the building's energy efficiency, detect efficiency losses of technical building systems and inform the person responsible for the facilities about improvement options, (3°) communicate with connected technical building systems and other appliances and be interoperable across proprietary technologies, devices and manufacturers, and (4°) monitor indoor environmental quality. Its fourth paragraph empowers the Flemish Government to exempt buildings meeting the first and second paragraphs from regular inspection of air-conditioning systems above 70 kW, which exemption c) implements. The record therefore leaves a material exemption condition unknown on a false evidence statement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Replace the art. 11.1/1.2 limitation: cite flemish-energy-decree-2009 p-919799b66148ab8069308a60 and state in exception c) that the systems referred to are building automation and control systems able at least to do the four functions of art. 11.1/1.2, second paragraph. Keep open, as a limitation, whether exemption c) also requires the building to fall within the first paragraph's output thresholds (more than 290 kW until 31 December 2029, more than 70 kW from then); the text does not settle that.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Replaced the false limitation (/limitations/2) with a dated LR5 line stating that flemish-energy-decree-2009 holds the full text of Energy Decree art. 11.1/1.2 in its version from 21 March 2026 (version 1540859, passage p-919799b66148ab8069308a60). Exception c) and the title now state the systems meant: those that 'kunnen ten minste' 1° to 4° of the second paragraph (e15-e19), with the first paragraph's 290 kW/70 kW requirement (e14) and the fourth paragraph's exemption power for air-conditioning systems above 70 kW (e20, e21) quoted. Following claude-w25-rev-b, whether exemption c) also requires the building to fall within the first paragraph's output thresholds is kept open, as is whether a given system meets the capabilities; no earlier version of art. 11.1/1.2 is archived, so its wording from 1 January to 20 March 2026 is stated as unknown. VLAREL art. 6, 1°, f) remains unread and is still stated as such.",
+          "resolutionEvidence": [
+            "e11",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "p-919799b66148ab8069308a60"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "flemish-energy-decree-2009, Energy Decree art. 11.1/1.2, version 1540859 from 21 March 2026 (the only archived version), read in full"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energy Decree art. 11.1/1.2 versions before 21 March 2026 (not archived)",
+        "VLAREL art. 6, 1°, f) (recognition of the airco energy expert): not read",
+        "Further requirements for building automation and control systems under art. 11.1/1.2, fifth paragraph (Energiebesluit): not assessed for this record",
+        "Belgian Official Gazette texts of VLAREM II and the Energy Decree: not archived; Codex Vlaanderen consolidations read instead"
+      ],
+      "notes": "Exemption c) now states the archived art. 11.1/1.2 capabilities; open points kept as limitations.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ]
+}

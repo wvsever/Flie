@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-b616b826-2441-4851-b39f-0743e4257166",
+  "kind": "exception",
+  "title": "Flemish Energiebesluit art. 9.1.21 (version from 23 February 2017): the EPB requirements do not apply to a building with an environmental permit for urban-development acts of limited duration, if the total duration of that permit is at most two years",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+      "versionId": "1285886",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De EPB-eisen zijn niet van toepassing voor gebouwen waarvoor een omgevingsvergunning voor stedenbouwkundige handelingen voor bepaalde duur, met toepassing van artikel 68, tweede lid, van het decreet van 25 april 2014 betreffende de omgevingsvergunning verleend wordt en voor zover de totale duur van die omgevingsvergunning van bepaalde duur twee jaar niet overschrijdt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+      "passageId": "p-365da706bb21bf99ad62338b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 9.1.21. ( 23/02/2017 - ... )"
+    }
+  ],
+  "actor": {
+    "text": "Permit holder or builder of a building with a temporary permit.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Does not have to meet the EPB requirements for that building.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The environmental permit for urban-development acts is granted for a limited duration under art. 68, second paragraph, of the decree of 25 April 2014 on the environmental permit.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The total duration of that permit does not exceed two years.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Version from 23 February 2017; the consolidation of 7 January 2027 still shows it without an end date.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "At most two years, counted as the total duration of the temporary permit.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "The text does not say that it carries out the power for \"temporary constructions\" of Energy Decree art. 11.1.4, 6° (lk-fc118191-f2d9-475f-9930-09d04bffe484). Whether a temporary construction outside this article is exempt stays UNKNOWN.",
+    "How an extension of the permit beyond two years is treated is not stated beyond the words \"total duration\".",
+    "Archived wording only (Codex Vlaanderen); the Belgian Official Gazette texts were not read, except the decree of 29 May 2026 as archived.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
+      "evidenceIds": ["e1"],
+      "note": "Successor for the exemption of art. 9.1.21, from the same archived text."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2017-02-23",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of the archived Codex version of art. 9.1.21. An earlier wording may have applied before."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The consolidation of 7 January 2027 shows no end date."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

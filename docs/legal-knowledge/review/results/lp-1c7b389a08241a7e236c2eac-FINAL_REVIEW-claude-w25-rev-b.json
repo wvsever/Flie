@@ -1,0 +1,850 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1c7b389a08241a7e236c2eac",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "be6efde4e6906af6590863556d500dfc65443519",
+  "startedAt": "2026-12-25T08:10:05Z",
+  "completedAt": "2026-12-25T08:17:32Z",
+  "assigned": [
+    "lk-37e7279f-d1f8-4723-b71b-e666aec9fba3",
+    "lk-5280a753-5a7d-4ad3-89f5-a24605298174",
+    "lk-8c0c6658-07a0-4680-8eb0-39532428a2df",
+    "lk-968f587f-38f2-4304-9bf1-ee3089524766",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+    "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+    "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+    "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd",
+    "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+    "lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3",
+    "lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246",
+    "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37e7279f-d1f8-4723-b71b-e666aec9fba3",
+      "inputSha256": "9d4d29e8b59e69b16643d6b2d7f25f5a690a1b4c8ca0c3ba60c4bd591161e8f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-699d0fa4901312a54e95c50f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-fa710dd1-de81-4f31-94ea-a18eec06d186": "ca0ab2cc68ce04c0cff40273c2bacd6ea7f728d7a9464b8b7f75bf838301a174"
+      },
+      "unreadSources": [
+        "Ministerial rules on the form and content of the VEKA notice (art. 9.2.6/2, fourth paragraph): none archived",
+        "flemish-nonresidential-energy-guidance and flemish-nonresidential-renovation-obligation (agency guidance, not law; read only in the quoted excerpts)"
+      ],
+      "attestation": {
+        "propositionSha256": "9d4d29e8b59e69b16643d6b2d7f25f5a690a1b4c8ca0c3ba60c4bd591161e8f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns or holds a real right, long lease or building right on a large non-residential unit (offices, depots) to be demolished as a whole can rely on this exemption.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.6/2, third and fourth paragraphs, read in full in version 1483079 (from 7 September 2023) and in the Codex consolidation valid on 7 January 2027 (same wording). Actor, cumulative conditions, VEKA notice timing and five-year proof are stated correctly; guidance (six years, transfer) is kept as context only. EXCEPTION_TO lk-fa710dd1 bound at its current digest. lk-fa710dd1 restates this exemption in its exceptions as a qualifier of the duty (and still names the split original lk-c8fc7cc6 as holder); that is a stale cross-reference in the duty record, not a separate duplicate rule."
+    },
+    {
+      "propositionId": "lk-5280a753-5a7d-4ad3-89f5-a24605298174",
+      "inputSha256": "1fe85f7fc2b59b9433369e9dc20d7cbdd0f2dc53471138bf01d0553017802b9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The record is an exception to sections 4.5.2 to 4.5.5 but has no EXCEPTION_TO edge to the ACTIVE records stating those sections (for example lk-244cdb32-86ef-4e82-9ea9-ab0ee7ccec02 and lk-04df1663-0249-4eb2-82e1-7fe0f1dbad36 for art. 4.5.3.1, lk-eeb5571d-c9fe-4113-a95e-64b13acde096 and lk-69b5cdc1-de6f-4fa3-94e9-b7c312cec20a for art. 4.5.4.1), so retrieval of those noise limits does not surface the construction-works carve-out through the graph; those records mention art. 4.5.1.1 only in text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add EXCEPTION_TO edges from this record to the ACTIVE records stating sections 4.5.2 to 4.5.5.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22a96af34aa7779253a26a02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b7ae6217e86f24e31c9bb9a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (not read; the Codex consolidations were used)",
+        "Mobile machinery noise rules and municipal police regulations (not archived for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "1fe85f7fc2b59b9433369e9dc20d7cbdd0f2dc53471138bf01d0553017802b9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operating classified installations and carrying out building, demolition or road works are directly concerned by the carve-out of sections 4.5.2 to 4.5.5 during the actual works.",
+        "blind": true
+      },
+      "notes": "Art. 4.5.1.1 § 2 read in full; Verified against the archived VLAREM II consolidation (flemish-vlarem-ii-1995) and the Codex consolidation of 13 December 2026 (same wording, no later version). No other ACTIVE record states § 2."
+    },
+    {
+      "propositionId": "lk-8c0c6658-07a0-4680-8eb0-39532428a2df",
+      "inputSha256": "79ff4d44da0f5bd992348c48bda22691dd553a89f5f3837f89ee85763488dd39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-22a96af34aa7779253a26a02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b7ae6217e86f24e31c9bb9a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (not read; the Codex consolidations were used)"
+      ],
+      "attestation": {
+        "propositionSha256": "79ff4d44da0f5bd992348c48bda22691dd553a89f5f3837f89ee85763488dd39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation (depot, workshop, crusher) is an operator under chapter 4.5.",
+        "blind": true
+      },
+      "notes": "Art. 4.5.1.1 § 1 read in full; Verified against the archived VLAREM II consolidation (flemish-vlarem-ii-1995) and the Codex consolidation of 13 December 2026 (same wording, no later version). The note that § 2 does not name § 1 is correctly marked as a reading of the wording. No other ACTIVE record states § 1."
+    },
+    {
+      "propositionId": "lk-968f587f-38f2-4304-9bf1-ee3089524766",
+      "inputSha256": "9a701ac9c06905674cf2014f524e7bfc9ff06923f3206cee390a1eff801ce4b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42346bc451cc6d84066dafe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e34df77c3fc8ae915b09fe24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8d94daf02c3fa770fadd97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddf0de2f9790279597933031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-331b2274535fbb4520fc2a3f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-98f4cfe41fe103718b5d4037",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a732b6a0e8dee6ec7d6c2189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-099eb7ec7d377d3a1f246522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-604229024e4224915f19692b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0f51fcce82edca127be4d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a9c05863872fd03c8cd9894",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-243232e6ddf8b41cee082a2c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (not read; the Codex consolidations were used)",
+        "VLAREM I classification list rubrics 16 and 17.1.2 (not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "9a701ac9c06905674cf2014f524e7bfc9ff06923f3206cee390a1eff801ce4b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company storing gases at its depot under rubric 16 or 17.1.2 is the operator who must keep these certificates.",
+        "blind": true
+      },
+      "notes": "Arts. 5.16.1.5 § 4 and 5.17.3.1.5 § 4 and the scope articles 5.16.1.1 § 1 and 5.17.3.1.1 § 1 read in full; Verified against the archived VLAREM II consolidation (flemish-vlarem-ii-1995) and the Codex consolidation of 13 December 2026 (same wording, no later version). Only the split original lk-f765182f (SPLIT) states the same text."
+    },
+    {
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "inputSha256": "f340d170b36b64fb37b150ca1dbcc2bd2916b2939bc751b62bb1d033002a738b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-30ed0be3a58bfa7ee522a6b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0d82d27d97c82f95c9bc70f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbcc3e8af818211a685ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caf03d8689a4368b86adcbd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 1 February 2018 and STS 71-1 (not archived)",
+        "Flemish Government decree of 4 February 2022 on the single desk, art. 3, second paragraph, 7° (not read)",
+        "Energiebesluit premium articles 6.4.1/1 and 6.4.1/5 (not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "f340d170b36b64fb37b150ca1dbcc2bd2916b2939bc751b62bb1d033002a738b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cavity-wall insulation contractors sign the attestation and carry out work whose conformity conditions the premium for applications in the stated window.",
+        "blind": false
+      },
+      "notes": "Art. 2, 2°, a) to i), arts. 1, 7 and 8 of the ministerial decree of 26 June 2025 and arts. 7 and 8 of the ministerial decree of 25 February 2026 read; every technical and evidence item and the historical application window (1 July 2025 to 28 February 2026) match the archived text. Records lk-8751857c (2022 decree) and lk-243bac97 (2026 decree) state other instruments, not duplicates. Kind 'obligation' for premium eligibility conditions is a known modelling choice shared with the sibling records."
+    },
+    {
+      "propositionId": "lk-a9d363f1-98f7-4f42-b5a7-414d97c6654b",
+      "inputSha256": "3579a3b6a416f27dbffcfb313a32a68ae82e57affbca2c871c7adbc7c14d50cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d360f98437f68fcd9fc93be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0690ae9181521b68213c38a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef67659c7afa999ab347cb8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-nonresidential-renovation-obligation and flemish-renovation-obligation-circular-omg-veka-2022-1 (agency guidance, not law; read only in the cited excerpts)",
+        "Ministerial method for calculating the 5% renewable share (none archived)",
+        "Earlier versions of art. 9.3.1 before 1 September 2026 (not in the archived Codex item)"
+      ],
+      "attestation": {
+        "propositionSha256": "3579a3b6a416f27dbffcfb313a32a68ae82e57affbca2c871c7adbc7c14d50cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that acquires, or takes a long lease or building right on, a whole non-residential building of large units (offices, depots) bears this duty as owner, opstalhouder or erfpachter.",
+        "blind": true
+      },
+      "notes": "Art. 9.3.1 (version 1546003, from 1 September 2026) read in full, with arts. 9.3.2, 9.3.3, 9.3.7, art. 74, 75 and 95 of the decree of 12 December 2025 and arts. 43 and 69 of the decree of 29 May 2026; § 4 trigger, 5% share, six-year term, § 5 exception and the art. 9.3.2 exemptions (heritage exemption limited to §§ 1 and 2) are stated correctly, and the missing transitional rule is kept UNKNOWN. Guidance ('or label E', full exemption for a single unit) is marked as guidance. No other ACTIVE record states § 4."
+    },
+    {
+      "propositionId": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+      "inputSha256": "9884c2ac4749fa55e73dd207fbf7966812bc4274ebbb1e9561f48518b845830b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the art. 60 trigger a 'heating-related change of use', but art. 60 covers a change of use after which energy is used to reach a specific indoor temperature, which for energy-intensive storage of plant products can be cooling; the conditions entry states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Replace 'heating-related change of use' in the title with 'change of use after which energy is used to reach a specific indoor temperature'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56a1f1f17216c9b1d595ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15ef61010a63f2ed1f3f9182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00565a6330a6f753b1e3658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92cced5dc829154bafc7e07",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-412d894f-cb25-4ef8-962b-2ed92f30262d": "5db1ea68a51e920bbe92495f8a13e432719d68fc7c267a5b3e8e46b41559fc51"
+      },
+      "unreadSources": [
+        "Energiebesluit annexes VII and X (values not read)",
+        "Versions of arts. 1 and 58-60 before those archived (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9884c2ac4749fa55e73dd207fbf7966812bc4274ebbb1e9561f48518b845830b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies build and renovate such agricultural buildings and must deliver the stated U-values; the formal duty rests on the EPB declarant.",
+        "blind": true
+      },
+      "notes": "Arts. 52 to 61 of the ministerial decree of 28 December 2018 read in full in the archived consolidation, with the art. 1 definitions cited; U-values, element coverage per trigger, the annex VII and X references, the art. 53 ventilation exemption and the non-application of art. 54 are correct. DEPENDS_ON lk-412d894f bound at its current digest. No other ACTIVE record states arts. 58-60."
+    },
+    {
+      "propositionId": "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd",
+      "inputSha256": "723b6c7c76e72cb88e605c03bf5b00fa095a9d228fe2e439daf8599e817eee0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b6bd54ce2227a44c9f78ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bd2265465864ebf8c63819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d54c48a933c041df3713af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-205b4fe2d1eedc4aa2055279",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Omgevingshandhavingsbesluit of 23 May 2025, annex 1, art. 24 (not read; the record does not turn it into a claim)"
+      ],
+      "attestation": {
+        "propositionSha256": "723b6c7c76e72cb88e605c03bf5b00fa095a9d228fe2e439daf8599e817eee0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that keeps PCB-containing devices (for example old transformers or capacitors on its premises) is a holder; it is not a holder merely by working near another holder's device.",
+        "blind": false
+      },
+      "notes": "VLAREMA art. 5.2.8.4 § 1 (single archived version 1191420 from 1 June 2012), art. 5.2.8.11, art. 5.2.8.5 (version 1431641) and the art. 1.2.1, § 2, 40° and 63° definitions read; 'as soon as possible' and the unsettled relation to art. 5.2.8.11 are stated correctly. The archived 2026 VLAREMA amendment does not touch subsection 5.2.8. lk-815cb006 and lk-9a2100d0 state other points, not duplicates."
+    },
+    {
+      "propositionId": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+      "inputSha256": "8d2597ca73bfcda63b1f52041a052bca927525e89fe94f8c4bc1d246541761ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387e9b784799e5769207b266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ad35c8629c887f47aa568c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energiedecreet art. 11.1/1.2 before 21 March 2026 (not archived)",
+        "Ministerial calculation method for nominal output and ministerial system requirements (none archived)",
+        "flemish-nonresidential-energy-guidance (agency guidance, not law; read only in the cited excerpt)"
+      ],
+      "attestation": {
+        "propositionSha256": "8d2597ca73bfcda63b1f52041a052bca927525e89fe94f8c4bc1d246541761ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning or holding a real right on a non-residential building (or its HVAC systems) above the thresholds bears this duty; an HVAC contractor is not the duty-bearer by installing.",
+        "blind": true
+      },
+      "notes": "Energiedecreet art. 11.1/1.2 (version 1540859 from 21 March 2026, only archived version) and Energiebesluit art. 9.4.1 (version 1546008 from 10 July 2026) read in full with art. 79 and 95 of the decree of 12 December 2025 and arts. 48 and 69 of the decree of 29 May 2026; thresholds, dates, minimum capabilities, single-installation exemption, summation rule and duty-bearer with presumption are stated with their correct start dates, and the law in force on 31 December 2025 is kept UNKNOWN. Guidance is cited as context only. The inspection-exemption power of the fourth paragraph is held in lk-05ff9af8."
+    },
+    {
+      "propositionId": "lk-fae62dbf-0ee3-4556-a1cb-a2930af3ecc3",
+      "inputSha256": "567b08886d723a2d9d27b1d7b69176b45e006cb602052f3886aa1e8bc74eb528",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "The record joined the § 1 general duty and the § 2 carve-out; it is already SPLIT into lk-8c0c6658-07a0-4680-8eb0-39532428a2df (§ 1) and lk-5280a753-5a7d-4ad3-89f5-a24605298174 (§ 2), which together cover its content. Confirmed; history only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a96af34aa7779253a26a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "successorIds": [
+        "lk-8c0c6658-07a0-4680-8eb0-39532428a2df",
+        "lk-5280a753-5a7d-4ad3-89f5-a24605298174"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (not read; the Codex consolidations were used)"
+      ],
+      "attestation": {
+        "propositionSha256": "567b08886d723a2d9d27b1d7b69176b45e006cb602052f3886aa1e8bc74eb528",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operating classified installations and carrying out building, demolition or road works are concerned by art. 4.5.1.1.",
+        "blind": false
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT). Its content matches art. 4.5.1.1 §§ 1 and 2 as archived; the split is correct and complete: lk-8c0c6658 states § 1 and lk-5280a753 states § 2. No further action on this record."
+    },
+    {
+      "propositionId": "lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246",
+      "inputSha256": "d07b4e8f5b778320337abc5d123d78d1d2b63e0d255854ee4d1297a123967105",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42346bc451cc6d84066dafe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e34df77c3fc8ae915b09fe24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8d94daf02c3fa770fadd97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddf0de2f9790279597933031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-331b2274535fbb4520fc2a3f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-98f4cfe41fe103718b5d4037",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-604229024e4224915f19692b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f51fcce82edca127be4d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a613ed7a2e04360c2a3b4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7223c8d77071559d2b125a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee501086fc19440841a13c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a732b6a0e8dee6ec7d6c2189",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-099eb7ec7d377d3a1f246522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-573066ce750d2ea496e6145b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending VLAREM II (not read; the Codex consolidations were used)",
+        "VLAREM I classification list rubrics 16 and 17.1.2 (not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "d07b4e8f5b778320337abc5d123d78d1d2b63e0d255854ee4d1297a123967105",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company storing flammable (GHS02) gases at its depot under rubric 16 or 17.1.2 is the operator bound by the equipotential bonding rule.",
+        "blind": true
+      },
+      "notes": "Arts. 5.16.1.5 § 3 and 5.17.3.1.5 § 3, the group definition of art. 5.17.3.1.1 § 4 and the scope articles read in full; Verified against the archived VLAREM II consolidation (flemish-vlarem-ii-1995) and the Codex consolidation of 13 December 2026 (same wording, no later version). Only the split original lk-f765182f (SPLIT) states the same text."
+    },
+    {
+      "propositionId": "lk-ffc94f5c-fdc7-4a45-aae4-585209748dc7",
+      "inputSha256": "46f379575dbe0cb914489a9c6290984eb9fe4cdebee4c0aaf08b5ec23fa26924",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "explanation": "Art. 9.3.2, second paragraph, reads 'deel uitmaakt van een stads- of dorpsgezicht'; the record renders it 'part of a protected townscape', adding 'protected', which the text does not state for the townscape limb.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Render as 'part of a townscape or village view (stads- of dorpsgezicht)' without adding 'protected', or note that the wording is the decree's own.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d360f98437f68fcd9fc93be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0690ae9181521b68213c38a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b151dc99fd85a1b9b88c7b0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef67659c7afa999ab347cb8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "flemish-nonresidential-renovation-obligation and flemish-renovation-obligation-circular-omg-veka-2022-1 (agency guidance, not law; read only in the cited excerpts)",
+        "Earlier versions of art. 9.3.1 and art. 9.3.2, second paragraph, before 1 January 2026 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "46f379575dbe0cb914489a9c6290984eb9fe4cdebee4c0aaf08b5ec23fa26924",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acquiring, or taking a long lease or building right on, a small non-residential unit in a building not transferred as a whole (or a mixed building) bears this label duty as owner, opstalhouder or erfpachter.",
+        "blind": true
+      },
+      "notes": "Art. 9.3.1 §§ 1-5 read in full (version 1546003), with arts. 9.3.2, 9.3.3 and the amending provisions; the point b) labels D, C, C, B, A per deed date, the § 3 option, the § 5 exception and the art. 9.3.2 exemptions match the text, and the time limits of the amendments are kept UNKNOWN. No other ACTIVE record states § 2, second paragraph, b)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.7
+    }
+  ],
+  "notes": "Blind final review of changed revisions. Blind false for lk-992bb2c9, lk-cfb5da7d and lk-fae62dbf (knownReviewExposure); limitations of several records describe earlier reviews of earlier digests, not of these digests. Every record was verified against the archived binding text read locally from the main checkout at the base commit."
+}

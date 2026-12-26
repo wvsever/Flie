@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eb328ed83b8dbfa3270d54b3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:40:31Z",
+  "completedAt": "2026-12-24T15:49:44Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "sourceSha256": "a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766"
+    }
+  ],
+  "assigned": ["lk-f36d7316-5635-453d-9749-0356eb219ef4"],
+  "items": [
+    {
+      "propositionId": "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+      "inputSha256": "5bf987187189ea28f2a6779209a6add2710e83dccec0982f5377625711ff0538",
+      "outputSha256": "1a904525e541df23516e40e658641406600d8f6246c1e053958a302aa62292c8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three independently amendable rules of art. 5 with different triggers and consequences: the use restriction to the holder's own business with direct liability for subcontractors (§ 1, first paragraph), the duty to be able to show the authorisation and the notification proof on site (§ 1, second paragraph), and the per-job use criteria with the regular-permit fallback (§ 2). The parallel NINF art. 66, § 1 was already split into separate records for the own-activity/subcontractor rule (lk-7ff0d588-464f-4cf9-bed6-64443aee17bb) and the on-site showing duty (lk-148fdf4b-7510-4720-b31f-e4df6862da01).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: (a) art. 5, § 1, first paragraph (own business only; holder directly liable to the City for subcontractors), (b) art. 5, § 1, second paragraph (authorisation and art. 5, § 3 notification proof can always be shown on site), (c) art. 5, § 2 (cumulative criteria a-e per different job, no more than 5 consecutive calendar days and 20 m per job; any other occupation applied for in time through the regular permit procedure).",
+          "resolutionNote": "Verified in the archived PDF (SHA-256 a7c88563...470766), passages p-a301c20102e6ea7068ee8858 and p-c63309678f8ba7539302fb9f: art. 5, § 1, first paragraph ('De jaartoelating mag enkel gebruikt worden voor de eigen bedrijfsactiviteiten ... rechtstreeks aansprakelijk voor de naleving van dit reglement.'), § 1, second paragraph ('De jaartoelating moet steeds ter plaatse voorgelegd kunnen worden, evenals het bewijs van melding overeenkomstig artikel 5,§3.') and § 2 (criteria a-e per different job and 'Elke inname ... moet tijdig via de reguliere vergunningsprocedure aangevraagd worden.') are separate rules with different triggers. Split into lk-1de6a659-0dad-43f1-853c-ab6890f0535a (§ 1, first paragraph), lk-b69d6621-c605-459e-8fb6-39a1dccbd3d2 (§ 1, second paragraph) and lk-a322feac-95d1-4081-8cbe-ca0721aef401 (§ 2), each with SPLIT_FROM and the original quotations; the original is SPLIT with successorIds and keeps its text, second opinion and history.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-a301c20102e6ea7068ee8858",
+            "p-c63309678f8ba7539302fb9f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] 'Any occupation not meeting these criteria must be applied for in time through the regular permit procedure' is a consequence or fallback route, not an exception to the use criteria.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the regular-permit sentence to conditions or a consequence statement in the art. 5, § 2 successor.",
+          "resolutionNote": "In successor lk-a322feac-95d1-4081-8cbe-ca0721aef401 the regular-permit sentence (e5 of the original, e3 of the successor) is a condition giving the route for occupations outside the criteria, with the art. 2 definition 'Reguliere vergunningsprocedure: de procedure voor het bekomen van een voorafgaande schriftelijke vergunning zoals vereist door het politiereglement op de privatieve ingebruikneming van de openbare weg van de Stad Gent.' quoted (passage p-e8a02fb793e424093205045d); its exceptions list is empty.",
+          "resolutionEvidence": ["e5", "p-c63309678f8ba7539302fb9f", "p-e8a02fb793e424093205045d"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins separately amendable rules of art. 5, §§ 1-2 with different triggers: (1) the authorisation may be used only for the holder's own business activities, with the holder directly liable to the City for subcontractors (§ 1, first paragraph); (2) the duty to be able to show the authorisation and the art. 5, § 3 notification proof on site at all times (§ 1, second paragraph), a separate document-carrying duty triggered by an on-site check; and (3) the occupation criteria of § 2 (E1 signs, construction or removal deliveries, minimal traffic obstruction, 5 consecutive calendar days, 20 m, no signalling change, no vehicle parking, per job, with the regular-permit fallback). The parallel art. 66, § 1 of the Ghent NINF regulation is kept in the corpus as separate records for these same parts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into three successors: art. 5, § 1, first paragraph (own business only; holder directly liable for subcontractors); art. 5, § 1, second paragraph (authorisation and notification proof can be shown on site at all times); art. 5, § 2 (occupation criteria per job and the regular-permit procedure for any other occupation). Keep the original as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as f1, from the same art. 5, §§ 1-2 text.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-a301c20102e6ea7068ee8858",
+            "p-c63309678f8ba7539302fb9f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a301c20102e6ea7068ee8858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8a02fb793e424093205045d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 2 definition of the regular permit procedure, successor lk-a322feac-95d1-4081-8cbe-ca0721aef401"
+        },
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5, § 3 notification"
+        },
+        {
+          "passageId": "p-d2be7ab781e3bf58f7df885b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5, § 6 sticker use by subcontractors"
+        },
+        {
+          "passageId": "p-88201575c1ae0024afe49f5f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3, § 1 different jobs"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment, evaluation outcome (art. 9) or repeal of the 2018 Ghent parking annual authorisation regulation after the archived copy: not archived."
+      ],
+      "notes": "Split into three atomic successors. The successor for § 2 cross-refers to lk-4a39188c-ed04-4655-b3e9-187007d8d19c for the prior written permit duty of the Ghent police regulation on private occupation of the public road (archived copy, last amended 20 December 2021, arts. 1-5 read); neither regulation sets a term for 'tijdig'. No record has a typed edge to the original; lk-dd912544-4523-442d-9b18-113d7a7dc9ae names it only in a limitation (unassigned, not edited).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-1de6a659-0dad-43f1-853c-ab6890f0535a",
+        "lk-b69d6621-c605-459e-8fb6-39a1dccbd3d2",
+        "lk-a322feac-95d1-4081-8cbe-ca0721aef401"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9648 propositions (worktree at main ece1a45cfb05 with the split); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9648 records, 3810 edges: 0 error(s), 36 warning(s), 0 dependency cycle(s); no warning names a changed or new record; register 0 errors"
+    },
+    {
+      "command": "validate.proposition fr-51ad52a3-6e41-4a8e-b5a7-4ad13b033e24 and validate.history fr-85947f2a-2ff2-44bb-a3ae-b955d54619f8",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main ece1a45cfb05 (expectedDigests matched; only INFO DIFFERS_FROM_MAIN/NEW_RECORD and the expected IMPROVEMENT_CHAIN_REQUIRED warning); 3 new successor records"
+    }
+  ],
+  "notes": "Final-review findings of claude-w25-rev-a and claude-w25-rev-b (package lp-5ad7d3aabd2442c83216477c) on lk-f36d7316 handled against the archived Ghent parking PDF: split into three successors (redo of the earlier improvement lp-b74c0900dfb766e8ea1f675a on current main, with new successor IDs). No record has a typed edge to the split original."
+}

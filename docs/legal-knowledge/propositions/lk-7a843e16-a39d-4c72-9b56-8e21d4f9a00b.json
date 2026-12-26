@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
   "kind": "obligation",
   "title": "After 4.5 hours of driving a driver takes a break of at least 45 minutes, or 15 and then 30 minutes within that driving period (Regulation (EC) No 561/2006, Article 7)",
@@ -115,6 +115,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Mits de verkeersveiligheid niet in gevaar komt en teneinde een geschikte stopplaats te kunnen bereiken, mag de bestuurder afwijken van de artikelen 6 tot en met 9, voorzover zulks nodig is om de veiligheid van personen, van het voertuig of van zijn lading te waarborgen. De bestuurder moet uiterlijk bij aankomst op een geschikte stopplaats aard en reden van een dergelijke afwijking met de hand aantekenen op het registratieblad of op een afdruk van zijn controleapparaat of in het dienstrooster."
+    },
+    {
+      "id": "e12",
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+      "passageId": "p-c229ad25139764327c724ff8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<KB 2025-03-07/02, art. 1, 005; Inwerkingtreding : 19-03-2025>"
+    },
+    {
+      "id": "e13",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-1e91e318ee20845929306966",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "02006R0561 — NL — 31.12.2024 — 005.001"
     }
   ],
   "actor": {
@@ -176,5 +196,18 @@
     "LR5 improvement 2026-12-23: split break tied to the driving period, driving period defined, the occasional-passenger and multi-manning rules and the Belgian Article 40 list added with quotations. Review reset because the digest changed.",
     "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im4): the departure allowed by Article 12, the definition of a break in Article 4(d) and the open point on Article 14 were added. Not yet independently reviewed."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-03-19",
+      "evidenceIds": ["e12", "e13"],
+      "note": "Latest start among the quoted parts: Art. 40 of the Royal Decree of 17 October 2016 has its archived wording from 19 March 2025, as the Justel footnote shows; the amending decree of 7 March 2025 is not archived, so its own start clause was not read. The first two paragraphs of Art. 7 of Regulation (EC) No 561/2006 are original text of 2006; the paragraphs marked for Regulations (EU) 2020/1054 and 2024/1258 are in the consolidation of 31 December 2024 and applied by that day at the latest. Point (o) of Art. 40 ended on 31 August 2026, as the record says; the rule itself continues. The rule very probably applied earlier."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived texts show no end date for the rule; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

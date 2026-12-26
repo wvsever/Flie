@@ -787,12 +787,18 @@ def package_binding_blockers(root, members):
     return blockers
 
 
-def declared_result_blockers(result, raw, digests, registry, passages):
+def declared_result_blockers(result, raw, digests, registry, passages, *, partial=False):
     """Check asserted bindings, not the legal disposition or a reported source gap.
 
     The legacy result protocol did not require these passage bindings. Preserve
     historical compatibility while enforcing explicit snapshots in both versions.
+
+    `partial` is for publishing an accepted ordinary review of which some records, or records they depend on, changed
+    since. While it still holds a current item, its outdated items are not checked: the gate ignores them. A review
+    without any current item keeps the complete check.
     """
+    current = (protocol.current_items(result, digests)
+               if partial and result["phase"] != "IMPROVEMENT" and result.get("reviewPurpose") != "ADVERSARIAL" else set())
     blockers = []
     snapshots = collections.defaultdict(set)
     for row in result.get("sourceSnapshot", []):
@@ -806,9 +812,11 @@ def declared_result_blockers(result, raw, digests, registry, passages):
         return blockers
     for item in result["items"]:
         pid = item["propositionId"]
+        if current and pid not in current:
+            continue
         bound = item.get("dependencyDigests", {})
         for target, digest in sorted(bound.items()):
-            if digests.get(target) != digest:
+            if digests.get(target) != digest and not current:  # a current objection outlives its dependencies
                 blockers.append({"code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
                                  "propositionId": pid, "dependencyId": target,
                                  "expectedDigest": digests.get(target), "actualDigest": digest})
@@ -878,6 +886,13 @@ def fresh_publication_blockers(root, paths, result_paths=()):
     indexed = {f"{queue.RESULTS}/{name}": result for name, result in snap["results"]}
     incoming = dependency_incoming(raw)
     writers_index = protocol.writer_index(indexed.values())
+    # A review published with quality assessments stays all or nothing: those bind the same records.
+    assessed = set()
+    for rel in paths:
+        try:
+            assessed.add(json.loads((root / rel).read_bytes()).get("resultReference"))
+        except (OSError, ValueError, AttributeError):
+            continue  # reported as ASSESSMENT_INVALID below
     blockers = []
     for rel in result_paths:
         result = indexed.get(rel)
@@ -885,7 +900,8 @@ def fresh_publication_blockers(root, paths, result_paths=()):
             blockers.append({"code": "RESULT_INVALID", "resultPath": rel})
             continue
         blockers.extend({"resultPath": rel, **detail} for detail in
-                        declared_result_blockers(result, raw, digests, snap["sources"], passages))
+                        declared_result_blockers(result, raw, digests, snap["sources"], passages,
+                                                 partial=rel not in assessed))
     for rel in paths:
         details = []
         try:

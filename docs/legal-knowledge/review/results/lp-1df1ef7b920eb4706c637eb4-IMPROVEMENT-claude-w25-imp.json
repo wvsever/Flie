@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1df1ef7b920eb4706c637eb4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+  "startedAt": "2026-12-24T22:13:23Z",
+  "completedAt": "2026-12-24T22:24:27Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-e7248871-bd1f-4bc8-9d07-1ff05c5ff524",
+    "lk-f1993458-f6e7-4a14-9f63-a95dbebde12d",
+    "lk-f2b89e3e-a739-47f1-bbe6-43070cdbed6e",
+    "lk-f8309631-9650-4389-a7f3-c58ea029d981"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; worktree at main 53460f639680 with the 4 corrections and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9795 records, 4036 edges, 0 errors, 0 dependency cycles, 48 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-276d3bda-d637-4310-bd5b-3bcf1ed8fbf1 and validate.history fr-0b37d831-1602-4e4a-a44f-11b0913a5d6d",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main f8fae55dc4b5, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-1df1ef7b920eb4706c637eb4, fence 2356 (scope improvement:lp-8f4f1fef5343767309b4d048), routed by improvement.plan fr-b9627b7f-688a-4763-b8f2-509600b68720. Findings handled: GPT-6.2 chatgpt-p1-011-20261214-review and the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and -b. lk-f2b89e3e split into lk-0f0dee11-e17e-46dd-a63b-b6578eb35cd0 and lk-f4efb026-1a3d-40da-8cfd-f7d80ea10c3c (review null, no secondOpinions); three records corrected. No typed edge in the corpus points to lk-f2b89e3e. Twins not edited (outside the package): lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a (art. 13.3.2) and lk-173306d3-0bd3-4950-8187-c0f8d78e4d7a (art. 13.3.3) state Vlaamse Nutsregulator fines without the art. 13.3.1, § 2 preconditions; lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f holds art. 13.3.1, §§ 1 and 5 but not § 2.",
+  "items": [
+    {
+      "propositionId": "lk-e7248871-bd1f-4bc8-9d07-1ff05c5ff524",
+      "inputSha256": "f72b08c8ea8e855b241864b479083a76a66b2569c30cae573bac1846ac8b58bc",
+      "outputSha256": "f547ca7d2e679c94cbc26bc79bb1fc645cb5af20417f4059ed5fa9ef1fbf69b0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.3.1 §2 expressly includes the art. 13.3.4 fine and requires the applicable default-notice and hearing or proper summons procedure and absence of manifest disproportion; those safeguards are missing from the sanction claim.",
+          "proposedCorrection": "Link the art. 13.3.1 procedural conditions and the actual §3 deadlines in arts. 6.1.2 and 6.2.2. Preserve non-attributable delay defense and operator-specific scope.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted; verified in art. 13.3.1, § 2, first paragraph (version 1540867 from 21 March 2026): 'De Vlaamse Nutsregulator kan de persoon die in gebreke werd gesteld overeenkomstig § 1 en werd gehoord of daartoe naar behoren werd opgeroepen, een van de administratieve geldboetes, vermeld in artikel 13.3.2, 13.3.3, 13.3.4 of 13.3.6, opleggen', with the no-manifest-disproportion duty, and § 3 (reasoned registered letter). Added as conditions with quotes e2 to e5; the § 1 notice and § 5 sixty-day payment are linked by DEPENDS_ON to lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f. The difference between 'legt ... op' (art. 13.3.4) and 'kan' (art. 13.3.1, § 2) is stated, not resolved. The reconnection deadlines themselves are fixed by the Flemish Government under arts. 6.1.2, § 3 and 6.2.2, § 3; those implementing rules were not read and stay unknown (limitation). The non-attributable-delay defence and operator scope are kept.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-9d3fc8f968acf69ff3990a5d",
+            "p-0c8acf75d03b48670a47760c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 13.3.1 §2 first paragraph (version 1540867 from 2026-03-21) provides that the Vlaamse Nutsregulator 'kan' impose the fines of arts. 13.3.2, 13.3.3, 13.3.4 or 13.3.6 only on a person who was put on notice in writing under §1 and was heard or duly summoned, and must avoid a manifest disproportion; §3 requires a reasoned registered letter and §5 payment within sixty days. The record presents the EUR 1,000 per day fine as imposed directly on every overrun without these procedural preconditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions citing art. 13.3.1 §§1-3 (prior written notice of default, hearing or due summons, proportionality, reasoned registered notification) and the sixty-day payment period of §5, with a quote from passage p-9d3fc8f968acf69ff3990a5d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in art. 13.3.1, § 2, first paragraph (version 1540867 from 21 March 2026): 'De Vlaamse Nutsregulator kan de persoon die in gebreke werd gesteld overeenkomstig § 1 en werd gehoord of daartoe naar behoren werd opgeroepen, een van de administratieve geldboetes, vermeld in artikel 13.3.2, 13.3.3, 13.3.4 of 13.3.6, opleggen', with the no-manifest-disproportion duty, and § 3 (reasoned registered letter). Added as conditions with quotes e2 to e5; the § 1 notice and § 5 sixty-day payment are linked by DEPENDS_ON to lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f. The difference between 'legt ... op' (art. 13.3.4) and 'kan' (art. 13.3.1, § 2) is stated, not resolved.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-9d3fc8f968acf69ff3990a5d",
+            "p-0c8acf75d03b48670a47760c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation refers to commencement '1 September 2026 for article 11.2/2.1', which is unrelated to art. 13.3.4 (version from 2026-03-21).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Remove the unrelated article 11.2/2.1 reference.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted; art. 13.3.4 (version from 21 March 2026) has nothing to do with art. 11.2/2.1; the reference was removed from the first limitation, which now names the two quoted versions.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 13.3.1 § 2 lets the Vlaamse Nutsregulator impose the art. 13.3.4 fine only on a person who was first put on notice in writing under § 1 and was heard or duly summoned, and requires that there be no manifest disproportion between the facts and the fine; the record presents the EUR 1,000/day fine as imposed directly on any deadline overrun.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 13.3.1 §§ 1-2 (version 1540867) as conditions: prior written notice of default, hearing or due summons, and the no-manifest-disproportion limit; optionally note notification by registered letter (§ 3) and payment within 60 days (§ 5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; verified in art. 13.3.1, § 2, first paragraph (version 1540867 from 21 March 2026): 'De Vlaamse Nutsregulator kan de persoon die in gebreke werd gesteld overeenkomstig § 1 en werd gehoord of daartoe naar behoren werd opgeroepen, een van de administratieve geldboetes, vermeld in artikel 13.3.2, 13.3.3, 13.3.4 of 13.3.6, opleggen', with the no-manifest-disproportion duty, and § 3 (reasoned registered letter). Added as conditions with quotes e2 to e5; the § 1 notice and § 5 sixty-day payment are linked by DEPENDS_ON to lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f. The difference between 'legt ... op' (art. 13.3.4) and 'kan' (art. 13.3.1, § 2) is stated, not resolved.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-9d3fc8f968acf69ff3990a5d",
+            "p-0c8acf75d03b48670a47760c"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation refers to commencement '1 September 2026 for article 11.2/2.1', which has no connection to art. 13.3.4.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Remove the unrelated art. 11.2/2.1 reference.",
+          "resolutionNote": "Accepted; the unrelated art. 11.2/2.1 commencement reference was removed.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25ab17a2d359ba8d5e4db6b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d3fc8f968acf69ff3990a5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8acf75d03b48670a47760c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3084e3419ea2cb18623c37c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb590e63e26543e5a031a654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151e38afd70b887a2ec0ad18",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f": "f8cd39eb86d75ddf6a070f84fa227b3f18abc12490f97a31ae4a0b8e54f5cf63"
+      },
+      "unreadSources": [
+        "Flemish Government implementing rules fixing the reconnection deadlines under arts. 6.1.2, § 3 and 6.2.2, § 3 of the Energy Decree: not read; the record does not state them.",
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 13.3.1, §§ 2 and 3 preconditions added as conditions; DEPENDS_ON lk-12f97244 (art. 13.3.1, §§ 1 and 5); unrelated art. 11.2/2.1 reference removed."
+    },
+    {
+      "propositionId": "lk-f1993458-f6e7-4a14-9f63-a95dbebde12d",
+      "inputSha256": "72a985f9a5d91bf705b88c4eab0347177aee94c526dd031f9c65dc7ec40223bd",
+      "outputSha256": "551932288cce6053be5e6301cc38e7a5a33bbdbd49a2f8f158be6c9441d2f85d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.4.4 §2 requires the one-time extension to be communicated by a reasoned registered letter addressed to the applicant, not merely a reasoned extension. The remedy is limited to the specified fines.",
+          "proposedCorrection": "Add registered-letter extension modality and preserve separate §3 arithmetic-error procedure and §5 payment rules as distinct remedies.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolutionNote": "Accepted; art. 13.4.4, § 2, third paragraph (version 1540874) reads 'Met een met redenen omklede aangetekende brief, gericht aan de indiener van het verzoek, kan de bevoegde ambtenaar de voormelde termijn eenmalig verlengen met dertig dagen.' The action now states that modality. The § 3 ten-day error notice and the § 5 payment rules (lk-0b7217f0-81d4-4656-8ca6-4361c905c44c) are named as separate remedies in the limitations.",
+          "resolutionEvidence": [
+            "e3",
+            "p-5af851b30e6a433aad9e3ebd",
+            "p-df1add3a1a9b777cbb0dce5d",
+            "p-7e6d6aad92de359afb3a5cca"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The action joins the addressee's 15-day request period, the suspensive effect, the officials' 30-day (+30) decision period and the deemed-granted rule; one procedure in one paragraph, but two actors.",
+          "resolution": "DISMISSED",
+          "proposedCorrection": "Optionally split the officials' decision period and deemed-granted rule from the addressee's request period.",
+          "resolutionNote": "Not split: art. 13.4.4, § 2 is one procedure in one paragraph ('Het verzoek schorst de bestreden beslissing'; the 15-day request period; the 30-day decision period with one 30-day extension; 'Als de beslissing niet binnen de gestelde termijn is verzonden, wordt het verzoek geacht te zijn ingewilligd'); the deemed grant is the consequence of the officials' period for the same request, so the parts cannot be applied independently. The reviewer marked the split optional.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5af851b30e6a433aad9e3ebd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb745408580e498276a93947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df1add3a1a9b777cbb0dce5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e6d6aad92de359afb3a5cca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: action states the reasoned registered letter for the one-time extension; § 3 and § 5 named as separate remedies."
+    },
+    {
+      "propositionId": "lk-f2b89e3e-a739-47f1-bbe6-43070cdbed6e",
+      "inputSha256": "b148eeb43bc4a3a42238077b7fc2f12ef784365a31f7c5c21d5436d22a1b1966",
+      "outputSha256": "6b96c9ae5e98b3f66c78ef69a305f50798dd43eaa9d96c03064e1746ff53108e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 13.2.1 of the Energy Decree states no penalty level. For facts from 1 September 2026, Criminal Code Book I art. 78 §1 requires reading the penalty as a level penalty and fixes the fine minimum and maximum at the amounts in the special law multiplied by 8 (EUR 8 to 4,000); for earlier facts the fine is increased by the surcharges of the Act of 5 March 1952 applicable at the time. The record gives only the nominal EUR 1-500 and one month to one year, so the stated quantity is not the applicable penalty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "criminal-code-book-1-introduction-act-2024-02-29 art. 78 (passage p-2c025f9cf55afa75c207eb8e)",
+          "proposedCorrection": "Add the art. 78 reading: from 1 September 2026 fine EUR 8 to 4,000 (x8) and the penalty read as a level penalty under art. 78 §1; flag that a maximum of one year imprisonment lies on the boundary of art. 78 §1, 7° (level 2) and 8° (level 1) and leave the level unresolved unless an authoritative source settles it; for earlier facts apply the surcharges of the 1952 Act; add a relationship to the art. 78 record if one exists.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; art. 13.2.1 (version 1507411) states no penalty level ('Worden gestraft met een geldboete van een tot vijfhonderd euro en/of een gevangenisstraf van één maand tot één jaar'); Criminal Code Book I art. 77 applies Book I to special laws and art. 78, § 1 multiplies the fine by 8 for facts from its entry into force on 1 September 2026 (art. 38), which open question 49 confirms. Each successor states the nominal penalty, the reading 8 to 4,000 euro, art. 78, § 6 (no heavier penalty) and, for earlier facts, the surcharges of the Act of 5 March 1952 (not computed). The level stays UNKNOWN: one year falls under both 7° ('een jaar gevangenisstraf tot ten hoogste drie jaar', level 2) and 8° ('acht dagen gevangenisstraf tot ten hoogste twaalf maanden', level 1); § 5 (no mitigating circumstances) applies under either point and the archived decree has no art. 85 clause.",
+          "resolutionEvidence": [
+            "e1",
+            "p-a9a31b0952c59888273f8658",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] Two distinct offences (obstructing investigations or information duties, and unlicensed supply) are combined; only the first concerns ordinary companies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Consider splitting the obstruction/information offence from the unlicensed-supply offence.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (and raised to a split by the second reviewer): 1° and 2° are separate offences with different actors (anyone obstructing or bound to inform under the decree, against anyone supplying without a supply licence). Split into lk-0f0dee11-e17e-46dd-a63b-b6578eb35cd0 (1°) and lk-f4efb026-1a3d-40da-8cfd-f7d80ea10c3c (2°).",
+          "resolutionEvidence": ["e2", "e3", "p-a9a31b0952c59888273f8658"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 13.2.1 sets no penalty level; from 1 September 2026 Criminal Code Book I art. 78 § 1 (applied to special laws and regulations by art. 77) requires the fine to be read as the decree amount multiplied by 8 (EUR 8 to 4,000), and for facts before that date the surcharge decimes then in force apply. The record gives only the nominal EUR 1-500.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the nominal decree fine and its reading under Criminal Code Book I art. 78 § 1 from 1 September 2026 (x8: EUR 8-4,000) and, for earlier facts, the surcharge decimes then applicable; state the penalty level as derived from art. 78 § 1 (the one-year maximum sits on the boundary of 7° and 8°, so leave the level unknown if not settled) and that the maximum imposed may not exceed the decree penalty (§ 6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; art. 13.2.1 (version 1507411) states no penalty level ('Worden gestraft met een geldboete van een tot vijfhonderd euro en/of een gevangenisstraf van één maand tot één jaar'); Criminal Code Book I art. 77 applies Book I to special laws and art. 78, § 1 multiplies the fine by 8 for facts from its entry into force on 1 September 2026 (art. 38), which open question 49 confirms. Each successor states the nominal penalty, the reading 8 to 4,000 euro, art. 78, § 6 (no heavier penalty) and, for earlier facts, the surcharges of the Act of 5 March 1952 (not computed). The level stays UNKNOWN: one year falls under both 7° ('een jaar gevangenisstraf tot ten hoogste drie jaar', level 2) and 8° ('acht dagen gevangenisstraf tot ten hoogste twaalf maanden', level 1); § 5 (no mitigating circumstances) applies under either point and the archived decree has no art. 85 clause.",
+          "resolutionEvidence": [
+            "e1",
+            "p-a9a31b0952c59888273f8658",
+            "p-9a6e1377e8647755f16c613a",
+            "p-2c025f9cf55afa75c207eb8e",
+            "p-f0803676ea34e8a468ce19c1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The record bundles two distinct offences with different actors and triggers: 1° obstructing VNR/Government verifications or withholding/falsifying required information (anyone bound under the decree) and 2° supplying electricity or gas to connected customers without a supply licence (suppliers).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split into one record per offence (13.2.1, 1° and 13.2.1, 2°), each with the common penalty clause and the art. 78 reading; point 3° is repealed ('...').",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the text supports the split: point 1° ('zij die krachtens dit decreet verrichte verificaties of onderzoeken ... hinderen, weigeren de informatie te verstrekken ...') and point 2° ('zij die elektriciteit of aardgas leveren ... zonder over een leveringsvergunning te beschikken') have different actors and conduct; 3° is repealed ('...'). Split into lk-0f0dee11-e17e-46dd-a63b-b6578eb35cd0 (1°) and lk-f4efb026-1a3d-40da-8cfd-f7d80ea10c3c (2°), each with the common penalty clause and the art. 78 reading; the original is marked SPLIT.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-a9a31b0952c59888273f8658"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9a31b0952c59888273f8658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eecf350562805ad30a86e1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-872740d7eda3b54a70223c28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 March 1952 on criminal surcharges: the number of surcharge decimes applicable before 1 September 2026 was not computed.",
+        "Energy Decree provisions imposing the information duties and the supply licence requirement: not read for this record."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-0f0dee11-e17e-46dd-a63b-b6578eb35cd0 (art. 13.2.1, 1°) and lk-f4efb026-1a3d-40da-8cfd-f7d80ea10c3c (art. 13.2.1, 2°), each with the Criminal Code Book I art. 78 reading; original marked SPLIT.",
+      "successorIds": [
+        "lk-0f0dee11-e17e-46dd-a63b-b6578eb35cd0",
+        "lk-f4efb026-1a3d-40da-8cfd-f7d80ea10c3c"
+      ]
+    },
+    {
+      "propositionId": "lk-f8309631-9650-4389-a7f3-c58ea029d981",
+      "inputSha256": "fc6bd8bc4ea5726c24f1e42fe71d2d923a45d7e059e483742c3e11eb9132f056",
+      "outputSha256": "a9404773c1397eb71d71e048be5fde09cd46d30f3aabd97edea269f1bb8835e6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] The statutory prohibition and two categories are supported, but construction relevance depends on actual classification as a private distribution network and the interaction of separate network regimes. The exact cross-reference procedures and classification remain unverified.",
+          "proposedCorrection": "Keep as a conditional classification reference; reconcile distinct crossing procedure with lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f, verify classification and arts. 4.1.27–4.1.28 before any operational use.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolutionNote": "Partly accepted. The classification question is now answered from the text as far as it goes: the art. 1.1.3, 101°/2 definition (version 1547365 from 13 August 2026: 'een elektriciteitslijn, aardgasleiding of net voor distributie van elektriciteit of aardgas dat niet wordt uitgebaat door een door de Vlaamse Nutsregulator aangewezen distributienetbeheerder ... en dat geen gesloten distributienet, directe lijn of directe leiding is') is added as a condition with quote e6, and the crossing consent is stated as a separate rule held in lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f. Whether a given installation is such a network depends on facts, and arts. 4.1.27 and 4.1.28 were not assessed; both stay explicit limitations. No general contractor prohibition is inferred.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e6",
+            "p-f087d6bd40bd71aa217d0238",
+            "p-73c4159b553688da0b29791b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the prohibition, its two permitted categories and the separate public-domain crossing consent and procedure rule of art. 4.7.1 §2 second and third paragraphs, which is also stated in lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f; the crossing paragraphs apply to any private distribution network and are not part of the exception itself.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Keep the prohibition and its two exceptions here and refer to the crossing-consent rule by relationship rather than restating it in conditions and exceptions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; art. 4.7.1, § 2, second and third paragraphs apply to any private distribution network ('Een privédistributienet kan een openbare weg ... alleen kruisen als hiertoe toestemming van de distributienetbeheerder verkregen is') and are not part of the first-paragraph derogation. The exception now holds only the two categories; the crossing rule is a separate condition that refers to lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The crossing condition omits the operator's 60-day decision period, extendable to 90 days with reasons, in art. 4.7.1 § 2, second paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Mention the 60/90-day decision period or point to the record that holds it.",
+          "resolutionNote": "Accepted by reference: the 60-day decision period, extendable to 90 days with reasons ('De netbeheerder beslist over de toestemming binnen een termijn van zestig dagen na ontvangst van de aanvraag'), is stated in lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f, which the crossing condition now names, instead of restating it here.",
+          "resolutionEvidence": ["e4", "p-73c4159b553688da0b29791b"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The public-domain crossing consent and the arts. 4.1.27-4.1.28 procedure are a further rule on permitted networks rather than part of the prohibition and its exceptions.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep the crossing rule as a clearly separate condition or linked record.",
+          "resolutionNote": "Accepted; the crossing consent and the arts. 4.1.27-4.1.28 procedure are now a clearly separate condition ('Separate rule, not part of the exceptions') pointing to lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f.",
+          "resolutionEvidence": ["e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-676f6c7ad2801aa2cc389340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c4159b553688da0b29791b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f087d6bd40bd71aa217d0238",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energy Decree arts. 4.1.27 and 4.1.28 and their versions: not assessed.",
+        "Belgian Official Gazette authentic texts: not read; the archived Codex consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 1.1.3, 101°/2 definition added as a condition; crossing consent stated as a separate rule referring to lk-b2e1f7af; exception narrowed to the two categories."
+    }
+  ]
+}

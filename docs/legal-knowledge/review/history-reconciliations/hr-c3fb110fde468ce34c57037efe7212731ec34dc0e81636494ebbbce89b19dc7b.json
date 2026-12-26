@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-16ff3d841cffb2728779cb7c717e746eeb151ace07bb4181aae4eed4d3fda2aa",
+        "assessmentSha256": "16ff3d841cffb2728779cb7c717e746eeb151ace07bb4181aae4eed4d3fda2aa",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      },
+      {
+        "assessmentId": "qa-2131162b70a4ea4b0d467b3c90383093cca215b7d274cb533b143bbe0eb90cd2",
+        "assessmentSha256": "2131162b70a4ea4b0d467b3c90383093cca215b7d274cb533b143bbe0eb90cd2",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "33c6be93f47473ca5adf3a1852fd73da0d29ee24d900fb5a3324fcdd4c10f6b9",
+    "propositionId": "lk-bdd58f43-6933-4f82-b34f-4157b575d534",
+    "results": [
+      {
+        "completedAt": "2026-12-23T19:45:48Z",
+        "disposition": "REJECT",
+        "itemSha256": "efdb729de08757c35661a8a77ce7fae8c63dd12f47561cdf96aef2a19feb4f6f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json",
+        "resultSha256": "6f7498d280a4c5e171e4bc12132524bd327a23fb048e01d2a3facc8350b309ce",
+        "reviewerSession": "claude-20261223-rev832"
+      },
+      {
+        "completedAt": "2026-12-17T16:04:47.087Z",
+        "disposition": "REJECT",
+        "itemSha256": "450adceb128aca62c538ac38e93f7ae6293f02817a478c36b630eb386f57bbb6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json",
+        "resultSha256": "e00415e9f7159a4e354730270000997ac12fb3f187e3a8042f335482ff2bf5d6",
+        "reviewerSession": "gpt62-lr7-agent19-20261217"
+      },
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "PASS",
+        "itemSha256": "e628560615257e9cab392a1471c474d17be0b66383492f5f071d62d047a669aa",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+        "reviewerSession": "claude-20261224-rv832b"
+      }
+    ],
+    "sourceDigests": {
+      "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    }
+  },
+  "packageId": "lp-b7802192e10a96de05468f63",
+  "fence": 2495,
+  "reviewerSession": "claude-20261224-rc832d",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["MATERIALITY", "EVIDENCE_AVAILABILITY", "SCOPE"],
+  "scope": "Compared articles 10 to 18 of the royal decree of 20 July 2026 (archived Justel text, VERIFIED) and its articles 17 and 36 with subsections 7.1.6.2 and 7.1.6.3, points a to d.1 of AREI Book 3, version 05 of 28 October 2024 (VERIFIED), which is the text before the change. Not assessed: the replacement tables of articles 31 and 33, possible changes to Book 3 between version 05 of 28 October 2024 and the 2026 decree, later corrections, and the effect on any real line.",
+  "conclusion": "The reviews read the text in the same way and use their labels for different questions. All phrases replaced by articles 10 to 13, 15 and 18 stand in the archived Book 3, and only the Dutch verb form changes. The rule that conductors under negligible tension need no resistance check already existed, as did the safety factor of at least 3. The record is therefore right to warn that this is no new exemption. REJECT expresses that a company can apply nothing here; PASS expresses that the description is correct. These do not contradict each other. The objection to the title is right: it names articles 10 to 18, while articles 14 and 16 deal with temporary lines and article 17 sets the scope of points d.1 to d.10. The objection about the open start date is also right: article 36 leads to 1 October 2026. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json": "It confirmed the substitutions and warned that the resistance check clause could not be read as an exemption without its original scope. Book 3 now supplies that scope and supports the warning. Its REJECT rests on relevance.",
+    "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json": "It compared the phrases with Book 3 and found no change of duty, value, actor or condition. The text confirms this, and also that articles 14, 16 and 17 are changes of substance. It chose REJECT because no new rule results.",
+    "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json": "It found the description and its warning correct, and noted the same title problem and date. The text supports this. It chose PASS because it measured correctness only. Its doubt about the older wording for lack of the 2023 decree is too cautious, because Book 3 version 05 lists that decree as worked in."
+  },
+  "evidence": [
+    {
+      "passageId": "p-8889de344c86fd742ed3eb6e",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 11 of the royal decree of 20 July 2026",
+      "passageSha256": "14632c3a3e5d7cec277ed2c225a155772913a3093d9abe025b4b33bc1b861317"
+    },
+    {
+      "passageId": "p-4dca679c7803382e7a285ffb",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 14 of the royal decree: foundations and temporary lines",
+      "passageSha256": "f768283e6e614f129f90416f044fef092cb824ab3958c6f37d49443c43ac31e4"
+    },
+    {
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 17 of the royal decree of 20 July 2026: scope of points d.1 to d.10",
+      "passageSha256": "b83cbe20fd383f7dd79817679b267654eab00b40c553f3eb86a743c00f7a4541"
+    },
+    {
+      "passageId": "p-28b8f4b9a707e563e567ab04",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+      "versionId": "",
+      "provision": "AREI Book 3, subsection 7.1.6.2, points a and b, text before the change",
+      "passageSha256": "b2c5ec195ebdde2c5fb336388b30d55dd863778a383a01887e8c068b123aecf1"
+    },
+    {
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 36 of the royal decree of 20 July 2026: entry into force",
+      "passageSha256": "06d139073342cd86ebc11859b6665692758625e4bb2838ca5082ce5375247d1d"
+    }
+  ],
+  "blockers": []
+}

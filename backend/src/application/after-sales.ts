@@ -23,6 +23,7 @@ import {
   type PhotoType,
 } from '../domain/photos';
 import { UUID } from '../domain/record-fields';
+import type { RepairFields } from '../domain/service-jobs';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
@@ -41,6 +42,8 @@ export interface AfterSalesPhotoView {
 }
 /** A file as listed: with the names and dates of what it refers to. */
 export interface AfterSalesView extends AfterSalesFile {
+  /** The customer who reported it from their own area (ADR 0193). */
+  readonly customerName: string | null;
   readonly siteLabel: string | null;
   readonly siteAddress: string | null;
   readonly siteArchived: boolean;
@@ -52,6 +55,12 @@ export interface AfterSalesView extends AfterSalesFile {
   readonly guaranteeEndsOn: LocalDate | null;
   readonly employerName: string | null;
   readonly photos: readonly AfterSalesPhotoView[];
+  /** What technicians recorded about it, latest first (ADR 0176). */
+  readonly repairs: readonly AfterSalesRepairView[];
+}
+export interface AfterSalesRepairView extends RepairFields {
+  readonly id: string;
+  readonly recordedByName: string;
 }
 export interface AfterSalesPhoto {
   readonly id: string;
@@ -68,6 +77,10 @@ export interface AfterSalesSweep {
   readonly reservations: readonly SweptPhoto[];
   readonly files: readonly string[];
   readonly photos: readonly SweptPhoto[];
+  /** Visits by an inspectorate (BC92, ADR 0159), swept in the same call to D1. */
+  readonly visits: readonly string[];
+  /** Their photos, and uploads abandoned for any visit. */
+  readonly visitPhotos: readonly SweptPhoto[];
 }
 
 export interface AfterSalesStore extends RecordStore<AfterSalesFields> {
@@ -84,11 +97,17 @@ export interface AfterSalesStore extends RecordStore<AfterSalesFields> {
   removePhoto(id: string, actorId: string, at: string): Promise<boolean>;
   /**
    * What the nightly run removes, in one call to D1: photos reserved before `reservedBefore`, and
-   * the oldest files closed before `beforeDay` with their photos.
+   * the oldest files closed before `beforeDay` with their photos. Likewise the visits by an
+   * inspectorate closed before `visitsBefore`, or whose site was archived before it.
    */
-  sweep(reservedBefore: string, beforeDay: LocalDate, files: number): Promise<AfterSalesSweep>;
+  sweep(
+    reservedBefore: string,
+    beforeDay: LocalDate,
+    visitsBefore: LocalDate,
+    files: number,
+  ): Promise<AfterSalesSweep>;
   /** Deletes what the sweep found, once its objects are gone, with the audit events. */
-  deleteSwept(reservations: readonly string[], files: readonly string[]): Promise<void>;
+  deleteSwept(swept: AfterSalesSweep): Promise<void>;
 }
 
 export interface AfterSalesDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
@@ -183,6 +202,12 @@ export async function removeAfterSales(
 
 // ---- Photos (ADR 0010 rules) ----------------------------------------------
 
+export interface PhotoUpload {
+  readonly fileId: string;
+  readonly photoId: string;
+  readonly declaredType: string | null;
+  readonly bytes: Uint8Array;
+}
 type PhotoOutcome = Result<{
   readonly photo: AfterSalesPhotoView;
   readonly replayed: boolean;
@@ -199,15 +224,18 @@ const photoView = (photo: AfterSalesPhoto): AfterSalesPhotoView => ({
 export async function uploadAfterSalesPhoto(
   deps: AfterSalesDeps,
   actor: Actor | null,
-  upload: {
-    readonly fileId: string;
-    readonly photoId: string;
-    readonly declaredType: string | null;
-    readonly bytes: Uint8Array;
-  },
+  upload: PhotoUpload,
 ): Promise<PhotoOutcome> {
   const allowed = await writer(deps, actor);
-  if (!allowed.ok) return allowed;
+  return allowed.ok ? storeFilePhoto(deps, allowed.value.userId, upload) : allowed;
+}
+
+/** Stores a photo for someone whose right to do so was checked: the office, or the technician. */
+export async function storeFilePhoto(
+  deps: AfterSalesDeps,
+  actorId: string,
+  upload: PhotoUpload,
+): Promise<PhotoOutcome> {
   const { fileId, photoId, bytes } = upload;
   if (!UUID.test(fileId) || !UUID.test(photoId) || (await deps.afterSales.get(fileId)) === null)
     return fail({ kind: 'not-found' });
@@ -220,7 +248,7 @@ export async function uploadAfterSalesPhoto(
   const sha256 = await deps.sha256Hex(bytes);
   const write = async (photo: AfterSalesPhoto, replayed: boolean): Promise<PhotoOutcome> => {
     await deps.objects.put(photo.objectKey, bytes, { contentType: photo.contentType });
-    await deps.afterSales.markPhotoStored(photo.id, allowed.value.userId, nowIn(deps));
+    await deps.afterSales.markPhotoStored(photo.id, actorId, nowIn(deps));
     return ok({ photo: photoView(photo), replayed });
   };
   const replay = async (existing: AfterSalesPhoto | null): Promise<PhotoOutcome> => {
@@ -258,7 +286,15 @@ export async function readAfterSalesPhoto(
   photoId: string,
 ): Promise<Result<{ readonly photo: AfterSalesPhotoView; readonly object: StoredObject }>> {
   const allowed = administrator(actor);
-  if (!allowed.ok) return allowed;
+  return allowed.ok ? photoOfFile(deps, fileId, photoId) : allowed;
+}
+
+/** A stored photo of the file, for someone whose right to read it was checked. */
+export async function photoOfFile(
+  deps: AfterSalesDeps,
+  fileId: string,
+  photoId: string,
+): Promise<Result<{ readonly photo: AfterSalesPhotoView; readonly object: StoredObject }>> {
   const photo = UUID.test(photoId) ? await deps.afterSales.getPhoto(photoId) : null;
   if (photo?.fileId !== fileId || photo.state !== 'stored') return fail({ kind: 'not-found' });
   const object = await deps.objects.get(photo.objectKey);
@@ -286,8 +322,9 @@ export async function removeAfterSalesPhoto(
 export const AFTER_SALES_FILES_PER_NIGHT = 25;
 
 /**
- * The daily run: abandoned uploads, then the files closed before 1 January of the year the
- * company's years go back to, also while the choice is off. An open file is never removed. Objects
+ * The daily run: abandoned uploads, then the files and the visits by an inspectorate closed before 1 January of the year the
+ * company's years go back to, also while the choice is off. An open file is never removed; an open
+ * visit only when its site was archived that long ago. Objects
  * go first, so a failure leaves the rows for the next night; safe to repeat.
  */
 export async function afterSalesMaintenance(
@@ -295,19 +332,24 @@ export async function afterSalesMaintenance(
     readonly choices: Pick<CompanyChoicesDeps['choices'], 'get'>;
   },
   now: string,
-): Promise<{ reservations: number; files: number; photos: number }> {
-  const { afterSalesYears } = await currentChoices(deps.choices);
+): Promise<{ reservations: number; files: number; photos: number; visits: number }> {
+  const { afterSalesYears, inspectionVisitYears } = await currentChoices(deps.choices);
   const day = localDateIn(new Date(now), await deps.companyTimeZone());
-  const { reservations, files, photos } = await deps.afterSales.sweep(
+  const swept = await deps.afterSales.sweep(
     new Date(Date.parse(now) - RESERVATION_TTL_MS).toISOString(),
     checkCutoffDay(day, afterSalesYears),
+    checkCutoffDay(day, inspectionVisitYears),
     AFTER_SALES_FILES_PER_NIGHT,
   );
-  for (const { objectKey } of [...reservations, ...photos]) await deps.objects.delete(objectKey);
-  if (reservations.length + files.length > 0)
-    await deps.afterSales.deleteSwept(
-      reservations.map(({ id }) => id),
-      files,
-    );
-  return { reservations: reservations.length, files: files.length, photos: photos.length };
+  const { reservations, files, photos, visits, visitPhotos } = swept;
+  for (const { objectKey } of [...reservations, ...photos, ...visitPhotos])
+    await deps.objects.delete(objectKey);
+  if (reservations.length + files.length + visits.length + visitPhotos.length > 0)
+    await deps.afterSales.deleteSwept(swept);
+  return {
+    reservations: reservations.length,
+    files: files.length,
+    photos: photos.length + visitPhotos.length,
+    visits: visits.length,
+  };
 }

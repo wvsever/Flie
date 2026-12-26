@@ -41,6 +41,13 @@ They are of low importance for a construction company. Growth of the record set 
 
 The ban on using an Annex XIV substance without authorisation (REACH Article 56(1)) was found only in a record that rests on VLAREM II, which applies in Flanders. No record that cites Article 56(1) itself was found.
 
+## Closing state, 24 December 2026
+
+- **Coverage:** each of the 200 assigned passages is cited by a record, covered by a published review or has a recorded outcome. That does not prove that every rule in a passage was extracted.
+- **Records:** the batch has 167 current records, including successors of split records. 47 have all required independent reviews with no open objection and 117 are rejected. Three (`lk-52b26fdd`, `lk-8f7e14cd` and `lk-ed299e8f`) have all required passes but stay held by an older blocked review of the same text; the owner decided on 24 December to keep it that way. State computed with the Factory's review rules on main `fddc36ca9`.
+- **Rejected records:** they stay rejected and were not examined again in this round.
+- **Not established:** applicability to a specific company was not checked. Points that depend on a source outside the archive stay UNKNOWN or carry a limitation; the status comment on [issue #38](https://github.com/wvsever/Flie/issues/38) lists those sources.
+
 ## All outcomes
 
 | Passage | Article | Outcome | Reason | Records |

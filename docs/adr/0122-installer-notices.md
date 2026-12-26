@@ -16,14 +16,14 @@ In Flanders an installer tells the network operator every month which solar pane
 - **Two lists for Flanders,** made in the browser from the day of installation: per month for Fluvius and per quarter for VEKA, with what is missing, a copy button, the official page and "Mark as sent". The Overview names a month or quarter that is over and not marked. It never says "late", because no filing day was found.
 - **A file for Fluvius** with the open solar panels, except those declared in full in the customer's name. Fluvius publishes the fourteen columns but not the exact header names, date form or separator. Flie uses a semicolon, a decimal comma and dd/mm/yyyy, and tells the office to compare the file with the portal's example first.
 - **Marked as sent** all or none, against the versions the office saw. A fact that changes afterwards shows "changed after it was sent" until it is marked again. It records what the office did, not that anyone accepted it.
-- **A paper for the customer,** "What you still have to declare", in Dutch, French or English, with the facts filled in and a text per device and region. For Brussels it names both moments the regulation gives and picks neither. Where no rule was found or it is not known whether a rule applies, it says so.
+- **A paper for the customer,** "What you still have to declare", in Dutch, French or English, with the facts filled in and a text per device and region. For Brussels it names both moments the regulation gives and picks neither; for solar panels and batteries it first asks for the notice before the placing (arts. 3.25, § 7, and 3.71, § 3). Where no rule was found or it is not known whether a rule applies, it says so.
 - **Kept** in `installed_devices` (migration 0172), deleted after the company's years, with its work order, or by hand. The audit names the kind of device, never the customer or the connection.
 
 ## Consequences
 
 A device is not linked to a customer account, so an administrator removes it by hand when a customer asks for erasure.
 
-Not built: lists for Brussels and Wallonia, a note on the ready-to-start check, and advice on when an oil boiler may still be placed.
+The ready-to-start check notes the network operator for Brussels ([ADR 0171](0171-open-paperwork-reminders.md)). Not built: lists for Brussels and Wallonia, and advice on when an oil boiler may still be placed.
 
 Unknown: whether Fluvius accepts the file as it is, which only a real upload shows; whether VEKA takes a file; whether the new Walloon technical regulation applies; and how long the facts should be kept. The Dutch and French texts need a native speaker's review.
 
@@ -32,3 +32,14 @@ Unknown: whether Fluvius accepts the file as it is, which only a real upload sho
 - **Sending the lists from Flie.** No public interface was found, and a real filing needs the owner's yes.
 - **Asking the national register number only for the file.** The portal can ask the office directly; Flie would hold a sensitive number for one column.
 - **A mark on the work order instead of a record per device.** One job often places panels and a battery, which need different facts.
+
+## Amendment, 24 December 2026: Brussels and Wallonia
+
+Accepted by the agent for [BC56](../belgian-construction/bc56.md). No migration. AI review, no lawyer.
+
+- **Brussels, one notice per job.** Solar panels, batteries, heat pumps and charging points of Brussels sites are listed per month of installation, to tell Sibelga about one by one (Brugel's regulation, version of 1 April 2026, art. 2.5). The Overview names them at once, also without a day of installation, because the notice comes before the placing. Work above certain sizes needs a request first, and the page says which.
+- **A charging point is also told before the placing.** Art. 3.71, § 3, says "point de recharge" in French and "opslagpunt" in Dutch, in a section on charging points. Flie follows the French text and advises the same for a battery.
+- **Wallonia, a list to follow up.** The customer declares (CWaPE's new regulation, art. I.15, § 1), so the list shows who still has to and the office records the day the customer did. The Overview never names it. According to CWaPE the regulation applies since 30 November 2026, which replaces "whether it applies" above. The Gazette itself was not read.
+- **Oil boilers outside Flanders** are on no list. When one may still be placed was already shown in the form per region; the line "not built" above was out of date.
+
+Evidence: [EV-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935](../evidence/ev-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935.md).

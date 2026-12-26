@@ -1,15 +1,12 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import type { Type } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { localToday, shiftDays } from '../shared/today';
+import { API, render } from '../testing/office-page';
 import { settle } from '../testing/settle';
 import { Bankruptcies } from './bankruptcies';
 import { claimState, claimTotal, lateUntil, type BankruptcyFile } from './bankruptcy-rules';
 import { CustomerPaymentsPage } from './customer-payments';
 import type { CollectedInvoice } from './customer-payment-rules';
 import { OfficeReminder } from './office-reminder';
+import { SitePaperworkReminder } from './site-paperwork-reminder';
 import { QuotationFollowUp } from './quotation-follow-up';
 import { groupOf, reasonCounts, type FollowUp } from './quotation-follow-up-rules';
 import { SupplierToPay } from './supplier-to-pay';
@@ -22,45 +19,6 @@ import {
 
 // BC66, BC69, BC70 and BC77 (ADRs 0133 to 0136). Every party, number and amount is invented.
 const TODAY = localToday('Europe/Brussels');
-const API = '/api/v1';
-
-/** Opens a page and answers its first readings, in the order it makes them. */
-async function render<T>(page: Type<T>, ...answers: readonly (readonly [string, object])[]) {
-  TestBed.configureTestingModule({
-    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
-  });
-  const http = TestBed.inject(HttpTestingController);
-  const fixture = TestBed.createComponent(page);
-  fixture.detectChanges();
-  const answer = async (path: string, body: object): Promise<void> => {
-    http.expectOne({ method: 'GET', url: `${API}${path}` }).flush(body);
-    await settle(fixture);
-  };
-  await settle(fixture);
-  for (const [path, body] of answers) await answer(path, body);
-  const root = fixture.nativeElement as HTMLElement;
-  const text = (within = ''): string =>
-    ((within === '' ? root : root.querySelector(within))?.textContent ?? '').replace(/\s+/g, ' ');
-  const button = (name: string): HTMLButtonElement => {
-    const found = [...root.querySelectorAll('button')].find((known) =>
-      (known.getAttribute('aria-label') ?? known.textContent).trim().startsWith(name),
-    );
-    if (found === undefined) throw new Error(name);
-    return found;
-  };
-  const click = (name: string): void => {
-    button(name).click();
-    fixture.detectChanges();
-  };
-  const fill = (id: string, value: string, event = 'input'): void => {
-    const input = root.querySelector<HTMLInputElement>(id);
-    if (input === null) throw new Error(id);
-    input.value = value;
-    input.dispatchEvent(new Event(event));
-    fixture.detectChanges();
-  };
-  return { http, fixture, root, text, button, click, fill, answer };
-}
 
 describe('CustomerPaymentsPage', () => {
   const invoice = (over: Partial<CollectedInvoice> = {}): CollectedInvoice => ({
@@ -75,6 +33,7 @@ describe('CustomerPaymentsPage', () => {
     dueOn: shiftDays(TODAY, -20),
     grossCents: 100_000,
     creditedCents: 0,
+    heldCents: 0,
     sellerName: 'Company Example',
     sellerAddress: 'Example Street 2',
     sellerVatNumber: 'BE 0000.000.000',
@@ -213,8 +172,8 @@ describe('QuotationFollowUp', () => {
     expect(
       reasonCounts([lost, { ...lost, lostReason: 'price' }, { ...lost, lostReason: 'price' }]),
     ).toEqual([
-      { reason: 'price', count: 2 },
-      { reason: null, count: 1 },
+      { reason: 'price', count: 2, grossCents: 1_000_000 },
+      { reason: null, count: 1, grossCents: 500_000 },
     ]);
   });
 
@@ -243,6 +202,26 @@ describe('QuotationFollowUp', () => {
     await settle(page.fixture);
     await page.answer('/quotation-follow-ups', { followUps: [] });
     expect(page.text()).toContain('No quotations waiting for an answer.');
+  });
+
+  it('counts how long a price holds from the day of sending, and what was lost', async () => {
+    const page = await render(QuotationFollowUp, [
+      '/quotation-follow-ups',
+      { followUps: [item(), item({ revisionId: 'r2', state: 'rejected', lostReason: 'price' })] },
+    ]);
+    expect(page.text('[data-reasons]')).toBe('Price: 1 (€5,000.00)');
+    page.click('Follow up: Roof');
+    page.click('Price holds 30 days after sending');
+    page.click('Save');
+    const request = page.http.expectOne({
+      method: 'PUT',
+      url: `${API}/quotation-revisions/r1/follow-up`,
+    });
+    // Sent fourteen days ago; nothing else was filled in by itself.
+    expect(request.request.body).toMatchObject({
+      validUntil: shiftDays(TODAY, 16),
+      askAgainOn: null,
+    });
   });
 });
 
@@ -274,6 +253,7 @@ describe('SupplierToPay', () => {
     documents: [invoice()],
     settlements: [],
     payments: [],
+    filed: [],
     truncated: false,
     ...over,
   });
@@ -488,21 +468,260 @@ describe('OfficeReminder', () => {
         quotationsToAsk: 2,
         supplierInvoicesDue: 0,
         claimDays: [shiftDays(TODAY, -1)],
+        inspectionDay: shiftDays(TODAY, 2),
       },
     ]);
     expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
       '/invoices/bankruptcies',
+      '/inspection-visits',
       '/invoices/payments',
       '/quotations/follow-up',
     ]);
     expect(page.text()).toContain('1 customer invoice is late');
     expect(page.text()).toContain('the last day for your claim was');
+    expect(page.text()).toContain('Inspection: something is due by');
+  });
+
+  it('names the last day to answer a claim, and the maintenance to plan (BC82, BC57)', async () => {
+    const none = { lateInvoices: 0, quotationsToAsk: 0, supplierInvoicesDue: 0, claimDays: [] };
+    const boiler = (id: string, buildYear: number) => ({
+      id,
+      worksiteId: 'site-1',
+      kind: 'boiler',
+      label: id,
+      fuel: 'gas',
+      powerWatts: 24_000,
+      buildYear,
+      endedOn: null,
+      visits: [{ id: `${id}-v`, kind: 'full-service', doneOn: shiftDays(TODAY, -900) }],
+    });
+    const page = await render(
+      OfficeReminder,
+      [
+        '/office-reminders',
+        {
+          ...none,
+          inspectionDay: null,
+          undeclaredHolds: [shiftDays(TODAY, -40)],
+          maintainedAppliances: 2,
+        },
+      ],
+      [
+        '/maintained-appliances',
+        { enabled: true, appliances: [boiler('a', 2020), boiler('b', 2020)] },
+      ],
+      ['/worksites', { worksites: [{ id: 'site-1', region: 'flanders' }] }],
+    );
+    expect(page.text()).toContain('declare what you owe after a creditor’s claim was');
+    expect(page.root.querySelector('a[href="/payment-holds"]')).not.toBeNull();
+    expect(page.text()).toContain('Maintenance: 2 jobs to do, the first by');
+    expect(page.root.querySelector('a[href="/maintenance"]')).not.toBeNull();
+  });
+
+  it('counts receipts to pay back and names a starter’s next category date (BC14, BC35)', async () => {
+    const none = { lateInvoices: 0, quotationsToAsk: 0, supplierInvoicesDue: 0, claimDays: [] };
+    const category = (workerId: string, startsOn: string) => ({
+      id: workerId,
+      workerId,
+      category: 'I',
+      crewLeader: false,
+      startsOn,
+    });
+    const page = await render(
+      OfficeReminder,
+      ['/office-reminders', { ...none, inspectionDay: null, receiptsToRepay: 2, starters: 3 }],
+      [
+        '/payroll/wage-categories',
+        {
+          categories: [
+            category('soon', shiftDays(TODAY, -265)),
+            category('later', shiftDays(TODAY, -30)),
+            category('left', shiftDays(TODAY, -265)),
+          ],
+        },
+      ],
+      [
+        '/workers',
+        {
+          workers: ['soon', 'later', 'left'].map((id) => ({
+            id,
+            active: id !== 'left',
+            erased: false,
+          })),
+        },
+      ],
+    );
+    expect(page.root.querySelector('a[href="/expense-receipts"]')?.textContent).toContain(
+      '2 approved receipts without a recorded repayment',
+    );
+    expect(page.root.querySelector('a[href="/payroll/wage-categories"]')?.textContent).toContain(
+      '1 date about a worker’s wage category, if they are starting out in the trade:',
+    );
+  });
+
+  it('gives a supervisor the lines of their own sites (BC52, BC84)', async () => {
+    const page = await render(SitePaperworkReminder, [
+      '/site-reminders',
+      {
+        wasteReceipts: [{ worksiteId: 's1', worksiteLabel: 'Harbour Lane', count: 2 }],
+        wasteRegister: [],
+        pollution: [{ worksiteId: 's2', worksiteLabel: 'Mill Street', happenedOn: TODAY }],
+      },
+    ]);
+    expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '/sites/s2/pollution',
+      '/sites/s1',
+    ]);
+    expect(page.text()).toContain('Harbour Lane: 2 waste removals without a receipt recorded');
+  });
+
+  it('says when the plan asks for more toilets on a site (BC80)', async () => {
+    const site = (id: string, workers: number) => ({
+      worksiteId: id,
+      worksiteLabel: `Site ${id}`,
+      others: 6,
+      planned: [
+        { date: TODAY, workers: 4 },
+        { date: shiftDays(TODAY, 3), workers },
+      ],
+    });
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+        // 10 people today: 1 toilet and 1 urinal; 11 need a second urinal.
+        plannedSites: [site('a', 5), site('b', 4)],
+      },
+    ]);
+    expect(page.text()).toContain('Site a: 11 people planned together on');
+    expect(page.text()).toContain('toilets 1, urinals 2');
+    expect(page.root.querySelector('a[href="/sites/a/facilities"]')).not.toBeNull();
+    expect(page.text()).not.toContain('Site b');
+  });
+
+  it('asks who files the return for pumped water (BC88)', async () => {
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+        pumpingReturns: 1,
+        publicLetters: 2,
+        publicAdvances: 1,
+      },
+    ]);
+    expect(page.root.querySelector('a[href="/pumping-years"]')).not.toBeNull();
+    expect(page.root.querySelector('a[href="/sites"]')).not.toBeNull();
+    expect(page.text()).toContain('before 15 March');
+    // Letters on public works (BC43).
+    expect(page.text()).toContain('2 letters on public works contracts must go out soon');
+    // An advance that did not come (BC81).
+    expect(page.text()).toContain('1 advance on a public contract was asked for');
+  });
+
+  it('lists the paperwork that is still open, with the first day to answer (ADR 0171)', async () => {
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+        wasteReceipts: Array.from({ length: 7 }, (_, index) => ({
+          worksiteId: `s${String(index)}`,
+          worksiteLabel: `Site ${String(index)}`,
+          count: index === 0 ? 2 : 1,
+        })),
+        wasteRegister: [{ worksiteId: 's0', worksiteLabel: 'Site 0', count: 3 }],
+        privacyRequests: [
+          { receivedOn: TODAY, extended: false },
+          { receivedOn: '2026-01-31', extended: false },
+        ],
+        privacyIncidents: [new Date().toISOString()],
+        privacySettingsChanged: true,
+        termsPassed: 1,
+        contractDates: 1,
+        productsToComplete: 2,
+        trainingsEnding: 1,
+        certificatesEnding: 2,
+        assessmentsToReview: [{ worksiteId: 's8', worksiteLabel: 'Site 8', count: 1 }],
+        pollution: [{ worksiteId: 's9', worksiteLabel: 'Site 9', happenedOn: '2026-01-31' }],
+        invoicesNotSent: 1,
+        asbestosNotices: [
+          { workOrderId: 'w1', title: 'Boiler', plannedOn: '2026-01-31', moved: false },
+          { workOrderId: 'w2', title: 'Roof', plannedOn: '2099-01-31', moved: false },
+          { workOrderId: 'w3', title: 'Shed', plannedOn: '2099-02-01', moved: true },
+          ...['w4', 'w5', 'w6'].map((workOrderId) => ({
+            workOrderId,
+            title: workOrderId,
+            plannedOn: '2099-02-02',
+            moved: false,
+          })),
+        ],
+        asbestosTrainings: 2,
+      },
+    ]);
+    expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '/sites/s9/pollution',
+      '/invoices',
+      '/settings/privacy-log',
+      '/settings/privacy-log',
+      '/settings/privacy-papers',
+      '/shortcomings',
+      '/quotations',
+      ...['w1', 'w2', 'w3', 'w4', 'w5'].map((id) => `/work-orders/${id}/asbestos`),
+      '/sites',
+      '/dossier',
+      '/dossier',
+      '/dossier',
+      '/hazardous-products',
+      '/sites/s8',
+      ...[0, 1, 2, 3, 4].map((index) => `/sites/s${String(index)}`),
+      '/sites',
+      '/sites/s0',
+    ]);
+    const text = page.text();
+    expect(text).toContain('Site 0: 3 waste removals of an earlier month with empty columns');
+    expect(text).toContain('Data incident: decide by');
+    expect(text).toContain('the last day to answer was');
+    expect(text).toContain('Feb');
+    expect(text).toContain('1 term you gave');
+    expect(text).toContain(
+      '“Boiler” on 31 Jan 2026: no notice recorded, and its last day was 16 Jan',
+    );
+    expect(text).toContain('“Roof” on 31 Jan 2099: tell the labour inspectorate by 16 Jan 2099');
+    expect(text).toContain('“Shed” is now on 1 Feb 2099');
+    expect(text).toContain('1 more asbestos removals with an open notice');
+    expect(text).toContain('2 workers whose asbestos training ends soon');
+    expect(text).toContain('1 worker whose diisocyanate training ends soon');
+    expect(text).toContain('Site 9: pollution we caused on 31 Jan 2026');
+    expect(text).toContain('1 invoice was refused by the Peppol provider');
+    expect(text).toContain('Site 8: 1 risk assessment to look at again');
+    expect(text).toContain('2 other safety certificates of workers end soon');
+    expect(text).toContain('2 hazardous products in use without a safety data sheet');
+    expect(text).toContain('Site 0: 2 waste removals without a receipt');
+    expect(text).toContain('Site 1: 1 waste removal without a receipt');
+    expect(text).toContain('on other sites: 2');
   });
 
   it('shows nothing when there is nothing to do', async () => {
     const page = await render(OfficeReminder, [
       '/office-reminders',
-      { lateInvoices: 0, quotationsToAsk: 0, supplierInvoicesDue: 0, claimDays: [] },
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+      },
     ]);
     expect(page.root.querySelector('[data-office-reminder]')).toBeNull();
   });

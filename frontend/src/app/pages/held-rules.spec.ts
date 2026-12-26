@@ -5,6 +5,7 @@ import {
   outstanding,
   readCents,
   releaseBy,
+  releaseInterest,
   unasked,
   type HeldAmount,
   type Release,
@@ -33,6 +34,9 @@ const held = (over: Partial<HeldAmount> = {}): HeldAmount => ({
   reference: null,
   heldOn: null,
   endsOn: null,
+  invoiceId: null,
+  supplierInvoiceId: null,
+  invoiceNumber: null,
   provisionalOn: '2026-11-20',
   finalOn: null,
   releases: [],
@@ -86,5 +90,22 @@ describe('held amounts (BC68)', () => {
     for (const wrong of ['', '0', '1.250,00', '-5', '1,234', 'much'])
       expect(readCents(wrong)).toBeNull();
     expect(centsText(125_005)).toBe('1250,05');
+  });
+
+  // Royal decree of 21 October 1971, art. 3: fifteen days, then the legal rate.
+  it('works out interest on a half of a home that was not released in time', () => {
+    const late = (over: Partial<Release>, today: string, rule: HeldAmount['rule'] = 'breyne') =>
+      releaseInterest(held({ rule }), release(over), today, []);
+    expect(late({}, '2026-12-16')).toBeNull();
+    expect(late({}, '2026-12-17')?.lines).toMatchObject([
+      { from: '2026-12-17', days: 1, cents: 50_000, rateBp: 450 },
+    ]);
+    expect(late({ releasedOn: '2026-12-26' }, '2027-03-01')).toMatchObject({
+      totalCents: 62,
+      missing: [],
+    });
+    expect(late({}, '2027-01-02')?.missing).toEqual(['2027-01-01']);
+    expect(late({ part: 'other' }, '2027-01-02')).toBeNull();
+    expect(late({}, '2027-01-02', 'contract')).toBeNull();
   });
 });

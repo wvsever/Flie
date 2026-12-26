@@ -4,7 +4,9 @@ import { ApiError } from '../api/api';
 import type { VehicleView, Worksite } from '../api/models';
 import { formatEuro } from '../shared/expense-receipts';
 import { resizeForUpload } from '../shared/photo-resize';
-import { shiftDays } from '../shared/today';
+import { localToday, shiftDays } from '../shared/today';
+import { clockOf, instantOn } from '../shared/weather-stops';
+import { DamageLetter } from './damage-letter';
 import {
   DAMAGE_DAYS,
   DAMAGE_KINDS,
@@ -18,14 +20,19 @@ import { PrintButton } from './print-button';
 import { RegisterForm, type FormField } from './register-form';
 import { RegisterPage, type Register } from './register-page';
 
+interface TermEnd {
+  readonly day: string;
+  readonly time: string | null;
+}
+
 /**
  * A file per damage or theft (BC73, ADR 0139), for administrators: the facts, the policy, the days
- * the insurer waits for, the amounts and photos, and a summary to send along. The page asks not to
+ * the insurer waits for, the amounts and photos, a summary and a letter to send. The page asks not to
  * name suspects or anybody's health. Flie knows no term of a policy and reports nothing itself.
  */
 @Component({
   selector: 'flie-damage-files',
-  imports: [RouterLink, RegisterForm, PrintButton],
+  imports: [RouterLink, RegisterForm, PrintButton, DamageLetter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .photos {
@@ -92,6 +99,13 @@ import { RegisterPage, type Register } from './register-page';
                 />
               </div>
               <div class="field">
+                <label class="field-label" for="term-unit">{{ i18n.t('damage.termUnit') }}</label>
+                <select id="term-unit" (change)="termUnit.set($any($event.target).value)">
+                  <option value="days">{{ i18n.t('damage.termUnit.days') }}</option>
+                  <option value="hours">{{ i18n.t('damage.termUnit.hours') }}</option>
+                </select>
+              </div>
+              <div class="field">
                 <label class="field-label" for="term-from">{{ i18n.t('damage.termFrom') }}</label>
                 <input
                   id="term-from"
@@ -100,11 +114,22 @@ import { RegisterPage, type Register } from './register-page';
                   (input)="termFrom.set($any($event.target).value)"
                 />
               </div>
+              @if (termUnit() === 'hours') {
+                <div class="field">
+                  <label class="field-label" for="term-at">{{ i18n.t('damage.termAt') }}</label>
+                  <input
+                    id="term-at"
+                    type="time"
+                    [value]="termAt()"
+                    (input)="termAt.set($any($event.target).value)"
+                  />
+                </div>
+              }
             </div>
-            @if (term(); as day) {
+            @if (term(); as end) {
               <p role="status" data-term>
-                {{ i18n.t('damage.termEnds', { date: withDayOff(day) }) }}
-                <button type="button" class="link-button" (click)="useTerm(day)">
+                {{ termText(end) }}
+                <button type="button" class="link-button" (click)="useTerm(end.day)">
                   {{ i18n.t('damage.termUse') }}
                 </button>
               </p>
@@ -184,6 +209,15 @@ import { RegisterPage, type Register } from './register-page';
                       }
                       <p class="small">{{ i18n.t('damage.summaryHint') }}</p>
                     </article>
+                    @if (file.closedOn === null) {
+                      <flie-damage-letter
+                        [file]="file"
+                        [policy]="policy(file)"
+                        [items]="items(file)"
+                        [photos]="photos().length"
+                        [today]="today()"
+                      />
+                    }
                   }
                 </div>
                 <div class="row-actions">
@@ -239,12 +273,22 @@ export class DamageFiles extends RegisterPage<DamageFile> {
   protected readonly photos = signal<readonly string[]>([]);
   protected readonly termDays = signal('');
   protected readonly termFrom = signal('');
-  /** The last day of the term the policy names, from the day it starts on; days counted plainly. */
-  protected readonly term = computed(() =>
-    /^\d{1,3}$/.test(this.termDays()) && this.termFrom() !== ''
-      ? shiftDays(this.termFrom(), Number(this.termDays()))
-      : null,
-  );
+  protected readonly termUnit = signal<'days' | 'hours'>('days');
+  protected readonly termAt = signal('');
+  /**
+   * The end of the term the policy names, from the day it starts on: days counted plainly, or hours
+   * that really pass, also when the clock changes. The time is null for a term in days.
+   */
+  protected readonly term = computed((): TermEnd | null => {
+    if (!/^\d{1,3}$/.test(this.termDays()) || this.termFrom() === '') return null;
+    const count = Number(this.termDays());
+    if (this.termUnit() === 'days') return { day: shiftDays(this.termFrom(), count), time: null };
+    const zone = this.company.timeZone();
+    const start = instantOn(this.termFrom(), this.termAt(), zone);
+    if (start === null) return null;
+    const end = new Date(Date.parse(start) + count * 3_600_000);
+    return { day: localToday(zone, end), time: clockOf(end.toISOString(), zone) };
+  });
   protected readonly fields = computed((): FormField[] => {
     const named = (
       list: readonly { id: string; label: string }[],
@@ -327,6 +371,11 @@ export class DamageFiles extends RegisterPage<DamageFile> {
   protected withDayOff(day: string): string {
     return dayOff(day) ? `${this.date(day)}. ${this.i18n.t('office.dayOff')}` : this.date(day);
   }
+  protected termText({ day, time }: TermEnd): string {
+    return time === null
+      ? this.i18n.t('damage.termEnds', { date: this.withDayOff(day) })
+      : this.i18n.t('damage.termEndsAt', { time, date: this.withDayOff(day) });
+  }
   protected useTerm(day: string): void {
     this.form()?.set({ name: 'reportBy' }, day);
     document.getElementById('damage-reportBy')?.focus();
@@ -334,10 +383,18 @@ export class DamageFiles extends RegisterPage<DamageFile> {
   protected label(file: DamageFile): string {
     return `${this.i18n.t(`damage.kind.${file.kind}`)}, ${this.date(file.happenedOn)}, ${file.place}`;
   }
+  protected policy(file: DamageFile): CompanyPaper | null {
+    return this.papers().find((paper) => paper.id === file.paperId) ?? null;
+  }
+  protected items(file: DamageFile): string[] {
+    return [
+      this.vehicles().find((vehicle) => vehicle.id === file.vehicleId)?.label,
+      this.tools().find((tool) => tool.id === file.toolId)?.name,
+    ].filter((name) => name !== undefined);
+  }
   protected meta(file: DamageFile): string {
     return [
-      this.papers().find((paper) => paper.id === file.paperId)?.name ??
-        this.i18n.t('damage.noPolicy'),
+      this.policy(file)?.name ?? this.i18n.t('damage.noPolicy'),
       file.claimNumber,
       file.reportedOn === null
         ? null

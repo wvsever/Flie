@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-1ee215c6-95f9-4af0-a893-dd6b185612de",
+  "kind": "deadline",
+  "title": "Fined person sends a reasoned request for remission, reduction or deferral of payment of a listed Flemish energy administrative fine by registered letter within 15 days; the request suspends the decision (Flemish Energy Decree art. 13.4.4 § 2, first and second paragraphs)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-bb745408580e498276a93947",
+      "versionId": "1540874",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 1. De betrokkene wordt van de beslissing tot het opleggen van de administratieve geldboete in kennis gesteld met een aangetekende brief met bericht van ontvangst."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-5af851b30e6a433aad9e3ebd",
+      "versionId": "1540874",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "§ 2. De ambtenaren, daartoe aangewezen door de Vlaamse Regering, beslissen over de gemotiveerde verzoeken om kwijtschelding, vermindering of uitstel van betaling van de administratieve geldboeten, vermeld in artikel 13.4.1, § 1, §§ 3, 4, 5, 6, 7 en 8, artikel 13.4.2, § 1, artikel 13.4.2/1, artikel 13.4.2/2 en artikel 13.4.3, § 1, die de betrokkene met een aangetekende brief aan hen richt. Het verzoek schorst de bestreden beslissing."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-5af851b30e6a433aad9e3ebd",
+      "versionId": "1540874",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "De in het eerste lid vermelde verzoeken worden binnen vijftien dagen, te rekenen vanaf de datum van de afgifte op de post van de in § 1, vermelde aangetekende brief, gericht aan de daartoe door de Vlaamse Regering aangewezen ambtenaren."
+    }
+  ],
+  "actor": {
+    "text": "Person concerned (betrokkene) on whom an administrative fine listed in art. 13.4.4, § 2, was imposed (art. 13.4.1, § 1, §§ 3, 4, 5, 6, 7 and 8, art. 13.4.2, § 1, art. 13.4.2/1, art. 13.4.2/2 and art. 13.4.3, § 1).",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Send a reasoned request for remission, reduction or deferral of payment of the fine by registered letter to the officials designated by the Flemish Government, within fifteen days from the date of posting of the registered letter of art. 13.4.4, § 1. The request suspends the contested decision.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The fine is one of those listed in art. 13.4.4, § 2, first paragraph: art. 13.4.1, § 1, §§ 3, 4, 5, 6, 7 and 8, art. 13.4.2, § 1, art. 13.4.2/1, art. 13.4.2/2 and art. 13.4.3, § 1.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The decision imposing the fine was notified by registered letter with acknowledgement of receipt (art. 13.4.4, § 1).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Within 15 days from the date of posting of the § 1 registered letter.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "The officials' decision period, its extension and the deemed grant (art. 13.4.4, § 2, third and fourth paragraphs) are in lk-0325382a-5fa8-40db-9502-4ecf529db6a4.",
+    "Separate remedies not stated here: the ten-day registered-letter notice of material errors and calculation errors for fines calculated under arts. 13.4.1, § 2, 13.4.2, § 2 and 13.4.3, § 2 (art. 13.4.4, § 3), and the payment period and deferral of § 5 (lk-0b7217f0-81d4-4656-8ca6-4361c905c44c). Not a general appeal period.",
+    "Computation of the period, proof of posting and the consequence of a late request are not stated in art. 13.4.4, § 2, and are UNKNOWN here.",
+    "LR5 improvement 2026-12-25: created as the request-side successor of lk-f1993458-f6e7-4a14-9f63-a95dbebde12d after two final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-5b86c1b439f675bf58a9d0d1, finding f1) found that record joined the fined person's 15-day request and the designated officials' 30-day decision with deemed grant.",
+    "Archived Codex wording only (version 1540874 from 21 March 2026, no end date, no future version archived). Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-f1993458-f6e7-4a14-9f63-a95dbebde12d",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Atomic successor: art. 13.4.4, § 2, first and second paragraphs (reasoned registered request within 15 days, suspensive effect)."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-21",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 13.4.4 of the Energy Decree. It holds the notice of the fine (§ 1), the list of fines open to a request and the 15-day term (§ 2). The act that made this version is not archived, so it is unknown whether the list of fines or the term changed on that day. Fines notified earlier may fall under an older text."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived Codex version; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

@@ -108,3 +108,19 @@ The Act of 6 April 1960, art. 4, keeps the construction works it lists off Satur
 - **Advice only.** No shift, publication, time record or export is refused, and Flie sends no letter.
 
 Not in this slice: recorded time on such a day without a planned shift; today's office for the notice and whether e-mail counts as a letter, which the texts read do not say; the works the Act does not list; the worker's own view on Today; the 360 hours of voluntary overtime.
+
+## Amendment, 24 December 2026: voluntary overtime and the recovery year
+
+[ADR 0168](0168-overtime-counters.md) adds two counters below the yearly counts: the hours above the limits while a voluntary overtime agreement ran, beside 360 a calendar year, and the PC 124 recovery year's hours beside its rest days. The counts of royal decree no. 213 above do not change.
+
+## Amendment, 24 December 2026: a worker's own catch-up rest
+
+Accepted by the agent on 24 December 2026, for what the project owner accepted with the ticket ("each worker sees their own on Today"). Built with synthetic data. An AI reading; no lawyer checked it.
+
+- **A company choice, off by default** (`workerCatchUp`, a row of `company_choice_values`; no migration). While it is off, the server sends no hours, rest days or holidays.
+- **`GET /me/catch-up-rest`** gives the signed-in worker their own daily totals of this week and the six before, their planned rest days up to six weeks ahead, and the public holidays the company recorded. It leaves out why somebody is absent and, for a replacement day, everything but the dates it names.
+- **The same rules as the office's list.** The browser works the lines out with the ledger of the 6 December amendment, so both read alike. Construction catch-up rest is not counted, as there.
+- **On Today** a card lists the Sunday or holiday worked, with until when the rest is due or the day the office planned. Rest already taken is left out, and the card is hidden when nothing is left or the phone is offline.
+- **Advice only.** The worker cannot plan rest here; the card says to ask the office when something is wrong. Nothing is stored.
+
+Not in this slice: a reminder to the worker, and hours still to recover in the recovery year.

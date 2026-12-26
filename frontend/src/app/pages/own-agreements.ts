@@ -230,7 +230,7 @@ export class OwnAgreements {
   }
 
   protected lines(one: OwnAgreement): string[] {
-    return ownAgreementLines(this.i18n, datesOf(one));
+    return ownAgreementLines(this.i18n, datesOf(one), this.today());
   }
 
   protected async add(): Promise<void> {
