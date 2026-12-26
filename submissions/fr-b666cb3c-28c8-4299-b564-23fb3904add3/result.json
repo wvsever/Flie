@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-89ebf13be241287935b2913a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a",
+  "startedAt": "2026-12-26T10:55:33Z",
+  "completedAt": "2026-12-26T11:01:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    }
+  ],
+  "assigned": [
+    "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+    "lk-4b64ca25-66e1-4051-abcb-200758f78a60",
+    "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+    "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+    "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+    "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+      "inputSha256": "d399cc1d0cfddc8368125f37705f2e4968120d2eec72fde901bf6826ae0d4170",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-924d622110d8cc3fc69d64a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3efd81747f64b514160325d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae97b754e397babd9922e77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "d399cc1d0cfddc8368125f37705f2e4968120d2eec72fde901bf6826ae0d4170",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 applies directly in Belgium; it reaches a construction company only where it classifies or labels mixtures it places on the market (manufacturer, importer, downstream user or supplier), not where it only uses labelled products.",
+        "blind": false
+      },
+      "notes": "Annex I 3.1.3.2 first three sentences quoted verbatim; actor from Art. 4(1), Art. 4(6) downstream-user reliance correctly stated as exception. One rule (classification basis); no duplicate among active records (lk-c47f390d covers 3.1.4.2, lk-bf284f5c a footnote on route extrapolation). 2024/2865 amends only Part 1 of Annex I, not 3.1.3.2. Not blind: the record text carries an LR5 improvement note describing corrections made after an earlier review, which reveals that review's conclusions."
+    },
+    {
+      "propositionId": "lk-4b64ca25-66e1-4051-abcb-200758f78a60",
+      "inputSha256": "37e28d0867ba2d0527d8c1c7c752ff964a6f830309795a5c734844a91f2743cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 29(2) with Annex I point 1.5.2.1.1(11) lets the hazard and precautionary statements for acute toxicity category 4 be left off packaging of at most 125 ml not supplied to the general public, and point 1.5.2.4.1 lets label elements be left off inner packaging of at most 10 ml in listed cases. The record states the selection principle and says label elements are not restated, so this is not material, but the 'use all applicable hazard statements' wording reads as unconditional.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to Art. 29(2) and Annex I points 1.5.2.1.1(11) and 1.5.2.4.1 for small packaging.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-924d622110d8cc3fc69d64a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3efd81747f64b514160325d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae97b754e397babd9922e77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3511dbd00ad5bf8f8be37f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c859798c1e2c414a4bada513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "37e28d0867ba2d0527d8c1c7c752ff964a6f830309795a5c734844a91f2743cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 applies directly in Belgium; it reaches a construction company only where it classifies or labels mixtures it places on the market (manufacturer, importer, downstream user or supplier), not where it only uses labelled products.",
+        "blind": false
+      },
+      "notes": "Last sentence of Annex I 3.1.3.2 quoted verbatim; supplier duty Art. 4(4). Separate consequence from the classification rule, so the split is justified; no active duplicate found. Not blind: the record text carries an LR5 improvement note describing corrections made after an earlier review, which reveals that review's conclusions."
+    },
+    {
+      "propositionId": "lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09",
+      "inputSha256": "0f80191c433187b58e92794fc23bb26eb71153b57209fcc18c12fe1ced67577a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-924d622110d8cc3fc69d64a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3efd81747f64b514160325d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae97b754e397babd9922e77b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "0f80191c433187b58e92794fc23bb26eb71153b57209fcc18c12fe1ced67577a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 applies directly in Belgium; it reaches a construction company only where it classifies or labels mixtures it places on the market (manufacturer, importer, downstream user or supplier), not where it only uses labelled products. This record is kept as SPLIT history; its successors carry the operative rules.",
+        "blind": false
+      },
+      "notes": "SPLIT history record: quotations match Annex I 3.1.3.2; the split into lk-1c0f7031 (classification basis) and lk-4b64ca25 (pictogram, signal word, hazard statements) covers its whole content and the successor edges are present. Not blind: lifecycle reason and improvement note state an earlier atomicity conclusion."
+    },
+    {
+      "propositionId": "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+      "inputSha256": "4bf1920e70df2e7b766a281195ae30d04bf46c1a4bdb560b40b19d61114acabd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "In the archived consolidation Annex VIII Part A point 2.1 defines submitters as importers and downstream users. Regulation (EU) 2024/2865 Annex IV (applicable from 1 January 2027 under its Art. 2(3), as replaced by Regulation (EU) 2025/2439 Art. 1(b)) replaces point 2.1 so that submitters are the importers, downstream users and distributors referred to in Art. 45(1 ter) and (1 quater). The UFI placement rule itself is unchanged, but the record does not mark this dated change to who is a submitter.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: from 1 January 2027 the submitter under Annex VIII includes distributors referred to in Art. 45(1 quater) (Regulation (EU) 2024/2865 Annex IV point 1(b); Art. 2(3) as amended by Regulation (EU) 2025/2439).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cc939fa2516b7c405892521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f11788dd8c44567c7244e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85de53858830bd1745a1ecdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67cc19028c4b748098ba99da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "4bf1920e70df2e7b766a281195ae30d04bf46c1a4bdb560b40b19d61114acabd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 applies directly in Belgium; a construction company is a submitter only where it places on the market, as importer or downstream user, a hazardous mixture subject to Annex VIII.",
+        "blind": false
+      },
+      "notes": "Art. 25(7), Art. 29(4 bis) and Annex VIII Part A 5.3 quoted verbatim from the consolidation. Overlaps lk-b467bd84 (Art. 29(4 bis) option, kind exception) only as an exception, which the record discloses; not a duplicate. Other UFI records (5.1, 5.2, Art. 25(8)) state different rules. Not blind: the record text carries an LR5 improvement note describing corrections made after an earlier review, which reveals that review's conclusions."
+    },
+    {
+      "propositionId": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+      "inputSha256": "bd4389ba52b578e5afb9ed79b315d348170820d04bd5c0129a0f1d3d6fdf63ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The omission in Annex II point 2.8, third paragraph, is an exception to the EUH208 labelling duty stated in active record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a, which also lists this omission among its exceptions. This reference record states only the omission, so it is not a true duplicate, but it has no edge to the duty it qualifies.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a, or a limitation naming it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b859f2b7816a2246894d8802",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "bd4389ba52b578e5afb9ed79b315d348170820d04bd5c0129a0f1d3d6fdf63ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EC) No 1272/2008 applies directly in Belgium; the omission matters to a construction company that labels isocyanate or epoxy mixtures it places on the market, and as label context for PU and epoxy products it uses.",
+        "blind": true
+      },
+      "notes": "Quotation is the M12 sentence of Annex II point 2.8 verbatim; title and limitation keep it to the substance concerned and to labelling under 2.4 or 2.5. 2024/2865 Annex II amends Parts 3 and 5 only. Blind: the record text shows no earlier review conclusion."
+    },
+    {
+      "propositionId": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+      "inputSha256": "169a53166190c2d2315d9ae79895295384f12b71f2bedf992df6c4924957a2ea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 29(2) refers to Annex I point 1.5.2, and point 1.5.2.1.1(15) provides that the hazard statements and precautionary statements linked to specific target organ toxicity after repeated exposure, category 2, need not be applied on packaging of at most 125 ml where the substance or mixture is not supplied to the general public; point 1.5.2.4.1 also lets the Art. 17 label elements be left off inner packaging of at most 10 ml in the listed cases. The record states an unqualified duty to include P314 for categories 1 and 2 and lists Art. 28 exceptions as if complete, so for small professional packs of category 2 products it overstates the duty.",
+          "evidenceIds": [
+            "e2",
+            "e8"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Add exceptions, with quotations from Art. 29(2) and Annex I points 1.5.2.1.1(15) and 1.5.2.4.1: for STOT RE category 2 not supplied to the general public P314 need not appear on packaging of at most 125 ml; label elements may be left off inner packaging of at most 10 ml in the cases of point 1.5.2.4.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7087a1f822f460abb6f42631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b3355eee7dfeec6b5a7846",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b61c16bc80b24b5b2bcc4854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ed5aebb58b9c497af03b6fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bc7e291cf9ca9767e659e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ddde2d322ae7d5e9a70d0ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6da3914aba2e8f2ef022249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be0633f716eaf9637aada202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-245c0898b0b47fbb345ce186",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae08652bf14fa74f23b7ef7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3511dbd00ad5bf8f8be37f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c859798c1e2c414a4bada513",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Delegated or amending acts to Regulation (EC) No 1272/2008 adopted after the archived consolidation 02008R1272 NL 01.07.2026 (031.001) are not archived; currency after that consolidation is unverified."
+      ],
+      "notes": "P314 row of Annex IV table 6.3 and Annex I table 3.9.5 match; Art. 22(1),(3), 28(1),(3) and the Annex IV introduction on wording variants verified. No other active record states P314. Not blind: the record text carries an LR5 improvement note describing corrections made after an earlier review, which reveals that review's conclusions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.1,
+      "detail": "run by the remote factory executor at fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 11.3,
+      "detail": "run by the remote factory executor at fb40c26d15f56871ca0b797d6a73f5a5fe3d2b1a"
+    }
+  ],
+  "notes": "Blind final review of six CLP records against the archived consolidation 01.07.2026, Regulation (EU) 2024/2865 and Regulation (EU) 2025/2439."
+}
