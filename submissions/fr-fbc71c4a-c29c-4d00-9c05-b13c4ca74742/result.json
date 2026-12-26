@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6d86ef4affab5b0281f31f57",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "3b7e8085dc1fc615ad708b37df197672408a19b6",
+  "startedAt": "2026-12-26T08:24:49Z",
+  "completedAt": "2026-12-26T08:28:10Z",
+  "assigned": [
+    "lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded",
+    "lk-f794f3ea-34b3-4df2-b3db-c049970dce22"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded",
+      "inputSha256": "e10884f95c36145fe6e1d00395aef728add7ba46451d108e5432068e541aefe5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "G6/02 § 6.1 (NL 'in vrijwaring roepen'; FR 'appeler en garantie') speaks of calling the ultimately responsible parties into warranty (a recourse/garantie claim), not of a self-standing right to be indemnified; whether such a recourse exists depends on civil and contract law that this operator procedure cannot create and that is not archived here.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Render as 'call on them and call them into warranty (recourse)' and add a limitation that any recourse right rests on civil/contract law, not on this technical prescription.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eed5f410eeda9f7a93bbccbd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 6.1 quote matches the archived Dutch text; French edition (same PDF set, read locally) says the same."
+        },
+        {
+          "passageId": "p-71634a99c6cda591ab3512ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3613b00fa08e0194093fc2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 June 1971, art. 48, and the regional gas technical regulations: not read for this record (the record already states this limitation).",
+        "Any later Synergrid edition of G6/02 or replacement DSO procedure: none archived; currency after 04/2005 unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "e10884f95c36145fe6e1d00395aef728add7ba46451d108e5432068e541aefe5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The operator procedure names the contractor (aannemer) among the parties the end user calls on for a non-conforming gas installation, which bears on construction companies that install or renovate gas installations.",
+        "blind": false
+      },
+      "notes": "Atomic one-sentence rule from § 6.1, quote exact, source force correctly stated as a network-operator technical prescription (not law). Verified the limitation about the Flemish Veiligheidscode Aardgasdistributie 2026: art. 77 repeals the RD of 28 June 1971, Justel header shows entry into force 26 July 2026, art. 72 covers the tightness check at meter opening and the conformity certificate. Parent lk-8048af7e is in lifecycle SPLIT; no other active record states the same G6/02 § 6.1 rule (the ORES connection regulation III.c.4 has a similar end-user responsibility sentence, but that is a different instrument). Attested blind false because the record's own limitations say it was split from an earlier record, which reflects an earlier review outcome; no review fields or results were read."
+    },
+    {
+      "propositionId": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+      "inputSha256": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record packs at least eleven distinct requirements of ORES sheet G-04 (meter protection, position above water installations, 2 m storage ban, no shared space with boiler/transformer/compressor/fridge, 70 cm free space, 12 cm anchoring wall, unambiguous identification across energies, following the agreed meter layout table, 1-inch transition piece for G4/G6, end of installation within 1 m, conformity and validation of the internal installation) with two different addressees (developer for the room, installer for the internal installation), and adds a binding R.T. Gaz exception that concerns only the last requirement. This is not one rule per record; sibling G-04 records from the same sheet are split by topic.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ],
+          "proposedCorrection": "Split into atomic successors, for example: (1) meter protection and position above water installations; (2) prohibition on storing flammable/toxic/corrosive products within 2 m and on sharing the space with a boiler, power transformer, compressor, fridge or freezer etc.; (3) at least 70 cm free access space and a 12 cm anchoring wall; (4) unambiguous identification of each dwelling/shop and adherence to the meter layout table fixed by ORES with the maître d'ouvrage; (5) end of the internal installation within 1 m of the meter (1-inch male threaded steel transition piece for G4/G6; other meters as agreed with ORES); (6) internal installation conforming to the standards in force and validated by an approved inspection body, with the exception for an 'installateur habilité' under R.T. Gaz art. 98 § 3 and ORES connection regulation III.c.3.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The archived Wallex page of the R.T. Gaz (12 July 2007) shows a single version 'en vigueur du 21/08/2007 au ...' and no amendment markers; whether art. 98 § 3 has since been amended or whether the CWaPE technical regulation has replaced it was not verified from an archived consolidated text.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e14"
+          ],
+          "proposedCorrection": "Add a limitation that the currency of R.T. Gaz art. 98 § 3 on the review date was not verified beyond the single Wallex version archived.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The storage ban and the no-shared-space rule are prohibitions, not conditions of the main obligation; listing them under conditions blurs the Boolean structure.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "State the prohibitions as their own record's action (see f1).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "All quotes e1-e13 match the archived text."
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1289343d104e4149bda02b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b53e00a61c8c161cf5aae5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 98 § 3 exemption for an 'installateur habilité' confirmed; read with art. 98 §§ 1-2 and the art. 2 definitions (25° installateur habilité, 30° organisme de contrôle agréé) in the archived Wallex HTML."
+        },
+        {
+          "passageId": "p-cb06f21f46cc69c17760c92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a20c0c94d6f8a565594134e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later consolidated version or amendment of the Walloon R.T. Gaz of 12 July 2007 (only the single Wallex version is archived).",
+        "Any later version of ORES sheet G-04 than version 07 (11/2021): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The sheet sets the meter-room and internal-installation preparations a developer and its gas installer must make for an ORES connection of a building with 10 or more meters, which is construction work in Wallonia.",
+        "blind": false
+      },
+      "notes": "Evidence quotes exact; source force correctly stated as an operator technical sheet; the habilitated-installer exception is correctly drawn from binding R.T. Gaz art. 98 § 3. No active duplicate found among the other G-04 records (they cover different requirements). Attested blind false because the record's own limitations record two 'LR5 improvement' edits, which reflect earlier review conclusions; no review fields or results were read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.2
+    }
+  ]
+}
