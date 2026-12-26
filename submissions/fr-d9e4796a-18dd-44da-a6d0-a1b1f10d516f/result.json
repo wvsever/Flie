@@ -1,0 +1,520 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-418349ab452ba3a203667aca",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T02:43:48Z",
+  "completedAt": "2026-12-26T02:47:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    }
+  ],
+  "assigned": [
+    "lk-4e72a1b6-9c30-4d58-bf64-821e5ad907c3",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380001",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380002",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380003",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380004",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380007",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd38000a",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd38000b",
+    "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd38000c",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4e72a1b6-9c30-4d58-bf64-821e5ad907c3",
+      "inputSha256": "78f80c92478e052a11e3ca7438ecbf6281883840788850fe09249664f568e0d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 33(1) first subparagraph combines two positive duties (training/instruction, regular checks) and one prohibition (no incitement to misuse). Kept together acceptably because Art. 33(3) treats that subparagraph as one unit for conditional liability, but a split would make the prohibition separately addressable.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Optionally split into training/check obligation and incitement prohibition, or note in a limitation that Art. 33(3) refers to the subparagraph as a whole.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "No condition states that the duty arises only for vehicles within Art. 3 of Regulation 165/2014 (vehicles subject to Regulation 561/2006, minus 561 Art. 3 exclusions such as point a bis and Member State Art. 13 derogations, e.g. Belgian RD art. 40 for arts 5-9 of 561/2006). The limitation flags it, so not blocking.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a scope condition referring to Art. 3(1) of Regulation 165/2014 and Art. 3 of Regulation 561/2006.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope of Regulation 165/2014 read"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates read"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "78f80c92478e052a11e3ca7438ecbf6281883840788850fe09249664f568e0d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company operating own-account goods vehicles within Regulation 561/2006 is a transport undertaking bound by Art. 33(1).",
+        "blind": true
+      },
+      "notes": "Quotes match Art. 33(1) first subparagraph of the archived consolidation (unamended by M1/M2). Applies from 2 March 2016 (Art. 48). No ACTIVE duplicate found: lk-776769e8 restates 561/2006 Art. 10(2), a distinct provision."
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380001",
+      "inputSha256": "0bf4bb0d6b8311156b682ce9a4c5577872914028d5aa09d6c1cbdf4b8040bf5d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b8afba4faf79fe1b54df16ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb37227a242840f9c76421a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope of Regulation 165/2014 read"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "0bf4bb0d6b8311156b682ce9a4c5577872914028d5aa09d6c1cbdf4b8040bf5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Use of tachographs by a construction company's in-scope vehicles must comply with the Regulation.",
+        "blind": true
+      },
+      "notes": "Art. 1(1) second subparagraph (B text) quoted exactly; general principle, scope set by Art. 3; limitations adequate."
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380002",
+      "inputSha256": "191e230d1211ef916e6ddf6c17564b4c730bfc3ed02ada89241d5c3c165440bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8afba4faf79fe1b54df16ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d16188b0e9457b6de9675bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "191e230d1211ef916e6ddf6c17564b4c730bfc3ed02ada89241d5c3c165440bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Driver card definition governs card duties of drivers employed by construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 2(2)(f) quoted and paraphrased correctly; unamended in archived consolidation."
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380003",
+      "inputSha256": "a37edf8679bbb0c50202bb7b202045bbda5ef660c558306354d28b2604c8dfaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d16188b0e9457b6de9675bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506532382832644847f0cab1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "a37edf8679bbb0c50202bb7b202045bbda5ef660c558306354d28b2604c8dfaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company card definition is relevant to undertakings that must use tachograph-equipped vehicles.",
+        "blind": true
+      },
+      "notes": "Art. 2(2)(j) quoted exactly; 'locked' renders Dutch 'versleuteld' acceptably (company locks); 'using' slightly softens 'moet gebruiken' but meaning preserved."
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380004",
+      "inputSha256": "ae4e1d16661a9c50968078be46eb8d57f57f19f5c3ceb87bdd7c33893c6779f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d16188b0e9457b6de9675bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506532382832644847f0cab1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "ae4e1d16661a9c50968078be46eb8d57f57f19f5c3ceb87bdd7c33893c6779f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Download definition underlies a transport undertaking's download duties.",
+        "blind": true
+      },
+      "notes": "Art. 2(2)(n) quoted and paraphrased correctly."
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd380007",
+      "inputSha256": "5b8a4355ee2d3b3bcd3628a21f62895b5977c9df4225c8b6283472f7c09536d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 5 lists fifteen functions; the record covers only the first four and says so. No other ACTIVE record found that covers the remaining functions (calibration, positioning, control monitoring, events/faults, memory and card reading, display/print/download, time, remote communication, company locks, self-tests).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Either extend to the full Art. 5 list or add a companion record; equipment requirement, low priority for construction operators.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86c9fb5414a30ab39e7ff152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49e61812548c0d5b686a8832",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-385bcba031ccc40fa740f305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "5b8a4355ee2d3b3bcd3628a21f62895b5977c9df4225c8b6283472f7c09536d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Functional design requirement for tachograph equipment, addressed to manufacturers/type approval, not a direct duty of a construction company.",
+        "blind": true
+      },
+      "notes": "Quoted items match Art. 5 (B text); record correctly flags it as a subset."
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd38000a",
+      "inputSha256": "e45ccc91072e4065a6536ccd88801a3d66c3e8bdd435825e43d1c331ffde069a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc3c3ecdbbd73986fa61c972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd6fd9aa815113bafdbb4531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e96bd0cece09bd59ea0d9a0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "e45ccc91072e4065a6536ccd88801a3d66c3e8bdd435825e43d1c331ffde069a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only if a construction company's drivers participate in an authorised Art. 21 field test of a non-type-approved tachograph.",
+        "blind": true
+      },
+      "notes": "Art. 21(2) quoted exactly; context Art. 21(1) (field tests of non-type-approved tachographs) is implied by the title."
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd38000b",
+      "inputSha256": "4fcf758519142a347d3ec96172679dfc6f4862d9c1d236ff0ee31117d1913e03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 26(7a) (inserted by Regulation 2020/1054) confers a discretionary power on the issuing authority to require card replacement; it is not an exception to another rule, so kind 'exception' and the word 'requirement' in the title are misleading.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Reclassify kind (e.g. permission/authority power) and retitle 'Issuing authority may require driver card replacement for technical specifications'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37ce49504010cb6081c1cbc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93c49f6942fd4bcef9ac5fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d59b55bd15f713238df5fbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "4fcf758519142a347d3ec96172679dfc6f4862d9c1d236ff0ee31117d1913e03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's drivers may be required by the issuing authority to replace their cards.",
+        "blind": true
+      },
+      "notes": "Quote matches Art. 26(7a) (M1) in the archived consolidation."
+    },
+    {
+      "propositionId": "lk-4f82cbb1-3d1a-4a64-a8b2-ef71cd38000c",
+      "inputSha256": "a18d96d11b0cf3ff01e4220cf8591c4ca220a73368b39999b72660ea734a1dd2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 38(2) confers a power on control officers; kind 'reference' understates it (it is an authority power, not a cross-reference).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Reclassify kind as an authority power/permission.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3625fde65ce0f62f3427e092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4880697382ed902393e8f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-480152fdff10a4d67adce12c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "a18d96d11b0cf3ff01e4220cf8591c4ca220a73368b39999b72660ea734a1dd2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's in-scope vehicle may be referred to an approved workshop after an inspection.",
+        "blind": true
+      },
+      "notes": "Art. 38(2) quoted and paraphrased correctly."
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002",
+      "inputSha256": "32ebde1fea426887bfbecc6daa555573fb24fb5f2c3c2386d41c35ab49d40e85",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record asserts no effective period although the archived act sets it: Art. 48 third paragraph makes Art. 45 apply from 2 March 2015 (earlier than the rest of the Regulation, 2 March 2016). The archived 561/2006 consolidation (31.12.2024) shows the inserted point a bis has since been replaced by Regulation 2020/1054 (M3), which adds delivery of craft-made goods and the 'not for hire or reward' condition. An amendment record without its application date and without stating that its text is superseded is temporally incomplete for this construction-relevant exemption.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add timing: Art. 45 applied from 2 March 2015 (Reg. 165/2014 Art. 48); state that point a bis as inserted was later replaced by Regulation (EU) 2020/1054 (end date of the 2014 wording not established from archived sources, Reg. 2020/1054 itself not archived) and link the current exemption record lk-f5c2a876-a39d-4c72-9b56-8e21d4f9a008.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title calls it a 'craft transport exemption'; the 2014 wording covered only materials, equipment or machinery the driver needs for work; the craft-goods limb was added only in 2020.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Retitle 'Historical insertion (2014) of tools-of-trade exemption, Art. 3(a bis) Regulation 561/2006'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da71c7dfde916c5deccfc776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c4230d14cc18760e6902c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-405db8705bb88fbe72bb0fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates read"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation 561/2006 Art. 3 current point a bis (M3) read in archived consolidation"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal texts and any amendment of Regulation 165/2014 or 561/2006 after the archived 31.12.2024 consolidations: not archived, currency after that date UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "32ebde1fea426887bfbecc6daa555573fb24fb5f2c3c2386d41c35ab49d40e85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The tools-of-trade exemption is directly relevant to construction companies' light goods vehicles up to 7.5 t.",
+        "blind": true
+      },
+      "notes": "Quote matches Art. 45(1) of Reg. 165/2014. Not a duplicate of lk-f5c2a876 (current rule vs historical amendment), but should link to it."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.7
+    }
+  ],
+  "notes": "Blind initial review against archived Dutch consolidations (31.12.2024) of Regulations 165/2014 and 561/2006 and the Belgian tachograph royal decree of 2016."
+}
