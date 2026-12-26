@@ -1,0 +1,61 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T10:14:23Z",
+  "executorCommit": "4c676817fecdbbc4c5c4f09647cb998e7482b4ab",
+  "requestCommit": "9dde317f64fb8adff090c79f785d86ac06ed5302",
+  "resourceUsage": {
+   "processCpuNanoseconds": 603371669,
+   "processPeakRssBytes": 1357283328,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 603371219,
+   "waitedChildCpuNanoseconds": 404714000,
+   "waitedChildPeakRssBytes": 1357283328
+  },
+  "runAttempt": "1",
+  "runId": "51932926269",
+  "startedAt": "2026-12-26T10:14:22Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "staged-names/lp-34ba02dbd225cc9045fce30b-IMPROVEMENT-claude-w25-imp.json",
+   "sha256": "547f1cb61dd8f86f3698fb79d45a734fde86facedeb141b113f8be15fb3be080"
+  },
+  {
+   "bytes": 6690,
+   "path": "submissions/fr-fd626154-9045-42da-b049-33a6494cefcc/propositions/lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027.json",
+   "sha256": "ced4d6bc8d9d439b2b7b895f97038c8a4ac1c24aecf4d1e4259b51cfcd69f9cf"
+  },
+  {
+   "bytes": 10531,
+   "path": "submissions/fr-fd626154-9045-42da-b049-33a6494cefcc/result.json",
+   "sha256": "13205022a5714d0fe46fae6ae2233219e5f7039e2157cba444036a44bd7ce757"
+  }
+ ],
+ "operation": "submit.result",
+ "requestId": "fr-fd626154-9045-42da-b049-33a6494cefcc",
+ "requestSha256": "6af0a21d70b3378a4255a6137b05be0f8879398d41debf65c44fff5336776a79",
+ "result": {
+  "assessments": [],
+  "corrections": [
+   "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027"
+  ],
+  "fence": 3330,
+  "next": "publish.prepare with submissionRequestIds to open a pull request branch",
+  "packageId": "lp-34ba02dbd225cc9045fce30b",
+  "phase": "IMPROVEMENT",
+  "publicationMode": "EXPLICIT",
+  "resultFile": "lp-34ba02dbd225cc9045fce30b-IMPROVEMENT-claude-w25-imp.json",
+  "reviewerSession": null,
+  "staged": [
+   "staged-names/lp-34ba02dbd225cc9045fce30b-IMPROVEMENT-claude-w25-imp.json",
+   "submissions/fr-fd626154-9045-42da-b049-33a6494cefcc/propositions/lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027.json",
+   "submissions/fr-fd626154-9045-42da-b049-33a6494cefcc/result.json"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}

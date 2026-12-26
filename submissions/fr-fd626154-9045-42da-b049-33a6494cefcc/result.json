@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-34ba02dbd225cc9045fce30b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "95304fcc8aef1e972f970cc253a6262a1c28e823",
+  "startedAt": "2026-12-26T10:04:35Z",
+  "completedAt": "2026-12-26T10:12:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+      "inputSha256": "7362849675e949d47f7186da86cb9ba3df76bdaeb02b9d32d7a66f537378d461",
+      "outputSha256": "169a53166190c2d2315d9ae79895295384f12b71f2bedf992df6c4924957a2ea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The Annex IV row assigns P314 to specific target organ toxicity after repeated exposure (section 3.9), categories 1 and 2; the record only says 'relevant repeated-exposure target organ hazards' and its quotation contains only the statement text, so the hazard class and categories are not in the record.",
+          "proposedCorrection": "Quote the full Annex IV row and state the hazard class and categories (STOT RE, section 3.9, categories 1 and 2) as a condition.",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in Annex IV, Part 1, table 6.3 (text line 11538): 'P314 | Bij onwel voelen een arts raadplegen. | Specifieke doelorgaantoxiciteit bij herhaalde blootstelling (afdeling 3.9) | 1, 2', and in Annex I, 3.9.4.1 and table 3.9.5 (P314 under response statements for categories 1 and 2). The full row is quoted as e2, Annex I as e3 and e4, and a STOT RE category 1 or 2 condition was added; the action no longer uses the vague hazard wording.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] CLP places the choice of precautionary statements on the supplier (label); a 'safety professional recording supplier precautionary statements' is not a CLP actor. As a reference record this is not a stated duty, but the wording 'Preserve applicable P314 advice' could be read as one.",
+          "proposedCorrection": "Describe the record as the Annex IV wording and assignment of P314 for suppliers' labels, and present the Flie use (recording supplier statements) as a limitation, not as an actor duty.",
+          "rootCause": "OTHER",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (same defect as f3). Actor is now the supplier who labels a substance or mixture classified as hazardous (art. 4(4)); the action is the inclusion of P314 among the applicable precautionary statements chosen per Annex IV, Part 1 (art. 22(1) and (3)). The company use is a limitation that states no duty for a mere user.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record names a 'safety professional recording supplier precautionary statements' as actor and makes the action 'preserve applicable P314 advice'. CLP imposes no such duty: under arts. 17 and 22 and Annex IV the supplier puts the applicable precautionary statements on the label, and Annex IV, Part 1, lists P314 ('Bij onwel voelen een arts raadplegen.') as a response statement for specific target organ toxicity after repeated exposure, categories 1 and 2 (also in Annex I, table 3.9.5). The record therefore states an invented workflow step as the legal content.",
+          "proposedCorrection": "Restate as a reference: 'CLP Annex IV, Part 1: P314 \"Bij onwel voelen een arts raadplegen.\" is the response precautionary statement listed for STOT RE categories 1 and 2'; actor: the supplier who labels a substance or mixture so classified (arts. 17 and 22); quote the hazard class and categories from the same table row (p-a0b3355eee7dfeec6b5a7846, text line 11538) and Annex I table 3.9.5 (p-6bc7e291cf9ca9767e659e84). Keep the use by a company's safety staff, if wanted, as a limitation, not as the rule.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4(4): 'Indien een stof of mengsel als gevaarlijk is ingedeeld, zorgen de leveranciers ervoor dat die stof of dat mengsel geëtiketteerd en verpakt wordt overeenkomstig de titels III en IV'; art. 22(1) 'Op het etiket worden de toepasselijke veiligheidsaanbevelingen vermeld' and 22(3) choice per Annex IV, Part 1. Actor restated as the labelling supplier (e5), action as including P314 on the label (e1, e2, e4, e6, e7), condition STOT RE categories 1 and 2 quoted from table 6.3 and table 3.9.5; the safety-staff recording use moved to a limitation with no duty stated. Kind stays reference.",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-a0b3355eee7dfeec6b5a7846",
+            "p-6bc7e291cf9ca9767e659e84",
+            "p-d96e06a8aeaa6bdf07a449d1",
+            "p-fe7d606871564549a6b095a3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f2] The conditions are empty: the hazard class and categories (STOT RE 1, 2) are not stated or quoted, and art. 28(1) and (3) allow a precautionary statement to be left off where it is clearly superfluous and limit the label to six statements unless more are needed.",
+          "proposedCorrection": "Add the STOT RE 1/2 condition with its quotation and a limitation pointing to art. 28(1) and (3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. STOT RE category 1 or 2 condition added (e2, e3, e4). Art. 28(1) (clearly superfluous or unnecessary statements are not put on the label) and art. 28(3) (no more than six statements unless needed for the nature and severity of the hazards) were added as exceptions with exact quotations e8 and e9, since they can lead to P314 being left off; read at text lines 830 and 838.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e8",
+            "e9",
+            "p-d146310f1f6688d219cf0aa9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b3355eee7dfeec6b5a7846",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bc7e291cf9ca9767e659e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7087a1f822f460abb6f42631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex IV introduction: matrix, combining and slight wording deviations"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "CONTEXT_ONLY",
+          "note": "CLP art. 17(1)(g)"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "eu-clp-amending-regulation-2024-2865 and eu-clp-application-dates-regulation-2025-2439 (archived) not read separately; the archived CLP consolidation was used, in which the P314 row, Annex I table 3.9.5 and arts. 4(4), 22 and 28 carry the original (B) marker."
+      ],
+      "notes": "LR5 improvement 2026-12-26: actor restated as the labelling supplier, STOT RE 1/2 condition and art. 28(1) and (3) exceptions added, company use moved to a limitation; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10402 propositions, worktree at main 95304fcc8aef with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10402 records, 4838 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-4c4f6002-b6eb-4b72-b6c1-0a6269e3213d and validate.history fr-79ce58f1-e6c3-40b1-814b-a8cac42f6e1a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 6440bcb2ffcc, 0 errors; all nine evidence quotations valid; history requires this IMPROVEMENT chain 7362849675e9 -> 169a53166190"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-34ba02dbd225cc9045fce30b, fence 3330 (scope improvement:lp-8b90f0e4204092ac15fb0cee), routed by improvement.plan fr-1962c35c-c540-4403-a6d8-bd7c18adf09c. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (one MAJOR, three MINOR), all resolved, none dismissed. No split or merge. Twins not edited (outside the package): lk-e69b5b21-7c94-4d96-b9e5-4fd963ef5020 (P251), lk-e69b5b22-7c94-4d96-b9e5-4fd963ef5021 (P211), lk-e69b5b23-7c94-4d96-b9e5-4fd963ef5022 (P223) and lk-e69b5b24-7c94-4d96-b9e5-4fd963ef5023 (P270) carry the same 'Safety professional recording supplier precautionary statements' actor."
+}
