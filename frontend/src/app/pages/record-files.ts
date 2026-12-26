@@ -44,6 +44,13 @@ const FILES_PER_RECORD = 5;
     input {
       max-width: 100%;
     }
+    /* A finger needs 24px, also where the line wraps on a phone. */
+    [data-paper-file] > * {
+      display: inline-block;
+      min-height: 24px;
+      min-width: 24px;
+      padding-block: 0.25rem;
+    }
   `,
   template: `
     @for (one of files(); track one.id) {
