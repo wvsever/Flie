@@ -837,3 +837,22 @@ From the first review of unlinked records ([review report](legal-knowledge/resea
 - [ ] The Flemish ministerial list of middle-skilled functions with a structural shortage and the current VDAB shortage-occupation list. `lk-fd37d9d1`.
 - [ ] The royal decree that sets the start of chapter 12 (removals sector), if it exists. `lk-04e71ef5`, `lk-2d92d993`, `lk-b376fa89`, `lk-f2675dda`.
 - [ ] Regulation (Euratom, EC) No 2185/96 (on-the-spot checks by the Commission), English. `lk-664bb649`.
+
+## Texts missing from review round 9, 26 December 2026
+
+Reviewers named these texts as needed for a record but not in the archive ([review report](legal-knowledge/research-results/legal-review-round-9-2026-12-26.md)). A scripted request to Justel got the publisher's bot check on 26 December 2026, so save the Justel texts from a browser.
+
+- [ ] Brussels ordinance of 7 March 2024 amending the Code of Air, Climate and Energy Management, Justel number 2024-03-07/16, with its transitional rules (art. 79), Dutch and French. The records on energy-performance works in Brussels use the merged text only, among them `lk-9a6194a1`.
+- [ ] ORES connection contract (4 September 2025) and RESA connection contract (25 November 2021) for gas connections of 250 m³(n)/h or more, listed in the CWaPE register; operator conditions, not law. `lk-0acfdf22`, `lk-2333cbeb`, `lk-49f87315`, `lk-58321b3f`, `lk-6126d818`, `lk-7560e569`.
+- [ ] Royal decree of 9 May 2001 on LPG installations in motor vehicles, Dutch. `lk-29780153`.
+- [ ] Annex II, Part 5 of Regulation (EC) No 1272/2008 as it applied on 9 December 2024, before Regulation (EU) 2024/2865. `lk-e69b5b1e`.
+- [ ] Antwerp fee regulation that applied before 1 January 2026. `lk-441c3765`.
+- [ ] Implementing royal decree under art. III.31 of the Code of Economic Law (public display of company-register data). `lk-e444775a`.
+- [ ] Any royal decree that sets an earlier date under art. 77 of the Programme Act of 22 December 2023. `lk-7710ef61`.
+- [ ] Arts. 11.10.1 to 11.10.3 of the Flemish heritage decision as in force before 1 January 2023. `lk-f1ac6079`.
+- [ ] The act that introduced the form version of 3 November 2026. `lk-d1e6c969`.
+- [ ] Flemish decree of 22 December 2023 on the Vastgoedinformatieplatform. `lk-22b34796`.
+- [ ] Annex 5.17.2 of VLAREM II as it applied before 1 January 2025. `lk-b4ff82f1`.
+- [ ] OVAM standard procedures for the soil remediation project and for aftercare. `lk-a0ae05a4`, `lk-a2ee6cd9`.
+- [ ] Code of Companies and Associations, rules on a partial demerger. `lk-25f2682e`.
+- [ ] NBN D 51-004, NBN EN 1775 and NBN D 51-001 (gas installations). Paid standards; not law. `lk-8321a951`.

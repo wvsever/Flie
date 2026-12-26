@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108",
   "kind": "obligation",
-  "title": "CLP Annex II 2.5: epoxy supplementary warning",
+  "title": "CLP Regulation Annex II, point 2.5: the label on the packaging of a mixture with epoxy compounds of an average molecular weight of 700 or lower carries EUH205 (\"Bevat epoxyverbindingen. Kan een allergische reactie veroorzaken.\"), unless the label already states this",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -15,23 +15,65 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Tenzij dit al op het etiket van de verpakking van mengsels die epoxyverbindingen met een gemiddeld molecuulgewicht van 700 of lager bevatten, is aangegeven, wordt de volgende vermelding aangebracht:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-899ba0dd3f34f17e0d10ad56",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "EUH205 — „Bevat epoxyverbindingen. Kan een allergische reactie veroorzaken.”"
     }
   ],
   "actor": {
-    "text": "Supplier of mixtures containing qualifying epoxy compounds.",
+    "text": "The supplier who labels the packaging of the mixture; point 2.5 names no actor.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Apply the supplementary statement required by Annex II 2.5 unless the information already appears on the label.",
-    "evidenceIds": ["e1"]
+    "text": "Puts statement EUH205 on the packaging: „Bevat epoxyverbindingen. Kan een allergische reactie veroorzaken.”",
+    "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "The mixture contains epoxy compounds with an average molecular weight of 700 or lower.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The information is already on the label of the packaging.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "The statement itself follows in the adjacent passage; see separate wording reference. Not an exemption from SDS or workplace risk assessment.",
-    "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+    "EUH205 does not replace the safety data sheet or the workplace risk assessment.",
+    "LR5 improvement 2026-12-26: the molecular-weight condition and the EUH205 wording stated; lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109 merged into this record.",
+    "Read in the archived consolidated text only; amendments after that consolidation were not checked. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-26",
+    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
+    "propositionSha256": "969e2f8ada264bbc23e9ba97f9546b5d1f9cf7eb1ad705fede9fe470ef536cb7",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Title and every claim compared with the quotes and the surrounding provisions.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-g",
+    "reviewedAt": "2026-12-26T05:46:44Z",
+    "result": "docs/legal-knowledge/review/results/lp-8f2729194ec030de703f9a10-FINAL_REVIEW-run-opus-round9-20261226-g.json"
+  },
+  "relationships": [
+    {
+      "type": "MERGED_FROM",
+      "target": "lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109",
+      "evidenceIds": ["e2"],
+      "note": "lk-f7ac6c0a-8d95-4ea7-aaf6-3ae074f06109 held only the wording of EUH205; it is taken over here."
+    }
+  ]
 }

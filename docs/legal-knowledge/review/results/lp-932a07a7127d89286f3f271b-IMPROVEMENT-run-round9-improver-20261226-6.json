@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-932a07a7127d89286f3f271b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-6",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1f2c5c1b656f600943eee0ae25b8262105a08b72",
+  "startedAt": "2026-12-26T05:48:00Z",
+  "completedAt": "2026-12-26T05:48:10Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b"
+    },
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+    },
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    }
+  ],
+  "assigned": [
+    "lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d",
+    "lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a",
+    "lk-a76e0e73-a69d-4506-b867-cdd7498e3539",
+    "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+    "lk-8321a951-93a7-4126-ab1c-725b165cc573",
+    "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+    "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+    "lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d",
+      "inputSha256": "ae76ff634f27e8a5b1c24500f55d6a15cae3db777f16f7c53844fb11852fc390",
+      "outputSha256": "72f51667cf6f5e9ac7f962a4e90a13ec778edbec1992f5ea396508191f22d7b0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-g f1] No exception is recorded, but REACH art. 2(7) exempts from Titles II, V and VI the substances of Annex IV, the substances covered by Annex V, and certain re-imported and recovered registered substances. Art. 37 stands in Title V, so art. 37(5) does not apply to them. Annex V, point 10, names cement clinker (if not chemically modified), so the omission touches a core construction material, for which the safety data sheet rules of Title IV do still apply. The record therefore presents the duty as covering every safety data sheet a downstream user receives. Title V is also set aside for uses under art. 2(5).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting art. 2(7) (passage p-21c708815638de2519f21b00 and the text that follows it): Titles II, V and VI, and so art. 37, do not apply to Annex IV and Annex V substances (Annex V, point 10, names cement clinker if not chemically modified) or to re-imported and recovered registered substances under the conditions of art. 2(7)(c) and (d); mention art. 2(5) for medicines, food and feed. State that worker-protection law on chemical agents applies regardless (art. 2(4)(a)).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exemptions of art. 2(5) and (7) from Title V added.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d71506be484c3e8124b2382f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e520974aedb1bdbbfd02197a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a",
+      "inputSha256": "8b087d19686b7b0e3cb0f83b56e2b2d3aaf0d96b547d4a9d9e66f508a491cffa",
+      "outputSha256": "cf0a93972bbb60b83cb890b86b42a1ca54b2eb85c03539acd1c0f291ae6f4525",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round9-20261226-g f1] The general exemption of REACH art. 2(7) from Title V (Annex IV and V substances, certain re-imported and recovered substances) is not mentioned. The effect is small here, because the record depends on an existing chemical safety report under art. 37(4), which stands in the same exempted title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 2(7) exemption from Title V as an exception, or name it in the limitation on art. 37(4).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exemptions of art. 2(5) and (7) from Title V added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21c708815638de2519f21b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1dde55bfca38f7c8047a24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d71506be484c3e8124b2382f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e520974aedb1bdbbfd02197a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a76e0e73-a69d-4506-b867-cdd7498e3539",
+      "inputSha256": "5fca32a9c253f68aaaf0971670e2c8a62d37150ae7c9aef4b90d473371cd97f9",
+      "outputSha256": "f1faefd9af3e5b4183e48fded9986ab4b539eafb1b98e45746b08715b5a0fd7e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "explanation": "[Opus run-opus-round9-20261226-g f1] The action says that the customs exclusion also requires temporary storage, a free zone or free warehouse for re-export, or transit. The quote of e2 stops before that part. The archived Dutch text continues with \"en stoffen die in tijdelijke opslag zijn, zich in een vrije zone of een vrij entrepot bevinden met het oog op wederuitvoer, of in transito zijn\", which can also be read as a second group and not as a cumulative condition. The title leaves the second part out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 to the end of point (b), and say in the action or a limitation that the cumulative reading was chosen while the Dutch wording is ambiguous and other language versions were not compared; add the storage or transit element to the title.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The storage and transit part of the customs exclusion quoted and its ambiguity named.",
+          "resolutionEvidence": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a07f77b8a62028b95d18ec41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+      "inputSha256": "35ea71a7575488037a83e60ffa92c659afa174394a7ff8d8b773c1a8beb71b97",
+      "outputSha256": "a51c3c3ca868758462aa8ccbb70f5afa0360b96726a3b5cf4ee076096462cb4f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round9-20261226-g f1] The timing gives only the start date of 1 January 2028. The same amending regulation (EU) 2025/2439, art. 1(f), adds art. 2(6) to Regulation (EU) 2024/2865: by derogation from the Part 5 that applied on 9 December 2024, substances and mixtures may already be labelled under the new Part 5 (Annex II, point 2) up to and including 31 December 2027. This also shows that a former Part 5 applies until then.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a timing claim with evidence from passage p-ac9bd87bfff7f6e06f31ec77 of eu-clp-application-dates-regulation-2025-2439: until 31 December 2027 labelling may already follow the new wording; the former Part 5 is otherwise the applicable text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The option to use the new wording before 2028 added.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-405745b0e3832d4c8d0ce39b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d029ceb961b5521cfe079d26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8321a951-93a7-4126-ab1c-725b165cc573",
+      "inputSha256": "d6b30ccc9d86938761879d4613b9ba58372806ff8ac291804365c2a41748e0de",
+      "outputSha256": "8e8cb5bce9febe80c54a9e64a4c96c3f277ef7430a43c1cae6a62cef399447d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-g f1] The record joins three rules: the conformity certificate (grid user or installer), the way pressure tests are carried out, and the tightness check by the network operator when the meter is opened. They have different actors and triggers and no reason for keeping them together is given. The responsibility of the final customer (e6) is listed as an exception although it is not one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "proposedCorrection": "Limit title and actor to the certificate and move the pressure tests and the operator's tightness check to own records, or state in a limitation why they are kept together; move the e6 claim from exceptions to conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The reason for one record given and the responsibility of the final customer moved to the conditions.",
+          "resolutionEvidence": [
+            "p-9d3412753a50f8c3b217fe01",
+            "p-14a2e9fe0351275133244257",
+            "p-b7ed3ce01ac3f2d3b716bff6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d3412753a50f8c3b217fe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a2e9fe0351275133244257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7ed3ce01ac3f2d3b716bff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be827efa44a5df5c853cedc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b53e00a61c8c161cf5aae5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+      "inputSha256": "a63dc2eec73260ff722c57d13087a7aafb58ba1a5f4923d6d8ef162396c9731d",
+      "outputSha256": "bc4f168e5620a63faf16ce5040903c4470e77c131dec79a4ae67ee7ed08cc313",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus run-opus-round9-20261226-g f1] The limitation calls the findings document \"the only on-site document duty in the cited text\". Art. 5/1, now cited as e10, holds a second one: the record of the joint staking-out during urgent repairs must also be consultable on site at all times (passage p-e2cbbd99ccae0ae2383355a6).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e10"],
+          "proposedCorrection": "Limit the sentence to art. 5: \"the only on-site document duty in art. 5; art. 5/1 has its own for urgent repairs\".",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The on-site document of art. 5/1 mentioned.",
+          "resolutionEvidence": [
+            "p-c218bbbc97c7ee129e09cb22",
+            "p-e306bcb22b1291ec6570a257",
+            "p-e2cbbd99ccae0ae2383355a6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+      "inputSha256": "3ed6574af70a9283ee4720b83af6a77349dda275491cd09dcc8ed3d136a1fda0",
+      "outputSha256": "f8dea366907077d8526285e4666e0624f343621f960c3f1f46a9934a3d8e9f86",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus run-opus-round9-20261226-g f1] The start date of 1 April 2024 is supported by footnote (5), which is the footnote on the term \"EPB-deskundige\", and the note presents that term as in force from that date. The limitations say that exactly this point is unresolved and that the \"EPB expert\" approval must not be presented as in force. The French current text of art. 2.5.1 still reads \"conseiller PEB\" and \"certificateur\". The date is sound for the change to \"EPB-controleur\" in 4 only, which both languages date to 1 April 2024.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Cite footnote (4) of art. 2.5.1 (\"ORD 2024-03-07/16, art. 10,3, in force 1 April 2024\") and rewrite the note: the date is that of the wording \"EPB-controleur\"; the start of \"EPB-deskundige\" in 1 and 2 is unresolved.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The start date tied to the wording on EPB controllers only.",
+          "resolutionEvidence": ["e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4aeea2df51ca56fb27ee22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49d2ab5f12ff3e1dbc031d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75",
+      "inputSha256": "13fe556520cad6bde73e2106e44b262f0ee809d5333f631e52e9eb40102e089d",
+      "outputSha256": "16d9656505ee01b0eb62f00a70c27cac4c3a2bd7b455e43e859460ec963c75ca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-g f1] The twice-weekly removal of non-reusable materials has its own addressee (utility company or client), its own frequency and its own exception, separate from the storage of materials around the works. The record explains only why the power of the City is kept here, not why this rule is.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e11"],
+          "proposedCorrection": "Split off the removal of non-reusable materials, or add the reason for keeping it in this record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The reason for keeping the twice-weekly removal in this record given.",
+          "resolutionEvidence": [
+            "p-28c65a554e44af7eabfbf693",
+            "p-40ebc12a29a94fcbca3a6684",
+            "p-71377f919189b37521664418"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

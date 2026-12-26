@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a53b319d-0932-4b4d-ae05-f7ae4f165555",
   "kind": "obligation",
   "title": "ORES gas connection regulation (2014), section IV.i: the URD contacts the GRD before adapting its installations and informs it of changes that may affect the connection or offtake conditions, failing which the GRD is not liable for defects and damage caused by those changes; if offtake characteristics change or the URD changes the conditions of the connection request, the GRD modifies the connection at the URD's cost; costs of these modifications, including renewal of all connection equipment, are borne by the URD or owner",
@@ -35,6 +35,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Les frais qui résultent de ces modifications, y compris le cas échéant ceux relatifs au renouvellement\nde l’ensemble des équipements, sont à charge de l’URD ou du propriétaire de l'immeuble."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-1477f30d22ccc14c50cab5a0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’URD s'engage à informer le GRD dans les plus brefs délais de toute modification des\ncaractéristiques de prélèvement ou d’injection de ses installations ou de tout autre fait pertinent."
+    },
+    {
+      "id": "e5",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-28d8f3dedce10c2ec689fd0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. L'URD met le GRD immédiatement au courant de tout changement de ses installations dans la mesure où ce changement nécessite une adaptation des informations communiquées antérieurement."
+    },
+    {
+      "id": "e6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-f86c2c5b027451d99f680926",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le GRD peut imposer une demande de raccordement et modifier l'ouvrage de raccordement, si des modifications majeures interviennent dans le profil d'injection ou de prélèvement de l'URD"
     }
   ],
   "actor": {
@@ -49,18 +79,29 @@
     {
       "text": "Where offtake characteristics change or the URD changes the conditions of the original connection request, the GRD modifies the connection at the URD's cost.",
       "evidenceIds": ["e2"]
-    }
-  ],
-  "exceptions": [
+    },
     {
       "text": "Without that information, the GRD is not liable for defects and damage caused by the changes.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Binding rule (R.T. Gaz art. 10, § 2): the URD tells the GRD immediately of a change to its installations that requires earlier information to be adapted.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Binding rule (R.T. Gaz art. 103): the GRD may impose a connection request and modify the connection where major changes occur in the injection or offtake profile, or where installations of the URD that are functionally part of the network are adapted.",
+      "evidenceIds": ["e6"]
     }
   ],
+  "exceptions": [],
   "timing": [
     {
       "text": "Contact is made before the adaptations.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The URD also informs the GRD as soon as possible of any change in the offtake or injection characteristics of its installations and of any other relevant fact.",
+      "evidenceIds": ["e4"]
     }
   ],
   "quantities": [
@@ -75,6 +116,8 @@
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "p-1477f30d22ccc14c50cab5a0 is a context passage before the assigned p-8a744600f7d05cd998042faa.",
     "For Flie: a renovation quote or work order changing gas appliances could carry a reminder to the office that the client should inform the GRD; Flie must not decide whether a change affects the connection.",
+    "LR5 improvement 2026-12-26: the duty to report changes as soon as possible added.",
+    "LR5 improvement 2026-12-26: the binding rules of R.T. Gaz arts. 10 and 103 added.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -88,11 +131,15 @@
   "review": {
     "decision": "RESEARCH_REVIEWED",
     "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
+    "reviewedOn": "2026-12-26",
     "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "b1d44fce43d3f4037b5d93d10966953b75e3e7c0ae5b14295af62bad13cfee2a",
+    "propositionSha256": "6097a4e7b4e194e893f68fbfcfbbdc463d3f4b35c8000919f56063d2421229c2",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the 2014 ORES gas connection regulation, approved by CWaPE and listed as current in the saved CWaPE register, supports the claim; these are operator conditions, not law, and the duties fall mainly on the network user or owner."
+    "notes": "Section IV.i and R.T. Gaz arts. 10, 102 and 103 read; both the prior contact and the later prompt notice are kept apart. Not triggered: a change without effect on connection or offtake conditions.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-j",
+    "reviewedAt": "2026-12-26T05:56:37Z",
+    "result": "docs/legal-knowledge/review/results/lp-db7d75a32fbeec6701ccd3e0-FINAL_REVIEW-run-opus-round9-20261226-j.json"
   }
 }
