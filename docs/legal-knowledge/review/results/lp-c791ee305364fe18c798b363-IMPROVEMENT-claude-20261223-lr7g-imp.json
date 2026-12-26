@@ -1,0 +1,830 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c791ee305364fe18c798b363",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "6440bcb2ffccbe9fc5806e1fe43e7ca64ce471ba",
+  "startedAt": "2026-12-26T10:12:55Z",
+  "completedAt": "2026-12-26T10:12:55Z",
+  "assigned": [
+    "lk-2009f4c9-41e5-43dd-a6fe-7ea808ebaa35",
+    "lk-2cfe919f-de8f-468e-abd1-19f2d39c3b5e",
+    "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+    "lk-6da20170-bc70-4c2d-9865-9eb41762a97c",
+    "lk-87d47b3f-9dcc-4261-9c5d-c3e3cfa52ac7",
+    "lk-c47f390d-5a92-4b74-b7c3-6db941cd3e0c",
+    "lk-c47f390e-5a92-4b74-b7c3-6db941cd3e0d",
+    "lk-c47f3910-5a92-4b74-b7c3-6db941cd3e0f",
+    "lk-d58a4a03-6b93-4c85-a8d4-5ec852de4f02",
+    "lk-d58a4a0f-6b93-4c85-a8d4-5ec852de4f0e",
+    "lk-e69b5b01-7c94-4d96-b9e5-4fd963ef5000",
+    "lk-e69b5b02-7c94-4d96-b9e5-4fd963ef5001",
+    "lk-e69b5b08-7c94-4d96-b9e5-4fd963ef5007",
+    "lk-e69b5b0d-7c94-4d96-b9e5-4fd963ef500c",
+    "lk-e69b5b11-7c94-4d96-b9e5-4fd963ef5010",
+    "lk-e69b5b15-7c94-4d96-b9e5-4fd963ef5014",
+    "lk-e69b5b16-7c94-4d96-b9e5-4fd963ef5015",
+    "lk-e69b5b1f-7c94-4d96-b9e5-4fd963ef501e",
+    "lk-e69b5b20-7c94-4d96-b9e5-4fd963ef501f",
+    "lk-e69b5b21-7c94-4d96-b9e5-4fd963ef5020",
+    "lk-e69b5b22-7c94-4d96-b9e5-4fd963ef5021",
+    "lk-e69b5b23-7c94-4d96-b9e5-4fd963ef5022",
+    "lk-e69b5b24-7c94-4d96-b9e5-4fd963ef5023",
+    "lk-e69b5b25-7c94-4d96-b9e5-4fd963ef5024",
+    "lk-e69b5b27-7c94-4d96-b9e5-4fd963ef5026"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2009f4c9-41e5-43dd-a6fe-7ea808ebaa35",
+      "inputSha256": "eeb090ae7e60d38d9a3b0d7283373ee827096c660e997fedfaa5c81c19309399",
+      "outputSha256": "8a596e66fbf6c51a8c0956f14d3ab1aba7ce4ea92fb2d2ae7dd581c6e342cebd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Regulation (EU) 2023/1230 applies from 20 January 2027 (Article 54, second paragraph; date as corrected by corrigendum C1). The rule in this record (Article 10(7), sentence after point (c)) is not among the provisions that Article 54 lets apply earlier. The archived consolidation of 27 July 2026 shows the quoted rule as original text, not as a later amendment. Future rule: not yet applicable on 26 December 2026.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2cfe919f-de8f-468e-abd1-19f2d39c3b5e",
+      "inputSha256": "9465d9c8b3307abc1642ec131ed4836b93a39f0e0f89d8fc4e22fede4976a3db",
+      "outputSha256": "609c6775a42f1f45afee8ddfe075c511a506955ffb9e0065f96512a61cacdb5c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Regulation (EU) 2023/1230 applies from 20 January 2027 (Article 54, second paragraph; date as corrected by corrigendum C1). The rule in this record (Article 10(7), last sentence, with Annex III point 1.7.4) is not among the provisions that Article 54 lets apply earlier. The archived consolidation of 27 July 2026 shows the quoted rule as original text, not as a later amendment. Future rule: not yet applicable on 26 December 2026.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+      "inputSha256": "5180f3377dd5488583f8834a0f684dc9ec7e1a0ae8fb1bbc3e915e8e1478742e",
+      "outputSha256": "ec918a1420345dd8226ff99f606b9b14c8b195ab936f93e9a81f8dbfb897e284",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Regulation (EU) 2023/1230 applies from 20 January 2027 (Article 54, second paragraph; date as corrected by corrigendum C1). The rule in this record (Annex III point 6.2) is not among the provisions that Article 54 lets apply earlier. The archived consolidation of 27 July 2026 shows the quoted rule as original text, not as a later amendment. Future rule: not yet applicable on 26 December 2026.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6da20170-bc70-4c2d-9865-9eb41762a97c",
+      "inputSha256": "5f56e49582c7b88a23705d1cb77fcbd434ab031d42f934dfd7895c4873435cb6",
+      "outputSha256": "816c57f7616a82f1bf38602a3097a58bde8b542c587c0bc3412a52d5e2c39a6c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Regulation (EU) 2023/1230 applies from 20 January 2027 (Article 54, second paragraph; date as corrected by corrigendum C1). The rule in this record (Article 10(7), second paragraph, points (a) to (c)) is not among the provisions that Article 54 lets apply earlier. The archived consolidation of 27 July 2026 shows the quoted rule as original text, not as a later amendment. Future rule: not yet applicable on 26 December 2026.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-87d47b3f-9dcc-4261-9c5d-c3e3cfa52ac7",
+      "inputSha256": "1bc249945df564ce624790c102e66866081f92ab30f7e2945473c8f2606b297f",
+      "outputSha256": "a76766ca1682374fb58b0202b566f5540483a1c0fff0d8c16a78310db491ee06",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Regulation (EU) 2023/1230 applies from 20 January 2027 (Article 54, second paragraph; date as corrected by corrigendum C1). The rule in this record (Article 10(7), first paragraph) is not among the provisions that Article 54 lets apply earlier. The archived consolidation of 27 July 2026 shows the quoted rule as original text, not as a later amendment. Future rule: not yet applicable on 26 December 2026.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c47f390d-5a92-4b74-b7c3-6db941cd3e0c",
+      "inputSha256": "a1441bc43c3d7f9fe6ecb93c43347ab8673e97632daf5257ef3a2b2ee6812929",
+      "outputSha256": "be3be141420162143b0489935125a2a1aa43dacb45a5487a0528661f2ce41290",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted wording of Annex I, point 3.1.4.2, comes from Regulation (EU) No 487/2013 (M4, published 1 June 2013). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c47f390e-5a92-4b74-b7c3-6db941cd3e0d",
+      "inputSha256": "0629244c9bd3ff5f37cd2b6b38582c28d46375fc23b8a8139ba05ffb9d0256c0",
+      "outputSha256": "b7e32740e82e9f72bb76b9c41780b1dfc6bd3b4a7bf9f24fc2658d29873e1a94",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted wording of Annex I, point 3.2.2, comes from Regulation (EU) 2016/918 (M12, published 14 June 2016). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c47f3910-5a92-4b74-b7c3-6db941cd3e0f",
+      "inputSha256": "f367e2447467e44eea8a26ee342cc5f1bf106c11dc8511f048c43310e1f87280",
+      "outputSha256": "721fc35e5cc6b26ee29802570d61382841ac8e0d809c59bd864b794f1a0698cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted wording of Annex I, point 3.3.1.1, comes from Regulation (EU) 2019/521 (M19, published 28 March 2019). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417", "p-405a94abb1020db31e984abe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-405a94abb1020db31e984abe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d58a4a03-6b93-4c85-a8d4-5ec852de4f02",
+      "inputSha256": "266c31854bdd191f567d442580a3474794d8c4657d379277701ea38a2fe0b556",
+      "outputSha256": "aa5a9a5cd1d73a9d4168aab0f042b04ff66d1e63eb6928a74896b88ea31dcef1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day from which Title II (classification, with the criteria of Annex I) of Regulation (EC) No 1272/2008 applied to mixtures as well as substances (Art. 62); for substances it already applied from 1 December 2010. The statement stands in Annex I, point 3.5.2.3.2. The quoted text is original (mark B) in the archived consolidated version.",
+          "resolutionEvidence": ["p-999d4913b9797b9ff332b9ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d58a4a0f-6b93-4c85-a8d4-5ec852de4f0e",
+      "inputSha256": "86c897c47f94bd769919923e5a62652c48e9bdda0e2d99ac735b46f8eef8c98b",
+      "outputSha256": "bd6a2b94584109162b6a3bfdb7fdf3af02249bcfea66117dbd55bb456313671b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted sentence is original text (mark B), but the duty rests on the label elements in table 3.8.4, and that table in its present form comes from Regulation (EU) No 487/2013 (M4, published 1 June 2013). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b01-7c94-4d96-b9e5-4fd963ef5000",
+      "inputSha256": "8adde1f4be4bc68504a32297ed12cd715cf533859b532090e73f33fec9234a9a",
+      "outputSha256": "325bae35f1d1fb938d0ac9b285b9ac86fe5282574c26a1a5b20c9cd7ccec4924",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day from which Title III (labelling) of Regulation (EC) No 1272/2008 applied to mixtures as well as substances (Art. 62); for substances it already applied from 1 December 2010. The quoted sentence of Annex I, point 3.9.4.1, and table 3.9.5 to which it refers are both original text (mark B) in the archived consolidated version. Some of the classification criteria in section 3.9 were reworded later; this record does not state them.",
+          "resolutionEvidence": ["p-999d4913b9797b9ff332b9ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b02-7c94-4d96-b9e5-4fd963ef5001",
+      "inputSha256": "030321849793de1c3b6da6d7f41006800ffcd869e9f964ff31170d2f2e28d765",
+      "outputSha256": "9be970a5c3fee9ebfd7e0a70936b0b39f4e6a812f454ea3b0955c5206a3570ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted wording of Annex I, point 3.10.1.3, comes from Regulation (EU) 2019/521 (M19, published 28 March 2019). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417", "p-405a94abb1020db31e984abe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-405a94abb1020db31e984abe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b08-7c94-4d96-b9e5-4fd963ef5007",
+      "inputSha256": "5f5da1c8747501942bf81f43276aed40524144fa855e62a21168a963cfe6edaa",
+      "outputSha256": "988add5c393fa13dfbd5ca1bcf56819e52e9cb04d5fa91db369b6955c68d19f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted wording of Annex I, point 4.1.1.1(a), comes from Regulation (EU) No 286/2011 (M2, published 30 March 2011). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b0d-7c94-4d96-b9e5-4fd963ef500c",
+      "inputSha256": "375d3b4a0cbffe5e77083d726593025d9b0db7e850401b7097a82356c28e8aa8",
+      "outputSha256": "a6941cba89b0f9d4621882180e73a96fdcaec88f3724871167dad1eac99c1cce",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Annex I, point 4.2.4.3, of Regulation (EC) No 1272/2008: mixtures are labelled this way from 1 May 2026 at the latest. For substances the day is 1 May 2025 (point 4.2.4.2); the later of the two is used. The exemption for substances already on the market before 1 May 2025 ended on 1 November 2026; the one for mixtures on the market before 1 May 2026 runs until 1 May 2028. Section 4.2 was inserted by Delegated Regulation (EU) 2023/707 (M32), so voluntary earlier use is possible.",
+          "resolutionEvidence": ["p-9c950b060ede42e4f8eccea9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c950b060ede42e4f8eccea9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b11-7c94-4d96-b9e5-4fd963ef5010",
+      "inputSha256": "37e7354debf009354c137b6d97cdde7852d1997033b9e805f64d6890a2a59574",
+      "outputSha256": "736acd3131eb2035160e8a8f62f38093a22c2535cea9213a9d135f736ed6154c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Annex I, point 4.3.4.3, of Regulation (EC) No 1272/2008: mixtures are labelled this way from 1 May 2026 at the latest. For substances the day is 1 May 2025 (point 4.3.4.2); the later of the two is used. The exemption for substances already on the market before 1 May 2025 ended on 1 November 2026; the one for mixtures on the market before 1 May 2026 runs until 1 May 2028. Section 4.3 was inserted by Delegated Regulation (EU) 2023/707 (M32), so voluntary earlier use is possible. The Dutch hazard statements in table 4.3.1 were corrected in the Official Journal of 18 November 2024 (C15), before this day.",
+          "resolutionEvidence": ["p-c068a7f1465d4125135a13c5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c068a7f1465d4125135a13c5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b15-7c94-4d96-b9e5-4fd963ef5014",
+      "inputSha256": "e3e246c2b58350e0fb904ae538af61de6a978e55d117d7c1d5159e35953dfb09",
+      "outputSha256": "e55185647dcb5d1f90feb791bfdd193d2633143e2e07b7a963aef8247bae0276",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted sentence of Annex II, Part 1, is original text (mark B), as is Art. 25(1), but it points to the lists in points 1.1 and 1.2, and the list in point 1.1 has its present form from Regulation (EU) 2019/521 (M19, published 28 March 2019). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417", "p-405a94abb1020db31e984abe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-405a94abb1020db31e984abe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b16-7c94-4d96-b9e5-4fd963ef5015",
+      "inputSha256": "e18c0d4459bca31e85eefe58272a2cfaebaae85cd07b3fcf8f252c7b39fa3fe5",
+      "outputSha256": "2598665797fd2445616064c82f4c0262c8e26370be7f77ebd62093dbba46d1db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day from which Title III (labelling) of Regulation (EC) No 1272/2008 applied to mixtures as well as substances (Art. 62); for substances it already applied from 1 December 2010. Annex II, point 1.2.4, supplies the statement to which Art. 25(1), in Title III, refers. The quoted text is original (mark B) in the archived consolidated version. The skin irritation criteria to which point 1.2.4 also refers were reworded later; this record does not state them.",
+          "resolutionEvidence": ["p-999d4913b9797b9ff332b9ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b1f-7c94-4d96-b9e5-4fd963ef501e",
+      "inputSha256": "fd31c220696406277c75dfad4a23bafcd33095be7b4c7ba4c4936a64c3d7eccf",
+      "outputSha256": "3284e0ae1082c7ff14de682da6400cfc828753c105699a2a2debf544a22bf244",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day from which Title III (labelling) of Regulation (EC) No 1272/2008 applied to mixtures as well as substances (Art. 62); for substances it already applied from 1 December 2010. The statements EUH201 and EUH201A are for mixtures. The quoted Dutch line of Annex III, part 3, is original text (mark B); the marks M2 in that row show only something taken out next to it.",
+          "resolutionEvidence": ["p-999d4913b9797b9ff332b9ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b20-7c94-4d96-b9e5-4fd963ef501f",
+      "inputSha256": "7847d5c46cdb68fec7276657e9d2f0b8be748f11599c9c5a0a2f5bc1a7d76025",
+      "outputSha256": "26803894a130df6d078b22808754d82eadcb0b0b1106c80d9723fd0a9eb4a655",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day from which Title III (labelling) of Regulation (EC) No 1272/2008 applied to mixtures as well as substances (Art. 62); for substances it already applied from 1 December 2010. Statement EUH202 is for mixtures. The quoted French line of Annex III, part 3, is original text (mark B) in the archived consolidated version.",
+          "resolutionEvidence": ["p-999d4913b9797b9ff332b9ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b21-7c94-4d96-b9e5-4fd963ef5020",
+      "inputSha256": "1d31ff04fbf5dffc09a1cf3407e5aa47d5f1a5d30a8c3c5547ea6b37784fdb91",
+      "outputSha256": "e68fb05d36c6ec71af4435e5ea9dfa3ab1d1d51f98fc88d72f5dbd8218dfb89e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted row P251 of Annex IV, part 1, comes from Regulation (EU) No 487/2013 (M4, published 1 June 2013). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b22-7c94-4d96-b9e5-4fd963ef5021",
+      "inputSha256": "7c8d84273a7deaa6996f36b29f0f8ac8963f03a588b9623edd62f1ad844e95f5",
+      "outputSha256": "f6958cc40265b013684dcf09bda7cb6aee9b7c2df1fdda507a34efe5f5a40825",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted row P211 of Annex IV, part 1, comes from Regulation (EU) No 487/2013 (M4, published 1 June 2013). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b23-7c94-4d96-b9e5-4fd963ef5022",
+      "inputSha256": "56fe542ef74e7af43182596db0b9aa30daadc1ccb778edb9251b71a8f6b01334",
+      "outputSha256": "9278730367ab66870d7e2af5c60744362bc78b0041a75da4ddf3e5ecd7eb1c7f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted row P223 of Annex IV, part 1, comes from Regulation (EU) 2016/918 (M12, published 14 June 2016). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b24-7c94-4d96-b9e5-4fd963ef5023",
+      "inputSha256": "c50d25a38ec60b08750feb36bf5a64bacfd079d8a282f81ffae8cc4a59fa3d34",
+      "outputSha256": "45f2f76af2911098f8871dd15ad67e04c649fcd9df3882890c7b68d07b9b81dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Day from which Title III (labelling) of Regulation (EC) No 1272/2008 applied to mixtures as well as substances (Art. 62); for substances it already applied from 1 December 2010. Annex IV holds the precautionary statements to which Art. 22, in Title III, refers. The quoted row P270 is original text (mark B) in the archived consolidated version.",
+          "resolutionEvidence": ["p-999d4913b9797b9ff332b9ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b25-7c94-4d96-b9e5-4fd963ef5024",
+      "inputSha256": "6edd9c3de9d4f7698edf251ab44b5155ecfd2397701b9aec4571a30e3c22d90e",
+      "outputSha256": "24f2cd5fe79adfe5b2d5ecf82e85f1f1a4076a085e95763ec6ab905604ea737b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted part of row P280 of Annex IV, part 1 (skin corrosion), comes from Regulation (EU) 2019/521 (M19, published 28 March 2019). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417", "p-405a94abb1020db31e984abe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-405a94abb1020db31e984abe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b27-7c94-4d96-b9e5-4fd963ef5026",
+      "inputSha256": "edfcc851f8590a58c46c40212e168516b14f0ab32b9cba92281a045665d669e3",
+      "outputSha256": "61f178217a433ce32ead586172624a96268b437e7e22e48fcba9ab86f532a047",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Date of the archived consolidated text of Regulation (EC) No 1272/2008, which holds this wording as it stood on 1 July 2026. The quoted row P310 of Annex IV, part 1, comes from Regulation (EU) No 487/2013 (M4, published 1 June 2013). The start clause of this act is not archived, so the rule may have applied before 1 July 2026 in the same or an earlier wording.",
+          "resolutionEvidence": ["p-f6d19ee175f54fe6a7e9e417"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-94e9120d-fa5f-4dad-8319-fd82def45a0d and validate.history fr-fc3e3005-2cfc-4ddd-a0fc-9fdd95ec281b",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

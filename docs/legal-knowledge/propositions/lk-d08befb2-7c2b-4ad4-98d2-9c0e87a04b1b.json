@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d08befb2-7c2b-4ad4-98d2-9c0e87a04b1b",
   "kind": "exception",
-  "title": "CLP Article 61(7): legacy stock transition",
+  "title": "CLP Article 61(7): until 1 July 2028, substances and mixtures placed on the market before 1 July 2026 under the listed earlier rules need not be classified, labelled and packaged under the changes of Regulation (EU) 2024/2865",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -25,44 +25,80 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "tot 1 juli 2028."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-42af2978fd14645258f6be37",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "18. „in de handel brengen”: het aan een derde leveren of beschikbaar stellen, ongeacht of dit tegen betaling dan wel om niet geschiedt. Invoer wordt beschouwd als in de handel brengen;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b",
+      "passageId": "p-aa2edba3454e27b076a45e53",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“2. Artikel 1, punt 3, punt b), artikel 1, punten 4 tot en met 7, artikel 1, punt 12, punt a), artikel 1, punt 13, artikel 1, punt 15, punt a) en b), artikel 1, punten 17, 18, 22 en 23, bijlage I, punten 4, 8, 10 en 11, en bijlage II, punt 1, zijn van toepassing met ingang van 1 juli 2026.”"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+      "passageId": "p-744120a8990f76cf6bcd6e44",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "35)\naan artikel 61 worden de volgende leden toegevoegd:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+      "passageId": "p-6d52d21cf001bf1fdaa63a06",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1. Deze verordening treedt in werking op de twintigste dag na die van de bekendmaking ervan in het Publicatieblad van de Europese Unie."
     }
   ],
   "actor": {
-    "text": "Suppliers of qualifying substances and mixtures.",
+    "text": "Suppliers of these substances and mixtures; art. 61(7) names no actor.",
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "May rely on transition for provisions enumerated in Article 61(7).",
+    "text": "Need not classify, label and package them in accordance with the CLP Regulation as amended by Regulation (EU) 2024/2865. This is relief from that amendment only: the CLP Regulation as it applied on 9 December 2024 must have been followed.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
-      "text": "Qualifying classification, labelling and packaging under listed provisions; placed on market before 1 July 2026.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "The substance or mixture was classified, labelled and packaged under these provisions as they applied on 9 December 2024: art. 5, art. 6(3) and (4), art. 9(3) and (4), art. 10, art. 25(3), art. 29, and Annex I, points 1.5.1.2 and 1.5.2.4.1.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "It was placed on the market before 1 July 2026. That means supplied or made available to a third party, paid or free; import also counts (art. 2(18)). Goods that were only in the supplier's own stock on that day do not meet this definition, unless they were imported.",
+      "evidenceIds": ["e1", "e3"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Until 1 July 2028 in archived wording.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Until 1 July 2028; from that day this relief no longer applies.",
+      "evidenceIds": ["e2"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Verify full list and reference date, later amendments and product facts; no blanket stock exemption.",
-    "Archived consolidated wording only; effective period, authentic publication, amendments, exceptions and company applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+    "Art. 61(8) has a separate rule, not worked out here, for goods labelled under the earlier art. 18(3), art. 31(3) and Annex I, point 1.2.1. The text does not say expressly whether art. 61(7) also gives relief from changes of Regulation (EU) 2024/2865 outside the provisions it lists.",
+    "Check the date of supply and the label for each product. Whether goods already on the market may be supplied onward after 1 July 2028 under the old label is not said in the paragraph.",
+    "Read in the archived consolidated text only; amendments after that consolidation were not checked. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "666044ce9116e6385b50491d26733b047a33288152f4c567c7da96560d30a21c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: CLP Art. 61(7) and (8) were read; the quote now carries the listed provisions, and products placed on the market before 1 July 2026 need not follow the 2024/2865 rules until 1 July 2028. It applies because a company's stock and safety data sheets may still show the older labelling."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Opus",
@@ -70,5 +106,20 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-07-01",
+      "evidenceIds": ["e4", "e5", "e6"],
+      "note": "Day from which the changes of Regulation (EU) 2024/2865 to the listed provisions apply (its Art. 2(2), as replaced by Regulation (EU) 2025/2439), and so the first day on which this relief has effect; until 30 June 2026 those changes were voluntary. Paragraph 7 itself was added to Art. 61 of Regulation (EC) No 1272/2008 by Art. 1, point 35, of Regulation (EU) 2024/2865, which entered into force on the twentieth day after publication and gives point 35 no later start, so the paragraph was in the law before this day."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2028-07-01",
+      "evidenceIds": ["e2"],
+      "note": "First day without the relief: Art. 61(7) says \"tot 1 juli 2028\" (until 1 July 2028). Later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
+  }
 }
