@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a",
   "kind": "obligation",
   "title": "REACH Article 37(7) — downstream-user chemical safety report maintenance",
@@ -15,6 +15,86 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Downstreamgebruikers zorgen ervoor dat hun chemischeveiligheidsrapporten steeds worden bijgewerkt en beschikbaar zijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-f4a2eef3daa1605daeeef493",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Binnen twaalf maanden na ontvangst van een registratienummer dat hun door hun leveranciers in een veiligheidsinformatieblad wordt meegedeeld, moeten de downstreamgebruikers aan de voorschriften van artikel 37 voldoen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-21c708815638de2519f21b00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vrijgesteld van de titels II, V en VI zijn:\na)\nde in bijlage IV opgenomen stoffen"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-21c708815638de2519f21b00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de onder bijlage V vallende stoffen, omdat registratie van deze stoffen ongeschikt of onnodig wordt geacht"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b1dde55bfca38f7c8047a24c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "overeenkomstig titel II geregistreerde stoffen, als zodanig of in ►M3 mengsels ◄ , die uit de Gemeenschap worden uitgevoerd door een actor in de toeleveringsketen en in de Gemeenschap worden wederingevoerd door dezelfde of een andere actor in dezelfde toeleveringsketen die aantoont:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-b1dde55bfca38f7c8047a24c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "stoffen, als zodanig, in ►M3 mengsels ◄ of in voorwerpen, die zijn geregistreerd overeenkomstig titel II en die in de Gemeenschap worden teruggewonnen indien:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-d71506be484c3e8124b2382f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "10. De volgende stoffen, indien zij niet chemisch worden gewijzigd:"
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-e520974aedb1bdbbfd02197a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vloeibaar petroleumgas, aardgascondensaat, procesgassen en componenten daarvan, cokes, cementklinker, magnesia."
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a7ea385996f766e3e8ff88ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van de titels II, V, VI en VII zijn niet van toepassing voor zover een stof wordt gebruikt:"
     }
   ],
   "actor": {
@@ -31,21 +111,46 @@
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "Title V, and so art. 37, does not apply to substances of Annex IV and substances covered by Annex V (art. 2(7)(a) and (b)). Annex V, point 10, names among others cement clinker and liquefied petroleum gas, if not chemically modified.",
+      "evidenceIds": ["e3", "e4", "e7", "e8"]
+    },
+    {
+      "text": "The same exemption covers registered substances that are exported and re-imported in the same supply chain, and registered substances recovered in the Union, each under the conditions of art. 2(7)(c) and (d).",
+      "evidenceIds": ["e5", "e6"]
+    },
+    {
+      "text": "Title V also does not apply to a substance as far as it is used in medicines, food or feed (art. 2(5)).",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The requirements of art. 37 must be met within twelve months after receiving a registration number that the supplier communicates in a safety data sheet (art. 39(1)).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Article 37(4) determines whether a report is required; do not infer every downstream user must prepare one.",
+    "LR5 improvement 2026-12-26: the starting period of art. 39(1) added.",
+    "The exemptions concern Title V only. The rules on safety data sheets (Title IV) and the law on chemical agents at work are separate and were not read for this record.",
+    "LR5 improvement 2026-12-26: the exemptions of art. 2(5) and (7) from Title V added.",
     "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
     "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
+    "reviewedOn": "2026-12-26",
     "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "67b4be26c5d91324c667cf37009cb548c17f75c157c05e89eff955084a6741fe",
+    "propositionSha256": "cf0a93972bbb60b83cb890b86b42a1ca54b2eb85c03539acd1c0f291ae6f4525",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 37 was read in full and paragraph 7 is quoted correctly. It applies to a company only where it must write its own chemical safety report under art. 37(4), as the limitation says."
+    "notes": "The limit to users with a report and the pointer to art. 37(4) match the text. Not triggered: a user whose use falls within the supplier's exposure scenario.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-j",
+    "reviewedAt": "2026-12-26T05:56:37Z",
+    "result": "docs/legal-knowledge/review/results/lp-db7d75a32fbeec6701ccd3e0-FINAL_REVIEW-run-opus-round9-20261226-j.json"
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100",
   "kind": "obligation",
-  "title": "AI Act Annex IV point 1(b), (d) and (e): integration and deployment documentation",
+  "title": "AI Act (Regulation (EU) 2024/1689) art. 11(1) with Annex IV, point 1(b), (d) and (e): the technical documentation of a high-risk AI system describes its interaction with outside hardware and software, the forms in which it is placed on the market or put into service, and the hardware it runs on (applies from 2 December 2027 or 2 August 2028)",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
   "evidence": [
@@ -35,23 +35,84 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de beschrijving van de hardware waarop het AI-systeem moet worden uitgevoerd;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-1c95c6f70291caf1e55973c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De technische documentatie van een AI-systeem met een hoog risico wordt opgesteld voordat dit systeem in de handel wordt gebracht of in gebruik wordt gesteld, en wordt geactualiseerd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-1c95c6f70291caf1e55973c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De documentatie omvat ten minste de in bijlage IV uiteengezette elementen. Kmo’s, met inbegrip van start-ups, en kleine midcapondernemingen, kunnen de elementen van de in bijlage IV gespecificeerde technische documentatie op vereenvoudigde wijze verstrekken."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III als AI-systemen met een hoog risico zijn aangemerkt, en\nii)\n2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I als AI-systemen met een hoog risico zijn aangemerkt;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die vóór de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III in de handel zijn gebracht of in gebruik zijn gesteld, indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan."
     }
   ],
   "actor": {
-    "text": "AI system provider subject to Annex IV technical documentation.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "The provider of a high-risk AI system. Art. 11 is worded in the passive and does not name the provider; the provider duties (art. 16) were not quoted here.",
+    "evidenceIds": ["e4"]
   },
   "action": {
     "text": "Document applicable external hardware/software interactions, forms of market placement or putting into service, and execution hardware.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "conditions": [
+    {
+      "text": "The AI system is high-risk. The documentation is drawn up before the system is placed on the market or put into service and is kept up to date.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "SMEs, start-ups included, and small mid-caps may give the Annex IV elements in a simplified way, using the form of the Commission.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Applies from 2 December 2027 to systems that are high-risk under art. 6(2) and Annex III, and from 2 August 2028 to those under art. 6(1) and Annex I (art. 113(c)). Not yet applicable on 26 December 2026.",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Systems placed on the market or put into service before that date are covered only if their design changes significantly from that date. Systems meant for use by public authorities have a separate final date (art. 111(2)).",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Read Article 11 and full Annex IV; not a blanket documentation duty for all software.",
-    "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+    "Whether a given software product is a high-risk AI system (art. 6) is not decided here.",
+    "LR5 improvement 2026-12-26: the high-risk condition of art. 11(1), the simplified form and the application dates of arts. 111 and 113 added.",
+    "Read in the archived consolidated text only; amendments after that consolidation were not checked. Empty arrays are not proof of absence. No executable rule."
   ],
   "review": null
 }

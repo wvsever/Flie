@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951",
-  "kind": "obligation",
+  "kind": "prohibition",
   "title": "ORES gas connection regulation (2014), sections VIII.a and VIII.b: only the GRD may operate valves or taps on the distribution network, including pressure-regulating stations; after an interruption caused by an incident, emergency or safety device, only the GRD restores supply and re-gasses the access point under the legal procedures, notably leak control, while re-gassing the URD's internal installation is the URD's responsibility; the first opening of a meter and reopening of a sealed meter may be done only by the GRD or its agent; the URD or its delegate may, with all safety precautions, operate the tap directly upstream of its access point unless sealed or contra-indicated and rearm the pressure regulator serving its installation; interventions and manoeuvres at the URD's request may be charged to it",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
@@ -95,26 +95,68 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Si une interruption de l’alimentation en gaz naturel survient à la suite d’un incident ou d’une situation\nd’urgence ou en raison de l’action d’un appareil de sécurité sur le réseau, le rétablissement de\nl’alimentation en gaz naturel ne peut être effectué que par le GRD."
+    },
+    {
+      "id": "e10",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-4276deaaa47d68c54e39d02e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les\nmanœuvres accomplies à la demande de l’URD doivent toujours être planifiées à temps et en\nconcertation avec le GRD."
+    },
+    {
+      "id": "e11",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-4276deaaa47d68c54e39d02e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’URD devra collaborer à la mise en œuvre méthodique de cette\nprocédure de reconnexion en donnant immédiatement accès aux représentants du GRD à sa\npremière demande."
+    },
+    {
+      "id": "e12",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le contrat de raccordement établi sur base du présent R.T.GAZ peut comporter des dispositions particulières dérogeant au présent article."
     }
   ],
   "actor": {
-    "text": "Installers and other persons acting for the URD on a gas installation connected to the ORES network.",
+    "text": "Anyone other than the GRD (for the meter: or its agent), in particular the URD, installers and others acting for the URD.",
     "evidenceIds": ["e4", "e5"]
   },
   "action": {
-    "text": "May not open a meter for the first time, reopen a sealed meter or operate valves or taps on the distribution network; these are reserved to the GRD or its agent. After an interruption caused by an incident, an emergency or a safety device on the network, only the GRD restores supply, by re-gassing the access point; re-gassing the internal installation is then the URD's responsibility (in practice its installer).",
+    "text": "May not open a meter for the first time, reopen a sealed meter or operate valves or taps on the distribution network; network valves and taps are reserved to the GRD alone, the first opening and the reopening of a sealed meter to the GRD or its agent. After an interruption caused by an incident, an emergency or a safety device on the network, only the GRD restores supply, by re-gassing the access point; re-gassing the internal installation is then the URD's responsibility (in practice its installer).",
     "evidenceIds": ["e1", "e2", "e3", "e6", "e9"]
   },
   "conditions": [
     {
       "text": "Manoeuvres may be requested by a non-residential URD with a connection flow above 25 m³(n)/h, at its cost, or by the GRD.",
       "evidenceIds": ["e7"]
+    },
+    {
+      "text": "Manoeuvres at the request of the URD are planned in time and together with the GRD.",
+      "evidenceIds": ["e10"]
+    },
+    {
+      "text": "The URD cooperates in the reconnection by giving the GRD access immediately, at its first request.",
+      "evidenceIds": ["e11"]
     }
   ],
   "exceptions": [
     {
       "text": "The URD or its delegate may, with all safety precautions, operate the tap directly upstream of its access point, except where sealed or contra-indicated by the GRD, and rearm the pressure regulator serving its installation.",
       "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "The connection contract may contain particular provisions that derogate from the binding rule on manoeuvres (R.T. Gaz art. 55, § 3).",
+      "evidenceIds": ["e12"]
     }
   ],
   "timing": [],
@@ -130,6 +172,8 @@
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
     "For Flie: a gas work order could mark 'meter opening by GRD' as an external dependency with the appointment date entered by the office; Flie must not show the installation as in service.",
+    "LR5 improvement 2026-12-26: classified as a prohibition; planning of manoeuvres and access for reconnection added.",
+    "LR5 improvement 2026-12-26: the addressees and the possible derogation in the connection contract added.",
     "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -143,11 +187,23 @@
   "review": {
     "decision": "RESEARCH_REVIEWED",
     "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
+    "reviewedOn": "2026-12-26",
     "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "ca4fd1e771ec584af2a477973ae31df7084742d22e4a1779f8865c7138368fcb",
+    "propositionSha256": "506c928bab7817af992c5c1a157d5e921af352e05b79c2c42bb7d8c5b0319268",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's narrower wording that only the GRD restores supply after an incident, emergency or safety device is quoted (e9); the meter and valve ban is unchanged."
-  }
+    "notes": "Sections VIII.a to VIII.c and R.T. Gaz art. 55 read, and the dependency on art. 55 read; the derogations for the upstream tap and the pressure regulator are right. The closing limitation speaks of an earlier review; it should not be read as covering this text.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-j",
+    "reviewedAt": "2026-12-26T05:56:37Z",
+    "result": "docs/legal-knowledge/review/results/lp-db7d75a32fbeec6701ccd3e0-FINAL_REVIEW-run-opus-round9-20261226-j.json"
+  },
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-5161040a-ac13-4d4e-b555-9e05d5563eb5",
+      "evidenceIds": ["e1"],
+      "note": "The binding R.T. Gaz art. 55 reserves interventions and manoeuvres on the connection works to the GRD."
+    }
+  ]
 }

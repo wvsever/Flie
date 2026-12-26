@@ -1,0 +1,658 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5ffa8c1c059f0b3b15bd866c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-1",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T05:28:12Z",
+  "completedAt": "2026-12-26T05:36:34Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "council-of-state-judgment-266069-2026-03-18",
+      "sourceSha256": "16db413bbbb4956cc03ce271435f6399a34c634ea3e2cbbf3c2258f5ccd43d97"
+    },
+    {
+      "sourceId": "flemish-traffic-regulation-2024",
+      "sourceSha256": "114b3ee90b2c58fee5ef43f1943240b07067f8d89b52340b26f65c68fde373b7"
+    },
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "sourceSha256": "e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf"
+    },
+    {
+      "sourceId": "public-road-code-royal-decree-2024",
+      "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce"
+    },
+    {
+      "sourceId": "road-code-1975",
+      "sourceSha256": "3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "vehicle-technical-royal-decree-1968",
+      "sourceSha256": "1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+    "lk-76337821-244e-43b9-8ee9-336b82f17a63",
+    "lk-105b6784-495d-47a5-9b2e-bb6f7ef4badd",
+    "lk-274f12b5-3836-4dc7-8246-30740dd9974b",
+    "lk-ceaa1306-2b92-421c-80c1-1648740f1332",
+    "lk-eeaa3b14-b5fd-4678-958d-f94d028210d4",
+    "lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+      "inputSha256": "da495ae6a2a6ed9f4bfcf0d9863d4ac9c8af99061559ba55e9539ca04d8ddb6d",
+      "outputSha256": "acdb1654172444e3245c2272daf3b6625693bff944b0ea09b889be2395c5c5f8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The category 3 strongly-hindering panel of art. 4.1.4 b) (at most 50 m beyond the works, letters at least 0.06 m; Justel text and Gazette passage p-23aa6f252b711503fac6d435) is also stated by ACTIVE lk-5f1676d3-256b-46be-a49b-90427d0fef67, whose quantities at the base commit already read 'Third-category works that strongly hinder traffic (art. 4.1): at most 50 m past the work, letters and figures at least 0.06 m high' (evidence e7, p-09163eaf5d12d26e7e46c833). The same rule is thus held in two active records (with different jurisdictions, BE here and BE-VLG there), and this record's limitation that lk-5f1676d3 'gives category 3 only as at most 30 m' and that 'the 50 m of art. 4.1.4 b) ... is stated here' is factually wrong. The title, /quantities/1 and the category 5 condition (art. 6.3 -> art. 4.1) carry the duplicated element.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Keep art. 4.1.4 b) in lk-5f1676d3-256b-46be-a49b-90427d0fef67 (which holds arts. 3 and 4): drop the category 3 strongly-hindering element from the title and /quantities/1 of this record, make the category 5 condition point to lk-5f1676d3 for both art. 6.2 (art. 3) and art. 6.3 (art. 4.1 and 4.2), and correct the limitation that describes lk-5f1676d3 as stating only the 30 m of art. 4.2.4 b). The BE / BE-VLG jurisdiction mismatch between the two records should be settled when lk-5f1676d3 is next edited.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The category 3 panel of art. 4.1.4 b) removed because lk-5f1676d3-256b-46be-a49b-90427d0fef67 holds it.",
+          "resolutionEvidence": ["e38"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says force in each region 'on 9 December 2026' was not verified; the date looks inherited from an earlier pass and the Brussels and Flemish statements it qualifies are otherwise correct (Brussels government decree of 29 August 2024, art. 25 repeals the 1975 Road Code, art. 26 as amended by BESL 2026-06-18/06 sets 1 June 2027; it does not name the ministerial decree of 7 May 1999).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the date to which regional force was checked, or drop the specific date.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The category 3 panel of art. 4.1.4 b) removed because lk-5f1676d3-256b-46be-a49b-90427d0fef67 holds it.",
+          "resolutionEvidence": ["e38"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "evidenceIds": ["e7", "e8"],
+          "resolution": "RESOLVED",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-b f1] The category 3 panel for works that strongly hinder traffic (art. 4.1.4 b): at most 50 m, letters at least 0.06 m) is already stated by ACTIVE lk-5f1676d3-256b-46be-a49b-90427d0fef67 (its quantity 'Third-category works that strongly hinder traffic (art. 4.1): at most 50 m past the work, letters and figures at least 0.06 m high', unchanged between base commit 05e6cdea and current main). The same rule is therefore held in two ACTIVE records, and this record's limitation that lk-5f1676d3 'gives category 3 only as at most 30 m' and its statement that it holds 'the panel rules that those records do not hold (... the 50 m of art. 4.1.4 b))' are factually wrong about the corpus. The text of art. 4.1.4 b) itself is quoted correctly.",
+          "proposedCorrection": "Remove the category 3 strongly-hindering panel (title clause, quantity 1, evidence e7/e8 and the art. 4.1 sentence in condition 0) from this record and point to lk-5f1676d3 for all category 2 and 3 panels; correct the limitation that says lk-5f1676d3 gives category 3 only as at most 30 m. (Alternatively drop the art. 4.1 quantity from lk-5f1676d3, but only one record may hold it.)",
+          "resolutionNote": "Accepted after reading the archived text. The category 3 panel of art. 4.1.4 b) removed because lk-5f1676d3-256b-46be-a49b-90427d0fef67 holds it.",
+          "resolutionEvidence": ["e38"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f2] The Flemish part of the currency limitation rests on 'the regulatory register', although the binding Flemish traffic regulation is archived (flemish-traffic-regulation-government-decree-2024-07-19): art. 55 puts signalling of works on whoever executes them, art. 61 repeals the RD of 1 December 1975 and art. 62 sets entry into force on 1 June 2027 (date substituted by art. 1 of the Flemish government decree of 26 June 2026). None of these names the MD of 7 May 1999, so the 'survival unknown' conclusion stands.",
+          "proposedCorrection": "Cite arts. 55, 61 and 62 of the archived Flemish traffic regulation (and art. 1 of the decree of 26 June 2026) instead of the regulatory register.",
+          "resolutionNote": "Accepted after reading the archived text. The category 3 panel of art. 4.1.4 b) removed because lk-5f1676d3-256b-46be-a49b-90427d0fef67 holds it.",
+          "resolutionEvidence": ["e38"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e19"],
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f3] Art. 12 of the decree (passage p-453252e6a5562c611f3f53e4) let signalling for authorisations issued before its entry into force follow the MD of 25 March 1977, except for category 1 works; the historical commencement statement omits this transitional rule. Of historical relevance only.",
+          "proposedCorrection": "Add one sentence on the art. 12 transitional rule to the commencement timing.",
+          "resolutionNote": "Accepted after reading the archived text. The category 3 panel of art. 4.1.4 b) removed because lk-5f1676d3-256b-46be-a49b-90427d0fef67 holds it.",
+          "resolutionEvidence": ["e38"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b74f3016156e42ccc442db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8920ea556138f9cdc68bea61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-453252e6a5562c611f3f53e4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-76337821-244e-43b9-8ee9-336b82f17a63",
+      "inputSha256": "5c63c64f60a677c1e538daf8ebac7732ca9e1621f92412ceee5b6d02a225a913",
+      "outputSha256": "a8ef11570b8eb36ad6ba70b959338f28a5afc231b9492e4d415fd93f61ac34ad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-20261220-1723-lr7c-c8e2 f1] Art. 6 relaxations change more than lighting: art. 6.1.1 uses type II guidance devices at max 10 m, different F79–F85 repeats, no left repeat, and a 70 km/h sign at 250 m without repeat; art. 6.2 dispenses with specified signs and lateral devices when an annex 3 type II device is installed. Art. 6.3 vehicle substitution is conditioned on art. 7.1.1 and requires D1 if part is on carriageway. Art. 1.11 category 5 requires daylight and clear visibility about 200 m. Art. 13 establishes 1 October 1999 for art. 6, not the general July date.",
+          "proposedCorrection": "Represent the separate cases, non-lighting derogations, D1 condition and visibility-based stop/restoration rule; bind article-specific commencement and regional law.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The reliefs that go beyond lighting, the D1 condition and the article-specific start date added.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abafdf72cefc4c0239451b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8452849a19b6df655b9c7a98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac803139c422fc169e8111ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8920ea556138f9cdc68bea61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-105b6784-495d-47a5-9b2e-bb6f7ef4badd",
+      "inputSha256": "899511d7fc284ad3e14dfc3456677079ca5dec8a8d197b40184e16ec1961c576",
+      "outputSha256": "19af0115bfd97ba8331e19c8ac300c1bf341474c57b4c01911ed544205ed801e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Thirteen cited evidence bindings were refused as PASSAGE_UNVERIFIED (future-effective federal/Flemish texts). Article 5 text includes activity-specific minimum ages, restrictions on slip roads as well as motorways/expressways and only stopping/diverting traffic; federal Article 6 and Flemish hierarchy require priority of competent officers and traffic lights. The report is explanatory rather than an independent legal duty; the current 1975 rule and Flemish implementing disc characteristics are not established. Separate federal and Flemish rules rather than assuming all future signallers have identical requirements.",
+          "proposedCorrection": "Resolve future-effective source evidence bindings without treating future law as current; split federal activity/age/equipment rules and Flemish worksite supervisor authority; establish actual commencement and current-law transition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-7fdba60e-deff-407a-821e-34cf77f55aec, lk-85fda9f9-7448-41ce-9b9f-bbdf14f2717d. Split into lk-7fdba60e-deff-407a-821e-34cf77f55aec, lk-85fda9f9-7448-41ce-9b9f-bbdf14f2717d because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-c34b042a516085d211394907",
+            "p-625220546926f686841918c0",
+            "p-179d4bbb17da0e07f23a2add"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c34b042a516085d211394907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-625220546926f686841918c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-179d4bbb17da0e07f23a2add",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206c1886a7d633f728a80be1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa1bb2c7f34a99d8acdea1fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30a3dc8a054d85ce26cfb778",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-7fdba60e-deff-407a-821e-34cf77f55aec",
+        "lk-85fda9f9-7448-41ce-9b9f-bbdf14f2717d"
+      ]
+    },
+    {
+      "propositionId": "lk-274f12b5-3836-4dc7-8246-30740dd9974b",
+      "inputSha256": "c72513f008922836de7dbcd54e976acb47219f669ea325fa709f0cb0ccb206fb",
+      "outputSha256": "dbc4923068b432baefedb4396b0253ad7dd1dab7455b86ff76d90dff2c19db4b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] The text combines equipment eligibility/mandatory fitment under technical regulation art. 28 with permitted use under future Code arts. 44 and 46, work-projector necessity, visibility and separate vehicle classes. They have different actors and modalities. The 1975 art. 32.2 explicitly uses 'of', while future art. 46(1) enumerates two items without connector; the report's statement of restructuring is explanatory, not binding. Art. 46(2) additionally imposes category-specific rules (e.g. tow vehicles, agriculture), so permitted use cannot be inferred merely from fitment. No future rule may be applied now.",
+          "proposedCorrection": "Split current 1975 use rules, future use rules, fitment permissions/obligations and work projectors; verify French wording, commencement, applicable regional technical rules and category-specific exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-e8a2fdc7-2024-4c20-998b-eca8b65672f6, lk-1f097a0d-56e2-425a-ba6d-4d5ca534bf87, lk-d9ebbf45-f503-403a-8ea2-b820640212ae, lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc. Split into lk-e8a2fdc7-2024-4c20-998b-eca8b65672f6, lk-1f097a0d-56e2-425a-ba6d-4d5ca534bf87, lk-d9ebbf45-f503-403a-8ea2-b820640212ae, lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-612f1d4037e65f3294572c66",
+            "p-c5727dfd0d1338950d1a8669",
+            "p-d2335ea226b680b576cc72fd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-612f1d4037e65f3294572c66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5727dfd0d1338950d1a8669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2335ea226b680b576cc72fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae2b15c048342e2c4cb7008",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f728424dcb8210f9a132d901",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e203cc77dc0cc85c61220747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ec8dbdae590bf47463643b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-e8a2fdc7-2024-4c20-998b-eca8b65672f6",
+        "lk-1f097a0d-56e2-425a-ba6d-4d5ca534bf87",
+        "lk-d9ebbf45-f503-403a-8ea2-b820640212ae",
+        "lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc"
+      ]
+    },
+    {
+      "propositionId": "lk-ceaa1306-2b92-421c-80c1-1648740f1332",
+      "inputSha256": "937f3a916100454f3d889420e86dbc637f419eedd3768b7cf59b6a979ac986e1",
+      "outputSha256": "bb9b09ed29cdf7f9a9ada31a6d456a9a989569a8a471e9572a48bbb92ba05c27",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1724-6f9c f1] Future Code art. 2(52)(4), arts. 28(1)(8), 29(1)(4), 30(1)(3) expressly include works-serving vehicles in the specified road/zone and art. 31 has no such category; a school-street free-passage card may still be a separate access route. Each zone's §3 also requires motor-vehicle drivers to yield to cyclists and, for motor vehicles other than speed pedelecs, to speed pedelec drivers, and stop if necessary. The proposition gives pedestrian/playing-person priority but omits those additional priority rules, materially incomplete for safe access. The amendment report is not normative. Future code source is not presently verified and actual commencement was not independently established.",
+          "proposedCorrection": "Separate local traffic definition, each zone's access exceptions and priority requirements, adding cyclist/speed-pedelec priority and the separate school-street authorization route; bind the actual commencement and current/region-specific rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ],
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-c799f7ed-eff0-4334-94d7-7901d8a34121, lk-8b1df79f-2337-43ae-a52d-652a998c0ea8. Split into lk-c799f7ed-eff0-4334-94d7-7901d8a34121, lk-8b1df79f-2337-43ae-a52d-652a998c0ea8 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-24475874ed3016d83e0b6570",
+            "p-c7a7b8d006cd5d5b17c94d0f",
+            "p-992ed8f5566b44e267ea3e03"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24475874ed3016d83e0b6570",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7a7b8d006cd5d5b17c94d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-992ed8f5566b44e267ea3e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-197953cf934f7d4421948a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13bb55442f9fff0c4f0aa2cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2a8028eaafe88867e988e83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce7265e10d30eba90d0fe639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1d5b4c4c80010727116520d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-c799f7ed-eff0-4334-94d7-7901d8a34121",
+        "lk-8b1df79f-2337-43ae-a52d-652a998c0ea8"
+      ]
+    },
+    {
+      "propositionId": "lk-eeaa3b14-b5fd-4678-958d-f94d028210d4",
+      "inputSha256": "4c7655ade86dd1aac58aa22974c7646df5a206dbb5e648da6c79783bb75c4d1e",
+      "outputSha256": "84e95c069c63f1cde2e7cbc98a2ae75ea30f28ebb8c7df22b3166734d8ecaea0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Three federal consolidated bindings are PASSAGE_UNVERIFIED. Verified amending Articles 57 and 58 corroborate the postponement and F17/F18 transition, but Article 85 §2 also extends school transport/taxis access to bus lanes until 1 June 2030, and §3 sets a distinct 1 January 2035 F111/F113 transition; the general 2045 statement is incomplete. Judgment 266.069 supports annulment of Article 8 §2, not permanent exclusion of any later replacement. The assertion that no open question exists is premature absent verified successor and regional amendments. Keep the judgment, repeal/commencement and sign transitions distinct.",
+          "proposedCorrection": "Resolve future evidence binding, split commencement/repeal, transitions (including §2 access and §3) and partial annulment, verify subsequent replacement and regional dates. Treat signs' missing graphics as unverified, not full evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14"],
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-4d4143f0-9635-4f74-ac00-195a7ed6d6d5, lk-fae55ac3-69c5-4e1c-8ed1-2c04a5f8926b, lk-965c3bc8-6927-4300-a8a6-944ea125e4b8. Split into lk-4d4143f0-9635-4f74-ac00-195a7ed6d6d5, lk-fae55ac3-69c5-4e1c-8ed1-2c04a5f8926b, lk-965c3bc8-6927-4300-a8a6-944ea125e4b8 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-72333dac1a20a6467933c6d7",
+            "p-8f5d2ffcb91bb51354e24fc9",
+            "p-0ea0792f6046419d413c6e50"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72333dac1a20a6467933c6d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f5d2ffcb91bb51354e24fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ea0792f6046419d413c6e50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfbcceeb26912ed24f025c9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74a1f81a7c238d45fdab3120",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3900c6bf13b16b112cfe6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f08596d48fdd3e066d50d863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c8dc2e3a6d5f8cf88ecbd9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d8c326724d011060797f5c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-4d4143f0-9635-4f74-ac00-195a7ed6d6d5",
+        "lk-fae55ac3-69c5-4e1c-8ed1-2c04a5f8926b",
+        "lk-965c3bc8-6927-4300-a8a6-944ea125e4b8"
+      ]
+    },
+    {
+      "propositionId": "lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22",
+      "inputSha256": "31e634ff1c27c9e88f1e98009c264e52e648e15e4adc43a7a1ae95b86fa330c6",
+      "outputSha256": "2c9bd8140f519472b26e78a0305c6c2e558d36e28af2a48b7be17a18bbc922a9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Six cited future-effective evidence bindings are PASSAGE_UNVERIFIED. Verified amending Article 54 changes the future federal marking wording; 1975 Article 73 confirms the current orange marking regime in the archived version. Flemish Article 55 text additionally requires authorization specifying signs and removal once work ends, omitted here. The PTV 662 fluorescent foil material appears in explanatory reports, not a verified binding technical instrument; it is not equivalent to the marking-color rule. Regional successor implementing measures and continued 1999 decree applicability are unresolved.",
+          "proposedCorrection": "Separate operative federal future marking rule, current marking regime, regional worksite duties/authorization and explanatory sign-foil material. Resolve future evidence and relevant technical/implementing instruments before promotion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e12", "e13", "e14"],
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-9922c449-f438-42a3-b0d9-b2f55d42e3b5, lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1. Split into lk-9922c449-f438-42a3-b0d9-b2f55d42e3b5, lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-2c6d50efb69ade0fea9a77ab",
+            "p-9ef74222df9a55fa93655ee0",
+            "p-c633eee72343ea6fe40a264e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c6d50efb69ade0fea9a77ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ef74222df9a55fa93655ee0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c633eee72343ea6fe40a264e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2d7084f53212e73b4c3ecd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f731dfd0a80357be79dea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d606f0c1f7072a4a339097",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b4dd85c76f6fa57baa35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dd82077ecab6f90dff7370e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-174e657f5f5b2d1a65501433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186b5b51ba86cadcc7612ea6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-9922c449-f438-42a3-b0d9-b2f55d42e3b5",
+        "lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

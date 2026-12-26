@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a",
   "kind": "obligation",
-  "title": "CLP Annex II 2.8: sensitiser warning on otherwise non-sensitising mixture",
+  "title": "CLP Regulation Annex II, point 2.8: the label of a mixture that is not classified as sensitising but contains a sensitising substance at or above the limit of table 3.4.6 carries EUH208 with the name of that substance; EUH208 may be left off where the mixture is labelled under point 2.4 (isocyanates) or 2.5 (epoxy)",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -25,23 +25,92 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Bevat (naam van de sensibiliserende stof). Kan een allergische reactie veroorzaken."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Huidallergeen categorie 1 | | | ≥ 0,1 % (noot 1)\nHuidallergeen subcategorie 1A | | | ≥ 0,01 % (noot 1)\nHuidallergeen subcategorie 1B | | | ≥ 0,1 % (noot 1)"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inhalatieallergeen categorie 1 | ≥ 0,1 % (noot 1) | ≥ 0,1 % (noot 1)\nInhalatieallergeen subcategorie 1A | ≥ 0,01 % (noot 1) | ≥ 0,01 % (noot 1)\nInhalatieallergeen subcategorie 1B | ≥ 0,1 % (noot 1) | ≥ 0,1 % (noot 1)"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor sensibiliserende stoffen met een specifieke concentratiegrens wordt de concentratiegrens voor elicitatie op een tiende van de specifieke concentratiegrens gesteld."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-899ba0dd3f34f17e0d10ad56",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een mengsel is geëtiketteerd overeenkomstig punt 2.4 of punt 2.5 kan de aanduiding EUH208 worden weggelaten van het etiket voor de desbetreffende stof."
     }
   ],
   "actor": {
-    "text": "Supplier of qualifying non-sensitising classified mixtures.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "The supplier who labels the packaging of the mixture; point 2.8 names no actor.",
+    "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Include EUH208 naming the sensitising substance where the stated Annex I table 3.4.6 conditions apply.",
+    "text": "Puts statement EUH208 on the label of the packaging, naming the sensitising substance.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "The mixture is not classified as sensitising, whatever its other classification, and contains at least one substance classified as sensitising at or above the limit of table 3.4.6.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Where the mixture is labelled under point 2.4 or point 2.5, EUH208 may be left off the label for the substance concerned.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Table 3.4.6: 0.1 % for respiratory and skin sensitisers of category 1 and subcategory 1B, 0.01 % for subcategory 1A; for a substance with a specific concentration limit, one tenth of that limit.",
+      "evidenceIds": ["e3", "e4", "e5"]
+    }
+  ],
   "limitations": [
     "Read point 2.8 omission and other labelling conditions; not independent classification.",
-    "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+    "LR5 improvement 2026-12-26: the exception for points 2.4 and 2.5 and the limits of table 3.4.6 added.",
+    "Read in the archived consolidated text only; amendments after that consolidation were not checked. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-26",
+    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
+    "propositionSha256": "789ea6c4e950a11b7a60b01c2c12250873eedbe02ca0dc2343eec79f509796f6",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Title and every claim compared with the quotes and the surrounding provisions.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-g",
+    "reviewedAt": "2026-12-26T05:46:44Z",
+    "result": "docs/legal-knowledge/review/results/lp-8f2729194ec030de703f9a10-FINAL_REVIEW-run-opus-round9-20261226-g.json"
+  }
 }
