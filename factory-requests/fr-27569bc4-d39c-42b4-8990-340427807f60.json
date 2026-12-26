@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-27569bc4-d39c-42b4-8990-340427807f60",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3254,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-23f34126e0a76550b0489f77",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "startedAt": "2026-12-26T06:05:05Z",
+      "completedAt": "2026-12-26T06:08:19Z",
+      "assigned": [
+        "lk-c5b1c21d-de3a-449a-8f76-958d9f9e3d1f",
+        "lk-c637ace0-f08f-4f39-96f8-15e11cc4f63d",
+        "lk-c69f7ead-42ab-4b2d-9b14-2f2c5dfb9f1c",
+        "lk-c7e5a528-07f9-4c06-b382-49ec16aae384",
+        "lk-c8b6481f-47e3-48bd-8f83-39b6324ee498",
+        "lk-c949b8a3-dd7c-4663-8780-53fa06546853",
+        "lk-cb2e0d9e-4ad0-46c9-b7f4-7e23347ea1ce",
+        "lk-cb8f7d8b-79c2-48dd-9800-95ab7e20dba2",
+        "lk-cc861f4f-2ae9-48c4-96b4-04cd1ba1b037",
+        "lk-cd36123d-c554-4d6e-aa38-514565af995a"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-c5b1c21d-de3a-449a-8f76-958d9f9e3d1f",
+          "inputSha256": "388910c7946a37687a7472b48f3da0d3bffe4f95844832f8a45a740f19d452ce",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-1937bddb8e8c74f656aabbc8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ecb8fc99edac259e8dd3db0b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a4158c9e4b2e399c7e1c241",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "388910c7946a37687a7472b48f3da0d3bffe4f95844832f8a45a740f19d452ce",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex III Part C 1.7.5 quoted verbatim (two sentences of one sales-literature requirement). Manufacturer duty via art. 10(1); applies from 20 Jan 2027 (art. 54). No other active record states it."
+        },
+        {
+          "propositionId": "lk-c637ace0-f08f-4f39-96f8-15e11cc4f63d",
+          "inputSha256": "5783d13817aa2422922cbbf287533775d1139a8965eea0cfcd573acdc96647cf",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Annex IX point 8 allows the obligations of point 3.1 to be fulfilled by the authorised representative on behalf and under the responsibility of the manufacturer if specified in the mandate; the record names only the manufacturer.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add an exception or note: the application may be lodged by the authorised representative if the mandate specifies it (Annex IX point 8).",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-884d0621335bbbbec8db80b3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3e83bd70844cf17bdb683702",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3248d79f6f4f2145d3f103c4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2fea25b6d33a34e80a7239de",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "5783d13817aa2422922cbbf287533775d1139a8965eea0cfcd573acdc96647cf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex IX (module H) point 3.1 first sentence quoted verbatim; module H is one of the art. 25 procedures. No duplicate found."
+        },
+        {
+          "propositionId": "lk-c69f7ead-42ab-4b2d-9b14-2f2c5dfb9f1c",
+          "inputSha256": "da0f261246058b52f8a4ad102f701a847926da60b14c958491aae3f88a721473",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2447fa01fa269b432e343afd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43e3ec30a5b3d1ae82176111",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c95e66708ef7f6d4b682fb15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "da0f261246058b52f8a4ad102f701a847926da60b14c958491aae3f88a721473",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex III 1.4.2.3(b) verbatim; condition (guards restricting access to moving parts strictly necessary for the work) matches the lead-in; point (a) is a separate rule. No duplicate found."
+        },
+        {
+          "propositionId": "lk-c7e5a528-07f9-4c06-b382-49ec16aae384",
+          "inputSha256": "a447e4a3bee0b3784919dd9d0c0216d53f1f0b145f9a7990c2e03b35cdc5bf92",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The cited provision (Annex III 4.3.3) concerns lifting machinery or related products only; the actor text says machinery or related product generally, and the condition does not name lifting machinery.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Actor: manufacturer of lifting machinery or related products (Annex III chapter 4).",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d4f513a48512a6b07adf031c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43e020f01514d9e143ea46b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b764e56f1e9ffee04e66bd25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f37b26ad2cd5044b3162bb03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "a447e4a3bee0b3784919dd9d0c0216d53f1f0b145f9a7990c2e03b35cdc5bf92",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex III 4.3.3 second paragraph verbatim; chapter 4 applies to machinery presenting lifting hazards. Separate records cover the other 4.3.3 sentences."
+        },
+        {
+          "propositionId": "lk-c8b6481f-47e3-48bd-8f83-39b6324ee498",
+          "inputSha256": "1d5bae110b8e2c83d868ab46fce4416d656738dc683c35b7bc0fe6c348127214",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a4925c4bee0b782875a8f1d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3df66fcf0df5610ae4acf6b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-59a6ba579520b939290b93d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "1d5bae110b8e2c83d868ab46fce4416d656738dc683c35b7bc0fe6c348127214",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Art. 3(18)(b) verbatim; correctly limited to manufacture for own use and putting into service. Relevant to a construction company building its own machinery."
+        },
+        {
+          "propositionId": "lk-c949b8a3-dd7c-4663-8780-53fa06546853",
+          "inputSha256": "7d6c7a23d66c02a44083c81a57c826fcb3e05f2b93620e605bc5a20b725edc8c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-77bddf82d72443804e719841",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-addd611650199f295220ac63",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47ed16b58016e1935d9aa305",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "7d6c7a23d66c02a44083c81a57c826fcb3e05f2b93620e605bc5a20b725edc8c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex XI point 2(m) verbatim; list items apply where applicable (point 2 lead-in). No duplicate found."
+        },
+        {
+          "propositionId": "lk-cb2e0d9e-4ad0-46c9-b7f4-7e23347ea1ce",
+          "inputSha256": "33872f535dbed76edda52986601c47a9aa6b45f320047ef8ad79190395d75c46",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8b0e134076ada95670aebc6c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68775b255ea1d217be81a82a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "33872f535dbed76edda52986601c47a9aa6b45f320047ef8ad79190395d75c46",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Art. 9 quoted in full and correctly limited to the extent covered risks fall under more specific Union harmonisation legislation."
+        },
+        {
+          "propositionId": "lk-cb8f7d8b-79c2-48dd-9800-95ab7e20dba2",
+          "inputSha256": "db7393b8cb8139a61fc6f463a8fb17ae968054c52398222a3ae27cb1fa77c53e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b764e56f1e9ffee04e66bd25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f37b26ad2cd5044b3162bb03",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "db7393b8cb8139a61fc6f463a8fb17ae968054c52398222a3ae27cb1fa77c53e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex III 4.4.2(d) verbatim (instructions content, where needed); distinct from the 4.1.3 testing obligation record lk-1990a6ce."
+        },
+        {
+          "propositionId": "lk-cc861f4f-2ae9-48c4-96b4-04cd1ba1b037",
+          "inputSha256": "87205b2db2fa13da6c0becb95f4576cb36b2635b4b30cfed99e6939c500fe65e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-5bb257bcd368534227ab6449",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5af4c5c150d1626611860be8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1937bddb8e8c74f656aabbc8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "87205b2db2fa13da6c0becb95f4576cb36b2635b4b30cfed99e6939c500fe65e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex III 1.7.4.2(r) verbatim; general instructions content applying to all machinery and related products."
+        },
+        {
+          "propositionId": "lk-cd36123d-c554-4d6e-aa38-514565af995a",
+          "inputSha256": "edcac36d9f35c36ffff0aa823b56e093c48c182963de25948ac0405ca714b658",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e0997c81a3bb7aaf14b72f41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1647c3661d5181b098282cca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a690196d8972b0405c74ec13",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0ec898dd83f2c6b195b09ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian implementing penalty rules under art. 50 of Regulation (EU) 2023/1230 (not needed for these design/documentation rules; not checked)"
+          ],
+          "attestation": {
+            "propositionSha256": "edcac36d9f35c36ffff0aa823b56e093c48c182963de25948ac0405ca714b658",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Product rule for manufacturers under Regulation (EU) 2023/1230 applicable from 20 January 2027; relevant to a Belgian construction company that makes machinery for own use or buys machinery, not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex III 3.2.1 first paragraph verbatim; chapter 3 scope and definition of driver (3.1.1) read. The directive counterpart lk-05cb58ea is time-limited to 19 Jan 2027, so not a duplicate."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 16.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 9.5
+        }
+      ],
+      "effort": {
+        "toolCalls": 32
+      },
+      "notes": "Blind initial review against the archived Dutch consolidated text of 27.07.2026 (amendments M1 2024/2748, M2 2026/1744; corrigenda C1, C2). No duplicates found among other records citing the same passages."
+    }
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "createdAt": "2026-12-26T06:08:39Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
