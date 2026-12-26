@@ -1,0 +1,759 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0453ce2275768909a411ffd1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:48Z",
+  "completedAt": "2026-12-26T04:15:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-0d889e45-b8cd-4077-a334-0fbc14b0c809",
+    "lk-0ea8101a-0f38-47f4-9f7e-26e72ecb65c4",
+    "lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622",
+    "lk-11630e36-bba3-4346-8dbc-c8a121a3b157",
+    "lk-11b3c18b-5ca0-41c5-828f-68e369be03f0",
+    "lk-15a0a9ba-0657-4722-9fb5-c508c01f9acd",
+    "lk-18ae5e93-3887-42d7-a356-7dfb2c2eb21b",
+    "lk-190a2f6d-c74e-41c5-98d9-86b78ce0e7f1",
+    "lk-f2c84468-7305-4db4-bc60-1390c9649a77",
+    "lk-f2dd1634-c6f5-4db4-b0f2-4d172df1b62e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d889e45-b8cd-4077-a334-0fbc14b0c809",
+      "inputSha256": "03f316cc9e1af8f3ac0999408665231f042297a16a966bff1649dfc3a447ca12",
+      "outputSha256": "03f316cc9e1af8f3ac0999408665231f042297a16a966bff1649dfc3a447ca12",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to equipment technical dossiers and conformity evidence for manufacturers, indirectly to construction procurement.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-099f6435f87df3156bc8e3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to the manufacturer and states that manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-0ea8101a-0f38-47f4-9f7e-26e72ecb65c4",
+      "inputSha256": "402f93c50fa54543bf11014f7ca9870b978881888239592f586ec7c486200184",
+      "outputSha256": "402f93c50fa54543bf11014f7ca9870b978881888239592f586ec7c486200184",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to person-lifting equipment procurement and conformity verification.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to the manufacturer and states that manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622",
+      "inputSha256": "afd78f20f9815bac22ab3e33a6822ab9df92a49dd2f16b5b635dfc069bf1e5c9",
+      "outputSha256": "ff05fd77ed2276c2c71496237677fe411033a77a1c28634080b165fb88b3893e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to maintenance equipment specifications and isolation planning; this is a manufacturer design requirement, not permission for an employer to disregard workplace safety duties.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the active record lk-85667c39-263f-4c3a-8b76-95a536bf82e6 (Regulation 2023/1230 Annex III point 1.6.3, safe dissipation of stored energy) already states this same derogation from the same passage and sentence as its exception, with the same operator-safety condition. Two active records state one rule of one instrument.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Merge into lk-85667c39-263f-4c3a-8b76-95a536bf82e6 (keep it) and mark this record as merged/historical; no new content needs carrying over.",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Not merged. Verified against Annex III point 1.6.3: the derogation 'In afwijking van het voorschrift dat in bovenstaande alinea’s is neergelegd' covers all preceding paragraphs of 1.6.3, i.e. the isolation devices with locking and plug alternative (first two paragraphs) and the dissipation of stored energy. lk-85667c39 holds it only as an exception to dissipation, and the active isolation record lk-b053b809 holds no exception, so this record is not a pure duplicate. A merge is also not possible within this package because the survivor lk-85667c39 is unassigned and would need a MERGED_FROM back-edge. The record is narrowed to the derogation itself, states its scope over the whole of 1.6.3 and carries EXCEPTION_TO edges to lk-b053b809 and lk-85667c39. The embedded exception in the unassigned lk-85667c39 is left as is and reported.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The derogation in Annex III 1.6.3 applies to all preceding paragraphs of 1.6.3 (isolation devices, locking, plug removal and dissipation of stored energy), but the record carries no EXCEPTION_TO link to the rules it derogates from. The same derogation is also stated verbatim in the exceptions of the active record lk-85667c39-263f-4c3a-8b76-95a536bf82e6 (dissipation of stored energy), so the corpus holds the rule twice in different shapes.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add EXCEPTION_TO relationships to the 1.6.3 isolation and dissipation records (including lk-85667c39-263f-4c3a-8b76-95a536bf82e6) and state that the derogation is from Annex III point 1.6.3; consider replacing the embedded exception in lk-85667c39 by that link.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. EXCEPTION_TO edges added to lk-b053b809 (isolation from all energy sources) and lk-85667c39 (dissipation of stored energy), and the conditions state that the derogation is from the preceding paragraphs of Annex III point 1.6.3. The embedded exception in the unassigned lk-85667c39 is outside this package and is reported, not edited.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc0343e1d78d56eeb3976817",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b053b809-2a6f-4dcf-aa02-bd378d96d3c7": "eed9a159a4cfd4c71725d97951807edfb63cc197f2992d7a81df4d44337efea9",
+        "lk-85667c39-263f-4c3a-8b76-95a536bf82e6": "8cf5504beb24f28c92ec3931efcdfdabb61c23187ba4ccc0975f0fb5acf02437"
+      },
+      "notes": "LR5 improvement 2026-12-26: scope of the 1.6.3 derogation stated and EXCEPTION_TO edges to the isolation and stored-energy records added. The relevance classification question stays open."
+    },
+    {
+      "propositionId": "lk-11630e36-bba3-4346-8dbc-c8a121a3b157",
+      "inputSha256": "059896839039e72bc60c21215545f328453022a944ece3cdc8ad9af4c1c3b614",
+      "outputSha256": "ff7ab9d2bfceb8ebc1ab01e00f20808fe55dec30d3916da70c94e46071d8f210",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to equipment procurement and machinery control design, indirectly to site operators.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The two preceding alternatives are verification from each station or prevention of start while occupied. The warning fallback and sufficient time to escape or prevent start are accurate. However point 3.3.1 applies this paragraph to mobile machinery only when reversing. The broad actor scope does not retain that special rule.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III point 3.3.1 reads 'De zesde alinea van punt 1.2.2, betreffende geluids- en/of lichtsignalen, is uitsluitend van toepassing als achteruit wordt gereden.' and part 3 applies to machinery and related products presenting hazards due to mobility. Added as an exception with both quotations; the condition now names the two alternatives of the preceding paragraph.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the active record lk-5176bc70-3b01-4696-9d8e-68c44f03f09b (Regulation 2023/1230 Annex III point 1.2.2, start prevention when people occupy danger zones) already states this same fallback warning-signal rule, from the same passage and with the same quotation, in its exceptions.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Merge into lk-5176bc70-3b01-4696-9d8e-68c44f03f09b (keep it) and mark this record as merged/historical.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Not merged. lk-5176bc70 is unassigned, so a merge into it is not possible within this package (it would need a MERGED_FROM back-edge), and the Directive twin lk-b19a7d2c names this record as the Regulation's warning rule. The record is kept as the dedicated statement of the fallback warning duty and now holds what lk-5176bc70 does not: the reversing-only rule of point 3.3.1 for mobile machinery. It carries a DEPENDS_ON edge to lk-5176bc70. The overlapping warning text in the exceptions of the unassigned lk-5176bc70 remains and is reported.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f2] Annex III point 3.3.1, sixth paragraph, provides that the sixth paragraph of point 1.2.2 (the acoustic and/or visual signal) applies to machinery presenting mobility hazards only when reversing. Neither this record nor the record to keep mentions this restriction.",
+          "proposedCorrection": "When merging, add to lk-5176bc70 that for mobile machinery (Annex III chapter 3) the warning-signal rule applies only when reversing (point 3.3.1, sixth paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted for this record: the reversing-only rule of Annex III point 3.3.1, sixth paragraph, is added as an exception. lk-5176bc70 is unassigned and lacks it too; reported as a twin.",
+          "resolutionEvidence": [
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] This fallback warning duty depends on the preceding 1.2.2 alternatives (operator check from every control position or start prevention). The active record lk-5176bc70-3b01-4696-9d8e-68c44f03f09b states those alternatives and repeats this same warning rule as its exception, with the same quotation, but no relationship links the two.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name the two alternatives in the condition and link this record to lk-5176bc70-3b01-4696-9d8e-68c44f03f09b (DEPENDS_ON or EXCEPTION_TO), or drop the duplicated warning text from that record's exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The condition names both alternatives of the preceding paragraph of point 1.2.2 (check from every control position, or start prevention) with a quotation, and a DEPENDS_ON edge to lk-5176bc70 is added.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-20261219-temporal-p3-unknown-7b62 f1] Annex III 3.3.1 restricts the sixth paragraph of 1.2.2 (audible/visual warning fallback) to reversing for mobile machinery. The stated broad fallback, although correct for the ordinary 1.2.2 situation, omits this material special rule.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III point 3.3.1 limits the sixth paragraph of point 1.2.2 to reversing for machinery presenting hazards due to mobility; added as an exception with its quotation and the part 3 scope sentence.",
+          "resolutionEvidence": [
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0997c81a3bb7aaf14b72f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1647c3661d5181b098282cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b": "0697f3f05cda6f3aa36eec6c36878730891550f82b85aa0ccac84cfe543ab9ff"
+      },
+      "notes": "LR5 improvement 2026-12-26: condition names the 1.2.2 alternatives, reversing-only exception of point 3.3.1 added, DEPENDS_ON lk-5176bc70. The relevance classification question stays open."
+    },
+    {
+      "propositionId": "lk-11b3c18b-5ca0-41c5-828f-68e369be03f0",
+      "inputSha256": "aa618369c2a6c9aca533ea23cba11bcaa5aa45895dea4115392fbc7a4383726c",
+      "outputSha256": "aa618369c2a6c9aca533ea23cba11bcaa5aa45895dea4115392fbc7a4383726c",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to control-system design and checking equipment with multiple stations.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to the manufacturer and states that manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-15a0a9ba-0657-4722-9fb5-c508c01f9acd",
+      "inputSha256": "27d8cfe3dfdb6345be06b066df6fc182123ed0663eb41fa8ccdaf817c19dddee",
+      "outputSha256": "c2ef5fc89f46cea0070d63a0669d72482829f5dd837b65aff58600f4f12933f7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to future autonomous equipment and site supervision; the manufacturer designs the function, while use-site supervision duties require a separate legal basis.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] Remote information, limited remote actions and visibility/protective-device prerequisites are correct. The broad description omits the complete and accurate operational information, hazard warnings and prevention of operation when supervision is inactive.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III point 3.2.4 second to fourth paragraphs read and quoted: complete and accurate picture of operation, movement and safe position; warnings of unexpected, existing or imminent hazardous situations requiring intervention; 'Indien de toezichtfunctie niet actief is, mag de machine niet kunnen functioneren.' The action now lists all six elements.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261219-temporal-p3-unknown-7b62 f1] Annex III 3.2.4 also requires complete and accurate operational, movement and safe-position information, warnings of unexpected/existing/imminent hazards requiring intervention, and prevention of machinery operation when the supervisory function is inactive. The broad description of the supervisory function omits those mandatory safeguards.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The action now states the information, warning and inactive-function requirements of Annex III point 3.2.4 with their quotations.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1647c3661d5181b098282cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a690196d8972b0405c74ec13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dcd5e1902bd61cb845a859",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: action states all paragraphs of Annex III point 3.2.4. The relevance classification question stays open."
+    },
+    {
+      "propositionId": "lk-18ae5e93-3887-42d7-a356-7dfb2c2eb21b",
+      "inputSha256": "205e3e1deed752c9e71982d28c9983abceb60bf77900a35a3cf2b9949ab06187",
+      "outputSha256": "6d2429616edeb2560365189b3c8594bd93231f9e070f77c75ec23ee9b5019f7b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] The general instruction obligation is relevant to equipment acquisition and document administration; the duty to supply rests with the manufacturer.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] Digital instructions must meet the accessibility, download, retention, paper-on-request and nonprofessional safety information conditions in Article 10(7). The narrow proposition does not enumerate those conditions.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 10(7) second to fifth subparagraphs read and quoted: access indication, print/download/save format, online availability for the expected lifetime and at least ten years, paper free of charge within one month if requested at purchase, paper safety information for non-professional use, and language set by the Member State. Stated as conditions.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] 'Digital format is permitted subject to further provisions' is accurate but vague: art. 10(7) requires indicating how to access digital instructions, a printable/downloadable format, online availability for the expected lifetime and at least ten years, paper free of charge within one month on request at purchase, paper safety information for non-professional users, and the language set by the Member State.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name art. 10(7) second to fifth subparagraphs as the conditions of the digital-format permission, or record them as linked records.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 10(7) second to fifth subparagraphs read and quoted: access indication, print/download/save format, online availability for the expected lifetime and at least ten years, paper free of charge within one month if requested at purchase, paper safety information for non-professional use, and language set by the Member State. Stated as conditions.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261219-temporal-p3-unknown-7b62 f1] Article 10(7) permits digital instructions subject to specific access information, print/download/save availability, online retention for expected life and at least ten years, free paper copy within one month if requested at purchase, and paper essential safety information for foreseeable non-professional use. The proposition acknowledges further provisions but does not state these conditions.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 10(7) second to fifth subparagraphs read and quoted: access indication, print/download/save format, online availability for the expected lifetime and at least ten years, paper free of charge within one month if requested at purchase, paper safety information for non-professional use, and language set by the Member State. Stated as conditions.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba72fc77938e68cf91a9bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Article 10(7) conditions for digital instructions stated. The relevance classification question stays open."
+    },
+    {
+      "propositionId": "lk-190a2f6d-c74e-41c5-98d9-86b78ce0e7f1",
+      "inputSha256": "1781c7dd8fe50cff68c685db7049c65c64cc7704534e8d6b37b64426942f1ab7",
+      "outputSha256": "1781c7dd8fe50cff68c685db7049c65c64cc7704534e8d6b37b64426942f1ab7",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturer conformity dossiers and non-standard machinery design.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-099f6435f87df3156bc8e3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to the manufacturer and states that manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-f2c84468-7305-4db4-bc60-1390c9649a77",
+      "inputSha256": "89603e584f2eca310e5e449975b81145e82cd5acf4f2d42ea6c045838588b659",
+      "outputSha256": "8cae9763a283cfb567c46904645fe60ac5a66edba7db4b8a90b969434c9e4766",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record does not state that Directive 2006/42/EC is repealed with effect from 20 January 2027 (Regulation 2023/1230 art. 51(2)), so the rule applies to machinery placed on the market or put into service until 19 January 2027; the successor rule is lk-a5dd84a4 (Annex III point 4.1.2.6 c of the Regulation).",
+          "proposedCorrection": "Add the end date (applies until 19 January 2027; art. 52(1) transition) and a pointer to lk-a5dd84a4.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Regulation (EU) 2023/1230 art. 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.', art. 54 general application from 20 January 2027 and art. 52(1) transition quoted in timing; legalValidity.applicationUntil 2027-01-20 (exclusive, last day 19 January 2027); title marks the end date; corresponding Regulation point 4.1.2.6(c) (lk-a5dd84a4) named.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] Directive 2006/42/EC is repealed with effect from 20 January 2027 (Regulation (EU) 2023/1230 art. 51(2)); products placed on the market before that date under the Directive may still be made available (art. 52(1)). The record only refers generally to the transition; an explicit end of validity is needed given the date is weeks away.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State in the title or limitations that the Directive rule applies to machinery placed on the market or put into service until 19 January 2027 and cite Regulation 2023/1230 arts. 51(2), 52(1) and 54.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Regulation (EU) 2023/1230 art. 51(2) 'Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken.', art. 54 general application from 20 January 2027 and art. 52(1) transition quoted in timing; legalValidity.applicationUntil 2027-01-20 (exclusive, last day 19 January 2027); title marks the end date; corresponding Regulation point 4.1.2.6(c) (lk-a5dd84a4) named.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3ad709470042de5f5b142d1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Directive end of application, art. 52(1) transition and successor point stated.",
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree): not archived, not read."
+      ]
+    },
+    {
+      "propositionId": "lk-f2dd1634-c6f5-4db4-b0f2-4d172df1b62e",
+      "inputSha256": "44f37cf8b2984ab8b3d8fcf89427716b0d36105d1fd442343b48968c941a578c",
+      "outputSha256": "3e254ad3e4b59c671df2c14437d9854ab0ba22a2fc8c35eb3510da573f697507",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record leaves the end of the Directive vague (\"check ... transition\"): Directive 2006/42/EC is repealed with effect from 20 January 2027 (Regulation 2023/1230 art. 51(2)); Regulation Annex III point 4.4.2 holds the successor list.",
+          "proposedCorrection": "State that the rule applies until 19 January 2027, subject to the art. 52(1) transition.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Regulation (EU) 2023/1230 art. 51(2), art. 54 and art. 52(1) quoted in timing; legalValidity.applicationUntil 2027-01-20 (exclusive, last day 19 January 2027); title marks the end date; vague transition limitation replaced; corresponding Regulation Annex III point 4.4.2(c) quoted ('met name indien het rechtstreekse zicht ... niet toereikend is').",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] Directive 2006/42/EC is repealed with effect from 20 January 2027 (Regulation (EU) 2023/1230 art. 51(2)); products placed on the market before that date under the Directive may still be made available (art. 52(1)). The record only refers generally to the transition; an explicit end of validity is needed given the date is weeks away.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State in the title or limitations that the Directive rule applies to machinery placed on the market or put into service until 19 January 2027 and cite Regulation 2023/1230 arts. 51(2), 52(1) and 54.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Regulation (EU) 2023/1230 art. 51(2), art. 54 and art. 52(1) quoted in timing; legalValidity.applicationUntil 2027-01-20 (exclusive, last day 19 January 2027); title marks the end date; vague transition limitation replaced; corresponding Regulation Annex III point 4.4.2(c) quoted ('met name indien het rechtstreekse zicht ... niet toereikend is').",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78ba41d93c7fd1f22faeee60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b764e56f1e9ffee04e66bd25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Directive end of application, art. 52(1) transition and successor point stated.",
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (royal decree): not archived, not read."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10330 records, 4750 edges: 0 errors, 0 cycles"
+    },
+    {
+      "command": "Factory validate.proposition fr-c84cd695-be11-42f1-9858-8c2610bfc661",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "allValid true; schema, evidence and graph; only DIFFERS_FROM_MAIN INFO"
+    },
+    {
+      "command": "Factory validate.history fr-c03ff15c-d559-4d0e-94dc-39255d386851",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true; IMPROVEMENT_CHAIN_REQUIRED warnings with the input digests used here"
+    }
+  ],
+  "notes": "Improvement of the review package lp-cba54d0b67eecd767b87708d: six records corrected, four unchanged with only INFO relevance questions left open for a human decision."
+}
