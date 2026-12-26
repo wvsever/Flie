@@ -1,0 +1,101 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T10:10:06Z",
+  "executorCommit": "6440bcb2ffccbe9fc5806e1fe43e7ca64ce471ba",
+  "requestCommit": "29b0506bfa31d49f1416bc325f43a12af561ef0e",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9738435691,
+   "processPeakRssBytes": 1014079488,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9738435441,
+   "waitedChildCpuNanoseconds": 1594403000,
+   "waitedChildPeakRssBytes": 1014079488
+  },
+  "runAttempt": "1",
+  "runId": "51932548839",
+  "startedAt": "2026-12-26T10:09:54Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-f01b8b2a-0ae6-431a-adfa-092bc2d5a1fc",
+ "requestSha256": "f3e04c91e1fb5340e1668e6ebb80c440d3eefe2e433c4d63b9d0c4a3763d3ee9",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ff754204d45e4bc03daa6005919286d8b885ed419c41ed206c2c05ed2e63ae88",
+   "digestVersion": "2",
+   "executorCommit": "6440bcb2ffccbe9fc5806e1fe43e7ca64ce471ba",
+   "mainCommit": "6440bcb2ffccbe9fc5806e1fe43e7ca64ce471ba",
+   "propositionDigests": {
+    "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019": "bd4389ba52b578e5afb9ed79b315d348170820d04bd5c0129a0f1d3d6fdf63ec"
+   },
+   "sourcesDigest": "7d6cf6014bfd04f1d199d267d4bc76c03856652ebf0752d20f3697422267d608",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "dfabc5059697983f22d363b30c76e7d49c630cd8ed7a887d25d1abd8aa30fed1",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "48ab5bd4d3eb9f7b655ac9f28656050f20eef3217cb8c09b2375326a7315bd75"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 95304fcc8aef; main is 6440bcb2ffcc",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "372c15148872c01f0650fa893205fdb7e93c2952150a626978a385f04a73fc85",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 372c15148872; this record has bd4389ba52b5",
+      "propositionId": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "bd4389ba52b578e5afb9ed79b315d348170820d04bd5c0129a0f1d3d6fdf63ec",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-899ba0dd3f34f17e0d10ad56",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
