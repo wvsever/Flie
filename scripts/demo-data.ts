@@ -3079,6 +3079,8 @@ async function companyChoices(): Promise<{
     workerOwnItems: true,
     // And their daily travel, as the office recorded it (BC35).
     workerOwnTravel: true,
+    // And their hours with a sector supplement (BC35).
+    workerOwnSupplements: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.

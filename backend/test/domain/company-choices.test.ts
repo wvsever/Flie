@@ -37,6 +37,7 @@ describe('company choices', () => {
       workerOwnItems: false,
       workerOwnTravel: false,
       workerSignRounds: false,
+      workerOwnSupplements: false,
       // No legal instrument defines the notice's working days: unknown until the company chooses.
       economicNoticeCount: null,
       economicNoticeAdvice: null,
