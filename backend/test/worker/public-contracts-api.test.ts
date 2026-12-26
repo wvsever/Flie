@@ -23,6 +23,7 @@ const terms = (over: Record<string, unknown> = {}) => ({
   concludedOn: '2026-02-02',
   guaranteePostedOn: null,
   verificationDays: null,
+  buyer: 'authority',
   ...over,
 });
 const facts = (over: Record<string, unknown> = {}) => ({
@@ -225,6 +226,7 @@ describe('public contracts', () => {
       [{ orderedOn: '2026-02-30' }, 'orderedOn', 'date'],
       [{ concludedOn: '2026-02-30' }, 'concludedOn', 'date'],
       [{ guaranteePostedOn: 'soon' }, 'guaranteePostedOn', 'date'],
+      [{ buyer: 'someone' }, 'buyer', 'unknown'],
       [{ verificationDays: 30 }, 'verificationDays', 'needs-60'],
       [{ processingDays: 60, verificationDays: 31 }, 'verificationDays', 'range'],
       [{ provisionalOn: '2026-09-02', finalOn: '2026-09-01' }, 'finalOn', 'order'],
@@ -297,6 +299,7 @@ describe('public contracts', () => {
           provisionalOn: null,
           finalOn: null,
           verificationDays: null,
+          buyer: 'authority',
           decree: 'yes',
         },
         subcontractors: [],
@@ -321,6 +324,15 @@ describe('public contracts', () => {
     await put(PATH, terms({ version: 2, estimatedValueCents: null }));
     expect(await json(await site(SITE, supervisor))).toMatchObject({
       contract: { decree: 'unknown' },
+    });
+    await put(PATH, terms({ version: 3, buyer: 'exempt' }));
+    expect(await json(await site(SITE, supervisor))).toMatchObject({
+      contract: { decree: 'no', buyer: 'exempt' },
+    });
+    // Without the fact, as an older page sends it, the kind of buyer is not known.
+    await put(PATH, terms({ version: 4, buyer: undefined }));
+    expect(await json(await call(PATH, { cookie: admin }))).toMatchObject({
+      contract: { buyer: 'unknown', version: 5 },
     });
     expect((await site(YARD, supervisor)).status).toBe(404);
     expect((await site(SITE, worker)).status).toBe(403);

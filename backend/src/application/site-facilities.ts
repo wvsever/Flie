@@ -1,6 +1,7 @@
 /**
- * The facilities card of a site (BC80, ADR 0149), for administrators: how many of the crew are
- * planned together per day, and who provides what. Nothing here holds a shift or an hour.
+ * The facilities card of a site (BC80, ADR 0149): for administrators how many of the crew are
+ * planned together per day and who provides what; the site's supervisors read only the latter.
+ * Nothing here holds a shift or an hour.
  */
 import type { LocalDate } from '../domain/dates';
 import {
@@ -9,6 +10,7 @@ import {
   type FacilityFields,
 } from '../domain/site-facilities';
 import { UUID } from '../domain/record-fields';
+import { hasPermission } from '../domain/roles';
 import type { Actor } from './identity-ports';
 import type { JointCommitteeStore } from './joint-committees';
 import type { PlanningStore } from './planning-ports';
@@ -57,11 +59,26 @@ export async function getFacilities(
   actor: Actor | null,
   worksiteId: string,
 ): Promise<Result<FacilitiesPage>> {
-  const allowed = administrator(actor);
-  if (!allowed.ok) return allowed;
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
   const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
   if (site === null) return fail({ kind: 'not-found' });
   const from = await today(deps);
+  if (!admin) {
+    const supervised = await deps.store.worksiteIdsForUser(actor.userId, from, 'supervisor');
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+    // The draft plan and other sites' cards are the office's.
+    return ok({
+      siteLabel: site.label,
+      today: from,
+      committee: null,
+      planned: [],
+      card: await deps.facilities.get(worksiteId),
+      previous: null,
+    });
+  }
   const [shifts, committees, card, previous] = await Promise.all([
     deps.planning.shiftsAtSites([worksiteId], from),
     deps.committees.list(),

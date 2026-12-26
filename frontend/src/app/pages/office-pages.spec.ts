@@ -246,6 +246,74 @@ describe('office pages', () => {
     });
   });
 
+  it('shows where a tool was, only once it is opened', async () => {
+    const page = await render(Tools, {
+      ...LOOKUPS,
+      '/tools': list(DIGGER),
+      '/tools/t1/places': {
+        places: [
+          { worksiteId: 's1', vehicleId: null, placedOn: '2026-12-01', recordedAt: '' },
+          {
+            worksiteId: null,
+            vehicleId: 'v1',
+            placedOn: null,
+            recordedAt: '2026-11-19T23:30:00.000Z',
+          },
+        ],
+      },
+    });
+    expect(page.root.querySelector('[data-tool-places]')).toBeNull();
+    const details = page.root.querySelector('details');
+    if (details === null) throw new Error('no history');
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    await page.answer();
+    const lines = [...page.root.querySelectorAll('[data-tool-places] li')].map((line) =>
+      line.textContent.trim(),
+    );
+    // The day it was entered is the day in Belgium.
+    expect(lines).toEqual(['Harbour, since 1 Dec 2026', 'Van 1, entered on 20 Nov 2026']);
+  });
+
+  it('lists what is at one place to tick, and warns about a tool left at a closed site', async () => {
+    const tool = (id: string, name: string, over: object) => ({
+      ...DIGGER,
+      id,
+      name,
+      identifier: null,
+      hireEndsOn: null,
+      nextInspectionOn: null,
+      ...over,
+    });
+    const page = await render(Tools, {
+      ...LOOKUPS,
+      '/worksites': { worksites: [{ id: 's1', label: 'Harbour', state: 'archived' }] },
+      '/tools': list(
+        tool('t1', 'Digger', {}),
+        tool('t2', 'Laser', { worksiteId: null, vehicleId: 'v1' }),
+        tool('t3', 'Old drill', { goneOn: TODAY }),
+        tool('t4', 'Ladder', { worksiteId: null }),
+      ),
+    });
+    expect(badges(page.root)).toEqual(['Still at a closed site']);
+    const options = [...page.root.querySelectorAll('#tool-check-place option')].map((one) =>
+      one.textContent.trim(),
+    );
+    // A place without tools is not offered, and what is gone is not counted.
+    expect(options).toEqual([
+      'Choose a place',
+      'Harbour (1)',
+      'Van 1 (1)',
+      'no site or vehicle (1)',
+    ]);
+    page.type('tool-check-place', 's1');
+    await settle(page.fixture);
+    const sheet = page.root.querySelector('flie-tool-place-list .print-sheet')?.textContent ?? '';
+    expect(sheet).toContain('Digger');
+    expect(sheet).not.toContain('Old drill');
+    expect(sheet).not.toContain('Laser');
+  });
+
   it('says that things handed over are not recorded while the choice is off', async () => {
     const page = await render(WorkerItems, {
       '/workers': { workers: [] },
@@ -300,6 +368,36 @@ describe('office pages', () => {
     expect(term).toContain('A weekend day or public holiday');
     await page.press('Put it in the form');
     expect(page.root.querySelector<HTMLInputElement>('#damage-reportBy')?.value).toBe('2026-12-26');
+  });
+
+  it('counts a term in hours, also over a clock change', async () => {
+    const page = await render(DamageFiles, LOOKUPS);
+    const term = () => page.root.querySelector('[data-term]')?.textContent ?? '';
+    const count = (from: string, at: string, hours: string) => {
+      page.type('term-from', from);
+      page.type('term-at', at);
+      page.type('term-days', hours);
+      page.fixture.detectChanges();
+    };
+    const unit = page.root.querySelector<HTMLSelectElement>('#term-unit');
+    if (unit !== null) unit.value = 'hours';
+    unit?.dispatchEvent(new Event('change'));
+    page.fixture.detectChanges();
+    // Without the time it starts, there is nothing to count from.
+    page.type('term-from', '2026-12-17');
+    page.type('term-days', '48');
+    page.fixture.detectChanges();
+    expect(term()).toBe('');
+    count('2026-12-17', '14:30', '48');
+    expect(term()).toContain('Ends at 14:30 on');
+    expect(term()).toContain('A weekend day or public holiday');
+    // The clock goes back on 25 October 2026 and forward on 28 March 2027.
+    count('2026-10-24', '14:30', '24');
+    expect(term()).toContain('Ends at 13:30 on');
+    count('2027-03-27', '14:30', '24');
+    expect(term()).toContain('Ends at 15:30 on');
+    await page.press('Put it in the form');
+    expect(page.root.querySelector<HTMLInputElement>('#damage-reportBy')?.value).toBe('2027-03-28');
   });
 
   it('makes a summary of a damage file without the office’s own days', async () => {

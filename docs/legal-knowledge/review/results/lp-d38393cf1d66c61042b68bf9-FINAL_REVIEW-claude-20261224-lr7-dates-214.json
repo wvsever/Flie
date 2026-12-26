@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d38393cf1d66c61042b68bf9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-214"
+  },
+  "baseCommit": "fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f",
+  "startedAt": "2026-12-25T10:13:02Z",
+  "completedAt": "2026-12-25T10:22:35Z",
+  "assigned": [
+    "lk-88bb3188-1bd9-408e-a0b2-a1db26e75dff",
+    "lk-ae91eaad-aade-4048-8886-09a08fbbd639"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-88bb3188-1bd9-408e-a0b2-a1db26e75dff",
+      "inputSha256": "2e05a75980ee3c7d2bc278351b08a02e2326b7690dca6e403dfd5569d727e356",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "evidenceIds": ["e46"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record covers seizure and assignment, but the duty to hold back a disputed child reduction is given only for a seizure (attachment judge, art. 1409ter § 3 of the Judicial Code). Art. 31bis § 3 of the Wage Protection Act (p-1251dd991f9396df77d8b6ff) puts the same duty on the employer for an assignment, before the justice of the peace, except where the worker has opposed the assignment under art. 29. The limitation that summarises arts. 27 to 35 does not mention art. 31bis.",
+          "proposedCorrection": "Add: for an assignment the same declaration, date and holding-back rules follow from art. 31bis of the Wage Protection Act; the dispute then goes to the justice of the peace, and the holding back does not apply where the worker has opposed the assignment (art. 29, third paragraph). Cite p-1251dd991f9396df77d8b6ff.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e14"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The condition says that income from several sources is added together, but not which scale the total follows. Art. 1411, first paragraph, determines the attachable part of the total \"zoals bedoeld in artikel 1409, § 1\", so the scale of § 1 applies. Next to condition 1, which puts the benefits of art. 1410 § 1 on the scale of § 1bis, a reader could choose the wrong scale for a worker with both wages and a benefit.",
+          "proposedCorrection": "Add: the attachable part of the total is determined on the scale of art. 1409 § 1 (art. 1411, first paragraph).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e43", "e44"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The timing and the applicationUntil note name the yearly adaptation and the adaptation above 5% (§ 2bis), but not art. 1409 § 3: the King may also adapt the amounts to the economic situation by a decree deliberated in the Council of Ministers, effective on the first day of the month after publication and for a limited time (p-909881aa5c4c86e7ca8eabb9, p-26e1b88d6bcb31a794dc8db1). The 2027 amounts could therefore also be replaced early on that ground.",
+          "proposedCorrection": "Add § 3 to the timing and to the applicationUntil note as a second ground on which the amounts can change before 1 January 2028.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/exceptions/1",
+          "evidenceIds": ["e31"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Art. 1412, 2°, also names art. 1280, fifth paragraph, of the Judicial Code, while the exception mentions only Civil Code articles. The practical effect is limited: the archived current text of art. 1280 (Part IV, updated to 27 October 2026) no longer has a fifth paragraph.",
+          "proposedCorrection": "Mention the reference to art. 1280, fifth paragraph, of the Judicial Code.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a382efc5f2bbe466a19fedac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26e1b88d6bcb31a794dc8db1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdce872b04d149bcd8d86ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc12d8b5553c0fedae2f55b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a003f886069aa348ad198f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2edd4ec1cadc34ff80fff5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2fb5b5be282664ca75eeae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a91bc3fc6b273bd6d843e301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea95c8ff476fccebdfd841c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f2e0a27b7c1424efe1e5e1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc78ab7e40943ef9b729fcf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2d1848bb1cfd535734573e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edc04c3564b786595d07ebd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dff0abc44776f6f7b75c740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d6d8441780414e81ba8cf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bb49e9a79604ba3229b7452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-475aca67bda4801a7cec0ac1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-745798df6049aa96cd7e1ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf77055152ef42e822494be7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a1cfe32fbc709e52ef3c59d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f2804a015898004e0124fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714c3087d9d05bc27e035e78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea3a503e609f19841ab32620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-968afc9bcc06a47fb3e40ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fadd5916d96008c3ec0dd8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27baa1cffeed00317cdfa227",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ed90fade99ee01dc70fd89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa3518853be798493d58d31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70470f4fbc7fa899e3ac5861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-378b5a1e4e41743313023759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27a66a1097de101abee71a86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 27 December 2004, art. 1, fourth paragraph (child income ceilings): not read",
+        "Act of 26 May 2002, art. 14 § 1 (minimum amount in art. 1409 § 2): not read",
+        "Civil Code articles named in art. 1412: not read",
+        "Belgian Official Gazette after the update dates of the archived texts: not searched",
+        "Judicial Code art. 1410, passage p-af160afe01ed83fa1bec00df: read only as an excerpt (end missing)"
+      ],
+      "notes": "Art. 2 of the royal decree of 9 December 2026 gives 91, 1,478, 1,588, 1,752 and 1,916 EUR; I recalculated them from the base amounts with 138.62/123.47 and they agree, as do the child income ceilings 4,167, 6,019 and 7,632 EUR with 166.55/104.32. Art. 1 does print two misprints (123;47 and 136,62). The start of 1 January 2027 stands in the preamble and follows from art. 1409 § 2. The exclusive end of 1 January 2028 fits the yearly adaptation and the schema. Slices, both scales, child reduction, meal vouchers, art. 1412, collective debt settlement (arts. 1675/7 and 1675/9) and the minor's pay (arts. VII.89 § 2 and VII.147/2 § 2) were compared with the archived articles and agree, apart from the MINOR and INFO findings. Not checked: the minimum of art. 1409 § 2 (art. 14 of the act of 26 May 2002). Justel marks the start of art. 28bis of the Wage Protection Act, cited in the limitations, as undetermined. No website was consulted. The digest-bearing title of the predecessor lk-7df35a1d was read, not its reviews.",
+      "attestation": {
+        "propositionSha256": "2e05a75980ee3c7d2bc278351b08a02e2326b7690dca6e403dfd5569d727e356",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An employer that pays wages under an employment contract is the third-party debtor of arts. 1409 and 1409ter; the texts read contain no exclusion for construction, and these amounts apply from 1 January 2027.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ae91eaad-aade-4048-8886-09a08fbbd639",
+      "inputSha256": "5669b212e6099a936df9f7bbed8602ae81abe293ddd1ffba43754b56ed3ab6d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "evidenceIds": ["e53"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record covers seizure and assignment, but the duty to hold back a disputed child reduction is given only for a seizure (attachment judge, art. 1409ter § 3 of the Judicial Code). Art. 31bis § 3 of the Wage Protection Act (p-1251dd991f9396df77d8b6ff) puts the same duty on the employer for an assignment, before the justice of the peace, except where the worker has opposed the assignment under art. 29. The limitation that summarises arts. 27 to 35 does not mention art. 31bis.",
+          "proposedCorrection": "Add: for an assignment the same declaration, date and holding-back rules follow from art. 31bis of the Wage Protection Act; the dispute then goes to the justice of the peace, and the holding back does not apply where the worker has opposed the assignment (art. 29, third paragraph). Cite p-1251dd991f9396df77d8b6ff.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e15"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The condition says that income from several sources is added together, but not which scale the total follows. Art. 1411, first paragraph, determines the attachable part of the total \"zoals bedoeld in artikel 1409, § 1\", so the scale of § 1 applies. Next to condition 1, which puts the benefits of art. 1410 § 1 on the scale of § 1bis, a reader could choose the wrong scale for a worker with both wages and a benefit.",
+          "proposedCorrection": "Add: the attachable part of the total is determined on the scale of art. 1409 § 1 (art. 1411, first paragraph).",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "evidenceIds": ["e50", "e51"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The limitation relies on the list of adaptations in the archived Justel text, but does not say that this text is updated only to 2 April 2026, so the list cannot show an adaptation later in 2026. It also names only § 2bis, not the adaptation to the economic situation under art. 1409 § 3 (p-26e1b88d6bcb31a794dc8db1). The November indices in the two decrees (133.07 and 138.62) differ by about 4.2%, below the 5% of § 2bis, but they do not show the months between.",
+          "proposedCorrection": "State that the archived Justel text is updated to 2 April 2026, and that an adaptation after that date under § 2bis or § 3 was not checked.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/exceptions/1",
+          "evidenceIds": ["e38"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Art. 1412, 2°, also names art. 1280, fifth paragraph, of the Judicial Code, while the exception mentions only Civil Code articles. The practical effect is limited: the archived current text of art. 1280 (Part IV, updated to 27 October 2026) no longer has a fifth paragraph.",
+          "proposedCorrection": "Mention the reference to art. 1280, fifth paragraph, of the Judicial Code.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a382efc5f2bbe466a19fedac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26e1b88d6bcb31a794dc8db1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdce872b04d149bcd8d86ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc12d8b5553c0fedae2f55b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a003f886069aa348ad198f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2edd4ec1cadc34ff80fff5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2fb5b5be282664ca75eeae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a91bc3fc6b273bd6d843e301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea95c8ff476fccebdfd841c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f2e0a27b7c1424efe1e5e1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc78ab7e40943ef9b729fcf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2d1848bb1cfd535734573e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edc04c3564b786595d07ebd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dff0abc44776f6f7b75c740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d6d8441780414e81ba8cf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-745798df6049aa96cd7e1ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a1cfe32fbc709e52ef3c59d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f2804a015898004e0124fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714c3087d9d05bc27e035e78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea3a503e609f19841ab32620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-968afc9bcc06a47fb3e40ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fadd5916d96008c3ec0dd8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27baa1cffeed00317cdfa227",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ed90fade99ee01dc70fd89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa3518853be798493d58d31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70470f4fbc7fa899e3ac5861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-378b5a1e4e41743313023759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e12d2f86d0b78adbeaa24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd747a73894ef8ca9094cbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3feac6f7500d37d111cf7ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ed3987868894e8634e2c68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3645b60a4be4e93aa2f1beac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf088cdd027ef4c683a74bc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-428e50feede8e1189a5a54d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27a66a1097de101abee71a86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 27 December 2004, art. 1, fourth paragraph (child income ceilings): not read",
+        "Act of 26 May 2002, art. 14 § 1 (minimum amount in art. 1409 § 2): not read",
+        "Civil Code articles named in art. 1412: not read",
+        "Belgian Official Gazette after the update dates of the archived texts: not searched",
+        "Judicial Code art. 1410, passage p-af160afe01ed83fa1bec00df: read only as an excerpt (end missing)"
+      ],
+      "notes": "Art. 2 of the royal decree of 3 December 2025 gives 88, 1,419, 1,524, 1,682 and 1,839 EUR; I recalculated them from the base amounts with 133.07/123.47 and they agree. The start of 1 January 2026 stands in the note with the decree, in art. 1409 § 2 and in the Justel list of adaptations; the Justel header of the decree shows 20 December 2025 as its entry into force, which does not change the date of the amounts. The exclusive end of 1 January 2027 agrees with the decree of 9 December 2026, and the title shows the closed period. Slices, both scales, child reduction, meal vouchers, art. 1412, collective debt settlement (arts. 1675/7 and 1675/9) and the minor's pay (arts. VII.89 § 2 and VII.147/2 § 2) were compared with the archived articles and agree, apart from the MINOR and INFO findings. Not checked: the minimum of art. 1409 § 2 (art. 14 of the act of 26 May 2002). Justel marks the start of art. 28bis of the Wage Protection Act, cited in the limitations, as undetermined. No website was consulted. The digest-bearing title of the predecessor lk-7df35a1d was read, not its reviews.",
+      "attestation": {
+        "propositionSha256": "5669b212e6099a936df9f7bbed8602ae81abe293ddd1ffba43754b56ed3ab6d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An employer that pays wages under an employment contract is the third-party debtor of arts. 1409 and 1409ter; the texts read contain no exclusion for construction, and these amounts apply up to and including 31 December 2026.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.0,
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.8,
+      "detail": "run by the remote factory executor at fdd6c3ab006f4c63cf09b4fa808a7b49251b9d9f"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "sourceSha256": "9fdd465282efc1790eb837278cf0a8508d6ba2a7ff62f3a605cfa8b418b1a39b"
+    },
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2"
+    },
+    {
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    },
+    {
+      "sourceId": "wage-seizure-amounts-royal-decree-2026-12-09",
+      "sourceSha256": "b0e537671bb055de98c4cf007182ebb08da295a1ffabffe5899d0fb228c55cf4"
+    }
+  ]
+}

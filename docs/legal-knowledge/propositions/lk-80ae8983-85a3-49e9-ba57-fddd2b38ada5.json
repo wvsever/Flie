@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
   "kind": "obligation",
   "title": "Royal decree of 21 September 1988 on works near transport pipelines, art. 6/3, § 2 (chapter III, manual small planned works, from 1 July 2019): manual small planned works may start in a protected zone once the client has notified the transporters electronically through the central point at least three working days in advance (no answer required) and the contractor has confirmed the start by telephone at least three working days in advance; where manual work is impossible the top layer may be removed mechanically to at most 25 cm under the transporter's prior rules; if the hard top layer is thicker, the transporter is told at once and mechanical work in the zone stops until permission, the transporter staking out the pipeline jointly with the contractor within two working days and recording it in a document kept on site",
@@ -105,14 +105,34 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De bepalingen van dit hoofdstuk zijn van toepassing wanneer de bouwheer een vervoerder is of een uitbater van ondergrondse bouwwerken van openbaar nut erkend door de minister bevoegd voor Energie, of door zijn afgevaardigde."
+    },
+    {
+      "id": "e11",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tijdens deze telefonische melding kan de vervoerder aangeven aanwezig te willen zijn bij de aanvang van de werken."
+    },
+    {
+      "id": "e12",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uitgezonderd voor de toepassing van hoofdstuk III waar de beschermde zone 15 meter aan weerszijden van de vervoerinstallaties bedraagt, of kleinere breedte zoals overeengekomen tussen de vervoerder en de uitbater van ondergrondse bouwwerken van openbaar nut;"
     }
   ],
   "actor": {
-    "text": "The client (a transporter or recognised utility operator) for the electronic notice; the contractor for the telephone confirmation, the top-layer limit and the stop.",
-    "evidenceIds": ["e1", "e2", "e10"]
+    "text": "The client (a transporter or recognised utility operator) for the electronic notice; the contractor for the telephone confirmation; the transporter or utility operator wishing to work, or the contractor, for reporting a thicker hard top layer; the transporter for staking out. The text does not name who must stop the mechanical work.",
+    "evidenceIds": ["e1", "e2", "e10", "e4", "e5", "e6"]
   },
   "action": {
-    "text": "Client: notifies the transporters electronically through the central point before manual small planned works in a protected zone. Contractor: confirms the start by telephone; removes the top layer mechanically only where manual work is impossible, to at most 25 cm and following the transporter's prior rules; stops mechanical work in the zone if the hard top layer proves thicker, until a transporter permits continuation; signs the joint record kept on site.",
+    "text": "Client: notifies the transporters electronically through the central point before manual small planned works in a protected zone. Contractor: confirms the start by telephone; removes the top layer mechanically only where manual work is impossible, to at most 25 cm and following the transporter's prior rules. If the hard top layer proves thicker, the transporters are telephoned at once by the transporter or utility operator wishing to work or by the contractor, and mechanical work in the zone stops until a transporter permits continuation and sets any extra measures; transporter and contractor record the staking-out jointly on site.",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7"]
   },
   "conditions": [
@@ -123,6 +143,14 @@
     {
       "text": "Chapter III applies only where the client is a transporter or a recognised operator of underground public utility works.",
       "evidenceIds": ["e10"]
+    },
+    {
+      "text": "During the telephone confirmation the transporter may say that it wants to be present at the start.",
+      "evidenceIds": ["e11"]
+    },
+    {
+      "text": "Under chapter III the protected zone is 15 m on either side of the installation, or a smaller width agreed between the transporter and the operator of the underground public-utility works (art. 1, 6°).",
+      "evidenceIds": ["e12"]
     }
   ],
   "exceptions": [
@@ -151,6 +179,9 @@
     "Source: royal decree of 21 September 1988 on the rules and the consultation and information duties for works near installations for the transport of gaseous and other products by pipeline (Belgian Official Gazette 8 October 1988, numac 1988011271, in force 1 December 1988), Justel consolidation with text updates to 9 May 2019, as archived by the project (SHA-256 5f0c06c7…f1f8a3), plain text without version IDs or dates. Per the Justel notes the cited articles have their present wording from the royal decree of 22 April 2019 (in force 1 July 2019). Later amendments, the authentic Gazette text and the French and German texts were not verified.",
     "The decree concerns transport installations held under a transport permit under the Act of 12 April 1965 (the transporter, vervoerder, is the holder of a transport permit, art. 1, 5°); it is not a general rule for all underground cables and pipes. Regional plan-request systems (for example the Flemish KLIP decree) are separate instruments and are not read here; the identity of the designated central point application (art. 1, 8°) is not in the text.",
     "The text says the transporter \"zal\" stake out the pipe within two working days; it does not state the consequence if it does not. Whether the 25 cm limit is measured from the surface or refers only to a hard top layer (asphalt, concrete) is not defined beyond the wording \"bovenste (harde) toplaag\".",
+    "LR5 improvement 2026-12-26: the persons who may report a thicker top layer, the optional presence of the transporter and the joint record (the text does not ask for a signature) stated.",
+    "The first paragraph of art. 6/3 § 1 says that §§ 1 and 2 apply to small planned works other than manual works, while § 2 opens with small planned works done by hand. This record follows the opening words of § 2; the French text was not compared.",
+    "LR5 improvement 2026-12-26: the width of the protected zone under chapter III added.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, vehicle or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [
@@ -161,5 +192,18 @@
       "report": "docs/legal-knowledge/research-results/p1-126-review.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-26",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "c377b4a6ef6dda29bdc0d2b3438a8831fa0a33a574cad9fe38563f726d6d7b06",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Title and every claim compared with the quotes and the surrounding provisions.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-g",
+    "reviewedAt": "2026-12-26T05:46:44Z",
+    "result": "docs/legal-knowledge/review/results/lp-8f2729194ec030de703f9a10-FINAL_REVIEW-run-opus-round9-20261226-g.json"
+  }
 }

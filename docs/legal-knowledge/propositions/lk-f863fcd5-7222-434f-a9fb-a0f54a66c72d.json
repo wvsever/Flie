@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d",
   "kind": "obligation",
-  "title": "VLAREBO: evaluation of best available remediation techniques",
+  "title": "VLAREBO art. 48 (soil remediation): the evaluation of the best available techniques that do not entail excessive cost must take into account local and regional or global environmental criteria, technical and social criteria, and the cost of the remediation; the selection does not depend on the financial means of the person who must remediate (Soil Decree art. 10, § 6)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
   "evidence": [
@@ -155,6 +155,26 @@
       "versionStart": "2018-04-01",
       "versionEnd": "",
       "quote": "4° de kosten van de uitvoering van de bodemsanering en de eventuele bijkomende kosten die gekoppeld zijn aan de restverontreiniging."
+    },
+    {
+      "id": "e16",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-e275cfbb905878e7f39d649c",
+      "versionId": "1478420",
+      "versionStart": "2024-04-15",
+      "versionEnd": "",
+      "quote": "§ 6. De selectie van de beste beschikbare technieken die geen overmatig hoge kosten met zich meebrengen, gebeurt onafhankelijk van de financiële draagkracht van de saneringsplichtige. De Vlaamse Regering kan bepalen met welke elementen in concreto rekening moet worden gehouden bij de evaluatie van de beste beschikbare technieken die geen overmatige kosten met zich meebrengen."
+    },
+    {
+      "id": "e17",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-86a906bcc3f21110dbc27e79",
+      "versionId": "1106106",
+      "versionStart": "2008-06-01",
+      "versionEnd": "",
+      "quote": "De nadere regels voor de afweging van de verschillende technieken worden bepaald in de standaardprocedure, vermeld in artikel 47, § 2, van het Bodemdecreet."
     }
   ],
   "actor": {
@@ -178,7 +198,7 @@
     ]
   },
   "action": {
-    "text": "Take into account all the specified local and regional/global environmental criteria and other criteria listed in article 48.",
+    "text": "Take all four groups of elements into account: (1) local environmental criteria, such as how far the aims of the decree are met, the total reduction of the pollution load, direct emissions to other environmental compartments and the time needed; (2) regional or global environmental criteria, such as the use of raw and recycled materials and the production of waste that cannot be reused; (3) technical and social criteria, such as nuisance during the works, later limits on the use of the land, avoidable damage, and environmental and occupational safety; (4) the cost of carrying out the remediation and any extra cost linked to the residual pollution.",
     "evidenceIds": [
       "e1",
       "e2",
@@ -197,26 +217,36 @@
       "e15"
     ]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The techniques are selected regardless of the financial means of the person who must remediate (Soil Decree art. 10, § 6).",
+      "evidenceIds": ["e16"]
+    },
+    {
+      "text": "Further rules for weighing the techniques are in the standard procedure of Soil Decree art. 47, § 2 (VLAREBO art. 49).",
+      "evidenceIds": ["e17"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Unreviewed research from archived Codex version 1356476. Verify authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.",
+    "Read in the archived Codex Vlaanderen text of VLAREBO (art. 48, version 1356476) and of the Soil Decree. The Belgian Official Gazette text and the standard procedure of art. 47, § 2, of the Soil Decree were not read. The site facts must be checked before use. Empty arrays do not establish that no other conditions or exceptions exist.",
     "No executable rule, eligibility determination or government submission.",
     "No automatic BAT ranking or remediation design; the full criteria require specialist evaluation."
   ],
   "review": null,
   "legalValidity": {
     "applicationFrom": {
-      "status": "UNKNOWN",
-      "evidenceIds": ["e1"],
-      "note": "The start of this wording is not proven by an archived text. The archived Codex Vlaanderen version of art. 48 shows 1 April 2018, but that date is not relied on because it appears to be a publisher error. Read in the Codex Vlaanderen open data on 24 December 2026, not archived and therefore unverified: art. 48 was replaced by art. 16 of the Flemish government decree of 21 September 2018 (Gazette 17 December 2018), so this wording cannot have started before that decree, and the Codex gives 1 April 2019 as the start of that replacement. The wording is the current one in the archived text."
+      "status": "KNOWN",
+      "value": "2024-04-15",
+      "evidenceIds": ["e16", "e1"],
+      "note": "Later than strictly necessary: start of the archived version of art. 10 of the Soil Decree, whose § 6 is the basis of the rule and is stated in the record. VLAREBO art. 48 is older. The archive shows 1 April 2018 as its start, which looks like a publisher error: in the Codex Vlaanderen open data, read on 24 December 2026 and not archived, the Flemish government decree of 21 September 2018 replaced art. 48 from 1 April 2019. Both dates are before the date used here."
     },
     "applicationUntil": {
       "status": "OPEN_ENDED",
-      "note": "The archived Codex version shows no end date; later amendments not checked."
+      "note": "The archived Codex versions show no end date; later amendments not checked."
     },
-    "verifiedOn": "2026-12-24"
+    "verifiedOn": "2026-12-25"
   }
 }

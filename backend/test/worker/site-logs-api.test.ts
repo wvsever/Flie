@@ -165,8 +165,19 @@ describe('the facilities card (BC80)', () => {
     expect(await get(path)).toMatchObject({ card: { items: { changing } } });
   });
 
-  it('is the office only, and gives the ready check who gives first aid', async () => {
-    for (const cookie of [sam, robin]) expect((await send('GET', path, cookie)).status).toBe(403);
+  it('shows a supervisor the card of their own site, without the plan or another site', async () => {
+    expect((await send('GET', path, robin)).status).toBe(403);
+    await send('PUT', `/worksites/${YARD}/facilities`, admin, { ...card, version: 0 });
+    expect(await get(path, sam)).toMatchObject({ card: null, previous: null, planned: [] });
+    await send('PUT', path, admin, { ...card, version: 0 });
+    expect(await get(path, sam)).toMatchObject({ card, committee: null, planned: [] });
+    expect((await send('PUT', path, sam, { ...card, version: 1 })).status).toBe(403);
+    expect((await send('DELETE', path, sam)).status).toBe(403);
+    await env.DB.prepare('DELETE FROM assignments').run();
+    expect((await send('GET', path, sam)).status).toBe(404);
+  });
+
+  it('gives the ready check who gives first aid', async () => {
     await send('PUT', path, admin, {
       items: { firstAid: { by: 'client', from: DAY, paper: 'private' } },
       version: 0,
@@ -294,6 +305,90 @@ describe('signs (BC87): encrypted, and removed in four ways', () => {
         await add(`${site}/sign-contacts`, admin, { ...contact, workerId: crypto.randomUUID() }),
       ),
     ).toEqual([422, 'workerId', 'unknown']);
+  });
+
+  it('names the sites without a round today, where rounds are made or in Wallonia', async () => {
+    const missing = async (cookie = sam): Promise<unknown> =>
+      (await get<{ sites: unknown }>('/missing-sign-rounds', cookie)).sites;
+    const region = (id: string, value: string) =>
+      env.DB.prepare('UPDATE worksites SET region = ?2 WHERE id = ?1').bind(id, value).run();
+    await region(HARBOUR, 'flanders');
+    await permit();
+    await permit(YARD);
+    await region(YARD, 'wallonia');
+    expect(await missing(admin)).toEqual([]);
+    await choose({ signRounds: true });
+    // A permit alone asks for no round outside Wallonia.
+    expect(await missing(admin)).toMatchObject([{ worksiteId: YARD, lastOn: null }]);
+    await add(`${site}/sign-rounds`, sam, round);
+    const last = { worksiteId: HARBOUR, lastOn: '2026-12-01' };
+    expect(await missing(admin)).toHaveLength(2);
+    expect(await missing()).toEqual(
+      expect.arrayContaining([expect.objectContaining(last) as unknown]),
+    );
+    await add(`${site}/sign-rounds`, sam, { ...round, madeOn: DAY });
+    expect(await missing(admin)).toMatchObject([{ worksiteId: YARD }]);
+    // Not once the permit has ended, not without the key, and never for the crew or another site.
+    await env.DB.prepare("UPDATE site_permits SET valid_until = '2026-02-01'").run();
+    expect(await missing(admin)).toEqual([]);
+    await env.DB.prepare("UPDATE site_permits SET valid_until = '2099-12-31'").run();
+    expect(await json(await send('GET', '/missing-sign-rounds', admin, undefined, {}))).toEqual({
+      sites: [],
+    });
+    expect((await send('GET', '/missing-sign-rounds', robin)).status).toBe(403);
+    await env.DB.prepare('DELETE FROM assignments').run();
+    expect(await missing()).toEqual([]);
+  });
+
+  it('takes a round from the crew of the site, once the company lets workers', async () => {
+    const post = (id: string, fields: Body = {}, cookie = robin, where = site) =>
+      add(`${where}/sign-rounds`, cookie, { ...round, madeOn: DAY, id, ...fields });
+    const before = (days: number) =>
+      new Date(Date.parse(`${DAY}T00:00:00Z`) - days * 86_400_000).toISOString().slice(0, 10);
+    const mine = () => get('/me/sign-rounds', robin);
+    const none = { today: DAY, sites: [] };
+    await permit();
+    await choose({ signRounds: true });
+    const id = crypto.randomUUID();
+    expect((await post(id)).status).toBe(404);
+    expect(await mine()).toEqual(none);
+
+    await choose({ workerSignRounds: true });
+    expect(await mine()).toMatchObject({ sites: [{ worksiteId: HARBOUR, madeToday: false }] });
+    expect((await post(id)).status).toBe(201);
+    expect((await post(id)).status).toBe(200);
+    expect(await problem(await post(id, {}, sam))).toEqual([409, null, 'mutation-reused']);
+    expect(await mine()).toMatchObject({ sites: [{ worksiteId: HARBOUR, madeToday: true }] });
+    // The site's supervisor reads who made it; the worker only adds.
+    const page = await get<{ rounds: Body[] }>(`${site}/signs`, sam);
+    expect(page.rounds).toMatchObject([{ id, remark: 'Lamp out', madeOn: DAY }]);
+    const change = { ...round, madeOn: DAY, version: 1 };
+    for (const refused of [
+      await send('GET', `${site}/signs`, robin),
+      await send('PUT', `/sign-rounds/${id}`, robin, change),
+      await send('DELETE', `/sign-records/${id}`, robin),
+      await photo(`/sign-records/${id}`, robin),
+      await add(`${site}/sign-calls`, robin, caller),
+      await add(`${site}/sign-contacts`, robin, contact),
+      await post(crypto.randomUUID(), {}, robin, `/worksites/${crypto.randomUUID()}`),
+      await post(crypto.randomUUID(), { madeOn: before(8) }),
+      await post(crypto.randomUUID(), { madeOn: before(-1) }),
+      await post(crypto.randomUUID(), { madeOn: 'today' }),
+    ])
+      expect(refused.status).toBe(404);
+    // One that waited on a phone without a signal still arrives.
+    expect((await post(crypto.randomUUID(), { madeOn: before(6) })).status).toBe(201);
+    // Who manages the site has its page instead, and somebody signed out gets nothing.
+    expect(await get('/me/sign-rounds', sam)).toEqual(none);
+    expect(await get('/me/sign-rounds')).toEqual(none);
+    expect((await call('/api/v1/me/sign-rounds')).status).toBe(401);
+
+    // Off the site: no new round, while one that arrived is confirmed again.
+    await env.DB.prepare('DELETE FROM assignments').run();
+    expect(await mine()).toEqual(none);
+    expect((await post(crypto.randomUUID())).status).toBe(404);
+    await choose({ signRounds: false });
+    expect((await post(id)).status).toBe(200);
   });
 
   it('stores nothing readable, and shows it to the office and the supervisor', async () => {

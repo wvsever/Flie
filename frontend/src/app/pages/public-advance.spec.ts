@@ -18,6 +18,8 @@ const ADVANCE: PublicAdvance = {
   documentsBasisPoints: null,
   vat: '21',
   ownSetOff: false,
+  higherAdvance: false,
+  higherBasisPoints: null,
   askedOn: null,
   receivedOn: null,
   receivedCents: null,
@@ -96,9 +98,36 @@ describe('PublicAdvancePage (BC81)', () => {
       documentsBasisPoints: 1250,
       vat: '21',
       ownSetOff: false,
+      higherAdvance: false,
+      higherBasisPoints: null,
       askedOn: null,
       receivedOn: null,
       receivedCents: null,
+    });
+  });
+
+  it('shows the limit of a higher advance, no usual set-off, and its own request', async () => {
+    const { http, root, type, submit } = await open({
+      ...FACTS,
+      advance: { ...ADVANCE, higherAdvance: true, higherBasisPoints: 3000 },
+    });
+    const answer = words(root.querySelector('[aria-labelledby="advance-answer"]'));
+    expect(answer).toContain('The authority gave you a higher advance.');
+    expect(answer).toContain('30% of the original contract amount, without VAT: €120,000.00');
+    expect(answer).toContain('At most half of that amount: €200,000.00');
+    expect(words(root.querySelector('[data-set-off]'))).toContain('not written for a higher');
+    const letter = words(root.querySelector('article'));
+    expect(letter).toContain('art. 12/4, § 2, 4°');
+    expect(letter).toContain('€120,000.00, which is 30% of the original contract amount');
+    type('#field-higher-rate', '51');
+    await submit();
+    http.expectNone({ method: 'PUT', url: PATH });
+    // Without a higher advance its percentage is not sent.
+    type('#field-higher', 'no', 'change');
+    await submit();
+    expect(http.expectOne({ method: 'PUT', url: PATH }).request.body).toMatchObject({
+      higherAdvance: false,
+      higherBasisPoints: null,
     });
   });
 
@@ -120,7 +149,7 @@ describe('PublicAdvancePage (BC81)', () => {
         day: '4 januari 2027',
         amount: null,
         percentage: null,
-        byAct: false,
+        ground: 'documents',
       },
       'nl',
     );

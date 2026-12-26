@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d82bdcd7bfd91ff487e3ff36",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:47Z",
+  "completedAt": "2026-12-26T04:14:27Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "exceptional-vehicles-royal-decree-2010",
+      "sourceSha256": "651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54"
+    },
+    {
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b"
+    }
+  ],
+  "assigned": ["lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee"],
+  "items": [
+    {
+      "propositionId": "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee",
+      "inputSha256": "1be7ed76e5f03c8bea7c38a6af5d88e5f94051932bb2333cd1d3a0c52c760041",
+      "outputSha256": "1be7ed76e5f03c8bea7c38a6af5d88e5f94051932bb2333cd1d3a0c52c760041",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f1] The archived Justel text gives entry into force as 'onbepaald' and art. 14 makes the decree enter into force on the same date as a not-archived Flemish enforcement decree on special road transport; the text update runs to 8 December 2020 with entry into force still undetermined. Meanwhile the archived royal decree of 2 June 2010 on exceptional vehicles (in force 1 July 2010, updated to 13 August 2024, repealed only for the Brussels Region) contains in its art. 4 the same four categories and is the instrument shown in force for Flanders. The record presents classification under the 2013 decree as an operative duty although its legal force is not established; the limitation alone does not cure an affirmative operative action.",
+          "proposedCorrection": "State that the 2013 decree's articles have an undetermined entry into force (art. 14) and that their applicability is UNKNOWN; do not present them as current law. Base any operative category rule on the royal decree of 2 June 2010, art. 4 (with art. 2_VLAAMS_GEWEST definitions) as a separate, current record.",
+          "missingSource": "Flemish government decree on enforcement of the protection of road infrastructure in special road transport (referred to in art. 14 of the 2013 decree): not archived",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviews agree and the text supports them. Art. 14, first paragraph (p-8f82ff2c749227bbb7adc4ae), makes the decree enter into force on the same date as the Flemish government decree on enforcement of the protection of road infrastructure in special road transport, which is not archived, and the Justel header (p-775a4cd0ff6f94c990c713ac) reads 'Inwerkingtreding : onbepaald'; only art. 11 (as replaced in 2020) has its own date, 1 April 2022. Each successor (lk-9978f556-2a67-4145-a0fd-90cbede8b770, lk-690264a3-7840-4777-b819-64b99436f3ba, lk-113d1a07-e366-466d-a3f0-47fb302d84c6, lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5) now quotes art. 14 and the header, states in timing that entry into force is UNKNOWN, phrases the action as what the decree provides ('under this decree') and says in a limitation that applicability today is UNKNOWN and not stated as current law. The archived royal decree of 2 June 2010 (in force 1 July 2010; archive note records repeal for the Brussels-Capital Region only; own categories in art. 4) is named in a limitation of the definition and category successors without asserting which instrument applies. A separate record for the 2010 royal decree art. 4 categories does not exist and is outside this package. The original is kept unchanged as history and marked SPLIT.",
+          "resolutionEvidence": ["p-775a4cd0ff6f94c990c713ac", "p-8f82ff2c749227bbb7adc4ae"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "explanation": "[Opus claude-w25-rev-a f2] One record combines several independently amendable rules: the art. 1, 2 definition of exceptional vehicle, the art. 1, 3 working-day definition, the art. 1, 5 traffic-coordinator definition and the art. 2, par. 1 four-category classification. Working day and traffic coordinator are unrelated to classification and serve the permit-procedure and escort articles.",
+          "proposedCorrection": "Split into: (a) exceptional-vehicle definition; (b) four-category classification (art. 2, par. 1-2, with the 2018 articulated-bus amendment); (c) working-day definition; (d) traffic-coordinator definition, each with the force/applicability limitation of f1.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 1, 2° (exceptional vehicle), 1, 3° (working day), 1, 5° (traffic coordinator) and art. 2, §§ 1-2 (four categories) are separately numbered, independently amendable provisions (p-5a7eee1e83fc36bc7bc9a389, p-4c3203adb749151dfa997634, p-2ddb2903bfaa5edeebd58c61). The reviews differ on whether the exceptional-vehicle definition stays with the categories; one rule per record is followed, so the split gives four successors: lk-9978f556-2a67-4145-a0fd-90cbede8b770 (art. 1, 2°), lk-690264a3-7840-4777-b819-64b99436f3ba (art. 2, §§ 1-2, with the § 2 definitions of single vehicle and combination and the 2018 articulated-bus amendment; DEPENDS_ON lk-9978f556-2a67-4145-a0fd-90cbede8b770), lk-113d1a07-e366-466d-a3f0-47fb302d84c6 (art. 1, 3°) and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 (art. 1, 5° with the 4° and 6° terms it uses). Each carries SPLIT_FROM lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee; the original is marked SPLIT with these successorIds.",
+          "resolutionEvidence": [
+            "p-5a7eee1e83fc36bc7bc9a389",
+            "p-4c3203adb749151dfa997634",
+            "p-2ddb2903bfaa5edeebd58c61"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/2",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "[Opus claude-w25-rev-a f3] Quotes e3 ('... en offici') and e4 ('verkeersco') are cut at a non-ASCII character, so they do not themselves contain the defined content ('officiele feestdagen uitgesloten'; 'de begeleider die de leiding heeft over het uitzonderlijk vervoer') on which conditions 0 and 1 rely.",
+          "proposedCorrection": "Requote the complete art. 1, 3 and 5 definitions.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived passage p-5a7eee1e83fc36bc7bc9a389 matches the full definitions; lk-113d1a07-e366-466d-a3f0-47fb302d84c6 quotes 'werkdag : elke dag van de week, zaterdagen, zondagen en officiële feestdagen uitgesloten;' and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 quotes 'verkeerscoördinator : de begeleider die de leiding heeft over het uitzonderlijk vervoer;' in full (validated by validate.proposition). The original keeps its cut quotes as history.",
+          "resolutionEvidence": ["p-5a7eee1e83fc36bc7bc9a389"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines the art. 1, 2° definition of an exceptional vehicle and the art. 2, § 1 four-category classification with two unrelated, independently amendable definitions (art. 1, 3° werkdag and art. 1, 5° verkeerscoördinator), which are stored as 'conditions' although they condition nothing in the classification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Split: keep one record for the exceptional-vehicle definition with the art. 2 category classification (adding the art. 2, § 2 definitions of enkelvoudig voertuig and sleep); move the werkdag definition and the verkeerscoördinator definition into separate definition records with full quotes.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Art. 1, 2° (exceptional vehicle), 1, 3° (working day), 1, 5° (traffic coordinator) and art. 2, §§ 1-2 (four categories) are separately numbered, independently amendable provisions (p-5a7eee1e83fc36bc7bc9a389, p-4c3203adb749151dfa997634, p-2ddb2903bfaa5edeebd58c61). The reviews differ on whether the exceptional-vehicle definition stays with the categories; one rule per record is followed, so the split gives four successors: lk-9978f556-2a67-4145-a0fd-90cbede8b770 (art. 1, 2°), lk-690264a3-7840-4777-b819-64b99436f3ba (art. 2, §§ 1-2, with the § 2 definitions of single vehicle and combination and the 2018 articulated-bus amendment; DEPENDS_ON lk-9978f556-2a67-4145-a0fd-90cbede8b770), lk-113d1a07-e366-466d-a3f0-47fb302d84c6 (art. 1, 3°) and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 (art. 1, 5° with the 4° and 6° terms it uses). Each carries SPLIT_FROM lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee; the original is marked SPLIT with these successorIds.",
+          "resolutionEvidence": [
+            "p-5a7eee1e83fc36bc7bc9a389",
+            "p-4c3203adb749151dfa997634",
+            "p-2ddb2903bfaa5edeebd58c61"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 14, first paragraph, of the archived besluit makes it enter into force on the same date as the Flemish government decree on enforcement of the protection of road infrastructure in case of special road transport, and the Justel header gives entry into force as 'onbepaald'; only art. 11 has its own date (1 April 2022). Nothing archived shows that arts. 1-2 have entered into force, while the archived federal royal decree of 2 June 2010 on exceptional vehicles (not repealed for Flanders, with Flemish-specific articles amended up to 2018-2019 and its own category article 4) is the regime visibly still maintained. The action nevertheless presents the 2013 categories as determining the permit type and escort.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in timing that entry into force of arts. 1-2 is UNKNOWN (art. 14: tied to an enforcement decree not archived) and phrase the action as the classification the besluit will apply once in force; point to the royal decree of 2 June 2010 (art. 4 and the Flemish-specific articles) as the archived regime to check for current Flemish permits, without asserting which applies.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviews agree and the text supports them. Art. 14, first paragraph (p-8f82ff2c749227bbb7adc4ae), makes the decree enter into force on the same date as the Flemish government decree on enforcement of the protection of road infrastructure in special road transport, which is not archived, and the Justel header (p-775a4cd0ff6f94c990c713ac) reads 'Inwerkingtreding : onbepaald'; only art. 11 (as replaced in 2020) has its own date, 1 April 2022. Each successor (lk-9978f556-2a67-4145-a0fd-90cbede8b770, lk-690264a3-7840-4777-b819-64b99436f3ba, lk-113d1a07-e366-466d-a3f0-47fb302d84c6, lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5) now quotes art. 14 and the header, states in timing that entry into force is UNKNOWN, phrases the action as what the decree provides ('under this decree') and says in a limitation that applicability today is UNKNOWN and not stated as current law. The archived royal decree of 2 June 2010 (in force 1 July 2010; archive note records repeal for the Brussels-Capital Region only; own categories in art. 4) is named in a limitation of the definition and category successors without asserting which instrument applies. A separate record for the 2010 royal decree art. 4 categories does not exist and is outside this package. The original is kept unchanged as history and marked SPLIT.",
+          "resolutionEvidence": ["p-775a4cd0ff6f94c990c713ac", "p-8f82ff2c749227bbb7adc4ae"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/3/quote",
+          "explanation": "[Opus claude-w25-rev-b f3] Quotes e3 and e4 are cut at a mis-encoded character ('offici', 'verkeersco'); e4 alone does not show the content of the definition the condition states.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Quote the definitions up to the encoding gap and from it onwards (e.g. 'de begeleider die de leiding heeft over het uitzonderlijk vervoer').",
+          "resolutionNote": "Accepted. The archived passage p-5a7eee1e83fc36bc7bc9a389 matches the full definitions; lk-113d1a07-e366-466d-a3f0-47fb302d84c6 quotes 'werkdag : elke dag van de week, zaterdagen, zondagen en officiële feestdagen uitgesloten;' and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 quotes 'verkeerscoördinator : de begeleider die de leiding heeft over het uitzonderlijk vervoer;' in full (validated by validate.proposition). The original keeps its cut quotes as history.",
+          "resolutionEvidence": ["p-5a7eee1e83fc36bc7bc9a389"]
+        }
+      ],
+      "successorIds": [
+        "lk-9978f556-2a67-4145-a0fd-90cbede8b770",
+        "lk-690264a3-7840-4777-b819-64b99436f3ba",
+        "lk-113d1a07-e366-466d-a3f0-47fb302d84c6",
+        "lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5"
+      ],
+      "passages": [
+        {
+          "passageId": "p-775a4cd0ff6f94c990c713ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c3203adb749151dfa997634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ddb2903bfaa5edeebd58c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f82ff2c749227bbb7adc4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1594777903c8c2345d90a2aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9526292f50fab1163582eee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80036ae54231cfe3bb714904",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish government decree on enforcement of the protection of road infrastructure in case of special road transport (art. 14 entry-into-force trigger): not archived; whether and when it entered into force is unknown.",
+        "Flemish decree (decreet) of 3 May 2013 on protecting road infrastructure in case of special road transport: not archived.",
+        "Official Belgian State Gazette publication of the decree of 20 December 2013 and of the amending decrees of 26 October 2018 and 30 October 2020, and the Codex Vlaanderen version: not read; only the archived Justel consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split into lk-9978f556-2a67-4145-a0fd-90cbede8b770 (art. 1, 2°), lk-690264a3-7840-4777-b819-64b99436f3ba (art. 2, §§ 1-2), lk-113d1a07-e366-466d-a3f0-47fb302d84c6 (art. 1, 3°) and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 (art. 1, 5°); each successor states that entry into force is unknown under art. 14. The original's digest is unchanged (only lifecycle and schemaVersion, both outside the digest)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10334 propositions, worktree at main 380015697522 with the SPLIT marker and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10334 records, 4752 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-e8160712-4da9-4c14-9f5a-35c30dc9c10a and validate.history fr-20548791-2357-414a-b642-0a2b79ee26dc",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main 380015697522, 0 diagnostics beyond NEW_RECORD info; expectedDigests matched"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-d82bdcd7bfd91ff487e3ff36, fence 3199 (scope improvement:lp-ed00cec1fbc49a4a8da25c53), routed by improvement.plan fr-ef7e9223-fe5e-4c55-b277-26e155cbbeb9. Findings handled: the two published blind Opus INITIAL_REVIEW results of lp-ed00cec1fbc49a4a8da25c53; all MAJOR and MINOR findings for lk-250abc55 resolved, none dismissed. No typed edge in the corpus points to lk-250abc55. Twins not edited (outside the package): lk-659d6326-0e96-4d4c-9ad9-f20680af6659, lk-6162f193-fbf0-4bc9-b007-c842efb47688, lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef, lk-701232c8-d32c-4d21-894b-ed1a1836671c, lk-4e91b1d8-0463-4c2a-93f9-fcd480021572 and lk-be9bc141-2892-4625-8d3e-d017e040d40e cite the same decree with the 'onbepaald' entry-into-force limitation but state its duties operatively."
+}

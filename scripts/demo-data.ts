@@ -1458,6 +1458,7 @@ async function schoolOrder(): Promise<void> {
   await api('admin', 'PUT', `/projects/${projectIds.school}/public-contract`, {
     version: 0,
     authority: text.town,
+    buyer: 'authority',
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,
@@ -1547,6 +1548,7 @@ async function publicContract(): Promise<void> {
     version: 0,
     authority: text.town,
     reference: 'SYNTH-PUB-2026-01',
+    buyer: 'authority',
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,
@@ -2499,11 +2501,15 @@ async function purchases(): Promise<number> {
     vatCents: 2_778,
   });
   await api('admin', 'PUT', `/supplier-invoices/${invoice}/order`, {
-    orderId: boardOrder,
     version: 0,
-    lines: [
-      { orderLine: 1, quantityThousandths: 10_000 },
-      { orderLine: 2, quantityThousandths: 2_000 },
+    orders: [
+      {
+        orderId: boardOrder,
+        lines: [
+          { orderLine: 1, quantityThousandths: 10_000 },
+          { orderLine: 2, quantityThousandths: 2_000 },
+        ],
+      },
     ],
   });
   const pipe = line(words.pipe, 12, 'metre');
@@ -3069,6 +3075,10 @@ async function companyChoices(): Promise<{
     workerProductSheets: true,
     // And a technician notes the visit on the work order of an appliance or a complaint (BC57, BC64).
     workerServiceJobs: true,
+    // And workers read what the company handed to them (BC72).
+    workerOwnItems: true,
+    // And their daily travel, as the office recorded it (BC35).
+    workerOwnTravel: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.
@@ -5048,7 +5058,19 @@ async function officeRegisters(vehicleId: string): Promise<number> {
     name: words.drill,
     identifier: 'SYNTH-DRILL-1',
     ownership: 'own',
+    worksiteId: siteIds.mechelen,
+    placedOn: addDays(today, -30),
+    conformity: 'unknown',
+  });
+  // It went to the van last week, so the page shows where it was (ADR 0138).
+  await api('admin', 'PUT', `/tools/${toolId}`, {
+    version: 1,
+    kind: 'tool',
+    name: words.drill,
+    identifier: 'SYNTH-DRILL-1',
+    ownership: 'own',
     vehicleId,
+    placedOn: addDays(today, -7),
     conformity: 'unknown',
   });
   const handed = { workerId: workerOf('e3'), quantity: 1, givenOn: addDays(today, -60) };

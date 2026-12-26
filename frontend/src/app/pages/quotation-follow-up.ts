@@ -27,6 +27,8 @@ import {
 
 /** Days offered from today for asking again. */
 const LATER = [7, 14, 30] as const;
+/** Days offered from the day of sending for how long the price holds. */
+const HOLDS = [30, 60, 90] as const;
 
 /**
  * Quotations without an answer (BC69, ADR 0134), for administrators: which to ask about today,
@@ -73,6 +75,7 @@ const LATER = [7, 14, 30] as const;
           <h2 [id]="'group-' + group.name">{{ i18n.t(groupKey(group.name)) }}</h2>
           @if (group.name === 'lost') {
             <p data-reasons>{{ reasonText() }}</p>
+            <p class="muted small">{{ i18n.t('followUps.lostHint') }}</p>
           }
           <ul class="rows">
             @for (item of group.items; track item.revisionId) {
@@ -142,6 +145,17 @@ const LATER = [7, 14, 30] as const;
                           </div>
                         </div>
                         <div class="row-actions">
+                          @for (days of holds; track days) {
+                            <button
+                              type="button"
+                              class="btn btn-secondary"
+                              (click)="holdsFor(item, days)"
+                            >
+                              {{ i18n.t('followUps.holdsFor', { days }) }}
+                            </button>
+                          }
+                        </div>
+                        <div class="row-actions">
                           @for (days of later; track days) {
                             <button type="button" class="btn btn-secondary" (click)="askIn(days)">
                               {{ i18n.t('followUps.askIn', { days }) }}
@@ -189,6 +203,7 @@ export class QuotationFollowUp implements OnInit {
 
   protected readonly reasons = LOST_REASONS;
   protected readonly later = LATER;
+  protected readonly holds = HOLDS;
   /** Null until the server answered. */
   protected readonly items = signal<readonly FollowUp[] | null>(null);
   protected readonly busy = signal(false);
@@ -213,8 +228,8 @@ export class QuotationFollowUp implements OnInit {
   protected readonly reasonText = computed(() =>
     reasonCounts(this.items() ?? [])
       .map(
-        ({ reason, count }) =>
-          `${this.i18n.t(reason === null ? 'followUps.reason.none' : this.reasonKey(reason))}: ${String(count)}`,
+        ({ reason, count, grossCents }) =>
+          `${this.i18n.t(reason === null ? 'followUps.reason.none' : this.reasonKey(reason))}: ${String(count)} (${formatEuro(grossCents, this.i18n.locale())})`,
       )
       .join(' · '),
   );
@@ -263,6 +278,13 @@ export class QuotationFollowUp implements OnInit {
 
   protected askIn(days: number): void {
     this.askAgainOn.set(shiftDays(this.today(), days));
+  }
+
+  /** The day of sending is not counted, so 30 days after 1 June is 1 July. */
+  protected holdsFor(item: FollowUp, days: number): void {
+    this.validUntil.set(
+      shiftDays(localToday(this.company.timeZone(), new Date(item.sentAt)), days),
+    );
   }
 
   private question(item: FollowUp): string[] {

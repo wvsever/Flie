@@ -1,0 +1,924 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c9eb12f39bcb56d16c5582b4",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "376927c8d937e166d9cd1a67866e0d504c5fc6ea",
+  "startedAt": "2026-12-25T18:06:07Z",
+  "completedAt": "2026-12-25T18:10:52Z",
+  "assigned": [
+    "lk-061a63d9-c9fd-4b9f-8182-2fadaa77a214",
+    "lk-13ad73d3-237a-4805-87bd-f5a3e969304b",
+    "lk-17203221-bdae-40c2-9801-5a1115038f3b",
+    "lk-32476da2-d24a-4789-a56f-3572c9e62d04",
+    "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+    "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+    "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+    "lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d",
+    "lk-63fb698c-da21-4678-a46c-2ede884c6efd",
+    "lk-7535fbb8-0f35-422e-98fe-82fa10096346",
+    "lk-a55c7762-1ac6-4b5e-aa1d-d657f85d502c",
+    "lk-cceb7b8a-6c00-4faa-a499-561843c0c13e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-061a63d9-c9fd-4b9f-8182-2fadaa77a214",
+      "inputSha256": "b5992d6727af5e584e3c1c052405718977e4f827bb29d525e820c242676adb9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Annex 5.53.1, chapter 3, point 3 (added from 4 October 2014) states that 'in toepassing van het derde lid van artikel 5.55.1.2 of artikel 6.9.1.2' borings for thermal energy storage are filled from bottom to top with a fill pipe under continuous overpressure with a frost-resistant fill of permeability below 10-8 m/s; this implementing rule for the third paragraph is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the limitations that annex 5.53.1, chapter 3, point 3 sets the filling method applied under the third paragraph for borings for thermal energy storage (separate record if not yet recorded).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d87b1d3bdb3d85ebd6f1ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23aefc5662f85a6e11b0703",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "b5992d6727af5e584e3c1c052405718977e4f827bb29d525e820c242676adb9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies carry out or commission boreholes and geotechnical borings in Flanders; the record states the rubric 55 / chapter 6.9 scope."
+      },
+      "notes": "Verified against art. 5.55.1.1 and 5.55.1.2 (third paragraph) in both archived Codex copies; no other ACTIVE record states the rubric 55 aquifer ban (art. 6.9.1.2 and 5.53.2.1 records are parallel rules for other scopes)."
+    },
+    {
+      "propositionId": "lk-13ad73d3-237a-4805-87bd-f5a3e969304b",
+      "inputSha256": "5ddab6866034c1016c4d9cbef506b19217a368afe703b83fb8d803572fff2638",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779b8663826b4b9250478780",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6c68374504d9888f251e54f2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c887dee5735b115249c84479",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006, ISO 17025 and chapter 22 of standard specification SB260: not archived.",
+        "VLAREL versions before 1 January 2026 (to see what art. 6, 7° c) meant when annex chapter 4 was inserted in 2014): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "5ddab6866034c1016c4d9cbef506b19217a368afe703b83fb8d803572fff2638",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies carry out or commission geotechnical soil-stability borings in Flanders; the record states the annex 5.53.1 chapter 4 scope and the rubric 55.1 classification limits."
+      },
+      "notes": "Verified chapter 4 point 1 wording and the 2014/2017/2019 annex amendment notes (no later change to point 1); VLAREL art. 6, 7°, a) 3) and c) identical in the 1 January 2026, 11 December 2026 and 1 January 2027 versions; rubric 55.1 exclusions identical in the 26 September 2027 annex 1 version. The outdated 'c)' reference is transparently stated as a reading, not as text."
+    },
+    {
+      "propositionId": "lk-17203221-bdae-40c2-9801-5a1115038f3b",
+      "inputSha256": "29b35d9dd2558519261d0ebb8746ff8fd8c5bc712b792d6f036c89da5d02dc6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The paragraph sets two staffing duties (enough trained and qualified staff; at least one geotechnical expert in charge of supervising fieldwork) that can be breached independently; combined here under one actor and paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Optionally split the geotechnical-expert duty into its own record, or keep and state that the record holds two cumulative staffing duties.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779b8663826b4b9250478780",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c887dee5735b115249c84479",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006, ISO 17025 and chapter 22 of standard specification SB260: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "29b35d9dd2558519261d0ebb8746ff8fd8c5bc712b792d6f036c89da5d02dc6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies carry out or commission geotechnical soil-stability borings in Flanders; the record states the annex 5.53.1 chapter 4 scope and the rubric 55.1 classification limits."
+      },
+      "notes": "Wording of chapter 4 point 1, second paragraph verified in both archived Codex copies; no later annex amendment touches it."
+    },
+    {
+      "propositionId": "lk-32476da2-d24a-4789-a56f-3572c9e62d04",
+      "inputSha256": "a379dd718a7523b4a93ad91f23c576fa36f68eaa28694fea4e80394996f9a832",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the version and start date of annex 5.17.5 stay unknown, but the table of contents of the same archived Codex consolidation reads 'BIJLAGE 5.17.5. Corrosie en corrosiebescherming (verv. BVR 19 januari 1999, art. 299, I: 1 mei 1999)', i.e. the annex was replaced with effect from 1 May 1999 (later partial amendments not dated there).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that the Codex table of contents records annex 5.17.5 as replaced by the decree of 19 January 1999, art. 299, in force 1 May 1999, while the annex text block itself carries no version start.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32476da2d24a6789c56f3572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b757187bc15609654ca50251",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-839439c352c2f865e907d9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-861cf63ea76c5741742b0917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac07e306df4ffd434a0a0d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-201430e6108c892b7088d560",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f93e72319af4fe25d235fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ab08eeb4a18321553821fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead.",
+        "Codes named in annex 5.17.5 point 3.1 (NBN Document 207 CR/23, NPR 6912, BS CP 1021, NACE RP0285, RP0169): not archived.",
+        "Flemish government decree of 19 January 1999 (art. 299) that replaced annex 5.17.5: original text not archived/not read."
+      ],
+      "attestation": {
+        "propositionSha256": "a379dd718a7523b4a93ad91f23c576fa36f68eaa28694fea4e80394996f9a832",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction and installation companies place buried metal tanks and pipes with cathodic protection; the record states the annex scope and its unsettled legal force."
+      },
+      "notes": "Point 3.1 to 3.2.3 of annex 5.17.5 read in full in the Codex copy of 13 December 2026; main-text references to annex 5.17.5 (arts. 5.6.1.2.4, 5.17.4.2.4, 5.17.3.1.7) concern corrosivity methods only, as the record says; UNKNOWN legal force correctly preserved."
+    },
+    {
+      "propositionId": "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+      "inputSha256": "e53e3cf60a564dd68422a8445d411693c57b5a34a54b3c99a19e2c365e845023",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d7defa094e03fc58186a852",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a18eb7bd0d77dfff9e370c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de2a19ac784b853f319af85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddf2acf31cd476ccdc04d058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1991621b8bbbadb164d30096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bc6914fb616f546c4d46ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67fbec7900d5186c672d2cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ea7cff5a3afff391dca60bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b259889d8b41eb4b62671d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d34be821ce8d29350b201c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-852f8f42f3baea0ce0d8755e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebffe9350b082143817be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e17f33505cf159ab6990cfa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead.",
+        "VLAREM I / annex 1 rubric 2.3.11 (extractive-waste facilities): content not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "e53e3cf60a564dd68422a8445d411693c57b5a34a54b3c99a19e2c365e845023",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Arts. 5.2.6.0.1, 5.2.6.6.1 and 5.2.6.8.1 read in full in the Codex copy of 13 December 2026; exclusions and after-closure carve-out correct. Construction-company relevance depends on operating a rubric 2.3.11 facility, which was not checked."
+    },
+    {
+      "propositionId": "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+      "inputSha256": "6d7fb2f275b2980440a735b93907e54c3f4e3f5ed54f423965bf5d4bb6eacdfc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006, ISO 17025 and chapter 22 of standard specification SB260: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "6d7fb2f275b2980440a735b93907e54c3f4e3f5ed54f423965bf5d4bb6eacdfc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies carry out or commission geotechnical soil-stability borings in Flanders; the record states the annex 5.53.1 chapter 4 scope and the rubric 55.1 classification limits."
+      },
+      "notes": "SPLIT original kept as history; the three successors together cover the quality-system sentence and both parts of point 1; the outdated discipline reference is flagged in the limitations."
+    },
+    {
+      "propositionId": "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+      "inputSha256": "8167941ccc441202bbc6c373c8fc335bb0e446584b45c66cfee1b1f5c6a86f4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-350ba6c96e8c7f9c43be0ff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cf6a7aff8539eb6f486a972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3213d60add37bf625fed6ff5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-67fbec7900d5186c672d2cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead.",
+        "VLAREM I / annex 1 rubric 2.3.11 (extractive-waste facilities): content not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "8167941ccc441202bbc6c373c8fc335bb0e446584b45c66cfee1b1f5c6a86f4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Art. 5.2.6.10.1 §§ 1-3 read in full; historical transition only; the 'artikel 5.2.6.8' wording is reproduced as printed. Not a duplicate of lk-350ba6c9 (art. 5.2.6.9.1 records duty)."
+    },
+    {
+      "propositionId": "lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d",
+      "inputSha256": "1095873413900359d863c38e5a13189577fc7137e571d600004025536acc1690",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "1095873413900359d863c38e5a13189577fc7137e571d600004025536acc1690",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies carry out or commission boreholes and geotechnical borings in Flanders; the record states the rubric 55 / chapter 6.9 scope."
+      },
+      "notes": "SPLIT original kept as history; the four successors cover all sentences and paragraphs of art. 5.55.1.2."
+    },
+    {
+      "propositionId": "lk-63fb698c-da21-4678-a46c-2ede884c6efd",
+      "inputSha256": "11768541b83850476690840acf20eaa3f2916ed44c3ba83f8af8641dabda2d15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The first and second sentences set two duties (work to the annex 5.53.1 code of good practice; avoid any groundwater pollution during construction and operation); the second is a broader result duty that also binds during operation and could stand alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Optionally split the groundwater-pollution avoidance duty into its own record, or state that the record holds two cumulative duties.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d87b1d3bdb3d85ebd6f1ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23aefc5662f85a6e11b0703",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "11768541b83850476690840acf20eaa3f2916ed44c3ba83f8af8641dabda2d15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies carry out or commission boreholes and geotechnical borings in Flanders; the record states the rubric 55 / chapter 6.9 scope."
+      },
+      "notes": "Verified against art. 5.55.1.1 and 5.55.1.2 in both archived Codex copies."
+    },
+    {
+      "propositionId": "lk-7535fbb8-0f35-422e-98fe-82fa10096346",
+      "inputSha256": "58dec1643a844626b8a76ad77434aad911cf37c637c62cd42dd2ba5ae684109e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d87b1d3bdb3d85ebd6f1ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23aefc5662f85a6e11b0703",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6c68374504d9888f251e54f2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "58dec1643a844626b8a76ad77434aad911cf37c637c62cd42dd2ba5ae684109e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies carry out or commission boreholes and geotechnical borings in Flanders; the record states the rubric 55 / chapter 6.9 scope."
+      },
+      "notes": "Third sentence of art. 5.55.1.2 and VLAREL art. 6, 7°, a) exclusions verified (versions from 1 January 2026, 11 December 2026 and 1 January 2027 identical)."
+    },
+    {
+      "propositionId": "lk-a55c7762-1ac6-4b5e-aa1d-d657f85d502c",
+      "inputSha256": "fdddecbc19d9e5298b16501c4bb46cd51fa0750d4ad07f4dddde31924bf4f1a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d87b1d3bdb3d85ebd6f1ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23aefc5662f85a6e11b0703",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "fdddecbc19d9e5298b16501c4bb46cd51fa0750d4ad07f4dddde31924bf4f1a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies carry out or commission boreholes and geotechnical borings in Flanders; the record states the rubric 55 / chapter 6.9 scope."
+      },
+      "notes": "Second paragraph of art. 5.55.1.2 verified in both archived Codex copies; art. 6.9.1.2 and 5.53.2.1 top-seal records have other scopes."
+    },
+    {
+      "propositionId": "lk-cceb7b8a-6c00-4faa-a499-561843c0c13e",
+      "inputSha256": "461c4423c922f09781c23e8020802974160d0aa28e288bdec094711d6002a3f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779b8663826b4b9250478780",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c887dee5735b115249c84479",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) publication of the provisions: not archived/not read; the Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 were read instead.",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006, ISO 17025 and chapter 22 of standard specification SB260: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "461c4423c922f09781c23e8020802974160d0aa28e288bdec094711d6002a3f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies carry out or commission geotechnical soil-stability borings in Flanders; the record states the annex 5.53.1 chapter 4 scope and the rubric 55.1 classification limits."
+      },
+      "notes": "Quality-system sentence of the chapter 4 introduction verified; the following ISO/SB260 conformity sentence is correctly left out and named."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.1
+    }
+  ],
+  "notes": "Blind final review of changed and split-successor revisions; all records verified against the archived Codex Vlaanderen consolidations of VLAREM II (flemish-vlarem-ii-1995 and the 13 December 2026 copy), VLAREL (flemish-vlarel-2010) and VLAREM II annex 1 rubrics 46-56 (3 November 2026 and 26 September 2027 versions). No blocking findings; no duplicates among ACTIVE records found."
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3222d991fb36cd898e4ed2e1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "672642ae5213b4dbbc75035688e2925921de6d76",
+  "startedAt": "2026-12-25T20:15:30Z",
+  "completedAt": "2026-12-25T20:26:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    }
+  ],
+  "assigned": ["lk-cdd56278-f35c-457d-8125-97b9d43531b1"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10278 propositions, worktree at main 672642ae5213 with the split original and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10278 records, 4670 edges, 0 errors, 0 dependency cycles, 69 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-24b52c6d-ca96-4f1d-8433-30d042fe22c8 and validate.history fr-013d7236-3fc1-4416-ae32-0e73e0336070",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main 5799fa081529, 0 errors, 0 warnings in validate.proposition, all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain d6401cb17b11 -> c7272f3a1ca0, successors are new records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+      "inputSha256": "d6401cb17b11e088d65059bce91bf562fa1d69472f611043d6ab478bdfcfb380",
+      "outputSha256": "c7272f3a1ca0b6ab75346797496b447e178544a1019d3beaba4af3ff20811314",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 3.7.2 is a separate article. It is a permission to gather the streams in one container or vehicle if they are kept in separate receptacles, and it has its own amending act and date (BESL 2024-10-24/16 art. 1.17, 1 August 2025). Treating it as a condition of the art. 3.7.1 § 1 sorting duty forces legalValidity.applicationFrom to 2025-08-01. A time-based reader would then see the sixteen-stream duty as applying only from 1 August 2025, but § 1 in its present wording applies from 8 August 2022 (note (1), BESL 2022-06-23/14 art. 1.29). The record therefore mixes two rules with different versions and states the wrong start for its main rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7", "e8"],
+          "proposedCorrection": "Split art. 3.7.2 into its own record (permission, from 1 August 2025). Keep this record to art. 3.7.1 § 1 with the § 3 and § 4 exemptions and set applicationFrom to 2022-08-08, with the existing limitation that the 2022 amending decree's own transitional clauses are not archived.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted on the archived text: art. 3.7.2 is a separate article (\"Art. 3.7.2. De verschillende afvalstromen bedoeld in artikel 3.7.1 § 1 ... mogen in dezelfde container of in hetzelfde vervoersmiddel verzameld worden\") with its own amendment note (BESL 2024-10-24/16, art. 1.17, in force 01-08-2025), while § 1 of art. 3.7.1 carries the note BESL 2022-06-23/14, art. 1.29, in force 08-08-2022. Split by article: lk-487891ae-54af-41d5-861a-452d0d38d7d7 holds art. 3.7.1 §§ 1, 3 and 4 with applicationFrom 2022-08-08 (the reservation that the 2022 decree with its own start and transitional clauses is not archived is kept), and lk-0420d869-e064-48ca-8f09-b69e1a24e193 holds art. 3.7.2 as a permission with applicationFrom 2025-08-01 and a DEPENDS_ON edge to lk-487891ae-54af-41d5-861a-452d0d38d7d7. The original is marked SPLIT with both successorIds and keeps its text.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e7",
+            "e8",
+            "p-3e7cb22a324b8c7f6f9c008c",
+            "p-8a8c23d6a792ded19845b76e",
+            "p-8965177a059f3d222a656328"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f2] The ACTIVE record lk-42fec2de-ed96-4293-afd9-a796190dd23a restates art. 3.7.1 §§ 1 and 3 and art. 3.7.2 in its conditions and exceptions. It is not a true duplicate, because its rule is art. 19 of the ordinance, but the overlap should be resolved by reference.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the relationship and, in a later improvement of lk-42fec2de, replace its restated Brudalex content with references to this record and to the new art. 3.7.2 record.",
+          "resolutionNote": "The overlap lies in lk-42fec2de-ed96-4293-afd9-a796190dd23a, which is outside this package and was not edited; it restates Brudalex art. 3.7.1 § 1, § 2 and art. 3.7.2 in its conditions (read on main). On this side the successor lk-487891ae-54af-41d5-861a-452d0d38d7d7 now carries an IMPLEMENTS edge to lk-42fec2de-ed96-4293-afd9-a796190dd23a, because art. 3.7.1 § 1 sets the streams \"conform artikel 19 van de ordonnantie afvalstoffen\". Reducing the restated Brudalex content in lk-42fec2de-ed96-4293-afd9-a796190dd23a to references to lk-487891ae-54af-41d5-861a-452d0d38d7d7, lk-0420d869-e064-48ca-8f09-b69e1a24e193 and lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9 is left for an improvement of that record and is reported.",
+          "resolutionEvidence": ["e1", "p-3e7cb22a324b8c7f6f9c008c"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f1] The ACTIVE record lk-42fec2de-ed96-4293-afd9-a796190dd23a (waste ordinance art. 19) restates Brudalex art. 3.7.1 § 1, § 3 and art. 3.7.2 as its own conditions and exceptions. It is not a true duplicate (its rule is art. 19), but the overlap means two records carry the same Brudalex content.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Keep this record as the holder of art. 3.7.1 § 1, §§ 3-4 and art. 3.7.2; reduce the Brudalex conditions in lk-42fec2de to a cross-reference to this record and lk-c3f4d968.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The overlap lies in lk-42fec2de-ed96-4293-afd9-a796190dd23a, which is outside this package and was not edited; it restates Brudalex art. 3.7.1 § 1, § 2 and art. 3.7.2 in its conditions (read on main). On this side the successor lk-487891ae-54af-41d5-861a-452d0d38d7d7 now carries an IMPLEMENTS edge to lk-42fec2de-ed96-4293-afd9-a796190dd23a, because art. 3.7.1 § 1 sets the streams \"conform artikel 19 van de ordonnantie afvalstoffen\". Reducing the restated Brudalex content in lk-42fec2de-ed96-4293-afd9-a796190dd23a to references to lk-487891ae-54af-41d5-861a-452d0d38d7d7, lk-0420d869-e064-48ca-8f09-b69e1a24e193 and lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9 is left for an improvement of that record and is reported.",
+          "resolutionEvidence": ["e1", "p-3e7cb22a324b8c7f6f9c008c"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[claude-20261224-lr7-dates-224 f1] The main duty (§ 1, sixteen streams) applies from 8 August 2022, but the date field shows 1 August 2025, the start of the present art. 3.7.2, which is only a permission on containers. A query for a date between the two would miss the sorting duty. The timing and the note give both dates, so a reader is not misled.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Put art. 3.7.2 in its own record with start 2025-08-01 and give this record 2022-08-08, keeping the reservation on single streams.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e5", "e8"],
+          "resolutionNote": "Same correction as f1: with art. 3.7.2 in its own record lk-0420d869-e064-48ca-8f09-b69e1a24e193 (applicationFrom 2025-08-01), the sorting duty in lk-487891ae-54af-41d5-861a-452d0d38d7d7 has applicationFrom 2022-08-08 from the Justel note of § 1 (BESL 2022-06-23/14, art. 1.29). The reservation on a separate start for single streams is kept.",
+          "resolutionEvidence": [
+            "e5",
+            "e8",
+            "p-8a8c23d6a792ded19845b76e",
+            "p-8965177a059f3d222a656328"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965177a059f3d222a656328",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba703c6d50ca7b1812ef74d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-487891ae-54af-41d5-861a-452d0d38d7d7",
+        "lk-0420d869-e064-48ca-8f09-b69e1a24e193"
+      ],
+      "unreadSources": [
+        "Brussels decrees of 23 June 2022 and 24 October 2024 amending Brudalex (own start and transitional clauses): not archived; the dates are those of the Justel notes.",
+        "Art. 3.7.2 in the wording before 1 August 2025: not archived."
+      ]
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-3222d991fb36cd898e4ed2e1, fence 3064 (scope improvement:lp-e26a3325cfeace37855024f4), routed by improvement.plan fr-164c503f-c8df-41f8-b3b8-8f7ca138d9d6. Findings handled: published INITIAL_REVIEW results claude-w25-rev-a (f1 MAJOR, f2 MINOR) and claude-w25-rev-b (f1 MINOR) and FINAL_REVIEW claude-20261224-lr7-dates-224 (f1 MINOR); f1 and f4 resolved by the split, the two overlap remarks bounded, none dismissed. Split: lk-cdd56278-f35c-457d-8125-97b9d43531b1 into lk-487891ae-54af-41d5-861a-452d0d38d7d7 (art. 3.7.1 §§ 1, 3, 4, from 2022-08-08) and lk-0420d869-e064-48ca-8f09-b69e1a24e193 (art. 3.7.2, from 2025-08-01). No record has a typed relationship to the split original; it is named only in lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587 lifecycle.successorIds (SPLIT parent) and in a limitation of lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9; neither was edited. Twin: lk-42fec2de-ed96-4293-afd9-a796190dd23a (ACTIVE, outside the package) restates Brudalex art. 3.7.1 §§ 1 and 2 and art. 3.7.2 in its conditions; not edited."
+}

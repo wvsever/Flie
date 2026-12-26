@@ -20,8 +20,13 @@ export abstract class ContractRegisterPage<
 > extends RegisterPage<F> {
   protected readonly engagements = signal<readonly ContractEngagement[]>([]);
 
-  /** Engagements without a record, and the one in the form. */
+  /**
+   * Engagements without a record, and the one in the form. The names come in a request of their
+   * own: until they are there nobody can be chosen, or the office would pick an unnamed person.
+   */
   protected readonly engagementOptions = computed((): SelectOption[] => {
+    if (this.workers().length === 0)
+      return [{ value: '', label: this.i18n.t('workerContracts.choose') }];
     const own = this.editing()?.engagementId;
     const used = new Set(this.records().map((record) => record.engagementId));
     return [

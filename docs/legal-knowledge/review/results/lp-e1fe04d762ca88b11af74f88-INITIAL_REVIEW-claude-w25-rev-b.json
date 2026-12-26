@@ -1,0 +1,621 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e1fe04d762ca88b11af74f88",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T03:09:20Z",
+  "completedAt": "2026-12-26T03:16:52Z",
+  "assigned": [
+    "lk-7a950706-09c4-48b3-a0a2-f273964dbb38",
+    "lk-7c2d7a93-3fee-4ef4-8e1e-5a67ac15e063",
+    "lk-7cdad8cf-3244-4b79-a617-b3a23de7cddd",
+    "lk-7d3bcb0f-e0e6-40d8-8595-f9e675395f6c",
+    "lk-7df71b86-3d91-4bcf-91bb-fb0e628bab4d",
+    "lk-81a53eae-b5be-46a5-8917-2aa4b80e4f37",
+    "lk-84e75fd1-e0f9-4dfb-8361-dd8c8663c719",
+    "lk-85667c39-263f-4c3a-8b76-95a536bf82e6",
+    "lk-8b2666aa-aa5e-46a2-bc97-7e773d00c22f",
+    "lk-8b975dae-4df5-4b9b-a177-90881f0a23f4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7a950706-09c4-48b3-a0a2-f273964dbb38",
+      "inputSha256": "181010ca3639430d1ef3573b7372790e3465a2d25b610b39848a9a46e3fb5f0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record applies point 4.2.2 'regardless of' the 1 000 kg / 40 000 Nm thresholds but does not say what 4.2.2 requires (devices that warn the driver and prevent dangerous movements on overload or exceeding the overturning moment), so the rule is not self-contained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that point 4.2.2 requires overload/overturning warning and prevention devices, here without the 1 000 kg / 40 000 Nm thresholds, and that chapter 6 applies to machinery with specific person-lifting risks.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex III 6.1.2"
+        },
+        {
+          "passageId": "p-3e3e9852e8b16d78265f85ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "4.2.2 thresholds"
+        },
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex III Part B general principles 1-4"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "181010ca3639430d1ef3573b7372790e3465a2d25b610b39848a9a46e3fb5f0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Quote, actor, condition (non-human-powered person-lifting machinery) and exception match Annex III 6.1.2 of the 27.07.2026 consolidation; no active duplicate found (other p-f35c1dd7 records cover 6.1.1, 6.2, 6.3.2)."
+    },
+    {
+      "propositionId": "lk-7c2d7a93-3fee-4ef4-8e1e-5a67ac15e063",
+      "inputSha256": "be4b3933a78dc7b4ff4f163873c50d39b17effff8c486c4b6bd30772db3ca6d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Annex VI point 5 lets the authorised representative fulfil the point 4 obligations on the manufacturer's behalf if specified in the mandate; the record names only the manufacturer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the authorised representative may fulfil this duty under Annex VI point 5 if the mandate specifies it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4023a7a952d2b92b682aefce",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex VI 4.2, 5"
+        },
+        {
+          "passageId": "p-470c156abe3e23768e77bd1b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex VI 1-3"
+        },
+        {
+          "passageId": "p-974808e79cb20f74b05ec169",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "be4b3933a78dc7b4ff4f163873c50d39b17effff8c486c4b6bd30772db3ca6d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Correct for Module A (Annex VI 4.2, last subparagraph). Art. 10(10) separately covers documentation on reasoned request; Module C 3.2 has the same sentence but no active record states it; not a duplicate."
+    },
+    {
+      "propositionId": "lk-7cdad8cf-3244-4b79-a617-b3a23de7cddd",
+      "inputSha256": "8db23fe04c53643b1757af68fc9da317a07e64786cb7e87b6eb0b335a3a13774",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4f513a48512a6b07adf031c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex III 4.3.1"
+        },
+        {
+          "passageId": "p-43e020f01514d9e143ea46b9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "certificate contents d)"
+        },
+        {
+          "passageId": "p-3e3e9852e8b16d78265f85ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8db23fe04c53643b1757af68fc9da317a07e64786cb7e87b6eb0b335a3a13774",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Matches Annex III 4.3.1 first subparagraph; chains, ropes and webbing are related products under Art. 2(1)(d). Certificate content list is a separate rule. No duplicate found."
+    },
+    {
+      "propositionId": "lk-7d3bcb0f-e0e6-40d8-8595-f9e675395f6c",
+      "inputSha256": "81e8893a5b43f2442a5a9e76470c95b1656d0e0c9275f30524849bda1cfd037c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action requires 'prescribed vibration information' but leaves out what must be stated (point 2.2.1.1 a-c: total hand-arm vibration value for continuous vibration, mean peak acceleration amplitude for repeated shock vibration, and the uncertainty of both) and defers the list to a separate review; no active record states these items, so the duty has no usable content.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the action that the instructions must give (a) the total hand-arm vibration value from continuous vibration, (b) the mean peak acceleration amplitude from repeated shock vibration and (c) the measurement uncertainty, in m/s2; add that the values are actually measured or determined from measurements on technically comparable machinery, with operating conditions and methods or the harmonised standard specified.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5dea659b491805e54a9bd5e6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex III 2.2.1.1"
+        },
+        {
+          "passageId": "p-2a4158c9e4b2e399c7e1c241",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2.2 scope"
+        },
+        {
+          "passageId": "p-8b9974c3e97a8e10fb3e2470",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "81e8893a5b43f2442a5a9e76470c95b1656d0e0c9275f30524849bda1cfd037c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Quote and actor correct (Annex III 2.2.1.1); the substantive list in the same point is missing."
+    },
+    {
+      "propositionId": "lk-7df71b86-3d91-4bcf-91bb-fb0e628bab4d",
+      "inputSha256": "141f97d55099a8db8b9e2436c29f2e6233a6bc1f0436c8b03b587b480cf21e71",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Module C follows EU type-examination (Module B) under Art. 25(2)(a)/(3)(b); in that route Art. 24(3) requires the CE marking to be followed by the notified body's identification number, and Annex VIII point 4 allows the authorised representative to fulfil point 3; the record states none of this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Module B+C context, the Art. 24(3) notified-body number and the Annex VIII point 4 authorised-representative option.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-884d0621335bbbbec8db80b3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex VIII 3.1"
+        },
+        {
+          "passageId": "p-e9733704d0f33a86c6bef379",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-3e83bd70844cf17bdb683702",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "141f97d55099a8db8b9e2436c29f2e6233a6bc1f0436c8b03b587b480cf21e71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Quote and actor (conformity to type based on internal production control, Module C) match Annex VIII 3.1. Module A (lk-21b62d3e) and Module H (lk-a00f1f3a) CE records are different modules, not duplicates."
+    },
+    {
+      "propositionId": "lk-81a53eae-b5be-46a5-8917-2aa4b80e4f37",
+      "inputSha256": "495a5fd1ec98da6b5cb5b34bceb656f10a81db3527a59973c602339379035545",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 25 bis makes chapter IV bis apply only after a Commission implementing act under Art. 28 of Regulation (EU) 2024/2747, to products designated crisis-relevant and during the activated single market emergency mode, but Art. 25 bis(3) second subparagraph keeps Art. 25 quater(7) applying after the emergency ends; the record omits this framing and the continued effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Art. 25 bis preconditions and that the CE-marking derogation continues to apply after the emergency mode ends or is deactivated.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor field names products, not a person; the same sentence also disapplies Art. 4 (free movement), which the record leaves out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the manufacturer/economic operator holding the authorisation as actor and add that Art. 4 does not apply to such products.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f2386768b3b0e08a11cdd0e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 25 quater(7)"
+        },
+        {
+          "passageId": "p-c6eb612e62971498c4bd4cbf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 25 quater(1)-(6)"
+        },
+        {
+          "passageId": "p-df437e3373b26629916c80a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 25 quinquies"
+        },
+        {
+          "passageId": "p-ea6e049386eec56992ca7ab2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 25 bis"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "495a5fd1ec98da6b5cb5b34bceb656f10a81db3527a59973c602339379035545",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Text inserted by M1 (Regulation (EU) 2024/2748) is in the 27.07.2026 consolidation; the record limits itself to the authorisation and keeps the effective date as a limitation. Low relevance for construction companies.",
+      "unreadSources": [
+        "Regulation (EU) 2024/2748 original text (own application date of the inserted chapter IV bis) not archived; date not asserted.",
+        "Regulation (EU) 2024/2747 (Art. 18 emergency mode, Art. 28) not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-84e75fd1-e0f9-4dfb-8361-dd8c8663c719",
+      "inputSha256": "03811f40729d3c5391a7bb57f5b38ec24d04edea60bcc9e0827f42d23c58e0df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-43e020f01514d9e143ea46b9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex III 4.3.3 first subparagraph"
+        },
+        {
+          "passageId": "p-d4f513a48512a6b07adf031c",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-b764e56f1e9ffee04e66bd25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "4.4.2"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "03811f40729d3c5391a7bb57f5b38ec24d04edea60bcc9e0827f42d23c58e0df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Matches Annex III 4.3.3 first subparagraph; the configuration chart (lk-c7e5a528) and goods-only warning (lk-74878828) are separate records of the same point, not duplicates."
+    },
+    {
+      "propositionId": "lk-85667c39-263f-4c3a-8b76-95a536bf82e6",
+      "inputSha256": "8cf5504beb24f28c92ec3931efcdfdabb61c23187ba4ccc0975f0fb5acf02437",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The derogation in e2 is also stated as its own active exception record lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622 (same quote) with no EXCEPTION_TO link; the two should be connected or the embedded copy dropped to avoid divergence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Link lk-101bf7a1 as EXCEPTION_TO this record (or reference it from the exceptions entry).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex III 1.6.3"
+        },
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "1.6.3 first subparagraphs"
+        },
+        {
+          "passageId": "p-fc0343e1d78d56eeb3976817",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8cf5504beb24f28c92ec3931efcdfdabb61c23187ba4ccc0975f0fb5acf02437",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Rule and derogation match Annex III 1.6.3 of the consolidation. Overlap with lk-101bf7a1 is the exception only, not a true duplicate of the main rule."
+    },
+    {
+      "propositionId": "lk-8b2666aa-aa5e-46a2-bc97-7e773d00c22f",
+      "inputSha256": "0cc0dc0002c17d8b3d5bd797e1fa87fbed20520a0283a7c6d2adefca5b87c8c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Annex VII point 10 lets the authorised representative fulfil the point 9 obligation if specified in the mandate; the record names only the manufacturer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the authorised-representative option of Annex VII point 10.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9733704d0f33a86c6bef379",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex VII 9"
+        },
+        {
+          "passageId": "p-884d0621335bbbbec8db80b3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex VII 10"
+        },
+        {
+          "passageId": "p-edb65e5d714e93ece1711b83",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0cc0dc0002c17d8b3d5bd797e1fa87fbed20520a0283a7c6d2adefca5b87c8c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Quote, period (at least ten years) and trigger match Annex VII point 9. Art. 10(3) retention (lk-937fd172) concerns technical documentation and the declaration, not the certificate; not a duplicate."
+    },
+    {
+      "propositionId": "lk-8b975dae-4df5-4b9b-a177-90881f0a23f4",
+      "inputSha256": "b077effaf83abea629a80f665f7759301668ba85bc7b970cfc3a02a58c5538a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action refers to 'the specified ergonomic principles' without listing the minimum principles a-g of point 1.1.6 (operator variability, avoiding demanding postures, movement space, machine-paced work, long concentration, interface adaptation including self-evolving behaviour).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the minimum principles a-g of Annex III 1.1.6 in the action or a condition.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39e0b7597e182e4ff0923847",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex III 1.1.6"
+        },
+        {
+          "passageId": "p-472c57b10992a9fb2c851595",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-9e139bcc71681255357b6a11",
+          "outcome": "CONTEXT_ONLY",
+          "note": ""
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex III Part B general principles 1-4"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 10 manufacturer obligations"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 54 application dates"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b077effaf83abea629a80f665f7759301668ba85bc7b970cfc3a02a58c5538a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation (application from 20 January 2027, Art. 54); it binds a Belgian construction company only where it acts as manufacturer (for example building or substantially modifying machinery for its own use), not as an ordinary site user/employer.",
+        "blind": true
+      },
+      "notes": "Core duty matches Annex III 1.1.6; the Directive 2006/42 record lk-d1c7a8e3 is a different instrument valid until 19 January 2027, not a duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.3
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8321a951-93a7-4126-ab1c-725b165cc573",
   "kind": "obligation",
   "title": "CWaPE gas connection regulation (250 m³(n)/h or more), III.c.1 and III.c.3: for a new or partly renovated interior installation the grid user gives the network operator a conformity certificate (installer's declaration with an installation diagram), validated by an approved inspection body after an on-site check unless the installer is CERGA-habilitated; pressure tests follow the legislation and standards, and the operator checks tightness when opening the meter",
@@ -149,18 +149,18 @@
       "evidenceIds": ["e7", "e8"]
     },
     {
-      "text": "The R.T. Gaz itself (art. 98, §§ 2 and 3) lays down the same duty for a new installation or part of one: the installer gives the GRD an attestation of conformity with the standards in force, validated after an on-site check by a report of an approved inspection body, and at meter opening the GRD checks that the installation is tight at distribution pressure.",
+      "text": "The R.T. Gaz itself (art. 98, §§ 2 and 3) lays down a matching duty but puts it on the installer, not on the grid user, for a new installation or part of one: the installer gives the GRD an attestation of conformity with the standards in force, validated after an on-site check by a report of an approved inspection body, and at meter opening the GRD checks that the installation is tight at distribution pressure.",
       "evidenceIds": ["e9", "e10", "e12"]
+    },
+    {
+      "text": "The final customer remains responsible for the interior installation; the operator's agent neither may nor must check its conformity, but must report evident breaches of essential safety measures and close, lock and seal the meter valve.",
+      "evidenceIds": ["e6"]
     }
   ],
   "exceptions": [
     {
       "text": "If the work was done by a habilitated (CERGA) installer, the installation is considered compliant and the operator does not require validation by an approved inspection body.",
       "evidenceIds": ["e1"]
-    },
-    {
-      "text": "The final customer remains responsible for the interior installation; the operator's agent neither may nor must check its conformity, but must report evident breaches of essential safety measures and close, lock and seal the meter valve.",
-      "evidenceIds": ["e6"]
     },
     {
       "text": "R.T. Gaz art. 98, § 3: an installation made by a habilitated installer is presumed to conform and the GRD does not ask for validation by an approved inspection body.",
@@ -172,6 +172,10 @@
   "limitations": [
     "Research package rq-f3085808a9311a23f0f256d6f648c62c (batch P1-104); the title-page passage p-41c35e49509a1e5c2b471484 is cited for scope only. Source: CWaPE-approved connection regulation of the distribution system operators (GRD) for gas connections of 250 m³(n)/h or more, version of 26 March 2015 as archived: operator conditions approved by the regulator, not legislation, and subordinate to the Walloon technical regulation (R.T. Gaz) of 12 July 2007; it is archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text; whether it includes all later amendments was not verified) and was read for the follow-up of 10 December 2026: art. 98, recorded above, matches III.c.1 and III.c.3 (it speaks of a new installation; the regulation's 'partly renovated' is not in art. 98); its other provisions were not compared. The regulation itself says a new version published on the operator's website replaces it. The CWaPE register page as archived (cwape-regulations-and-contracts-register, see lk-d61a6a00-e43f-49c9-b43c-213782f37536) lists this 26 March 2015 regulation as the latest approved version for all distribution operators; ORES (4 September 2025) and RESA (25 November 2021) also have approved connection contracts for 250 m³(n)/h or more, which were not read.",
     "The standards cited (NBN D 51-004, NBN EN 1775 and others) are not freely published and were not read. Compare the Synergrid G6/02 procedure under the same register entry. Flie can record the certificate, its issuer and date per site; it must not decide that an installation is compliant.",
+    "The R.T. Gaz prevails over the connection regulation. Under its art. 98, § 3 the installer itself owes the attestation to the network operator; a company that installs gas pipes should read it as its own duty.",
+    "LR5 improvement 2026-12-26: the installer named as the person who owes the attestation under R.T. Gaz art. 98, § 3.",
+    "The certificate, the way of testing and the tightness check at meter opening are kept in one record because sections III.c.1 and III.c.3 treat them as one procedure for putting the same new installation into use; the actor of each is named.",
+    "LR5 improvement 2026-12-26: the reason for one record given and the responsibility of the final customer moved to the conditions.",
     "Small connections (below 250 m³(n)/h, typical housing) fall under the separate regulation for connections below 250 m³(n)/h approved on 24 April 2014, which the CWaPE register lists for all operators (the ORES copy of that date is archived as ores-gas-connection-regulation-2014 and was read in batch P1-093), not this one; batch P1-105 wrote further propositions on other sections of this same regulation. Research proposition only; no executable rule and not legal advice. Empty claim collections mean nothing was recorded, not that no further conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -197,11 +201,15 @@
   "review": {
     "decision": "RESEARCH_REVIEWED",
     "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
+    "reviewedOn": "2026-12-26",
     "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "90a8b6f4c67ebb2494ef77941d4f3d864239e370628f913d7bb54ae5efe27035",
+    "propositionSha256": "8e8cb5bce9febe80c54a9e64a4c96c3f277ef7430a43c1cae6a62cef399447d7",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): III.c.1 and III.c.3 still support the certificate and tests; the added R.T. Gaz art. 98 quotes are exact and match, and the kept longer e5 quote covers the agent's duty to report and seal. Operator conditions, not law."
+    "notes": "Sections II, III.c.1 to III.c.4 and R.T. Gaz art. 98 read; differing debtor (URD against installer) and precedence of the R.T. Gaz are stated, and a reason for one record is given. Not triggered: a home on a small connection.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-round9-20261226-j",
+    "reviewedAt": "2026-12-26T05:56:37Z",
+    "result": "docs/legal-knowledge/review/results/lp-db7d75a32fbeec6701ccd3e0-FINAL_REVIEW-run-opus-round9-20261226-j.json"
   }
 }

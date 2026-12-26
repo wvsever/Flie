@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8000e95ea606acd9511e5ac8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "startedAt": "2026-12-26T07:05:22Z",
+  "completedAt": "2026-12-26T07:05:22Z",
+  "assigned": [
+    "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+    "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+      "inputSha256": "c64628e1d963296db5ed7fef9a06a0c10afff6f8a96c25fe35b7ad1b817b8976",
+      "outputSha256": "489c1aea01d00cf4d04ebbedf80a87e18851d3ad5796c1d7698cbc9ca0984f1f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The record says that a municipal or disability parking card is displayed, without the exemption of art. 23 for electronic checks by number plate.",
+          "resolutionNote": "Exemption added.",
+          "resolutionEvidence": ["p-9f51124a03406ec6396b84fa"],
+          "evidenceIds": ["e18"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title gave the duty to display a card without the art. 23 exemption.",
+          "resolutionNote": "Exemption added.",
+          "resolutionEvidence": ["p-9f51124a03406ec6396b84fa"],
+          "evidenceIds": ["e18"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5",
+          "resolution": "RESOLVED",
+          "explanation": "The exclusion of priority vehicles (art. 48) was missing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-65e16fc07833258e45481ac0"],
+          "evidenceIds": ["e19"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing did not say from when the rule applies.",
+          "resolutionNote": "1 June 2027 stated.",
+          "resolutionEvidence": ["p-da66ec27b48244ef0bde6917", "p-e76976572aeebbd8240d5fb6"],
+          "evidenceIds": ["e20", "e21"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Future rule, not yet in force: art. 62 of the Flemish Government decree of 19 July 2024 (Flemish traffic regulation) lets arts. 14 to 16, 19, 23 and 48 start on 1 June 2027. Art. 1 of the decree of 26 June 2026 postponed it from 1 September 2026; the Justel header still shows that older date. A further postponement after 10 July 2026 was not checked.",
+          "resolutionEvidence": ["p-da66ec27b48244ef0bde6917", "p-e76976572aeebbd8240d5fb6"],
+          "evidenceIds": ["e20", "e21"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The dated line described an earlier change.",
+          "resolutionNote": "Replaced by a line on this correction.",
+          "resolutionEvidence": ["p-9f51124a03406ec6396b84fa"],
+          "evidenceIds": ["e18"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e18, e19, e20, e21 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-9f51124a03406ec6396b84fa",
+            "p-65e16fc07833258e45481ac0",
+            "p-da66ec27b48244ef0bde6917",
+            "p-e76976572aeebbd8240d5fb6"
+          ],
+          "evidenceIds": ["e18", "e19", "e20", "e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f51124a03406ec6396b84fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e16fc07833258e45481ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e76976572aeebbd8240d5fb6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912",
+      "inputSha256": "aadf4f98d876bd5a165c6557ed011f45fd2dd9f61a74550a9394a8b8d66fe635",
+      "outputSha256": "ee5db9f8607276f17262c61b6d4b85f2cac88fc0249f7ced1bf6cd734ba9b1f2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record lets any coordinator or escort direct and stop traffic. Since 1 April 2022 art. 11 requires that they are recognised (type 1 or 2, depending on the convoy).",
+          "resolutionNote": "Recognition added.",
+          "resolutionEvidence": ["p-8db9db0dceb81639ba56fbd9", "p-8f82ff2c749227bbb7adc4ae"],
+          "evidenceIds": ["e8", "e9", "e11", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named the coordinator or escort without the recognition that art. 11 requires.",
+          "resolutionNote": "Recognition added.",
+          "resolutionEvidence": ["p-8db9db0dceb81639ba56fbd9", "p-8f82ff2c749227bbb7adc4ae"],
+          "evidenceIds": ["e8", "e9", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The identification card of art. 11, third paragraph, was missing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-8db9db0dceb81639ba56fbd9"],
+          "evidenceIds": ["e10"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what is known about its start.",
+          "resolutionNote": "Start of art. 11 stated; start of art. 10 stated as unknown.",
+          "resolutionEvidence": ["p-8f82ff2c749227bbb7adc4ae"],
+          "evidenceIds": ["e11", "e12"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "It was not clear that the exception for agricultural vehicles also covers the recognition.",
+          "resolutionNote": "Clarified.",
+          "resolutionEvidence": ["p-5735a62f2d011337dc9263ea"],
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not name what is still unknown about recognition and start.",
+          "resolutionNote": "Dated line added.",
+          "resolutionEvidence": ["p-8db9db0dceb81639ba56fbd9", "p-8f82ff2c749227bbb7adc4ae"],
+          "evidenceIds": ["e8", "e12"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e8, e9, e10, e11, e12, e13 added; existing evidence unchanged.",
+          "resolutionEvidence": ["p-8db9db0dceb81639ba56fbd9", "p-8f82ff2c749227bbb7adc4ae"],
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f82ff2c749227bbb7adc4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5735a62f2d011337dc9263ea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-77293882-cfc5-4ecc-bb0e-705d2bdc2120 and validate.history fr-cbf7e7eb-4dbc-45b0-94fe-81fec31ac9fa",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

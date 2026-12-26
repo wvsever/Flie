@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-441cd0bf-1c71-48e3-a915-7777a7c49b01",
   "kind": "threshold",
-  "title": "Archived spray application efficiency and pressure requirements",
+  "title": "VLAREM II art. 5.4.3.2.4 § 1 (subsection 5.4.3.2 on vehicle refinishing, version from 1 August 2006): spray work in a vehicle refinishing installation is done with equipment of at least 65 % application efficiency, the air supply keeps the pressure at the spray-gun air cap at or below 70 kPa, and each installation has a device to measure that pressure",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -25,32 +25,106 @@
       "versionStart": "2006-08-01",
       "versionEnd": "",
       "quote": "Andere spuitapparatuur mag gebruikt worden, als aan­getoond kan worden dat bedekkingsmiddelen kunnen worden aangebracht met een spuitrendement van ten minste 65 %."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e8e9ccdbc3482429f339e048",
+      "versionId": "",
+      "versionStart": "2009-09-07",
+      "versionEnd": "",
+      "quote": "Ze zijn van toepassing op de inrichtingen, vermeld in subrubriek 59.3, 2°, van de indelingslijst. Ze zijn tevens van toepassing op de inrichtingen, vermeld in subrubriek 4.3, voor zover er de activiteit « aanbrengen van een coating op voertuigen of een deel daarvan als onderdeel van de reparatie, de bescherming of de decoratie van voertuigen buiten de fabriek » wordt uitgeoefend."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e8e9ccdbc3482429f339e048",
+      "versionId": "",
+      "versionStart": "2009-09-07",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze subafdeling gelden niet als de spuitactiviteiten rechtstreeks gekoppeld zijn aan de productie van nieuwe voertuigen binnen dezelfde inrichting."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e8e9ccdbc3482429f339e048",
+      "versionId": "",
+      "versionStart": "2009-09-07",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze subafdeling gelden met behoud van de toepassing van de bepalingen van subafdeling 5.4.3.1 en hoofdstuk 5.59."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-53074d115df3ddf2b421fb00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[Subafdeling 5.4.3.2 Overspuiten van voertuigen]"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e8e9ccdbc3482429f339e048",
+      "versionId": "",
+      "versionStart": "2009-09-07",
+      "versionEnd": "",
+      "quote": "ART. 5.4.3.2.1. (vanaf 2009-09-07)"
     }
   ],
   "actor": {
-    "text": "Installation performing spray work within the scope of article 5.4.3.2.4",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Installation within subsection 5.4.3.2 'Overspuiten van voertuigen' (art. 5.4.3.2.1): an installation of subrubric 59.3, 2°, of the classification list, or of subrubric 4.3 insofar as it coats vehicles or vehicle parts as part of their repair, protection or decoration outside the factory. The paragraph is worded passively and does not name the responsible person.",
+    "evidenceIds": ["e1", "e3", "e6"]
   },
   "action": {
-    "text": "Use spray equipment meeting the prescribed application efficiency; provide a pressure measuring device and observe the prescribed air-cap pressure.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Carries out all spray work with equipment that has an application efficiency of at least 65 %; during spraying sets the air supply so that the pressure at the air cap of the spray gun does not exceed 70 kPa; has a measuring device to measure that pressure.",
+    "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Applicable spray work; alternative equipment may be used if the specified efficiency can be demonstrated.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Applies only within subsection 5.4.3.2 (art. 5.4.3.2.1): installations of subrubric 59.3, 2°, and installations of subrubric 4.3 where vehicles or vehicle parts are coated as part of their repair, protection or decoration outside the factory. The subsection applies without prejudice to subsection 5.4.3.1 and chapter 5.59.",
+      "evidenceIds": ["e3", "e5", "e6"]
+    },
+    {
+      "text": "Other spray equipment may be used if it can be shown that coatings can be applied with a spray efficiency of at least 65 %. The sentence concerns the 65 % efficiency; it does not say whether the 70 kPa air-cap limit and the pressure-measuring device also apply to such other equipment.",
+      "evidenceIds": ["e2"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Subsection 5.4.3.2 does not apply where the spraying is directly linked to the production of new vehicles in the same installation (art. 5.4.3.2.1, last sentence).",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
-      "text": "At least 65% application efficiency; air-cap pressure no more than 70 kPa.",
+      "text": "Application efficiency at least 65 % (for other equipment: spray efficiency at least 65 %); pressure at the air cap of the spray gun not above 70 kPa during spraying.",
       "evidenceIds": ["e1", "e2"]
     }
   ],
   "limitations": [
-    "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule."
+    "Read in the archived Codex plain-text VLAREM II (flemish-vlarem-ii-1995): art. 5.4.3.2.4 in its version from 1 August 2006 and art. 5.4.3.2.1 in its version from 7 September 2009, both without end date; the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 lists the same open-ended versions. The authentic Belgian Official Gazette text, subrubrics 59.3 and 4.3 of the classification list, the scope rules before 7 September 2009 and permit conditions were not checked. Empty arrays are not findings of absence. No executable rule.",
+    "The scope of subsection 5.4.3.2 is also stated in lk-e8e9ccdb-c348-4429-b339-e048b8d51c20 (art. 5.4.3.2.1). General spray painting outside such vehicle refinishing installations, such as painting on construction sites, is not covered by this paragraph.",
+    "LR5 improvement 2026-12-25: the vehicle-refinishing scope of art. 5.4.3.2.1 and its exclusion for spraying directly linked to new-vehicle production were added to the title, actor, conditions and exceptions; the alternative-equipment sentence is stated as concerning the 65 % efficiency, and its effect on the air-cap limit is left open."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2009-09-07",
+      "evidenceIds": ["e7", "e3", "e4", "e1"],
+      "note": "Start of the archived version of VLAREM II art. 5.4.3.2.1, which sets the scope and the exclusion the record states. Art. 5.4.3.2.4 is printed in its version from 1 August 2006, so the requirement applied earlier under an older scope provision."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text (Codex Vlaanderen copy of 13 December 2026); later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

@@ -31,6 +31,7 @@ export async function resetDatabase(): Promise<void> {
       'damage_photos',
       'damage_files',
       'vehicle_loads',
+      'tool_places',
       'tools',
       'worker_items',
       'office_mails',

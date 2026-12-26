@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-44be17e76c00cab8b308f4ac",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bbe91f609843cf56ecab9ebfa6c9a6d595a749e4",
+  "startedAt": "2026-12-25T18:56:35Z",
+  "completedAt": "2026-12-25T19:13:59Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "flemish-environment-technical-update-decree-2011-12-23",
+      "sourceSha256": "e7f68d998da0765a5378f6fffc2c0d73552966a639e4441e124a9d70cd1afcbc"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ],
+  "assigned": [
+    "lk-943f3f25-8c6c-4956-ba45-85b4b8d51c14",
+    "lk-98170aa2-3ec1-4caa-988e-5c9479d78173",
+    "lk-9901f32a-ffe2-4d74-aa00-12f5a7c49b04",
+    "lk-9cae96df-4ab8-4f46-ac7c-5af2a7c49b28",
+    "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a005"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10265 propositions, worktree at main bbe91f609843 with the corrections and 8 new successor records; no warning on changed or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10265 records, 4652 edges, 0 errors, 0 dependency cycles, 69 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-0e99100e-5227-4b48-92e9-2fecc5993e34 and validate.history fr-1a30ff08-3a95-48c9-b052-983f6efb8980",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 13 records at main 4de66f52032e, every evidence item valid, expectedDigests matched; history requires IMPROVEMENT chains for the three edited records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-943f3f25-8c6c-4956-ba45-85b4b8d51c14",
+      "inputSha256": "0d20f931cbd3086be528380d5062e0f667219aab947c3b170c9b020fc79997eb",
+      "outputSha256": "5e0f7c050abc2bfc3ec0f1ed78b31058d76921169df2d9e710a5e6bd5d494627",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] VLAREM II art. 2.12.0.2 § 3 is worded passively, but §§ 1-2 of the same article name the duty-holders: the division competent for natural resources (afdeling bevoegd voor natuurlijke rijkdommen) is designated to keep the inventory of closed waste facilities and the Databank Ondergrond Vlaanderen publishes it. The record leaves the actor as an unnamed 'party responsible' in an obligation record, so it does not show that this is an administrative duty of the Flemish authorities and not a duty of an operator or construction company.",
+          "proposedCorrection": "Name the actor from art. 2.12.0.2 §§ 1-2 (the afdeling bevoegd voor natuurlijke rijkdommen keeps the inventory; DOV makes it public), cite art. 2.12.0.2 § 3 in the title, and state that the duty falls on the Flemish administration, not on operators.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both Opus reviews agree. Art. 2.12.0.2 § 1 designates the division competent for natural resources as the competent body to keep the inventory and § 2 makes the Databank Ondergrond Vlaanderen responsible for publishing it; § 3 is passive. Actor, action and title now name them, cite art. 2.12.0.2 and say that it is a task of the Flemish administration, not a duty of operators.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "p-2a6390ca842e34f737d71419",
+            "p-65f639a1b1ec43407f768e65"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The 1 May 2012 date is the historical deadline for drawing up the first inventory; the record already says so in its limitations. The article is unchanged since 25 August 2008 in the dated 13 December 2026 consolidation.",
+          "proposedCorrection": "Keep the date as historical only.",
+          "evidenceIds": ["e1"],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Kept the 1 May 2012 date as historical; timing now also states the version from 25 August 2008, shown unchanged in the 13 December 2026 consolidation.",
+          "resolutionEvidence": ["e1", "e2", "e5", "e6"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 2.12.0.2 § 1 names the actor: the division competent for natural resources (afdeling bevoegd voor natuurlijke rijkdommen) keeps the inventory, and § 2 makes the Databank Ondergrond Vlaanderen responsible for publication. 'Party responsible for inventory' leaves this unstated although the same article settles it. It is a government task, not a company duty.",
+          "proposedCorrection": "Actor: the division competent for natural resources (art. 2.12.0.2 § 1); publication via DOV (§ 2). Add that the rule imposes no duty on operators or construction companies.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f1.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c939918421ef9bebe9b391cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6390ca842e34f737d71419",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65f639a1b1ec43407f768e65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-943f3f258c6c29561a4585b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84fccee3cabcc65314793c8b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 2026-12-13 heading"
+        },
+        {
+          "passageId": "p-4489c3258c5589cad24d9b43",
+          "outcome": "CONTEXT_ONLY",
+          "note": "codex 2026-12-13 § 1"
+        },
+        {
+          "passageId": "p-ed5b2bce4eaaf66d570353be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "codex 2026-12-13 § 2"
+        },
+        {
+          "passageId": "p-e0788fff6733d6c7cafc4f1e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 2026-12-13 § 3"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Directive 2006/21/EC art. 21 methodologies: not read",
+        "Belgian Official Gazette text of VLAREM II: not read (Codex copies only)"
+      ],
+      "notes": "Codex 2026-12-13 table of contents lists 2.12.0.2 as (25/08/2008 - ...)."
+    },
+    {
+      "propositionId": "lk-98170aa2-3ec1-4caa-988e-5c9479d78173",
+      "inputSha256": "8a5c907f1e3fc03bef38139840f7fe0c507ad2ab30fa6bf3e2f1a5bcaea3e3bb",
+      "outputSha256": "8a5c907f1e3fc03bef38139840f7fe0c507ad2ab30fa6bf3e2f1a5bcaea3e3bb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-43408afd-584e-4eac-81bd-cc1ace4fd191",
+        "lk-e84004d8-f508-474c-bc5c-a8f3f2e47c3a",
+        "lk-b74fca64-3b1e-4acf-a6ab-5c3a8caae4ba",
+        "lk-db4db9d8-9ee1-40e7-bcbc-6d04820c66e7",
+        "lk-a96696bd-f5d5-4be0-b5e6-263461c07651",
+        "lk-9a945029-d0c0-492b-9cdc-98163e29487b"
+      ],
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.53.6.1.3 § 3 contains several separate rules with different modalities and conditions, all joined in one record: (1) a permission (step 2 of the cascade) to put dewatering water that is not returned underground to useful use, excluding water from filters or extraction points on or within 20 m of a parcel meeting one of four soil conditions, unless the permit states otherwise; (2) a duty to signal at each tapping point that the water is not for human consumption, unless the drinking-water decree of 13 December 2002 is complied with; (3) a duty to take all possible measures against extra nuisance and to place tapping points at safely reachable places; (4) a prohibition on tapping before 7:00, after 19:00 and on Sundays and public holidays when a motor vehicle transports the water, unless the permit states otherwise; (5) a duty to display the hours of availability at the tapping point. The compound title and action merge a permission with duties and a time restriction, so one rule cannot be applied, reviewed or overridden by a permit on its own.",
+          "proposedCorrection": "Split into atomic records: (a) permission to use usefully and its 20 m soil-parcel exclusion; (b) signage at tapping points with the drinking-water-decree exception; (c) nuisance measures, safe tapping points and display of hours; (d) the motor-vehicle tapping-hours restriction with its permit override. Each keeps the scope evidence e1 (art. 5.53.6.1.1, subrubric 53.2).",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: § 3 holds a permission with a soil-parcel exclusion and five separately triggered duties or limits, two of them with their own permit proviso. Split one rule per successor: useful use and its exclusion (lk-43408afd-584e-4eac-81bd-cc1ace4fd191), signage (lk-e84004d8-f508-474c-bc5c-a8f3f2e47c3a), nuisance measures (lk-b74fca64-3b1e-4acf-a6ab-5c3a8caae4ba), safely reachable tapping points (lk-db4db9d8-9ee1-40e7-bcbc-6d04820c66e7), displayed hours (lk-a96696bd-f5d5-4be0-b5e6-263461c07651) and motor-vehicle tapping hours (lk-9a945029-d0c0-492b-9cdc-98163e29487b). Each keeps the scope quotation of art. 5.53.6.1.1. The original is marked SPLIT and keeps its text and history.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-086976b085a6314103af797c",
+            "p-284b0a5087c1acc8ee9a0d63"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says it was not checked whether the 2025-04-08 version was still in force in December 2026. The dated 2026-12-13 consolidation still shows art. 5.53.6.1.1 and 5.53.6.1.3 'vanaf 2025-04-08' with the same § 3 wording.",
+          "proposedCorrection": "Update the limitation in the successors: wording unchanged in the dated 13 December 2026 consolidation.",
+          "evidenceIds": ["e2"],
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each successor states that art. 5.53.6.1.3 is printed in its version from 8 April 2025 in the 13 December 2026 consolidation, listed with no end date, with the same § 3 wording (text compared line by line), and quotes it from that copy.",
+          "resolutionEvidence": ["p-189d62bb323299464c6216da", "p-2ef432f0721bdec21c046588"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says it was not verified whether the 8 April 2025 version is still in force in December 2026. The archived 13 December 2026 Codex consolidation lists art. 5.53.6.1.3 as '08/04/2025 - ...' and contains the same § 3 wording, so this can now be stated.",
+          "proposedCorrection": "Replace with: 'In force in the version from 8 April 2025 according to the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13); the authentic Belgian Official Gazette text was not checked.'",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "STALE_NOTE",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f2.",
+          "resolutionEvidence": ["p-189d62bb323299464c6216da", "p-2ef432f0721bdec21c046588"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The record states all of § 3: the useful-use option with its soil-parcel exclusion and four separate operating duties (drinking-water signage with its own exception, nuisance prevention, safe tapping points and displayed hours, and the motor-vehicle tapping-hour limit with its own permit override). They share one trigger (making dewatering water available for useful use), so I do not treat this as blocking, but an executable rule would be clearer if the motor-vehicle hours and the signage duty were separate records.",
+          "proposedCorrection": "Optionally split into (a) useful-use option and soil-parcel exclusion, (b) signage at tapping points, (c) nuisance, tapping-point and displayed-hours duties, (d) motor-vehicle tapping hours; or keep one record and shorten the title.",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Covered by the split of f1.",
+          "resolutionEvidence": ["e3", "e5", "e6"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 initial f1] The explicit drinking-water exception refers to the decree of 13 December 2002, repealed by art. 39 of the Flemish decree of 20 January 2023 (effective 18 March 2023). The 2024 water amendment nevertheless reproduces this old reference. Its legal effect is unresolved; satisfying an obsolete instrument cannot be represented as a verified exemption.",
+          "proposedCorrection": "Preserve the exact enacted reference, archive both instruments and repeal provision, and independently resolve the legal effect of the cross-reference. Do not automatically substitute the successor decree or permit human consumption. Restrict retrieval of the exception pending resolution.",
+          "evidenceIds": ["e5"],
+          "id": "f5",
+          "resolution": "BOUNDED",
+          "resolutionNote": "The exact enacted reference to the decree of 13 December 2002 is kept verbatim in the signage successor lk-e84004d8-f508-474c-bc5c-a8f3f2e47c3a. The 2002 decree, any repealing act and any successor decree on water for human consumption are not archived, so the repeal cited from unarchived Codex pages could not be verified; the archived 2024 amending decree reproduces the 2002 reference (its explanatory report, not binding, mentions a decree of 20 January 2023 in another context). The successor records the status as UNKNOWN, says the exception must not be treated as a verified exemption, substitutes no other decree and states that § 3 does not allow supply for human consumption. Remains open until the instruments are archived.",
+          "resolutionEvidence": ["e5", "p-086976b085a6314103af797c", "p-2ef432f0721bdec21c046588"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 initial f2] The permission to reuse, the separate soil-risk exclusion, the signage duty, nuisance prevention, safe tap location, opening-hours display and conditional motor-vehicle hours are distinct obligations or permissions. The permit exception for reuse and for motor-vehicle hours must not be extended to all duties.",
+          "proposedCorrection": "Split into atomic records and preserve precisely scoped permit exceptions. State strict less than 20 m, and check each of the four independent soil conditions; the title's within 20 m is ambiguous at exactly 20 m.",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split as in f1. The permit proviso is attached only to the useful-use sentence and to the motor-vehicle hours; the successors state \"less than 20 m\" (minder dan 20 meter) and the four parcel conditions as alternatives (minstens een), with the 1° proviso limited to condition 1°.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "p-086976b085a6314103af797c"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 initial f3] Current Annex 1 rubric 53.2 includes useful reuse up to 5,000 m³/year within that rubric; the record does not delimit this classification scope.",
+          "proposedCorrection": "Cite current rubric 53.2 and distinguish the scope of the classification from a universal reuse volume prohibition; independently determine any additional classification above it.",
+          "evidenceIds": ["e1", "e3"],
+          "id": "f7",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The useful-use successor lk-43408afd-584e-4eac-81bd-cc1ace4fd191 quotes the current annex 1 text of subrubric 53.2 (useful use up to at most 5000 m³ of dewatering water a year, version from 3 November 2026; the archived version from 26 September 2027 has the same heading), adds a DEPENDS_ON to the rubric 53.2 record lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9, and states that § 3 sets no volume limit and that the classification above 5000 m³ was not researched.",
+          "resolutionEvidence": ["e1", "p-616080d736b9a0de54f47319"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c2759759b4315dd5594c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cafc00278df0126aa3c5101",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9904cf6cac8210dfd71c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086976b085a6314103af797c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d44f5903010f804aab1e814",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189d62bb323299464c6216da",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 2026-12-13 heading"
+        },
+        {
+          "passageId": "p-2ef432f0721bdec21c046588",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 2026-12-13 § 3, identical"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "annex 1 rubric 53.2"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9": "7e11820edcdba2b7b78c91b19b5355b5d769bf91486316c1e23ebf582cc47f8e"
+      },
+      "unreadSources": [
+        "Flemish government decree of 13 December 2002 on water for human consumption: not archived",
+        "Any act repealing or replacing that decree: not archived",
+        "Soil Decree of 27 October 2006 and VLAREBO: not read",
+        "Belgian Official Gazette text of VLAREM II: not read (Codex copies only)"
+      ],
+      "notes": "Original digest unchanged: only lifecycle (operational) and the schemaVersion 1.2.0 migration line changed. No typed edge in the corpus targets the original; lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c and lk-b4268068-fa6c-4cde-9d98-9a2643991009 name it in limitation text only (not edited)."
+    },
+    {
+      "propositionId": "lk-9901f32a-ffe2-4d74-aa00-12f5a7c49b04",
+      "inputSha256": "2fa572a9948741803898ae0c10cca4207652a75ef4f33e5d06f200fb48fb22c5",
+      "outputSha256": "2fa572a9948741803898ae0c10cca4207652a75ef4f33e5d06f200fb48fb22c5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-74d67ace-3482-4759-a4b2-49e7b8ba35c6",
+        "lk-5e135bd3-7916-4d34-b943-f86b48c7016a"
+      ],
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] The solvent-container and cloth duties are stated generically without the vehicle refinishing installation scope.",
+          "proposedCorrection": "Identify the covered vehicle refinishing installation under art. 5.4.3.2.1, cite that scope, validate the existing scope record lk-e8e9ccdb-c348-4429-b339-e048b8d51c20 before linking it. Do not treat ordinary construction painting as within this provision.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both successors cite art. 5.4.3.2.4 § 4 and limit the actor and conditions to installations within art. 5.4.3.2.1 (subrubric 59.3, 2°, or subrubric 4.3 when coating vehicles outside the factory; not spraying linked to new-vehicle production), add a DEPENDS_ON to the scope record lk-e8e9ccdb-c348-4429-b339-e048b8d51c20 (its quotation was checked against art. 5.4.3.2.1) and say that ordinary construction painting is outside the provision.",
+          "resolutionEvidence": [
+            "e1",
+            "p-e8e9ccdbc3482429f339e048",
+            "p-53074d115df3ddf2b421fb00",
+            "p-9a249681be0da670d987ce75"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f2] Closed product/waste receptacles and closed containers for used organic-solvent-soaked cleaning cloths have distinct triggers.",
+          "proposedCorrection": "Model separately where independently applicable; preserve the after-use condition for cloths and distinguish organic solvents.",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the text: § 4 has two sentences with different objects and triggers (receptacles with solvent-containing products or waste; cleaning cloths soaked with organic solvents, after use). Split into lk-74d67ace-3482-4759-a4b2-49e7b8ba35c6 (receptacles) and lk-5e135bd3-7916-4d34-b943-f86b48c7016a (cloths, keeping the after-use condition and the organic solvents).",
+          "resolutionEvidence": ["e1", "p-9901f32affe21d748a0012f5"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The quoted § 4 is art. 5.4.3.2.4 § 4 (version from 2006-08-01) in subsection 5.4.3.2 'Overspuiten van voertuigen' (vehicle refinishing). Under art. 5.4.3.2.1 the subsection applies only to installations of subrubric 59.3, 2°, and to subrubric 4.3 installations where vehicles or parts are coated as part of repair, protection or decoration outside the factory, and not where spraying is directly linked to producing new vehicles in the same installation. The record states no article and no scope, and its actor ('operator holding solvent-containing products, waste or used solvent-soaked cloths') makes the rule look general for any holder of solvents, which includes construction companies using paints.",
+          "proposedCorrection": "Cite VLAREM II art. 5.4.3.2.4 § 4 and limit the actor to the operator of a vehicle-refinishing installation within the scope of art. 5.4.3.2.1 (subrubric 59.3, 2°, or subrubric 4.3 with vehicle coating outside the factory, excluding new-vehicle production); add a limitation that it is not a general duty for other users of solvent products.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f1.",
+          "resolutionEvidence": ["e1", "p-e8e9ccdbc3482429f339e048"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The quoted § 4 is art. 5.4.3.2.4 of subsection 5.4.3.2 'Overspuiten van voertuigen'. Art. 5.4.3.2.1 limits that subsection to installations of subrubric 59.3, 2°, and to subrubric 4.3 installations where vehicles or vehicle parts are coated for repair, protection or decoration outside the factory, and excludes spraying directly linked to new-vehicle production in the same installation. The record names neither the article nor this scope and states the duty for any 'operator holding solvent-containing products, waste or used solvent-soaked cloths', which overstates it.",
+          "proposedCorrection": "Title and actor: VLAREM II art. 5.4.3.2.4 § 4 (vehicle refinishing, version from 1 August 2006): the operator of an installation within subsection 5.4.3.2 (subrubric 59.3, 2°, or subrubric 4.3 when coating vehicles outside the factory; not spraying linked to new-vehicle production in the same installation, art. 5.4.3.2.1) keeps receptacles with solvent-containing products or waste tightly closed and keeps used solvent-soaked cleaning cloths in closed containers. Add a condition citing art. 5.4.3.2.1 (passage p-e8e9ccdbc3482429f339e048).",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f1; the scope quotation is passage p-e8e9ccdbc3482429f339e048.",
+          "resolutionEvidence": ["e1", "p-e8e9ccdbc3482429f339e048"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93babcbeab799e994ba730f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9901f32affe21d748a0012f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.4.3.2.1 scope"
+        },
+        {
+          "passageId": "p-53074d115df3ddf2b421fb00",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "subsection heading in table of contents"
+        },
+        {
+          "passageId": "p-2973c5eaed66ca4a36073450",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 2026-12-13 heading"
+        },
+        {
+          "passageId": "p-262753c76ea263c435b3da72",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 2026-12-13 § 4"
+        },
+        {
+          "passageId": "p-9a249681be0da670d987ce75",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 2026-12-13 art. 5.4.3.2.1"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e8e9ccdb-c348-4429-b339-e048b8d51c20": "2d108c8ad14d8469ec8ce2d543ce837fb895503af392476c1c5ae37cb34912e0"
+      },
+      "unreadSources": [
+        "VLAREM classification-list text of subrubrics 59.3, 2°, and 4.3: not read",
+        "Belgian Official Gazette text of VLAREM II: not read (Codex copies only)"
+      ],
+      "notes": "Original digest unchanged (lifecycle only). No typed edge targets the original."
+    },
+    {
+      "propositionId": "lk-9cae96df-4ab8-4f46-ac7c-5af2a7c49b28",
+      "inputSha256": "a37be6cc4c8453659bbe2bda8e2ac7ce71500af839c01dc2561e81437634ce04",
+      "outputSha256": "4b797e16086508591b538d973c0d8e49a65ed8e5d212c34d42a183f170054717",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] VLAREM II art. 4.1.11.1 (version from 2010-03-05) only restates REACH art. 67(1) ('Overeenkomstig artikel 67'). The active record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840 already states the same rule from the binding EU text (consolidated version of 22 June 2026), with the same research-and-development exceptions and the wider 'placing on the market' element that the older Flemish mirror wording leaves out. Two active records state one rule, and this one rests on a secondary, older restatement.",
+          "proposedCorrection": "Merge into lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840 and keep that record; at most add there a limitation that VLAREM II art. 4.1.11.1 (Part 4, general conditions for classified installations) repeats the rule for Flemish classified installations.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Not merged; narrowed instead. The texts differ: art. 4.1.11.1 is a Flemish general environmental condition in Part 4 ('ALGEMENE MILIEUVOORWAARDEN VOOR INGEDEELDE INRICHTINGEN', applying to the whole environmental-technical unit, art. 4.1.0.1) and says only 'niet worden vervaardigd of worden gebruikt', while REACH art. 67(1) adds 'in de handel worden gebracht' and binds directly outside classified installations. The record now states only the Flemish restatement and its Part 4 scope, names the missing placing-on-the-market element and links the REACH record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840 through DEPENDS_ON; the survivor is unassigned, so a MERGED back-edge could not be added in any case.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "p-9cae96df4ab86f46dc7c5af2",
+            "p-e6602274ca4bd4c996879389",
+            "p-4bd7e81b3c7c82088b1a2b02"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 4.1.11.1 sits in VLAREM II Part 4 (general environmental conditions for classified installations, art. 4.1.0.1); the record does not mention this scope, and its wording leaves out 'in de handel brengen' and the cosmetics exception of REACH art. 67(2).",
+          "proposedCorrection": "Covered by the merge.",
+          "evidenceIds": ["e1"],
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Part 4 scope now in actor, conditions and title; the missing placing on the market and the art. 67(2) cosmetics carve-out (not addressed by the Flemish text) are stated in the limitations.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4.1.11.1 (Part 4, general environmental conditions for classified installations) restates REACH art. 67(1) ('Overeenkomstig artikel 67'). The directly applicable EU rule (archived consolidated REACH, 22 June 2026) also covers placing on the market and has a cosmetics carve-out in art. 67(2). The record does not say that the VLAREM text is a derived restatement, narrower than REACH, nor link the ACTIVE REACH record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840. Different instrument and enforcement route, so not a true duplicate.",
+          "proposedCorrection": "Title it 'VLAREM II art. 4.1.11.1', add a limitation that it restates REACH art. 67(1) as a general condition for classified installations (Part 4), omits 'placing on the market', and add a relationship to lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title cites VLAREM II art. 4.1.11.1; a limitation says it restates REACH art. 67(1) for classified installations and omits placing on the market; DEPENDS_ON lk-8c75521e added.",
+          "resolutionEvidence": ["e1", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cae96df4ab86f46dc7c5af2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Part 4 heading"
+        },
+        {
+          "passageId": "p-4bd7e81b3c7c82088b1a2b02",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.1.0.1"
+        },
+        {
+          "passageId": "p-22a716965572fb16e2b89b87",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 2026-12-13 art. 4.1.11.1"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY",
+          "note": "REACH art. 67"
+        },
+        {
+          "passageId": "p-e0d4a4c29bd4285d81f5a785",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840": "d7e3b69d3a204e67f9ef0d6318772849157a2c8c1dea71172f5c0f4218846b99"
+      },
+      "unreadSources": [
+        "REACH Annex XVII entries: not read",
+        "Belgian Official Gazette text of VLAREM II: not read (Codex copies only)"
+      ]
+    },
+    {
+      "propositionId": "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a005",
+      "inputSha256": "0d705500cdb587c82fc8c25f98be82d4914f7eec59939e6795d30fa46efb9f7f",
+      "outputSha256": "856f1861dd912532e8edefea7dc3dac96bbaaffea8dca350d7d1ea30aa42e5af",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 final f1] Evidence e4 points to article 5.53.6.1.1 and subrubric 53.2 (ordinary dewatering), whereas the proposition concerns subsection 5.53.6.2 and thermal energy storage under rubric 53.6. The actual article 5.53.6.2.8 and the 2011 amendment article 137 support the bounded stoppage duty.",
+          "proposedCorrection": "Remove or replace the incorrect scope evidence with the actual rubric 53.6 and thermal-storage context; explicitly distinguish ordinary construction dewatering. Preserve the temporary or permanent impossibility trigger and do not generalize to all groundwater pumping.",
+          "evidenceIds": ["e4"],
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: e4 quoted art. 5.53.6.1.1 (subrubric 53.2, another subsection) and was cited as applicability evidence. It is removed; the scope now rests on e2 (art. 137 of the decree of 23 December 2011) and a new e5, the heading of subsection 5.53.6.2 in the archived VLAREM II table of contents (thermal energy storage in aquifers, replaced by that art. 137 from 31 March 2012). The stop duty and its temporary or permanent trigger are unchanged, and construction dewatering stays a negative case in the limitations.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-223f92eec0889199f51e2058",
+            "p-d26e332471a13b3e609ea527"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-156ccb088070e1dec37d9399",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74a4d3aa84c8c915f402644f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d26e332471a13b3e609ea527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223f92eec0889199f51e2058",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "subsection 5.53.6.2 heading"
+        },
+        {
+          "passageId": "p-c8eb700680193220d0870d35",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.53.6.2.1 rubric 53.6"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY",
+          "note": "negative case, subrubric 53.2"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VLAREM classification-list text of rubric 53.6: not read"]
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-44be17e76c00cab8b308f4ac, fence 3037 (scope improvement:lp-cee54bd4485d309a5314a618), plan fr-ca3f251f-5ea8-4815-acd4-03996e769b24. Findings handled from the five published results named in the plan; no unpublished blind result this round. All MAJOR findings resolved except the drinking-water-decree reference, which is BOUNDED (instruments not archived); none dismissed. Twins not edited (outside the package): lk-864c8646-c0df-43cf-a00f-48977a8401b6 (art. 5.53.6.1/1.3 §§ 3-5, same compound useful-use, signage and tanker-hours rules) and lk-83cf2a32-0685-4892-9cd4-8eb64e50403d (art. 5.53.6.5.2, same 13 December 2002 reference without the unresolved-status limitation); lk-81b839c1-d1da-4099-aa50-0fe9a7c49b05 and lk-e8fd0bb3-bf80-4414-ae54-8aa2a7c49b03 (art. 5.4.3.2.4 §§ 3 and 5) still state a generic actor without the art. 5.4.3.2.1 scope."
+}

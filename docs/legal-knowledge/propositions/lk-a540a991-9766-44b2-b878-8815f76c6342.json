@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a540a991-9766-44b2-b878-8815f76c6342",
   "kind": "obligation",
   "title": "Boreholes taken out of service (VLAREM II art. 5.55.1.3 §§ 1-2, wording from 26 November 2022): when the operator takes a borehole or its installation out of service, the exposed aquifer is sealed with impermeable material (swelling clay, cement); a borehole taken out of service that is a potential danger to groundwater quality must be filled in accordance with the code of good practice in annex 5.53.1",
@@ -51,6 +51,7 @@
     "Paragraph 1 is a context passage outside the assigned batch (p-7d06dd26fbb65b7964bf56f8); § 3 (two days' advance notice of constructing or filling a boring subject to permit or notification) is noted in the proposition on art. 5.53.5.2.",
     "Annex 5.53.1 (code of good practice) was not read; who decides whether a borehole is a 'potential danger' is not stated.",
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…), plain text without version IDs; the article heading gives the start date of the archived wording. Whether this wording is still in force on the date of use, and later amendments, were not verified against the Belgian Official Gazette.",
+    "LR5 improvement 2026-12-25: split by paragraph into lk-b92de4f0-b63c-48fc-906e-f722a023b1d5 (§ 1, sealing the aquifer exposure whenever a borehole, its installation or a part is taken out of service) and lk-d50504ea-2ba6-4851-b9d4-a1cf0fd2c994 (§ 2, filling under annex 5.53.1 where the decommissioned borehole is a potential danger to groundwater quality); the two paragraphs have different triggers. Each successor carries the rubric 55 scope of art. 5.55.1.1.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked."
   ],
   "secondOpinions": [
@@ -61,14 +62,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "d23d0d6c1381cbc5c35f6d61a5fe2a0ca9b41fa66f66b9e9fadd5456a3c865ff",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5.55.1.3 §§ 1 and 2 of VLAREM II (version from 26 November 2022) were read with art. 5.55.1.1; sealing the aquifer and filling a borehole that endangers groundwater under the annex 5.53.1 code are as quoted. It applies to a company that operates or decommissions a classified borehole."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: art. 5.55.1.3 § 1 (always seal the aquifer exposure on taking a borehole, its installation or a part out of service) and § 2 (fill a decommissioned borehole under annex 5.53.1 only where it is a potential danger to groundwater quality) have different triggers and are each a separate record now. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-b92de4f0-b63c-48fc-906e-f722a023b1d5",
+      "lk-d50504ea-2ba6-4851-b9d4-a1cf0fd2c994"
+    ]
   }
 }

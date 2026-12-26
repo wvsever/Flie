@@ -1564,6 +1564,7 @@ paths:
                         provisionalOn,
                         finalOn,
                         verificationDays,
+                        buyer,
                         decree,
                       ]
                     properties:
@@ -1575,6 +1576,7 @@ paths:
                       provisionalOn: { type: [string, 'null'], format: date }
                       finalOn: { type: [string, 'null'], format: date }
                       verificationDays: { type: [integer, 'null'] }
+                      buyer: { $ref: '#/components/schemas/PublicBuyer' }
                       decree:
                         type: string
                         enum: ['yes', 'no', unknown]
@@ -7091,6 +7093,117 @@ paths:
                           items: { type: string, format: date }
                           description: The dates its origin names; the origin itself is left out.
         '401': { $ref: '#/components/responses/Problem' }
+  /me/worker-items:
+    get:
+      operationId: getMyWorkerItems
+      summary: What the company handed to the signed-in member and is not back yet (BC72, ADR 0138).
+      description: >-
+        The member's own lines only, last handed over first. While the company choice workerItems or workerOwnItems is
+        off, or without a worker record, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: The member's own lines, at most 500.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, items]
+                properties:
+                  enabled: { type: boolean }
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, kind, name, identifier, quantity, givenOn]
+                      properties:
+                        id: { type: string, format: uuid }
+                        kind:
+                          {
+                            type: string,
+                            enum: [protective, clothing, key, phone, tool, badge, other],
+                          }
+                        name: { type: string }
+                        identifier: { type: [string, 'null'] }
+                        quantity: { type: integer }
+                        givenOn: { type: string, format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+  /me/travel:
+    get:
+      operationId: getMyTravel
+      summary: The signed-in member's own daily travel of this month and last month (BC35, ADR 0077).
+      description: >-
+        What the office recorded, last day first. While the company choice workerOwnTravel is off, or without a worker
+        record, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: The member's own days, without an address or amount.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, days, year]
+                properties:
+                  enabled: { type: boolean }
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, role, kilometres]
+                      properties:
+                        date: { type: string, format: date }
+                        role:
+                          type: string
+                          enum:
+                            [
+                              train,
+                              own,
+                              passenger,
+                              driver-alone,
+                              driver-staff,
+                              driver-other,
+                              bicycle,
+                            ]
+                        kilometres: { type: number }
+                  year:
+                    description: >-
+                      This year's kilometres towards the mobility day, counted as GET /payroll/travel-year does; null
+                      while the company choice mobilityCount is off.
+                    oneOf:
+                      - type: 'null'
+                      - type: object
+                        required: [year, kilometres, thresholdKilometres]
+                        properties:
+                          year: { type: integer }
+                          kilometres: { type: number }
+                          thresholdKilometres: { type: integer }
+        '401': { $ref: '#/components/responses/Problem' }
+  /me/sign-rounds:
+    get:
+      operationId: listMySignSites
+      summary: Where the signed-in member may record a round along the signs today (BC87, ADR 0151).
+      description: >-
+        Sites they are assigned to today without supervising them, with a street permit that covers today. Empty while
+        signRounds or workerSignRounds is off, or the installation has no key.
+      responses:
+        '200':
+          description: The sites, without who made a round.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, sites]
+                properties:
+                  today: { type: string, format: date }
+                  sites:
+                    type: array
+                    items:
+                      type: object
+                      required: [worksiteId, siteLabel, madeToday]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        siteLabel: { type: string }
+                        madeToday: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
   /me/weather-return:
     get:
       operationId: getMyWeatherReturn
@@ -8380,13 +8493,33 @@ paths:
                         to: { type: string, format: date }
         '401': { $ref: '#/components/responses/Problem' }
   /expense-receipts/repayment:
+    get:
+      operationId: listExpensesToRepay
+      summary: Approved receipts still to pay back, whatever the day of the expense (BC14, ADR 0037 amendment).
+      description: >-
+        Administrators only. Approved receipts with neither a day of repayment nor a mark that none is needed, oldest
+        first, at most 500; complete is false when there are more.
+      responses:
+        '200':
+          description: The receipts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [complete, receipts]
+                properties:
+                  complete: { type: boolean }
+                  receipts: { type: array, items: { $ref: '#/components/schemas/ExpenseReceipt' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
     post:
       operationId: recordExpenseRepayment
       summary: Record that approved receipts were paid back, or clear it (BC14, ADR 0037 amendment).
       description: >-
         Administrators only. All or nothing: an unknown receipt is 404, one that is not approved 409 not-approved, and
-        a day before one of the expenses or after today 422. Null clears the day. The same request again changes
-        nothing. Flie makes no payment. Audited per receipt (expense-receipt.repaid) with the day before and after.
+        a day before one of the expenses or after today 422. notNeeded says that the company paid them itself and goes
+        only with a null day. Null without it clears both. The same request again changes nothing. Flie makes no
+        payment. Audited per receipt (expense-receipt.repaid) with the values before and after.
       requestBody:
         required: true
         content:
@@ -8401,6 +8534,7 @@ paths:
                   maxItems: 200
                   items: { type: string, format: uuid }
                 repaidOn: { type: [string, 'null'], format: date }
+                notNeeded: { type: boolean, default: false }
       responses:
         '200':
           description: What was recorded.
@@ -8408,10 +8542,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [receiptIds, repaidOn]
+                required: [receiptIds, repaidOn, notNeeded]
                 properties:
                   receiptIds: { type: array, items: { type: string, format: uuid } }
                   repaidOn: { type: [string, 'null'], format: date }
+                  notNeeded: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -10018,6 +10153,103 @@ paths:
       summary: Remove a tool.
       responses:
         '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /tools/{id}/places:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listToolPlaces
+      summary: Where a tool was, newest first (administrators, BC72, ADR 0138).
+      description: >-
+        The last fifty sites and vehicles the register held for it. Never a person, nor who moved it.
+      responses:
+        '200':
+          description: Its places; the first is the current one.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [places]
+                properties:
+                  places:
+                    type: array
+                    items: { $ref: '#/components/schemas/ToolPlace' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/tools:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteTools
+      summary: The tools and hired machines the office recorded at a site (BC72, ADR 0138).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. Without the hire
+        company, the cost and the papers. What is gone, or in a vehicle, is not listed.
+      responses:
+        '200':
+          description: By name.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [siteLabel, today, tools]
+                properties:
+                  siteLabel: { type: string }
+                  today: { type: string, format: date }
+                  tools:
+                    type: array
+                    items: { $ref: '#/components/schemas/SiteTool' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/equipment-inspections:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listSiteEquipmentInspections
+      summary: The latest recorded inspection of the equipment at a site (BC37, ADR 0111).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. Without who inspected it and where the
+        report is kept. Equipment whose latest inspection names another site is not listed.
+      responses:
+        '200':
+          description: Latest first; enabled is false and the list empty while the company choice is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, inspections]
+                properties:
+                  enabled: { type: boolean }
+                  inspections:
+                    type: array
+                    items: { $ref: '#/components/schemas/SiteInspection' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/energy-evidence:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSiteEnergyEvidence
+      summary: What is recorded per part for the energy performance declaration of the site's project (BC62, ADR 0117).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. Counts of the linked records Flie still
+        holds, for the whole project; a quotation line is no proof of use and is not counted.
+      responses:
+        '200':
+          description: The parts, or null while the choice is off or the project keeps no list.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [siteLabel, parts]
+                properties:
+                  siteLabel: { type: string }
+                  parts:
+                    oneOf:
+                      - type: array
+                        items: { $ref: '#/components/schemas/SiteEnergyPart' }
+                      - type: 'null'
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
   /worker-items:
@@ -11917,7 +12149,7 @@ paths:
   /me/product-sheets:
     get:
       operationId: listMyProductSheets
-      summary: The safety data sheets of the sites the reader is assigned to today (BC49).
+      summary: The safety data sheets of the reader's sites and of what is on board of their vehicle today (BC49, BC78).
       description: While the company choice workerProductSheets is off, enabled is false and the list is empty.
       responses:
         '200':
@@ -11937,7 +12169,29 @@ paths:
                       properties:
                         id: { type: string, format: uuid }
                         name: { type: string }
-                        worksiteLabel: { type: string }
+                        worksiteLabel:
+                          { type: [string, 'null'], description: Null for a product on board. }
+                        onBoard:
+                          type: object
+                          description: Only for a product the office recorded on board of a vehicle the reader holds today.
+                          required:
+                            [
+                              id,
+                              vehicleLabel,
+                              packages,
+                              amountThousandths,
+                              unit,
+                              countedOn,
+                              transportLine,
+                            ]
+                          properties:
+                            id: { type: string, format: uuid }
+                            vehicleLabel: { type: string }
+                            packages: { type: integer }
+                            amountThousandths: { type: integer }
+                            unit: { type: string, enum: [l, kg] }
+                            countedOn: { $ref: '#/components/schemas/LocalDate' }
+                            transportLine: { type: [string, 'null'] }
                         sheetUrl: { type: [string, 'null'], format: uri }
                         sheetOn:
                           { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
@@ -12100,8 +12354,10 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: getSiteFacilities
-      summary: Who provides toilets, washing place, canteen and first aid (administrators, BC80, ADR 0149).
+      summary: Who provides toilets, washing place, canteen and first aid (BC80, ADR 0149).
       description: >-
+        The site's supervisor today reads the card alone: committee and previous are null and planned is empty; another
+        site is 404. Only administrators save or remove it.
         planned counts the crew planned together per day from today in the draft plan; the numbers the sector agreement asks
         for are worked out in the browser.
       responses:
@@ -12413,6 +12669,8 @@ paths:
       description: >-
         409 switched-off while the company choice signRounds is off, site-archived, too-many-records at 1000, mutation-reused.
         no-permit when the site has no street permit recorded.
+        While workerSignRounds is on, also for a worker assigned to the site on madeOn, at most 7 days ago; anyone else
+        gets not-found.
       requestBody:
         required: true
         content:
@@ -12546,6 +12804,33 @@ paths:
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /missing-sign-rounds:
+    get:
+      operationId: listMissingSignRounds
+      summary: Sites where a street permit covers today and no round is recorded for today (BC87, ADR 0151).
+      description: >-
+        Every active Belgian site for administrators, a supervisor's own today. Only sites with an earlier round, or in
+        Wallonia. Empty while the company choice signRounds is off or the installation has no key.
+      responses:
+        '200':
+          description: The sites, without who made a round.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sites]
+                properties:
+                  sites:
+                    type: array
+                    items:
+                      type: object
+                      required: [worksiteId, siteLabel, lastOn]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        siteLabel: { type: string }
+                        lastOn: { type: [string, 'null'], format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /sign-calls/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -14794,6 +15079,35 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /site-reminders:
+    get:
+      operationId: readSiteReminders
+      summary: Open waste papers and pollution to report on the sites a supervisor leads today (ADR 0171).
+      description: >-
+        Supervisors only; administrators read every site in /office-reminders. The same rules per list. What belongs to
+        a company choice that is off is empty.
+      responses:
+        '200':
+          description: The lists.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [wasteReceipts, wasteRegister, pollution]
+                properties:
+                  wasteReceipts: { type: array, items: { $ref: '#/components/schemas/SiteCount' } }
+                  wasteRegister: { type: array, items: { $ref: '#/components/schemas/SiteCount' } }
+                  pollution:
+                    type: array
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, happenedOn]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        happenedOn: { type: string, format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /office-reminders:
     get:
       operationId: readOfficeReminders
@@ -14814,11 +15128,14 @@ paths:
                     supplierInvoicesDue,
                     claimDays,
                     plannedSites,
+                    receiptsToRepay,
+                    starters,
                     undeclaredHolds,
                     maintainedAppliances,
                     inspectionDay,
                     pumpingReturns,
                     publicLetters,
+                    publicAdvances,
                     wasteReceipts,
                     wasteRegister,
                     privacyRequests,
@@ -14839,6 +15156,11 @@ paths:
                   lateInvoices: { type: integer, minimum: 0 }
                   quotationsToAsk: { type: integer, minimum: 0 }
                   supplierInvoicesDue: { type: integer, minimum: 0 }
+                  receiptsToRepay: { type: integer, minimum: 0 }
+                  starters:
+                    type: integer
+                    minimum: 0
+                    description: Active workers whose first wage category is I or I A, begun in the last 28 months.
                   claimDays: { type: array, items: { type: string, format: date } }
                   inspectionDay:
                     type: [string, 'null']
@@ -14878,6 +15200,10 @@ paths:
                     type: integer
                     minimum: 0
                     description: Letters still to send on public works, near or past their last day (ADR 0097).
+                  publicAdvances:
+                    type: integer
+                    minimum: 0
+                    description: Advances on public contracts asked for at least 30 days ago and not received (ADR 0157).
                   wasteReceipts:
                     type: array
                     description: >-
@@ -16267,6 +16593,9 @@ paths:
                 workerEnergyPhoto: { type: boolean }
                 workerProductSheets: { type: boolean }
                 workerServiceJobs: { type: boolean }
+                workerOwnItems: { type: boolean }
+                workerOwnTravel: { type: boolean }
+                workerSignRounds: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -18961,10 +19290,10 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: readSupplierInvoiceOrder
-      summary: The purchase order a received invoice belongs to, compared with what arrived (administrators, BC13, ADR 0086).
+      summary: The purchase orders a received invoice belongs to, compared with what arrived (administrators, BC13, ADR 0086).
       responses:
         '200':
-          description: The document, its order and the comparison as they now are.
+          description: The document, its orders and the comparison as they now are.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/InvoiceMatch' }
@@ -18972,7 +19301,7 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
     put:
       operationId: matchSupplierInvoice
-      summary: Choose the order and the quantities invoiced or credited per line (administrators, BC13).
+      summary: Choose the orders and the quantities invoiced or credited per line (administrators, BC13).
       description: >-
         Version 0 for a document without an order yet. A change opens an approved document again.
         An identical resend replays; another version is 409 version-mismatch.
@@ -18982,18 +19311,27 @@ paths:
           application/json:
             schema:
               type: object
-              required: [orderId, version, lines]
+              required: [version, orders]
               properties:
-                orderId: { type: string, format: uuid }
                 version: { type: integer, minimum: 0 }
-                lines:
+                orders:
                   type: array
+                  description: Each order once.
                   minItems: 1
-                  maxItems: 30
-                  items: { $ref: '#/components/schemas/InvoicedLine' }
+                  maxItems: 20
+                  items:
+                    type: object
+                    required: [orderId, lines]
+                    properties:
+                      orderId: { type: string, format: uuid }
+                      lines:
+                        type: array
+                        minItems: 1
+                        maxItems: 30
+                        items: { $ref: '#/components/schemas/InvoicedLine' }
       responses:
         '200':
-          description: The document, its order and the comparison as they now are.
+          description: The document, its orders and the comparison as they now are.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/InvoiceMatch' }
@@ -19003,12 +19341,12 @@ paths:
         '422': { $ref: '#/components/responses/Problem' }
     delete:
       operationId: unmatchSupplierInvoice
-      summary: Take a received invoice off its order (administrators, BC13).
+      summary: Take a received invoice off its orders (administrators, BC13).
       parameters:
         - { name: version, in: query, required: true, schema: { type: integer, minimum: 1 } }
       responses:
         '200':
-          description: The document, its order and the comparison as they now are.
+          description: The document, its orders and the comparison as they now are.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/InvoiceMatch' }
@@ -19022,7 +19360,7 @@ paths:
       operationId: decideSupplierInvoice
       summary: Approve a matched invoice, or take the approval back (administrators, BC13).
       description: >-
-        When more was invoiced than arrived, or the amount differs from the order's prices,
+        When more was invoiced than arrived, or the amount differs from the orders' prices,
         approving without a reason is 422 with reason differs. A document without an order is 409
         no-order. Approving pays and books nothing.
       requestBody:
@@ -19038,7 +19376,7 @@ paths:
                 reason: { type: [string, 'null'], maxLength: 300 }
       responses:
         '200':
-          description: The document, its order and the comparison as they now are.
+          description: The document, its orders and the comparison as they now are.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/InvoiceMatch' }
@@ -22154,6 +22492,47 @@ components:
         conformity: { type: string, enum: ['yes', 'no', unknown] }
         conformityPlace: { type: [string, 'null'], maxLength: 100 }
         nextInspectionOn: { type: [string, 'null'], format: date }
+    SiteInspection:
+      type: object
+      required: [id, kind, equipment, identifier, inspectedOn, result, nextOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [lifting, scaffold, fall-protection, electrical, other] }
+        equipment: { type: string }
+        identifier: { type: [string, 'null'] }
+        inspectedOn: { type: string, format: date }
+        result: { type: string, enum: [clear, remarks, out-of-use] }
+        nextOn: { type: [string, 'null'], format: date }
+    SiteEnergyPart:
+      type: object
+      required: [part, product, thicknessMm, deliveries, materials, photos]
+      properties:
+        part: { type: string, description: One of the parts of EnergyFile. }
+        product: { type: [string, 'null'] }
+        thicknessMm: { type: [integer, 'null'] }
+        deliveries: { type: integer, minimum: 0 }
+        materials: { type: integer, minimum: 0 }
+        photos: { type: integer, minimum: 0 }
+    SiteTool:
+      type: object
+      required: [id, kind, name, identifier, placedOn, hireEndsOn, nextInspectionOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [machine, tool, scaffold, container, other] }
+        name: { type: string }
+        identifier: { type: [string, 'null'] }
+        placedOn: { type: [string, 'null'], format: date }
+        hireEndsOn: { type: [string, 'null'], format: date }
+        nextInspectionOn: { type: [string, 'null'], format: date }
+    ToolPlace:
+      type: object
+      description: A site, a vehicle, or neither.
+      required: [worksiteId, vehicleId, placedOn, recordedAt]
+      properties:
+        worksiteId: { type: [string, 'null'], format: uuid }
+        vehicleId: { type: [string, 'null'], format: uuid }
+        placedOn: { type: [string, 'null'], format: date, description: As the office typed it. }
+        recordedAt: { type: string, format: date-time }
     Tool:
       allOf:
         - $ref: '#/components/schemas/ToolFields'
@@ -22408,6 +22787,17 @@ components:
         ownSetOff:
           type: boolean
           description: The documents set another rhythm of taking the advance back than art. 12/8.
+        higherAdvance:
+          type: boolean
+          default: false
+          description: >-
+            The authority gave a higher advance for very large investments beforehand, only for this contract
+            (art. 12/4, § 2, 4°).
+        higherBasisPoints:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 5000
+          description: Its percentage of the original contract amount; only with higherAdvance (422 not-allowed).
         askedOn: { type: [string, 'null'], format: date }
         receivedOn: { type: [string, 'null'], format: date }
         receivedCents: { type: [integer, 'null'], minimum: 1, maximum: 100000000000 }
@@ -23755,6 +24145,9 @@ components:
           workerEnergyPhoto,
           workerProductSheets,
           workerServiceJobs,
+          workerOwnItems,
+          workerOwnTravel,
+          workerSignRounds,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -23911,6 +24304,21 @@ components:
           description: >-
             A worker reads the appliance or the complaint a work order of theirs was made for, and records the visit or
             the repair (BC57, BC64, ADR 0176); only while maintenanceRegister or afterSales is on too.
+        workerOwnItems:
+          type: boolean
+          description: >-
+            Workers read what the company handed to them and is not back (BC72, ADR 0138); GET /me/worker-items lists
+            it only while this and workerItems are both on.
+        workerOwnTravel:
+          type: boolean
+          description: >-
+            Workers read the daily travel the office recorded for them (BC35, ADR 0077); GET /me/travel lists it only
+            while this is on.
+        workerSignRounds:
+          type: boolean
+          description: >-
+            Workers record a round along the signs on a site they are assigned to (BC87, ADR 0151); works only while
+            signRounds is on too.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]
@@ -24939,6 +25347,15 @@ components:
           maximum: 30
           description: >-
             A separate checking period before the 60 days of payment, only with processingDays 60 (health care).
+        buyer: { $ref: '#/components/schemas/PublicBuyer' }
+    PublicBuyer:
+      type: string
+      enum: [unknown, authority, undertaking, exempt]
+      default: unknown
+      description: >-
+        Who buys the works (royal decree of 14 January 2013, art. 6). undertaking is a public
+        undertaking in the special sectors, without the rules on claims, payment and interest;
+        exempt is a buyer to which nearly the whole decree does not apply.
     PublicContract:
       allOf:
         - $ref: '#/components/schemas/PublicContractFields'
@@ -24952,6 +25369,7 @@ components:
               completedOn,
               provisionalOn,
               finalOn,
+              buyer,
             ]
           properties:
             projectId: { type: string, format: uuid }
@@ -27497,6 +27915,11 @@ components:
             - simplified-negotiated
             - negotiated-without-notice
             - unknown
+        specialSectors:
+          type: string
+          enum: ['yes', 'no', unknown]
+          default: unknown
+          description: Whether the contract is in the special sectors (water, energy, transport, postal services).
         closesOn: { type: [string, 'null'], format: date, description: The last day to submit. }
         estimateCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000000 }
         bindingDays: { type: integer, minimum: 1, maximum: 3650, default: 90 }
@@ -28676,7 +29099,7 @@ components:
         quantityThousandths: { type: integer, minimum: 1, maximum: 1000000000 }
     OrderInvoice:
       type: object
-      description: A received invoice or credit note matched to a purchase order (BC13, ADR 0086).
+      description: A received invoice or credit note, with what it charges on one of its orders (BC13, ADR 0086).
       required:
         [
           invoiceId,
@@ -28709,36 +29132,58 @@ components:
           items: { $ref: '#/components/schemas/InvoicedLine' }
     InvoiceMatch:
       type: object
-      required: [invoice, match, order, others, comparison]
+      required: [invoice, match, orders, amount, needsReason]
       properties:
         invoice: { $ref: '#/components/schemas/SupplierInvoice' }
         match:
-          oneOf: [{ $ref: '#/components/schemas/OrderInvoice' }, { type: 'null' }]
-        order:
-          oneOf: [{ $ref: '#/components/schemas/PurchaseOrder' }, { type: 'null' }]
-        others:
-          type: array
-          items: { $ref: '#/components/schemas/OrderInvoice' }
-        comparison:
+          description: The state of the whole document; null until an order was chosen.
           oneOf:
             - type: 'null'
             - type: object
-              required: [lines, expectedCents, amountDiffers]
+              required: [state, reason, approvedByName, approvedAt, version]
               properties:
-                lines:
-                  type: array
-                  description: Order lines of which more was invoiced, less what was credited, than arrived.
-                  items:
-                    type: object
-                    required: [orderLine, invoicedThousandths, receivedThousandths]
-                    properties:
-                      orderLine: { type: integer }
-                      invoicedThousandths: { type: integer }
-                      receivedThousandths: { type: integer }
+                state: { type: string, enum: [open, approved] }
+                reason: { type: [string, 'null'] }
+                approvedByName: { type: [string, 'null'] }
+                approvedAt: { type: [string, 'null'], format: date-time }
+                version: { type: integer }
+        orders:
+          type: array
+          items:
+            type: object
+            required: [order, lines, excess, others]
+            properties:
+              order: { $ref: '#/components/schemas/PurchaseOrder' }
+              lines:
+                type: array
+                items: { $ref: '#/components/schemas/InvoicedLine' }
+              excess:
+                type: array
+                description: Order lines of which more was invoiced, less what was credited, than arrived.
+                items:
+                  type: object
+                  required: [orderLine, invoicedThousandths, receivedThousandths]
+                  properties:
+                    orderLine: { type: integer }
+                    invoicedThousandths: { type: integer }
+                    receivedThousandths: { type: integer }
+              others:
+                type: array
+                description: The order's other documents.
+                items: { $ref: '#/components/schemas/OrderInvoice' }
+        amount:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [expectedCents, differs]
+              properties:
                 expectedCents:
                   type: [integer, 'null']
-                  description: The quantities at the order's prices; null while a price is missing.
-                amountDiffers: { type: boolean }
+                  description: All quantities at their orders' prices; null while a price is missing.
+                differs: { type: boolean }
+        needsReason:
+          type: boolean
+          description: Whether approving the document as it now is needs a reason.
     PurchaseDelivery:
       type: object
       description: What arrived for an order on one day; a withdrawn one no longer counts.
@@ -28782,6 +29227,13 @@ components:
       properties:
         request: { $ref: '#/components/schemas/PurchaseRequest' }
         replayed: { type: boolean }
+    SiteCount:
+      type: object
+      required: [worksiteId, worksiteLabel, count]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        worksiteLabel: { type: string }
+        count: { type: integer, minimum: 1 }
     PurchaseOrderResult:
       type: object
       required: [order, replayed]
@@ -28812,6 +29264,7 @@ components:
           decidedByName,
           decidedAt,
           repaidOn,
+          repaymentNotNeeded,
           version,
           submittedAt,
           submitterName,
@@ -28850,6 +29303,9 @@ components:
           type: [string, 'null']
           format: date
           description: The day the company paid the person back, as an administrator recorded it.
+        repaymentNotNeeded:
+          type: boolean
+          description: The company paid it itself, as an administrator recorded it; never together with repaidOn.
         version: { type: integer }
         submittedAt: { type: [string, 'null'], format: date-time }
         submitterName: { type: string }

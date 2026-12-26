@@ -1,0 +1,725 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c394abcb972ca7ea5abcb7e7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "672642ae5213b4dbbc75035688e2925921de6d76",
+  "startedAt": "2026-12-25T20:15:30Z",
+  "completedAt": "2026-12-25T20:31:38Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ],
+  "assigned": [
+    "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+    "lk-c2ca2bb2-b687-4122-ac3b-0499a7c49b0e",
+    "lk-ca022fc5-1bd7-45aa-a53b-02b3a7c49b24",
+    "lk-cdf3b74b-d27d-4ae5-aea7-2c8fb1bb8434",
+    "lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+      "inputSha256": "289bcd57b50d0376e1ec219dae6dc61a1f14cb6c3c678ad747d4cf5ebfa9aa01",
+      "outputSha256": "846452f759c05e7ceef1974a05130c7880345af9af4a6bfd01428667fd9218b2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] A linked derogation in the same decree is missing. VLAREM II art. 5.53.6.2.6 (version from 8 April 2025, still open-ended in the Codex copy of 13 December 2026) provides that, for groundwater extractions of rubric 53.6, 3° and 4° (thermal energy storage in aquifers, first class, which fall within the scope of section 5.53.4 under art. 5.53.4.1 § 1), the production wells in art. 5.53.4.6 also include the injection wells. The record therefore understates the monitoring duty for those operators. Art. 5.53.6.2.5 § 2 (no monitoring wells required for rubric 53.6, 4°) also affects which wells exist to be measured.",
+          "proposedCorrection": "Add an exception or condition: for rubric 53.6, 3° and 4° the level measurements of art. 5.53.4.6 also cover the injection well(s) (art. 5.53.6.2.6), and note art. 5.53.6.2.5 § 2. Cite the 5.53.6.2.6 passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in VLAREM II: art. 5.53.6.2.6 (version from 8 April 2025) provides that for abstractions of rubric 53.6, 3° and 4° the production wells in art. 5.53.4.6 also mean the injection wells, and art. 5.53.6.2.5 § 2 makes monitoring wells not mandatory for rubric 53.6, 4°. Annex 1 (version from 3 November 2026) classes 53.6, 3° and 4° in class 1, so both fall under section 5.53.4 (art. 5.53.4.1 § 1). Added as a condition with evidence e9, e10, e11, e12 and e13; a limitation says the text read does not settle how monitoring-well measurements apply where none exist.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e5",
+            "p-e82c354fc99b52790dd7b76f",
+            "p-026bb255a560453825cf219a",
+            "p-b9dbddf4eef21b1827f6c1d6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says no end date was verified. The dated Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 shows art. 5.53.4.6 still in its version from 1 October 2019, without an end date, and art. 5.53.4.1 in its version from 8 April 2025.",
+          "proposedCorrection": "State that both versions are open-ended in the 13 December 2026 Codex copy.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the Codex copy of 13 December 2026 lists 5.53.4.6 as '01/10/2019 - ...' and 5.53.4.1 as '08/04/2025 - ...' (e14, e15). The currency limitation and a timing entry now say so.",
+          "resolutionEvidence": ["e14", "e15", "p-cf4220667155f539c1545c86"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.53.4.6 § 1, second subparagraph, attaches duties to the derogation from the 24-hour stop: the total volume per aquifer is registered in sync with each automatic reading, the automatic readings are calibrated once a year against a manual reading, and each production well without automatic recording is still measured at least once a year. The record states the derogation without these duties, so relying on it would lead to skipping mandatory calibration and measurements. The record also shortens 'elke peilfilter in de watervoerende laag waaruit grondwater gewonnen wordt' to 'every monitoring filter'.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the derogation with its accompanying duties (synchronous volume registration per aquifer, yearly calibration against a manual reading, yearly measurement in each production well without automatic recording) and limit it to the monitoring filters in the abstracted aquifer.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; § 1, second subparagraph, adds three duties to the automatic-recording derogation (synchronous registration of the total volume per aquifer, yearly calibration against a manual measurement, yearly measurement in each production well without automatic recording). The exception now states them (new evidence e8) and is limited to 'elke peilfilter in de watervoerende laag waaruit grondwater gewonnen wordt' (e3).",
+          "resolutionEvidence": ["e3", "e8", "p-17ee8dc7a007885350b9db94"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The monthly measurement comes with the duty to note the volume abstracted without interruption during the hour before the measurement, and the stop time and level readings must be noted carefully. Neither is mentioned.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the noting duties of § 1, first subparagraph, or state that they are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the action now includes noting the volume abstracted without interruption during the hour before the monthly measurement (e6) and careful noting of the stop time and level readings (e7).",
+          "resolutionEvidence": ["e6", "e7", "p-17ee8dc7a007885350b9db94"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f3] The dated copy flemish-vlarem-ii-1995-codex-2026-12-13 is archived and shows art. 5.53.4.6 still in the version from 1 October 2019 with no end date, and art. 5.53.4.1 from 8 April 2025. The limitation still says that no end date was verified and that the current text needs checking.",
+          "proposedCorrection": "Cite the dated 13 December 2026 copy for currency and remove the generic re-verification note.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the currency limitation now cites the 13 December 2026 copy (e14, e15) and drops the generic re-verification sentence, keeping that the Gazette texts were not checked.",
+          "resolutionEvidence": ["e14", "e15", "p-cf4220667155f539c1545c86"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus run-opus-round7-20261225-d f1] The monthly measurement covers the most central production well and the monitoring wells, but the annual measurement after the stop covers the production wells (plural: \"in de productieputten en de peilputten\"). The action puts both under \"the most central production well and the monitoring wells\", so an operator with several production wells would omit the others from the annual measurement.",
+          "proposedCorrection": "\"Measure the groundwater level at least monthly in the most central production well and in the monitoring wells; once a year, after stopping abstraction for at least 24 hours, measure it in all production wells and in the monitoring wells.\"",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; e2 says 'in de productieputten en de peilputten' for the yearly measurement. The action now measures monthly in the most central production well and the monitoring wells, and yearly after the stop in the production wells and the monitoring wells.",
+          "resolutionEvidence": ["e1", "e2", "p-17ee8dc7a007885350b9db94"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-opus-round7-20261225-d f2] The second subparagraph adds duties to the automatic recording route: register the abstracted volume per aquifer at the same time, calibrate yearly with a manual measurement, and measure at least yearly every production well without an automatic system. The record does not mention them.",
+          "proposedCorrection": "Add these three conditions to the exception, or name them in a limitation.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f7",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same correction as the exception duties: e8 added and the exception carries the three accompanying duties.",
+          "resolutionEvidence": ["e3", "e8", "p-17ee8dc7a007885350b9db94"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17ee8dc7a007885350b9db94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f389c90800b415a2062c326b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5105981344cd985ee9aa7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e82c354fc99b52790dd7b76f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-026bb255a560453825cf219a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf4220667155f539c1545c86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5915d93bf1f422629071057a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-464746ec4d83dd7210468eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b114f9e74269e71ff6f8325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c5a4bebefe103b8bd55e340",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREM II and its amending decrees: not read; the archived Codex consolidations were used.",
+        "Annex 1 version from 26 September 2027 (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26): archived, not used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: action covers all production wells yearly and the noting duties; automatic-recording derogation with its duties; injection-well rule for rubric 53.6, 3° and 4°; currency from the 13 December 2026 copy."
+    },
+    {
+      "propositionId": "lk-c2ca2bb2-b687-4122-ac3b-0499a7c49b0e",
+      "inputSha256": "896e6ea78adb9f7f95c099a6d94ea3fbc671c14f25c30c752c3d0ec2e020b300",
+      "outputSha256": "d222afc882f8e56560fb99095aa0377f974bf887d6063041750933deba471d4f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 2.3.6.4 sits in section 2.3.6 'Beleidstaken' (policy tasks) of Title II, chapter 2.3; it binds whoever plans and builds public sewers (municipality or sewer manager), not a site operator, and the exception refers to the 'uitvoeringsplan' defined in art. 1.1.2 (plan for the execution and timing of municipal and supra-municipal sanitation projects). The record does not name the article or this context.",
+          "proposedCorrection": "Name art. 2.3.6.4 in the title, state that it is a policy task for the authority or sewer manager that builds or rebuilds a public sewer (a contractor executes the design), and quote the art. 1.1.2 definition of uitvoeringsplan.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title now names art. 2.3.6.4, second subparagraph, its section 2.3.6 'Beleidstaken' (e3) and the version from 1 August 2008, open-ended in the 13 December 2026 copy (e2, e4); the exception quotes the art. 1.1.2 definition of 'het uitvoeringsplan' (e5). The actor is whoever has a public sewer built or rebuilt; the article names no responsible body, so the record does not name the municipality or sewer manager as law, and states that the article does not by itself impose a duty on a contractor carrying out the works.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "p-4382f18c7a06180f368ce9db",
+            "p-dd125486a7d3556d02415b21"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title and actor do not name the provision: VLAREM II art. 2.3.6.4, second subparagraph (Part 2, section 2.3.6 'Beleidstaken', version from 1 August 2008, still open-ended on 13 December 2026). 'Uitvoeringsplan' is defined in art. 1.1.2 as the plan regulating the execution and timing of municipal and supra-municipal sanitation projects.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 2.3.6.4, second subparagraph, and the section; describe the actor as the body that has a public sewer built or rebuilt (sewer manager), and add the art. 1.1.2 definition of the implementation plan.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The title now names art. 2.3.6.4, second subparagraph, its section 2.3.6 'Beleidstaken' (e3) and the version from 1 August 2008, open-ended in the 13 December 2026 copy (e2, e4); the exception quotes the art. 1.1.2 definition of 'het uitvoeringsplan' (e5). The actor is whoever has a public sewer built or rebuilt; the article names no responsible body, so the record does not name the municipality or sewer manager as law, and states that the article does not by itself impose a duty on a contractor carrying out the works.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-4382f18c7a06180f368ce9db",
+            "p-dd125486a7d3556d02415b21"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] Art. 2.3.6.4 paragraph 2 imposes an infrastructure condition in the policy tasks section. It does not by itself allocate personal liability to any contractor performing installation.",
+          "proposedCorrection": "Express as public sewer project requirement, identify legal responsibility from applicable water-policy instruments where supported, and distinguish private connection and contractor contract-performance scope; retain the implementation-plan exception.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the article is in section 2.3.6 'Beleidstaken' (e3) and names no addressee. The actor now says it binds whoever has a public sewer built or rebuilt and does not by itself impose a duty on a contractor; a limitation says the responsible body follows from other water-policy instruments not read here, and the implementation-plan exception is kept with the art. 1.1.2 definition (e5).",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "p-4382f18c7a06180f368ce9db",
+            "p-dd125486a7d3556d02415b21"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2ca2bb2b687b1228c3b0499",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4382f18c7a06180f368ce9db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd125486a7d3556d02415b21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7233915568864de4e7a7bcdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREM II and its amending decrees: not read; the archived Codex consolidations were used.",
+        "Water-policy instruments that assign responsibility for public sewers: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: article, section 2.3.6, versions and the art. 1.1.2 definition added; actor narrowed."
+    },
+    {
+      "propositionId": "lk-ca022fc5-1bd7-45aa-a53b-02b3a7c49b24",
+      "inputSha256": "1d242bf4e4bf5ee5a22d5a56939dc4460a7b5cf3f70d772b9ddda30f165d6a3c",
+      "outputSha256": "f66cb40041c8ab23a88ae833e782e5e8c091e6bf7d52f68ea2ae4c8441ec6a48",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title \"Fuel tank slope and manhole requirements\" and the actor do not state the scope. Art. 6.5.3.5 is in chapter 6.5 (private heating-oil installations with a tank under 5,000 kg serving the heating of a building mainly used as housing, art. 6.5.1.1, version from 1 January 2025), section 6.5.3 (underground tanks). As written, the record could be applied to any fuel tank, such as a construction site diesel tank, which falls under other chapters.",
+          "proposedCorrection": "State in the title, actor and a condition: VLAREM II art. 6.5.3.5, chapter 6.5, underground tanks of private heating-oil storage installations under 5,000 kg heating a mainly residential building (art. 6.5.1.1).",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 6.5.1.1 (version from 1 January 2025) limits chapter 6.5 to private storage installations whose heating-oil tank holds less than 5,000 kg serving the heating of a property used mainly as a dwelling, and art. 6.5.3.5 is in section 6.5.3 on underground tanks (13 December 2026 copy). Both successors lk-a7dac386-adf7-4eff-8ef9-a7aee9270e9b and lk-57387a1e-efbe-4a42-bd5e-2a688bd4e27e state this scope in title, actor and a condition; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "p-ca022fc51bd765aac53b02b3",
+            "p-0f774482b41e248fe316019b",
+            "p-2017aed61506e6027dc736dd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The article holds two requirements with different triggers: the slope of at least 1 cm/m (every such tank) and the manhole of at least 0.50 m (water capacity of 3,000 litres or more). Separate records would be cleaner.",
+          "proposedCorrection": "Consider splitting the slope and manhole requirements.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the two sentences of art. 6.5.3.5 have different triggers (the slope for every tank, the manhole from a water capacity of 3,000 litres). Split into lk-a7dac386-adf7-4eff-8ef9-a7aee9270e9b (slope) and lk-57387a1e-efbe-4a42-bd5e-2a688bd4e27e (manhole); the original is marked SPLIT with successorIds.",
+          "resolutionEvidence": ["e1", "p-ca022fc51bd765aac53b02b3"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6.5.3.5 sits in chapter 6.5, which by art. 6.5.1.1 (version from 1 January 2025) covers only private storage installations whose heating-oil tank holds less than 5,000 kg and which serve to heat a building used mainly as a dwelling. Within that chapter, section 6.5.3 covers only installations with underground tanks. The title 'Fuel tank' and the actor 'tank within the scope of article 6.5.3.5' overgeneralise the rule to any fuel tank.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the scope: underground tanks of private heating-oil storage installations below 5,000 kg serving a building mainly used as a dwelling (VLAREM II chapter 6.5, section 6.5.3, art. 6.5.3.5, version from 1 March 2009).",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 6.5.1.1 (version from 1 January 2025) limits chapter 6.5 to private storage installations whose heating-oil tank holds less than 5,000 kg serving the heating of a property used mainly as a dwelling, and art. 6.5.3.5 is in section 6.5.3 on underground tanks (13 December 2026 copy). Both successors lk-a7dac386-adf7-4eff-8ef9-a7aee9270e9b and lk-57387a1e-efbe-4a42-bd5e-2a688bd4e27e state this scope in title, actor and a condition; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "p-ca022fc51bd765aac53b02b3",
+            "p-0f774482b41e248fe316019b",
+            "p-2017aed61506e6027dc736dd"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 6.5.7.1 exempts existing tanks (first filled before 1 August 1995) from the chapter's construction and installation rules, which include this slope and manhole rule. A replacement tank must comply. The record has no exception.",
+          "proposedCorrection": "Add the art. 6.5.7.1 exception for existing tanks and the rule that a replacement tank must comply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 6.5.7.1 (version from 1 January 2025) excludes the chapter's construction and installation rules for existing tanks (first filled before 1 August 1995) and requires a replacement tank to comply except for the ban and distance rules. Both successors carry this exception and say that treating the rule as a construction or installation provision is a reading of the text.",
+          "resolutionEvidence": ["p-ad2057b3fb29f367f1e29850"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f3] The record combines two independent construction requirements with different triggers: a slope of at least 1 cm/m towards the manhole or fill or gauge opening (every tank), and a manhole with an inscribed circle of at least 0.50 m (water capacity of 3,000 litres or more).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into a slope record and a manhole record, each with the chapter scope and the art. 6.5.7.1 exception.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the two sentences of art. 6.5.3.5 have different triggers (the slope for every tank, the manhole from a water capacity of 3,000 litres). Split into lk-a7dac386-adf7-4eff-8ef9-a7aee9270e9b (slope) and lk-57387a1e-efbe-4a42-bd5e-2a688bd4e27e (manhole); the original is marked SPLIT with successorIds.",
+          "resolutionEvidence": ["e1", "p-ca022fc51bd765aac53b02b3"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round7-20261225-a f1] The title speaks of fuel tanks in general and the record only refers to 'the scope of article 6.5.3.5' without giving it. Chapter 6.5 covers private installations with a heating-oil tank of less than 5,000 kg that heat a property used mainly as a dwelling (art. 6.5.1.1), and division 6.5.3 covers underground tanks only. As written, the values could be applied to a depot diesel tank or an above-ground tank.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle as underground heating-oil tanks of private installations and add the conditions: tank below 5,000 kg, serving to heat a property used mainly as a dwelling (art. 6.5.1.1), underground tank (division 6.5.3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 6.5.1.1 (version from 1 January 2025) limits chapter 6.5 to private storage installations whose heating-oil tank holds less than 5,000 kg serving the heating of a property used mainly as a dwelling, and art. 6.5.3.5 is in section 6.5.3 on underground tanks (13 December 2026 copy). Both successors lk-a7dac386-adf7-4eff-8ef9-a7aee9270e9b and lk-57387a1e-efbe-4a42-bd5e-2a688bd4e27e state this scope in title, actor and a condition; the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "p-ca022fc51bd765aac53b02b3",
+            "p-0f774482b41e248fe316019b",
+            "p-2017aed61506e6027dc736dd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca022fc51bd765aac53b02b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2017aed61506e6027dc736dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c947bf759a4d40ece351b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64355c1237098c156a1d4786",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-193d6f52d441ab3732c3f8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREM II and its amending decrees: not read; the archived Codex consolidations were used.",
+        "Annex 5.17.2 and the codes of good practice: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-a7dac386-adf7-4eff-8ef9-a7aee9270e9b (slope) and lk-57387a1e-efbe-4a42-bd5e-2a688bd4e27e (manhole); original marked SPLIT.",
+      "successorIds": [
+        "lk-a7dac386-adf7-4eff-8ef9-a7aee9270e9b",
+        "lk-57387a1e-efbe-4a42-bd5e-2a688bd4e27e"
+      ]
+    },
+    {
+      "propositionId": "lk-cdf3b74b-d27d-4ae5-aea7-2c8fb1bb8434",
+      "inputSha256": "b1eff46bce4f384f74554ccbaa5041da1ad4753e5fe367833387edbf41c4f0c6",
+      "outputSha256": "e1bfbb0922e27ad067c7eec9676cf86631c07513911786f797e268154c658bad",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The dated Codex copy of 13 December 2026 shows art. 5.53.6.1.3 and 5.53.6.1.1 still in their version from 8 April 2025, without end date.",
+          "proposedCorrection": "State that the version is open-ended in the 13 December 2026 Codex copy.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the 13 December 2026 copy lists 5.53.6.1.1 and 5.53.6.1.3 as '08/04/2025 - ...'. Both successors cite it in timing and limitations; the original is marked SPLIT.",
+          "resolutionEvidence": ["p-d67951eff2b1a61459ede122"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says rubric 53.2 is in VLAREM I and was not checked. The classification list is annex 1 to VLAREM II (art. 1.1bis/1) and is archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03): subrubric 53.2 is dewatering technically necessary for works or utilities, class 1 above 180,000 m3 net per IIOA.",
+          "proposedCorrection": "Cite annex 1, subrubric 53.2, instead of calling it unchecked VLAREM I text.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the classification list is annex 1 to VLAREM II, archived as flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03: subrubric 53.2 is dewatering technically necessary for works or for laying utilities, and its class-1 entry is 3° (net pumped volume per IIOA above 180,000 m³). Both successors cite the 53.2 heading; lk-133bf969-52cb-4844-9488-978c0debe0c4 also cites the class-1 row for the 500 m branch and keeps that the six-month duration is a separate condition.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-a f3] The record joins the partial-return rule (fifth and sixth subparagraphs) and the separate 75% return rule for lowering deeper than 6 m (seventh subparagraph). They share the quality condition and the transitional rule, so this is acceptable, but separate records would be cleaner.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; § 2, fifth and sixth subparagraphs (partial return, 200 m or 500 m) and the seventh subparagraph (75% of the extracted flow where the maximum lowering exceeds 6 m) have separate triggers. Split into lk-133bf969-52cb-4844-9488-978c0debe0c4 and lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654; each keeps the permit reservation, the quality condition and the eighth-subparagraph transitional exclusion, and lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654 says it applies alongside the partial return where both triggers are met and without the 200 m or 500 m condition.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "p-fb9904cf6cac8210dfd71c00"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Two distinct obligations of art. 5.53.6.1.3 § 2 are combined, with different triggers and quantities. Subparagraphs 5 and 6 require returning at least part of the water underground where an infiltration facility can be reached within 200 m (500 m for class 1 dewatering active more than six months). Subparagraph 7 requires returning at least 75% of the extracted flow for parts of the installation where the maximum lowering is more than 6 m below ground level. Both carry the transitional exclusion of subparagraph 8.",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) subparagraphs 5 and 6 (partial return, 200 m or 500 m) and (b) subparagraph 7 (75% return when lowering is more than 6 m), each with the permit override, the quality condition and the subparagraph 8 transitional exclusion.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; § 2, fifth and sixth subparagraphs (partial return, 200 m or 500 m) and the seventh subparagraph (75% of the extracted flow where the maximum lowering exceeds 6 m) have separate triggers. Split into lk-133bf969-52cb-4844-9488-978c0debe0c4 and lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654; each keeps the permit reservation, the quality condition and the eighth-subparagraph transitional exclusion, and lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654 says it applies alongside the partial return where both triggers are met and without the 200 m or 500 m condition.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "p-fb9904cf6cac8210dfd71c00"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitations say that rubric 53.2 is in VLAREM I and was not checked, and that currency on 9 December 2026 was not verified. In fact the classification list is annex 1 to VLAREM II, rubric 53.2 is archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03), and the 13 December 2026 copy shows art. 5.53.6.1.3 open-ended from 8 April 2025.",
+          "proposedCorrection": "Update the limitations to cite the archived annex 1 rubric 53.2 and the 13 December 2026 consolidation.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the classification list is annex 1 to VLAREM II, archived as flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03: subrubric 53.2 is dewatering technically necessary for works or for laying utilities, and its class-1 entry is 3° (net pumped volume per IIOA above 180,000 m³). Both successors cite the 53.2 heading; lk-133bf969-52cb-4844-9488-978c0debe0c4 also cites the class-1 row for the 500 m branch and keeps that the six-month duration is a separate condition. Currency: the 13 December 2026 copy lists 5.53.6.1.1 and 5.53.6.1.3 as '08/04/2025 - ...'. Both successors cite it in timing and limitations; the original is marked SPLIT.",
+          "resolutionEvidence": ["p-616080d736b9a0de54f47319", "p-d67951eff2b1a61459ede122"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f3] In subparagraphs 5 and 6 the plural verbs ('die langer actief zijn', 'die in klasse 1 ingedeeld zijn') refer to the dewaterings, not the excavation. The title speaks of an 'excavation active for more than 30 days' and of 'class 1 excavations'.",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Say 'dewatering linked to an excavation, active more than 30 days' and 'dewatering classified in class 1'.",
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; in the fifth and sixth subparagraphs the plural verbs ('die langer actief zijn', 'die in klasse 1 ingedeeld zijn') agree with 'bemalingen'. lk-133bf969-52cb-4844-9488-978c0debe0c4 speaks of dewaterings linked to an excavation that are active more than 30 days and of dewaterings classified in class 1; lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654 keeps 'an excavation active more than 30 days' because the seventh subparagraph says 'een bouwput die langer actief is'.",
+          "resolutionEvidence": ["e3", "e4", "e5", "p-fb9904cf6cac8210dfd71c00"]
+        },
+        {
+          "id": "f7",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 f1] The text states partial return OR at least 75% for deep lowering, although the fifth and seventh subparagraphs are independently triggered obligations. The 200/500 m accessibility condition belongs to the fifth/sixth subparagraphs, not the seventh. An installation can satisfy both triggers.",
+          "proposedCorrection": "Separate the partial-return rule with the 200 m/500 m accessibility branch from the independent 75% rule for relevant installation parts; retain quality and permit conditions and shared transition in each. Explicitly apply both when both triggers hold.",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; § 2, fifth and sixth subparagraphs (partial return, 200 m or 500 m) and the seventh subparagraph (75% of the extracted flow where the maximum lowering exceeds 6 m) have separate triggers. Split into lk-133bf969-52cb-4844-9488-978c0debe0c4 and lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654; each keeps the permit reservation, the quality condition and the eighth-subparagraph transitional exclusion, and lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654 says it applies alongside the partial return where both triggers are met and without the 200 m or 500 m condition.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "p-fb9904cf6cac8210dfd71c00"]
+        },
+        {
+          "id": "f8",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 f2] The classification list is Annex 1 to title II of VLAREM, not VLAREM I. Current archived rubric 53.2 makes class 1 depend on net pumped volume per IIOA above 180,000 m³; the distance increase additionally requires the excavation active more than six months.",
+          "proposedCorrection": "Correct the instrument reference and link a version-bound class determination; never infer class 1 from a six-month duration alone.",
+          "evidenceIds": ["e1", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the classification list is annex 1 to VLAREM II, archived as flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03: subrubric 53.2 is dewatering technically necessary for works or for laying utilities, and its class-1 entry is 3° (net pumped volume per IIOA above 180,000 m³). Both successors cite the 53.2 heading; lk-133bf969-52cb-4844-9488-978c0debe0c4 also cites the class-1 row for the 500 m branch and keeps that the six-month duration is a separate condition.",
+          "resolutionEvidence": ["e1", "e4", "p-616080d736b9a0de54f47319"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c2759759b4315dd5594c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb9904cf6cac8210dfd71c00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d67951eff2b1a61459ede122",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREM II and its amending decrees: not read; the archived Codex consolidations were used.",
+        "Annex 1 version from 26 September 2027 (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26): archived, not used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-133bf969-52cb-4844-9488-978c0debe0c4 (§ 2, fifth, sixth and eighth subparagraphs) and lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654 (§ 2, seventh and eighth subparagraphs); original marked SPLIT.",
+      "successorIds": [
+        "lk-133bf969-52cb-4844-9488-978c0debe0c4",
+        "lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654"
+      ]
+    },
+    {
+      "propositionId": "lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14",
+      "inputSha256": "6474f5f4630d87af98190a8b285ea8ee301039a167255719fd49fb0e60e57834",
+      "outputSha256": "f438e41744324d307e6eda0ad3ca99981ff2cb02ed72885459f61a31f0f42c27",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round7-20261225-b f1] The archived article 5.41.1.1 limits chapter 5.41 (TEXTIEL) to installations in heading 41 of the classification list. The record names neither textiles nor heading 41: title and actor point only to an article number whose text holds no scope rule. The ban on arsenic, pentachlorophenol and organotin for rot-proofing and moth-proofing can then be read as a rule for other sectors, such as timber treatment.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in title, actor and conditions: operator of a textile installation in heading 41 (articles 5.41.1.1 and 5.41.1.5 §3); cite article 5.41.1.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 5.41.1.1 applies chapter 5.41 'Textiel' to installations of rubric 41 of the classification list (e8, e9). Title, actor and limitations now state the textile scope and art. 5.41.1.5 § 3 (version from 1 March 2009, open-ended in the 13 December 2026 copy, e10, e11); a limitation says the article does not extend the ban beyond chapter 5.41 and that rubric 41 itself is not archived.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-5af6cfb3d03e79ae17c7e034",
+            "p-3f4dac1c096c19567b1e9141"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title \"Archived sector-specific prohibited substances\" and the actor \"Operator within article 5.41.1.5 scope\" never state the sector. Art. 5.41.1.5 § 3 is in chapter 5.41 Textile, which applies only to installations of rubric 41 of the classification list (art. 5.41.1.1). Without that, the prohibition (including arsenic, PCP and organotin compounds) could be misread as general.",
+          "proposedCorrection": "Title and actor: VLAREM II art. 5.41.1.5 § 3 (chapter 5.41 Textile, installations of rubric 41, version from 1 March 2009): the operator may not use the listed substances; keep the purposes stated in items 3° to 5°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 5.41.1.1 applies chapter 5.41 'Textiel' to installations of rubric 41 of the classification list (e8, e9). Title, actor and limitations now state the textile scope and art. 5.41.1.5 § 3 (version from 1 March 2009, open-ended in the 13 December 2026 copy, e10, e11); a limitation says the article does not extend the ban beyond chapter 5.41 and that rubric 41 itself is not archived.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-5af6cfb3d03e79ae17c7e034",
+            "p-3f4dac1c096c19567b1e9141"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title 'sector-specific' and the actor 'within article 5.41.1.5 scope' do not name the sector. Art. 5.41.1.5 § 3 (version from 1 March 2009, open-ended on 13 December 2026) is in chapter 5.41 'Textiel', which by art. 5.41.1.1 applies to installations of rubric 41.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name VLAREM II art. 5.41.1.5 § 3, chapter 5.41 (textile, rubric 41) in title and actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 5.41.1.1 applies chapter 5.41 'Textiel' to installations of rubric 41 of the classification list (e8, e9). Title, actor and limitations now state the textile scope and art. 5.41.1.5 § 3 (version from 1 March 2009, open-ended in the 13 December 2026 copy, e10, e11); a limitation says the article does not extend the ban beyond chapter 5.41 and that rubric 41 itself is not archived.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-5af6cfb3d03e79ae17c7e034",
+            "p-3f4dac1c096c19567b1e9141"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round7-20261225-h f1] The record never says which sector it concerns: the title says 'sector-specific' and the actor 'operator within article 5.41.1.5 scope'. Chapter 5.41 is 'Textiel', and art. 5.41.1.1 limits it to the installations of rubric 41 of the classification list. Without that, a list banning arsenic, organotin and EDTA uses can be read as a general or construction rule.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: 'VLAREM II art. 5.41.1.5 § 3 (textile installations of rubric 41): substances that may not be used'. Actor: operator of a classified textile installation of rubric 41 (art. 5.41.1.1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 5.41.1.1 applies chapter 5.41 'Textiel' to installations of rubric 41 of the classification list (e8, e9). Title, actor and limitations now state the textile scope and art. 5.41.1.5 § 3 (version from 1 March 2009, open-ended in the 13 December 2026 copy, e10, e11); a limitation says the article does not extend the ban beyond chapter 5.41 and that rubric 41 itself is not archived.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-5af6cfb3d03e79ae17c7e034",
+            "p-3f4dac1c096c19567b1e9141"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round7-20261225-h f2] The action bans the substances 'for the purposes specified in § 3', but only points 3°, 4° and 5° name a purpose. Points 1°, 2° and 6° ban the substances without one.",
+          "evidenceIds": ["e2", "e3", "e7"],
+          "proposedCorrection": "Separate the bans without a stated purpose (1°, 2°, 6°) from those tied to a use (3°, 4°, 5°).",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; only points 3°, 4° and 5° name a use. The action now lists 1°, 2° and 6° without a purpose and 3°, 4° and 5° with their uses, and a condition says so.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4dac1c096c19567b1e9141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee20e5ed501a245ef32253b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a5e9be407513beec617d45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREM II and its amending decrees: not read; the archived Codex consolidations were used.",
+        "Annex 1 rubric 41 (textile): not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: textile scope (art. 5.41.1.1, rubric 41), versions, and the split of bans with and without a stated use."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10280 propositions, worktree at main 672642ae5213 with the corrections and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10280 records, 4670 edges, 0 errors, 0 dependency cycles, 69 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-f475688f-c453-4757-a5cb-b6f4dc2bccfa and validate.history fr-21d8e6a9-3b01-464f-8257-347436aa7e11",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 9 records at main 871b095ea707, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-c394abcb972ca7ea5abcb7e7, fence 3068 (scope improvement:lp-2cbd86fbadd243f9c83b123e), routed by improvement.plan fr-440b5017-22bb-46ec-b0dd-9b7fd21e0b2f. Findings handled: the published results named in the plan for the five IMPROVE records; all MAJOR and MINOR findings resolved, none dismissed. lk-ca022fc5-1bd7-45aa-a53b-02b3a7c49b24 split into lk-a7dac386-adf7-4eff-8ef9-a7aee9270e9b and lk-57387a1e-efbe-4a42-bd5e-2a688bd4e27e; lk-cdf3b74b-d27d-4ae5-aea7-2c8fb1bb8434 split into lk-133bf969-52cb-4844-9488-978c0debe0c4 and lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654 (review null, no secondOpinions). No typed edge in the corpus points to either split original; lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c and lk-4d20ec79-f562-4588-93fe-8b6808ce782e name lk-cdf3b74b-d27d-4ae5-aea7-2c8fb1bb8434 in limitation text only. Twin not edited (outside the package): lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20 (art. 6.5.1.4, title 'Fuel tank openings above maximum fuel level') does not state the chapter 6.5 scope."
+}

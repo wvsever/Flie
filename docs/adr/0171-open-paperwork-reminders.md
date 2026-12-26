@@ -42,7 +42,7 @@ Accepted by the agent, for parts the project owner accepted with [BC49](../belgi
 - **Visits are opened in memory with the installation's key** ([ADR 0159](0159-inspection-visits.md)), only for the count and only when this week's e-mail was not sent yet. Without the key, or with another one, they are not counted and the e-mail goes on.
 - **No extra database call:** the three reads join the same batch.
 
-An e-mail a week can come too late for a tender's date or a letter with fifteen days; the Overview shows them at once. Not built: a reminder for supervisors. Other safety qualifications followed on 25 December, see below.
+An e-mail a week can come too late for a tender's date or a letter with fifteen days; the Overview shows them at once. A reminder for supervisors followed on 26 December, and other safety qualifications on 25 December; see below.
 
 ## Amendment, 24 December 2026: contracts with private customers
 
@@ -84,3 +84,12 @@ Accepted by the agent, for the reminders that [ADR 0150](0150-pollution-log.md) 
 ## Amendment, 25 December 2026: risk assessments to look at again
 
 The review day the company itself set for a site's risk assessment ([ADR 0089](0089-site-safety-records.md)) joins the Overview and the weekly e-mail, for active sites only. It joins the statement that already reads the open paperwork, so there is no extra database call.
+
+## Amendment, 26 December 2026: supervisors, receipts to pay back and starters
+
+Accepted by the agent. No migration, no new record and no new legal reading. Evidence: [EV-a9bacc4c-06d9-4414-9f13-435f20acf79e](../evidence/ev-a9bacc4c-06d9-4414-9f13-435f20acf79e.md).
+
+- **For supervisors** (`GET /site-reminders`), on the Overview and only for the sites they lead today: waste removals without a receipt, empty columns of the Flemish register, and pollution we caused without a notice noted. A supervisor can complete all three on the site's own pages. The rules are the office's: the same SQL with the sites narrowed. The rest of this page stays with the office. This replaces "a supervisor gets none of these reminders" above.
+- **Receipts to pay back** ([ADR 0037](0037-expense-receipts.md)), for administrators: the number of approved receipts with nothing recorded about a repayment.
+- **Dates for a worker who is starting out** ([ADR 0077](0077-wage-categories.md)), for administrators: from 30 days before a date of the categories agreement until 90 days after it. The line keeps "if they are starting out", names nobody and suggests no category. The browser works out the dates, and reads the categories only when a worker's first one is I or I A and at most 28 months old.
+- **Not in the weekly e-mail.** The nightly run is unchanged.

@@ -1109,6 +1109,11 @@ export const pagesNl: PageMessages = {
   'quotes.plan.tooLong': 'Samen zijn de teksten langer dan 4.000 tekens. Kort eerst uw tekst in.',
   'quotes.plan.prevention': 'Preventiemaatregel uit het veiligheidsplan',
   'quotes.premium.title': 'Gegevens voor een renovatiepremie',
+  'quotes.premium.open': 'Nog open voor de premiefiche: {fields}.',
+  'quotes.premium.low':
+    '{field} is lager dan {limit}, de laagste waarde die het gewest aanvaardt volgens de regels die nu in Flie staan.',
+  'quotes.premium.high':
+    '{field} is hoger dan {limit}, de hoogste waarde die het gewest aanvaardt volgens de regels die nu in Flie staan.',
   'quotes.premium.hint':
     'Niet verplicht. De premiefiche bij de factuur neemt ze over. Ze staan niet op het exemplaar voor de klant.',
   'quotes.plan.tag': 'preventie',
@@ -1702,10 +1707,13 @@ export const pagesNl: PageMessages = {
   'tender.field.authority': 'Overheid',
   'tender.field.reference': 'Referentie van de overheid (optioneel)',
   'tender.field.procedure': 'Procedure',
+  'tender.field.specialSectors':
+    'Speciale sectoren (water, energie, vervoer, post)? Zie de aankondiging',
   'tender.field.closesOn': 'Laatste dag om in te dienen',
   'tender.field.estimateCents': 'Geraamde waarde zonder btw (€)',
   'tender.field.bindingDays': 'Dagen dat uw prijs u bindt',
-  'tender.field.priceCheck': 'Passen de documenten artikel 36 over prijsvragen toe?',
+  'tender.field.priceCheck':
+    'Passen de documenten artikel 36 (speciale sectoren: 44) over prijsvragen toe?',
   'tender.field.priceQuestionOn': 'Datum van de brief met een vraag over een prijs',
   'tender.field.priceAnswerDays': 'Dagen die de brief u geeft',
   'tender.field.priceAnsweredOn': 'Beantwoord op',
@@ -1715,7 +1723,8 @@ export const pagesNl: PageMessages = {
   'tender.field.reasonsSentOn': 'Datum van de brief met de motieven',
   'tender.procedure.open': 'Openbare procedure',
   'tender.procedure.restricted': 'Niet-openbare procedure',
-  'tender.procedure.competitive-negotiated': 'Mededingingsprocedure met onderhandeling',
+  'tender.procedure.competitive-negotiated':
+    'Mededingingsprocedure met onderhandeling (speciale sectoren: met voorafgaande oproep)',
   'tender.procedure.simplified-negotiated':
     'Vereenvoudigde onderhandelingsprocedure met voorafgaande bekendmaking',
   'tender.procedure.negotiated-without-notice':
@@ -1730,11 +1739,11 @@ export const pagesNl: PageMessages = {
   'tender.date.reasons': 'Vraag de motieven uiterlijk op',
   'tender.date.suspension': 'Vraag de rechter om schorsing uiterlijk op',
   'tender.source.errors':
-    'Koninklijk besluit van 18 april 2017, art. 81. Meld een fout zodra u ze vindt.',
+    'Koninklijk besluit van 18 april 2017, art. 81; speciale sectoren: van 18 juni 2017, art. 79. Meld een fout zodra u ze vindt.',
   'tender.source.bound':
-    'Koninklijk besluit van 18 april 2017, art. 58. De termijn kan een tijd stilstaan tijdens de wachttermijn vóór de sluiting van het contract.',
+    'Koninklijk besluit van 18 april 2017, art. 58; speciale sectoren: van 18 juni 2017, art. 64. De termijn kan een tijd stilstaan tijdens de wachttermijn vóór de sluiting van het contract.',
   'tender.source.price':
-    'Koninklijk besluit van 18 april 2017, art. 36, § 2, geteld vanaf de datum van de brief. U moet kunnen bewijzen dat u uw antwoord hebt verstuurd.',
+    'Koninklijk besluit van 18 april 2017, art. 36, § 2; speciale sectoren: van 18 juni 2017, art. 44, § 2. Geteld vanaf de datum van de brief. U moet kunnen bewijzen dat u uw antwoord hebt verstuurd.',
   'tender.source.reasons':
     'Wet van 17 juni 2013, art. 29/1, § 1, geteld vanaf de dag waarop de overheid haar brief verstuurde.',
   'tender.source.suspension':
@@ -1742,16 +1751,18 @@ export const pagesNl: PageMessages = {
   'tender.other.workingDay': 'Die dag is geen werkdag; de laatste werkdag ervoor is {date}.',
   'tender.other.short': 'In sommige gevallen (art. 18) is de termijn tien dagen: {date}.',
   'tender.missing.procedure-unknown': 'niet bekend; kies de procedure.',
+  'tender.missing.sector-unknown':
+    'niet bekend; geef aan of dit een opdracht in de speciale sectoren is, waar het wettelijke bedrag anders is.',
   'tender.missing.negotiated': 'geen wettelijke dag voor deze procedure; lees de documenten.',
   'tender.missing.documents':
-    'geen wettelijke dag voor deze procedure en waarde, tenzij de documenten artikel 36 toepassen. Antwoord binnen de dagen van de brief.',
+    'geen wettelijke dag voor deze procedure en waarde, tenzij de documenten artikel 36 (speciale sectoren: 44) toepassen. Antwoord binnen de dagen van de brief.',
   'tender.missing.estimate-unknown': 'niet bekend; vul de geraamde waarde in.',
   'tender.missing.award-unknown': 'niet bekend; vul het gegunde bedrag in.',
   'tender.missing.amounts-unknown':
     'niet bekend; de wettelijke bedragen voor dat jaar staan niet in Flie.',
   'tender.missing.low-value': 'geen wettelijke dag, omdat de raming lager is dan € 30.000.',
   'tender.missing.comes-with-letter':
-    'u hoeft niets te vragen. Boven € 140.000 stuurt de overheid haar motieven zelf.',
+    'u hoeft niets te vragen. Boven € 140.000, of € 432.000 in de speciale sectoren, stuurt de overheid haar motieven zelf.',
   'tender.missing.no-reasons': 'de termijn begint zodra de overheid haar motieven heeft gegeven.',
   'tender.contest':
     'Wilt u de beslissing betwisten? Bel nu een advocaat. De termijnen zijn kort en Flie kent uw zaak niet.',
@@ -1765,10 +1776,14 @@ export const pagesNl: PageMessages = {
   'tender.before.debtsLink': 'Open de schuldcontroles',
   'tender.before.ownDebts':
     'Uw eigen onderneming: kijk na of er geen schuld van meer dan € 3.000 openstaat voor sociale zekerheid, en ook niet voor belastingen, tenzij u uitstel kreeg en stipt afbetaalt. De overheid zoekt dit zelf op; na haar melding hebt u één keer vijf werkdagen om dit recht te zetten (wet van 17 juni 2016, art. 68; koninklijk besluit van 18 april 2017, art. 62 en 63).',
+  'tender.before.special':
+    'Speciale sectoren: een overheid moet u voor zulke schulden weigeren; een andere koper mag dat, als zijn documenten het zeggen. Een privébedrijf met speciale of exclusieve rechten valt niet onder het artikel over de erkenning (koninklijk besluit van 18 juni 2017, art. 71, § 5).',
   'tender.before.safety':
     'Veiligheids- en gezondheidsplan: kijk of de documenten papieren bij uw prijs vragen.',
   'tender.counting':
     'De dag van de brief telt niet mee. Een laatste dag op een zaterdag, zondag of feestdag schuift op naar de volgende werkdag; een dag die achteruit wordt geteld schuift niet op. Geen specialist heeft deze dagen nagekeken.',
+  'tender.special.buyer':
+    'Speciale sectoren: deze dagen gelden als de koper een overheid is, of een overheidsbedrijf dat koopt voor zijn openbare dienst. Voor een privébedrijf met speciale of exclusieve rechten, voor andere opdrachten van een overheidsbedrijf en voor elektriciteitsproductie legt de wet ze pas op vanaf € 5.404.000. Volg daaronder de documenten.',
   'tender.letters': 'Brieven om af te drukken',
   'tender.letter.errors': 'Fouten in de aanbestedingsdocumenten',
   'tender.letter.price': 'Prijsverantwoording',
@@ -1781,8 +1796,12 @@ export const pagesNl: PageMessages = {
   'tender.letter.sign': 'Naam en handtekening:',
   'tender.opening.errors':
     'In de documenten voor de aanbesteding die sluit op {date} vonden wij de onderstaande fouten of leemten. Ze maken het onmogelijk een prijs te berekenen of de offertes te vergelijken (koninklijk besluit van 18 april 2017, art. 81).',
+  'tender.opening.errors.special':
+    'In de documenten voor de aanbesteding die sluit op {date} vonden wij de onderstaande fouten of leemten. Ze maken het onmogelijk een prijs te berekenen of de offertes te vergelijken (koninklijk besluit van 18 juni 2017, art. 79).',
   'tender.opening.price':
     'Met uw brief van {date} stelde u vragen over onze prijzen. Dit is onze verantwoording (koninklijk besluit van 18 april 2017, art. 36, § 2).',
+  'tender.opening.price.special':
+    'Met uw brief van {date} stelde u vragen over onze prijzen. Dit is onze verantwoording (koninklijk besluit van 18 juni 2017, art. 44, § 2).',
   'tender.opening.reasons':
     'Met uw brief van {date} meldde u dat onze offerte niet gekozen is. Wij vragen u de gemotiveerde beslissing of, als onze offerte geweerd is, de motieven daarvoor (wet van 17 juni 2013, art. 29/1, § 1). De wet geeft u vijftien dagen vanaf de ontvangst van dit verzoek.',
   'tender.price.choose': 'Posten waarover de overheid vragen stelt',
@@ -2135,6 +2154,8 @@ export const pagesNl: PageMessages = {
   'publicEvents.intro':
     'Noteer wat tijd of geld kost, of wat de overheid je verwijt. Flie toont tot wanneer je het moet melden en maakt een ontwerp van brief. Je kijkt die zelf na en verstuurt ze zelf. Noem geen personen.',
   'publicEvents.none': 'Niets genoteerd.',
+  'publicEvents.exemptBuyer':
+    'Voor deze opdrachtgever geldt het koninklijk besluit van 14 januari 2013 niet vanzelf (art. 6, § 1, 7°): de termijnen hieronder gelden alleen als je opdrachtdocumenten dat zeggen.',
   'publicEvents.belowDecree':
     'De geraamde waarde ligt onder € 30.000. Het koninklijk besluit van 14 januari 2013 geldt dan niet vanzelf: de termijnen hieronder gelden alleen als je opdrachtdocumenten dat zeggen.',
   'publicEvents.add': 'Gebeurtenis noteren',
@@ -2319,6 +2340,20 @@ export const pagesNl: PageMessages = {
     'De overheid kijkt de schuldvordering na uiterlijk op {day}; daarna beginnen haar 60 dagen om te betalen.',
   'publicContract.badCheck':
     'Een aparte termijn voor het nazicht kan alleen bij een betalingstermijn van 60 dagen.',
+  'publicContract.field.buyer': 'Soort opdrachtgever',
+  'publicContract.buyer.unknown': 'Niet vastgelegd',
+  'publicContract.buyer.authority': 'Overheid, zoals een gemeente of de Staat',
+  'publicContract.buyer.undertaking': 'Overheidsbedrijf in water, energie, vervoer of postdiensten',
+  'publicContract.buyer.exempt':
+    'Bedrijf met bijzondere of exclusieve rechten in die sectoren, of een overheidsbedrijf buiten zijn openbare dienst',
+  'publicContract.buyerMissing':
+    'Kies de soort opdrachtgever: voor sommige opdrachtgevers in water, energie, vervoer en postdiensten geldt een deel van het koninklijk besluit van 14 januari 2013 niet (art. 6).',
+  'publicContract.undertaking':
+    'Voor een overheidsbedrijf in water, energie, vervoer of postdiensten gelden de regels van het koninklijk besluit van 14 januari 2013 over vorderingen, betaling en rente niet (art. 6, § 4). De betaaldagen hieronder tellen alleen als je opdrachtdocumenten ze bepalen. Zonder afspraak moet er betaald worden binnen 30 dagen na ontvangst van de factuur; daarna zijn rente en € 40 verschuldigd (wet van 2 augustus 2002, art. 4 tot 6).',
+  'publicContract.exemptBuyer':
+    'Voor deze opdrachtgever geldt het koninklijk besluit van 14 januari 2013 niet vanzelf, behalve enkele regels over wijzigingen, onderaannemers en het verbreken van de opdracht (art. 6, § 1, 7°, en § 2). De termijnen hieronder tellen alleen als je opdrachtdocumenten ze bepalen. Zonder afspraak moet er betaald worden binnen 30 dagen na ontvangst van de factuur; daarna zijn rente en € 40 verschuldigd (wet van 2 augustus 2002, art. 4 tot 6).',
+  'publicContract.siteUndertaking':
+    'Voor deze opdrachtgever tellen de betaaldagen hier alleen als de opdrachtdocumenten ze bepalen; vraag het aan het kantoor.',
   'publicContract.siteNoDecree':
     'Het koninklijk besluit van 14 januari 2013 geldt niet vanzelf voor deze opdracht. De termijnen hier tellen alleen als de opdrachtdocumenten ze bepalen; vraag het aan het kantoor.',
   'publicContract.postBy':
@@ -6010,10 +6045,14 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.openNamed': '{number} aan een bestelling koppelen',
   'invoiceOrder.title': 'Factuur en bestelling',
   'invoiceOrder.hint':
-    'Kies bij welke bestelling dit document hoort en wat het aanrekent. Flie vergelijkt het met wat geleverd is en met de prijzen van de bestelling. Goedkeuren betaalt en boekt niets.',
+    'Kies bij welke bestelling dit document hoort en wat het aanrekent. Voeg bij een maandfactuur de andere bestellingen toe. Flie vergelijkt het met wat geleverd is en met de bestelde prijzen. Goedkeuren betaalt en boekt niets.',
   'invoiceOrder.back': 'Terug naar leveranciersfacturen',
   'invoiceOrder.toPurchases': 'Aankopen',
   'invoiceOrder.choose': 'Bestelling',
+  'invoiceOrder.chooseNext': 'Bestelling {number}',
+  'invoiceOrder.add': 'Nog een bestelling toevoegen',
+  'invoiceOrder.remove': 'Bestelling {number} weglaten',
+  'invoiceOrder.amountMatches': 'Het bedrag klopt met de bestelde prijzen.',
   'invoiceOrder.none': 'Kies een bestelling',
   'invoiceOrder.sameSupplier': 'Bestellingen bij deze leverancier',
   'invoiceOrder.others': 'Andere bestellingen',
@@ -6031,9 +6070,9 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.approvedBy': 'Goedgekeurd door {name}, {date}',
   'invoiceOrder.excess': '{item}: in totaal {invoiced} gefactureerd, {received} geleverd',
   'invoiceOrder.amount':
-    'Het document vraagt {asked} zonder btw; deze hoeveelheden kosten {expected} tegen de prijzen van de bestelling.',
+    'Het document vraagt {asked} zonder btw; deze hoeveelheden kosten {expected} tegen de bestelde prijzen.',
   'invoiceOrder.noPrice':
-    'De bestelling heeft niet voor elke lijn een prijs, dus het bedrag is niet vergeleken.',
+    'Niet elke lijn heeft een prijs op haar bestelling, dus het bedrag is niet vergeleken.',
   'invoiceOrder.matches': 'De hoeveelheden en het bedrag kloppen.',
   'invoiceOrder.quantitiesMatch': 'Er is niet meer gefactureerd dan geleverd.',
   'invoiceOrder.otherDocuments': 'Andere documenten bij deze bestelling',
@@ -6041,7 +6080,7 @@ export const pagesNl: PageMessages = {
   'invoiceOrder.reasonNeeded': 'Er is een verschil. Zeg waarom je het toch goedkeurt.',
   'invoiceOrder.approve': 'Goedkeuren',
   'invoiceOrder.reopen': 'Goedkeuring intrekken',
-  'invoiceOrder.clear': 'Loskoppelen van deze bestelling',
+  'invoiceOrder.clear': 'Loskoppelen van de bestellingen',
   'invoiceOrder.saved': 'Bewaard.',
   'deliveries.title': 'Leveringen',
   'deliveries.cardHint':
@@ -6167,19 +6206,27 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.reject': 'Afwijzen',
   'expenseReceipts.nothingToDecide': 'Niets te beslissen.',
   'expenseReceipts.repaidOn': 'Terugbetaald op {date}',
-  'expenseReceipts.repay.title': 'Terug te betalen in deze periode',
+  'expenseReceipts.repay.title': 'Terug te betalen',
   'expenseReceipts.repay.intro':
-    'Goedgekeurde bonnetjes waarvoor geen terugbetaling is geregistreerd, per persoon. Flie betaalt niets en weet niet hoe een bonnetje is betaald: vink de bonnetjes uit die met de kaart van het bedrijf zijn betaald.',
+    'Goedgekeurde bonnetjes uit elke periode waarvoor niets over een terugbetaling is geregistreerd, per persoon. Flie betaalt niets en weet niet hoe een bonnetje is betaald: vink uit waar het niet om gaat, en kies Geen terugbetaling nodig voor wat het bedrijf zelf betaalde, bijvoorbeeld met de bedrijfskaart.',
   'expenseReceipts.repay.day': 'Terugbetaald op',
   'expenseReceipts.repay.record': 'Registreer als terugbetaald',
   'expenseReceipts.repay.recordFor': 'Registreer als terugbetaald aan {name}: {amount}',
-  'expenseReceipts.repay.none': 'Niets terug te betalen in deze periode.',
-  'expenseReceipts.repay.done': 'Terugbetaald in deze periode ({count})',
+  'expenseReceipts.repay.none': 'Niets terug te betalen.',
+  'expenseReceipts.repay.done':
+    'Terugbetaald of niet nodig, voor uitgaven in deze periode ({count})',
   'expenseReceipts.repay.line': '{name}: {amount} van {spent}, terugbetaald op {date}',
+  'expenseReceipts.repay.notNeeded': 'Geen terugbetaling nodig',
+  'expenseReceipts.repay.notNeededFor': 'Geen terugbetaling nodig voor {name}: {amount}',
+  'expenseReceipts.repay.lineNotNeeded': '{name}: {amount} van {spent}, geen terugbetaling nodig',
+  'expenseReceipts.repay.skipped':
+    'Geregistreerd dat geen terugbetaling nodig is voor {name}: {amount}.',
+  'expenseReceipts.repay.more':
+    'Er zijn meer bonnetjes dan deze lijst kan tonen. De oudste staan eerst.',
   'expenseReceipts.repay.undo': 'Ongedaan maken',
   'expenseReceipts.repay.undoFor': 'Ongedaan maken: {receipt}',
   'expenseReceipts.repay.recorded': 'Geregistreerd als terugbetaald aan {name}: {amount}.',
-  'expenseReceipts.repay.undone': 'De terugbetaling is gewist.',
+  'expenseReceipts.repay.undone': 'Gewist: het bonnetje is opnieuw terug te betalen.',
   'expenseReceipts.repay.dayMissing': 'Vul de dag van de terugbetaling in.',
   'expenseReceipts.repay.beforeExpense':
     'Die dag valt vóór een van de uitgaven. Kies een latere dag.',
@@ -6298,6 +6345,7 @@ export const pagesNl: PageMessages = {
   'travelDays.on': '{value}, op {date}',
   'travelDays.empty': 'Geen verplaatsingen vastgelegd voor deze maand.',
   'travelDays.download': 'Deze maand downloaden (CSV)',
+  'travelDays.crewHint': 'Vink alleen aan wie zich op dezelfde manier en even ver verplaatste.',
   'travelDays.roleTaken':
     'Deze werknemer heeft al kilometers voor die dag en vervoerswijze. Verwijder die eerst om ze te verbeteren.',
   'travelDays.future':
@@ -6872,8 +6920,14 @@ export const pagesNl: PageMessages = {
     'Bestuurders zien tot wanneer het keuringsbewijs van hun voertuig geldig is (op de rittenkaart)',
   'choices.workerScreens.serviceJobs':
     'Werknemers openen het toestel of de klacht van hun werkbon, en registreren het bezoek of de herstelling',
+  'choices.workerScreens.ownItems':
+    'Werknemers zien wat het bedrijf hen meegaf, zodra het kantoor dat bijhoudt',
+  'choices.workerScreens.ownTravel':
+    'Werknemers zien de reiskilometers die het kantoor voor hen noteerde',
+  'choices.workerScreens.signRounds':
+    'Werknemers noteren de controle van de signalisatie op hun eigen werf, zodra rondes genoteerd worden',
   'choices.workerScreens.productSheets':
-    'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag',
+    'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag en van wat genoteerd is in de bestelwagen waarmee ze rijden',
   'choices.workerScreens.note':
     'Elke keuze staat standaard uit. Uitzetten verbergt ze op de telefoon en weigert niets: een bonnetje, rit, aanvraag of opleverpunt dat al op een telefoon staat, wordt nog aanvaard, en de bonnetjes van een werknemer die op een beslissing wachten of geweigerd zijn en zijn recente verlofaanvragen blijven zichtbaar. Ploegbazen en beheerders houden alle kaarten.',
   'crewPermits.until': 'tot {date}',
@@ -7123,6 +7177,9 @@ export const pagesNl: PageMessages = {
   'payRecords.timeHint': 'In uren, zoals 1:30 of 1,5. Alleen de tijd die dat werk echt duurde.',
   'payRecords.badTime': 'Geef de tijd in uren, zoals 1:30 of 1,5, hoogstens 24.',
   'payRecords.future': 'Kies vandaag of een eerdere dag: alleen echt gewerkte tijd telt.',
+  'payRecords.crew': 'Hetzelfde voor anderen van de ploeg ({count} gekozen)',
+  'payRecords.crewHint': 'Vink alleen aan wie hetzelfde werk even lang deed.',
+  'payRecords.crewTaken': 'Niet vastgelegd voor {names}: voor die dag staat er al iets.',
   'payRecords.kindTaken':
     'Deze arbeider heeft die dag al een tijd voor dat werk. Verwijder die eerst om te verbeteren.',
   'payRecords.value': '{time} uur, {percent}: {work}',
@@ -7801,6 +7858,17 @@ export const pagesNl: PageMessages = {
   'priceRevision.same': 'De prijs verandert niet.',
   'priceRevision.weights': 'De twee gewichten zijn samen meer dan 1. Kijk ze na in uw contract.',
   'priceRevision.incomplete': 'Vul de prijs, beide gewichten en de indexwaarden die meetellen in.',
+  'priceRevision.line.link': 'Een prijsherziening voor deze factuur berekenen',
+  'priceRevision.line.title': 'Op de ontwerpfactuur zetten',
+  'priceRevision.line.notDraft': 'Dit is geen ontwerpfactuur meer, dus er kan niets meer bij.',
+  'priceRevision.line.nothing':
+    'Zodra de berekening een verschil geeft, kun je het hier toevoegen.',
+  'priceRevision.line.amount': 'Toe te voegen regel: {amount}, exclusief btw',
+  'priceRevision.line.hint':
+    'Voegt één regel toe met alleen het verschil. De prijs zelf moet al op deze of een vroegere factuur staan. Kijk daarna de btw op de factuur na.',
+  'priceRevision.line.add': 'Aan het ontwerp toevoegen',
+  'priceRevision.line.text': 'Prijsherziening: {worked}',
+  'priceRevision.line.short': 'Prijsherziening volgens het contract',
   'priceRevision.note.contract':
     'Alleen uw contract zegt of de prijs wordt herzien, met welke formule en op welke datums. Een andere formule geeft een ander resultaat. De herziene prijs wordt één keer afgerond, op de cent; uw contract kan anders afronden.',
   'priceRevision.note.public':
@@ -8935,8 +9003,8 @@ export const pagesNl: PageMessages = {
   'siteProducts.delivered': 'Geleverd op {date}',
   'siteProducts.archived': 'Deze werf is gearchiveerd, dus er komt niets bij.',
   'siteProducts.tooMany': 'Deze werf heeft al het hoogste aantal producten.',
-  'mySheets.title': 'Veiligheidsinformatiebladen op uw werf',
-  'mySheets.none': 'Geen blad geregistreerd: vraag het aan uw werfleider voor u het gebruikt.',
+  'mySheets.title': 'Veiligheidsinformatiebladen voor vandaag',
+  'mySheets.none': 'Geen blad geregistreerd: vraag het aan je werfleider voor je het gebruikt.',
   'waste.title': 'Afvalafvoer',
   'waste.hint':
     'Eén lijn per container of bestelwagen. Laat leeg wat u niet weet; het ontvangstbewijs kan later volgen.',
@@ -9355,6 +9423,9 @@ export const pagesNl: PageMessages = {
   'energy.sheetNote':
     'Dit blad geeft weer wat het bedrijf noteerde. Het berekent geen energieprestatie en bewijst niet dat aan een eis voldaan is. De technische fiches die hier staan, zijn bestanden in Flie; stuur ze apart mee.',
   'energy.photoAlt': 'Foto van {name}, {date}',
+  'energy.siteHint':
+    'Wat het kantoor voor het hele project bijhoudt over wat echt gebruikt is. Is er nog niets gelinkt, neem dan bij de werkbon een foto van het product en het etiket zolang het zichtbaar is, en laat het aan het kantoor weten. Deze lijst bewijst niet dat aan een eis is voldaan.',
+  'energy.siteNone': 'Het kantoor houdt voor het project van deze werf geen lijst bij.',
   'energy.photoTip':
     'Tip: fotografeer isolatie en het etiket voor ze bedekt wordt. Geen regel in Flie vraagt het, maar nadien ziet niemand het nog.',
   'energy.workerPhoto': 'Dekt dit werk isolatie af? Fotografeer ze eerst, met het etiket.',
@@ -9856,6 +9927,9 @@ export const pagesNl: PageMessages = {
   'followUps.validUntil': 'De prijs geldt tot en met',
   'followUps.askAgainOn': 'Opnieuw navragen op',
   'followUps.askIn': 'Over {days} dagen',
+  'followUps.holdsFor': 'Prijs geldt tot {days} dagen na verzending',
+  'followUps.lostHint':
+    'Bedragen zijn inclusief btw en tellen de nieuwste versie van elke offerte.',
   'followUps.reason': 'Waarom ging ze verloren?',
   'followUps.reason.none': 'Geen reden opgegeven',
   'followUps.reason.price': 'Prijs',
@@ -10791,6 +10865,20 @@ export const pagesNl: PageMessages = {
   'tools.hireSoon': 'Huur eindigt binnenkort',
   'tools.inspectionPassed': 'Keuringsdag voorbij',
   'tools.inspectionSoon': 'Keuring binnenkort',
+  'tools.siteClosed': 'Nog op een afgesloten werf',
+  'tools.places': 'Waar het was',
+  'tools.places.one': 'Waar {name} was',
+  'tools.places.since': '{place}, sinds {date}',
+  'tools.places.recorded': '{place}, ingevoerd op {date}',
+  'tools.places.hint':
+    'Nieuwste eerst, hoogstens 50 plaatsen. De lijst toont werven en voertuigen zoals het kantoor ze invoerde, nooit wie het verplaatste.',
+  'tools.check.title': 'Nakijken wat er is',
+  'tools.check.hint':
+    'Een lijst per werf of voertuig om af te drukken en ter plaatse aan te vinken. Pas daarna het register aan; wat je op papier aanvinkt, verandert niets in Flie.',
+  'tools.check.choose': 'Kies een plaats',
+  'tools.check.sheet': '{company}: {place}, {date}',
+  'tools.check.there': 'Aanwezig',
+  'tools.check.remark': 'Opmerking',
   'tools.hireShown': 'huur eindigt op {date}',
   'tools.inspectionShown': 'keuring tegen {date}',
   'workerItems.title': 'Materiaal aan werknemers',
@@ -10827,6 +10915,22 @@ export const pagesNl: PageMessages = {
   'workerItems.sign': 'Datum en handtekening: ……………………………',
   'workerItems.source':
     'De werkgever geeft beschermingsmiddelen gratis, onderhoudt en vervangt ze (Codex over het welzijn op het werk, art. IX.2-3 en IX.2-20). Flie berekent geen inhouding op het loon. Niet nagekeken door een specialist.',
+  'mySigns.title': 'Controle van de signalisatie',
+  'mySigns.hint':
+    'Bekijk de borden, lampen en afsluitingen rond het werk en tik aan wat je zag. Is iets gevaarlijk? Bel meteen je werfleider. Je naam wordt bij de controle bewaard, je locatie niet.',
+  'mySigns.waiting': 'Bewaard op deze telefoon. Wordt verstuurd zodra er bereik is.',
+  'mySigns.at': '{answer}: {site}',
+  'myTravel.title': 'Je reiskilometers',
+  'myTravel.month': '{month}: {km} km',
+  'myTravel.year': 'Telt mee voor een mobiliteitsdag in {year}: {km} van {limit} km.',
+  'myTravel.reached':
+    'Volgens deze kilometers heb je recht op een mobiliteitsdag. Spreek de dag af met je werkgever, tegen 31 maart {next}.',
+  'myTravel.hint':
+    'Wat het kantoor noteerde voor deze maand en vorige maand, heen en terug. Klopt er iets niet of ontbreekt er iets? Zeg het aan het kantoor.',
+  'myItems.title': 'Wat je van het bedrijf kreeg',
+  'myItems.number': 'nummer {number}',
+  'myItems.hint':
+    'Dit heeft het kantoor genoteerd. Klopt er iets niet, of gaf je het al terug? Zeg het aan het kantoor.',
   'damage.title': 'Schade en diefstal',
   'damage.hint':
     'Eén dossier per voorval, met wat de verzekeraar vraagt: de feiten, de bedragen en foto’s.',
@@ -10862,12 +10966,17 @@ export const pagesNl: PageMessages = {
   'damage.paid': 'Betaald door de verzekeraar',
   'damage.closedOn': 'Afgesloten op',
   'damage.term': 'De termijn in uw polis tellen',
-  'damage.termDays': 'Dagen in de polis',
+  'damage.termDays': 'Lengte van de termijn in de polis',
   'damage.termFrom': 'De dag waarop hij begint',
   'damage.termEnds': 'Laatste dag: {date}',
   'damage.termUse': 'In het formulier zetten',
+  'damage.termUnit': 'Geteld in',
+  'damage.termUnit.days': 'Dagen',
+  'damage.termUnit.hours': 'Uren',
+  'damage.termAt': 'Het uur waarop hij begint',
+  'damage.termEndsAt': 'Eindigt om {time} op {date}',
   'damage.termHint':
-    'Kalenderdagen, de eerste niet meegeteld. Uw polis bepaalt hoe dagen tellen, en sommige termijnen zijn in uren.',
+    'Een termijn in dagen telt kalenderdagen, de eerste niet meegeteld. Een termijn in uren telt elk uur, ook ’s nachts en op vrije dagen. Het formulier bewaart alleen de dag, dus onthoud het uur zelf. De polis bepaalt hoe er geteld wordt en wanneer de termijn begint.',
   'damage.list': 'Dossiers',
   'damage.none': 'Geen dossiers.',
   'damage.noPolicy': 'geen polis',
@@ -10946,7 +11055,7 @@ export const pagesNl: PageMessages = {
   'choices.workerItems.off': 'Nee: het kantoor houdt het elders bij',
   'choices.workerItems.on': 'Ja: het kantoor noteert het per werknemer',
   'choices.workerItems.what':
-    'Per stuk: de werknemer, de soort, een naam en nummer, hoeveel, en de dagen van meegeven en teruggeven. Alleen beheerders zien het. Het zit in de gegevensexport en het wissen van een werknemer. Kiest u later Nee, dan worden de regels verborgen, niet verwijderd.',
+    'Per stuk: de werknemer, de soort, een naam en nummer, hoeveel, en de dagen van meegeven en teruggeven. Beheerders zien het; werknemers zien hun eigen regels alleen als u dat ook aanzet bij wat de telefoon van een werknemer toont. Het zit in de gegevensexport en het wissen van een werknemer. Kiest u later Nee, dan worden de regels verborgen, niet verwijderd.',
   'choices.workerItems.law':
     'De werkgever geeft beschermingsmiddelen gratis, onderhoudt en vervangt ze (Codex over het welzijn op het werk, art. IX.2-3 en IX.2-20). We vonden geen tekst die deze lijst vraagt. Niet nagekeken door een specialist.',
   'choices.workerItems.link': 'Lijst openen',
@@ -11851,6 +11960,7 @@ export const pagesNl: PageMessages = {
   'publicAdvance.answer.due': 'De wet verplicht een voorschot.',
   'publicAdvance.answer.documents': 'Alleen als de opdrachtdocumenten het bepalen.',
   'publicAdvance.answer.missing': 'Nog niet gekend: er ontbreekt een gegeven.',
+  'publicAdvance.answer.higher': 'Het bestuur gaf je een hoger voorschot.',
   'publicAdvance.notDue.authority':
     'De plicht geldt voor de Staat, de gewesten, gemeenschappen en lokale besturen, en voor instellingen die zij hoofdzakelijk financieren en waarop zij toezicht houden (art. 12/1).',
   'publicAdvance.notDue.kind':
@@ -11876,7 +11986,8 @@ export const pagesNl: PageMessages = {
   'publicAdvance.amountWithVat': 'Met {rate} btw: {percentage} van {reference} is {amount}.',
   'publicAdvance.reverse':
     'De wet telt alle belastingen mee. Hoe dat werkt als het bestuur de btw zelf aangeeft, is niet gekend; vraag het aan het bestuur.',
-  'publicAdvance.capped': 'Stopt bij € 225.000 (art. 12/1).',
+  'publicAdvance.capped':
+    'Stopt bij € 225.000 (art. 12/1), tenzij het bestuur een hoger voorschot geeft voor grote investeringen.',
   'publicAdvance.noAmount':
     '{percentage} is van toepassing. Vul de waarde en de looptijd in om het bedrag te zien.',
   'publicAdvance.documentsNone': 'Er is geen percentage uit de documenten ingevuld.',
@@ -11904,7 +12015,8 @@ export const pagesNl: PageMessages = {
   'publicAdvance.durationHint':
     'Eén decimaal mag, zoals 1,5. Laat voorwaardelijke gedeelten en verlengingen weg.',
   'publicAdvance.documents': 'Percentage in de documenten (optioneel)',
-  'publicAdvance.documentsHint': 'Hoogstens 20%. Laat leeg als de documenten er geen noemen.',
+  'publicAdvance.documentsHint':
+    'Hoogstens 20%. Laat leeg als de documenten er geen noemen; een hoger voorschot vul je hieronder in.',
   'publicAdvance.vat': 'Btw op de opdracht',
   'publicAdvance.vat.21': '21%',
   'publicAdvance.vat.12': '12%',
@@ -11913,6 +12025,19 @@ export const pagesNl: PageMessages = {
   'publicAdvance.vat.reverse': 'Verlegd naar het bestuur',
   'publicAdvance.excluded': 'Financiering, leasing, huur, verzekering of abonnement?',
   'publicAdvance.ownSetOff': 'Bepalen de documenten zelf wanneer het voorschot verrekend wordt?',
+  'publicAdvance.higher': 'Gaf het bestuur een hoger voorschot voor grote investeringen?',
+  'publicAdvance.higherHint':
+    'Alleen voor zeer belangrijke investeringen die vooraf nodig zijn en uitsluitend voor deze opdracht dienen (art. 12/4, § 2). Het bestuur mag het geven, maar hoeft niet. Kijk in de opdrachtdocumenten, of vraag het voor je een prijs indient.',
+  'publicAdvance.higherRate': 'Percentage van het hogere voorschot (optioneel)',
+  'publicAdvance.higherRateHint': 'Van het oorspronkelijke opdrachtbedrag, hoogstens 50%.',
+  'publicAdvance.higher.law':
+    'Het is voor zeer belangrijke investeringen vooraf, uitsluitend voor deze opdracht. De grootte van je onderneming en de looptijd spelen geen rol (art. 12/4, § 2, 4°).',
+  'publicAdvance.higher.granted':
+    '{percentage} van het oorspronkelijke opdrachtbedrag, zonder btw: {amount}.',
+  'publicAdvance.higher.limit':
+    'Hoogstens de helft van dat bedrag: {amount}. De grens van € 225.000 geldt niet. Wij lezen de wet als een bedrag zonder btw; vraag het bestuur dit te bevestigen.',
+  'publicAdvance.higher.noValue':
+    'Hoogstens de helft van het oorspronkelijke opdrachtbedrag. Vul de waarde van de opdracht in om het bedrag te zien.',
   'publicAdvance.no': 'Nee',
   'publicAdvance.yes': 'Ja',
   'publicAdvance.askedOn': 'Gevraagd op',
@@ -11920,7 +12045,7 @@ export const pagesNl: PageMessages = {
   'publicAdvance.receivedOn': 'Ontvangen op',
   'publicAdvance.received': 'Ontvangen bedrag (€)',
   'publicAdvance.badValue':
-    'Controleer de looptijd (hoogstens één decimaal), het percentage (hoogstens 20) en het bedrag.',
+    'Controleer de looptijd (hoogstens één decimaal), de percentages (hoogstens 20, of 50 voor een hoger voorschot) en het bedrag.',
   'publicAdvance.confirmRemove': 'Alles over dit voorschot verwijderen?',
   'publicAdvance.setOff': 'Wanneer het verrekend wordt',
   'publicAdvance.setOff.hint':
@@ -11936,6 +12061,8 @@ export const pagesNl: PageMessages = {
     'Verwacht voor schuldvordering {label} ongeveer {left} in plaats van {amount}, zonder btw: {taken} van het voorschot wordt verrekend.',
   'publicAdvance.setOff.own':
     'De opdrachtdocumenten bepalen een eigen ritme. Kijk daar voor je een lagere betaling opvolgt.',
+  'publicAdvance.setOff.higher':
+    'De gewone stappen bij 30% en 60% zijn niet geschreven voor een hoger voorschot. De voorwaarden van het bestuur zeggen wanneer het verrekend wordt; staat er niets, vraag het dan schriftelijk voor je je kasgeld plant.',
   'publicAdvance.setOff.noValue':
     'Vul de waarde in bij de omvang van het project om de bedragen te zien.',
   'publicAdvance.letter': 'Het verzoek',
@@ -12234,6 +12361,17 @@ export const pagesNl: PageMessages = {
   'sites.offline': 'Geen signaal. Dit zijn de werven die deze telefoon het laatst las.',
   'sites.offlineSite':
     'Geen signaal. Hieronder staat wat je nog kunt registreren; de rest van deze pagina heeft signaal nodig.',
+  'siteTools.title': 'Gereedschap op deze werf',
+  'siteTools.hint':
+    'Wat het kantoor op deze werf heeft genoteerd. Zeg het aan het kantoor als er iets ontbreekt, of als hier iets staat dat niet in de lijst zit.',
+  'siteTools.none': 'Het kantoor heeft op deze werf geen gereedschap genoteerd.',
+  'siteTools.hireEnds': 'Huur eindigt binnenkort',
+  'siteTools.hireEnded': 'Einde van de huur is voorbij',
+  'siteTools.inspection': 'Keuring binnenkort',
+  'siteTools.inspections': 'Wat de keuringsverslagen zeggen',
+  'siteTools.inspectionsHint':
+    'Het laatste verslag dat het kantoor heeft genoteerd voor wat op deze werf is gekeurd. Gebruik niet wat als niet te gebruiken is gemarkeerd. Wat hier zonder verslag staat, kan toch een keuring nodig hebben.',
+  'siteTools.inspectionPast': 'Dag van de keuring is voorbij',
   'siteLog.onSite': 'Wat over deze werf wordt bijgehouden',
   'siteLog.offline':
     'Geen signaal. Je ziet wat deze telefoon bewaarde; wat je toevoegt, wordt later één keer verstuurd.',
@@ -12308,6 +12446,11 @@ export const pagesNl: PageMessages = {
   'signs.round': 'Controleronde',
   'signs.madeToday': 'Vandaag is een ronde genoteerd.',
   'signs.noneToday': 'Vandaag nog geen ronde genoteerd.',
+  'signs.missing':
+    'Signalisatie op {site}: vandaag nog geen ronde genoteerd. Laatste ronde: {day}.',
+  'signs.missingFirst':
+    'Signalisatie op {site}: nog geen enkele ronde genoteerd, ook vandaag niet.',
+  'signs.missingMore': 'En nog {count} werven zonder ronde vandaag.',
   'signs.noPermitToday': 'Geen vergunning geldt vandaag, dus er wordt geen ronde gevraagd.',
   'signs.reason': 'Waarom',
   'signs.reason.daily': 'Dagelijkse ronde',
@@ -12430,6 +12573,8 @@ export const pagesNl: PageMessages = {
   'facilities.title': 'Toiletten, wasplaats, refter en eerste hulp',
   'facilities.hint':
     'Wat de sector-cao vraagt voor de mensen die samen gepland zijn, en wie ervoor zorgt. Plannen blijft mogelijk, wat er ook ontbreekt.',
+  'facilities.supervisorHint':
+    'Wie op deze werf waarvoor zorgt, zoals het kantoor het noteerde. Klopt er iets niet of ontbreekt er iets? Vraag het aan het kantoor.',
   'facilities.numbers': 'De aantallen',
   'facilities.otherCommittee':
     'Je arbeiders vallen niet onder paritair comité 124. Het koninklijk besluit van 25 januari 2001 vraagt toiletten, wasplaatsen en een plaats om te eten, zonder aantallen. Kijk in de cao van je eigen sector.',
@@ -12545,10 +12690,20 @@ export const pagesNl: PageMessages = {
   'officeReminder.receipts.one': '{site}: 1 afvalafvoer zonder geregistreerd ontvangstbewijs',
   'officeReminder.receiptsMore':
     'Afvalafvoeren zonder geregistreerd ontvangstbewijs op andere werven: {count}',
+  'officeReminder.repay': '{count} goedgekeurde bonnetjes zonder geregistreerde terugbetaling',
+  'officeReminder.repay.one': '1 goedgekeurd bonnetje zonder geregistreerde terugbetaling',
+  'officeReminder.starter':
+    '{count} datums over de looncategorie van een werknemer, als die in het vak begint. De eerste: {day}.',
+  'officeReminder.starter.one':
+    '1 datum over de looncategorie van een werknemer, als die in het vak begint: {day}.',
   'officeReminder.pumping':
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':
     '1 bemaling van vorig jaar: ga na wie voor 15 maart de aangifte indient',
+  'officeReminder.publicAdvances':
+    '{count} voorschotten op overheidsopdrachten zijn 30 dagen of langer geleden gevraagd en nog niet ontvangen',
+  'officeReminder.publicAdvances.one':
+    '1 voorschot op een overheidsopdracht is 30 dagen of langer geleden gevraagd en nog niet ontvangen',
   'officeReminder.publicLetters':
     '{count} brieven bij overheidsopdrachten moeten snel weg, of zijn te laat',
   'officeReminder.publicLetters.one':

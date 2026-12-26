@@ -22,6 +22,7 @@ const EMPTY: BrowserTender = {
   authority: 'Synthetic town',
   reference: null,
   procedure: 'open',
+  specialSectors: 'no',
   closesOn: null,
   estimateCents: null,
   bindingDays: 90,
@@ -50,18 +51,40 @@ describe('dates the weekly office e-mail counts', () => {
       for (const { id } of listed) counted.add(id);
       expect(tenderDatesDue(tender, TODAY), JSON.stringify(change)).toBe(listed.length);
     };
-    const amounts = [null, 2_999_999, 3_000_000, 14_000_000, 14_000_001, 49_999_999, 50_000_000];
+    const amounts = [
+      null,
+      2_999_999,
+      3_000_000,
+      14_000_000,
+      14_000_001,
+      43_200_000,
+      43_200_001,
+      49_999_999,
+      50_000_000,
+      99_999_999,
+      100_000_000,
+    ];
+    const sectors = ['no', 'yes', 'unknown'] as const;
     for (let shift = -60; shift <= 30; shift += 1) {
       const on = addDays(TODAY, shift);
       for (const procedure of TENDER_PROCEDURES) {
         compare({ procedure, closesOn: on });
         for (const estimateCents of amounts)
           for (const priceCheck of ['yes', 'no', 'unknown'] as const)
-            compare({ procedure, estimateCents, priceCheck, priceQuestionOn: on });
+            for (const specialSectors of sectors)
+              compare({
+                procedure,
+                specialSectors,
+                estimateCents,
+                priceCheck,
+                priceQuestionOn: on,
+              });
       }
       compare({ priceQuestionOn: on, priceAnsweredOn: on });
       for (const estimateCents of amounts)
-        for (const awardCents of amounts) compare({ estimateCents, awardCents, refusedOn: on });
+        for (const awardCents of amounts)
+          for (const specialSectors of sectors)
+            compare({ specialSectors, estimateCents, awardCents, refusedOn: on });
       const refused = { estimateCents: 5_000_000, awardCents: 5_000_000, refusedOn: on };
       compare({ ...refused, reasonsAskedOn: on });
       for (const days of [-3, 0, 5]) compare({ ...refused, reasonsSentOn: addDays(on, days) });

@@ -7,6 +7,7 @@ import { HELD_INVOICE_CENTS, OPEN_INVOICE_CENTS } from './d1-customer-payment-st
 import { UNANSWERED } from './d1-follow-up-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
+import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
 
@@ -55,8 +56,16 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
             WHERE b.claim_by <= ?4 AND b.entered_on IS NULL AND b.closed_on IS NULL) AS claimDays,
            ${PUMPING_RETURNS_DUE} AS pumpingReturns,
            (SELECT count(*) FROM maintained_appliances) AS maintainedAppliances,
+           (SELECT count(*) FROM expense_receipts e WHERE e.state = 'approved'
+              AND e.repaid_on IS NULL AND e.repayment_not_needed = 0) AS receiptsToRepay,
+           (SELECT count(*) FROM wage_categories c JOIN workers w ON w.id = c.worker_id
+            WHERE w.active = 1 AND c.category IN ('I', 'I-A')
+              AND c.starts_on BETWEEN date(?1, '-28 months') AND ?1
+              AND NOT EXISTS (SELECT 1 FROM wage_categories b
+                WHERE b.worker_id = c.worker_id AND b.starts_on < c.starts_on)) AS starters,
            ${PLANNED_SITES} AS plannedSites,
-           ${PUBLIC_LETTERS_DUE} AS publicLetters`,
+           ${PUBLIC_LETTERS_DUE} AS publicLetters,
+           ${PUBLIC_ADVANCES_WAITING} AS publicAdvances`,
         )
         .bind(days.today, days.invoicesSince, days.dueUntil, days.claimsUntil),
       ...paperworkStatements(this.db, days.today),
@@ -71,7 +80,10 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       pumpingReturns: row?.['pumpingReturns'] ?? 0,
       plannedSites: JSON.parse(row?.plannedSites ?? '[]') as PlannedSite[],
       maintainedAppliances: row?.['maintainedAppliances'] ?? 0,
+      receiptsToRepay: row?.['receiptsToRepay'] ?? 0,
+      starters: row?.['starters'] ?? 0,
       publicLetters: row?.['publicLetters'] ?? 0,
+      publicAdvances: row?.['publicAdvances'] ?? 0,
       paperwork: readPaperwork(open, holds),
     };
   }

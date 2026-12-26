@@ -23,6 +23,8 @@ export interface TenderFields {
   readonly authority: string;
   readonly reference: string | null;
   readonly procedure: TenderProcedure;
+  /** Water, energy, transport and postal services, where two legal amounts differ. */
+  readonly specialSectors: TenderAnswer;
   /** The last day on which the authority receives tenders. */
   readonly closesOn: LocalDate | null;
   /** Without VAT, as is the award. */
@@ -77,6 +79,8 @@ export function readTender(body: Readonly<Record<string, unknown>>): Read {
   if (procedure === undefined) return bad('procedure', 'unknown');
   const priceCheck = ANSWERS.find((known) => known === (body['priceCheck'] ?? 'unknown'));
   if (priceCheck === undefined) return bad('priceCheck', 'unknown');
+  const specialSectors = ANSWERS.find((known) => known === (body['specialSectors'] ?? 'unknown'));
+  if (specialSectors === undefined) return bad('specialSectors', 'unknown');
   const bindingDays = body['bindingDays'] ?? 90;
   if (!whole(bindingDays, 1, 3650)) return bad('bindingDays', 'range');
   const priceAnswerDays = body['priceAnswerDays'] ?? 12;
@@ -107,6 +111,7 @@ export function readTender(body: Readonly<Record<string, unknown>>): Read {
       authority,
       reference,
       procedure,
+      specialSectors,
       bindingDays,
       priceCheck,
       priceAnswerDays,

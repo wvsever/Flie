@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cdf3b74b-d27d-4ae5-aea7-2c8fb1bb8434",
   "kind": "threshold",
   "title": "VLAREM II art. 5.53.6.1.3 § 2, fifth to eighth subparagraphs (construction dewatering): unless the permit states otherwise and if the water meets the quality requirements, at least part of the dewatering water of an excavation active for more than 30 days is returned underground where an infiltration facility can be placed on public domain or site land reachable with a pipe of at most 200 m from the pump (500 m for class 1 excavations active more than six months), and at least 75% of the extracted flow is returned for parts of an installation active more than 30 days lowering the groundwater more than 6 m below ground level; not for activities permitted or acknowledged before 1 July 2025 and started by 31 December 2026",
@@ -115,6 +115,7 @@
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); art. 5.53.6.1.3 is shown in its version 'vanaf 2025-04-08'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Subsection 5.53.6.1 applies to activities of subrubric 53.2 of the classification list (art. 5.53.6.1.1); the text of rubric 53.2 (understood as dewatering for construction works) is in VLAREM I and was not checked, nor were the permit or notification conditions that may override these rules.",
     "'Class 1' refers to the classification of the dewatering in VLAREM I, not checked here. Distances and durations are inputs a planner could show; Flie must not decide on its own whether infiltration is technically possible.",
+    "LR5 improvement 2026-12-25: split into lk-133bf969-52cb-4844-9488-978c0debe0c4 and lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654 because the partial return of § 2, fifth and sixth subparagraphs, and the 75% return of the seventh subparagraph have separate triggers and quantities.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -125,14 +126,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "b1eff46bce4f384f74554ccbaa5041da1ad4753e5fe367833387edbf41c4f0c6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.53.6.1.1 and 5.53.6.1.3, § 2 of VLAREM II (version from 8 April 2025, no later version saved) were read in full; the return duties, 200 m, 500 m, 6 m and 75% figures, the permit reservation and the exemption for activities permitted before 1 July 2025 and started by 31 December 2026 are quoted exactly. It applies to construction dewatering in Flanders."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Art. 5.53.6.1.3 § 2, fifth and sixth subparagraphs, and its seventh subparagraph are separate duties with their own triggers. Successors: lk-133bf969-52cb-4844-9488-978c0debe0c4 (the partial return within 200 m or 500 m); lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654 (the 75% return for lowering of more than 6 m).",
+    "successorIds": [
+      "lk-133bf969-52cb-4844-9488-978c0debe0c4",
+      "lk-9f5264aa-2a73-4ac6-ab45-c54c44d44654"
+    ]
   }
 }

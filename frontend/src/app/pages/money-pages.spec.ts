@@ -6,6 +6,7 @@ import { claimState, claimTotal, lateUntil, type BankruptcyFile } from './bankru
 import { CustomerPaymentsPage } from './customer-payments';
 import type { CollectedInvoice } from './customer-payment-rules';
 import { OfficeReminder } from './office-reminder';
+import { SitePaperworkReminder } from './site-paperwork-reminder';
 import { QuotationFollowUp } from './quotation-follow-up';
 import { groupOf, reasonCounts, type FollowUp } from './quotation-follow-up-rules';
 import { SupplierToPay } from './supplier-to-pay';
@@ -171,8 +172,8 @@ describe('QuotationFollowUp', () => {
     expect(
       reasonCounts([lost, { ...lost, lostReason: 'price' }, { ...lost, lostReason: 'price' }]),
     ).toEqual([
-      { reason: 'price', count: 2 },
-      { reason: null, count: 1 },
+      { reason: 'price', count: 2, grossCents: 1_000_000 },
+      { reason: null, count: 1, grossCents: 500_000 },
     ]);
   });
 
@@ -201,6 +202,26 @@ describe('QuotationFollowUp', () => {
     await settle(page.fixture);
     await page.answer('/quotation-follow-ups', { followUps: [] });
     expect(page.text()).toContain('No quotations waiting for an answer.');
+  });
+
+  it('counts how long a price holds from the day of sending, and what was lost', async () => {
+    const page = await render(QuotationFollowUp, [
+      '/quotation-follow-ups',
+      { followUps: [item(), item({ revisionId: 'r2', state: 'rejected', lostReason: 'price' })] },
+    ]);
+    expect(page.text('[data-reasons]')).toBe('Price: 1 (€5,000.00)');
+    page.click('Follow up: Roof');
+    page.click('Price holds 30 days after sending');
+    page.click('Save');
+    const request = page.http.expectOne({
+      method: 'PUT',
+      url: `${API}/quotation-revisions/r1/follow-up`,
+    });
+    // Sent fourteen days ago; nothing else was filled in by itself.
+    expect(request.request.body).toMatchObject({
+      validUntil: shiftDays(TODAY, 16),
+      askAgainOn: null,
+    });
   });
 });
 
@@ -497,6 +518,63 @@ describe('OfficeReminder', () => {
     expect(page.root.querySelector('a[href="/maintenance"]')).not.toBeNull();
   });
 
+  it('counts receipts to pay back and names a starter’s next category date (BC14, BC35)', async () => {
+    const none = { lateInvoices: 0, quotationsToAsk: 0, supplierInvoicesDue: 0, claimDays: [] };
+    const category = (workerId: string, startsOn: string) => ({
+      id: workerId,
+      workerId,
+      category: 'I',
+      crewLeader: false,
+      startsOn,
+    });
+    const page = await render(
+      OfficeReminder,
+      ['/office-reminders', { ...none, inspectionDay: null, receiptsToRepay: 2, starters: 3 }],
+      [
+        '/payroll/wage-categories',
+        {
+          categories: [
+            category('soon', shiftDays(TODAY, -265)),
+            category('later', shiftDays(TODAY, -30)),
+            category('left', shiftDays(TODAY, -265)),
+          ],
+        },
+      ],
+      [
+        '/workers',
+        {
+          workers: ['soon', 'later', 'left'].map((id) => ({
+            id,
+            active: id !== 'left',
+            erased: false,
+          })),
+        },
+      ],
+    );
+    expect(page.root.querySelector('a[href="/expense-receipts"]')?.textContent).toContain(
+      '2 approved receipts without a recorded repayment',
+    );
+    expect(page.root.querySelector('a[href="/payroll/wage-categories"]')?.textContent).toContain(
+      '1 date about a worker’s wage category, if they are starting out in the trade:',
+    );
+  });
+
+  it('gives a supervisor the lines of their own sites (BC52, BC84)', async () => {
+    const page = await render(SitePaperworkReminder, [
+      '/site-reminders',
+      {
+        wasteReceipts: [{ worksiteId: 's1', worksiteLabel: 'Harbour Lane', count: 2 }],
+        wasteRegister: [],
+        pollution: [{ worksiteId: 's2', worksiteLabel: 'Mill Street', happenedOn: TODAY }],
+      },
+    ]);
+    expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '/sites/s2/pollution',
+      '/sites/s1',
+    ]);
+    expect(page.text()).toContain('Harbour Lane: 2 waste removals without a receipt recorded');
+  });
+
   it('says when the plan asks for more toilets on a site (BC80)', async () => {
     const site = (id: string, workers: number) => ({
       worksiteId: id,
@@ -536,6 +614,7 @@ describe('OfficeReminder', () => {
         inspectionDay: null,
         pumpingReturns: 1,
         publicLetters: 2,
+        publicAdvances: 1,
       },
     ]);
     expect(page.root.querySelector('a[href="/pumping-years"]')).not.toBeNull();
@@ -543,6 +622,8 @@ describe('OfficeReminder', () => {
     expect(page.text()).toContain('before 15 March');
     // Letters on public works (BC43).
     expect(page.text()).toContain('2 letters on public works contracts must go out soon');
+    // An advance that did not come (BC81).
+    expect(page.text()).toContain('1 advance on a public contract was asked for');
   });
 
   it('lists the paperwork that is still open, with the first day to answer (ADR 0171)', async () => {

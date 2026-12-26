@@ -42,4 +42,14 @@ Accepted by the agent on 23 December 2026, on the same grounds as above: no new 
 - **Nothing follows from it.** Approving pays, books and blocks nothing. **Before a payment** does not look at it.
 - **Administrators only**, because it shows prices. A supervisor's list of purchases carries no invoices. **Purchases** shows an administrator the invoices not approved yet, and each order its documents.
 - **Records.** The audit trail says that a document was matched, approved, reopened or taken off its order, without the supplier, number, amount or reason. The match goes with its invoice when that is removed or its retention period ends. An order deleted by its own period takes its matches with it; the invoice stays.
-- **Not in this slice:** an invoice that covers several orders, reading quantities from a file, prices per delivery, and a role for approvers other than administrators.
+- **Not in this slice:** an invoice that covers several orders (built since: see the next amendment), reading quantities from a file, prices per delivery, and a role for approvers other than administrators.
+
+## Amendment: an invoice over several orders (25 December 2026)
+
+Accepted by the agent on 25 December 2026, on the same grounds: no new kind of personal data, and no legal rule. Migration `0275_supplier_invoice_more_orders.sql`. Suppliers often send one invoice a month.
+
+- **Up to twenty orders per document, each once.** An administrator adds the other orders on the same page and types what the document charges on each.
+- **Quantities per order, one amount.** What was invoiced on an order is compared with what arrived on that order. The amount without VAT is compared with all quantities at their own orders' prices. A price missing on one order leaves the whole amount not compared.
+- **One approval.** The document is approved as a whole, and leaving out or adding an order opens it again. **Purchases** names it under each of its orders and once among the invoices not approved yet.
+- **Storage.** The first order stays in the tables of migration 0149, so the previous Worker still runs on the new schema; it would show the first order only. The requests and answers of the page's own endpoints changed shape, so a page opened before an update must be reloaded.
+- **Limits.** When the first order is deleted by its own period, the whole match goes; when another one is, only its lines go. In the cost overview a document still counts for the one project it is linked to.

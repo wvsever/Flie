@@ -19,6 +19,7 @@ import { afterPaint, holdFocus } from '../shared/focus';
 import { amountText, parseAmountCents, parseRateBasisPoints } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import {
+  BUYERS,
   decreeApplies,
   eInvoice,
   guaranteeOf,
@@ -260,6 +261,9 @@ export class ProjectPublicContract {
         ]
       : [
           field('authority', { required: true, max: 120 }),
+          field('buyer', {
+            options: BUYERS.map((value) => ({ value, label: `publicContract.buyer.${value}` })),
+          }),
           field('reference', { max: 60 }),
           field('guarantee', { required: true, numeric: true, max: 6 }),
           field('warrantyMonths', { required: true, numeric: true, max: 3 }),
@@ -291,8 +295,11 @@ export class ProjectPublicContract {
     if (contract === null) return [];
     const t = this.i18n.t.bind(this.i18n);
     const lines: string[] = [];
-    const decree = decreeApplies(contract.estimatedValueCents);
-    if (decree === 'no') lines.push(t('publicContract.belowDecree'));
+    const decree = decreeApplies(contract);
+    if (contract.buyer === 'exempt') lines.push(t('publicContract.exemptBuyer'));
+    else if (decree === 'no') lines.push(t('publicContract.belowDecree'));
+    else if (contract.buyer === 'undertaking') lines.push(t('publicContract.undertaking'));
+    else if (contract.buyer === 'unknown') lines.push(t('publicContract.buyerMissing'));
     if (decree === 'unknown') lines.push(t('publicContract.estimateMissing'));
     const guarantee = guaranteeOf(contract, this.project().contractValueExclVatCents);
     const percentage = `${String(contract.guaranteeBasisPoints / 100)}%`;
@@ -340,7 +347,7 @@ export class ProjectPublicContract {
       lines.push(t('publicContract.askAcceptance'));
     if (contract.verificationDays !== null)
       lines.push(t('publicContract.careTermSet', { count: contract.verificationDays }));
-    else if (decree !== 'no' && contract.processingDays === 60)
+    else if (decree !== 'no' && contract.buyer !== 'undertaking' && contract.processingDays === 60)
       lines.push(t('publicContract.careTerm'));
     lines.push(t(`publicContract.eInvoice.${eInvoice(contract)}`));
     return lines;
@@ -356,7 +363,7 @@ export class ProjectPublicContract {
         contract,
         this.today(),
         this.i18n,
-        decreeApplies(contract.estimatedValueCents) !== 'no',
+        decreeApplies(contract) !== 'no' && contract.buyer !== 'undertaking',
       ),
     }));
   });
@@ -405,6 +412,8 @@ export class ProjectPublicContract {
         : {
             authority: (contract ?? tender)?.authority ?? '',
             reference: (contract ?? tender)?.reference ?? '',
+            // Outside the special sectors every buyer the Act covers is a contracting authority.
+            buyer: contract?.buyer ?? (tender?.specialSectors === 'no' ? 'authority' : 'unknown'),
             guarantee: String((contract?.guaranteeBasisPoints ?? 500) / 100),
             warrantyMonths: String(contract?.warrantyMonths ?? 12),
             processingDays: String(contract?.processingDays ?? 30),
@@ -508,6 +517,7 @@ export class ProjectPublicContract {
       provisionalOn: this.text('provisionalOn'),
       finalOn: this.text('finalOn'),
       category: this.text('category'),
+      buyer: this.text('buyer'),
     };
   }
 
@@ -598,6 +608,7 @@ type FieldName =
   | 'paidOn'
   | 'authority'
   | 'reference'
+  | 'buyer'
   | 'guarantee'
   | 'warrantyMonths'
   | 'processingDays'

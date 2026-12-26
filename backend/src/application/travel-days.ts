@@ -1,7 +1,7 @@
 /**
  * Daily travel of manual workers (BC35, ADR 0077 amendment). Administrators record how a worker
  * travelled and the day's kilometres, one month at a time, each change with an audit event.
- * Supervisors and workers are refused. No address, route or amount is stored, and nothing is
+ * Supervisors are refused; a worker reads their own once the company shows it. No address, route or amount is stored, and nothing is
  * refused because of a value.
  */
 import { localDateIn } from '../domain/dates';
@@ -31,7 +31,9 @@ export interface TravelDayStore {
    * Someone who drove staff counts from the first kilometre, any other day from
    * ALLOWANCE_FROM_KM in total; the bicycle has an allowance of its own and never counts.
    */
-  year(year: number): Promise<WorkerYear[]>;
+  year(year: number, workerId?: string): Promise<WorkerYear[]>;
+  /** One worker's travel from a day on, newest first. */
+  of(workerId: string, from: string): Promise<TravelDay[]>;
   /**
    * 'duplicate' when the id exists, 'role-taken' when the worker already has a total for that day
    * and role. Writes the value and its audit event together.
@@ -43,7 +45,7 @@ export interface TravelDayStore {
 
 export interface TravelDayDeps {
   readonly travel: TravelDayStore;
-  readonly store: Pick<SiteStore, 'getWorker'>;
+  readonly store: Pick<SiteStore, 'getWorker' | 'findWorkerByUser'>;
   readonly clock: { now(): string };
   readonly companyTimeZone: () => Promise<string>;
   readonly choices: CompanyChoicesStore;
@@ -94,6 +96,61 @@ export async function travelYear(
     enabled,
     workers: enabled ? await deps.travel.year(year) : [],
   });
+}
+
+export interface MyTravel {
+  readonly enabled: boolean;
+  readonly days: readonly Omit<TravelDay, 'id' | 'workerId'>[];
+  /** Towards the mobility day, or null while the company does not count it. */
+  readonly year: {
+    readonly year: number;
+    readonly kilometres: number;
+    readonly thresholdKilometres: number;
+  } | null;
+}
+
+/**
+ * The signed-in worker's own travel of this month and the one before (ADR 0077 amendment of 26
+ * December 2026), once the company shows it to workers.
+ */
+export async function myTravel(
+  deps: TravelDayDeps,
+  actor: Actor | null,
+): Promise<Result<MyTravel>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const [choices, worker, timeZone] = await Promise.all([
+    currentChoices(deps.choices),
+    deps.store.findWorkerByUser(actor.userId),
+    deps.companyTimeZone(),
+  ]);
+  if (!choices.workerOwnTravel || worker === null)
+    return ok({ enabled: false, days: [], year: null });
+  const today = localDateIn(new Date(deps.clock.now()), timeZone);
+  const year = Number(today.slice(0, 4));
+  const [days, totals] = await Promise.all([
+    deps.travel.of(worker.id, monthBefore(today)),
+    choices.mobilityCount && year >= FIRST_MOBILITY_YEAR ? deps.travel.year(year, worker.id) : null,
+  ]);
+  return ok({
+    enabled: true,
+    days: days.map(({ date, role, kilometres }) => ({ date, role, kilometres })),
+    year:
+      totals === null
+        ? null
+        : {
+            year,
+            kilometres: totals[0]?.kilometres ?? 0,
+            thresholdKilometres: MOBILITY_DAY_FROM_KM,
+          },
+  });
+}
+
+/** The first day of the month before a date's. */
+function monthBefore(date: string): string {
+  const [year = 0, month = 0] = date.split('-').map(Number);
+  return month === 1
+    ? `${String(year - 1)}-12-01`
+    : `${String(year)}-${String(month - 1).padStart(2, '0')}-01`;
 }
 
 /** Adds one total. The browser chooses the id, so a repeated request returns the same one. */

@@ -9,11 +9,51 @@ import {
   type OpenPollution,
   type OpenRequest,
   type PaperworkFound,
+  type SitePaperwork,
   type SiteRemovals,
 } from '../../application/open-paperwork';
 import type { LocalDate } from '../../domain/dates';
 import type { PrivacySettings } from '../../domain/privacy-papers';
 import { PRIVACY_HOLDS, readHolds } from './d1-privacy-papers-store';
+
+/** Lists that also go to a site's supervisor; `scope` narrows the sites `s`. ?1 is today. */
+type SiteList = (scope: string) => string;
+const RECEIPTS: SiteList = (
+  scope,
+) => `(SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label, 'count', n)) FROM (
+     SELECT s.id, s.label, COUNT(*) AS n FROM waste_removals r JOIN worksites s ON s.id = r.worksite_id
+     WHERE r.document_kind IS NULL ${scope}
+       AND r.removed_on BETWEEN date(?1, '-${String(RECEIPT_UNTIL_DAYS)} days')
+         AND date(?1, '-${String(RECEIPT_AFTER_DAYS)} days')
+     GROUP BY s.id ORDER BY n DESC, s.label COLLATE NOCASE, s.id)
+  )`;
+const REGISTER: SiteList = (
+  scope,
+) => `(SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label, 'count', n)) FROM (
+     SELECT s.id, s.label, COUNT(*) AS n FROM waste_removals r JOIN worksites s ON s.id = r.worksite_id
+     WHERE s.region = 'flanders' ${scope} AND r.removed_on < date(?1, 'start of month')
+       AND r.removed_on >= date(?1, '-${String(RECEIPT_UNTIL_DAYS)} days')
+       -- Joined text is null as soon as one part is.
+       AND ((r.transport_mode || r.kilograms || r.waste_code || r.description || r.processing
+           || r.destination_name || r.destination_address || r.destination_number) IS NULL
+         OR (r.carrier = 'collector' AND (r.collector_role || r.collector_name
+           || r.collector_address || r.collector_number) IS NULL))
+     GROUP BY s.id ORDER BY n DESC, s.label COLLATE NOCASE, s.id)
+  )`;
+const POLLUTION: SiteList = (
+  scope,
+) => `(SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label,
+     'happenedOn', happened_on)) FROM (
+     SELECT s.id, s.label, e.happened_on FROM pollution_events e
+     JOIN worksites s ON s.id = e.worksite_id
+     WHERE e.cause = 'caused' ${scope} AND s.country = 'BE'
+       AND e.happened_on >= date(?1, '-${String(POLLUTION_UNTIL_DAYS)} days')
+       -- In Wallonia the text read has us tell the client or operator; elsewhere the authority.
+       AND NOT EXISTS (SELECT 1 FROM pollution_notices n WHERE n.event_id = e.id
+         AND (n.party = 'authority'
+           OR (s.region = 'wallonia' AND n.party IN ('client', 'operator'))))
+     ORDER BY e.happened_on, s.label COLLATE NOCASE, e.id LIMIT 20)
+  )`;
 
 /**
  * By the rules the pages show: a removal without a kind of paper has no receipt recorded
@@ -26,24 +66,8 @@ import { PRIVACY_HOLDS, readHolds } from './d1-privacy-papers-store';
  * the site's page. ?1 is today.
  */
 const OPEN = `SELECT
-  (SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label, 'count', n)) FROM (
-     SELECT s.id, s.label, COUNT(*) AS n FROM waste_removals r JOIN worksites s ON s.id = r.worksite_id
-     WHERE r.document_kind IS NULL
-       AND r.removed_on BETWEEN date(?1, '-${String(RECEIPT_UNTIL_DAYS)} days')
-         AND date(?1, '-${String(RECEIPT_AFTER_DAYS)} days')
-     GROUP BY s.id ORDER BY n DESC, s.label COLLATE NOCASE, s.id)
-  ) AS wasteReceipts,
-  (SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label, 'count', n)) FROM (
-     SELECT s.id, s.label, COUNT(*) AS n FROM waste_removals r JOIN worksites s ON s.id = r.worksite_id
-     WHERE s.region = 'flanders' AND r.removed_on < date(?1, 'start of month')
-       AND r.removed_on >= date(?1, '-${String(RECEIPT_UNTIL_DAYS)} days')
-       -- Joined text is null as soon as one part is.
-       AND ((r.transport_mode || r.kilograms || r.waste_code || r.description || r.processing
-           || r.destination_name || r.destination_address || r.destination_number) IS NULL
-         OR (r.carrier = 'collector' AND (r.collector_role || r.collector_name
-           || r.collector_address || r.collector_number) IS NULL))
-     GROUP BY s.id ORDER BY n DESC, s.label COLLATE NOCASE, s.id)
-  ) AS wasteRegister,
+  ${RECEIPTS('')} AS wasteReceipts,
+  ${REGISTER('')} AS wasteRegister,
   (SELECT json_group_array(json_object('receivedOn', received_on, 'extended', extended))
    FROM privacy_log WHERE kind = 'request' AND closed_on IS NULL) AS privacyRequests,
   (SELECT json_group_array(noticed_at ORDER BY noticed_at) FROM privacy_log
@@ -79,18 +103,7 @@ const OPEN = `SELECT
      HAVING MAX(COALESCE(q.valid_until, '9999-12-31'))
        BETWEEN date(?1, '-${String(CERTIFICATE_UNTIL_DAYS)} days') AND date(?1, '+30 days'))
   ) AS certificatesEnding,
-  (SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label,
-     'happenedOn', happened_on)) FROM (
-     SELECT s.id, s.label, e.happened_on FROM pollution_events e
-     JOIN worksites s ON s.id = e.worksite_id
-     WHERE e.cause = 'caused' AND s.country = 'BE'
-       AND e.happened_on >= date(?1, '-${String(POLLUTION_UNTIL_DAYS)} days')
-       -- In Wallonia the text read has us tell the client or operator; elsewhere the authority.
-       AND NOT EXISTS (SELECT 1 FROM pollution_notices n WHERE n.event_id = e.id
-         AND (n.party = 'authority'
-           OR (s.region = 'wallonia' AND n.party IN ('client', 'operator'))))
-     ORDER BY e.happened_on, s.label COLLATE NOCASE, e.id LIMIT 20)
-  ) AS pollution,
+  ${POLLUTION('')} AS pollution,
   (SELECT COUNT(DISTINCT f.invoice_id) FROM invoice_sends f
    WHERE f.updated_at >= date(?1, '-${String(SEND_UNTIL_DAYS)} days')
      AND (f.state = 'unconfirmed' OR (f.state = 'refused' AND NOT EXISTS (
@@ -159,5 +172,26 @@ export function readPaperwork(
     asbestosTrainings: Number(row['asbestosTrainings'] ?? 0),
     draft: typeof row['draft'] === 'string' ? (JSON.parse(row['draft']) as PrivacySettings) : null,
     holds: readHolds(holds?.results[0] as Record<string, number> | undefined),
+  };
+}
+
+/** The same lists for some sites only: what their supervisor can complete. */
+export async function readSitePaperwork(
+  db: D1Database,
+  today: LocalDate,
+  worksiteIds: readonly string[],
+): Promise<SitePaperwork> {
+  const mine = 'AND s.id IN (SELECT value FROM json_each(?2))';
+  const row = await db
+    .prepare(
+      `SELECT ${RECEIPTS(mine)} AS wasteReceipts, ${REGISTER(mine)} AS wasteRegister,
+         ${POLLUTION(mine)} AS pollution`,
+    )
+    .bind(today, JSON.stringify(worksiteIds))
+    .first<Record<keyof SitePaperwork, string>>();
+  return {
+    wasteReceipts: JSON.parse(row?.wasteReceipts ?? '[]') as SiteRemovals[],
+    wasteRegister: JSON.parse(row?.wasteRegister ?? '[]') as SiteRemovals[],
+    pollution: JSON.parse(row?.pollution ?? '[]') as OpenPollution[],
   };
 }

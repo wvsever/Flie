@@ -1,0 +1,879 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1ee8d7a8821ace9164071fba",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "80dbd382e140e3f341fe88c5a4585bef286c152a",
+  "startedAt": "2026-12-25T21:41:14Z",
+  "completedAt": "2026-12-25T21:46:47Z",
+  "assigned": [
+    "lk-143a0b41-0389-42cc-adf3-8132e59c1af0",
+    "lk-231c679d-4077-4ee3-99ad-25c24c4550b4",
+    "lk-2506fe04-ecb9-42f5-902f-a7458866c951",
+    "lk-3c508680-2e09-480e-82db-6d233f9e828b",
+    "lk-7a10044c-5713-4c00-9ea1-17683ba775fe",
+    "lk-83bd2641-77cf-466b-905b-75ca36c61305",
+    "lk-864c8646-c0df-43cf-a00f-48977a8401b6",
+    "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+    "lk-8a43afdf-d5d4-459a-b13d-1fb56916d123",
+    "lk-dd9beca9-ab30-4b93-89a3-ae7ca7dbb224",
+    "lk-f66c303d-d462-49c7-9a03-8a66a57bbce8",
+    "lk-fd79c6da-eb90-40ae-b4a5-3c63867384b7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-143a0b41-0389-42cc-adf3-8132e59c1af0",
+      "inputSha256": "aa54ec932c1b2a12376d1c76422b6af157c44f0af3839b6d03e018759b807b5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label 'dewatering of existing constructions' narrows subrubric 53.5. The classification list (VLAREM II annex 1, rubric 53.5, archived version from 3 November 2026, unchanged in the archived future version from 26 September 2027) covers dewatering needed to make or keep possible the use or operation of constructions or grounds, or to carry out maintenance works on constructions on the site, split into 1° public roads, tunnels and public-transport infrastructure, 2° water management of mine-subsidence areas and 3° other purposes; the subsection heading of 5.53.6.1/1 also names maintenance works. The limitation calling this the 'VLAREM I wording' that was not checked is outdated: the list is annex 1 of VLAREM II and is archived.",
+          "proposedCorrection": "Describe the scope as 'dewatering needed for the use or operation of constructions or grounds or for maintenance works on them (subrubric 53.5)' and replace the VLAREM I limitation with a reference to the archived annex 1 rubric 53.5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bdcc50dda005d462ea79c6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 21 June 2024 beyond the archived Codex copy (not archived)",
+        "Referenced instruments not read: Soil Decree 27 October 2006, VLAREBO decree 14 December 2007, drinking-water decree 13 December 2002, art. 6 Environmental Permit Decree 25 April 2014, art. 2.4.1.1 VLAREM II (as relevant to this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "aa54ec932c1b2a12376d1c76422b6af157c44f0af3839b6d03e018759b807b5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish sectoral condition for operators of classified rubric 53.5 dewatering (including dewatering for maintenance works on constructions), which a Belgian construction company may operate in Flanders.",
+        "blind": true
+      },
+      "notes": "Signage duty and its drinking-water-decree exception match § 4, third subparagraph verbatim; actor 'exploitant' is named in the text. No other ACTIVE record states this rule. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    },
+    {
+      "propositionId": "lk-231c679d-4077-4ee3-99ad-25c24c4550b4",
+      "inputSha256": "a901b6102e3f01af695c011594cbe1fad07aed0ae7724001aef728b9a12562a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label 'dewatering of existing constructions' narrows subrubric 53.5. The classification list (VLAREM II annex 1, rubric 53.5, archived version from 3 November 2026, unchanged in the archived future version from 26 September 2027) covers dewatering needed to make or keep possible the use or operation of constructions or grounds, or to carry out maintenance works on constructions on the site, split into 1° public roads, tunnels and public-transport infrastructure, 2° water management of mine-subsidence areas and 3° other purposes; the subsection heading of 5.53.6.1/1 also names maintenance works. The limitation calling this the 'VLAREM I wording' that was not checked is outdated: the list is annex 1 of VLAREM II and is archived.",
+          "proposedCorrection": "Describe the scope as 'dewatering needed for the use or operation of constructions or grounds or for maintenance works on them (subrubric 53.5)' and replace the VLAREM I limitation with a reference to the archived annex 1 rubric 53.5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 21 June 2024 beyond the archived Codex copy (not archived)",
+        "Referenced instruments not read: Soil Decree 27 October 2006, VLAREBO decree 14 December 2007, drinking-water decree 13 December 2002, art. 6 Environmental Permit Decree 25 April 2014, art. 2.4.1.1 VLAREM II (as relevant to this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "a901b6102e3f01af695c011594cbe1fad07aed0ae7724001aef728b9a12562a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish sectoral condition for operators of classified rubric 53.5 dewatering (including dewatering for maintenance works on constructions), which a Belgian construction company may operate in Flanders.",
+        "blind": true
+      },
+      "notes": "Matches § 5, third subparagraph; the 1 July 2026 transition covers only lid 1 and 2, correctly stated. Art. 4.2.9.1 § 3, 3° e) repeats the same sentence for cascade discharges under rubric 3.8 (stated in lk-5a71b8f4); that is a separate provision with its own scope and permit proviso, not a true duplicate; a cross-reference would help. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    },
+    {
+      "propositionId": "lk-2506fe04-ecb9-42f5-902f-a7458866c951",
+      "inputSha256": "0ca864385a5eae255d41b15ea9464f21d22f9d11a372ff05ce536add8d817c87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label 'dewatering of existing constructions' narrows subrubric 53.5. The classification list (VLAREM II annex 1, rubric 53.5, archived version from 3 November 2026, unchanged in the archived future version from 26 September 2027) covers dewatering needed to make or keep possible the use or operation of constructions or grounds, or to carry out maintenance works on constructions on the site, split into 1° public roads, tunnels and public-transport infrastructure, 2° water management of mine-subsidence areas and 3° other purposes; the subsection heading of 5.53.6.1/1 also names maintenance works. The limitation calling this the 'VLAREM I wording' that was not checked is outdated: the list is annex 1 of VLAREM II and is archived.",
+          "proposedCorrection": "Describe the scope as 'dewatering needed for the use or operation of constructions or grounds or for maintenance works on them (subrubric 53.5)' and replace the VLAREM I limitation with a reference to the archived annex 1 rubric 53.5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 21 June 2024 beyond the archived Codex copy (not archived)",
+        "Referenced instruments not read: Soil Decree 27 October 2006, VLAREBO decree 14 December 2007, drinking-water decree 13 December 2002, art. 6 Environmental Permit Decree 25 April 2014, art. 2.4.1.1 VLAREM II (as relevant to this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "0ca864385a5eae255d41b15ea9464f21d22f9d11a372ff05ce536add8d817c87",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish sectoral condition for operators of classified rubric 53.5 dewatering (including dewatering for maintenance works on constructions), which a Belgian construction company may operate in Flanders.",
+        "blind": true
+      },
+      "notes": "Matches art. 5.53.6.1/1.4, first paragraph; arts. 5.53.3.1 and 5.53.3.2 read for context. The second paragraph (venting system not a tapping point) has no 53.5 record yet (the 53.2 equivalent is lk-bdd426a5); coverage gap only. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    },
+    {
+      "propositionId": "lk-3c508680-2e09-480e-82db-6d233f9e828b",
+      "inputSha256": "38850f01162b89b41251692e52b6d93fe641f3fd8463248bb466fd22a5ad6589",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label 'dewatering of existing constructions' narrows subrubric 53.5. The classification list (VLAREM II annex 1, rubric 53.5, archived version from 3 November 2026, unchanged in the archived future version from 26 September 2027) covers dewatering needed to make or keep possible the use or operation of constructions or grounds, or to carry out maintenance works on constructions on the site, split into 1° public roads, tunnels and public-transport infrastructure, 2° water management of mine-subsidence areas and 3° other purposes; the subsection heading of 5.53.6.1/1 also names maintenance works. The limitation calling this the 'VLAREM I wording' that was not checked is outdated: the list is annex 1 of VLAREM II and is archived.",
+          "proposedCorrection": "Describe the scope as 'dewatering needed for the use or operation of constructions or grounds or for maintenance works on them (subrubric 53.5)' and replace the VLAREM I limitation with a reference to the archived annex 1 rubric 53.5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bdcc50dda005d462ea79c6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 21 June 2024 beyond the archived Codex copy (not archived)",
+        "Referenced instruments not read: Soil Decree 27 October 2006, VLAREBO decree 14 December 2007, drinking-water decree 13 December 2002, art. 6 Environmental Permit Decree 25 April 2014, art. 2.4.1.1 VLAREM II (as relevant to this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "38850f01162b89b41251692e52b6d93fe641f3fd8463248bb466fd22a5ad6589",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish sectoral condition for operators of classified rubric 53.5 dewatering (including dewatering for maintenance works on constructions), which a Belgian construction company may operate in Flanders.",
+        "blind": true
+      },
+      "notes": "§ 3 return preference, quality requirements, permit proviso (second and third subparagraphs only) and eighteen-month rule (second subparagraph values only) correctly stated; kept together as one paragraph-level rule, acceptable. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    },
+    {
+      "propositionId": "lk-7a10044c-5713-4c00-9ea1-17683ba775fe",
+      "inputSha256": "b4f338612b5ac4d04498c218eb0298cd960c2b7ba4f6dd7cdd9aadb04e826dbc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label 'dewatering of existing constructions' narrows subrubric 53.5. The classification list (VLAREM II annex 1, rubric 53.5, archived version from 3 November 2026, unchanged in the archived future version from 26 September 2027) covers dewatering needed to make or keep possible the use or operation of constructions or grounds, or to carry out maintenance works on constructions on the site, split into 1° public roads, tunnels and public-transport infrastructure, 2° water management of mine-subsidence areas and 3° other purposes; the subsection heading of 5.53.6.1/1 also names maintenance works. The limitation calling this the 'VLAREM I wording' that was not checked is outdated: the list is annex 1 of VLAREM II and is archived.",
+          "proposedCorrection": "Describe the scope as 'dewatering needed for the use or operation of constructions or grounds or for maintenance works on them (subrubric 53.5)' and replace the VLAREM I limitation with a reference to the archived annex 1 rubric 53.5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bdcc50dda005d462ea79c6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 21 June 2024 beyond the archived Codex copy (not archived)",
+        "Referenced instruments not read: Soil Decree 27 October 2006, VLAREBO decree 14 December 2007, drinking-water decree 13 December 2002, art. 6 Environmental Permit Decree 25 April 2014, art. 2.4.1.1 VLAREM II (as relevant to this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "b4f338612b5ac4d04498c218eb0298cd960c2b7ba4f6dd7cdd9aadb04e826dbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish sectoral condition for operators of classified rubric 53.5 dewatering (including dewatering for maintenance works on constructions), which a Belgian construction company may operate in Flanders.",
+        "blind": true
+      },
+      "notes": "§ 4, first and second subparagraphs correctly stated, including the 20 m distance, the four alternative parcel conditions (at least one) and the risk-land carve-out; second subparagraph is a without-prejudice clause. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    },
+    {
+      "propositionId": "lk-83bd2641-77cf-466b-905b-75ca36c61305",
+      "inputSha256": "bf5671f1683d1ed2ea6116c78d8d432106a49d17725dd047af738f8ef7a72772",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label 'dewatering of existing constructions' narrows subrubric 53.5. The classification list (VLAREM II annex 1, rubric 53.5, archived version from 3 November 2026, unchanged in the archived future version from 26 September 2027) covers dewatering needed to make or keep possible the use or operation of constructions or grounds, or to carry out maintenance works on constructions on the site, split into 1° public roads, tunnels and public-transport infrastructure, 2° water management of mine-subsidence areas and 3° other purposes; the subsection heading of 5.53.6.1/1 also names maintenance works. The limitation calling this the 'VLAREM I wording' that was not checked is outdated: the list is annex 1 of VLAREM II and is archived.",
+          "proposedCorrection": "Describe the scope as 'dewatering needed for the use or operation of constructions or grounds or for maintenance works on them (subrubric 53.5)' and replace the VLAREM I limitation with a reference to the archived annex 1 rubric 53.5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 21 June 2024 beyond the archived Codex copy (not archived)",
+        "Referenced instruments not read: Soil Decree 27 October 2006, VLAREBO decree 14 December 2007, drinking-water decree 13 December 2002, art. 6 Environmental Permit Decree 25 April 2014, art. 2.4.1.1 VLAREM II (as relevant to this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "bf5671f1683d1ed2ea6116c78d8d432106a49d17725dd047af738f8ef7a72772",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish sectoral condition for operators of classified rubric 53.5 dewatering (including dewatering for maintenance works on constructions), which a Belgian construction company may operate in Flanders.",
+        "blind": true
+      },
+      "notes": "§ 5 lid 1-2 discharge order and last-resort sewer rule with the 1 July 2026 transition for activities permitted or acknowledged before 1 July 2025 are correct; that transition has now elapsed. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    },
+    {
+      "propositionId": "lk-864c8646-c0df-43cf-a00f-48977a8401b6",
+      "inputSha256": "5745437594730e233430f2cadf35a1a905376993f44eb44652296a772fe66982",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bdcc50dda005d462ea79c6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5745437594730e233430f2cadf35a1a905376993f44eb44652296a772fe66982",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical compound record on Flemish rubric 53.5 dewatering conditions relevant to construction companies; superseded by its successors.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record; original meaning retained and successor edges recorded for nine successors covering §§ 3-5 and art. 5.53.6.1/1.4, first paragraph, all verified against the archived text. Not the record to cite. Uncovered by any 53.5 record: § 2, § 4 fourth subparagraph first two sentences, art. 5.53.6.1/1.4 second paragraph. Attested non-blind: listed in knownReviewExposure. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    },
+    {
+      "propositionId": "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+      "inputSha256": "0e120f8b364b4233b644c322abb0c0805559b3df6b763a9a067015566964d00b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c2ca2bb2b687b1228c3b0499",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df66a17f420f743e8c0479df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4411380cae45dd9afbe2dacc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7731d5b223eff5621f830f7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7342487f745b6fe9297611e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1313a067a5d2c7e6b91dfc78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb61809fb5745631e5d644d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Municipal zoning plans, annexes 2C and 2.3.1 (not read)"],
+      "attestation": {
+        "propositionSha256": "0e120f8b364b4233b644c322abb0c0805559b3df6b763a9a067015566964d00b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish discharge condition for company wastewater without dangerous substances in the individually optimised outlying area, applicable to a construction company's classified site or depot discharging there.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.2.3.2 and 4.2.2.3.3 (versions from 1 August 2008), 4.2.2.1.1 (31 March 2012), 4.2.2.1 (23 February 2017) and 4.2.1.1 (8 April 2025) read in the archived Codex text and checked open-ended in the 13 December 2026 copy; quotations, conditions and deferred effect correct; art. 4.2.2.3.1 covers the other zones. No duplicate ACTIVE record of art. 4.2.2.3.2 found (lk-4ade900f states art. 4.2.2.3.3 alone, cross-referenced). Minor: art. 4.2.2.1 also bars eutrophying substances for surface-water discharges, not restated."
+    },
+    {
+      "propositionId": "lk-8a43afdf-d5d4-459a-b13d-1fb56916d123",
+      "inputSha256": "6da720968c3abf5b122df16877a46d1ca1f3ceda6b1345939c7382c4edda4e3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d39c921b1966fad187a5c447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052c41a519fa0dac1bcb47a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29bcdbf5c41399bc0d098737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a8abe9eb453e638317e326",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c173523186ba029dda012685",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREL art. 6, 7°, a), 1) and art. 5.53.3.3 § 6 VLAREM II not re-read"],
+      "attestation": {
+        "propositionSha256": "6da720968c3abf5b122df16877a46d1ca1f3ceda6b1345939c7382c4edda4e3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish construction-dewatering (subrubric 53.2) rule directly relevant to construction companies; historical record superseded by its successors.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record; art. 5.53.6.1.2 § 2 (version from 8 April 2025, open-ended in the 13 December 2026 Codex copy) read in full: placement by a VLAREL-recognised drilling company, reports by the third working day after placement and after dismantling, art. 5.53.3.3 § 6 for moved/added meters, and the transition for activities permitted/acknowledged before 1 July 2025 and started by 31 December 2026 are correctly stated. Successors lk-afbc099c, lk-237081c2, lk-4f5d24a7 exist as ACTIVE with SPLIT_FROM edges. Attested non-blind: listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-dd9beca9-ab30-4b93-89a3-ae7ca7dbb224",
+      "inputSha256": "678e79e91b005c427152af7ad2c4547d913c0476e422ea8482a1ca27ef28901f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label 'dewatering of existing constructions' narrows subrubric 53.5. The classification list (VLAREM II annex 1, rubric 53.5, archived version from 3 November 2026, unchanged in the archived future version from 26 September 2027) covers dewatering needed to make or keep possible the use or operation of constructions or grounds, or to carry out maintenance works on constructions on the site, split into 1° public roads, tunnels and public-transport infrastructure, 2° water management of mine-subsidence areas and 3° other purposes; the subsection heading of 5.53.6.1/1 also names maintenance works. The limitation calling this the 'VLAREM I wording' that was not checked is outdated: the list is annex 1 of VLAREM II and is archived.",
+          "proposedCorrection": "Describe the scope as 'dewatering needed for the use or operation of constructions or grounds or for maintenance works on them (subrubric 53.5)' and replace the VLAREM I limitation with a reference to the archived annex 1 rubric 53.5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bdcc50dda005d462ea79c6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 21 June 2024 beyond the archived Codex copy (not archived)",
+        "Referenced instruments not read: Soil Decree 27 October 2006, VLAREBO decree 14 December 2007, drinking-water decree 13 December 2002, art. 6 Environmental Permit Decree 25 April 2014, art. 2.4.1.1 VLAREM II (as relevant to this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "678e79e91b005c427152af7ad2c4547d913c0476e422ea8482a1ca27ef28901f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish sectoral condition for operators of classified rubric 53.5 dewatering (including dewatering for maintenance works on constructions), which a Belgian construction company may operate in Flanders.",
+        "blind": true
+      },
+      "notes": "Display of hours matches the last sentence of § 4, fourth subparagraph. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    },
+    {
+      "propositionId": "lk-f66c303d-d462-49c7-9a03-8a66a57bbce8",
+      "inputSha256": "2f23831e79de9c4da909102467d6a34573c4b06e971b197ecb191a25791bcab6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label 'dewatering of existing constructions' narrows subrubric 53.5. The classification list (VLAREM II annex 1, rubric 53.5, archived version from 3 November 2026, unchanged in the archived future version from 26 September 2027) covers dewatering needed to make or keep possible the use or operation of constructions or grounds, or to carry out maintenance works on constructions on the site, split into 1° public roads, tunnels and public-transport infrastructure, 2° water management of mine-subsidence areas and 3° other purposes; the subsection heading of 5.53.6.1/1 also names maintenance works. The limitation calling this the 'VLAREM I wording' that was not checked is outdated: the list is annex 1 of VLAREM II and is archived.",
+          "proposedCorrection": "Describe the scope as 'dewatering needed for the use or operation of constructions or grounds or for maintenance works on them (subrubric 53.5)' and replace the VLAREM I limitation with a reference to the archived annex 1 rubric 53.5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bdcc50dda005d462ea79c6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 21 June 2024 beyond the archived Codex copy (not archived)",
+        "Referenced instruments not read: Soil Decree 27 October 2006, VLAREBO decree 14 December 2007, drinking-water decree 13 December 2002, art. 6 Environmental Permit Decree 25 April 2014, art. 2.4.1.1 VLAREM II (as relevant to this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "2f23831e79de9c4da909102467d6a34573c4b06e971b197ecb191a25791bcab6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish sectoral condition for operators of classified rubric 53.5 dewatering (including dewatering for maintenance works on constructions), which a Belgian construction company may operate in Flanders.",
+        "blind": true
+      },
+      "notes": "Motor-vehicle tapping hours and permit proviso match § 4, fourth subparagraph. The same subparagraph's duties to take all possible measures against additional nuisance and to place tapping points at safely reachable places have no 53.5 record (53.2 equivalents lk-b74fca64, lk-db4db9d8 exist); coverage gap, not a defect of this record. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    },
+    {
+      "propositionId": "lk-fd79c6da-eb90-40ae-b4a5-3c63867384b7",
+      "inputSha256": "4d9b64cad8787c5781bbd920ec751954356cced34553134220de021833933f7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label 'dewatering of existing constructions' narrows subrubric 53.5. The classification list (VLAREM II annex 1, rubric 53.5, archived version from 3 November 2026, unchanged in the archived future version from 26 September 2027) covers dewatering needed to make or keep possible the use or operation of constructions or grounds, or to carry out maintenance works on constructions on the site, split into 1° public roads, tunnels and public-transport infrastructure, 2° water management of mine-subsidence areas and 3° other purposes; the subsection heading of 5.53.6.1/1 also names maintenance works. The limitation calling this the 'VLAREM I wording' that was not checked is outdated: the list is annex 1 of VLAREM II and is archived.",
+          "proposedCorrection": "Describe the scope as 'dewatering needed for the use or operation of constructions or grounds or for maintenance works on them (subrubric 53.5)' and replace the VLAREM I limitation with a reference to the archived annex 1 rubric 53.5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 21 June 2024 beyond the archived Codex copy (not archived)",
+        "Referenced instruments not read: Soil Decree 27 October 2006, VLAREBO decree 14 December 2007, drinking-water decree 13 December 2002, art. 6 Environmental Permit Decree 25 April 2014, art. 2.4.1.1 VLAREM II (as relevant to this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "4d9b64cad8787c5781bbd920ec751954356cced34553134220de021833933f7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish sectoral condition for operators of classified rubric 53.5 dewatering (including dewatering for maintenance works on constructions), which a Belgian construction company may operate in Flanders.",
+        "blind": true
+      },
+      "notes": "§ 5, fourth subparagraph correctly stated and correctly not deferred by the lid 1-2 transition. Verified against the archived Codex VLAREM II text (flemish-vlarem-ii-1995) arts. 5.53.6.1/1.1-1.4, identical in the dated copies of 10 and 13 December 2026 (open-ended versions from 8 April 2025); commencement of art. 25 of the amending decree of 21 June 2024 on 8 April 2025 confirmed by the ministerial decree of 30 September 2024 (archived). Annex 1 rubric 53.5 read in the archived 2026-11-03 and 2027-09-26 versions (unchanged)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 80dbd382e140e3f341fe88c5a4585bef286c152a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 80dbd382e140e3f341fe88c5a4585bef286c152a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.3
+    }
+  ],
+  "notes": "Blind attested true for the ten members not in knownReviewExposure (their text holds improver notes on the split but no review conclusion on these digests and does not name this session); false for lk-864c8646 and lk-8a43afdf. All member digests recomputed on origin/main 92e9103 and equal to the prepared digests."
+}

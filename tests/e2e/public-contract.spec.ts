@@ -17,9 +17,12 @@ test('the office marks a public contract, records a claim and sees its periods',
   await row.getByRole('button', { name: 'This is a public works contract' }).click();
   await expect(row.getByLabel('Contracting authority')).toBeFocused();
   await row.getByLabel('Contracting authority').fill('Town (synthetic)');
+  await expect(row.getByLabel('Kind of buyer')).toHaveValue('unknown');
+  await row.getByLabel('Kind of buyer').selectOption('undertaking');
   await row.getByLabel('Contract concluded on (optional)').fill('2026-02-02');
   await row.getByRole('button', { name: 'Save' }).click();
   await expect(row).toContainText('Guarantee of 5%.');
+  await expect(row).toContainText('on claims, payment and interest do not apply');
   await expect(row).toContainText('The thirty days to post the guarantee ended on 4 Mar 2026.');
 
   await row.getByRole('button', { name: 'Add a claim' }).click();

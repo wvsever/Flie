@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-fb07b75d-63ad-4805-b124-b2e7b8d51c19",
   "kind": "exception",
-  "title": "Historical transition exclusion for already closed facilities",
+  "title": "VLAREM II art. 5.2.6.10.1 § 2 (extractive waste, transitional rule): the transition periods of § 1 do not apply to extractive waste facilities that were closed on 1 May 2008",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,23 +15,93 @@
       "versionStart": "2008-08-25",
       "versionEnd": "",
       "quote": "§ 2. § 1 is niet van toepassing op afvalvoorzieningen die op 1 mei 2008 gesloten zijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-73e99e509109228d03df1c06",
+      "versionId": "",
+      "versionStart": "2008-08-25",
+      "versionEnd": "",
+      "quote": "ART. 5.2.6.10.1. (vanaf 2008-08-25)"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-3fd39da858d4c052495ee8b5",
+      "versionId": "",
+      "versionStart": "2008-08-25",
+      "versionEnd": "",
+      "quote": "§ 1. Een afvalvoorziening waaraan een vergunning is verleend of die al in bedrijf is op 1 mei 2008, moet uiterlijk op 1 mei 2012 aan de bepalingen van deze afdeling voldoen, behalve de afvalvoorzieningen, vermeld in artikel 5.2.6.8.1, § 1, die uiterlijk op 1 mei 2014 aan de bepalingen van deze afdeling moeten voldoen, en de voorzieningen, vermeld in artikel 5.2.6.7.1, § 4, die binnen de daar aangegeven termijnen aan de bepalingen van deze afdeling moeten voldoen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-bafafebf4adb1e49a3e2e706",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afdeling 5.2.6. Afval van winningsindustrieën]"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-16a809f212b3d35a4fe16c72",
+      "versionId": "",
+      "versionStart": "2008-08-25",
+      "versionEnd": "",
+      "quote": "§ 1. De bepalingen van deze afdeling zijn van toepassing op de inrichtingen, vermeld in rubriek 2.3.11 van de indelingslijst."
     }
   ],
   "actor": {
-    "text": "Party assessing waste facility transition",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an extractive waste facility (section 5.2.6, rubric 2.3.11) that was closed on 1 May 2008.",
+    "evidenceIds": ["e1", "e4", "e5"]
   },
   "action": {
-    "text": "Article 5.2.6.10.1 §1 does not apply to facilities closed on 1 May 2008.",
-    "evidenceIds": ["e1"]
+    "text": "Art. 5.2.6.10.1, § 1 does not apply to these facilities. That paragraph obliged facilities that were permitted or in operation on 1 May 2008 to comply with section 5.2.6 by 1 May 2012, those of art. 5.2.6.8.1, § 1 by 1 May 2014, and those of art. 5.2.6.7.1, § 4 within the periods set there.",
+    "evidenceIds": ["e1", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Section 5.2.6 covers waste from the extractive industries, the installations of rubric 2.3.11 of the classification list (art. 5.2.6.0.1, § 1). It does not cover other waste facilities or landfills.",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "The facility was closed on 1 May 2008. A facility that closed later does not fall under § 2; for some of these, § 3 sets aside certain provisions (lk-7cf6a7af-f853-4eb6-a486-a972c9e62d0a).",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The reference date, 1 May 2008, and the periods of 1 May 2012 and 1 May 2014 have passed. No facility can come under this rule any more by closing now.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule.",
-    "Historical date or transition, not a new future compliance deadline."
+    "Source: archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…). The archived copy with the versions in force on 13 December 2026 shows the same wording. Later amendments and the Belgian Official Gazette text were not checked.",
+    "Historical date or transition, not a new future compliance deadline.",
+    "§ 2 sets aside only § 1. It does not say whether other rules, such as permit conditions or aftercare, still apply to a closed facility. The text does not define here when a facility counts as closed.",
+    "The transition periods themselves are in lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2008-08-25",
+      "evidenceIds": ["e2", "e1"],
+      "note": "Start of the archived version of VLAREM II art. 5.2.6.10.1. The reference date in the text, 1 May 2008, is earlier than this version."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived text shows no end date. The reference date has passed, but the exclusion keeps its effect for facilities that met it. Later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

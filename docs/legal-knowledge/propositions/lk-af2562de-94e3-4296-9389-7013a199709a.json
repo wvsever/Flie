@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-af2562de-94e3-4296-9389-7013a199709a",
   "kind": "threshold",
   "title": "Brudalex art. 4.8.7 (future law from 13 August 2027, quality of recycled aggregates): mixing a batch of recycled aggregates with waste or better-quality materials to meet the quality conditions is prohibited; each batch meets the leaching limits for heavy metals (no leaching test needed if the total concentration meets the annex 22 limit) and the other annex 22 limits, specific PAH limits for asphalt granulate, recycled bituminous granulate and asphalt screening sand (exempt from the mineral-oil total limit), residential-zone intervention values of the soil ordinance for suspected contaminants not in annex 22, and at most 5.0 cm³/kg dry matter floating, 1.0% non-floating and 2.0% glass physical contaminants; aggregates in direct contact with groundwater meet the soil ordinance's remediation standards instead",
@@ -83,7 +83,8 @@
     "Archived Justel consolidation of the Brudalex decree of 1 December 2016 (SHA-256 97fb31bc…; text updated to 13 February 2025 per its header), Dutch text. Future law: applies from 13 August 2027, not on 9 December 2026. Annex 22 (limit values) was not read; the minister may adapt it by ministerial decree (§ 4).",
     "Point 4 contains an editing artefact in the archived text ('op basis; vervangen door, van eerdere onderzoeken'); the reading here follows the evident sense.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from brussels-brudalex-2016 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from brussels-brudalex-2016 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "LR5 improvement 2026-12-25: split into lk-3b057a62-00fa-4777-a522-1529e3062cdf (§ 1 mixing prohibition) and lk-3badba59-a773-4b64-94e0-c53dcd0a4c98 (§§ 2-3 quality conditions); both successors state the chapter 8 scope of art. 4.8.1 § 1 and the chapter 9 exclusion of art. 4.8.1 § 6. This record is kept unchanged as history."
   ],
   "secondOpinions": [
     {
@@ -93,5 +94,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: art. 4.8.7 § 1 is a prohibition (no mixing to meet the quality conditions), while §§ 2-3 set the cumulative quality conditions and the groundwater derogation. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-3b057a62-00fa-4777-a522-1529e3062cdf",
+      "lk-3badba59-a773-4b64-94e0-c53dcd0a4c98"
+    ]
+  }
 }

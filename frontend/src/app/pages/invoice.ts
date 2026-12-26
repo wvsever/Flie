@@ -248,6 +248,15 @@ const text = (form: FormData, name: string): string => {
           } @else {
             <section class="card" aria-labelledby="invoice-add-heading">
               <h2 id="invoice-add-heading">{{ i18n.t('invoices.addLine') }}</h2>
+              @if (kind() === 'other') {
+                <p class="small">
+                  <a
+                    routerLink="/invoices/price-revision"
+                    [queryParams]="{ invoice: detail.invoice.id }"
+                    >{{ i18n.t('priceRevision.line.link') }}</a
+                  >
+                </p>
+              }
               <div class="field">
                 <label class="field-label" for="line-kind">{{ i18n.t('invoices.lineKind') }}</label>
                 <select id="line-kind" [value]="kind()" (change)="chooseKind($event)">

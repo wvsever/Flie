@@ -11,18 +11,19 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { SiteRegion } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
-import { Session } from '../session/session.service';
 
 interface Choices {
   readonly pollutionLog?: boolean;
   readonly signRounds?: boolean;
   readonly pumpingLog?: boolean;
+  readonly energyEvidence?: boolean;
 }
 
 /**
- * On the site page: the ways to what stands there for the crew (BC80), and to the logs the company
- * switched on: pollution (BC84), signs on a site with a street permit (BC87) and pumping where the
- * Flemish rules may apply (BC88). Belgian sites only.
+ * On the site page: the ways to the tools recorded there (BC72), to what stands there for the crew
+ * (BC80), and to the logs the company switched on: pollution (BC84), signs on a site with a street
+ * permit (BC87) and pumping where the Flemish rules may apply (BC88); and to the energy evidence when
+ * the site's project keeps that list (BC62). Outside Belgium only the tools.
  */
 @Component({
   selector: 'flie-site-log-links',
@@ -53,25 +54,37 @@ interface Choices {
 export class SiteLogLinks implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
-  private readonly session = inject(Session);
   readonly siteId = input.required<string>();
   readonly country = input.required<string>();
   readonly region = input.required<SiteRegion | null>();
   private readonly choices = signal<Choices>({});
   private readonly permitted = signal(false);
+  private readonly energyList = signal(false);
 
   protected readonly links = computed(() => {
-    if (this.country() !== 'BE') return [];
+    const belgian = this.country() === 'BE';
     const { pollutionLog, signRounds, pumpingLog } = this.choices();
     const flemish = this.region() === null || this.region() === 'flanders';
     return [
-      { path: 'facilities', label: 'facilities.title', on: this.session.isAdmin() },
-      { path: 'pollution', label: 'pollution.title', on: pollutionLog === true },
-      { path: 'signs', label: 'signs.title', on: signRounds === true && this.permitted() },
-      { path: 'pumping', label: 'pumping.title', on: pumpingLog === true && flemish },
+      { path: 'tools', label: 'siteTools.title', on: true },
+      { path: 'facilities', label: 'facilities.title', on: belgian },
+      { path: 'pollution', label: 'pollution.title', on: belgian && pollutionLog === true },
+      {
+        path: 'signs',
+        label: 'signs.title',
+        on: belgian && signRounds === true && this.permitted(),
+      },
+      { path: 'pumping', label: 'pumping.title', on: belgian && pumpingLog === true && flemish },
+      { path: 'energy', label: 'energy.open', on: belgian && this.energyList() },
     ].filter(({ on }) => on) as readonly {
       readonly path: string;
-      readonly label: 'facilities.title' | 'pollution.title' | 'signs.title' | 'pumping.title';
+      readonly label:
+        | 'siteTools.title'
+        | 'facilities.title'
+        | 'pollution.title'
+        | 'signs.title'
+        | 'pumping.title'
+        | 'energy.open';
     }[];
   });
 
@@ -83,10 +96,21 @@ export class SiteLogLinks implements OnInit {
   private async load(): Promise<void> {
     const choices = await this.api.get<Choices>('/company-choices');
     this.choices.set(choices);
-    if (choices.signRounds !== true) return;
-    const { permits } = await this.api.get<{ permits: readonly unknown[] }>(
-      `/site-permits?worksiteId=${this.siteId()}`,
-    );
-    this.permitted.set(permits.length > 0);
+    const permits = async (): Promise<void> => {
+      const answer = await this.api.get<{ permits: readonly unknown[] }>(
+        `/site-permits?worksiteId=${this.siteId()}`,
+      );
+      this.permitted.set(answer.permits.length > 0);
+    };
+    const energy = async (): Promise<void> => {
+      const answer = await this.api.get<{ parts: readonly unknown[] | null }>(
+        `/worksites/${this.siteId()}/energy-evidence`,
+      );
+      this.energyList.set(answer.parts !== null);
+    };
+    await Promise.allSettled([
+      choices.signRounds === true ? permits() : undefined,
+      choices.energyEvidence === true ? energy() : undefined,
+    ]);
   }
 }

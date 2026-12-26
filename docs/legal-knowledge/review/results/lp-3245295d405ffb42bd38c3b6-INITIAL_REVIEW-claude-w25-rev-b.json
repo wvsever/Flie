@@ -1,0 +1,645 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3245295d405ffb42bd38c3b6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "5799fa08152963ca262f0f36f023683f9c7cf215",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:51:47Z",
+  "assigned": [
+    "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+    "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+    "lk-50472125-f40c-4fac-849b-855fe40a869f",
+    "lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b",
+    "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+    "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+    "lk-783027f4-8a6a-4c86-9020-33f16ea58c08",
+    "lk-8c77a728-0fdd-4533-92af-0dba058a63ab",
+    "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+    "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+      "inputSha256": "d8bd521f4a8635a317475988ae17775e2bf40faac6b0256b20eca3a343e6e89c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e14", "e15", "e16", "e21", "e22", "e23"],
+          "explanation": "The record joins separately amendable rules with different actors and triggers: the holder's right to an extension keeping all spaces against the charge (13ter § 2, holder, during the running permit), the authority's discretionary power to issue a new permit at expiry with the Government's power to limit its duration and the unresolved NL/FR timing (13ter § 3, authority, at expiry), and the optional derogation request of 13ter § 4 together with the general application-file duties for any derogation under art. 2.3.54 § 4 (inserted arts. 48 § 1 and 62 § 3, 4°, and the more-than-ten-spaces impact assessment). Listing the derogation file duties under conditions makes them read as cumulative conditions of keeping excess spaces, although they apply only where a derogation is requested and apply to every derogation request, not only to 13ter holders.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) art. 13ter § 2 (extension with all spaces kept against the art. 2.3.55 charge, with the art. 62 § 6 partial-refusal context), (b) art. 13ter § 3 (new permit at expiry, NL/FR divergence, Government duration limit), (c) art. 13ter § 4 (derogation may be invoked; number of spaces to reallocate; no § 3 duration limit for derogation spaces); keep the art. 48 § 1 / 62 § 3, 4° / 2.3.54 § 4 report duties in a separate derogation-procedure record or as context only.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "evidenceIds": ["e21", "e22", "e24", "e25"],
+          "explanation": "Art. 4.1.1 also inserts derogation content duties into arts. 18 § 2, 26 and 37 of the 1997 ordinance (§§ 5-7), including the recognised-person rule above ten spaces in art. 37; the record cites only arts. 48 § 1 and 62 § 3 as if they were the general permit-file rule, without stating which application types each article governs (the 1997 ordinance is not archived).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name arts. 18, 26 and 37 as well, or state that the article governing the file depends on the permit class and is not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4e081732cb1019a5445fade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5369be22c8aada4a914f7689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9624af50e97b094757a5d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a7abdd1dc5ac721240cee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c25bc039f1a61bd5adcbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2064ac05f420f5837e3ff6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 5 June 1997 on environmental permits (consolidated, NL/FR): not archived; whether inserted art. 13ter and arts. 18, 26, 37, 48 and 62 still stand unchanged not verified.",
+        "Brussels ordinance of 6 July 2022 (published 8 September 2022) amending CoBrACE arts. 2.3.51-2.3.52: listed by Justel, not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "d8bd521f4a8635a317475988ae17775e2bf40faac6b0256b20eca3a343e6e89c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region environmental-permit rule for office or client car parks with excess spaces; indirect relevance to a construction company.",
+        "blind": true
+      },
+      "notes": "Verified art. 4.1.1 § 4 (inserted art. 13ter §§ 1-4) NL and FR, §§ 8-9 (arts. 48 § 1 and 62), arts. 2.3.51, 2.3.52, 2.3.54 and 4.3.1 § 3 and the art. 4.4.1 Justel note. Quotations accurate; the NL/FR divergence on 13ter § 3 is real and correctly left unresolved."
+    },
+    {
+      "propositionId": "lk-0e477f84-9dd6-4184-a93d-bdb75cd820e5",
+      "inputSha256": "d8684a7cfb70a8afa7e18f2810752fa174a5f0e207eb54d6cdecef9c0f854827",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON edge for the chapter 8 scope points to lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on main is itself retired (lifecycle SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a, lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1). The scope is restated here with quoted evidence (art. 4.8.1 §§ 1, 5-7), so the rule itself is unaffected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Repoint the scope edge to the active successors that hold art. 4.8.1 §§ 1-3 and § 5.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e09bfb412663a20dd55ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6119eeb7a4a70e2a61e28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acebd09b5b612318ffb3d40f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9c3a053333f978c381ad1ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9"
+      },
+      "unreadSources": [
+        "Ordinance of 5 June 1997 on environmental permits (consolidated): not archived; registration conditions and any later change not read.",
+        "Brussels Government decree of 24 October 2024 (BESL 2024-10-24/16) as published: own transitional provisions not archived.",
+        "Brudalex annex 20 (minimum form content): not in the archived consolidation.",
+        "French text of Brudalex: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "d8684a7cfb70a8afa7e18f2810752fa174a5f0e207eb54d6cdecef9c0f854827",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region duty for operators of crushers of construction and demolition rubble, which demolition contractors may operate.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations describe earlier review conclusions on its predecessor or earlier revision; the law was verified independently in the archived text. Art. 4.8.3 § 5 quoted correctly; in force 1 August 2025; art. 4.8.5 (and 4.8.6 § 2 standing-affiliation duty) future law from 13 August 2027. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-50472125-f40c-4fac-849b-855fe40a869f",
+      "inputSha256": "157c1ec72e8c71dcd3df2ac381d6f7b3d9a3c3edfeb130a776f445d0c8d34440",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e4"],
+          "explanation": "The condition states the art. 204 period as two years from the issue of the certificate; art. 204 § 2 suspends the certificate and that two-year period for a mixed project until a final environmental certificate is obtained (stated in the target lk-d6519cd9-5b6b-4cf4-9b1b-0746765a2c6f, not here).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'subject to the art. 204 § 2 suspension for mixed projects' or refer to the dependency for the period.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ac4efe40d47e88d026e4c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d6519cd9-5b6b-4cf4-9b1b-0746765a2c6f": "02830cdeadf3137db7525429ed991596cc8308691ef85529115b6e183e498b2a"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code: not archived.",
+        "Annexes A and B of the Code and arts. 175/2 ff. and 175/15 ff.: not re-read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "157c1ec72e8c71dcd3df2ac381d6f7b3d9a3c3edfeb130a776f445d0c8d34440",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels urban planning permit procedure applying to construction projects with a prior planning certificate.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations describe earlier review conclusions on its predecessor or earlier revision; the law was verified independently in the archived text. Art. 205 § 2 quoted verbatim and inserted by ORD 2017-11-30/19 art. 183 in force 1 September 2019; arts. 204-205 identical in the later archived recopy on main (not cited)."
+    },
+    {
+      "propositionId": "lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b",
+      "inputSha256": "c96772fca606ed8817b9bd7bcda5326177bcea343bca3e02bb08ca5333f1d0a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-499ac9397219a75b8466f424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9009d272fb4fd9b48083387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-673d574fc6a45ed59149b7e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8396367cbb4965c960513e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f75a1dcf9d75403cb114c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b8541450932728292c2c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb49c51635a1563937dfca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56c7a9d9ec2c19527654f9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c7498fd8f9f15c46b534e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a702f06902d2b58e7f37fa6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 1 October 2026 setting the entry into force of the decree of 10 July 2026: not read.",
+        "Belgian Official Gazette text of the decree of 10 July 2026: Justel copy read, Gazette PDF not read."
+      ],
+      "attestation": {
+        "propositionSha256": "c96772fca606ed8817b9bd7bcda5326177bcea343bca3e02bb08ca5333f1d0a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish operators of first- or designated second-class classified installations, which construction companies may operate (e.g. depots, crushers, storage).",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations describe earlier review conclusions on its predecessor or earlier revision; the law was verified independently in the archived text. DABM art. 3.2.1 §§ 1-4 (from 3 November 2026) matches art. 5 of the decree of 10 July 2026; no future version listed; no active duplicate of §§ 1-3 found (lk-83095565 holds §§ 4-5)."
+    },
+    {
+      "propositionId": "lk-5f6e1832-311f-4b6f-96d9-50b8e827d823",
+      "inputSha256": "090683db19db0398548d9e7d62fdc62c5ef623bdd86ad589487dbe6c9db7a0ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON edge for the chapter 8 scope points to lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on main is itself retired (lifecycle SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a, lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1). The scope is restated here with quoted evidence (art. 4.8.1 §§ 1, 5-7), so the rule itself is unaffected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Repoint the scope edge to the active successors that hold art. 4.8.1 §§ 1-3 and § 5.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd2d005368bc30435023c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6119eeb7a4a70e2a61e28b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9",
+        "lk-70015619-4f26-4909-8d8f-ab850f25c646": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014",
+        "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb": "fa41fb0bd898f0476e2d2b2a109d8a4796508f0b6af5bd20433c0c6c2c24ea49"
+      },
+      "unreadSources": [
+        "Ordinance of 5 June 1997 on environmental permits (consolidated): not archived; registration conditions and any later change not read.",
+        "Brussels Government decree of 24 October 2024 (BESL 2024-10-24/16) as published: own transitional provisions not archived.",
+        "Brudalex annex 20 (minimum form content): not in the archived consolidation.",
+        "French text of Brudalex: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "090683db19db0398548d9e7d62fdc62c5ef623bdd86ad589487dbe6c9db7a0ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Capital Region application duties for crusher permits or registrations, relevant to demolition contractors.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations describe earlier review conclusions on its predecessor or earlier revision; the law was verified independently in the archived text. Art. 4.8.3 §§ 1-4 quoted correctly; art. 3.1.3 summary checked against the archived article; 3.1.4 §§ 1-2 are the general forms that the crusher form replaces."
+    },
+    {
+      "propositionId": "lk-70015619-4f26-4909-8d8f-ab850f25c646",
+      "inputSha256": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON edge for the chapter 8 scope points to lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on main is itself retired (lifecycle SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a, lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1). The scope is restated here with quoted evidence (art. 4.8.1 §§ 1, 5-7), so the rule itself is unaffected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Repoint the scope edge to the active successors that hold art. 4.8.1 §§ 1-3 and § 5.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6119eeb7a4a70e2a61e28b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9"
+      },
+      "unreadSources": [
+        "Ordinance of 5 June 1997 on environmental permits (consolidated): not archived; registration conditions and any later change not read.",
+        "Brussels Government decree of 24 October 2024 (BESL 2024-10-24/16) as published: own transitional provisions not archived.",
+        "Brudalex annex 20 (minimum form content): not in the archived consolidation.",
+        "French text of Brudalex: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "442c1471934ba5ebe72df9f65cc7f6c01faff53c0405e338acb9c7287e752014",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition contractors operating mobile crushers on Brussels building and demolition sites.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations describe earlier review conclusions on its predecessor or earlier revision; the law was verified independently in the archived text. Art. 4.8.2 § 2 quoted verbatim; art. 4.8.4 § 3 (site-only rubble) is future law from 13 August 2027, as noted."
+    },
+    {
+      "propositionId": "lk-783027f4-8a6a-4c86-9020-33f16ea58c08",
+      "inputSha256": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c3aced08615a1cc32c86673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a6d192b84dcdb5e83ea6b86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d06f68e6f91a5127c2d98cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c3a4e6ec867ac8165b6d9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREBO title III, chapter XIII: not read for this record.",
+        "Authentic Belgian Official Gazette texts of VLAREM II amendments: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish rubric 60 pit-filling installations receiving excavated soil, which construction companies deliver to or operate.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations describe earlier review conclusions on its predecessor or earlier revision; the law was verified independently in the archived text. Art. 5.60.3 § 4 (from 1 April 2019) and art. 5.60.1 verified; rubric 60 row and exclusions verified in the 3 November 2026 annex. No other active record holds § 4 (lk-501532f6 is MERGED; Omgevingshandhavingsbesluit records concern sanctions)."
+    },
+    {
+      "propositionId": "lk-8c77a728-0fdd-4533-92af-0dba058a63ab",
+      "inputSha256": "2fc07d960ec898ac826cd36ed381263c2add7e744baf7b5fe3aa15f28dffc31a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "evidenceIds": ["e1", "e7"],
+          "explanation": "applicationFrom is set to 2026-11-03, the start of the quoted rubric 60 annex version, although the operative rule of art. 5.60.3 § 2 stands in its version from 1 April 2019; the note explains this, but a structured consumer reading only the value would treat the acceptance conditions as not applying before 3 November 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set applicationFrom to 2019-04-01 for § 2, or mark it as the earliest verified date of the scope wording only.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a6d192b84dcdb5e83ea6b86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d06f68e6f91a5127c2d98cd6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e190dba2-f7b8-4b78-8cf2-1c9301b0a385": "b3190b43b30405ea083b2a7af868f6592097d3426dc6a2967485c5a697df5cd1"
+      },
+      "unreadSources": [
+        "VLAREBO title III, chapter XIII (use and traceability of soil materials): not read.",
+        "Authentic Belgian Official Gazette texts of VLAREM II amendments: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "2fc07d960ec898ac826cd36ed381263c2add7e744baf7b5fe3aa15f28dffc31a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish rubric 60 pit-filling installations receiving excavated soil from construction sites.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations describe earlier review conclusions on its predecessor or earlier revision; the law was verified independently in the archived text. Art. 5.60.3 § 2 verbatim; no permit reservation in § 2, correctly stated; art. 5.60.2 (from 26 November 2022) checked for the dependency."
+    },
+    {
+      "propositionId": "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+      "inputSha256": "23b826eee887e7e7dc4864b8b7f27ba2fb101174b871217e92446c6988188384",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f595df2caef1ad2cdd0abf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5": "5405ce6984f4a6fea43ff2728413e8ad43051dbbe38f0fb7f05cf3f55f13171a"
+      },
+      "unreadSources": [
+        "French text of the Brussels Planning Code: not archived.",
+        "Brussels Government decree of 9 July 2026 (BESL 2026-07-09/28): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "23b826eee887e7e7dc4864b8b7f27ba2fb101174b871217e92446c6988188384",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels annex B construction projects needing an impact report; the scoping opinion is an optional pre-application step.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations describe earlier review conclusions on its predecessor or earlier revision; the law was verified independently in the archived text. Checked the HTML paragraph breaks of art. 175/16: the 2026 paragraph derogates from the fourth paragraph (later-request rule), as the record says; art. 12/1 counting verified; text identical in the later recopy on main (not cited)."
+    },
+    {
+      "propositionId": "lk-cc9dabfc-c795-4a70-9abf-4275a6f469cb",
+      "inputSha256": "fa41fb0bd898f0476e2d2b2a109d8a4796508f0b6af5bd20433c0c6c2c24ea49",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The DEPENDS_ON edge for the chapter 8 scope points to lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa, which on main is itself retired (lifecycle SPLIT into lk-1f2d4473-79e6-4f20-8ea6-81ce00f6c51a, lk-f8f98f3c-f849-4f37-9ef9-fee2dbf301f2 and lk-ea1f6703-466f-4629-abd5-23a848b5a1a1). The scope is restated here with quoted evidence (art. 4.8.1 §§ 1, 5-7), so the rule itself is unaffected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Repoint the scope edge to the active successors that hold art. 4.8.1 §§ 1-3 and § 5.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4af54cb81c573440ef962d58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f9987fce4c41dd4bedde18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c73ae428f0b4152ed934a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa75306343117f24b960be",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b87d920d-5f09-43a2-ad79-8b7cc37f0daa": "ab6a2e304047b1ac9f3f0c7db2b7281cc504df5781b164e06d078e7a9feb18d9",
+        "lk-349a1333-7f41-4ac3-aee0-3d21d7aab860": "06c0c40276905ecff29028e91e6526bb234cce3d418083db0ee7fb410f09a1c0"
+      },
+      "unreadSources": [
+        "Ordinance of 5 June 1997 on environmental permits (consolidated): not archived; registration conditions and any later change not read.",
+        "Brussels Government decree of 24 October 2024 (BESL 2024-10-24/16) as published: own transitional provisions not archived.",
+        "Brudalex annex 20 (minimum form content): not in the archived consolidation.",
+        "French text of Brudalex: not archived.",
+        "Current consolidated Brussels classification list of 4 March 1999 (rubric 48): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "fa41fb0bd898f0476e2d2b2a109d8a4796508f0b6af5bd20433c0c6c2c24ea49",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels fixed crushers for construction and demolition rubble, operated by recycling or demolition companies.",
+        "blind": false
+      },
+      "notes": "Not blind: the record's own limitations describe earlier review conclusions on its predecessor or earlier revision; the law was verified independently in the archived text. Art. 4.8.2 § 1 quoted verbatim; in force 1 August 2025."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ],
+  "notes": "Blind attested only for lk-0bbbee60 (its own text shows no earlier review conclusion); the nine others carry earlier review conclusions in their limitations. Law verified in the archived sources at the base snapshot; sources unchanged on current main."
+}

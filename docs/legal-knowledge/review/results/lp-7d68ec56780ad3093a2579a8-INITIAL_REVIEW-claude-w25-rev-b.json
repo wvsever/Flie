@@ -1,0 +1,918 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7d68ec56780ad3093a2579a8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T03:09:20Z",
+  "completedAt": "2026-12-26T03:14:14Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-d5a3b8f3-c5ca-43ab-af76-f2c871c1d9e3",
+    "lk-d847f682-d00d-4c44-849b-4b89ef732c61",
+    "lk-e095b416-c2d8-41cd-a41e-40f393291799",
+    "lk-e269a1ac-f9cb-4b6c-a821-35b8068c891a",
+    "lk-e34af287-c91e-49db-8572-e6e8d1b72bc8",
+    "lk-e6d123af-b0a2-42de-9a65-c52e7c89d51b",
+    "lk-e87132dc-5295-4211-8674-9c2fe451b7af",
+    "lk-ea8a7c63-ec21-426a-b6e8-90d8f4ea6131",
+    "lk-ec121e96-ec45-4df8-92c7-aa9e2ca53801",
+    "lk-f0aa3c57-f3bc-497e-8ab6-a8f20a5f2ee3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d5a3b8f3-c5ca-43ab-af76-f2c871c1d9e3",
+      "inputSha256": "3d34c20e4555e9e5675587a16a53860bc74844a4a42c861e74a00ab21dca3ad0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex I general principle 2 makes an essential health and safety requirement apply only where the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and principle 3 allows that, given the state of the art, the objective may only be pursued as far as possible. The record states the design requirement without these qualifiers.",
+          "proposedCorrection": "Add a condition or limitation citing Annex I general principles 2 and 3 (hazard present; state of the art).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34ccaa1c6d3a6e580c6718e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb5932ddcbf0dae8a0629f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a40ed350dc690956c1f770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "3d34c20e4555e9e5675587a16a53860bc74844a4a42c861e74a00ab21dca3ad0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex I 2.4.5.1 (added by Directive 2009/127/EC, M2) quoted exactly; 2.4.1 definition and 2.4 scope read; manufacturer actor matches Art. 5(1)(a). No ACTIVE duplicate found. Low construction relevance."
+    },
+    {
+      "propositionId": "lk-d847f682-d00d-4c44-849b-4b89ef732c61",
+      "inputSha256": "5d05963a2c04b589044aba89b2b3ad8c563c60c8c4861fac66aacda4e1d3c674",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex I general principle 2 makes an essential health and safety requirement apply only where the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and principle 3 allows that, given the state of the art, the objective may only be pursued as far as possible. The record states the design requirement without these qualifiers.",
+          "proposedCorrection": "Add a condition or limitation citing Annex I general principles 2 and 3 (hazard present; state of the art).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b22e0002183a0e61222d75ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ce1c2c4c0402e201ec1f653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83c5b0a4c03a06713f95fa78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "5d05963a2c04b589044aba89b2b3ad8c563c60c8c4861fac66aacda4e1d3c674",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex I 4.1.2.8.2 first paragraph quoted exactly; Part 4 lifting-hazard scope read. Trip-hazard sentence and guard rules (lk-8a2cc747) are separate rules; no duplicate."
+    },
+    {
+      "propositionId": "lk-e095b416-c2d8-41cd-a41e-40f393291799",
+      "inputSha256": "e3272ece1c2db6b7c1fa43fe9d3e4b564419ff4ddd51ac9a88102b0373da0071",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex VII A point 2, second paragraph, says the file need not be located in the Community or permanently in material form, but the person designated in the EC declaration must be able to assemble it and make it available within a time commensurate with its complexity; point 3 makes failure to present it on a reasoned request a possible ground for doubting conformity. The record omits how the availability duty is met.",
+          "proposedCorrection": "Add a condition or limitation stating the second paragraph of Annex VII A point 2 (location, material form, assembly by the designated person within a reasonable time).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-165a0960e5787b5dfc9dbb52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc1b5ad6526b973ee4cc019",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d072b41dd7eb81ac3a8e47cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-755e353b8734af93a09a6378",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "e3272ece1c2db6b7c1fa43fe9d3e4b564419ff4ddd51ac9a88102b0373da0071",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex VII A point 2 quoted exactly; Art. 5(1)(b) read. lk-6a2f147d covers Art. 13 partly completed machinery and lk-b667c243 Art. 5(1)(b) availability before placing; neither states this retention rule, so no duplicate."
+    },
+    {
+      "propositionId": "lk-e269a1ac-f9cb-4b6c-a821-35b8068c891a",
+      "inputSha256": "924aeb2904f6d4bd8a55d8a24a62b3b869be5675d9a643893c27e47dad584d3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex I general principle 2 makes an essential health and safety requirement apply only where the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and principle 3 allows that, given the state of the art, the objective may only be pursued as far as possible. The record states the design requirement without these qualifiers.",
+          "proposedCorrection": "Add a condition or limitation citing Annex I general principles 2 and 3 (hazard present; state of the art).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "924aeb2904f6d4bd8a55d8a24a62b3b869be5675d9a643893c27e47dad584d3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex I 3.3.2 second paragraph quoted exactly; Part 3 mobility scope and 3.1.1 driver definition read. Following sentences (other parts; travel only in safe position) are separate rules. No duplicate."
+    },
+    {
+      "propositionId": "lk-e34af287-c91e-49db-8572-e6e8d1b72bc8",
+      "inputSha256": "fb4964cca802d83c4a3f12da7d70ed20af216facc91323f3f1c4bdd0d89d1436",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex I general principle 2 makes an essential health and safety requirement apply only where the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and principle 3 allows that, given the state of the art, the objective may only be pursued as far as possible. The record states the design requirement without these qualifiers.",
+          "proposedCorrection": "Add a condition or limitation citing Annex I general principles 2 and 3 (hazard present; state of the art).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a40ed350dc690956c1f770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "fb4964cca802d83c4a3f12da7d70ed20af216facc91323f3f1c4bdd0d89d1436",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex I 3.3.1 third paragraph quoted exactly with fixed-position exception; Part 3 scope in e2. No duplicate."
+    },
+    {
+      "propositionId": "lk-e6d123af-b0a2-42de-9a65-c52e7c89d51b",
+      "inputSha256": "10f4acc64b888a6cee04355727a16408d0c9ee6768190ff88907a77d02381b16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-241683d68744746965522f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d911b07c1b2c4e88260444",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d4234b5a2521172750695ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "10f4acc64b888a6cee04355727a16408d0c9ee6768190ff88907a77d02381b16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex II 1.A item 2 quoted exactly; Art. 5(1)(e) requires the declaration. The parallel Annex II 1.B item 2 for declarations of incorporation is a separate rule. No duplicate."
+    },
+    {
+      "propositionId": "lk-e87132dc-5295-4211-8674-9c2fe451b7af",
+      "inputSha256": "b5d9e35df740be60ca04aa983f4bed35c14dce4c5ccd89f30be878b3f4b3e17d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eac84e920379f74701b5735",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "b5d9e35df740be60ca04aa983f4bed35c14dce4c5ccd89f30be878b3f4b3e17d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex I 1.7.4.2(u) uncertainty, operating-condition and method sentences and the specific-directive exception quoted exactly. General principle 2 applies 1.7.4 in any case. lk-ce59c51c is the Regulation counterpart, not a duplicate."
+    },
+    {
+      "propositionId": "lk-ea8a7c63-ec21-426a-b6e8-90d8f4ea6131",
+      "inputSha256": "629b8ee4747664ac19c313e878c050fe633be0e093c74515f45aa5abc8c91f1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a431b80d0c0a20805d0e8622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "629b8ee4747664ac19c313e878c050fe633be0e093c74515f45aa5abc8c91f1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex I 1.7.4.2(u) first indent quoted exactly; 70 dB(A) boundary (above: state value; at or below: state that) correct; emission value, not exposure limit. C-weighted and sound power indents are separate records. No duplicate."
+    },
+    {
+      "propositionId": "lk-ec121e96-ec45-4df8-92c7-aa9e2ca53801",
+      "inputSha256": "807ceefcdc3167e25842dafae45b4582d6dc9ddd7c122dc64176858d8f38a16c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-755e353b8734af93a09a6378",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d72dc514ad8421b5ebc8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbc1b5ad6526b973ee4cc019",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "807ceefcdc3167e25842dafae45b4582d6dc9ddd7c122dc64176858d8f38a16c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex VI first paragraph quoted exactly; Art. 2(g) definition read. Art. 13 duty to draw up the instructions is lk-6a2f147d, a different rule. No duplicate."
+    },
+    {
+      "propositionId": "lk-f0aa3c57-f3bc-497e-8ab6-a8f20a5f2ee3",
+      "inputSha256": "8cefff7652f8c7a3045e0ea650796f3e6ab1b251926a67ee627765b7b15de05b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Directive 2006/42/EC is in force on the assessment date, but Regulation (EU) 2023/1230 Article 51(2) repeals it with effect from 20 January 2027 (date as corrected by C1) and Article 54 applies the Regulation from that date; Article 52(1) protects making available of products placed on the market under the Directive before that date. The record carries no legalValidity, and its limitation names the transition only generally, so the end of this rule's force is not recorded.",
+          "proposedCorrection": "Add legalValidity with applicationUntil 2027-01-20 (exclusive; last day 19 January 2027) citing Regulation (EU) 2023/1230 Articles 51(2) and 54, and the Article 52(1) transitional rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3a40ed350dc690956c1f770",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ccaa1c6d3a6e580c6718e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eb5932ddcbf0dae8a0629f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery): not archived, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "8cefff7652f8c7a3045e0ea650796f3e6ab1b251926a67ee627765b7b15de05b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer or authorised-representative product duty under Directive 2006/42/EC, in force until 19 January 2027; it binds a Belgian construction company only when it acts as manufacturer (including building machinery for its own use), not as employer or user.",
+        "blind": true
+      },
+      "notes": "Annex I 2.4.10(e) quoted exactly; 2.4 scope read. No duplicate. Low construction relevance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.3
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

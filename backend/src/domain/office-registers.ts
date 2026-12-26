@@ -41,6 +41,8 @@ export interface RegisterSpec {
   readonly max: number;
   /** The company choice without which nothing is listed, added or changed. */
   readonly choice?: 'workerItems';
+  /** Keeps where a line was before, in `tool_places` (BC72). */
+  readonly keepsPlaces?: true;
   readonly check?: (fields: RegisterFields) => Problem | null;
 }
 
@@ -197,6 +199,7 @@ export const REGISTERS = {
     audit: ['kind', 'ownership', 'hireEndsOn', 'goneOn'],
     order: 'gone_on IS NOT NULL, name COLLATE NOCASE, id',
     max: 2000,
+    keepsPlaces: true,
     check: (fields) => {
       if (fields['worksiteId'] !== null && fields['vehicleId'] !== null)
         return ['vehicleId', 'one-of'];

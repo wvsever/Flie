@@ -18,6 +18,8 @@ const ADVANCE: PublicAdvance = {
   documentsBasisPoints: null,
   vat: '21',
   ownSetOff: false,
+  higherAdvance: false,
+  higherBasisPoints: null,
   askedOn: null,
   receivedOn: null,
   receivedCents: null,
@@ -53,6 +55,35 @@ describe('the advance on a public contract (BC81)', () => {
     expect(outcome({}, 'micro', 1_000_000_000, 1_000_000_000).amounts).toMatchObject([
       { amountCents: ADVANCE_CAP_CENTS, capped: true },
     ]);
+  });
+
+  it('gives a higher advance up to half of the contract, without VAT and without the cap', () => {
+    const higher = { higherAdvance: true, higherBasisPoints: 4000 };
+    // Neither a large company, a short contract nor another authority plays a part.
+    const facts = { ...higher, durationTenths: 10, authorityKind: 'other' } as const;
+    expect(outcome(facts, 'large', 100_000_000, 100_000_000)).toMatchObject({
+      kind: 'higher',
+      notDue: null,
+      amounts: [],
+      higher: { limitCents: 50_000_000, grantedCents: 40_000_000 },
+    });
+    expect(outcome({ higherAdvance: true }).higher).toEqual({
+      limitCents: 20_000_000,
+      grantedCents: null,
+    });
+    expect(outcome(higher, null, null).higher).toBeNull();
+    expect(outcome(higher, 'small', 2_900_000, 2_999_999)).toMatchObject({
+      kind: 'documents',
+      notDue: 'small-value',
+      higher: null,
+    });
+    expect(
+      setOffSteps({
+        advance: { ...ADVANCE, ...higher },
+        valueCents: 100_000_000,
+        claimedCents: 60_000_000,
+      }),
+    ).toBeNull();
   });
 
   it('names what is missing and shows no amount then', () => {

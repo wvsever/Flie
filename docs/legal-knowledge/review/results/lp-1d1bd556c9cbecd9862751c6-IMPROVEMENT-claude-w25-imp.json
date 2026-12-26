@@ -1,0 +1,848 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1d1bd556c9cbecd9862751c6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "672642ae5213b4dbbc75035688e2925921de6d76",
+  "startedAt": "2026-12-25T20:15:30Z",
+  "completedAt": "2026-12-25T20:34:19Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ],
+  "assigned": [
+    "lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80",
+    "lk-b31c1f70-5e8d-440e-a5d0-acccc9e62d00",
+    "lk-b90a71b4-c8fe-4ce0-86f2-763f02c89725",
+    "lk-ba284db2-2b1b-4861-ab42-f38da7c49b13",
+    "lk-bc0c5469-cbe9-4036-a6b0-5df8a7c49b06"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80",
+      "inputSha256": "3524fe53e13be30fee84461aafa3e141de7b3cad1eeb6f78db72357f24a5e383",
+      "outputSha256": "fcbd56c9eb805c65222874e3b4897779d467c3c8f0cfcf998da3e63a02a3134f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.53.1.2 (Codex 13 Dec 2026, version from 6 Oct 2024, unchanged) holds two distinct rules with different addressees and dates: (1) the extraction is built, changed and operated under the annex 5.53.1 code of good practice and groundwater pollution is avoided (operator, no start date); (2) from 1 January 2015 drilling, building or changing the well construction and taking an extraction out of service may only be done by a VLAREL-recognised drilling company (whoever carries out or orders the work). The record joins both in one action and one actor. The parallel compound record for art. 6.9.1.1 in the corpus was split along exactly this line.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record per sentence: code of good practice and pollution avoidance; recognised drilling company from 1 January 2015 with its VLAREL exclusion.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e3"],
+          "resolutionNote": "Accepted (both blind reviews agree). Art. 5.53.1.2 (p-d0fbf5a8f1bee3c6137112da, version from 6 October 2024) has two rules with different addressees and dates: the first and second sentences ('De grondwaterwinning wordt aangelegd, gewijzigd, verbouwd en geexploiteerd volgens de regels van goed vakmanschap ... Elke verontreiniging van het grondwater ... wordt vermeden') and the third sentence ('mag vanaf 1 januari 2015 alleen gebeuren door een boorbedrijf, erkend volgens het VLAREL'). Split into lk-627f1284-242b-4de1-afbe-aade7b3eae97 (first and second sentences) and lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11 (third sentence, with its exclusion). Each successor states the chapter 5.53 scope of art. 5.53.1.1, § 1 (p-c72543cbe603ddb9a990141e: 'van toepassing op de inrichtingen bedoeld in ru-briek 53'). The original is marked SPLIT and keeps its text; review set to null, secondOpinions kept.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-d0fbf5a8f1bee3c6137112da",
+            "p-c72543cbe603ddb9a990141e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The archived VLAREL (flemish-vlarel-2010, art. 6, 7°, a)) states which borings fall outside the drilling-company disciplines: borings under the Soil Decree and its implementing decrees, foundation borings, drainage, hand borings and horizontal borings not subject to a permit. These exclusions matter directly to construction work and are archived; the limitation says they were not checked.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the VLAREL art. 6, 7°, a) exclusions in the recognised-driller successor record, citing the archived VLAREL text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. VLAREL art. 6, first paragraph, 7°, a) is archived (flemish-vlarel-2010) and reads in its versions from 1 January 2026 to 10 December 2026, from 11 December 2026 to 31 December 2026 and from 1 January 2027: 'waarbij de boringen die uitgevoerd worden in het kader van het Bodemdecreet en de uitvoeringsbesluiten ervan, funderingsboringen, draineringen, handboringen en horizontale boringen voor zover die niet vergunningsplichtig zijn, worden uitgesloten van het toepassingsgebied van deze disciplines'. lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11 quotes it as e4 to e6, states the excluded activities in its exception with the qualifier as worded, and has DEPENDS_ON lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b, which records the disciplines (including dewatering) rather than restating them; the 'not checked' limitation is gone. lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11 also states the wording before 6 October 2024 replaced by art. 17 of the decree of 21 June 2024 (p-5e8126be745febe6a1156c46).",
+          "resolutionEvidence": [
+            "p-adf5222c998169ea3903e6c8",
+            "p-ae87c213ab2f86a7df251f40",
+            "p-14aee1e494f1d917ca142080",
+            "p-d0fbf5a8f1bee3c6137112da"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The limitation says the force of the 6 October 2024 version on 9 December 2026 was not verified; the archived Codex copy of 13 December 2026 lists 5.53.1.2 as (06/10/2024 - ...) with identical text. Art. 5.53.1.1 § 2 is printed only as '§ 2....' in all three archived copies, so possible scope exclusions of chapter 5.53 remain unread.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the currency limitation and name art. 5.53.1.1 § 2 as unread.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. The dated copy flemish-vlarem-ii-1995-codex-2026-12-13 (p-c69c6acce84b6ddc391ac480) lists art. 5.53.1.2 as '(06/10/2024 - ...)' with wording identical to the archived plain text. Both successors cite that currency and say that art. 5.53.1.1, § 2 is printed only as '§ 2....' (p-68bbf34722ac16e9d3759fd5), so any scope rule there stays unknown. The original keeps its old limitation for history, with an LR5 line on the currency check.",
+          "resolutionEvidence": ["p-c69c6acce84b6ddc391ac480", "p-68bbf34722ac16e9d3759fd5"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two rules of art. 5.53.1.2 with different addressees and dates: (1) the extraction is built, changed and operated under the annex 5.53.1 code of good practice and groundwater pollution is avoided (first and second sentences, operator), and (2) from 1 January 2015 drilling, building or changing the well construction and taking out of service may only be done by a VLAREL-recognised drilling company, art. 6, 7°, a), unless excluded (third sentence, the drilling company and whoever commissions it). The sibling art. 6.9.1.1 rule is already held as separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split into two records: art. 5.53.1.2 first and second sentences (code of good practice, avoid pollution) and art. 5.53.1.2 third sentence (recognised drilling company from 1 January 2015 with its exclusion).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (both blind reviews agree). Art. 5.53.1.2 (p-d0fbf5a8f1bee3c6137112da, version from 6 October 2024) has two rules with different addressees and dates: the first and second sentences ('De grondwaterwinning wordt aangelegd, gewijzigd, verbouwd en geexploiteerd volgens de regels van goed vakmanschap ... Elke verontreiniging van het grondwater ... wordt vermeden') and the third sentence ('mag vanaf 1 januari 2015 alleen gebeuren door een boorbedrijf, erkend volgens het VLAREL'). Split into lk-627f1284-242b-4de1-afbe-aade7b3eae97 (first and second sentences) and lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11 (third sentence, with its exclusion). Each successor states the chapter 5.53 scope of art. 5.53.1.1, § 1 (p-c72543cbe603ddb9a990141e: 'van toepassing op de inrichtingen bedoeld in ru-briek 53'). The original is marked SPLIT and keeps its text; review set to null, secondOpinions kept.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-d0fbf5a8f1bee3c6137112da",
+            "p-c72543cbe603ddb9a990141e"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The exclusion is left as a bare cross-reference although VLAREL art. 6, 7°, a) is archived (flemish-vlarel-2010, identical in its versions to 2026-12-10, from 2026-12-11 and from 2027-01-01): borings under the Soil Decree, foundation borings, drainages, hand borings and horizontal borings not subject to a permit are outside the drilling-company disciplines; discipline 1) covers dewaterings including test dewaterings of rubric 53.1, 1°. Relevant for construction works.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the VLAREL art. 6, 7°, a) exclusions in the driller successor and drop the limitation that they were not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. VLAREL art. 6, first paragraph, 7°, a) is archived (flemish-vlarel-2010) and reads in its versions from 1 January 2026 to 10 December 2026, from 11 December 2026 to 31 December 2026 and from 1 January 2027: 'waarbij de boringen die uitgevoerd worden in het kader van het Bodemdecreet en de uitvoeringsbesluiten ervan, funderingsboringen, draineringen, handboringen en horizontale boringen voor zover die niet vergunningsplichtig zijn, worden uitgesloten van het toepassingsgebied van deze disciplines'. lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11 quotes it as e4 to e6, states the excluded activities in its exception with the qualifier as worded, and has DEPENDS_ON lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b, which records the disciplines (including dewatering) rather than restating them; the 'not checked' limitation is gone. lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11 also states the wording before 6 October 2024 replaced by art. 17 of the decree of 21 June 2024 (p-5e8126be745febe6a1156c46).",
+          "resolutionEvidence": [
+            "p-adf5222c998169ea3903e6c8",
+            "p-ae87c213ab2f86a7df251f40",
+            "p-14aee1e494f1d917ca142080",
+            "p-d0fbf5a8f1bee3c6137112da"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f3] The Codex copy with the versions in force on 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) still lists art. 5.53.1.2 only in its version from 6 October 2024 with no end date; the limitation saying currency was not verified is stale.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite the 13 December 2026 Codex copy for currency.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. The dated copy flemish-vlarem-ii-1995-codex-2026-12-13 (p-c69c6acce84b6ddc391ac480) lists art. 5.53.1.2 as '(06/10/2024 - ...)' with wording identical to the archived plain text. Both successors cite that currency and say that art. 5.53.1.1, § 2 is printed only as '§ 2....' (p-68bbf34722ac16e9d3759fd5), so any scope rule there stays unknown. The original keeps its old limitation for history, with an LR5 line on the currency check.",
+          "resolutionEvidence": ["p-c69c6acce84b6ddc391ac480", "p-68bbf34722ac16e9d3759fd5"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round7-20261225-a f1] The exclusion is only named by reference and the limitation says it was not checked, although VLAREL is archived (flemish-vlarel-2010). Art. 6, 7°, a) excludes drilling under the Soil Decree, foundation drilling, drainage, hand drilling, and horizontal drilling in so far as it needs no permit, and lists dewatering as discipline 1). These exclusions decide the rule for many construction jobs.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "List the excluded activities from VLAREL art. 6, 7°, a) with evidence from flemish-vlarel-2010, name dewatering as discipline 1), and drop the 'not checked' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. VLAREL art. 6, first paragraph, 7°, a) is archived (flemish-vlarel-2010) and reads in its versions from 1 January 2026 to 10 December 2026, from 11 December 2026 to 31 December 2026 and from 1 January 2027: 'waarbij de boringen die uitgevoerd worden in het kader van het Bodemdecreet en de uitvoeringsbesluiten ervan, funderingsboringen, draineringen, handboringen en horizontale boringen voor zover die niet vergunningsplichtig zijn, worden uitgesloten van het toepassingsgebied van deze disciplines'. lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11 quotes it as e4 to e6, states the excluded activities in its exception with the qualifier as worded, and has DEPENDS_ON lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b, which records the disciplines (including dewatering) rather than restating them; the 'not checked' limitation is gone. lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11 also states the wording before 6 October 2024 replaced by art. 17 of the decree of 21 June 2024 (p-5e8126be745febe6a1156c46).",
+          "resolutionEvidence": [
+            "p-adf5222c998169ea3903e6c8",
+            "p-ae87c213ab2f86a7df251f40",
+            "p-14aee1e494f1d917ca142080",
+            "p-d0fbf5a8f1bee3c6137112da"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0fbf5a8f1bee3c6137112da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c72543cbe603ddb9a990141e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbf34722ac16e9d3759fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c69c6acce84b6ddc391ac480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae87c213ab2f86a7df251f40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e8126be745febe6a1156c46",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b": "54d1bdf10703a9626803fcbdda66a12286f371e31bb80510330a3b2938b7b230"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts: not read; the archived Codex Vlaanderen consolidations were used.",
+        "VLAREM II art. 5.53.1.1, § 2: printed only as \"§ 2....\" in the archived copies.",
+        "VLAREL versions before 1 January 2026: not archived.",
+        "Annex 5.53.1 (code of good practice): not read for this item; its content is not restated."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-627f1284-242b-4de1-afbe-aade7b3eae97 and lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11; new records carry review null and no secondOpinions.",
+      "successorIds": [
+        "lk-627f1284-242b-4de1-afbe-aade7b3eae97",
+        "lk-9d5d1dac-c5c0-415f-a5b6-0f0910e5bf11"
+      ]
+    },
+    {
+      "propositionId": "lk-b31c1f70-5e8d-440e-a5d0-acccc9e62d00",
+      "inputSha256": "2e0d8092fbe13faaebd39e0deddbedbdce7e6ed3e8056b51f728b73a2a2b2af4",
+      "outputSha256": "9231e9a5451b632f0544c622447ab061086b40cf8341a909d9e06501c92b7d86",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.51.2.2 (version from 1 Aug 2006, unchanged on 13 Dec 2026) imposes on the user the duty to appoint a qualified biosafety coordinator with time and means (first paragraph), and separately assigns tasks to the coordinator (second paragraph, and ten further tasks in the third paragraph: training, waste management, accidents, registration, storage and transport, inspections, equipment, general biosafety, support, biosafety files). The record joins the user's appointment duty with two of the coordinator's tasks and omits the other ten, so it is compound and its task list is incomplete.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep this record to the user's duty to appoint a coordinator with the required competence, experience, time and means; put the coordinator's tasks (second and third paragraphs) in their own record(s), complete.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "Accepted. Art. 5.51.2.2 (p-b31c1f705e8d840ec5d0accc, version from 1 August 2006; identical in the 13 December 2026 copy) puts the appointment on the user ('De gebruiker moet een bioveiligheidscoördinator aanwijzen', first paragraph) and the tasks on the coordinator ('De bioveiligheidscoördinator heeft de supervisie over de risico-evaluatie ...' and 'Daarnaast heeft de bioveiligheidscoördinator nog als taak: 1° ... 10° ...'). Split into lk-d6490f0a-b94a-4793-a849-f163d1e83caf (first paragraph: the user's duty to appoint a coordinator, who must have the competences, experience, time and means) and lk-033af11d-8303-4b6c-994d-0fa73cc8b823 (second and third paragraphs: all twelve tasks of the coordinator, the ten of the third paragraph included). The competence, time and means sentences stay with the appointment: they state the qualities the appointed coordinator must have and carry no separate trigger or addressee. The original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-b31c1f705e8d840ec5d0accc",
+            "p-1e4e22ba214f9de264fedd9c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The actor is said to act 'in the scope of article 5.51.2.2', but that article is the rule itself; the scope is chapter 5.51 (contained use of GMOs and/or pathogens), applied by art. 5.51.1.1 to installations of rubric 51.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite art. 5.51.1.1 (rubric 51) as the scope and name art. 5.51.2.2 in the title.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. Art. 5.51.1.1 (p-df84cddf1c3fa24c484aeb57): 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen, bedoeld in rubriek 51 van de indelingslijst.' Both successors name art. 5.51.2.2 in the title, state the rubric 51 scope as a condition and (in lk-d6490f0a-b94a-4793-a849-f163d1e83caf) the art. 1.1.2 definition of 'gebruiker' (p-7b65af48da4eb66b8d6bf2f2: 'elke natuurlijke of rechtspersoon die verantwoordelijk is voor het ingeperkte gebruik van GGO's of pathogene organismen'). The record schema has no relevance field; the scope condition shows that the rule only reaches installations of rubric 51.",
+          "resolutionEvidence": ["p-df84cddf1c3fa24c484aeb57", "p-7b65af48da4eb66b8d6bf2f2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f1] The actor is defined circularly (\"in the scope of article 5.51.2.2\"); the scope is chapter 5.51 (art. 5.51.1.1: installations of rubric 51, contained use of GMOs and/or pathogenic organisms). Title does not name the article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name VLAREM II art. 5.51.2.2 (version from 1 August 2006, current on 13 December 2026) and state the rubric 51 scope.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 5.51.1.1 (p-df84cddf1c3fa24c484aeb57): 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen, bedoeld in rubriek 51 van de indelingslijst.' Both successors name art. 5.51.2.2 in the title, state the rubric 51 scope as a condition and (in lk-d6490f0a-b94a-4793-a849-f163d1e83caf) the art. 1.1.2 definition of 'gebruiker' (p-7b65af48da4eb66b8d6bf2f2: 'elke natuurlijke of rechtspersoon die verantwoordelijk is voor het ingeperkte gebruik van GGO's of pathogene organismen'). The record schema has no relevance field; the scope condition shows that the rule only reaches installations of rubric 51.",
+          "resolutionEvidence": ["p-df84cddf1c3fa24c484aeb57", "p-7b65af48da4eb66b8d6bf2f2"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f2] The coordinator tasks in the third paragraph (training, waste management, accidents, registration, storage, inspections, equipment, biosafety in general) are not claimed and the limitation does not say so.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation that the third-paragraph tasks are not claimed.",
+          "resolutionNote": "Accepted. lk-033af11d-8303-4b6c-994d-0fa73cc8b823 states every task of the second and third paragraphs, 1° to 10° quoted in full from p-b31c1f705e8d840ec5d0accc.",
+          "resolutionEvidence": ["p-b31c1f705e8d840ec5d0accc"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] Art. 5.51.2.2 imposes distinct appointment duties on the user and competence, resources, oversight and notification duties on the coordinator. The compound action collapses the actors.",
+          "proposedCorrection": "Split appointment, qualification/resources and coordinator duties into legally distinct linked records; retain original history. Check coverage of the ten further coordinator functions enumerated in the same article without duplication.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.51.2.2 (p-b31c1f705e8d840ec5d0accc, version from 1 August 2006; identical in the 13 December 2026 copy) puts the appointment on the user ('De gebruiker moet een bioveiligheidscoördinator aanwijzen', first paragraph) and the tasks on the coordinator ('De bioveiligheidscoördinator heeft de supervisie over de risico-evaluatie ...' and 'Daarnaast heeft de bioveiligheidscoördinator nog als taak: 1° ... 10° ...'). Split into lk-d6490f0a-b94a-4793-a849-f163d1e83caf (first paragraph: the user's duty to appoint a coordinator, who must have the competences, experience, time and means) and lk-033af11d-8303-4b6c-994d-0fa73cc8b823 (second and third paragraphs: all twelve tasks of the coordinator, the ten of the third paragraph included). The competence, time and means sentences stay with the appointment: they state the qualities the appointed coordinator must have and carry no separate trigger or addressee. The original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-b31c1f705e8d840ec5d0accc",
+            "p-1e4e22ba214f9de264fedd9c"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f2] Scope is the covered contained-use installation under chapter 5.51, not generic biosafety or construction.",
+          "proposedCorrection": "Cite art. 5.51.1.1 and applicable rubric 51; classify relevance as conditional or future-sector.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.51.1.1 (p-df84cddf1c3fa24c484aeb57): 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen, bedoeld in rubriek 51 van de indelingslijst.' Both successors name art. 5.51.2.2 in the title, state the rubric 51 scope as a condition and (in lk-d6490f0a-b94a-4793-a849-f163d1e83caf) the art. 1.1.2 definition of 'gebruiker' (p-7b65af48da4eb66b8d6bf2f2: 'elke natuurlijke of rechtspersoon die verantwoordelijk is voor het ingeperkte gebruik van GGO's of pathogene organismen'). The record schema has no relevance field; the scope condition shows that the rule only reaches installations of rubric 51.",
+          "resolutionEvidence": ["p-df84cddf1c3fa24c484aeb57", "p-7b65af48da4eb66b8d6bf2f2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b31c1f705e8d840ec5d0accc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df84cddf1c3fa24c484aeb57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e4e22ba214f9de264fedd9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts: not read; the archived Codex Vlaanderen consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-d6490f0a-b94a-4793-a849-f163d1e83caf and lk-033af11d-8303-4b6c-994d-0fa73cc8b823; new records carry review null and no secondOpinions.",
+      "successorIds": [
+        "lk-d6490f0a-b94a-4793-a849-f163d1e83caf",
+        "lk-033af11d-8303-4b6c-994d-0fa73cc8b823"
+      ]
+    },
+    {
+      "propositionId": "lk-ba284db2-2b1b-4861-ab42-f38da7c49b13",
+      "inputSha256": "2d18630c545416fbf02d498cd29e3d0334f8163abf21bc68ecc6971dd6f9a07e",
+      "outputSha256": "381c165792b669309e768b4644fe6e1b71dc02ed8a0f0f5b5953ff03e8d0f2b9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two paragraphs of VLAREM II art. 4.7.0.1 (version from 1 Mar 2009, unchanged on 13 Dec 2026): the general duty to reduce and prevent asbestos emissions and waste at source with best available techniques, and four separate outcome duties (transport and loading of asbestos waste; landfilled asbestos waste; work with asbestos products; demolition and removal). The corpus already holds § 5 (lk-783ef937) and art. 4.7.0.2 (lk-7016b71a-...-061) as separate records.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into the general BAT/source-reduction duty and one record per point 1° to 4° (or one record for the four-point list), each citing art. 4.7.0.1.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolutionNote": "Accepted. Art. 4.7.0.1, § 1 (p-ba284db22b1bb861fb42f38d, version from 1 March 2009; identical in the 13 December 2026 copy) has a general first paragraph (reduction and prevention at source, 'voor zover dat met redelijke middelen mogelijk is'; best available techniques 'Bij gebruik van asbest') and a second paragraph ('Tevens dienen de nodige maatregelen getroffen om ervoor te zorgen dat:') with four results, each with its own trigger and standard. Split into lk-362cce7c-421a-4576-98a5-b33e47e2c78b (first paragraph) and one record per point: lk-9578988e-bd57-4a7b-9312-c82e064d7143 (1°), lk-adb5993c-d1dc-4518-a4c1-ebcfcfd42c72 (2°), lk-6a35e722-42ca-4eb9-9fb9-0e8c78ea16ca (3°), lk-39846d18-e072-4eb1-99d1-e9e5fc207613 (4°). The original is marked SPLIT and keeps its text; review null.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "p-ba284db22b1bb861fb42f38d"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The record names no article and gives the actor as any party using or working with asbestos. The text is art. 4.7.0.1 in Part 4 (general environmental conditions for classified installations); non-classified installations have their own rule, art. 6.4.0.1 (lk-66823804). Without the article and the classified-installation scope, the record overstates whom it binds, which matters directly for demolition contractors.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name art. 4.7.0.1 in the title, limit the actor to the operator of a classified installation, and refer to art. 6.4.0.1 for non-classified situations.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. Part 4 is headed 'DEEL 4 ALGEMENE MILIEUVOORWAARDEN VOOR INGEDEELDE INRICHTINGEN' (p-e6602274ca4bd4c996879389) and art. 3.1.1, § 1 (p-daba1ad11a1c421daa62aa5a) applies Parts 3, 4 and 5 to 'alle ingedeelde inrichtingen of activiteiten'. Every successor names art. 4.7.0.1, § 1 and Part 4 in its title, limits the actor to the scope of Part 4 and states the scope as a condition with that evidence, and names the Part 6 parallel art. 6.4.0.1, § 1 (p-8ea3a6976d956aa61866630c, lk-66823804-3150-4460-9b0c-8e13b858e6f9), whose point 2° has no 'indien gestort op plaatsen waar zulks met vergunning mogelijk is' and whose point 4° adds 'de emissiegrenswaarden zoals vermeld in bijlage 4.4.2, 15°'.",
+          "resolutionEvidence": [
+            "p-e6602274ca4bd4c996879389",
+            "p-daba1ad11a1c421daa62aa5a",
+            "p-8ea3a6976d956aa61866630c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The quotes are VLAREM II art. 4.7.0.1 § 1 (Part 4, general environmental conditions for classified installations, version from 1 March 2009), but the record names no article and states the duty for any party using asbestos. Non-classified activities, such as most demolition and asbestos removal by a construction company, fall under the parallel art. 6.4.0.1 § 1 (Part 6, version from 5 September 2016), whose wording differs (for example 2° lacks the landfill-with-permit condition); that rule is already held as lk-66823804.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Limit the record to operators of classified installations under art. 4.7.0.1 § 1, cite the article and Part 4, and point to lk-66823804 for non-classified installations.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. Part 4 is headed 'DEEL 4 ALGEMENE MILIEUVOORWAARDEN VOOR INGEDEELDE INRICHTINGEN' (p-e6602274ca4bd4c996879389) and art. 3.1.1, § 1 (p-daba1ad11a1c421daa62aa5a) applies Parts 3, 4 and 5 to 'alle ingedeelde inrichtingen of activiteiten'. Every successor names art. 4.7.0.1, § 1 and Part 4 in its title, limits the actor to the scope of Part 4 and states the scope as a condition with that evidence, and names the Part 6 parallel art. 6.4.0.1, § 1 (p-8ea3a6976d956aa61866630c, lk-66823804-3150-4460-9b0c-8e13b858e6f9), whose point 2° has no 'indien gestort op plaatsen waar zulks met vergunning mogelijk is' and whose point 4° adds 'de emissiegrenswaarden zoals vermeld in bijlage 4.4.2, 15°'.",
+          "resolutionEvidence": [
+            "p-e6602274ca4bd4c996879389",
+            "p-daba1ad11a1c421daa62aa5a",
+            "p-8ea3a6976d956aa61866630c"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The record joins the general duty to reduce and prevent asbestos emissions and waste at source, with best available techniques when asbestos is used (first paragraph), and four separate outcome duties for transport/loading of asbestos waste, landfilled waste, work with asbestos products and demolition (second paragraph, 1° to 4°), each with its own trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into the first-paragraph duty and the second-paragraph duties (one record per point or one for 1° to 4° if kept as a single list duty), each citing art. 4.7.0.1 § 1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Art. 4.7.0.1, § 1 (p-ba284db22b1bb861fb42f38d, version from 1 March 2009; identical in the 13 December 2026 copy) has a general first paragraph (reduction and prevention at source, 'voor zover dat met redelijke middelen mogelijk is'; best available techniques 'Bij gebruik van asbest') and a second paragraph ('Tevens dienen de nodige maatregelen getroffen om ervoor te zorgen dat:') with four results, each with its own trigger and standard. Split into lk-362cce7c-421a-4576-98a5-b33e47e2c78b (first paragraph) and one record per point: lk-9578988e-bd57-4a7b-9312-c82e064d7143 (1°), lk-adb5993c-d1dc-4518-a4c1-ebcfcfd42c72 (2°), lk-6a35e722-42ca-4eb9-9fb9-0e8c78ea16ca (3°), lk-39846d18-e072-4eb1-99d1-e9e5fc207613 (4°). The original is marked SPLIT and keeps its text; review null.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "p-ba284db22b1bb861fb42f38d"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round7-20261225-a f1] The actor is any party working with asbestos products or waste. Art. 4.7.0.1 is in part 4, headed general conditions for classified installations, and art. 3.1.1 § 1 applies part 4 to classified installations and activities. Non-classified work, such as many demolition and removal jobs, follows art. 6.4.0.1 in part 6, which has similar duties and also adds emission limit values. The record sends such a contractor to the wrong article and does not mention the parallel one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor and conditions to classified installations and activities (art. 3.1.1 § 1) and refer to art. 6.4.0.1 for non-classified ones.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Part 4 is headed 'DEEL 4 ALGEMENE MILIEUVOORWAARDEN VOOR INGEDEELDE INRICHTINGEN' (p-e6602274ca4bd4c996879389) and art. 3.1.1, § 1 (p-daba1ad11a1c421daa62aa5a) applies Parts 3, 4 and 5 to 'alle ingedeelde inrichtingen of activiteiten'. Every successor names art. 4.7.0.1, § 1 and Part 4 in its title, limits the actor to the scope of Part 4 and states the scope as a condition with that evidence, and names the Part 6 parallel art. 6.4.0.1, § 1 (p-8ea3a6976d956aa61866630c, lk-66823804-3150-4460-9b0c-8e13b858e6f9), whose point 2° has no 'indien gestort op plaatsen waar zulks met vergunning mogelijk is' and whose point 4° adds 'de emissiegrenswaarden zoals vermeld in bijlage 4.4.2, 15°'.",
+          "resolutionEvidence": [
+            "p-e6602274ca4bd4c996879389",
+            "p-daba1ad11a1c421daa62aa5a",
+            "p-8ea3a6976d956aa61866630c"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round7-20261225-a f2] The action says release during work is prevented, but point 3 requires that work causes no appreciable ('geen noemenswaardige') environmental pollution. It also leaves out the best available techniques duty when asbestos is used (e1), and does not say that §§ 2 to 5 of the article (self-removal, removal measures, separate storage, ban on high-speed tools) are not claimed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Use 'no appreciable environmental pollution' for point 3, add the best available techniques duty, and state that §§ 2 to 5 are not covered here.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. Each point now has its own record with its own standard: 1° no release of fibres and dust into the air and no loss of liquids (lk-9578988e-bd57-4a7b-9312-c82e064d7143); 2° no asbestos particles in the environment, only for waste deposited where a permit allows it (lk-adb5993c-d1dc-4518-a4c1-ebcfcfd42c72); 3° 'geen noemenswaardige milieu-verontreiniging', rendered as no appreciable environmental pollution (lk-6a35e722-42ca-4eb9-9fb9-0e8c78ea16ca); 4° no asbestos in the environment (lk-39846d18-e072-4eb1-99d1-e9e5fc207613). The best-available-techniques duty is claimed in lk-362cce7c-421a-4576-98a5-b33e47e2c78b. All successors say that §§ 2 to 5 of the article (p-a7cb7e8966a0b862be6a544d and following; § 5 in lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15) are separate rules not stated there.",
+          "resolutionEvidence": ["e1", "e4", "p-ba284db22b1bb861fb42f38d"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round7-20261225-h f1] Art. 4.7.0.1 is in part 4 of VLAREM II, the general conditions for classified installations. For non-classified situations art. 6.4.0.1 (part 6, version from 5 September 2016) sets its own, similar text and adds the emission limits of annex 4.4.2, 15°. The record names 'party using or working with asbestos-containing products' without that boundary, so it reads as the rule for every demolition or removal site. In addition, 'gebruik van asbest' is defined in art. 1.1.2 as handling more than 100 kg of raw asbestos a year in production or manufacture, and 'werken met asbesthoudende produkten' as other work through which asbestos can enter the environment; the actor text merges the two.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "State in actor and conditions that art. 4.7.0.1 applies to classified installations and that art. 6.4.0.1 governs non-classified ones; give the two art. 1.1.2 definitions, and limit the best-available-techniques sentence to 'use of asbestos'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Part 4 is headed 'DEEL 4 ALGEMENE MILIEUVOORWAARDEN VOOR INGEDEELDE INRICHTINGEN' (p-e6602274ca4bd4c996879389) and art. 3.1.1, § 1 (p-daba1ad11a1c421daa62aa5a) applies Parts 3, 4 and 5 to 'alle ingedeelde inrichtingen of activiteiten'. Every successor names art. 4.7.0.1, § 1 and Part 4 in its title, limits the actor to the scope of Part 4 and states the scope as a condition with that evidence, and names the Part 6 parallel art. 6.4.0.1, § 1 (p-8ea3a6976d956aa61866630c, lk-66823804-3150-4460-9b0c-8e13b858e6f9), whose point 2° has no 'indien gestort op plaatsen waar zulks met vergunning mogelijk is' and whose point 4° adds 'de emissiegrenswaarden zoals vermeld in bijlage 4.4.2, 15°'. The art. 1.1.2 definitions (version from 12 December 2026, p-e3d742ec1ab40b8a78082527) are quoted in lk-362cce7c-421a-4576-98a5-b33e47e2c78b and lk-6a35e722-42ca-4eb9-9fb9-0e8c78ea16ca: '\"gebruik van asbest\": werkzaamheden waarbij per jaar een hoeveelheid van meer dan 100 kg ruwe asbest wordt behandeld ...' and '\"werken met asbesthoudende produkten\": andere werkzaamheden dan gebruik van asbest, ten gevolge waarvan asbest in het milieu terecht kan komen'; lk-362cce7c-421a-4576-98a5-b33e47e2c78b limits the best-available-techniques sentence to the use of asbestos.",
+          "resolutionEvidence": [
+            "p-e6602274ca4bd4c996879389",
+            "p-daba1ad11a1c421daa62aa5a",
+            "p-8ea3a6976d956aa61866630c",
+            "p-e3d742ec1ab40b8a78082527"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round7-20261225-h f2] The action merges four different standards into 'prevent release ... as specified'. The text requires no release of fibres to air and no loss of liquid in transport and loading (1°), no particles in the environment at licensed landfill (2°), no significant pollution from work with asbestos products (3°, 'geen noemenswaardige'), and no asbestos in the environment for demolition and removal (4°). The best-available-techniques sentence is quoted but not claimed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "State the four results separately with their own standard, and add the best-available-techniques condition.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. Each point now has its own record with its own standard: 1° no release of fibres and dust into the air and no loss of liquids (lk-9578988e-bd57-4a7b-9312-c82e064d7143); 2° no asbestos particles in the environment, only for waste deposited where a permit allows it (lk-adb5993c-d1dc-4518-a4c1-ebcfcfd42c72); 3° 'geen noemenswaardige milieu-verontreiniging', rendered as no appreciable environmental pollution (lk-6a35e722-42ca-4eb9-9fb9-0e8c78ea16ca); 4° no asbestos in the environment (lk-39846d18-e072-4eb1-99d1-e9e5fc207613). The best-available-techniques duty is claimed in lk-362cce7c-421a-4576-98a5-b33e47e2c78b. All successors say that §§ 2 to 5 of the article (p-a7cb7e8966a0b862be6a544d and following; § 5 in lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15) are separate rules not stated there.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "p-ba284db22b1bb861fb42f38d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba284db22b1bb861fb42f38d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3d742ec1ab40b8a78082527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ea3a6976d956aa61866630c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7cb7e8966a0b862be6a544d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Directive 87/217/EEC: not archived.",
+        "VLAREM II annex 4.4.2, 15° (Part 6 parallel only): not read for this item."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-362cce7c-421a-4576-98a5-b33e47e2c78b, lk-9578988e-bd57-4a7b-9312-c82e064d7143, lk-adb5993c-d1dc-4518-a4c1-ebcfcfd42c72, lk-6a35e722-42ca-4eb9-9fb9-0e8c78ea16ca and lk-39846d18-e072-4eb1-99d1-e9e5fc207613; new records carry review null and no secondOpinions.",
+      "successorIds": [
+        "lk-362cce7c-421a-4576-98a5-b33e47e2c78b",
+        "lk-9578988e-bd57-4a7b-9312-c82e064d7143",
+        "lk-adb5993c-d1dc-4518-a4c1-ebcfcfd42c72",
+        "lk-6a35e722-42ca-4eb9-9fb9-0e8c78ea16ca",
+        "lk-39846d18-e072-4eb1-99d1-e9e5fc207613"
+      ]
+    },
+    {
+      "propositionId": "lk-b90a71b4-c8fe-4ce0-86f2-763f02c89725",
+      "inputSha256": "2ee8ae295324422a0c9190623d4916932f14cea22c5c403bd5bcb76b62eb0095",
+      "outputSha256": "1e1cf9798df12212337deedabb921fb47831479dbb3e646f2bd3b1c7a2905b55",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus claude-w25-rev-a f1] Besides the general discharge conditions of art. 4.2.2.3.1 (one list, acceptable as one rule), the record states as its own claims the classification of rubric 3.4 (annex 1, classes by flow and dangerous substances), the non-classification of density separators (rubric 3, remark 2 e)) and the art. 2 evaluation criteria of the decree of 21 February 2014 (flows above 200 m³/d or 2.5 % of plant capacity). These are separate rules from other instruments with other legal effects (classification and permit duty; evaluation by the plant authority), not conditions of the discharge limits.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep the record to art. 4.2.2.3.1 1° to 7°; move the rubric 3.4 classification and the 2014 decree art. 2 criteria to their own records (or check for existing ones) and reference them in limitations.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e10", "e11", "e12", "e13", "e14"],
+          "resolutionNote": "Accepted. Art. 4.2.2.3.1 (p-f3c31035d6bd16f1f0309ea1, version from 19 April 2014; identical in the 13 December 2026 copy) sets the general discharge conditions 1° to 7°. The classification of rubric 3.4 (annex 1, p-feb5ff32856e85da5a15671c, p-5a21df2a304171c44103cddb) and the thorough-evaluation criteria of art. 2 of the decree of 21 February 2014 (p-3f7766a88ca0688e33c65514) are rules of other instruments with other legal effects. Split into lk-713c7116-fd45-48bb-9d26-45caa4531473 (art. 4.2.2.3.1, 1° to 7°, with 7° as the reference to the 2014 decree and DEPENDS_ON lk-dc50d988-4eeb-4ec5-a9bc-73165921a779), lk-dc50d988-4eeb-4ec5-a9bc-73165921a779 (art. 2, § 1 of the decree of 21 February 2014, with § 2 as context) and lk-f80622b4-a288-4de8-9d82-02193918dd5d (rubric 3.4 classes and the density-separation exception of rubric 3, remark 2, e)). No ACTIVE record held either rule: the records citing the rubric 3 passages (the lk-7016b71a records on VLAREM II arts. 5.3.1.2 and 5.3.2.2, lk-a0aeede0, lk-c6609597 and lk-77ed87eb) state other rules, and no record cites the art. 2 passages. The original is marked SPLIT and keeps its text; review set to null, secondOpinions kept.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-f3c31035d6bd16f1f0309ea1",
+            "p-feb5ff32856e85da5a15671c",
+            "p-3f7766a88ca0688e33c65514"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] Point 4° has a second sentence that the record omits: the discharged wastewater may not spread fumes that spoil the environment ('veroorzaakt geen verspreiding van uitwasemingen waardoor het milieu wordt bedorven').",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the second sentence of 4° to the action and the title.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted. Point 4° (p-f3c31035d6bd16f1f0309ea1) has a second sentence: 'Het geloosde bedrijfsafvalwater veroorzaakt geen verspreiding van uitwasemingen waardoor het milieu wordt bedorven;'. lk-713c7116-fd45-48bb-9d26-45caa4531473 quotes the whole of point 4° (e4) and states the condition in its title and action.",
+          "resolutionEvidence": ["e3", "p-f3c31035d6bd16f1f0309ea1"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f3] 'Whoever discharges' is wider than the text: the article is in Part 4 (general environmental conditions for classified installations) and subsection 4.2.2.3 (discharge into the public sewer). The limitation acknowledges the open question for unpermitted discharges but the actor text does not.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Limit the actor to the operator of a classified installation discharging into the public sewer.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. Art. 4.2.2.3.1 is in Part 4 (p-e6602274ca4bd4c996879389), applied by art. 3.1.1, § 1 (p-daba1ad11a1c421daa62aa5a) to classified installations or activities, and in subsection 4.2.2.3 'Lozing van bedrijfsafvalwater dat geen gevaarlijke stoffen bevat, in de openbare riolering' (p-8c6590ee880f7a94eb9e9b61). lk-713c7116-fd45-48bb-9d26-45caa4531473 limits the actor to the operator of a classified installation or activity discharging such wastewater into the public sewer in the zones named, and states the subsection and Part 4 scope as a condition.",
+          "resolutionEvidence": [
+            "e1",
+            "p-e6602274ca4bd4c996879389",
+            "p-daba1ad11a1c421daa62aa5a",
+            "p-8c6590ee880f7a94eb9e9b61"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record mixes the discharge conditions of art. 4.2.2.3.1 with two different rules: the classification of discharging industrial wastewater under annex 1 rubric 3.4 (classes 1-3 by flow and dangerous substances, and the density-separation exclusion of rubric 3), which decides permit or notification duty and not discharge quality, and the evaluation criteria of arts. 2 and 3 of the decree of 21 February 2014 for discharge onto a public sewage treatment plant (/conditions/3), addressed to the assessment of the discharge. Different instruments, legal effects and addressees in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e9", "e10", "e11", "e12", "e13", "e14"],
+          "proposedCorrection": "Keep this record to art. 4.2.2.3.1, 1° to 6° (with 7° only as a cross-reference) and move the rubric 3.4 classification and the 2014-decree evaluation criteria to their own records or to existing ones.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Art. 4.2.2.3.1 (p-f3c31035d6bd16f1f0309ea1, version from 19 April 2014; identical in the 13 December 2026 copy) sets the general discharge conditions 1° to 7°. The classification of rubric 3.4 (annex 1, p-feb5ff32856e85da5a15671c, p-5a21df2a304171c44103cddb) and the thorough-evaluation criteria of art. 2 of the decree of 21 February 2014 (p-3f7766a88ca0688e33c65514) are rules of other instruments with other legal effects. Split into lk-713c7116-fd45-48bb-9d26-45caa4531473 (art. 4.2.2.3.1, 1° to 7°, with 7° as the reference to the 2014 decree and DEPENDS_ON lk-dc50d988-4eeb-4ec5-a9bc-73165921a779), lk-dc50d988-4eeb-4ec5-a9bc-73165921a779 (art. 2, § 1 of the decree of 21 February 2014, with § 2 as context) and lk-f80622b4-a288-4de8-9d82-02193918dd5d (rubric 3.4 classes and the density-separation exception of rubric 3, remark 2, e)). No ACTIVE record held either rule: the records citing the rubric 3 passages (the lk-7016b71a records on VLAREM II arts. 5.3.1.2 and 5.3.2.2, lk-a0aeede0, lk-c6609597 and lk-77ed87eb) state other rules, and no record cites the art. 2 passages. The original is marked SPLIT and keeps its text; review set to null, secondOpinions kept.",
+          "resolutionEvidence": [
+            "e7",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-f3c31035d6bd16f1f0309ea1",
+            "p-feb5ff32856e85da5a15671c",
+            "p-3f7766a88ca0688e33c65514"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] \"Whoever discharges\" overgeneralises: art. 4.2.2.3.1 is in Part 4, general environmental conditions for classified installations; non-classified installations fall under Part 6. The limitation frames the open question as one of having a permit rather than of classification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor to the operator of a classified installation that discharges industrial wastewater without dangerous substances into the public sewer.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. Art. 4.2.2.3.1 is in Part 4 (p-e6602274ca4bd4c996879389), applied by art. 3.1.1, § 1 (p-daba1ad11a1c421daa62aa5a) to classified installations or activities, and in subsection 4.2.2.3 'Lozing van bedrijfsafvalwater dat geen gevaarlijke stoffen bevat, in de openbare riolering' (p-8c6590ee880f7a94eb9e9b61). lk-713c7116-fd45-48bb-9d26-45caa4531473 limits the actor to the operator of a classified installation or activity discharging such wastewater into the public sewer in the zones named, and states the subsection and Part 4 scope as a condition.",
+          "resolutionEvidence": [
+            "e1",
+            "p-e6602274ca4bd4c996879389",
+            "p-daba1ad11a1c421daa62aa5a",
+            "p-8c6590ee880f7a94eb9e9b61"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f3] Point 4° also requires that the discharged water causes no spreading of fumes that spoil the environment; title and quotes stop after the gases clause.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the second sentence of point 4°.",
+          "resolutionNote": "Accepted. Point 4° (p-f3c31035d6bd16f1f0309ea1) has a second sentence: 'Het geloosde bedrijfsafvalwater veroorzaakt geen verspreiding van uitwasemingen waardoor het milieu wordt bedorven;'. lk-713c7116-fd45-48bb-9d26-45caa4531473 quotes the whole of point 4° (e4) and states the condition in its title and action.",
+          "resolutionEvidence": ["e3", "p-f3c31035d6bd16f1f0309ea1"]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round7-20261225-a f1] The title and action go through points 1 to 6 of art. 4.2.2.3.1 as the full set of discharge conditions but leave out the second sentence of point 4: 'Het geloosde bedrijfsafvalwater veroorzaakt geen verspreiding van uitwasemingen waardoor het milieu wordt bedorven.' It is a separate cumulative condition; e3 stops just before it and no limitation reports the omission. A discharge that meets everything in the record can still breach the article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the title, action and evidence that the discharged wastewater must not cause vapours or fumes to spread that foul the environment (point 4, second sentence, passage p-f3c31035d6bd16f1f0309ea1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Point 4° (p-f3c31035d6bd16f1f0309ea1) has a second sentence: 'Het geloosde bedrijfsafvalwater veroorzaakt geen verspreiding van uitwasemingen waardoor het milieu wordt bedorven;'. lk-713c7116-fd45-48bb-9d26-45caa4531473 quotes the whole of point 4° (e4) and states the condition in its title and action.",
+          "resolutionEvidence": ["e3", "p-f3c31035d6bd16f1f0309ea1"]
+        },
+        {
+          "id": "f8",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round7-20261225-h f1] Point 4° also has a second sentence: the discharged water causes no spread of fumes that spoil the environment ('geen verspreiding van uitwasemingen waardoor het milieu wordt bedorven'). The title, action and conditions list the other general conditions but leave this one out, and no limitation says so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Extend quote e3 with the second sentence of 4° and add the condition on fumes, or state in the limitations that it is not claimed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Point 4° (p-f3c31035d6bd16f1f0309ea1) has a second sentence: 'Het geloosde bedrijfsafvalwater veroorzaakt geen verspreiding van uitwasemingen waardoor het milieu wordt bedorven;'. lk-713c7116-fd45-48bb-9d26-45caa4531473 quotes the whole of point 4° (e4) and states the condition in its title and action.",
+          "resolutionEvidence": ["e3", "p-f3c31035d6bd16f1f0309ea1"]
+        },
+        {
+          "id": "f9",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round7-20261225-h f2] Art. 4.2.2.3.3 delays the stricter conditions of this subsection for existing permitted or notified discharges to the first day of the 29th month after the zoning plan became final. The record does not mention it, although lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12 holds the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Refer to art. 4.2.2.3.3 and lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12 for existing discharges.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 4.2.2.3.3 (p-4ade900fb6d850442a939c75): 'Voor de bestaande vergunde of gemelde lozingen gaan de voorwaarden van deze subafdeling die in strengere zin afwijken ... in voege de eerste van de 29e maand na de definitieve vaststelling van het gemeentelijk zoneringsplan.' lk-713c7116-fd45-48bb-9d26-45caa4531473 quotes it (e12) in a timing entry naming lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12, and states the art. 4.2.2.3.2 exception for the individually to-be-optimised outlying area (p-878ac20ba193d46bbf327089).",
+          "resolutionEvidence": ["p-4ade900fb6d850442a939c75", "p-878ac20ba193d46bbf327089"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3c31035d6bd16f1f0309ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6590ee880f7a94eb9e9b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15128e1911ae8518f0c7f65f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f7766a88ca0688e33c65514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30714ca56bbea108fc0ca32f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b2d9d0210027c2d8f09d24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d1aed826841380af34bcbc9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts: not read; the archived Codex Vlaanderen consolidations were used.",
+        "Decree of 21 February 2014, art. 2, § 1, fourth subparagraph (aspects of the thorough evaluation) and art. 3: read, not claimed."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-713c7116-fd45-48bb-9d26-45caa4531473, lk-dc50d988-4eeb-4ec5-a9bc-73165921a779 and lk-f80622b4-a288-4de8-9d82-02193918dd5d; new records carry review null and no secondOpinions.",
+      "successorIds": [
+        "lk-713c7116-fd45-48bb-9d26-45caa4531473",
+        "lk-dc50d988-4eeb-4ec5-a9bc-73165921a779",
+        "lk-f80622b4-a288-4de8-9d82-02193918dd5d"
+      ]
+    },
+    {
+      "propositionId": "lk-bc0c5469-cbe9-4036-a6b0-5df8a7c49b06",
+      "inputSha256": "7218e0e91640c80215e0fe405d9f4b384646d1e38b83daaa329fa023bbbd3754",
+      "outputSha256": "b09ff54ceeb01b1f0945565ea1e4433a4bbd616fde4d5eb8359b90ae246bba80",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record does not name its provision, VLAREM II art. 2.3.7.2.1 (version from 15 May 2008, unchanged on 13 Dec 2026, in section 2.3.7 on bathing water quality). Art. 2.3.7.2.2 (from 1 Jun 2023) requires a draft list to be announced for public consultation at least three months before that designation decision; a cross-reference would help.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the article number to the title and a limitation referring to art. 2.3.7.2.2 and 2.3.7.2.3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 2.3.7.2.1 (p-bc0c5469cbe9103666b05df8, version from 15 May 2008) is in section 2.3.7; art. 2.3.7.1.1, § 2 (p-0b3c68a06d6e9aa2c15e8245) applies the section to 'alle zwemwateren, aangewezen conform de bepalingen van deze afdeling' and § 3 (p-d46b0b6145524409905c326a) excludes 'zwembaden en gezondheidsbaden', 'ingesloten wateren die behandeld worden of gebruikt worden voor therapeutische doeleinden' and 'kunstmatig gecreëerde, van het oppervlaktewater en het grondwater gescheiden ingesloten wateren'. The title now names art. 2.3.7.2.1 and section 2.3.7; the scope is a condition and the exclusions an exception, both quoted; a limitation names art. 2.3.7.2.2 (draft list announced at least three months before the designation decision, p-e4c8b5ab6d0f3d7fd9651e5c) and art. 2.3.7.2.3 (publication, p-93f6a434e3a851ccb4f8290c, lk-93f6a434-e3a8-41cc-b4f8-290cb8d51c0a). The joint ministerial actor, the 31 March deadline and the start and duration of the bathing season are kept. Both articles are open-ended in the 13 December 2026 copy.",
+          "resolutionEvidence": [
+            "e1",
+            "p-0b3c68a06d6e9aa2c15e8245",
+            "p-d46b0b6145524409905c326a",
+            "p-e4c8b5ab6d0f3d7fd9651e5c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Title does not name the article: VLAREM II art. 2.3.7.2.1 (version from 15 May 2008, current in the 13 December 2026 Codex copy), within section 2.3.7 on bathing water (art. 2.3.7.1.1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 2.3.7.2.1 in the title.",
+          "resolutionNote": "Accepted. Art. 2.3.7.2.1 (p-bc0c5469cbe9103666b05df8, version from 15 May 2008) is in section 2.3.7; art. 2.3.7.1.1, § 2 (p-0b3c68a06d6e9aa2c15e8245) applies the section to 'alle zwemwateren, aangewezen conform de bepalingen van deze afdeling' and § 3 (p-d46b0b6145524409905c326a) excludes 'zwembaden en gezondheidsbaden', 'ingesloten wateren die behandeld worden of gebruikt worden voor therapeutische doeleinden' and 'kunstmatig gecreëerde, van het oppervlaktewater en het grondwater gescheiden ingesloten wateren'. The title now names art. 2.3.7.2.1 and section 2.3.7; the scope is a condition and the exclusions an exception, both quoted; a limitation names art. 2.3.7.2.2 (draft list announced at least three months before the designation decision, p-e4c8b5ab6d0f3d7fd9651e5c) and art. 2.3.7.2.3 (publication, p-93f6a434e3a851ccb4f8290c, lk-93f6a434-e3a8-41cc-b4f8-290cb8d51c0a). The joint ministerial actor, the 31 March deadline and the start and duration of the bathing season are kept. Both articles are open-ended in the 13 December 2026 copy.",
+          "resolutionEvidence": ["e1", "p-0b3c68a06d6e9aa2c15e8245", "p-d46b0b6145524409905c326a"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] Art. 2.3.7.2.1 is within a bathing-water regime whose scope expressly excludes swimming pools, health baths, treated or therapeutic enclosed waters and artificially created enclosed waters separated from surface and groundwater.",
+          "proposedCorrection": "Add art. 2.3.7.1.1 scope and link consultation art. 2.3.7.2.2 and publication art. 2.3.7.2.3. Preserve the 31 March annual designation deadline, joint ministerial actor and season duration; contextual government duty only.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 2.3.7.2.1 (p-bc0c5469cbe9103666b05df8, version from 15 May 2008) is in section 2.3.7; art. 2.3.7.1.1, § 2 (p-0b3c68a06d6e9aa2c15e8245) applies the section to 'alle zwemwateren, aangewezen conform de bepalingen van deze afdeling' and § 3 (p-d46b0b6145524409905c326a) excludes 'zwembaden en gezondheidsbaden', 'ingesloten wateren die behandeld worden of gebruikt worden voor therapeutische doeleinden' and 'kunstmatig gecreëerde, van het oppervlaktewater en het grondwater gescheiden ingesloten wateren'. The title now names art. 2.3.7.2.1 and section 2.3.7; the scope is a condition and the exclusions an exception, both quoted; a limitation names art. 2.3.7.2.2 (draft list announced at least three months before the designation decision, p-e4c8b5ab6d0f3d7fd9651e5c) and art. 2.3.7.2.3 (publication, p-93f6a434e3a851ccb4f8290c, lk-93f6a434-e3a8-41cc-b4f8-290cb8d51c0a). The joint ministerial actor, the 31 March deadline and the start and duration of the bathing season are kept. Both articles are open-ended in the 13 December 2026 copy.",
+          "resolutionEvidence": [
+            "e1",
+            "p-0b3c68a06d6e9aa2c15e8245",
+            "p-d46b0b6145524409905c326a",
+            "p-e4c8b5ab6d0f3d7fd9651e5c",
+            "p-93f6a434e3a851ccb4f8290c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc0c5469cbe9103666b05df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b3c68a06d6e9aa2c15e8245",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d46b0b6145524409905c326a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4c8b5ab6d0f3d7fd9651e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f6a434e3a851ccb4f8290c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts: not read; the archived Codex Vlaanderen consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: article, section scope and exclusions added; related consultation and publication rules named."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10288 propositions, worktree at main 672642ae5213 with 5 changed records (4 split originals, 1 corrected) and 12 new successor records; one warning on a new record (lk-9d5d1dac EMPTY across the three cited VLAREL versions, as for the published sibling lk-c13acc08)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10288 records, 4680 edges, 0 errors, 0 dependency cycles, 70 warnings"
+    },
+    {
+      "command": "Factory validate.proposition fr-744ea8ee-c9dc-4bee-9606-456f422967b8 and validate.history fr-bddd6770-58f2-434b-b844-2bf2135c3fb4",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 17 records at main 871b095ea707, 0 errors, 0 warnings in validate.proposition (5 DIFFERS_FROM_MAIN info); expectedDigests matched; validate.history allValid, requires IMPROVEMENT chains for the 5 assigned records, successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-1d1bd556c9cbecd9862751c6, fence 3067 (scope improvement:lp-6e89367833829f06c27f858e), routed by improvement.plan fr-024f64da-35c7-4adc-b36e-42fb5933d5c5. Findings handled: the published results named in the plan (the two blind Opus INITIAL_REVIEW results of lp-6e89367833829f06c27f858e, the Opus FINAL_REVIEW results run-opus-round7-20261225-a and -h, and the GPT-6.2 INITIAL_REVIEW of lp-ee503323af1882e8096b5905); all resolved, none dismissed. Where the reviews differed (lk-b31c1f70: SPLIT against PASS), the text of art. 5.51.2.2 puts the appointment on the user and the tasks on the coordinator, so the split was followed. Splits: lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80 into 2, lk-b31c1f70-5e8d-440e-a5d0-acccc9e62d00 into 2, lk-ba284db2-2b1b-4861-ab42-f38da7c49b13 into 5, lk-b90a71b4-c8fe-4ce0-86f2-763f02c89725 into 3; lk-bc0c5469-cbe9-4036-a6b0-5df8a7c49b06 corrected. Typed edge to a split original (unassigned, not edited): lk-7016b71a-2f4a-42a2-af92-000000000061 (art. 4.7.0.2) DEPENDS_ON lk-ba284db2-2b1b-4861-ab42-f38da7c49b13; its target is now lk-362cce7c-421a-4576-98a5-b33e47e2c78b (first paragraph, best available techniques). Untyped mentions only: lk-afa2ca0f in lk-0e36440c, lk-df018c77 and lk-f55b626d; lk-b90a71b4 in lk-4cc88f44. Twins with the same defect (unassigned, not edited): lk-66823804-3150-4460-9b0c-8e13b858e6f9 (art. 6.4.0.1, § 1, Part 6 parallel) joins the first paragraph and points 1° to 4° in one record; lk-93f6a434-e3a8-41cc-b4f8-290cb8d51c0a (art. 2.3.7.2.3, publication) names no article and no section scope. No ACTIVE duplicate of any successor found. The currency check used the dated copy flemish-vlarem-ii-1995-codex-2026-12-13, which is not cited as evidence."
+}

@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c1fc490ed90d4f140973a257",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round9-20261226-l",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9ab241803c3eb75c258ea6b6adb7c0af29f2f1dc",
+  "startedAt": "2026-12-26T06:00:18Z",
+  "completedAt": "2026-12-26T06:01:13Z",
+  "assigned": [
+    "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+    "lk-cbb03225-601b-494d-9d84-41969acb02c5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+      "inputSha256": "d71cab2922a7cb46e5a60fbba8adf5bf4e2b8cbc8ce260fd5b440d49ed96de66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Art. 5, first paragraph, makes the start depend on information received in answer to the contractor's own notice under arts. 3, third paragraph, and 4, third paragraph. The quote e2 says so, but the record's own wording does not name that notice, and there is no link to the record on art. 4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say in the action or a condition that the information is the answer to the contractor's notice through the central point (art. 4, third paragraph), and add a relationship to lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37dda205312d282f0a8f92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b3530fa4aa01619f09f5fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 April 2019 (Belgian Official Gazette 9 May 2019), authentic text; only the Justel consolidation is archived",
+        "French and German texts of the royal decree of 21 September 1988",
+        "Any amendment after the archived consolidation (text updates to 9 May 2019)",
+        "Technical code approved by the ministerial decree of 7 June 2017"
+      ],
+      "attestation": {
+        "propositionSha256": "d71cab2922a7cb46e5a60fbba8adf5bf4e2b8cbc8ce260fd5b440d49ed96de66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree covers excavation, drilling, piling, demolition and similar works that can damage transport pipelines (art. 1, 1°), so art. 5 binds a construction company working as contractor in a protected zone for a client outside chapter III.",
+        "blind": true
+      },
+      "notes": "Read against arts. 1 to 6/4 in the archived original. Waiver limits, chapter II/III split, findings document, marking and the art. 5/1 summary hold. Chapter III repeats the art. 5 rules in arts. 6/2 § 3 and 6/3 § 1, which have their own records. The words 'Behoudens ... 5/1' stand only in the first paragraph of art. 5; the title's 'except' reaches the trial trenches too, which fits the immediate start and the separate regime of art. 5/1. Non-triggering case: works whose client is a recognised utility operator."
+    },
+    {
+      "propositionId": "lk-cbb03225-601b-494d-9d84-41969acb02c5",
+      "inputSha256": "f73adc445a73ebb9503c9c65146868eb6f405cc35382c66741212b19593ca6f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The condition correctly says that art. 5/1 applies only outside chapter III, but not what chapter III covers. Most of the examples of urgent repairs (water or gas leak, network interruption, electrical incident) are typically ordered by utility operators. For a client that is a transporter or a recognised operator of underground public-utility works, art. 6/4 applies instead, with different rules: confirmation within eight days by that operator, and an exception to the stop of mechanical work where the safety of persons or goods is at stake.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add: 'Chapter III applies when the client is a transporter or a recognised operator of underground public-utility works (art. 6); urgent repairs are then governed by art. 6/4 (lk-dfe85876-249f-403e-974d-230971cfc041).' Cite p-d005a8d707b3a97f83022a68 and add the same limit to the title, as in lk-608832f4-cb9a-47e7-88b2-d4505472b646.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The transporter's permission by telephone, e-mail or fax takes into account the location of the installations, the location and extent of the works and, where applicable, additional measures. The exception text leaves out that such additional measures may come with the permission; only the quote e7 shows it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add at the end: 'taking into account the location of the installations, the location and extent of the works and any additional measures'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7bd2b5b1c5ac751ee5298f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-608832f4-cb9a-47e7-88b2-d4505472b646": "d71cab2922a7cb46e5a60fbba8adf5bf4e2b8cbc8ce260fd5b440d49ed96de66"
+      },
+      "unreadSources": [
+        "Royal decree of 22 April 2019 (Belgian Official Gazette 9 May 2019), authentic text; only the Justel consolidation is archived",
+        "French and German texts of the royal decree of 21 September 1988",
+        "Any amendment after the archived consolidation (text updates to 9 May 2019)"
+      ],
+      "attestation": {
+        "propositionSha256": "f73adc445a73ebb9503c9c65146868eb6f405cc35382c66741212b19593ca6f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Urgent repairs in a protected zone, such as after a subsidence of the road or an imminent risk to a cable or pipe, can be carried out by a construction company as contractor for a client outside chapter III, and art. 5/1 then binds it.",
+        "blind": true
+      },
+      "notes": "Read against all eight paragraphs of art. 5/1, art. 1, 6°, 10° and 11°, arts. 2 to 5 and, for contrast, art. 6/4. Actors, twenty-four hours, 25 cm, stop and joint staking hold. The reading of 'aanwezigheid' and the unclear relation between the stop and the remote permission are stated as limits. The EXCEPTION_TO link matches the opening words of art. 5. The 15 m zone is defined in the linked record. Non-triggering case: planned repair without an incident."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.7,
+      "detail": "run once by the orchestrator at 9ab241803c3eb75c258ea6b6adb7c0af29f2f1dc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 12.2,
+      "detail": "run once by the orchestrator at 9ab241803c3eb75c258ea6b6adb7c0af29f2f1dc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 13
+  }
+}

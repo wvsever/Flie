@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14",
   "kind": "prohibition",
-  "title": "Archived sector-specific prohibited substances",
+  "title": "VLAREM II art. 5.41.1.5 § 3 (chapter 5.41 textile, installations of rubric 41 of the classification list, version from 1 March 2009): substances that may not be used",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -75,22 +75,88 @@
       "versionStart": "2009-03-01",
       "versionEnd": "",
       "quote": "6° distearyldimethylammoniumchloride (DSDMAC), di(geharde talk)dimethylammoniumchloride (DHTDMAC) en bis (gehydrogeneerde talkalkyl) dimethylammoniumchloride (DTDMAC)."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5af6cfb3d03e79ae17c7e034",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 41 van de indelingslijst."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+      "passageId": "p-3f4dac1c096c19567b1e9141",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "HOOFDSTUK 5.41. TEXTIEL"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+      "passageId": "p-1ee20e5ed501a245ef32253b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5.41.1.5. (01/03/2009 - ...)"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2a5e9be407513beec617d45",
+      "versionId": "",
+      "versionStart": "2009-03-01",
+      "versionEnd": "",
+      "quote": "ART. 5.41.1.5. (vanaf 2009-03-01)"
     }
   ],
   "actor": {
-    "text": "Operator within article 5.41.1.5 scope",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+    "text": "Operator of an installation of rubric 41 of the classification list, to which chapter 5.41 'Textiel' applies (art. 5.41.1.1).",
+    "evidenceIds": ["e8", "e9"]
   },
   "action": {
-    "text": "Do not use the enumerated substances or substance groups for the purposes specified in §3.",
+    "text": "Does not use: carcinogenic azo dyes and azo dyes that split off carcinogenic aromatic amines under reductive conditions (1°); dyes containing pentachlorophenol (PCP) (2°); DSDMAC, DHTDMAC and DTDMAC (6°); and, for the uses named: Cr VI for oxidation of sulphur and vat dyes ('zwavel en kuipkleurstoffen') (3°), arsenic, pentachlorophenol and organotin compounds for rot-proofing, moth-proofing and anti-mite treatments (4°), and EDTA and DTPA for softening process water (5°).",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Points 1°, 2° and 6° name no purpose; points 3°, 4° and 5° ban the substance for the use they name.",
+      "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Art. 5.41.1.5 in the version from 1 March 2009, listed with no end date in the Codex copy of 13 December 2026.",
+      "evidenceIds": ["e11", "e10"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Draft archived reading only; verify original, applicable version, sector scope, references, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule."
+    "Archived VLAREM II consolidation (flemish-vlarem-ii-1995, SHA-256 1acee144…) and the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) for the chapter heading and the version list; the Official Gazette texts were not read. Art. 5.41.1.1 carries no version date in either copy.",
+    "Rubric 41 of the classification list (annex 1) is not archived, so which textile activities and classes it covers is unknown here. This article does not extend the ban to installations outside chapter 5.41, such as timber treatment.",
+    "LR5 improvement 2026-12-25: the textile chapter scope (art. 5.41.1.1, rubric 41) and the version dates were added; the action now separates the bans without a stated purpose (1°, 2°, 6°) from those tied to a use (3°, 4°, 5°).",
+    "Research proposition only; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2009-03-01",
+      "evidenceIds": ["e11", "e1", "e10"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREM II art. 5.41.1.5. The scope article 5.41.1.1 carries no version date in the archive, so it gives no other start. An earlier wording of the ban may have applied before."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
+  }
 }

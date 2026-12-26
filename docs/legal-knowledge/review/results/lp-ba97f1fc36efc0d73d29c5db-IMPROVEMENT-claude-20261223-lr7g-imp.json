@@ -1,0 +1,1649 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ba97f1fc36efc0d73d29c5db",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T06:00:39Z",
+  "completedAt": "2026-12-26T06:00:39Z",
+  "assigned": [
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000b",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000d",
+    "lk-d847f682-d00d-4c44-849b-4b89ef732c61",
+    "lk-e095b416-c2d8-41cd-a41e-40f393291799",
+    "lk-e269a1ac-f9cb-4b6c-a821-35b8068c891a",
+    "lk-e34af287-c91e-49db-8572-e6e8d1b72bc8",
+    "lk-e6d123af-b0a2-42de-9a65-c52e7c89d51b",
+    "lk-e87132dc-5295-4211-8674-9c2fe451b7af",
+    "lk-ea8a7c63-ec21-426a-b6e8-90d8f4ea6131",
+    "lk-ec121e96-ec45-4df8-92c7-aa9e2ca53801"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000b",
+      "inputSha256": "c9b9abd3fabef3cc050b76d9a76fcd218ecc96c88da5940554da77f54d9ae58c",
+      "outputSha256": "3298317c176d80bd5ef04a349fec1ce58153dcd74b06ad5634a92cd4f43b6a77",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that the seals may be removed \"only\" in the cases of Annex I. The Annex says \"mogen worden verwijderd\" without \"only\".",
+          "resolutionNote": "\"Only\" removed; the text now says that the Annex does not call its list exhaustive.",
+          "resolutionEvidence": ["p-3d8d67315d948140dcccb9e4"],
+          "evidenceIds": ["e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The seven-day rule was not tied to the removals of Annex I, although Art. 22(5) has its own rule.",
+          "resolutionNote": "Tied to a removal that Annex I allows.",
+          "resolutionEvidence": ["p-3d8d67315d948140dcccb9e4"],
+          "evidenceIds": ["e8"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out that Art. 22(5) lets approved fitters and workshops open seals for repair, maintenance or calibration, and trained control officers for control purposes. The word \"only\" is in Art. 22(5), with that list.",
+          "resolutionNote": "Both cases of Art. 22(5) stated.",
+          "resolutionEvidence": ["p-e96bd0cece09bd59ea0d9a0e"],
+          "evidenceIds": ["e33", "e34", "e9"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The rules for seals removed for control purposes were only hinted at.",
+          "resolutionNote": "Replacement by a control officer, and the exception to prior calibration, stated.",
+          "resolutionEvidence": ["p-e96bd0cece09bd59ea0d9a0e", "p-0d1c0a0b76202e357906dffe"],
+          "evidenceIds": ["e10", "e11", "e35"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/5",
+          "resolution": "RESOLVED",
+          "explanation": "The vehicle scope of Art. 3(1) was missing.",
+          "resolutionNote": "Scope of Art. 3(1) and of Art. 2 of Regulation (EC) No 561/2006 added.",
+          "resolutionEvidence": ["p-b980b2e0a5d6cbeb78ffe389", "p-aad2f7fedae942cb597b69da"],
+          "evidenceIds": ["e14", "e15", "e16", "e17", "e18", "e19"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The exemptions of Art. 3 of Regulation (EC) No 561/2006 and Arts. 3 and 40 of the Belgian decree were missing.",
+          "resolutionNote": "Exemptions added.",
+          "resolutionEvidence": [
+            "p-6569e28506651d81ff2aa429",
+            "p-37b581470751bfb978f8e885",
+            "p-d0077e18884318120fe35c05",
+            "p-75afb259de943532efa038d0",
+            "p-b980b2e0a5d6cbeb78ffe389"
+          ],
+          "evidenceIds": [
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e31",
+            "e32"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "Resealing \"without undue delay\" under Art. 22(5) was missing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-3d8d67315d948140dcccb9e4", "p-e96bd0cece09bd59ea0d9a0e"],
+          "evidenceIds": ["e8", "e10"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The permitted cases of Art. 22(5), the scope and the exemptions were not quoted.",
+          "resolutionNote": "Quotes e14 to e35 added.",
+          "resolutionEvidence": [
+            "p-b980b2e0a5d6cbeb78ffe389",
+            "p-aad2f7fedae942cb597b69da",
+            "p-6569e28506651d81ff2aa429",
+            "p-37b581470751bfb978f8e885",
+            "p-d0077e18884318120fe35c05",
+            "p-75afb259de943532efa038d0",
+            "p-c229ad25139764327c724ff8",
+            "p-e96bd0cece09bd59ea0d9a0e"
+          ],
+          "evidenceIds": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "e35"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The open question about exempt vehicles with an installed tachograph, the Belgian choice on construction machinery and concrete, the smart tachograph rule and the AETR were not mentioned.",
+          "resolutionNote": "Limits stated.",
+          "resolutionEvidence": ["p-d0077e18884318120fe35c05", "p-75afb259de943532efa038d0"],
+          "evidenceIds": ["e27", "e29"]
+        },
+        {
+          "id": "f10",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The scope now contains a part that starts on 1 July 2026.",
+          "resolutionNote": "Start set to the latest part; the earlier starts are in the note.",
+          "resolutionEvidence": [
+            "p-aad2f7fedae942cb597b69da",
+            "p-25f7eafceac9b6d7f8e22de2",
+            "p-667c3011a2b3a46e4605904e",
+            "p-c229ad25139764327c724ff8"
+          ],
+          "evidenceIds": ["e16", "e12", "e13", "e30"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d8d67315d948140dcccb9e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e96bd0cece09bd59ea0d9a0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1c0a0b76202e357906dffe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25f7eafceac9b6d7f8e22de2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000d",
+      "inputSha256": "c1f26db6cba2a6dfa3fe7eefd6c72f7baae7124ce29e3b8dada1118ffe37e5ca",
+      "outputSha256": "3e2b7e669e95ad0c9e5a50905a9d101710da656eccad046d94a2b04e8d6054d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The vehicle scope of Art. 3(1) was missing.",
+          "resolutionNote": "Scope of Art. 3(1) and of Art. 2 of Regulation (EC) No 561/2006 added.",
+          "resolutionEvidence": ["p-b980b2e0a5d6cbeb78ffe389", "p-aad2f7fedae942cb597b69da"],
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that \"every tachograph\" is inspected; Art. 23(1) says \"Tachografen\" and the scope of Art. 3(1) was not named. The two-year periodic check of Annex I itself was missing.",
+          "resolutionNote": "\"Every\" removed and the two-year check of Annex I added.",
+          "resolutionEvidence": ["p-ee7f2c6c4a41ff368f9c2f45", "p-5969262064311f44eb63fdb0"],
+          "evidenceIds": ["e4", "e27"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The other occasions on which Art. 27 of the Belgian decree requires an inspection were only mentioned as not stated, so the two-year interval could seem enough.",
+          "resolutionNote": "Occasions and the rule on costs added.",
+          "resolutionEvidence": ["p-a1c2915dedc51478770a7482"],
+          "evidenceIds": ["e28"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The exemptions were missing, so an exempt lorry seemed to need inspection. Art. 27 names only Art. 2 of Regulation 561/2006.",
+          "resolutionNote": "Exemptions added; what is not stated for exempt vehicles with an installed tachograph is marked as uncertain.",
+          "resolutionEvidence": [
+            "p-a1c2915dedc51478770a7482",
+            "p-6569e28506651d81ff2aa429",
+            "p-37b581470751bfb978f8e885",
+            "p-d0077e18884318120fe35c05",
+            "p-75afb259de943532efa038d0",
+            "p-b980b2e0a5d6cbeb78ffe389"
+          ],
+          "evidenceIds": [
+            "e2",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e25",
+            "e26"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The quoted texts do not say that the vehicle must be presented, or by whom, and the Belgian approved persons were missing.",
+          "resolutionNote": "Sentence corrected and Art. 6 of the decree added.",
+          "resolutionEvidence": [
+            "p-5969262064311f44eb63fdb0",
+            "p-ee7f2c6c4a41ff368f9c2f45",
+            "p-a1c2915dedc51478770a7482",
+            "p-e83ec270e8af19cb0402204d"
+          ],
+          "evidenceIds": ["e3", "e4", "e2", "e29"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The Belgian two-year inspection was stated without its scope.",
+          "resolutionNote": "Scope of Art. 27 and a pointer to the exceptions added.",
+          "resolutionEvidence": ["p-3fea6d344a7b6b25847aa1f6", "p-a1c2915dedc51478770a7482"],
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The two-year check of Annex I and the other Belgian occasions were missing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-3fea6d344a7b6b25847aa1f6",
+            "p-a1c2915dedc51478770a7482",
+            "p-5969262064311f44eb63fdb0"
+          ],
+          "evidenceIds": ["e1", "e2", "e27", "e28"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The scope, the exemptions, the two-year check of Annex I, the other occasions and the approved persons were not quoted.",
+          "resolutionNote": "Quotes e8 to e29 added.",
+          "resolutionEvidence": [
+            "p-b980b2e0a5d6cbeb78ffe389",
+            "p-aad2f7fedae942cb597b69da",
+            "p-6569e28506651d81ff2aa429",
+            "p-37b581470751bfb978f8e885",
+            "p-d0077e18884318120fe35c05",
+            "p-75afb259de943532efa038d0",
+            "p-c229ad25139764327c724ff8",
+            "p-5969262064311f44eb63fdb0",
+            "p-a1c2915dedc51478770a7482",
+            "p-e83ec270e8af19cb0402204d"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "It was not said that Art. 23 and Art. 27 are not limited to analogue tachographs; the Belgian choice on construction machinery and concrete, the smart tachograph rule and the AETR were not mentioned.",
+          "resolutionNote": "Limits stated.",
+          "resolutionEvidence": [
+            "p-a1c2915dedc51478770a7482",
+            "p-ee7f2c6c4a41ff368f9c2f45",
+            "p-75afb259de943532efa038d0"
+          ],
+          "evidenceIds": ["e2", "e4", "e23"]
+        },
+        {
+          "id": "f10",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The scope now contains a part that starts on 1 July 2026.",
+          "resolutionNote": "Start set to the latest part; the earlier starts are in the note.",
+          "resolutionEvidence": [
+            "p-aad2f7fedae942cb597b69da",
+            "p-ba357a391e519886a851a695",
+            "p-89ae1917e284d286842f1ca1",
+            "p-667c3011a2b3a46e4605904e",
+            "p-c229ad25139764327c724ff8"
+          ],
+          "evidenceIds": ["e10", "e5", "e6", "e7", "e24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7f2c6c4a41ff368f9c2f45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5969262064311f44eb63fdb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1c2915dedc51478770a7482",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e83ec270e8af19cb0402204d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fea6d344a7b6b25847aa1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba357a391e519886a851a695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89ae1917e284d286842f1ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d847f682-d00d-4c44-849b-4b89ef732c61",
+      "inputSha256": "5d05963a2c04b589044aba89b2b3ad8c563c60c8c4861fac66aacda4e1d3c674",
+      "outputSha256": "24ae8d8b97f17d4ca4747489079840f33ad839ea32ac24f69434727bfe3f931c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named only the manufacturer. The Directive puts this duty on the manufacturer or the authorised representative (Article 5(1)(a)).",
+          "resolutionNote": "Added the authorised representative, with the article quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-b22e0002183a0e61222d75ab"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that this point belongs to the part of Annex I for machinery with lifting hazards.",
+          "resolutionNote": "Added this condition with its quote.",
+          "resolutionEvidence": ["p-83c5b0a4c03a06713f95fa78"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that this requirement only applies where the hazard exists for the machinery (Annex I, general principle 2).",
+          "resolutionNote": "Added the condition with its quote.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (Annex I, general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29, applicationUntil 2027-01-20 (exclusive) and the transitional rule, each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Directive ends.",
+          "resolutionNote": "Stated the last day.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-a06daab11490f2b92f419673"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the rule for products placed on the market before 20 January 2027.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date.",
+          "resolutionNote": "Added the end date.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Belgian transposition was not read, or which neighbouring rules it leaves out.",
+          "resolutionNote": "Added this.",
+          "resolutionEvidence": ["p-b22e0002183a0e61222d75ab"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22e0002183a0e61222d75ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83c5b0a4c03a06713f95fa78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e095b416-c2d8-41cd-a41e-40f393291799",
+      "inputSha256": "e3272ece1c2db6b7c1fa43fe9d3e4b564419ff4ddd51ac9a88102b0373da0071",
+      "outputSha256": "d6f94867d44759d96744490822b1abc9a0b57ef4f3aa95a6d5d2114fa63c2bb7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named only the manufacturer. The Directive puts this duty on the manufacturer or the authorised representative (Article 5(1)(b)).",
+          "resolutionNote": "Added the authorised representative, with the article quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-165a0960e5787b5dfc9dbb52"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say which file is meant. Part A of Annex VII covers machinery; partly completed machinery has its own documents in part B.",
+          "resolutionNote": "Named part A of Annex VII and machinery.",
+          "resolutionEvidence": ["p-165a0960e5787b5dfc9dbb52"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record could be read as a duty to keep a complete physical file ready at all times. The next paragraph of the same point is more flexible, but sets a duty to assemble the file in time.",
+          "resolutionNote": "Added this paragraph with its quote.",
+          "resolutionEvidence": ["p-165a0960e5787b5dfc9dbb52"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29, applicationUntil 2027-01-20 (exclusive) and the transitional rule, each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Directive ends.",
+          "resolutionNote": "Stated the last day.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-a06daab11490f2b92f419673"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the rule for products placed on the market before 20 January 2027.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date.",
+          "resolutionNote": "Added the end date.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Belgian transposition was not read, or which neighbouring rules it leaves out.",
+          "resolutionNote": "Added this.",
+          "resolutionEvidence": ["p-165a0960e5787b5dfc9dbb52"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-165a0960e5787b5dfc9dbb52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e269a1ac-f9cb-4b6c-a821-35b8068c891a",
+      "inputSha256": "924aeb2904f6d4bd8a55d8a24a62b3b869be5675d9a643893c27e47dad584d3b",
+      "outputSha256": "298cc76161c0aa0105a77965514844689e8b8935c3ab4c2a4c8c94d8f5256226",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named only the manufacturer. The Directive puts this duty on the manufacturer or the authorised representative (Article 5(1)(a)).",
+          "resolutionNote": "Added the authorised representative, with the article quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-bffae9e99e94336ffb6b10ff"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record stated only the check of projecting equipment. The same point extends it to other parts and requires that travel is possible only with these parts in a safe position.",
+          "resolutionNote": "Added both rules with their quotes.",
+          "resolutionEvidence": ["p-bffae9e99e94336ffb6b10ff"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The rule on travel only in a safe position has an exception in the same sentence.",
+          "resolutionNote": "Added the exception with the rule.",
+          "resolutionEvidence": ["p-bffae9e99e94336ffb6b10ff"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not quote the scope of part 3 of Annex I.",
+          "resolutionNote": "Added this condition with its quote.",
+          "resolutionEvidence": ["p-59600590ae86543e3ea22cbb"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that this requirement only applies where the hazard exists for the machinery (Annex I, general principle 2).",
+          "resolutionNote": "Added the condition with its quote.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (Annex I, general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29, applicationUntil 2027-01-20 (exclusive) and the transitional rule, each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Directive ends.",
+          "resolutionNote": "Stated the last day.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-a06daab11490f2b92f419673"]
+        },
+        {
+          "id": "f9",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the rule for products placed on the market before 20 January 2027.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"]
+        },
+        {
+          "id": "f10",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date. It named only projecting equipment.",
+          "resolutionNote": "Added the end date. Named the other parts as well.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-bffae9e99e94336ffb6b10ff"
+          ]
+        },
+        {
+          "id": "f11",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Belgian transposition was not read.",
+          "resolutionNote": "Added this.",
+          "resolutionEvidence": ["p-bffae9e99e94336ffb6b10ff"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e34af287-c91e-49db-8572-e6e8d1b72bc8",
+      "inputSha256": "fb4964cca802d83c4a3f12da7d70ed20af216facc91323f3f1c4bdd0d89d1436",
+      "outputSha256": "46f00a71703924260e606f3ce418e46f20b22c7382d1086a7629f2f8cc571d3a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The quote cited for the actor does not name who is bound. Article 5(1)(a) does.",
+          "resolutionNote": "Article 5(1)(a) is now quoted for the actor.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-a27051d422b400d1e9eb18f8"],
+          "evidenceIds": ["e1", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that this requirement only applies where the hazard exists for the machinery (Annex I, general principle 2).",
+          "resolutionNote": "Added the condition with its quote.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (Annex I, general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29, applicationUntil 2027-01-20 (exclusive) and the transitional rule, each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Directive ends.",
+          "resolutionNote": "Stated the last day.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-a06daab11490f2b92f419673"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the rule for products placed on the market before 20 January 2027.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date.",
+          "resolutionNote": "Added the end date.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Belgian transposition was not read.",
+          "resolutionNote": "Added this.",
+          "resolutionEvidence": ["p-a27051d422b400d1e9eb18f8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e6d123af-b0a2-42de-9a65-c52e7c89d51b",
+      "inputSha256": "10f4acc64b888a6cee04355727a16408d0c9ee6768190ff88907a77d02381b16",
+      "outputSha256": "607fab1b0543e82e5dc934dc7d5dc621637f0f5ba3537defc2174f319798d24e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named only the manufacturer. The Directive puts this duty on the manufacturer or the authorised representative (Article 5(1)(e)).",
+          "resolutionNote": "Added the authorised representative, with the article quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-241683d68744746965522f25"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action did not say in which document the name and address must stand.",
+          "resolutionNote": "Named the EC declaration of conformity of the machinery.",
+          "resolutionEvidence": ["p-241683d68744746965522f25"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say when the declaration must be drawn up.",
+          "resolutionNote": "Added the moment with its quote.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29, applicationUntil 2027-01-20 (exclusive) and the transitional rule, each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Directive ends.",
+          "resolutionNote": "Stated the last day.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-a06daab11490f2b92f419673"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the rule for products placed on the market before 20 January 2027.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date.",
+          "resolutionNote": "Added the end date.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Belgian transposition was not read, or which neighbouring rules it leaves out.",
+          "resolutionNote": "Added this.",
+          "resolutionEvidence": ["p-241683d68744746965522f25"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241683d68744746965522f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e87132dc-5295-4211-8674-9c2fe451b7af",
+      "inputSha256": "b5d9e35df740be60ca04aa983f4bed35c14dce4c5ccd89f30be878b3f4b3e17d",
+      "outputSha256": "44617c4c5f4c0d3b324f2c18d8499877bd6f181a44e23c0b03e1893cb9d4870e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named only the manufacturer. The Directive puts this duty on the manufacturer or the authorised representative (Article 5(1)(c)).",
+          "resolutionNote": "Added the authorised representative, with the article quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-a8cf2320dd6bf00fd05b0266"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say clearly that this information belongs in the instructions for the machinery.",
+          "resolutionNote": "Said that it belongs in the instructions (Annex I, point 1.7.4.2(u)).",
+          "resolutionEvidence": ["p-a8cf2320dd6bf00fd05b0266", "p-dfff77513e205385d2080f6f"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29, applicationUntil 2027-01-20 (exclusive) and the transitional rule, each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Directive ends.",
+          "resolutionNote": "Stated the last day.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-a06daab11490f2b92f419673"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the rule for products placed on the market before 20 January 2027.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date.",
+          "resolutionNote": "Added the end date.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Belgian transposition was not read.",
+          "resolutionNote": "Added this.",
+          "resolutionEvidence": ["p-a8cf2320dd6bf00fd05b0266"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfff77513e205385d2080f6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ea8a7c63-ec21-426a-b6e8-90d8f4ea6131",
+      "inputSha256": "629b8ee4747664ac19c313e878c050fe633be0e093c74515f45aa5abc8c91f1d",
+      "outputSha256": "f88c8a7f28bc885cdecf9b4d3faad533019d62c39b323eb8731a6289fae5f724",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named only the manufacturer. The Directive puts this duty on the manufacturer or the authorised representative (Article 5(1)(c)).",
+          "resolutionNote": "Added the authorised representative, with the article quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-71d07508087de5c8675431d7"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say clearly that this information belongs in the instructions for the machinery. It also left out how the values may be established.",
+          "resolutionNote": "Said that it belongs in the instructions (Annex I, point 1.7.4.2(u)). Added measurement on the machinery itself or on comparable machinery.",
+          "resolutionEvidence": [
+            "p-71d07508087de5c8675431d7",
+            "p-dfff77513e205385d2080f6f",
+            "p-a8cf2320dd6bf00fd05b0266"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out the case where the workstations are not or cannot be defined, which has its own measuring place and an extra statement.",
+          "resolutionNote": "Added this case with its quote.",
+          "resolutionEvidence": ["p-a8cf2320dd6bf00fd05b0266"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "resolution": "RESOLVED",
+          "explanation": "The measuring distances for undefined workstations were missing.",
+          "resolutionNote": "Added both distances.",
+          "resolutionEvidence": ["p-a8cf2320dd6bf00fd05b0266"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "Point 1.7.4.2(u) gives way to specific directives with other rules for measuring noise. The record left this exception out.",
+          "resolutionNote": "Added the exception with its quote.",
+          "resolutionEvidence": ["p-a8cf2320dd6bf00fd05b0266"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29, applicationUntil 2027-01-20 (exclusive) and the transitional rule, each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Directive ends.",
+          "resolutionNote": "Stated the last day.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-a06daab11490f2b92f419673"]
+        },
+        {
+          "id": "f8",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the rule for products placed on the market before 20 January 2027.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"]
+        },
+        {
+          "id": "f9",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date.",
+          "resolutionNote": "Added the end date.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f10",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Belgian transposition was not read.",
+          "resolutionNote": "Added this.",
+          "resolutionEvidence": ["p-71d07508087de5c8675431d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfff77513e205385d2080f6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ec121e96-ec45-4df8-92c7-aa9e2ca53801",
+      "inputSha256": "807ceefcdc3167e25842dafae45b4582d6dc9ddd7c122dc64176858d8f38a16c",
+      "outputSha256": "2322984ccaa2ec8b2a450a73836c4203a71f39b9872d714eff9bd1c337ec37ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named only the manufacturer. The Directive puts this duty on the manufacturer or the authorised representative (Article 13(1)(b)).",
+          "resolutionNote": "Added the authorised representative, with the article quoted.",
+          "resolutionEvidence": ["p-c916cc9bf09ef413d5277737", "p-755e353b8734af93a09a6378"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action did not say in which document the conditions must stand.",
+          "resolutionNote": "Named the assembly instructions.",
+          "resolutionEvidence": ["p-755e353b8734af93a09a6378"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say when the instructions must exist or how long they stay with the partly completed machinery.",
+          "resolutionNote": "Added both moments from Article 13.",
+          "resolutionEvidence": ["p-c916cc9bf09ef413d5277737"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29, applicationUntil 2027-01-20 (exclusive) and the transitional rule, each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Directive ends.",
+          "resolutionNote": "Stated the last day.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-a06daab11490f2b92f419673"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the rule for products placed on the market before 20 January 2027.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date.",
+          "resolutionNote": "Added the end date.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the Belgian transposition was not read, or which neighbouring rules it leaves out.",
+          "resolutionNote": "Added this.",
+          "resolutionEvidence": ["p-755e353b8734af93a09a6378"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c916cc9bf09ef413d5277737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-755e353b8734af93a09a6378",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-1fbcba13-f476-4f58-8689-e1c96b64f733 and validate.history fr-92e73166-04ca-4c82-8d32-d3b717d01742",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

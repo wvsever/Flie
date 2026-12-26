@@ -137,6 +137,7 @@
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); art. 153/1 is shown in its version from 3 November 2020. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
     "Art. 14/1 of the decree of 25 April 2014 was read in its version from 18 August 2023 (passage p-0ac10a81…). That its third paragraph also covers the notifications that art. 153/1 adds to the second-paragraph list is how form OV-07 reads it; art. 153/1 does not say so itself. The archive also lists a future version of art. 14/1 without a fixed start date (shown as 3000-01-01) under which all applications and notifications regulated in that decree are filed digitally and the French-language derogation does not appear; its commencement is unknown. Which works or installations require a notification was not examined.",
     "LR5 improvement 2026-12-23: added the French-language derogation of art. 14/1, third paragraph, of the decree of 25 April 2014, the list power of its fifth paragraph, arts. 147 and 154 and the future version of art. 14/1, after the INITIAL_REVIEW findings of claude-w25-rev-a, claude-w25-rev-b and chatgpt-20261220-1724-lr7c-f93b. Merged lk-865e9157-4875-415e-835c-46423b671297 (the same rule taken from the text of form OV-07) into this record and carried over its quotations of the form's digital-filing sentence and French-language exception as form text. The form's structured-fields instruction was not carried over: it is a general form instruction, not part of art. 153/1.",
+    "LR5 improvement 2026-12-25: the DEPENDS_ON relationship now points to lk-97f0e961-a06a-4460-ac0a-540746bf9270, the active record holding art. 14/1, second, third, fifth and sixth paragraphs, instead of lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e, which was split.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -157,9 +158,9 @@
   "relationships": [
     {
       "type": "DEPENDS_ON",
-      "target": "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
+      "target": "lk-97f0e961-a06a-4460-ac0a-540746bf9270",
       "evidenceIds": ["e1", "e2", "e3", "e4"],
-      "note": "Art. 153/1 applies art. 14/1, fifth paragraph, and derogates from its second paragraph; art. 14/1, recorded in the target, holds the list and the French-language derogation."
+      "note": "Art. 153/1 applies art. 14/1, fifth paragraph, and derogates from its second paragraph; art. 14/1, second, third and fifth paragraphs (the list, the French-language derogation and the list power), recorded in the target, hold that content."
     },
     {
       "type": "MERGED_FROM",
@@ -167,5 +168,18 @@
       "evidenceIds": ["e5", "e6"],
       "note": "lk-865e9157-4875-415e-835c-46423b671297 stated the same digital-filing rule and the French-language exception from the text of notification form OV-07 (version from 1 December 2025); its two form quotations are carried over as e5 and e6 and the record is merged into this one."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-12-01",
+      "evidenceIds": ["e1", "e2", "e3", "e5", "e6"],
+      "note": "Later than strictly necessary. Latest start among the quoted parts: notification form OV-07, which states the exception for notifications in French, is archived in the version from 1 December 2025. Art. 153/1 itself, digital filing of all notifications, starts on 3 November 2020, and the quoted version of art. 14/1 of the decree of 25 April 2014 on 18 August 2023. In a technical failure of at least fourteen days the ministers can allow or require filing on paper (art. 162/5); the record does not state that."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text. The archive lists a future version of art. 14/1 of the decree of 25 April 2014 without a real start date (shown as 3000-01-01); later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

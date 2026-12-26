@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
   "kind": "threshold",
   "title": "Directive: textile lifting sling working coefficient",
@@ -15,6 +15,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de gebruikscoëfficiënt van kabels of stroppen van textielvezel hangt af van het materiaal, de wijze van vervaardiging, de afmetingen en het gebruik. De coëfficiënt moet zodanig worden gekozen dat een adequaat veiligheidsniveau is gewaarborgd; deze coëfficiënt bedraagt in de regel 7, op voorwaarde dat de gebruikte materialen van een zeer goede, gecontroleerde kwaliteit zijn en dat de wijze van vervaardiging geschikt is voor de beoogde gebruiksomstandigheden. Indien dit niet het geval is, wordt de coëfficiënt in de regel op een hogere waarde vastgelegd om een gelijkwaardig veiligheidsniveau te bieden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Rectificatie, PB L 169, 4.7.2023, blz. 35 ((EU) 2023/1230)"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-851996009f9512abcb30cabd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruikscoëfficiënten voor componenten zijn niet voldoende voor machines die bestemd zijn voor het heffen of hijsen van personen en moeten in de regel worden verdubbeld."
     }
   ],
   "actor": {
@@ -22,8 +72,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Select an adequate working coefficient based on material, manufacture, dimensions and use; normally seven if high controlled material quality and suitable manufacturing conditions are satisfied; generally higher otherwise for equivalent safety.",
-    "evidenceIds": ["e1"]
+    "text": "Select an adequate working coefficient based on material, manufacture, dimensions and use; normally seven if high controlled material quality and suitable manufacturing conditions are satisfied; generally higher otherwise for equivalent safety. For machinery intended for lifting persons the coefficient is as a general rule doubled (Annex I, point 6.1.1).",
+    "evidenceIds": ["e1", "e6"]
   },
   "conditions": [
     {
@@ -35,27 +85,56 @@
     {
       "text": "Generally higher if conditions are not fulfilled.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Machinery intended for lifting persons: the working coefficients for components laid down in Annex I, points 4.1.2.4 and 4.1.2.5, are not sufficient and must as a general rule be doubled (Annex I, point 6.1.1, second paragraph).",
+      "evidenceIds": ["e6"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Last day: 19 January 2027. Regulation (EU) 2023/1230 repeals Directive 2006/42/EC with effect from 20 January 2027 (Article 51(2); date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35).",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "From 20 January 2027 Regulation (EU) 2023/1230 applies (Article 54, second paragraph; certain articles apply from earlier dates).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "quantities": [
     {
       "text": "Normally 7, subject to conditions.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "For machinery intended for lifting persons, as a general rule doubled (Annex I, point 6.1.1).",
+      "evidenceIds": ["e6"]
     }
   ],
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
-    "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule."
+    "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule.",
+    "LR5 improvement 2026-12-26: added the end of application of Directive 2006/42/EC (last day 19 January 2027; Regulation (EU) 2023/1230, Article 51(2), date as corrected by corrigendum C1), the general application of the Regulation from 20 January 2027 (Article 54) and the transitional rule of Article 52(1), quoted from the archived Dutch consolidated text of the Regulation. The corresponding requirement of the Regulation is not stated in this record.",
+    "LR5 improvement 2026-12-26: added the derogation of Annex I, point 6.1.1, second paragraph, of Directive 2006/42/EC (working coefficients of points 4.1.2.4 and 4.1.2.5 not sufficient for machinery intended for lifting persons and as a general rule doubled), quoted from the archived Dutch text."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "33e87afcda86ba6655a9d81a58803d41959af38d165d4e1d1a4f54f0f9842f89",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex I point 4.1.2.5 (c) was read with the other coefficients in 4.1.2.5; the textile sling coefficient of normally 7 and its conditions are quoted in full. It is a manufacturer's design or information duty under Directive 2006/42/EC, which Regulation (EU) 2023/1230 art. 51 repeals from 20 January 2027, and matters for machinery the company buys or modifies, not as an employer inspection duty."
+  "review": null,
+  "legalValidity": {
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-20",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Exclusive; the last day is 19 January 2027. Regulation (EU) 2023/1230, Article 51(2), repeals the Directive with effect from 20 January 2027, the date as corrected by corrigendum C1."
+    },
+    "transitional": [
+      {
+        "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+        "evidenceIds": ["e5"]
+      }
+    ],
+    "verifiedOn": "2026-12-26"
   }
 }

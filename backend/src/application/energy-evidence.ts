@@ -1,6 +1,6 @@
 /**
  * A project's evidence for the energy performance declaration (BC62, ADR 0117), for administrators,
- * while the company choice `energyEvidence` is on. While it is off nothing is listed or changed;
+ * and what is still missing for a site's supervisors, while the company choice `energyEvidence` is on. While it is off nothing is listed or changed;
  * what was recorded stays, under the same retention. Nothing is refused because evidence is missing
  * and nothing is sent. Links name records of the same project only.
  */
@@ -8,6 +8,7 @@ import {
   linkKey,
   readEnergyFields,
   type EnergyFields,
+  type EnergyPart,
   type EvidenceKind,
 } from '../domain/energy-evidence';
 import { hasPermission } from '../domain/roles';
@@ -150,4 +151,69 @@ export async function removeEnergyEvidence(
   return (await deps.energy.remove(projectId, allowed.value.userId, at))
     ? ok({ removed: true })
     : fail({ kind: 'not-found' });
+}
+
+/** What is recorded for one part, without a product link, a quotation or who recorded it. */
+export interface SiteEnergyPart {
+  readonly part: EnergyPart;
+  readonly product: string | null;
+  readonly thicknessMm: number | null;
+  /** Linked records that show what was used and that Flie still holds. */
+  readonly deliveries: number;
+  readonly materials: number;
+  readonly photos: number;
+}
+export interface SiteEnergyEvidence {
+  readonly siteLabel: string;
+  /** Null while the choice is off, or while the site's project keeps no list. */
+  readonly parts: readonly SiteEnergyPart[] | null;
+}
+
+/**
+ * The parts of the site's project, for administrators and the supervisors who lead the site today;
+ * another site is "not found". A quotation line is not counted, as it is no proof of use.
+ */
+export async function readSiteEnergyEvidence(
+  deps: EnergyEvidenceDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<SiteEnergyEvidence>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  if (!admin) {
+    const supervised = await deps.store.worksiteIdsForUser(
+      actor.userId,
+      await today(deps),
+      'supervisor',
+    );
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+  }
+  const siteLabel = site.label;
+  if (site.projectId === null || !(await currentChoices(deps.choices)).energyEvidence)
+    return ok({ siteLabel, parts: null });
+  const [file, records] = await Promise.all([
+    deps.energy.get(site.projectId),
+    deps.energy.records(site.projectId),
+  ]);
+  if (file === null) return ok({ siteLabel, parts: null });
+  const held = new Set(records.map(linkKey));
+  return ok({
+    siteLabel,
+    parts: file.parts.map(({ part, product, thicknessMm, links }) => {
+      const count = (kind: EvidenceKind): number =>
+        links.filter((link) => link.kind === kind && held.has(linkKey(link))).length;
+      return {
+        part,
+        product,
+        thicknessMm,
+        deliveries: count('delivery'),
+        materials: count('material'),
+        photos: count('photo'),
+      };
+    }),
+  });
 }

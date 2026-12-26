@@ -1098,6 +1098,11 @@ export const pagesEn = {
     'Together the texts are longer than 4,000 characters. Shorten yours first.',
   'quotes.plan.prevention': 'Prevention measure of the safety plan',
   'quotes.premium.title': 'Facts for a renovation premium',
+  'quotes.premium.open': 'Still open for the premium sheet: {fields}.',
+  'quotes.premium.low':
+    '{field} is below {limit}, the lowest value the region accepts under the rules in Flie today.',
+  'quotes.premium.high':
+    '{field} is above {limit}, the highest value the region accepts under the rules in Flie today.',
   'quotes.premium.hint':
     'Optional. The premium sheet of the invoice takes these over. They are not on the customer’s copy.',
   'quotes.plan.tag': 'prevention',
@@ -1671,10 +1676,12 @@ export const pagesEn = {
   'tender.field.authority': 'Authority',
   'tender.field.reference': 'Its reference (optional)',
   'tender.field.procedure': 'Procedure',
+  'tender.field.specialSectors': 'Special sectors (water, energy, transport, post)? See the notice',
   'tender.field.closesOn': 'Last day to submit',
   'tender.field.estimateCents': 'Estimated value without VAT (€)',
   'tender.field.bindingDays': 'Days your price binds you',
-  'tender.field.priceCheck': 'Do the documents apply article 36 on price questions?',
+  'tender.field.priceCheck':
+    'Do the documents apply article 36 (special sectors: 44) on price questions?',
   'tender.field.priceQuestionOn': 'Date of the letter that questions a price',
   'tender.field.priceAnswerDays': 'Days that letter gives you',
   'tender.field.priceAnsweredOn': 'Answered on',
@@ -1684,7 +1691,8 @@ export const pagesEn = {
   'tender.field.reasonsSentOn': 'Date of the letter with the reasons',
   'tender.procedure.open': 'Open procedure',
   'tender.procedure.restricted': 'Restricted procedure',
-  'tender.procedure.competitive-negotiated': 'Competitive procedure with negotiation',
+  'tender.procedure.competitive-negotiated':
+    'Competitive procedure with negotiation (special sectors: negotiated with a prior call)',
   'tender.procedure.simplified-negotiated':
     'Simplified negotiated procedure with prior publication',
   'tender.procedure.negotiated-without-notice': 'Negotiated procedure without prior publication',
@@ -1698,11 +1706,11 @@ export const pagesEn = {
   'tender.date.reasons': 'Ask for the reasons by',
   'tender.date.suspension': 'Ask a court to suspend the decision by',
   'tender.source.errors':
-    'Royal decree of 18 April 2017, art. 81. Report an error as soon as you find it.',
+    'Royal decree of 18 April 2017, art. 81; special sectors: of 18 June 2017, art. 79. Report an error as soon as you find it.',
   'tender.source.bound':
-    'Royal decree of 18 April 2017, art. 58. The period can stop for a while during the standstill before the contract is signed.',
+    'Royal decree of 18 April 2017, art. 58; special sectors: of 18 June 2017, art. 64. The period can stop for a while during the standstill before the contract is signed.',
   'tender.source.price':
-    'Royal decree of 18 April 2017, art. 36, § 2, counted from the date of the letter. You must be able to prove that you sent your answer.',
+    'Royal decree of 18 April 2017, art. 36, § 2; special sectors: of 18 June 2017, art. 44, § 2. Counted from the date of the letter. You must be able to prove that you sent your answer.',
   'tender.source.reasons':
     'Act of 17 June 2013, art. 29/1, § 1, counted from the day the authority sent its letter.',
   'tender.source.suspension':
@@ -1710,15 +1718,17 @@ export const pagesEn = {
   'tender.other.workingDay': 'That day is not a working day; the last one before it is {date}.',
   'tender.other.short': 'In some cases (art. 18) the period is ten days: {date}.',
   'tender.missing.procedure-unknown': 'not known; choose the procedure.',
+  'tender.missing.sector-unknown':
+    'not known; say whether this is a tender in the special sectors, where the legal amount differs.',
   'tender.missing.negotiated': 'no legal date for this procedure; read the documents.',
   'tender.missing.documents':
-    'no legal date for this procedure and value unless the documents apply article 36. Answer within the days of the letter.',
+    'no legal date for this procedure and value unless the documents apply article 36 (special sectors: 44). Answer within the days of the letter.',
   'tender.missing.estimate-unknown': 'not known; fill in the estimated value.',
   'tender.missing.award-unknown': 'not known; fill in the amount awarded.',
   'tender.missing.amounts-unknown': 'not known; the legal amounts for that year are not in Flie.',
   'tender.missing.low-value': 'no legal date, because the estimate is below €30,000.',
   'tender.missing.comes-with-letter':
-    'no need to ask. Above €140,000 the authority sends its reasons itself.',
+    'no need to ask. Above €140,000, or €432,000 in the special sectors, the authority sends its reasons itself.',
   'tender.missing.no-reasons': 'the period starts once the authority has given its reasons.',
   'tender.contest':
     'Do you want to contest the decision? Call a lawyer now. The periods are short and Flie does not know your case.',
@@ -1732,10 +1742,14 @@ export const pagesEn = {
   'tender.before.debtsLink': 'Open the debt checks',
   'tender.before.ownDebts':
     'Your own company: check that no debt above €3,000 is open for social security, nor for taxes, unless it is deferred and you pay on time. The authority looks this up itself; after its notice you have five working days, once, to put it right (Act of 17 June 2016, art. 68; royal decree of 18 April 2017, arts. 62 and 63).',
+  'tender.before.special':
+    'Special sectors: a public authority must turn you down for such debts; another buyer may, if its documents say so. A private company with special or exclusive rights does not fall under the article on recognition (royal decree of 18 June 2017, art. 71, § 5).',
   'tender.before.safety':
     'Safety and health plan: check whether the documents ask for papers with your price.',
   'tender.counting':
     'The day of the letter does not count. A last day on a Saturday, Sunday or public holiday moves to the next working day; a day counted backwards does not move. No specialist has checked these dates.',
+  'tender.special.buyer':
+    'Special sectors: these dates hold when the buyer is a public authority, or a public undertaking buying for its public service. For a private company with special or exclusive rights, a public undertaking’s other contracts and electricity production, the law sets them only from €5,404,000. Below that, follow the documents.',
   'tender.letters': 'Letters to print',
   'tender.letter.errors': 'Errors in the tender documents',
   'tender.letter.price': 'Price justification',
@@ -1747,8 +1761,12 @@ export const pagesEn = {
   'tender.letter.sign': 'Name and signature:',
   'tender.opening.errors':
     'In the documents for the tender that closes on {date} we found the errors or gaps below. They make it impossible to work out a price or to compare the tenders (royal decree of 18 April 2017, art. 81).',
+  'tender.opening.errors.special':
+    'In the documents for the tender that closes on {date} we found the errors or gaps below. They make it impossible to work out a price or to compare the tenders (royal decree of 18 June 2017, art. 79).',
   'tender.opening.price':
     'You questioned our prices by letter of {date}. This is our justification (royal decree of 18 April 2017, art. 36, § 2).',
+  'tender.opening.price.special':
+    'You questioned our prices by letter of {date}. This is our justification (royal decree of 18 June 2017, art. 44, § 2).',
   'tender.opening.reasons':
     'By letter of {date} you told us that our tender was not chosen. Please send us the reasoned decision or, if our tender was rejected, the reasons for that (Act of 17 June 2013, art. 29/1, § 1). The Act gives you fifteen days from receiving this request.',
   'tender.price.choose': 'Lines the authority asks about',
@@ -2092,6 +2110,8 @@ export const pagesEn = {
   'publicEvents.intro':
     'Record what costs time or money, or what the authority holds against you. Flie shows until when to report it and drafts the letter. You check and send it yourself. Don’t name people.',
   'publicEvents.none': 'Nothing recorded.',
+  'publicEvents.exemptBuyer':
+    'For this buyer the royal decree of 14 January 2013 does not apply by itself (art. 6, § 1, 7°): the periods below hold only if your contract documents say so.',
   'publicEvents.belowDecree':
     'The estimated value is below €30,000. The royal decree of 14 January 2013 then does not apply by itself: the periods below hold only if your contract documents say so.',
   'publicEvents.add': 'Record an event',
@@ -2271,6 +2291,21 @@ export const pagesEn = {
     'The authority checks the claim by {day}; then its 60 days to pay begin.',
   'publicContract.badCheck':
     'A separate checking period only goes with a payment period of 60 days.',
+  'publicContract.field.buyer': 'Kind of buyer',
+  'publicContract.buyer.unknown': 'Not recorded',
+  'publicContract.buyer.authority': 'Public authority, such as a municipality or the State',
+  'publicContract.buyer.undertaking':
+    'Public undertaking in water, energy, transport or postal services',
+  'publicContract.buyer.exempt':
+    'Company with special or exclusive rights in those sectors, or a public undertaking outside its public service',
+  'publicContract.buyerMissing':
+    'Choose the kind of buyer: for some buyers in water, energy, transport and postal services, part of the royal decree of 14 January 2013 does not apply (art. 6).',
+  'publicContract.undertaking':
+    'For a public undertaking in water, energy, transport or postal services, the rules of the royal decree of 14 January 2013 on claims, payment and interest do not apply (art. 6, § 4). The payment days below count only if your contract documents set them. Without an agreement, payment is due within 30 days of receiving the invoice; after that interest and €40 are due (Act of 2 August 2002, arts. 4 to 6).',
+  'publicContract.exemptBuyer':
+    'For this buyer the royal decree of 14 January 2013 does not apply by itself, except for some rules on changes, subcontractors and ending the contract (art. 6, § 1, 7°, and § 2). The periods below count only if your contract documents set them. Without an agreement, payment is due within 30 days of receiving the invoice; after that interest and €40 are due (Act of 2 August 2002, arts. 4 to 6).',
+  'publicContract.siteUndertaking':
+    'For this buyer the payment days here count only if the contract documents set them; ask the office.',
   'publicContract.siteNoDecree':
     'The royal decree of 14 January 2013 does not apply to this contract by itself. The periods here count only if the contract documents set them; ask the office.',
   'publicContract.postBy':
@@ -5896,10 +5931,14 @@ export const pagesEn = {
   'invoiceOrder.openNamed': 'Match {number} to an order',
   'invoiceOrder.title': 'Invoice and order',
   'invoiceOrder.hint':
-    'Choose the order this document belongs to and what it charges. Flie compares it with what arrived and with the prices of the order. Approving pays and books nothing.',
+    'Choose the order this document belongs to and what it charges. Add the other orders of a monthly invoice. Flie compares it with what arrived and with the prices ordered. Approving pays and books nothing.',
   'invoiceOrder.back': 'Back to supplier invoices',
   'invoiceOrder.toPurchases': 'Purchases',
   'invoiceOrder.choose': 'Order',
+  'invoiceOrder.chooseNext': 'Order {number}',
+  'invoiceOrder.add': 'Add another order',
+  'invoiceOrder.remove': 'Leave out order {number}',
+  'invoiceOrder.amountMatches': 'The amount matches the prices ordered.',
   'invoiceOrder.none': 'Choose an order',
   'invoiceOrder.sameSupplier': 'Orders from this supplier',
   'invoiceOrder.others': 'Other orders',
@@ -5916,8 +5955,9 @@ export const pagesEn = {
   'invoiceOrder.approvedBy': 'Approved by {name}, {date}',
   'invoiceOrder.excess': '{item}: {invoiced} invoiced in all, {received} arrived',
   'invoiceOrder.amount':
-    'The document asks {asked} without VAT; these quantities cost {expected} at the prices of the order.',
-  'invoiceOrder.noPrice': 'The order has no price for every line, so the amount was not compared.',
+    'The document asks {asked} without VAT; these quantities cost {expected} at the prices ordered.',
+  'invoiceOrder.noPrice':
+    'Not every line has a price on its order, so the amount was not compared.',
   'invoiceOrder.matches': 'The quantities and the amount match.',
   'invoiceOrder.quantitiesMatch': 'No more was invoiced than arrived.',
   'invoiceOrder.otherDocuments': 'Other documents for this order',
@@ -5925,7 +5965,7 @@ export const pagesEn = {
   'invoiceOrder.reasonNeeded': 'Something differs. Say why you approve it anyway.',
   'invoiceOrder.approve': 'Approve',
   'invoiceOrder.reopen': 'Take the approval back',
-  'invoiceOrder.clear': 'Take off this order',
+  'invoiceOrder.clear': 'Take off its orders',
   'invoiceOrder.saved': 'Saved.',
   'deliveries.title': 'Deliveries',
   'deliveries.cardHint':
@@ -6049,19 +6089,25 @@ export const pagesEn = {
   'expenseReceipts.reject': 'Reject',
   'expenseReceipts.nothingToDecide': 'Nothing to decide.',
   'expenseReceipts.repaidOn': 'Paid back on {date}',
-  'expenseReceipts.repay.title': 'To pay back in this period',
+  'expenseReceipts.repay.title': 'To pay back',
   'expenseReceipts.repay.intro':
-    'Approved receipts for which no repayment is recorded, per person. Flie pays nothing and does not know how a receipt was paid: untick the ones paid with the company’s card.',
+    'Approved receipts of any period with nothing recorded about a repayment, per person. Flie pays nothing and does not know how a receipt was paid: untick what this does not concern, and choose No repayment needed for what the company paid itself, for example with its card.',
   'expenseReceipts.repay.day': 'Paid back on',
   'expenseReceipts.repay.record': 'Record as paid back',
   'expenseReceipts.repay.recordFor': 'Record as paid back to {name}: {amount}',
-  'expenseReceipts.repay.none': 'Nothing to pay back in this period.',
-  'expenseReceipts.repay.done': 'Paid back in this period ({count})',
+  'expenseReceipts.repay.none': 'Nothing to pay back.',
+  'expenseReceipts.repay.done': 'Paid back or not needed, for expenses in this period ({count})',
   'expenseReceipts.repay.line': '{name}: {amount} of {spent}, paid back on {date}',
+  'expenseReceipts.repay.notNeeded': 'No repayment needed',
+  'expenseReceipts.repay.notNeededFor': 'No repayment needed for {name}: {amount}',
+  'expenseReceipts.repay.lineNotNeeded': '{name}: {amount} of {spent}, no repayment needed',
+  'expenseReceipts.repay.skipped': 'Recorded that no repayment is needed for {name}: {amount}.',
+  'expenseReceipts.repay.more':
+    'There are more receipts than this list can show. The oldest come first.',
   'expenseReceipts.repay.undo': 'Undo',
   'expenseReceipts.repay.undoFor': 'Undo: {receipt}',
   'expenseReceipts.repay.recorded': 'Recorded as paid back to {name}: {amount}.',
-  'expenseReceipts.repay.undone': 'The repayment is cleared.',
+  'expenseReceipts.repay.undone': 'Cleared: the receipt is to pay back again.',
   'expenseReceipts.repay.dayMissing': 'Fill in the day it was paid back.',
   'expenseReceipts.repay.beforeExpense':
     'That day is before one of the expenses. Choose a later day.',
@@ -6179,6 +6225,7 @@ export const pagesEn = {
   'travelDays.on': '{value}, on {date}',
   'travelDays.empty': 'No travel recorded for this month.',
   'travelDays.download': 'Download this month (CSV)',
+  'travelDays.crewHint': 'Tick only who travelled the same way and the same distance.',
   'travelDays.roleTaken':
     'This worker already has kilometres for that day and way of travelling. Remove them first to correct them.',
   'travelDays.future': 'Choose today or an earlier day: only kilometres really travelled count.',
@@ -6738,8 +6785,14 @@ export const pagesEn = {
     'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
   'choices.workerScreens.serviceJobs':
     'Workers open the appliance or complaint of their work order, and record the visit or repair',
+  'choices.workerScreens.ownItems':
+    'Workers see what the company handed to them, once the office records it',
+  'choices.workerScreens.ownTravel':
+    'Workers see the travel kilometres the office recorded for them',
+  'choices.workerScreens.signRounds':
+    'Workers record the check of the road signs on their own site, once rounds are recorded',
   'choices.workerScreens.productSheets':
-    'Workers open the safety data sheets of their sites of today',
+    'Workers open the safety data sheets of their sites of today and of what is recorded in the van they drive',
   'choices.workerScreens.note':
     'Each is off by default. Switching one off hides it on the phone and refuses nothing: a receipt, trip, request or snag a phone already holds is still accepted, and a worker’s receipts waiting for a decision or rejected and their recent time-off requests stay visible. Supervisors and administrators keep every card.',
   'crewPermits.until': 'until {date}',
@@ -6985,6 +7038,9 @@ export const pagesEn = {
   'payRecords.timeHint': 'In hours, such as 1:30 or 1.5. Only the time that work really took.',
   'payRecords.badTime': 'Enter the time in hours, such as 1:30 or 1.5, at most 24.',
   'payRecords.future': 'Choose today or an earlier day: only time really worked counts.',
+  'payRecords.crew': 'Same for others of the crew ({count} chosen)',
+  'payRecords.crewHint': 'Tick only who did the same work for the same time.',
+  'payRecords.crewTaken': 'Not recorded for {names}: they already have an entry for that day.',
   'payRecords.kindTaken':
     'This worker already has a time for that work on that day. Remove it first to correct it.',
   'payRecords.value': '{time} hours, {percent}: {work}',
@@ -7655,6 +7711,16 @@ export const pagesEn = {
   'priceRevision.same': 'The price does not change.',
   'priceRevision.weights': 'The two weights together are more than 1. Check them in your contract.',
   'priceRevision.incomplete': 'Fill in the price, both weights and the index values that count.',
+  'priceRevision.line.link': 'Work out a price revision for this invoice',
+  'priceRevision.line.title': 'Put it on the draft invoice',
+  'priceRevision.line.notDraft': 'This is not a draft invoice any more, so nothing can be added.',
+  'priceRevision.line.nothing': 'Once the calculation gives a difference, you can add it here.',
+  'priceRevision.line.amount': 'Line to add: {amount}, excluding VAT',
+  'priceRevision.line.hint':
+    'Adds one line with the difference only. The price itself must already be on this or an earlier invoice. Check the VAT on the invoice afterwards.',
+  'priceRevision.line.add': 'Add to the draft',
+  'priceRevision.line.text': 'Price revision: {worked}',
+  'priceRevision.line.short': 'Price revision under the contract',
   'priceRevision.note.contract':
     'Only your contract says whether the price is revised, with which formula and on which dates. Another formula gives another result. The revised price is rounded once, to the cent; your contract may round differently.',
   'priceRevision.note.public':
@@ -8770,7 +8836,7 @@ export const pagesEn = {
   'siteProducts.delivered': 'Delivered {date}',
   'siteProducts.archived': 'This site is archived, so nothing is added.',
   'siteProducts.tooMany': 'This site already has as many products as Flie keeps.',
-  'mySheets.title': 'Safety data sheets on your site',
+  'mySheets.title': 'Safety data sheets for today',
   'mySheets.none': 'No sheet recorded: ask your supervisor before you use it.',
   'waste.title': 'Waste removals',
   'waste.hint':
@@ -9192,6 +9258,9 @@ export const pagesEn = {
   'energy.sheetNote':
     'This sheet lists what the company recorded. It calculates no energy performance and does not prove that a requirement is met. The data sheets named here are files in Flie; send them along separately.',
   'energy.photoAlt': 'Photo of {name}, {date}',
+  'energy.siteHint':
+    'What the office keeps for the whole project about what was really used. Where nothing is linked yet, take a photo of the product and its label on the work order while it is still visible, and tell the office. This list does not prove that a requirement is met.',
+  'energy.siteNone': 'The office keeps no such list for this site’s project.',
   'energy.photoTip':
     'Tip: photograph insulation and its label before it is covered. No rule in Flie asks for it, but afterwards nobody can see it.',
   'energy.workerPhoto': 'Does this work cover insulation? Photograph it and its label first.',
@@ -9682,6 +9751,8 @@ export const pagesEn = {
   'followUps.validUntil': 'The price holds until',
   'followUps.askAgainOn': 'Ask again on',
   'followUps.askIn': 'In {days} days',
+  'followUps.holdsFor': 'Price holds {days} days after sending',
+  'followUps.lostHint': 'Amounts include VAT and count each quotation’s newest version.',
   'followUps.reason': 'Why was it lost?',
   'followUps.reason.none': 'No reason given',
   'followUps.reason.price': 'Price',
@@ -10603,6 +10674,20 @@ export const pagesEn = {
   'tools.hireSoon': 'Hire ends soon',
   'tools.inspectionPassed': 'Inspection day passed',
   'tools.inspectionSoon': 'Inspection soon',
+  'tools.siteClosed': 'Still at a closed site',
+  'tools.places': 'Where it was',
+  'tools.places.one': 'Where {name} was',
+  'tools.places.since': '{place}, since {date}',
+  'tools.places.recorded': '{place}, entered on {date}',
+  'tools.places.hint':
+    'Newest first, at most 50 places. It shows sites and vehicles as the office entered them, never who moved it.',
+  'tools.check.title': 'Check what is there',
+  'tools.check.hint':
+    'A list per site or vehicle to print and tick on the spot. Correct the register afterwards; nothing ticked on paper changes Flie.',
+  'tools.check.choose': 'Choose a place',
+  'tools.check.sheet': '{company}: {place}, {date}',
+  'tools.check.there': 'There',
+  'tools.check.remark': 'Remark',
   'tools.hireShown': 'hire ends on {date}',
   'tools.inspectionShown': 'inspection by {date}',
   'workerItems.title': 'Things handed to workers',
@@ -10639,6 +10724,22 @@ export const pagesEn = {
   'workerItems.sign': 'Date and signature: ……………………………',
   'workerItems.source':
     'The employer provides protective equipment free of charge, and maintains and replaces it (Code on well-being at work, art. IX.2-3 and IX.2-20). Flie works out no deduction from a wage. Not checked by a specialist.',
+  'mySigns.title': 'Check of the road signs',
+  'mySigns.hint':
+    'Look at the signs, lamps and barriers around the work, then tap what you saw. If something is dangerous, call your supervisor at once. Your name is kept with the check; your location is not.',
+  'mySigns.waiting': 'Kept on this phone. It is sent once there is a signal.',
+  'mySigns.at': '{answer}: {site}',
+  'myTravel.title': 'Your travel kilometres',
+  'myTravel.month': '{month}: {km} km',
+  'myTravel.year': 'Counts towards a mobility day in {year}: {km} of {limit} km.',
+  'myTravel.reached':
+    'By these kilometres you have a right to a mobility day. Agree the day with your employer, by 31 March {next}.',
+  'myTravel.hint':
+    'What the office recorded for this month and last month, there and back. Is something wrong or missing? Tell the office.',
+  'myItems.title': 'What you received from the company',
+  'myItems.number': 'number {number}',
+  'myItems.hint':
+    'This is what the office wrote down. Is something wrong, or did you hand it in? Tell the office.',
   'damage.title': 'Damage and theft',
   'damage.hint':
     'One file per event, with what the insurer asks: the facts, the amounts and photos.',
@@ -10674,12 +10775,17 @@ export const pagesEn = {
   'damage.paid': 'Paid by the insurer',
   'damage.closedOn': 'Closed on',
   'damage.term': 'Count the term in your policy',
-  'damage.termDays': 'Days in the policy',
+  'damage.termDays': 'Length of the term in the policy',
   'damage.termFrom': 'The day it starts',
   'damage.termEnds': 'Last day: {date}',
   'damage.termUse': 'Put it in the form',
+  'damage.termUnit': 'Counted in',
+  'damage.termUnit.days': 'Days',
+  'damage.termUnit.hours': 'Hours',
+  'damage.termAt': 'The time it starts',
+  'damage.termEndsAt': 'Ends at {time} on {date}',
   'damage.termHint':
-    'Calendar days, the first one not counted. Your policy decides how days count, and some terms are in hours.',
+    'A term in days counts calendar days, the first one not counted. A term in hours counts every hour, also at night and on days off. The form keeps only the day, so remember the time yourself. Your policy decides how to count and when the term starts.',
   'damage.list': 'Files',
   'damage.none': 'No files.',
   'damage.noPolicy': 'no policy',
@@ -10756,7 +10862,7 @@ export const pagesEn = {
   'choices.workerItems.off': 'No: the office keeps it elsewhere',
   'choices.workerItems.on': 'Yes: the office records it per worker',
   'choices.workerItems.what':
-    'Per thing: the worker, the kind, a name and number, how many, and the days it was handed over and returned. Only administrators see it. It is part of a worker’s data export and erasure. If you choose No later, the lines are hidden, not deleted.',
+    'Per thing: the worker, the kind, a name and number, how many, and the days it was handed over and returned. Administrators see it; workers see their own lines only if you also switch that on under what a worker’s phone shows. It is part of a worker’s data export and erasure. If you choose No later, the lines are hidden, not deleted.',
   'choices.workerItems.law':
     'The employer provides protective equipment free of charge, and maintains and replaces it (Code on well-being at work, art. IX.2-3 and IX.2-20). We found no text that asks for this list. Not checked by a specialist.',
   'choices.workerItems.link': 'Open the list',
@@ -11649,6 +11755,7 @@ export const pagesEn = {
   'publicAdvance.answer.due': 'An advance is due by the Act.',
   'publicAdvance.answer.documents': 'Only if the contract documents say so.',
   'publicAdvance.answer.missing': 'Not known yet: a fact is missing.',
+  'publicAdvance.answer.higher': 'The authority gave you a higher advance.',
   'publicAdvance.notDue.authority':
     'The duty is for the State, the regions, communities and local authorities, and bodies they mainly fund and supervise (art. 12/1).',
   'publicAdvance.notDue.kind':
@@ -11673,7 +11780,8 @@ export const pagesEn = {
   'publicAdvance.amountWithVat': 'With {rate} VAT: {percentage} of {reference} is {amount}.',
   'publicAdvance.reverse':
     'The Act counts all taxes. How that works when the authority charges the VAT itself is not known; ask the authority.',
-  'publicAdvance.capped': 'Stops at €225,000 (art. 12/1).',
+  'publicAdvance.capped':
+    'Stops at €225,000 (art. 12/1), unless the authority gives a higher advance for large investments.',
   'publicAdvance.noAmount':
     '{percentage} applies. Fill in the contract value and the length to see the amount.',
   'publicAdvance.documentsNone': 'No percentage from the documents is filled in.',
@@ -11702,7 +11810,8 @@ export const pagesEn = {
   'publicAdvance.durationHint':
     'One decimal is allowed, such as 1.5. Leave out optional parts and extensions.',
   'publicAdvance.documents': 'Percentage in the documents (optional)',
-  'publicAdvance.documentsHint': 'At most 20%. Leave empty when the documents name none.',
+  'publicAdvance.documentsHint':
+    'At most 20%. Leave empty when the documents name none; a higher advance goes below.',
   'publicAdvance.vat': 'VAT on the contract',
   'publicAdvance.vat.21': '21%',
   'publicAdvance.vat.12': '12%',
@@ -11711,6 +11820,19 @@ export const pagesEn = {
   'publicAdvance.vat.reverse': 'Charged by the authority (reverse charge)',
   'publicAdvance.excluded': 'Financing, leasing, rent, insurance or a subscription?',
   'publicAdvance.ownSetOff': 'Do the documents say themselves when the advance is taken back?',
+  'publicAdvance.higher': 'Did the authority give a higher advance for large investments?',
+  'publicAdvance.higherHint':
+    'Only for very large investments you must make beforehand and use only for this contract (art. 12/4, § 2). The authority may give it but does not have to. Look in the contract documents, or ask before you submit your price.',
+  'publicAdvance.higherRate': 'Percentage of the higher advance (optional)',
+  'publicAdvance.higherRateHint': 'Of the original contract amount, at most 50%.',
+  'publicAdvance.higher.law':
+    'It is for very large investments made beforehand and only for this contract. The size of your company and the length of the contract play no part (art. 12/4, § 2, 4°).',
+  'publicAdvance.higher.granted':
+    '{percentage} of the original contract amount, without VAT: {amount}.',
+  'publicAdvance.higher.limit':
+    'At most half of that amount: {amount}. The limit of €225,000 does not apply. We read the Act as counting without VAT; ask the authority to confirm.',
+  'publicAdvance.higher.noValue':
+    'At most half of the original contract amount. Fill in the contract value to see it.',
   'publicAdvance.no': 'No',
   'publicAdvance.yes': 'Yes',
   'publicAdvance.askedOn': 'Asked on',
@@ -11718,7 +11840,7 @@ export const pagesEn = {
   'publicAdvance.receivedOn': 'Received on',
   'publicAdvance.received': 'Amount received (€)',
   'publicAdvance.badValue':
-    'Check the length (at most one decimal), the percentage (at most 20) and the amount.',
+    'Check the length (at most one decimal), the percentages (at most 20, or 50 for a higher advance) and the amount.',
   'publicAdvance.confirmRemove': 'Remove what is filled in about this advance?',
   'publicAdvance.setOff': 'When it is taken back',
   'publicAdvance.setOff.hint':
@@ -11734,6 +11856,8 @@ export const pagesEn = {
     'For claim {label}, expect about {left} instead of {amount}, without VAT: {taken} of the advance is taken back.',
   'publicAdvance.setOff.own':
     'The contract documents set their own rhythm. Look there before you chase a lower payment.',
+  'publicAdvance.setOff.higher':
+    'The usual steps at 30% and 60% are not written for a higher advance. The authority’s conditions say when it is taken back; if they do not, ask in writing before you plan your cash.',
   'publicAdvance.setOff.noValue':
     'Fill in the contract value under the project’s scope to see the amounts.',
   'publicAdvance.letter': 'The request',
@@ -12025,6 +12149,17 @@ export const pagesEn = {
   'sites.offline': 'No signal. These are the sites this phone read last.',
   'sites.offlineSite':
     'No signal. Below is what you can still record; the rest of this page needs a signal.',
+  'siteTools.title': 'Tools on this site',
+  'siteTools.hint':
+    'What the office recorded at this site. Tell the office when something is missing, or is here and not in the list.',
+  'siteTools.none': 'The office recorded no tool at this site.',
+  'siteTools.hireEnds': 'Hire ends soon',
+  'siteTools.hireEnded': 'Hire end has passed',
+  'siteTools.inspection': 'Inspection soon',
+  'siteTools.inspections': 'What the inspection reports say',
+  'siteTools.inspectionsHint':
+    'The latest report the office recorded for equipment inspected on this site. Do not use what is marked as not to be used. Equipment without a report here may still need an inspection.',
+  'siteTools.inspectionPast': 'Inspection day has passed',
   'siteLog.onSite': 'What is kept about this site',
   'siteLog.offline': 'No signal. You see what this phone kept; what you add is sent once later.',
   'siteLog.refused': 'Not recorded: {reason}',
@@ -12098,6 +12233,9 @@ export const pagesEn = {
   'signs.round': 'Round',
   'signs.madeToday': 'A round is recorded today.',
   'signs.noneToday': 'No round recorded today.',
+  'signs.missing': 'Signs at {site}: no round recorded today yet. Last round: {day}.',
+  'signs.missingFirst': 'Signs at {site}: no round recorded yet, also not for today.',
+  'signs.missingMore': 'And {count} more sites without a round today.',
   'signs.noPermitToday': 'No street permit covers today, so no round is asked.',
   'signs.reason': 'Why',
   'signs.reason.daily': 'Daily round',
@@ -12218,6 +12356,8 @@ export const pagesEn = {
   'facilities.title': 'Toilets, washing, canteen and first aid',
   'facilities.hint':
     'What the sector agreement asks for the people planned together, and who provides it. Planning stays possible whatever is missing.',
+  'facilities.supervisorHint':
+    'Who provides what on this site, as the office recorded it. Ask the office when something is wrong or missing.',
   'facilities.numbers': 'The numbers',
   'facilities.otherCommittee':
     'Your workers are not under joint committee 124. The royal decree of 25 January 2001 asks for toilets, washing places and a place to eat, without numbers. Look in your own sector’s agreement.',
@@ -12329,10 +12469,20 @@ export const pagesEn = {
   'officeReminder.receipts.one': '{site}: 1 waste removal without a receipt recorded',
   'officeReminder.receiptsMore':
     'Waste removals without a receipt recorded on other sites: {count}',
+  'officeReminder.repay': '{count} approved receipts without a recorded repayment',
+  'officeReminder.repay.one': '1 approved receipt without a recorded repayment',
+  'officeReminder.starter':
+    '{count} dates about a worker’s wage category, if they are starting out in the trade. The first: {day}.',
+  'officeReminder.starter.one':
+    '1 date about a worker’s wage category, if they are starting out in the trade: {day}.',
   'officeReminder.pumping':
     '{count} pumping jobs of last year: check who files the return before 15 March',
   'officeReminder.pumping.one':
     '1 pumping job of last year: check who files the return before 15 March',
+  'officeReminder.publicAdvances':
+    '{count} advances on public contracts were asked for 30 days ago or more and are not received',
+  'officeReminder.publicAdvances.one':
+    '1 advance on a public contract was asked for 30 days ago or more and is not received',
   'officeReminder.publicLetters':
     '{count} letters on public works contracts must go out soon, or are late',
   'officeReminder.publicLetters.one':

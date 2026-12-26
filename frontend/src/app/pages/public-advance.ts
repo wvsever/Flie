@@ -37,6 +37,8 @@ const EMPTY = {
   documents: '',
   vat: '21',
   ownSetOff: 'no',
+  higher: 'no',
+  higherRate: '',
   askedOn: '',
   receivedOn: '',
   received: '',
@@ -158,6 +160,26 @@ function parseTenths(text: string): number | null {
               [value]="draft().ownSetOff"
               (valueChange)="set('ownSetOff', $event)"
             />
+            <flie-form-field
+              name="higher"
+              kind="select"
+              [label]="i18n.t('publicAdvance.higher')"
+              [hint]="i18n.t('publicAdvance.higherHint')"
+              [options]="options.answers()"
+              [value]="draft().higher"
+              (valueChange)="set('higher', $event)"
+            />
+            @if (draft().higher === 'yes') {
+              <flie-form-field
+                name="higher-rate"
+                mode="decimal"
+                [label]="i18n.t('publicAdvance.higherRate')"
+                [hint]="i18n.t('publicAdvance.higherRateHint')"
+                [max]="6"
+                [value]="draft().higherRate"
+                (valueChange)="set('higherRate', $event)"
+              />
+            }
             <flie-form-field
               name="asked"
               kind="date"
@@ -299,9 +321,12 @@ export class PublicAdvancePage implements OnInit {
     if (facts === null || text === null) return [];
     const language = this.language();
     const locale = LOCALES[language];
-    const { amounts, basisPoints, kind } = text.outcome;
+    const { amounts, basisPoints, higher, kind } = text.outcome;
+    const { higherAdvance, higherBasisPoints } = facts.advance;
     // With the VAT charged by the authority two amounts are possible, so the office fills one in.
-    const amount = amounts.length === 1 ? amounts[0]?.amountCents : undefined;
+    const amount =
+      higher?.grantedCents ?? (amounts.length === 1 ? amounts[0]?.amountCents : undefined);
+    const rate = higherAdvance ? higherBasisPoints : basisPoints;
     return advanceLetter(
       {
         company: this.company.name(),
@@ -312,8 +337,8 @@ export class PublicAdvancePage implements OnInit {
           new Date(`${this.today()}T00:00:00Z`),
         ),
         amount: amount === undefined ? null : formatEuro(amount, locale),
-        percentage: basisPoints === null ? null : formatRate(basisPoints, locale),
-        byAct: kind === 'due',
+        percentage: rate === null ? null : formatRate(rate, locale),
+        ground: higherAdvance ? 'higher' : kind === 'due' ? 'act' : 'documents',
       },
       language,
     );
@@ -342,10 +367,15 @@ export class PublicAdvancePage implements OnInit {
     const draft = this.draft();
     const durationTenths = draft.duration.trim() === '' ? null : parseTenths(draft.duration);
     const documents = draft.documents.trim() === '' ? null : parseRateBasisPoints(draft.documents);
+    const higherAdvance = draft.higher === 'yes';
+    const rateText = higherAdvance ? draft.higherRate.trim() : '';
+    const higherBasisPoints = rateText === '' ? null : parseRateBasisPoints(rateText);
     const receivedCents = draft.received.trim() === '' ? null : parseAmountCents(draft.received);
     if (
       (draft.duration.trim() !== '' && durationTenths === null) ||
       (draft.documents.trim() !== '' && (documents === null || documents > 2000)) ||
+      (rateText !== '' &&
+        (higherBasisPoints === null || higherBasisPoints === 0 || higherBasisPoints > 5000)) ||
       (draft.received.trim() !== '' && receivedCents === null)
     ) {
       this.run.message.set({ text: this.i18n.t('publicAdvance.badValue'), error: true });
@@ -362,6 +392,8 @@ export class PublicAdvancePage implements OnInit {
           documentsBasisPoints: documents === 0 ? null : documents,
           vat: draft.vat,
           ownSetOff: draft.ownSetOff === 'yes',
+          higherAdvance,
+          higherBasisPoints,
           askedOn: draft.askedOn || null,
           receivedOn: draft.receivedOn || null,
           receivedCents,
@@ -397,6 +429,9 @@ export class PublicAdvancePage implements OnInit {
               stored.documentsBasisPoints === null ? '' : String(stored.documentsBasisPoints / 100),
             vat: stored.vat,
             ownSetOff: stored.ownSetOff ? 'yes' : 'no',
+            higher: stored.higherAdvance ? 'yes' : 'no',
+            higherRate:
+              stored.higherBasisPoints === null ? '' : String(stored.higherBasisPoints / 100),
             askedOn: stored.askedOn ?? '',
             receivedOn: stored.receivedOn ?? '',
             received: stored.receivedCents === null ? '' : amountText(stored.receivedCents),

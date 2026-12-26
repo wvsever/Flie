@@ -4,7 +4,8 @@ import { ApiError } from '../api/api';
 import type { VehicleView, Worksite } from '../api/models';
 import { formatEuro } from '../shared/expense-receipts';
 import { resizeForUpload } from '../shared/photo-resize';
-import { shiftDays } from '../shared/today';
+import { localToday, shiftDays } from '../shared/today';
+import { clockOf, instantOn } from '../shared/weather-stops';
 import { DamageLetter } from './damage-letter';
 import {
   DAMAGE_DAYS,
@@ -18,6 +19,11 @@ import {
 import { PrintButton } from './print-button';
 import { RegisterForm, type FormField } from './register-form';
 import { RegisterPage, type Register } from './register-page';
+
+interface TermEnd {
+  readonly day: string;
+  readonly time: string | null;
+}
 
 /**
  * A file per damage or theft (BC73, ADR 0139), for administrators: the facts, the policy, the days
@@ -93,6 +99,13 @@ import { RegisterPage, type Register } from './register-page';
                 />
               </div>
               <div class="field">
+                <label class="field-label" for="term-unit">{{ i18n.t('damage.termUnit') }}</label>
+                <select id="term-unit" (change)="termUnit.set($any($event.target).value)">
+                  <option value="days">{{ i18n.t('damage.termUnit.days') }}</option>
+                  <option value="hours">{{ i18n.t('damage.termUnit.hours') }}</option>
+                </select>
+              </div>
+              <div class="field">
                 <label class="field-label" for="term-from">{{ i18n.t('damage.termFrom') }}</label>
                 <input
                   id="term-from"
@@ -101,11 +114,22 @@ import { RegisterPage, type Register } from './register-page';
                   (input)="termFrom.set($any($event.target).value)"
                 />
               </div>
+              @if (termUnit() === 'hours') {
+                <div class="field">
+                  <label class="field-label" for="term-at">{{ i18n.t('damage.termAt') }}</label>
+                  <input
+                    id="term-at"
+                    type="time"
+                    [value]="termAt()"
+                    (input)="termAt.set($any($event.target).value)"
+                  />
+                </div>
+              }
             </div>
-            @if (term(); as day) {
+            @if (term(); as end) {
               <p role="status" data-term>
-                {{ i18n.t('damage.termEnds', { date: withDayOff(day) }) }}
-                <button type="button" class="link-button" (click)="useTerm(day)">
+                {{ termText(end) }}
+                <button type="button" class="link-button" (click)="useTerm(end.day)">
                   {{ i18n.t('damage.termUse') }}
                 </button>
               </p>
@@ -249,12 +273,22 @@ export class DamageFiles extends RegisterPage<DamageFile> {
   protected readonly photos = signal<readonly string[]>([]);
   protected readonly termDays = signal('');
   protected readonly termFrom = signal('');
-  /** The last day of the term the policy names, from the day it starts on; days counted plainly. */
-  protected readonly term = computed(() =>
-    /^\d{1,3}$/.test(this.termDays()) && this.termFrom() !== ''
-      ? shiftDays(this.termFrom(), Number(this.termDays()))
-      : null,
-  );
+  protected readonly termUnit = signal<'days' | 'hours'>('days');
+  protected readonly termAt = signal('');
+  /**
+   * The end of the term the policy names, from the day it starts on: days counted plainly, or hours
+   * that really pass, also when the clock changes. The time is null for a term in days.
+   */
+  protected readonly term = computed((): TermEnd | null => {
+    if (!/^\d{1,3}$/.test(this.termDays()) || this.termFrom() === '') return null;
+    const count = Number(this.termDays());
+    if (this.termUnit() === 'days') return { day: shiftDays(this.termFrom(), count), time: null };
+    const zone = this.company.timeZone();
+    const start = instantOn(this.termFrom(), this.termAt(), zone);
+    if (start === null) return null;
+    const end = new Date(Date.parse(start) + count * 3_600_000);
+    return { day: localToday(zone, end), time: clockOf(end.toISOString(), zone) };
+  });
   protected readonly fields = computed((): FormField[] => {
     const named = (
       list: readonly { id: string; label: string }[],
@@ -336,6 +370,11 @@ export class DamageFiles extends RegisterPage<DamageFile> {
   }
   protected withDayOff(day: string): string {
     return dayOff(day) ? `${this.date(day)}. ${this.i18n.t('office.dayOff')}` : this.date(day);
+  }
+  protected termText({ day, time }: TermEnd): string {
+    return time === null
+      ? this.i18n.t('damage.termEnds', { date: this.withDayOff(day) })
+      : this.i18n.t('damage.termEndsAt', { time, date: this.withDayOff(day) });
   }
   protected useTerm(day: string): void {
     this.form()?.set({ name: 'reportBy' }, day);

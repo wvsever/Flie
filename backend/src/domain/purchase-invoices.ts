@@ -7,21 +7,28 @@ import type { SupplierInvoiceKind } from './supplier-invoices';
 
 export type InvoiceMatchState = 'open' | 'approved';
 
-export interface MatchedDocument {
+/** What one document charges, or credits, on one order. */
+export interface OrderPart {
   readonly kind: SupplierInvoiceKind;
-  readonly netCents: number;
-  /** The quantities charged, or credited, per order line. */
   readonly lines: readonly DeliveredLine[];
 }
+/** An order of the document, with the order's other documents and what arrived. */
+export interface ComparedPart {
+  readonly lines: readonly DeliveredLine[];
+  readonly others: readonly OrderPart[];
+  readonly order: { readonly lines: readonly OrderLine[] };
+  readonly delivered: readonly DeliveredLine[];
+}
 
+export interface Excess {
+  readonly orderLine: number;
+  readonly invoicedThousandths: number;
+  readonly receivedThousandths: number;
+}
 export interface InvoiceComparison {
-  /** Order lines of which more was invoiced, less what was credited, than arrived. */
-  readonly lines: readonly {
-    readonly orderLine: number;
-    readonly invoicedThousandths: number;
-    readonly receivedThousandths: number;
-  }[];
-  /** What this document's quantities cost at the order's prices; null while a price is missing. */
+  /** Per order: the lines of which more was invoiced, less what was credited, than arrived. */
+  readonly excess: readonly (readonly Excess[])[];
+  /** What the document's quantities cost at its orders' prices; null while a price is missing. */
   readonly expectedCents: number | null;
   /** Whether the document asks another amount than that. */
   readonly amountDiffers: boolean;
@@ -33,51 +40,53 @@ const total = (lines: readonly DeliveredLine[], orderLine: number): number =>
     0,
   );
 
+function excessOf(document: OrderPart, { others, order, delivered }: ComparedPart): Excess[] {
+  if (document.kind === 'credit-note') return [];
+  return order.lines.flatMap((_, index) => {
+    const orderLine = index + 1;
+    if (total(document.lines, orderLine) === 0) return [];
+    const invoicedThousandths = [document, ...others].reduce(
+      (sum, each) => sum + (each.kind === 'invoice' ? 1 : -1) * total(each.lines, orderLine),
+      0,
+    );
+    const receivedThousandths = total(delivered, orderLine);
+    return invoicedThousandths > receivedThousandths
+      ? [{ orderLine, invoicedThousandths, receivedThousandths }]
+      : [];
+  });
+}
+
 /**
- * Compares one document with its order. The quantities count every document of the order, so a
- * credit note for what never came settles the invoice that charged it. A cent per line may differ
- * by rounding.
+ * Compares one document with its orders. The quantities count every document of an order, so a
+ * credit note for what never came settles the invoice that charged it. The amount is one for the
+ * whole document, so it is compared with all its orders together. A cent per line may differ by
+ * rounding.
  */
 export function compareInvoice(
-  document: MatchedDocument,
-  others: readonly MatchedDocument[],
-  order: { readonly lines: readonly OrderLine[] },
-  delivered: readonly DeliveredLine[],
+  document: { readonly kind: SupplierInvoiceKind; readonly netCents: number },
+  parts: readonly ComparedPart[],
 ): InvoiceComparison {
-  const lines =
-    document.kind === 'credit-note'
-      ? []
-      : order.lines.flatMap((_, index) => {
-          const orderLine = index + 1;
-          if (total(document.lines, orderLine) === 0) return [];
-          const invoicedThousandths = [document, ...others].reduce(
-            (sum, each) => sum + (each.kind === 'invoice' ? 1 : -1) * total(each.lines, orderLine),
-            0,
-          );
-          const receivedThousandths = total(delivered, orderLine);
-          return invoicedThousandths > receivedThousandths
-            ? [{ orderLine, invoicedThousandths, receivedThousandths }]
-            : [];
-        });
   let expectedCents: number | null = 0;
-  for (const line of document.lines) {
-    const price = order.lines[line.orderLine - 1]?.unitPriceCents ?? null;
-    expectedCents =
-      expectedCents === null || price === null
-        ? null
-        : expectedCents + Math.round((line.quantityThousandths * price) / 1000);
-  }
+  let count = 0;
+  for (const { lines, order } of parts)
+    for (const line of lines) {
+      const price = order.lines[line.orderLine - 1]?.unitPriceCents ?? null;
+      expectedCents =
+        expectedCents === null || price === null
+          ? null
+          : expectedCents + Math.round((line.quantityThousandths * price) / 1000);
+      count += 1;
+    }
   return {
-    lines,
+    excess: parts.map((part) => excessOf({ kind: document.kind, lines: part.lines }, part)),
     expectedCents,
-    amountDiffers:
-      expectedCents !== null && Math.abs(document.netCents - expectedCents) > document.lines.length,
+    amountDiffers: expectedCents !== null && Math.abs(document.netCents - expectedCents) > count,
   };
 }
 
 /** Whether approving needs a reason. */
 export const invoiceDiffers = (comparison: InvoiceComparison): boolean =>
-  comparison.lines.length > 0 || comparison.amountDiffers;
+  comparison.excess.some((lines) => lines.length > 0) || comparison.amountDiffers;
 
 type Read<T> =
   | { readonly ok: true; readonly value: T }
@@ -87,15 +96,14 @@ type Body = Readonly<Record<string, unknown>>;
 const readVersion = (value: unknown): value is number =>
   typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 
-/** The order and quantities a person chose; version 0 for a document without an order yet. */
-export function readInvoiceMatch(body: Body): Read<{
+export const ORDERS_PER_INVOICE = 20;
+
+export interface ChosenOrder {
   readonly orderId: string;
-  readonly version: number;
   readonly lines: readonly DeliveredLine[];
-}> {
-  const { orderId, version, lines } = body;
-  if (typeof orderId !== 'string') return { ok: false, field: 'orderId', reason: 'required' };
-  if (!readVersion(version)) return { ok: false, field: 'version', reason: 'integer' };
+}
+
+function readLines(lines: unknown): Read<readonly DeliveredLine[]> {
   if (!Array.isArray(lines) || lines.length < 1 || lines.length > 30)
     return { ok: false, field: 'lines', reason: 'count' };
   const read: DeliveredLine[] = [];
@@ -118,10 +126,29 @@ export function readInvoiceMatch(body: Body): Read<{
       return { ok: false, field: 'lines', reason: 'quantity' };
     read.push({ orderLine, quantityThousandths });
   }
-  return {
-    ok: true,
-    value: { orderId, version, lines: read.sort((a, b) => a.orderLine - b.orderLine) },
-  };
+  return { ok: true, value: read.sort((a, b) => a.orderLine - b.orderLine) };
+}
+
+/** The orders and quantities a person chose; version 0 for a document without an order yet. */
+export function readInvoiceMatch(body: Body): Read<{
+  readonly version: number;
+  readonly orders: readonly ChosenOrder[];
+}> {
+  const { version, orders } = body;
+  if (!readVersion(version)) return { ok: false, field: 'version', reason: 'integer' };
+  if (!Array.isArray(orders) || orders.length < 1 || orders.length > ORDERS_PER_INVOICE)
+    return { ok: false, field: 'orders', reason: 'count' };
+  const read: ChosenOrder[] = [];
+  for (const raw of orders as unknown[]) {
+    const { orderId, lines } = (typeof raw === 'object' && raw !== null ? raw : {}) as Body;
+    if (typeof orderId !== 'string') return { ok: false, field: 'orderId', reason: 'required' };
+    if (read.some((each) => each.orderId === orderId))
+      return { ok: false, field: 'orderId', reason: 'duplicate' };
+    const found = readLines(lines);
+    if (!found.ok) return found;
+    read.push({ orderId, lines: found.value });
+  }
+  return { ok: true, value: { version, orders: read } };
 }
 
 export function readInvoiceApproval(body: Body): Read<{

@@ -1,0 +1,424 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fa12ea46e1923a474b171495",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T02:43:48Z",
+  "completedAt": "2026-12-26T02:48:13Z",
+  "assigned": [
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90003",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90004",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000b",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000d",
+    "lk-71d05cb8-fba3-4e96-a614-935b2f7c8e01",
+    "lk-9b1e6f4a-3c72-46d8-8ba5-01d2f7c39e64",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0003",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0004",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0005",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0006"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90003",
+      "inputSha256": "53bd18cc379edad979bc1a81378f4366ec1892b1c0848626437b37ebb022176c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-da71c7dfde916c5deccfc776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-405db8705bb88fbe72bb0fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46e1c27b037befa23a7c573e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "53bd18cc379edad979bc1a81378f4366ec1892b1c0848626437b37ebb022176c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical amendment of Regulation 561/2006 national-derogation distances; relevant context for Belgian construction transport, and the archived 561/2006 consolidation of 31 December 2024 still shows 100 km in Art. 13(1)(d), (f) and (p) marked as inserted by Regulation 165/2014.",
+        "blind": true
+      },
+      "notes": "Art. 45(2)(a) text matches; Art. 48 makes Art. 45 applicable from 2 March 2015; current 561/2006 Art. 13(1)(d), (f), (p) checked in eu-driving-times-regulation-561-2006 (31 Dec 2024). No duplicate found. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90004",
+      "inputSha256": "2cc98e461847bf8ebb134df97f5b09b0fdfedef9ae103004da0f98bdf1984665",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6aabadef603f58ecdcb8b14c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "2cc98e461847bf8ebb134df97f5b09b0fdfedef9ae103004da0f98bdf1984665",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical application dates of the regulation that governs tachographs in vehicles a Belgian construction company may operate; stated as original dates, not a current deadline.",
+        "blind": true
+      },
+      "notes": "Art. 48 second paragraph matches exactly, including the Art. 46 transitional reservation. No duplicate found. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000b",
+      "inputSha256": "6c72229c7ddf04c31e79cb9e2161d76a4ecbd6cee5d1e9dcc85d0c8e8b1b98e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Annex I, V(4), last paragraph, is passive (\"Iedere verbreking van deze zegels moet schriftelijk worden gemotiveerd\") and names no actor; the record states \"Person removing seals\" as if the text named it. The same paragraph also requires re-sealing by an approved installer or workshop immediately or within seven days, and Art. 22(5) (as amended by Regulation 2020/1054) separately requires a statement kept in the vehicle when a seal is broken for vehicle repair or modification.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: \"Not named in the text (passive); in practice whoever breaks the seal, with the vehicle operator keeping the justification available\"; add a limitation pointing to Annex I V(4) re-sealing within seven days and Art. 22(5) in-vehicle statement as separate rules.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-566c3ddd1951db5170d8a415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d8d67315d948140dcccb9e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5969262064311f44eb63fdb0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "6c72229c7ddf04c31e79cb9e2161d76a4ecbd6cee5d1e9dcc85d0c8e8b1b98e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating analogue-tachograph vehicles within 561/2006 scope may have seals broken for speed limiters or emergencies and needs the written justification.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex I V(4); scope (seals b, c, e; emergencies or speed limiter/road-safety devices) correctly limited. No duplicate found. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a9000d",
+      "inputSha256": "7e71bfe9b2735ac2ebd3087b8d67a598306ca7aecfbbb683441e8c98341ec18a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Annex I VI(3)(b) is passive; Annex I VI first sentence says Member States designate the authorities that perform calibrations and checks. \"Analogue tachograph inspection operator\" is not a term of the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: \"Authorities designated by the Member State to carry out calibrations and checks (Annex I VI), in Belgium the approved workshops\".",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record correctly keeps the Member State option for a shorter interval but does not say that Belgium uses it: Royal Decree of 17 October 2016 art. 27 requires an inspection of the tachograph and its whole installation at least every two years, including calibration (ijking), with renewal of the installation plate, plus inspections on entry into service, after repairs and on request. For Belgian-registered vehicles the operative interval is therefore two years.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: \"For vehicles registered in Belgium, RD 17 October 2016 art. 27 requires a two-yearly inspection including calibration and a new installation plate; see that record before applying the six-year EU maximum.\"",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "tachograph-royal-decree-2016 art. 27"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5969262064311f44eb63fdb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fea6d344a7b6b25847aa1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb6124a18e25189f0849321a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e71bfe9b2735ac2ebd3087b8d67a598306ca7aecfbbb683441e8c98341ec18a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Inspection interval for analogue tachographs in vehicles a Belgian construction company may operate; Belgian national rule shortens it.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex I VI(3)(b). Not a duplicate of the Art. 23 two-year routine inspection record set. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    },
+    {
+      "propositionId": "lk-71d05cb8-fba3-4e96-a614-935b2f7c8e01",
+      "inputSha256": "1f79235a6164c817586e9f9a1542b432e9c17025351fa377e7876cad95a25f7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ec7c391134630582e6f1f026",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74dceaf0e2e68304a6702714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f412735317ded89dea9fb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)",
+        "Regulation (EU) 2020/1054 as published (not archived): its own application date for the change from 28 to 56 days not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "1f79235a6164c817586e9f9a1542b432e9c17025351fa377e7876cad95a25f7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company whose drivers drive vehicles within Regulation 561/2006 scope that must carry a tachograph (Art. 3 Reg. 165/2014; Belgian RD 17 Oct 2016 art. 3), not to vehicles exempted under Art. 3(a bis) 561/2006 or the Belgian art. 40 list.",
+        "blind": true
+      },
+      "notes": "Art. 36(1) i)-iii) in the M1 (Regulation 2020/1054) wording matches; all three items, the request condition and the 56-day period are stated. Art. 3(4)(a) (smart tachograph retrofit for analogue vehicles used in another Member State) is context, not a change to this duty. No duplicate found. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    },
+    {
+      "propositionId": "lk-9b1e6f4a-3c72-46d8-8ba5-01d2f7c39e64",
+      "inputSha256": "fe02b81b46ceea2020f699ae13453edba253a44456434302d97d031e9eb35594",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "fe02b81b46ceea2020f699ae13453edba253a44456434302d97d031e9eb35594",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that runs analogue-tachograph vehicles within 561/2006 scope is a transport undertaking keeping record sheets.",
+        "blind": true
+      },
+      "notes": "Art. 33(2) first sentence matches; the second and third sentences (downloaded data copy, production to officers) are separate records. Belgian RD 2016 art. 35 (five years) concerns downloaded digital data, not record sheets. No duplicate found. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0003",
+      "inputSha256": "79394efa0a65bdb1ee72d5291ec2174e3817b8e4ea38bc3d392d7014647544fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93c49f6942fd4bcef9ac5fa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ce49504010cb6081c1cbc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "79394efa0a65bdb1ee72d5291ec2174e3817b8e4ea38bc3d392d7014647544fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company whose drivers drive vehicles within Regulation 561/2006 scope that must carry a tachograph (Art. 3 Reg. 165/2014; Belgian RD 17 Oct 2016 art. 3), not to vehicles exempted under Art. 3(a bis) 561/2006 or the Belgian art. 40 list.",
+        "blind": true
+      },
+      "notes": "Art. 26(6) matches; Belgian RD 2016 art. 29 section 1 also sets five years for driver cards, consistent. No duplicate found. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0004",
+      "inputSha256": "7a3e47baff615e9f62b000d13984d2459b9c7408e91c241e643d120c05840e36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-37ce49504010cb6081c1cbc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d59b55bd15f713238df5fbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "7a3e47baff615e9f62b000d13984d2459b9c7408e91c241e643d120c05840e36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company whose drivers drive vehicles within Regulation 561/2006 scope that must carry a tachograph (Art. 3 Reg. 165/2014; Belgian RD 17 Oct 2016 art. 3), not to vehicles exempted under Art. 3(a bis) 561/2006 or the Belgian art. 40 list.",
+        "blind": true
+      },
+      "notes": "Art. 27(2) matches; Art. 27(1) personal card is a separate record (cc0014), not a duplicate. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0005",
+      "inputSha256": "09c0c35d07b72ccd4a8af9880071eda68b102abe00050226cec61f9daf91d0df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9d59b55bd15f713238df5fbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0af81d151156b3b8cc50725d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "09c0c35d07b72ccd4a8af9880071eda68b102abe00050226cec61f9daf91d0df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company whose drivers drive vehicles within Regulation 561/2006 scope that must carry a tachograph (Art. 3 Reg. 165/2014; Belgian RD 17 Oct 2016 art. 3), not to vehicles exempted under Art. 3(a bis) 561/2006 or the Belgian art. 40 list.",
+        "blind": true
+      },
+      "notes": "Art. 28(1) matches; the conditional trigger (driver who wishes to renew) is carried by the actor. Art. 28(3) issue duty is a separate record. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0006",
+      "inputSha256": "ca88be01f8c96b42674c7452fc7a1b6e43411ce00077405f59d92c3553df86a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Art. 29(2) second sentence and 29(3) are passive and name no actor; the record attributes the reports to the driver, which is a reasonable reading. For Belgium, Royal Decree of 17 October 2016 art. 32 adds that loss or theft of a card issued in Belgium (and of a foreign card where the facts occurred in Belgium) is declared to the police, whose attestation accompanies the replacement request; the record does not mention this national step.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation: \"Belgium: RD 17 October 2016 art. 32 requires a police declaration of involuntary dispossession, attached to the replacement request (Art. 29(4): within seven calendar days).\"",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "tachograph-royal-decree-2016 art. 32"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0af81d151156b3b8cc50725d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any EUR-Lex consolidation of Regulation 165/2014 after 31 December 2024 (not archived; currency after that date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "ca88be01f8c96b42674c7452fc7a1b6e43411ce00077405f59d92c3553df86a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company whose drivers drive vehicles within Regulation 561/2006 scope that must carry a tachograph (Art. 3 Reg. 165/2014; Belgian RD 17 Oct 2016 art. 3), not to vehicles exempted under Art. 3(a bis) 561/2006 or the Belgian art. 40 list.",
+        "blind": true
+      },
+      "notes": "Quotes match Art. 29(2) second sentence and 29(3). Combining theft and loss reports is acceptable as one reporting rule. No duplicate found. Source: eu-tachograph-regulation-165-2014 read in full locally from the archived EUR-Lex Dutch consolidation of 31 December 2024 (sha256 71abad36...)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.7
+    }
+  ],
+  "notes": "Blind initial review. Members verified against the archived Dutch EUR-Lex consolidation of Regulation 165/2014 (31 December 2024), read locally in full for Arts. 1-3, 22-48 and Annex I V-VI; Belgian RD 17 October 2016 (tachograph-royal-decree-2016) arts. 27-35 and Regulation 561/2006 Art. 13 read locally for context. No member record showed an earlier review conclusion or named this session."
+}

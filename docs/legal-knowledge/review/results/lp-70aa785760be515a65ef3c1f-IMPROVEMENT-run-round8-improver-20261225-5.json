@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-70aa785760be515a65ef3c1f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round8-improver-20261225-5",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "38d1d876e178de754f8639bea37b044eb70ab6db",
+  "startedAt": "2026-12-25T19:02:23Z",
+  "completedAt": "2026-12-25T19:04:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "act-2025-12-18-various-tax",
+      "sourceSha256": "7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f"
+    },
+    {
+      "sourceId": "income-tax-code-art-198bis-income-2026",
+      "sourceSha256": "d1262a8004d0ecc9eac1ac2a4705a7f22cc7569317e9c8979e9988cea7526536"
+    },
+    {
+      "sourceId": "income-tax-code-art-36-income-2026",
+      "sourceSha256": "ec25dad576fcafe5823883e5fadfb08dd67a3bf0f66db726f0d6ce4be6b7cd1e"
+    },
+    {
+      "sourceId": "income-tax-code-art-550-income-2026",
+      "sourceSha256": "89d2f47ab01a5f96258a0e5e1764fc7895991eb7c98b0b804ec19e3fc50ece23"
+    },
+    {
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "sourceSha256": "f1d234e09edd413a56ff82ef666af80a11e3398d43f231d12e0cf382880f9499"
+    },
+    {
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796"
+    }
+  ],
+  "assigned": [
+    "lk-43fdf21d-0971-4868-960e-8caff789bbee",
+    "lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-43fdf21d-0971-4868-960e-8caff789bbee",
+      "inputSha256": "ddbadc68df14f0b311c38963951c37718e5216f894d741285ae940ebebd00a93",
+      "outputSha256": "5da4d875bfcbc844ee813b32d73c4b38bce38755ecd2f8a4fa4f386da811ea8a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round8-20261225-f f1] Title and actor give the deduction to \"a taxpayer\" in general. ITC art. 198bis, cited in e14, e15 and e19, says that art. 66 § 1/1 does not apply. This disapplies the whole rule of the record for the taxpayers under art. 198bis. By the structure of the Code, art. 198bis belongs to the title on corporate income tax, so a construction company taxed as a company falls back on art. 66 § 1 (no deduction for a car that emits CO2 bought from 2026). The record only reports the sentence and says in a limitation that the group is not shown. A company would read the title as allowing up to 75 pct. The placement in the Code is reviewer knowledge; no archived text states it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e14", "e15", "e19"],
+          "proposedCorrection": "Limit title and actor to taxpayers to whom art. 198bis does not apply (personal income tax). Reword the exception: \"Not for taxpayers under art. 198bis (corporate income tax): for them art. 66 § 1/1 is disapplied and art. 66 § 1 governs.\" Archive the heading of the title of the Code that holds art. 198bis; until then mark the link with corporate income tax as not verified, but do not leave the actor general.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. Title and actor limited to taxpayers outside art. 198bis; the commuting rule and the reservation of art. 66, § 2 added.",
+          "resolutionEvidence": ["e26", "e27"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round8-20261225-f f2] Two derogations are missing. Art. 66 § 2 excludes certain vehicles and costs from §§ 1 and 1/1, and art. 66 § 4 sets commuting costs at a flat EUR 0.15 per km by derogation from §§ 1 and 1/1, with its own exceptions (Act of 18 December 2025 art. 24, context passage p-2b2861dcd8be52280a248fec; also art. 56 of the Act of 10 February 2026).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an exception that names art. 66 §§ 2 and 4 and cites p-2b2861dcd8be52280a248fec; state that the list of § 2 was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Title and actor limited to taxpayers outside art. 198bis; the commuting rule and the reservation of art. 66, § 2 added.",
+          "resolutionEvidence": ["e26", "e27"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d092d09277c37cc30deaefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281f58a440c4b0b0e4bed397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2750eb985043586d6a63fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d4ba884db26015acb036939",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca98e79192a2fc61350d8360",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeb6c92341895861eb7e4c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0471b2f284b2b7ccaa6e47b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e40cd9b1b25219759e8b43a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dcf183b96861ead3d84a27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b8aaad34c28b54ebc1fa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3969ee234b58fe72aa3d9a72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b2861dcd8be52280a248fec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d",
+      "inputSha256": "f2e0a4e688e289598ed337a82de4c8856619a2a780787433fbb8e0ff71fbd184",
+      "outputSha256": "181f8a4dd60d07e4e947c1555551c75c11e8b492cd944d39a54ec2b44ab9f7bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round8-20261225-f f1] The actor is only \"a client (opdrachtgever)\". The same page, in passage p-9bddda8c5a96cc9e748a5eaf cited as e8, says that the duty applies to all clients, contractors and subcontractors, and p-1240245f018e3618a0ddb72c names clients and contractors. The archived RSVZ press release of 28 September 2026 says that clients, contractors and subcontractors must check their contracting party before payment. A construction company that pays a subcontractor would conclude from this record that it need not check.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Actor: \"A client, contractor or subcontractor about to pay a contracting party for works in the covered sectors\", with a quote from p-9bddda8c5a96cc9e748a5eaf (\"geldt voor alle opdrachtgevers, aannemers en onderaannemers die\"). Change \"the client\" in the second condition in the same way.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The duty also rests on contractors and subcontractors that pay a contracting party; the basis of the 15% and the debts that do not count added.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus run-opus-round8-20261225-f f2] The 15% has no basis. The guidance says 15% of the invoice amount excluding VAT (p-1240245f018e3618a0ddb72c).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Write \"15% of the invoice amount excluding VAT when only the self-employed withholding applies\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The duty also rests on contractors and subcontractors that pay a contracting party; the basis of the 15% and the debts that do not count added.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round8-20261225-f f3] Not every contractor with self-employed social debts is shown in red. Debts up to the threshold (EUR 2,647 for 2026), debts not yet due and debts under a respected payment plan do not count, and an undertaking already flagged for both RSZ and tax debts is not flagged for this scheme.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e9"],
+          "proposedCorrection": "Write \"A contractor with self-employed social debts that count for the scheme\" and refer to the threshold and exclusions of p-fc4f6ce8d1e9452c02bf26cd and to the rule on simultaneous RSZ and tax debts.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The duty also rests on contractors and subcontractors that pay a contracting party; the basis of the 15% and the debts that do not count added.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce1e3209ab973ec87bfae7b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1240245f018e3618a0ddb72c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bddda8c5a96cc9e748a5eaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc4f6ce8d1e9452c02bf26cd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 5736 none existed for these records. MINOR remarks on records that passed were not applied."
+}

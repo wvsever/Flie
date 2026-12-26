@@ -15,6 +15,8 @@ export interface PublicAdvance {
   readonly documentsBasisPoints: number | null;
   readonly vat: '21' | '12' | '6' | '0' | 'reverse';
   readonly ownSetOff: boolean;
+  readonly higherAdvance: boolean;
+  readonly higherBasisPoints: number | null;
   readonly askedOn: string | null;
   readonly receivedOn: string | null;
   readonly receivedCents: number | null;
@@ -32,10 +34,12 @@ export interface PublicAdvanceFacts {
   readonly size: CompanySize | null;
 }
 
-/** Art. 12/1: no more than this, save for the special cases of art. 12/4, § 2. */
+/** Art. 12/1: no more than this, save for the higher advance of art. 12/4, § 2. */
 export const ADVANCE_CAP_CENTS = 22_500_000;
 /** Art. 92 of the Act: below this estimate the articles on advances do not apply. */
 const SMALL_VALUE_CENTS = 3_000_000;
+/** Art. 12/4, § 2, 4°: at most half of the original contract amount, read without VAT (art. 16). */
+const HIGHER_LIMIT_BASIS_POINTS = 5000;
 const TWO_MONTHS = 20;
 const YEAR = 120;
 /** With the VAT charged by the authority, the rate shown beside the amount without VAT. */
@@ -52,7 +56,7 @@ export interface AdvanceAmount {
   readonly capped: boolean;
 }
 export interface AdvanceOutcome {
-  readonly kind: 'due' | 'documents' | 'missing';
+  readonly kind: 'due' | 'documents' | 'missing' | 'higher';
   readonly notDue: NotDue | null;
   readonly missing: readonly MissingFact[];
   /** The percentage that applies; null when none does or it is not known. */
@@ -61,6 +65,8 @@ export interface AdvanceOutcome {
   readonly amounts: readonly AdvanceAmount[];
   /** The estimate is not recorded and was taken to be at least €30,000, as the value is. */
   readonly checkEstimate: boolean;
+  /** Without VAT; null without a higher advance or a contract value. */
+  readonly higher: { readonly limitCents: number; readonly grantedCents: number | null } | null;
 }
 
 type Facts = Pick<PublicAdvanceFacts, 'valueCents' | 'estimatedValueCents' | 'size'> & {
@@ -123,7 +129,33 @@ function amountsOf({ advance, valueCents }: Facts, basisPoints: number): Advance
 
 export function advanceOf(facts: Facts): AdvanceOutcome {
   const { advance, valueCents, estimatedValueCents } = facts;
-  const none = { notDue: null, missing: [], basisPoints: null, amounts: [], checkEstimate: false };
+  const none = {
+    notDue: null,
+    higher: null,
+    missing: [],
+    basisPoints: null,
+    amounts: [],
+    checkEstimate: false,
+  };
+  if (advance.higherAdvance) {
+    // Neither the size, the length nor the kind of authority counts here; the €30,000 of art. 92 does.
+    if (estimatedValueCents !== null && estimatedValueCents < SMALL_VALUE_CENTS)
+      return { ...none, kind: 'documents', notDue: 'small-value' };
+    const share = (basisPoints: number): number =>
+      Math.round(((valueCents ?? 0) * basisPoints) / 10_000);
+    const granted = advance.higherBasisPoints;
+    return {
+      ...none,
+      kind: 'higher',
+      higher:
+        valueCents === null
+          ? null
+          : {
+              limitCents: share(HIGHER_LIMIT_BASIS_POINTS),
+              grantedCents: granted === null ? null : share(granted),
+            },
+    };
+  }
   const reason = notDue(facts);
   if (reason !== null) {
     const basisPoints = advance.documentsBasisPoints;
@@ -158,7 +190,8 @@ export interface SetOffStep {
 
 /**
  * Art. 12/8: half of the advance is set off when the work done reaches 30% of the original amount
- * and the other half at 60%. Null when the documents set another rhythm or no value is known.
+ * and the other half at 60%. Null when the documents set another rhythm, when no value is known, and
+ * for a higher advance: the article names arts. 12/1 and 12/4, § 1, not § 2.
  * The work done is taken to be the sum of the claims, and says so.
  */
 export function setOffSteps({
@@ -168,7 +201,8 @@ export function setOffSteps({
 }: Pick<PublicAdvanceFacts, 'valueCents' | 'claimedCents'> & {
   readonly advance: PublicAdvance;
 }): readonly SetOffStep[] | null {
-  if (advance.ownSetOff || valueCents === null || valueCents === 0) return null;
+  if (advance.ownSetOff || advance.higherAdvance || valueCents === null || valueCents === 0)
+    return null;
   const rate = advance.vat === 'reverse' ? 0 : Number(advance.vat);
   const received = advance.receivedCents;
   const first = received === null ? null : Math.round(received / 2);

@@ -110,6 +110,17 @@ describe.each([
   });
 });
 
+it('offers nobody until the names are there', async () => {
+  create(StudentContractsPage);
+  await answered('/student-contracts', { enabled: true, records: [], engagements: [engagement] });
+  const options = () =>
+    [...root.querySelectorAll('#student-engagement option')].map((one) => one.textContent.trim());
+  expect(options()).toHaveLength(1);
+  await answered('/workers', { workers: WORKERS });
+  expect(options()).toHaveLength(2);
+  expect(options()[1]).toContain('Lee Example (demo)');
+});
+
 describe('FlexiJobsPage', () => {
   const list = (records: object[]) => ({ enabled: true, records, engagements: [engagement] });
   const record = {

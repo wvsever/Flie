@@ -17,16 +17,6 @@
       "quote": "De rechter kan publieke herstelmaatregelen, zo nodig aangevuld met inperkende maatregelen, opleggen aan overtreders met een herstelplicht."
     },
     {
-      "id": "e2",
-      "sourceId": "flemish-enforcement-framework-decree-2023",
-      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
-      "passageId": "p-e6d33471e804527427d7d240",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "De rechter kan op vordering van de herstelinstantie of het openbaar ministerie een dwangsom verbinden aan het geheel van de opgelegde maatregelen of aan elke maatregel afzonderlijk"
-    },
-    {
       "id": "e3",
       "sourceId": "flemish-enforcement-framework-decree-2023",
       "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
@@ -65,18 +55,68 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(1)<DVR 2026-06-05/07, art. 76, 006; Inwerkingtreding : 08-09-2026>"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+      "passageId": "p-50309828e9d146ff72170dbd",
+      "versionId": "1544794",
+      "versionStart": "2026-09-08",
+      "versionEnd": "",
+      "quote": "De strafrechter beslist daartoe ambtshalve of op vordering van de herstelinstantie of het openbaar ministerie. De burgerlijke rechter beslist op vordering van de herstelinstantie."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+      "passageId": "p-50309828e9d146ff72170dbd",
+      "versionId": "1544794",
+      "versionStart": "2026-09-08",
+      "versionEnd": "",
+      "quote": "De rechter kent aan de overtreder de nodige hersteltermijn of termijnen toe om de opgelegde publieke herstelmaatregelen zelf uit te voeren, tenzij de vereiste spoed of de aard van het herstel zich daartegen verzet."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+      "passageId": "p-50309828e9d146ff72170dbd",
+      "versionId": "1544794",
+      "versionStart": "2026-09-08",
+      "versionEnd": "",
+      "quote": "De rechter kan op vordering van de herstelinstantie of het openbaar ministerie een dwangsom verbinden aan het geheel van de opgelegde maatregelen of aan elke maatregel afzonderlijk, zonder dat de dwangsom betrekking kan hebben op de betaling van geldsommen."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9",
+      "passageId": "p-50309828e9d146ff72170dbd",
+      "versionId": "1544794",
+      "versionStart": "2026-09-08",
+      "versionEnd": "",
+      "quote": "De rechter machtigt de bevoegde herstelinstantie en, op diens vordering, het openbaar ministerie om ambtshalve in de uitvoering te voorzien"
     }
   ],
   "actor": {
-    "text": "Criminal or civil court, on its own motion or on claim of the restoration authority or public prosecutor.",
-    "evidenceIds": ["e1"]
+    "text": "The criminal court, of its own motion or on claim of the restoration authority or the public prosecutor; the civil court, only on claim of the restoration authority.",
+    "evidenceIds": ["e7"]
   },
   "action": {
-    "text": "May impose restoration and limiting measures with restoration terms, attach penalty payments, and authorise ex officio execution at the defaulting offender's cost.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "May impose public restoration measures, where needed with limiting measures, on offenders with a duty to restore. Sets the terms in which the offender restores, authorises the restoration authority (and the public prosecutor at its request) to carry out the works at the cost of the convicted person who defaults, and may attach a penalty payment.",
+    "evidenceIds": ["e1", "e8", "e10", "e3", "e9"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "A penalty payment requires a claim by the restoration authority or the public prosecutor and cannot concern the payment of money.",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "No restoration term where urgency or the nature of the restoration prevents it.",
+      "evidenceIds": ["e8"]
+    }
+  ],
   "timing": [
     {
       "text": "From 8 September 2026 the Flemish Government may set a maximum restoration term.",
@@ -88,6 +128,7 @@
     "Research package(s) rq-6bbccecc1b253002cb5175f4b72d7b49, rq-58bd8f6fb4582a80ba4490a0b73a7a02. Sources: archived Justel consolidated Dutch text of the Flemish framework decree of 14 July 2023 on the enforcement of Flemish regulation (Kaderdecreet Vlaamse Handhaving; decree, LEGISLATION; title block: published 29 August 2023, in force 8 September 2023, text updated to 12 June 2026; U+FFFD characters kept as extracted) and, where cited, the Codex Vlaanderen consolidated JSON of the same decree (publisher article-version IDs and dates are metadata, not verified). Passages headed 'TOEKOMSTIG RECHT' in Justel carry the amendments of the decree of 5 June 2026 with entry into force 8 September 2026 per their footnotes.",
     "Scope: under article 3 the decree applies to a body of Flemish regulation only where a decree declares it applicable (arts. 25, 26 and 84 apply to all Flemish regulation; arts. 4, 6 and 77-83 when the Flemish Government so decides). Which Flemish rules relevant to construction companies (environment, spatial planning, soil, waste, energy, heritage) have been brought under it was not checked.",
     "Article 56, current and future versions.",
+    "LR5 improvement 2026-12-25: the different routes to the criminal and the civil court, and the conditions for terms and penalty payments, added.",
     "Current applicability and effective period are unverified beyond the archived footnotes and Codex version dates; check the authentic publication, the implementing decrees and the sectoral decree that declares this framework applicable. No executable rule; empty collections do not imply absence."
   ],
   "review": null

@@ -80,6 +80,74 @@ describe('open paperwork on the Overview', () => {
     expect((await reminders()).wasteReceipts).toEqual([]);
   });
 
+  it('gives a supervisor the lists of their own sites, and nobody else', async () => {
+    const mine = async () =>
+      json<Pick<Reminders, 'wasteReceipts' | 'wasteRegister'> & { pollution: unknown[] }>(
+        await send('GET', '/site-reminders', undefined, supervisor),
+      );
+    const nothing = { wasteReceipts: [], wasteRegister: [], pollution: [] };
+    await choose({ wasteRegister: true, pollutionLog: false });
+    await removal(addDays(today, -40));
+    await env.DB.prepare(
+      "INSERT INTO pollution_events (id, worksite_id, happened_on, cause, place, recorded_by, created_at, updated_at) SELECT 'p', ?, ?, 'caused', 'Shed (demo)', id, ?, ? FROM users LIMIT 1",
+    )
+      .bind(HARBOUR, addDays(today, -2), today, today)
+      .run();
+    const office = await reminders();
+    const led = await mine();
+    expect(led.wasteReceipts).toEqual(office.wasteReceipts);
+    expect(led.wasteReceipts).toHaveLength(1);
+    expect(led.wasteRegister).toEqual(office.wasteRegister);
+    expect(led.pollution).toEqual([]);
+    await choose({ wasteRegister: false, pollutionLog: true });
+    expect(await mine()).toMatchObject({
+      wasteReceipts: [],
+      wasteRegister: [],
+      pollution: [{ worksiteId: HARBOUR, happenedOn: addDays(today, -2) }],
+    });
+    // Another supervisor leads no site here; a worker and nobody signed in are refused.
+    await env.DB.prepare("DELETE FROM assignments WHERE site_role = 'supervisor'").run();
+    expect(await mine()).toEqual(nothing);
+    const worker = await signIn(DEMO.employee);
+    expect((await send('GET', '/site-reminders', undefined, worker)).status).toBe(403);
+    expect((await send('GET', '/site-reminders', undefined, '')).status).toBe(401);
+  });
+
+  it('counts receipts to pay back, and workers who may be starting out', async () => {
+    const counts = async () => {
+      const { receiptsToRepay, starters } = await json<Record<string, number>>(
+        await send('GET', '/office-reminders'),
+      );
+      return [receiptsToRepay, starters];
+    };
+    expect(await counts()).toEqual([0, 0]);
+    const user = await env.DB.prepare('SELECT id FROM users LIMIT 1').first('id');
+    const receipt = (id: string, state: string, notNeeded: number) =>
+      env.DB.prepare(
+        "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, state, version, created_at, submitted_at, repayment_not_needed, decided_at, decided_by) VALUES (?1, ?2, ?3, '2024-02-01', 100, 'parking', ?4, 1, ?5, ?5, ?6, IIF(?4 = 'approved', ?5, NULL), IIF(?4 = 'approved', ?2, NULL))",
+      )
+        .bind(id, user, HARBOUR, state, today, notNeeded)
+        .run();
+    await receipt('a', 'approved', 0);
+    await receipt('b', 'approved', 1);
+    await receipt('c', 'submitted', 0);
+    const workers = (
+      await env.DB.prepare('SELECT id FROM workers WHERE active = 1 LIMIT 3').all<{ id: string }>()
+    ).results.map(({ id }) => id);
+    const category = (worker: string | undefined, name: string, startsOn: string) =>
+      env.DB.prepare(
+        "INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?, ?, ?, ?, '')",
+      )
+        .bind(crypto.randomUUID(), worker ?? '', name, startsOn)
+        .run();
+    // The first category counts: not I A after an assessment, and not one of years ago.
+    await category(workers[0], 'I', addDays(today, -200));
+    await category(workers[1], 'II', addDays(today, -900));
+    await category(workers[1], 'I-A', addDays(today, -100));
+    await category(workers[2], 'I', addDays(today, -1200));
+    expect(await counts()).toEqual([1, 1]);
+  });
+
   it('counts Flemish removals with an empty register column once their month is over', async () => {
     await choose({ wasteRegister: true });
     const lastMonth = addDays(`${today.slice(0, 7)}-01`, -1);

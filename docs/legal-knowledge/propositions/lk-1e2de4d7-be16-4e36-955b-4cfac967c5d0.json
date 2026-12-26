@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0",
   "kind": "obligation",
-  "title": "Walloon gas distribution technical regulation (R.T. Gaz, Government decree of 12 July 2007), art. 105: any change in or to the room in which the connection is located, even partly, that affects the accessibility or visibility of the connection may only be carried out in consultation with the distribution system operator (GRD), and surveillance of the connection must always remain possible; the rule applies to every Walloon gas distribution connection, and the CWaPE-approved connection regulation for 250 m³(n)/h or more (26 March 2015, IV.k) repeats it as a contract term",
+  "title": "Walloon gas distribution technical regulation (R.T. Gaz, Government decree of 12 July 2007), art. 105: any change in or to the room in which the connection is located, even partly, that affects the accessibility or visibility of the connection may only be carried out in consultation with the distribution system operator (GRD), and surveillance of the connection must always remain possible; the rule applies to every Walloon gas distribution connection, and the CWaPE-approved connection regulations (26 March 2015 for 250 m³(n)/h or more; ORES 2014 below 250 m³(n)/h; both IV.k) repeat it as a contract term",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -68,6 +68,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Document tel qu’approuvé par le comité de direction de la CWaPE le 26 mars 2015"
+    },
+    {
+      "id": "e7",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-d8a7e5958731ad1f466a1df2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toute modification dans ou au local dans lequel se trouve, même partiellement, le raccordement, qui\na un effet sur l’accessibilité ou la visibilité du raccordement, ne peut être exécutée qu’en concertation\navec le GRD.\nUne surveillance du raccordement doit toujours être possible."
+    },
+    {
+      "id": "e8",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l’URD est le seul tenu et bénéficiaire des obligations et droits le concernant issus du\nprésent Règlement"
+    },
+    {
+      "id": "e9",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de contradiction entre le présent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
     }
   ],
   "actor": {
@@ -90,6 +120,10 @@
     {
       "text": "For connections of 250 m³(n)/h or more the 2015 regulation, IV.k, repeats both sentences as contract terms.",
       "evidenceIds": ["e3", "e4", "e5", "e6"]
+    },
+    {
+      "text": "For ORES connections below 250 m³(n)/h the 2014 regulation, IV.k, repeats the rule as a contract term that binds the URD (section II); in case of contradiction the R.T. Gaz prevails.",
+      "evidenceIds": ["e7", "e8", "e9"]
     }
   ],
   "exceptions": [],
@@ -106,6 +140,7 @@
     "'Consultation' (concertation) is not defined and no form is set. Whether partitions, cladding, boxing-in or a change of use of the room affects accessibility or visibility is a question of fact for the GRD. Other adaptations of an existing connection need a connection request or, from 250 m³(n)/h, a prior connection contract (R.T. Gaz arts. 102 to 104, not quoted here). The access duty (art. 17, § 2 and IV.k) is lk-745c08a6.",
     "Flie could flag renovation work in a room that holds a gas connection as needing the GRD's prior consultation; it cannot record the GRD's agreement as given unless the company enters it.",
     "LR5 improvement 2026-12-16: new successor of lk-ab57f615, split after the blind reviews run-lr5-opus-w22-b78f-a and -b; the meter-room rule is now led by the binding R.T. Gaz art. 105, which applies to every Walloon gas connection (the earlier statement that the R.T. Gaz says nothing about changes to the meter room was wrong), with IV.k as the parallel contract term.",
+    "LR5 improvement 2026-12-26: the repetition in the ORES regulation below 250 m³(n)/h taken over from lk-3878be20-9e02-496e-98b7-f290f1eb4c52.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
   ],
   "authorityType": "LEGISLATION",
@@ -115,6 +150,12 @@
       "target": "lk-ab57f615-aedb-4f8b-afa9-98d6818bce4d",
       "evidenceIds": ["e1", "e3"],
       "note": "Atomic successor: changes to the room housing the connection (R.T. Gaz art. 105; IV.k)."
+    },
+    {
+      "type": "MERGED_FROM",
+      "target": "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+      "evidenceIds": ["e7", "e8"],
+      "note": "lk-3878be20-9e02-496e-98b7-f290f1eb4c52 stated the word-for-word repetition of this rule in the ORES regulation below 250 m³(n)/h; merged into this record."
     }
   ],
   "review": null

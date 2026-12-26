@@ -1197,8 +1197,55 @@ describe('paying receipts back (ADR 0037 amendment of 24 December 2026)', () => 
       await env.DB.prepare('SELECT repaid_on, repaid_by, repaid_at FROM expense_receipts').first(),
     ).toEqual({ repaid_on: null, repaid_by: null, repaid_at: null });
     expect(await events(receipt.id)).toEqual([
-      { repaidOn: today(), before: null },
-      { repaidOn: null, before: today() },
+      { repaidOn: today(), before: null, notNeeded: 0, notNeededBefore: 0 },
+      { repaidOn: null, before: today(), notNeeded: 0, notNeededBefore: 0 },
+    ]);
+  });
+
+  it('lists what is to pay back from any period, until a day or no need is recorded', async () => {
+    const receipt = await created(await submit(robin));
+    const open = async () =>
+      json<{ complete: boolean; receipts: { id: string }[] }>(
+        await call('/api/v1/expense-receipts/repayment', { cookie: admin }),
+      );
+    expect(await open()).toEqual({ complete: true, receipts: [] });
+    await decide(admin, receipt, 'approve');
+    await env.DB.prepare("UPDATE expense_receipts SET spent_on = '2024-01-05'").run();
+    expect((await open()).receipts.map((one) => one.id)).toEqual([receipt.id]);
+    for (const cookie of [robin, sam])
+      expect((await call('/api/v1/expense-receipts/repayment', { cookie })).status).toBe(403);
+
+    const mark = (cookie: string, body: Record<string, unknown>) =>
+      call('/api/v1/expense-receipts/repayment', {
+        method: 'POST',
+        cookie,
+        body: { receiptIds: [receipt.id], ...body },
+      });
+    expect((await mark(robin, { repaidOn: null, notNeeded: true })).status).toBe(403);
+    expect((await mark(admin, { repaidOn: today(), notNeeded: true })).status).toBe(422);
+    expect((await mark(admin, { repaidOn: null, notNeeded: 'yes' })).status).toBe(422);
+    for (let i = 0; i < 2; i += 1)
+      expect((await mark(admin, { repaidOn: null, notNeeded: true })).status).toBe(200);
+    expect((await open()).receipts).toEqual([]);
+    const mine = await json<{ receipts: { repaymentNotNeeded: boolean }[] }>(
+      await call('/api/v1/expense-receipts/mine', { cookie: robin }),
+    );
+    expect(mine.receipts[0]?.repaymentNotNeeded).toBe(true);
+    const row = () =>
+      env.DB.prepare(
+        'SELECT repaid_on, repayment_not_needed, repaid_by IS NULL AS nobody FROM expense_receipts',
+      ).first();
+    expect(await row()).toEqual({ repaid_on: null, repayment_not_needed: 1, nobody: 0 });
+    // A day recorded afterwards replaces the mark, and clearing puts it back on the list.
+    expect((await mark(admin, { repaidOn: today() })).status).toBe(200);
+    expect(await row()).toEqual({ repaid_on: today(), repayment_not_needed: 0, nobody: 0 });
+    expect((await mark(admin, { repaidOn: null })).status).toBe(200);
+    expect(await row()).toEqual({ repaid_on: null, repayment_not_needed: 0, nobody: 1 });
+    expect((await open()).receipts).toHaveLength(1);
+    expect(await events(receipt.id)).toEqual([
+      { repaidOn: null, before: null, notNeeded: 1, notNeededBefore: 0 },
+      { repaidOn: today(), before: null, notNeeded: 0, notNeededBefore: 1 },
+      { repaidOn: null, before: today(), notNeeded: 0, notNeededBefore: 0 },
     ]);
   });
 

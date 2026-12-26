@@ -8,23 +8,26 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
-import type { Worksite } from '../api/models';
+import type { Worker, Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { answerBy, notifyBy } from '../shared/privacy-log';
 import { localToday, shiftDays } from '../shared/today';
+import { starterDates, type WorkerWageCategory } from '../shared/wage-categories';
 import { lastNoticeDay } from './asbestos-removal-rules';
 import { moreToilets, type PlannedDay } from './facility-rules';
 import type { MaintenanceRegister } from './maintenance';
 import { maintenanceTasks } from './maintenance-rules';
+import {
+  pollutionLines,
+  siteLines,
+  SITES_NAMED,
+  type OpenPollution,
+  type ReminderLine,
+  type SiteCount,
+} from './paperwork-lines';
 import { declareBy } from './payment-hold-rules';
-
-interface SiteRemovals {
-  readonly worksiteId: string;
-  readonly worksiteLabel: string;
-  readonly count: number;
-}
 
 interface OfficeReminders {
   readonly lateInvoices: number;
@@ -41,10 +44,15 @@ interface OfficeReminders {
   readonly pumpingReturns?: number;
   /** Absent in an answer from before its count was added (BC43). */
   readonly publicLetters?: number;
+  /** Absent in an answer from before it (BC81). */
+  readonly publicAdvances?: number;
+  /** Absent in an answer from before them (BC14, BC35). */
+  readonly receiptsToRepay?: number;
+  readonly starters?: number;
   /** The open paperwork (ADR 0171), absent in an answer from before it. */
-  readonly wasteReceipts?: readonly SiteRemovals[];
+  readonly wasteReceipts?: readonly SiteCount[];
   /** Absent in an answer from before it (BC52). */
-  readonly wasteRegister?: readonly SiteRemovals[];
+  readonly wasteRegister?: readonly SiteCount[];
   readonly privacyRequests?: readonly { readonly receivedOn: string; readonly extended: boolean }[];
   readonly privacyIncidents?: readonly string[];
   readonly privacySettingsChanged?: boolean;
@@ -58,7 +66,7 @@ interface OfficeReminders {
   readonly pollution?: readonly OpenPollution[];
   readonly invoicesNotSent?: number;
   /** Absent in an answer from before it (BC37). */
-  readonly assessmentsToReview?: readonly SiteRemovals[];
+  readonly assessmentsToReview?: readonly SiteCount[];
   /** Own asbestos removal and its trainings, absent in an answer from before it (BC48). */
   readonly asbestosNotices?: readonly OpenNotice[];
   readonly asbestosTrainings?: number;
@@ -68,11 +76,6 @@ interface PlannedSite {
   readonly worksiteLabel: string;
   readonly others: number;
   readonly planned: readonly PlannedDay[];
-}
-interface OpenPollution {
-  readonly worksiteId: string;
-  readonly worksiteLabel: string;
-  readonly happenedOn: string;
 }
 interface OpenNotice {
   readonly workOrderId: string;
@@ -84,13 +87,9 @@ interface OpenNotice {
 /** Maintenance is announced as long before its last day as the bankruptcy claims. */
 const MAINTENANCE_DAYS = 30;
 
-/** Sites, or work orders, named one by one; the others are counted. */
-const SITES_NAMED = 5;
-
-interface Line {
-  readonly link: string;
-  readonly text: string;
-}
+/** A date for a starter's wage category is named this long before and after it. */
+const STARTER_AHEAD_DAYS = 30;
+const STARTER_UNTIL_DAYS = 90;
 
 /**
  * The Overview's lines about money in and out (BC66, BC69, BC70 and BC77; ADRs 0133 to 0136) and
@@ -126,10 +125,13 @@ export class OfficeReminder implements OnInit {
   /** Days of maintenance to plan, earliest first; read only when the register holds appliances. */
   private readonly maintenance = signal<readonly string[]>([]);
 
+  /** Dates of the categories agreement for workers who may be starting out, earliest first. */
+  private readonly starters = signal<readonly string[]>([]);
+
   protected readonly lines = computed(() => {
     const found = this.found();
     if (found === null) return [];
-    const counted = (key: string, count: number, link: string): Line[] =>
+    const counted = (key: string, count: number, link: string): ReminderLine[] =>
       count === 0
         ? []
         : [
@@ -147,6 +149,8 @@ export class OfficeReminder implements OnInit {
       .sort();
     const maintenance = this.maintenance();
     const [service] = maintenance;
+    const starters = this.starters();
+    const [category] = starters;
     return [
       ...(first === undefined
         ? []
@@ -197,14 +201,20 @@ export class OfficeReminder implements OnInit {
               ),
             },
           ]),
-      ...(found.pollution ?? []).map(({ worksiteId, worksiteLabel, happenedOn }) => ({
-        link: `/sites/${worksiteId}/pollution`,
-        text: this.i18n.t('officeReminder.pollution', {
-          site: worksiteLabel,
-          day: this.i18n.formatLocalDate(happenedOn),
-        }),
-      })),
+      ...(category === undefined
+        ? []
+        : [
+            {
+              link: '/payroll/wage-categories',
+              text: this.i18n.t(
+                starters.length === 1 ? 'officeReminder.starter.one' : 'officeReminder.starter',
+                { count: starters.length, day: this.i18n.formatLocalDate(category) },
+              ),
+            },
+          ]),
+      ...pollutionLines(this.i18n, found.pollution ?? []),
       ...counted('officeReminder.publicLetters', found.publicLetters ?? 0, '/sites'),
+      ...counted('officeReminder.publicAdvances', found.publicAdvances ?? 0, '/sites'),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
       ...counted('officeReminder.notSent', found.invoicesNotSent ?? 0, '/invoices'),
       ...counted(
@@ -212,6 +222,7 @@ export class OfficeReminder implements OnInit {
         found.supplierInvoicesDue,
         '/withholding-checks/supplier-invoices/to-pay',
       ),
+      ...counted('officeReminder.repay', found.receiptsToRepay ?? 0, '/expense-receipts'),
       ...counted('officeReminder.pumping', found.pumpingReturns ?? 0, '/pumping-years'),
       ...counted('officeReminder.ask', found.quotationsToAsk, '/quotations/follow-up'),
       ...this.privacy(found, today),
@@ -223,17 +234,17 @@ export class OfficeReminder implements OnInit {
       ...counted('officeReminder.certificate', found.certificatesEnding ?? 0, '/dossier'),
       ...counted('officeReminder.products', found.productsToComplete ?? 0, '/hazardous-products'),
       ...this.toilets(found.plannedSites ?? []),
-      ...this.removals('review', found.assessmentsToReview ?? []),
-      ...this.removals('receipts', found.wasteReceipts ?? []),
-      ...this.removals('register', found.wasteRegister ?? []),
+      ...siteLines(this.i18n, 'review', found.assessmentsToReview ?? []),
+      ...siteLines(this.i18n, 'receipts', found.wasteReceipts ?? []),
+      ...siteLines(this.i18n, 'register', found.wasteRegister ?? []),
     ];
   });
 
-  private privacy(found: OfficeReminders, today: string): Line[] {
+  private privacy(found: OfficeReminders, today: string): ReminderLine[] {
     const [incident] = (found.privacyIncidents ?? []).map(notifyBy).sort();
     const [request] = (found.privacyRequests ?? []).map(answerBy).sort();
     const log = '/settings/privacy-log';
-    const lines: Line[] = [];
+    const lines: ReminderLine[] = [];
     if (incident !== undefined)
       lines.push({
         link: log,
@@ -261,7 +272,7 @@ export class OfficeReminder implements OnInit {
   }
 
   /** The next two weeks' plan passes a step in toilets or urinals (BC80, ADR 0149). */
-  private toilets(sites: readonly PlannedSite[]): Line[] {
+  private toilets(sites: readonly PlannedSite[]): ReminderLine[] {
     return sites
       .flatMap(({ worksiteId, worksiteLabel, planned, others }) => {
         const step = moreToilets(planned, others);
@@ -283,27 +294,8 @@ export class OfficeReminder implements OnInit {
       .slice(0, SITES_NAMED);
   }
 
-  private removals(
-    kind: 'review' | 'receipts' | 'register',
-    sites: readonly SiteRemovals[],
-  ): Line[] {
-    const more = sites.length - SITES_NAMED;
-    return [
-      ...sites.slice(0, SITES_NAMED).map(({ worksiteId, worksiteLabel, count }) => ({
-        link: `/sites/${worksiteId}`,
-        text: this.i18n.t(`officeReminder.${kind}${count === 1 ? '.one' : ''}`, {
-          site: worksiteLabel,
-          count,
-        }),
-      })),
-      ...(more > 0
-        ? [{ link: '/sites', text: this.i18n.t(`officeReminder.${kind}More`, { count: more }) }]
-        : []),
-    ];
-  }
-
   /** Own asbestos removal with an open notice (BC48, ADR 0198), each with its own last day. */
-  private notices(orders: readonly OpenNotice[], today: string): Line[] {
+  private notices(orders: readonly OpenNotice[], today: string): ReminderLine[] {
     const more = orders.slice(SITES_NAMED);
     return [
       ...orders.slice(0, SITES_NAMED).map(({ workOrderId, title, plannedOn, moved }) => {
@@ -355,11 +347,37 @@ export class OfficeReminder implements OnInit {
     }
   }
 
+  private async readStarters(): Promise<void> {
+    try {
+      const [{ categories }, { workers }] = await Promise.all([
+        this.api.get<{ categories: readonly WorkerWageCategory[] }>('/payroll/wage-categories'),
+        this.api.get<{ workers: readonly Worker[] }>('/workers'),
+      ]);
+      const today = localToday(this.company.timeZone());
+      const from = shiftDays(today, -STARTER_UNTIL_DAYS);
+      const until = shiftDays(today, STARTER_AHEAD_DAYS);
+      this.starters.set(
+        workers
+          .filter(({ active, erased }) => active && !erased)
+          .flatMap(({ id }) =>
+            starterDates(
+              categories.filter(({ workerId }) => workerId === id),
+              today,
+            ).filter((day) => from <= day && day <= until),
+          )
+          .sort(),
+      );
+    } catch {
+      // Left out, like the other lines when they cannot be read.
+    }
+  }
+
   ngOnInit(): void {
     void this.api.get<OfficeReminders>('/office-reminders').then(
       (found) => {
         this.found.set(found);
         if ((found.maintainedAppliances ?? 0) > 0) void this.readMaintenance();
+        if ((found.starters ?? 0) > 0) void this.readStarters();
       },
       () => undefined,
     );

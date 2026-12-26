@@ -1,0 +1,882 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ced72a1be48a9bdbf5239952",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "startedAt": "2026-12-26T05:18:39Z",
+  "completedAt": "2026-12-26T05:23:04Z",
+  "assigned": [
+    "lk-719298bb-6914-4ca5-a449-b68b27d4d714",
+    "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+    "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+    "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+    "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+    "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+    "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+    "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+    "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+    "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+    "lk-d34183e1-c060-45d3-bc11-06835b259b8a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-719298bb-6914-4ca5-a449-b68b27d4d714",
+      "inputSha256": "47001a58a8d9e8edb0422ff09856a8a2a5af1de9e43f278dcb266ee6d168035c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The start of application of Regulation (EU) 2023/1230 (20 January 2027, Article 54 second paragraph, date as corrected by C1) is stated only in limitations; timing is empty and the title gives no date, unlike the paired Directive records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a timing entry and legalValidity applicationFrom 2027-01-20 citing Article 54 and corrigendum C1, and prefix the title with 'From 20 January 2027'."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The Annex III Part 4 scope (machinery or related products presenting hazards due to lifting operations) and the point number 4.1.2.4 are not stated in a condition or the title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition: 'Annex III Part 4, point 4.1.2.4: machinery or related products presenting hazards due to lifting operations', citing the Part 4 heading and scope sentence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bca7cd1444230586cce761ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6494963134e48457d868aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "47001a58a8d9e8edb0422ff09856a8a2a5af1de9e43f278dcb266ee6d168035c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Regulation (EU) 2023/1230 Annex III, applying from 20 January 2027; relevant to a Belgian construction company only as buyer or user of lifting machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Regulation (EU) 2023/1230 Annex III 4.1.2.4 (consolidated NL 27.07.2026, M1/M2/C1/C2), 4.1.2.5(a)/(c) and Articles 51, 52, 54. Wording, actor, condition and exception match; the exception is correctly confined to 4.1.2.4. No duplicate: lk-4a70ea7e and lk-e9761e55 state the distinct 4.1.2.5 rules."
+    },
+    {
+      "propositionId": "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+      "inputSha256": "7cedd35835933580f2335a912d5ff5ab5c44b21c09cf56f58cb1d95f41c7a65c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ac18cd8d1f0ca68022d498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ebe0960a9fea20794eae1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a40ed350dc690956c1f770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "7cedd35835933580f2335a912d5ff5ab5c44b21c09cf56f58cb1d95f41c7a65c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive 2006/42/EC Annex I point 3.5.1 second paragraph and the Part 3 scope sentence (consolidated NL 30.05.2026), and Regulation (EU) 2023/1230 Articles 51(2), 52(1), 54 with corrigendum C1. Timing and transitional statements are correct. No duplicate found."
+    },
+    {
+      "propositionId": "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+      "inputSha256": "2a100d3744073db09c9cf4878383469ebf7e895cf7a100ca03e6a62ee8773ea6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a40ed350dc690956c1f770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "2a100d3744073db09c9cf4878383469ebf7e895cf7a100ca03e6a62ee8773ea6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive Annex I point 3.3.5 and the Part 3 scope sentence and definition 3.1.1(a); Regulation Articles 51(2), 52(1), 54 with C1. Correct and atomic. No duplicate found."
+    },
+    {
+      "propositionId": "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+      "inputSha256": "e46ba76ccc2ceb93f9d7e7e0dc20c5ccf0d8281925e23c99c9397f9a62c2663c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action does not say that the information goes in the instructions accompanying lifting machinery; that context (point 4.4.2 lead-in 'Bij hijs- en hefmachines moet een gebruiksaanwijzing met de volgende gegevens zijn gevoegd') is only in the title and is not quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the point 4.4.2 lead-in and state the action as 'Include in the instructions accompanying lifting machinery the forces exerted at support and attachment points and, where appropriate, the characteristics of the tracks.'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f035a7b7ccec3d744a6c5cea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78ba41d93c7fd1f22faeee60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "e46ba76ccc2ceb93f9d7e7e0dc20c5ccf0d8281925e23c99c9397f9a62c2663c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive Annex I point 4.4.2(a) second indent and Part 4 scope; Regulation Articles 51(2), 52(1), 54 with C1. Content correct. Related Regulation record lk-9b1d0831 is a different instrument, not a duplicate."
+    },
+    {
+      "propositionId": "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+      "inputSha256": "1a962fb675ec2dea80196125e4be8c753249627e21ff7b9e739c009a4bab0fc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8056bf42a507472fe3f1817a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e8f0b6a9500190c8da4313d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb5932ddcbf0dae8a0629f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "1a962fb675ec2dea80196125e4be8c753249627e21ff7b9e739c009a4bab0fc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive Annex I point 2.2.2.1 third indent and the Part 2 scope sentence; Regulation Articles 51(2), 52(1), 54 with C1. Correct and atomic. No duplicate found."
+    },
+    {
+      "propositionId": "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+      "inputSha256": "def9cd19a432a17294f3af1194de237e30e1329bb4bc0afa076d1ca487dde0f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de3a838ede2dd2c1c4bacbc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9898ac6a79d5f076470ac7ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78ba41d93c7fd1f22faeee60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "def9cd19a432a17294f3af1194de237e30e1329bb4bc0afa076d1ca487dde0f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive Annex I points 4.1.2.4 (fifth and sixth paragraphs), 4.1.2.5(b) and 6.1.1 second paragraph; Regulation Articles 51(2), 52(1), 54 with C1. Coefficient 'in de regel 4' and the person-lifting doubling are correct. No duplicate found."
+    },
+    {
+      "propositionId": "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+      "inputSha256": "e8ade440b4bf7585a7ca9cc8ea4c6c7574fcf85a683ca4bfa930d955e2a62a06",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition relies on the point 6.1.2 heading ('Controle van de belasting voor machines die worden aangedreven door een andere krachtbron dan menskracht') but does not quote it; the record also does not say what point 4.2.2 requires.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the 6.1.2 heading as evidence for the condition and add a limitation summarising point 4.2.2 (overload and overturning warning and prevention devices, normally for at least 1 000 kg or 40 000 Nm)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d911b07c1b2c4e88260444",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "e8ade440b4bf7585a7ca9cc8ea4c6c7574fcf85a683ca4bfa930d955e2a62a06",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive Annex I point 6.1.2 (heading and text), 4.2.2 (1 000 kg / 40 000 Nm thresholds) and the Part 6 scope sentence; Regulation Articles 51(2), 52(1), 54 with C1. Correct. Related Regulation record lk-7a950706 is a different instrument, not a duplicate."
+    },
+    {
+      "propositionId": "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+      "inputSha256": "0fb9c9415955f97a5d3bf6c97d35963ce51c492626351361672e0a7167d0a2c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ce1c2c4c0402e201ec1f653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08e9d744b30d176880638d72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f035a7b7ccec3d744a6c5cea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78ba41d93c7fd1f22faeee60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "0fb9c9415955f97a5d3bf6c97d35963ce51c492626351361672e0a7167d0a2c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive Annex I point 4.3.2 in full; Regulation Articles 51(2), 52(1), 54 with C1. Correct; the maximum working load item is excluded as stated. No duplicate found."
+    },
+    {
+      "propositionId": "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+      "inputSha256": "c378df51856c58d360aa023592d631b977b9d315e0ff9e798cd57a844fe46eca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ac18cd8d1f0ca68022d498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ebe0960a9fea20794eae1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a40ed350dc690956c1f770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "c378df51856c58d360aa023592d631b977b9d315e0ff9e798cd57a844fe46eca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive Annex I point 3.6.1 first paragraph and the Part 3 scope sentence; Regulation Articles 51(2), 52(1), 54 with C1. Correct and atomic. No duplicate found."
+    },
+    {
+      "propositionId": "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+      "inputSha256": "ce1c963180811522262619f40454889cf7557d7eb73e284d705d22f8d7399acd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9898ac6a79d5f076470ac7ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22e0002183a0e61222d75ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "ce1c963180811522262619f40454889cf7557d7eb73e284d705d22f8d7399acd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive Annex I point 4.1.2.5(e) and its lead-in; Regulation Articles 51(2), 52(1), 54 with C1. Correct and atomic. No duplicate found."
+    },
+    {
+      "propositionId": "lk-d34183e1-c060-45d3-bc11-06835b259b8a",
+      "inputSha256": "aac7051d4db57d30feb88da5f26f2e53b39d02ce0bbb734c87cff2185f049f7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-71d07508087de5c8675431d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eac84e920379f74701b5735",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f086783b2cfe1429105f78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77056e3d31317fb839b4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909fa74a6da28427fa26b1fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian national transposition of Directive 2006/42/EC: not read; not needed for the EU text stated, and the record limitations say so."
+      ],
+      "attestation": {
+        "propositionSha256": "aac7051d4db57d30feb88da5f26f2e53b39d02ce0bbb734c87cff2185f049f7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manufacturer product-design duty under Directive 2006/42/EC Annex I, applying until 19 January 2027; relevant to a Belgian construction company only as buyer or user of such machinery, not as a site employer duty.",
+        "blind": true
+      },
+      "notes": "Checked against Directive Annex I point 1.7.4.2(u) in full; Regulation Articles 51(2), 52(1), 54 with C1. Condition, quantities and exception correct. No duplicate found (other records on 1.7.4.2(u) state other items)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.5
+    }
+  ],
+  "notes": "Blind final review of changed revisions. All members verified against the archived Dutch consolidated texts of Directive 2006/42/EC (30.05.2026) and Regulation (EU) 2023/1230 (27.07.2026). Records carry earlier improver notes but no review conclusion."
+}

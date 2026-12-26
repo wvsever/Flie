@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b8a6abd56d63a409ae11bef",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "7af0f307c027db97ebf94c2d997fabf9b4083058",
+  "startedAt": "2026-12-25T17:24:27Z",
+  "completedAt": "2026-12-25T17:29:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26",
+      "sourceSha256": "d2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "sourceSha256": "988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-57-63-2026-11-03",
+      "sourceSha256": "1a8f075d2bb912ebce8687e2823570d3809128d0644bcae86c1ef35d91aa6d66"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    }
+  ],
+  "assigned": [
+    "lk-df5211b6-97bf-4147-a795-cc1bc9e62d13",
+    "lk-df66a17f-420f-443e-bc04-79dfb8d51c13",
+    "lk-e0d4a4c2-9bd4-485d-b1f5-a785b8d51c22",
+    "lk-e0e11ee4-28aa-4599-9709-692cb578ca66",
+    "lk-e2bda0b5-ecc4-4a13-b874-b14bb8d51c16",
+    "lk-e3d40c90-cd82-469f-bc75-5a94b8d51c26",
+    "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+    "lk-e8b14ca5-8aef-462d-a002-d201a7c49b18",
+    "lk-e8d1f4c1-7964-4346-a27c-22a1a7c49b21",
+    "lk-e8e9ccdb-c348-4429-b339-e048b8d51c20"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-df5211b6-97bf-4147-a795-cc1bc9e62d13",
+      "inputSha256": "a228d0737ae34ac885f51c0ced57e7a4858887a74b87034862e058c739d05f76",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.41.1.5 sits in chapter 5.41 (Textiel); art. 5.41.1.1 limits the chapter to installations in rubric 41 of the classification list. Neither the title nor the actor states this textile-sector scope, so the substitution duty reads as a general rule for any operator using these substances.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the duty applies to the operator of a textile installation classified under rubric 41 (VLAREM II chapter 5.41, art. 5.41.1.1), and add this to the title.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The sodium hypochlorite exception is supported only by e1 and e4, but it cites e1 to e6.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the exception evidenceIds to e1 and e4.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48bcf63153999706b79182ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "a228d0737ae34ac885f51c0ced57e7a4858887a74b87034862e058c739d05f76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Textile finishing installations in rubric 41; not an activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Codex 2026-12-13: art. 5.41.1.5 version from 1 March 2009 still current; § 2 text matches the quotes."
+    },
+    {
+      "propositionId": "lk-df66a17f-420f-443e-bc04-79dfb8d51c13",
+      "inputSha256": "3d08fff34aef40ad8196e6a584095246484662dc175b732b3ca22099c276f3bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 4.2.8.1.2 is in section 4.2.8 (discharge of domestic wastewater in a municipality whose municipal zoning plan has been definitively established) and subsection 4.2.8.1 (discharges in the individually or collectively to-be-optimised outlying area). The record omits both conditions, so it suggests the permission applies wherever a public road has no sewer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the conditions that the municipal zoning plan is definitively established and that the discharge lies in the individually or collectively to-be-optimised outlying area (section 4.2.8, subsection 4.2.8.1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Under art. 4.2.1.1 (version from 8 April 2025), chapter 4.2 covers domestic wastewater discharges as meant in rubric 3.2. Discharges from dwellings, and other domestic wastewater discharges of at most 600 m3 a year, are governed by part 6. The actor \"Party discharging household wastewater\" is therefore too broad.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the operator of a classified domestic-wastewater discharge (rubric 3.2) within chapter 4.2, and note that dwellings and small discharges fall under part 6.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df66a17f420f743e8c0479df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c939918421ef9bebe9b391cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "3d08fff34aef40ad8196e6a584095246484662dc175b732b3ca22099c276f3bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site huts and site facilities can discharge domestic wastewater as a classified rubric 3.2 discharge, subject to the scope conditions.",
+        "blind": true
+      },
+      "notes": "Read arts. 4.2.1.1, 4.2.1.3 and 4.2.8.1.1 and the section 4.2.8 headings in the Codex 2026-12-13; art. 4.2.8.1.2 version from 1 August 2008 is still current."
+    },
+    {
+      "propositionId": "lk-e0d4a4c2-9bd4-485d-b1f5-a785b8d51c22",
+      "inputSha256": "9989763f31d1a6d293284027fd72fec9442e0b788932481d22533c8f7e60a19e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4.1.11.2 restates REACH art. 56 inside VLAREM II part 4 (classified installations, art. 4.1.0.1). The obligation itself comes from the directly applicable regulation, and the record does not link the REACH art. 56 records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note that this is a VLAREM restatement of REACH art. 56(1), and link the REACH art. 56 records (for example lk-af8590e1, lk-db16c406, lk-9a4901a9).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cae96df4ab86f46dc7c5af2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0d4a4c29bd4285d81f5a785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f62dbafeec4797d47ac46d90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026.",
+        "Regulation (EC) 1907/2006 art. 56 text was not re-read for this item; the record only restates the VLAREM cross-reference."
+      ],
+      "attestation": {
+        "propositionSha256": "9989763f31d1a6d293284027fd72fec9442e0b788932481d22533c8f7e60a19e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies are downstream users of chemical products and can use Annex XIV substances.",
+        "blind": true
+      },
+      "notes": "Art. 4.1.11.2 version from 5 March 2010 is still current in the Codex 2026-12-13. This is not a true duplicate: the REACH records cover other paragraphs of art. 56."
+    },
+    {
+      "propositionId": "lk-e0e11ee4-28aa-4599-9709-692cb578ca66",
+      "inputSha256": "592d2a3ff161c87a4a07330097e3094ea672f6d9a6a95c1030ca10bffea70425",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says that the version from 26 September 2027 is not archived. It is now archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26, FUTURE_EFFECTIVE), and its rubric 54 text is identical to the 2026-11-03 version.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the limitation, and consider extending the reading to the 2027-09-26 version, which has unchanged rubric 54 wording.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says that class 1 and class 2 recharge needs an environmental permit. That consequence comes from the permit decree, which is not cited; the annex row gives only the class.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the provision that attaches the permit duty to classes 1 and 2, or mark it as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17031be3c8fba332794300aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f522ea02bfad44a43dd99d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e50cdda28c7dbd3483c85b83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c16efa622a21cc35d4efaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d162f367b04abe444413af8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026.",
+        "Omgevingsvergunningsdecreet (permit duty per class) not read."
+      ],
+      "attestation": {
+        "propositionSha256": "592d2a3ff161c87a4a07330097e3094ea672f6d9a6a95c1030ca10bffea70425",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Re-infiltration and artificial groundwater recharge occur on construction sites (dewatering and infiltration).",
+        "blind": false
+      },
+      "notes": "Rubric 54 in annex-1 JSON 2026-11-03 matches e1-e4. Rubrics 53.1, 53.2 and 53.5 match e5-e7. The record text shows an earlier review, and the bundle lists this record under knownReviewExposure, so attested non-blind."
+    },
+    {
+      "propositionId": "lk-e2bda0b5-ecc4-4a13-b874-b14bb8d51c16",
+      "inputSha256": "d5388ce3dea99de2fd6791aad7cea33a000e7b70feffa40de52e1864db1f1ff8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Section 5.2.6 applies to installations in rubric 2.3.11 (art. 5.2.6.0.1 § 1). The record does not cite the provision (art. 5.2.6.0.1 § 2, second paragraph) and has only a vague actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 5.2.6.0.1 § 2, second paragraph, and name the operator of a rubric 2.3.11 extractive-waste facility.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "d5388ce3dea99de2fd6791aad7cea33a000e7b70feffa40de52e1864db1f1ff8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Extractive-industry waste facilities (rubric 2.3.11), not ordinary construction activity.",
+        "blind": true
+      },
+      "notes": "Art. 5.2.6.0.1 version from 25 August 2008 is still current; the quote matches, including the source typo \"catergorie\"."
+    },
+    {
+      "propositionId": "lk-e3d40c90-cd82-469f-bc75-5a94b8d51c26",
+      "inputSha256": "7374cf3121ff12ec9fd84e5ef0c6322215549acd705011bbdf74521a8048fb4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Section 2.3.4 was repealed by the decision of the Flemish Government of 16 October 2015 (from 11 December 2015), but art. 2.3.1.2 still lists it. The record repeats the reference without noting this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note that section 2.3.4 is repealed.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4336841d9c2ac0be4e21582e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3d40c90cd82269f0c755a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23094e71cba3420ea667b22b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "7374cf3121ff12ec9fd84e5ef0c6322215549acd705011bbdf74521a8048fb4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Surface-water quality standards are policy norms for authorities, not company obligations.",
+        "blind": true
+      },
+      "notes": "Art. 2.3.1.2 version from 21 January 2011 is still current."
+    },
+    {
+      "propositionId": "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+      "inputSha256": "e450f6bd210baa2b24563d91a59e80bbe4a271640debf3ee95d31b28614d5a2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 2.3.7.3.1 shows that the Vlaamse Milieumaatschappij classifies bathing waters; the actor is left generic.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the Vlaamse Milieumaatschappij as the actor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f25b060a2ff10d0a28390bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5f6f53b998938b8706f8122",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e581bf262950539f4b08be0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "e450f6bd210baa2b24563d91a59e80bbe4a271640debf3ee95d31b28614d5a2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical (2015) authority task; no company obligation.",
+        "blind": true
+      },
+      "notes": "Art. 2.3.7.3.2 version from 15 May 2008 is still current; the record is correctly marked historical."
+    },
+    {
+      "propositionId": "lk-e8b14ca5-8aef-462d-a002-d201a7c49b18",
+      "inputSha256": "e72841703829df4723fc4578dbae0e1b8778442197e1031adbbd7b854a0bac35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77429acdab900d1a1e5f00cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "e72841703829df4723fc4578dbae0e1b8778442197e1031adbbd7b854a0bac35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Green-waste composting installations (rubric 2.2.3 a)), not construction activity.",
+        "blind": true
+      },
+      "notes": "Art. 5.2.2.3.6 version from 1 March 2009 is still current, under the heading for installations composting only green waste. In the current classification list (2026-11-03), rubric 2.2.3 a) is composting of green waste only, which is consistent."
+    },
+    {
+      "propositionId": "lk-e8d1f4c1-7964-4346-a27c-22a1a7c49b21",
+      "inputSha256": "34d749c31ac88d736c1f10975cd2ca9a9f063613b939668201ab1a044fdf77d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Chapter 6.5 covers only private heating-oil storage installations whose tank holds less than 5,000 kg and which heat a building used mainly as a dwelling (art. 6.5.1.1, version from 1 January 2025). Section 6.5.3 covers only underground tanks. The record says \"fuel tank\" in general.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the scope: underground private heating-oil tanks under 5,000 kg serving a building used mainly as a dwelling (VLAREM II art. 6.5.1.1, section 6.5.3).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.5.7.1 (version from 1 January 2025) disapplies the chapter construction and installation rules for existing tanks, meaning tanks first filled before 1 August 1995. A replacement tank must comply. The record has no exceptions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the existing-tank exception of art. 6.5.7.1 and the rule that replacement tanks must comply.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8d1f4c179641346b27c22a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "34d749c31ac88d736c1f10975cd2ca9a9f063613b939668201ab1a044fdf77d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and installers place underground heating-oil tanks at dwellings.",
+        "blind": true
+      },
+      "notes": "Art. 6.5.3.2 version from 1 March 2009 is still current; the quote matches."
+    },
+    {
+      "propositionId": "lk-e8e9ccdb-c348-4429-b339-e048b8d51c20",
+      "inputSha256": "2d108c8ad14d8469ec8ce2d543ce837fb895503af392476c1c5ae37cb34912e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The provision sets the scope of operating conditions for the operator. \"Party classifying installation\" is imprecise.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the operator of the installation.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "In the current classification list (2026-11-03), subrubric 59.3, 2° is the coating of trailers (category O), and rubric 4.3 has its own exceptions. The static cross-reference should be read against that list.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note the current content of subrubrics 59.3, 2° and 4.3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3649200ba22cc5b5e8e6d832",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic publication) not consulted; currency checked only against the archived Codex Vlaanderen consolidation of 13 December 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "2d108c8ad14d8469ec8ce2d543ce837fb895503af392476c1c5ae37cb34912e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Vehicle refinishing installations, not construction activity.",
+        "blind": true
+      },
+      "notes": "Art. 5.4.3.2.1 version from 7 September 2009 is still current; the quote matches."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.2
+    }
+  ]
+}

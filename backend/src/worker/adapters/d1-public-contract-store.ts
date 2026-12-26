@@ -22,6 +22,7 @@ interface ContractRow {
   concluded_on: string | null;
   guarantee_posted_on: string | null;
   verification_days: number | null;
+  buyer: PublicContract['buyer'];
   version: number;
 }
 interface ClaimRow {
@@ -86,6 +87,7 @@ const toContract = (r: ContractRow): PublicContract => ({
   concludedOn: r.concluded_on,
   guaranteePostedOn: r.guarantee_posted_on,
   verificationDays: r.verification_days,
+  buyer: r.buyer,
   version: r.version,
 });
 const toClaim = (r: ClaimRow): PublicClaim => ({
@@ -168,8 +170,8 @@ export class D1PublicContractStore implements PublicContractStore {
         `INSERT INTO public_contracts (project_id, authority, reference, guarantee_basis_points,
            warranty_months, processing_days, estimated_value_cents, ordered_on, completed_on,
            provisional_on, final_on, version, updated_at, category,
-           concluded_on, guarantee_posted_on, verification_days)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17
+           concluded_on, guarantee_posted_on, verification_days, buyer)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18
          WHERE ?12 = 1 OR EXISTS (SELECT 1 FROM public_contracts WHERE project_id = ?1)
          ON CONFLICT (project_id) DO UPDATE SET authority = excluded.authority,
            reference = excluded.reference, guarantee_basis_points = excluded.guarantee_basis_points,
@@ -178,7 +180,8 @@ export class D1PublicContractStore implements PublicContractStore {
            completed_on = excluded.completed_on, provisional_on = excluded.provisional_on,
            final_on = excluded.final_on, category = excluded.category,
            concluded_on = excluded.concluded_on, guarantee_posted_on = excluded.guarantee_posted_on,
-           verification_days = excluded.verification_days, version = excluded.version,
+           verification_days = excluded.verification_days, buyer = excluded.buyer,
+           version = excluded.version,
            updated_at = excluded.updated_at
          WHERE public_contracts.version = excluded.version - 1`,
       )
@@ -200,6 +203,7 @@ export class D1PublicContractStore implements PublicContractStore {
         value.concludedOn,
         value.guaranteePostedOn,
         value.verificationDays,
+        value.buyer,
       );
     const { projectId, version } = value;
     return this.write(

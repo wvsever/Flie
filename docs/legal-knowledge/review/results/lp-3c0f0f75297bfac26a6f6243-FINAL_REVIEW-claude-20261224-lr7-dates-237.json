@@ -1,0 +1,1619 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3c0f0f75297bfac26a6f6243",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-237"
+  },
+  "baseCommit": "672642ae5213b4dbbc75035688e2925921de6d76",
+  "startedAt": "2026-12-25T20:00:58Z",
+  "completedAt": "2026-12-25T20:12:51Z",
+  "assigned": [
+    "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+    "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+    "lk-6c5e2a5a-45a9-4fd1-ad9c-439fa7c49b0f",
+    "lk-6d7defa0-94e0-4fc5-a186-a852a7c49b11",
+    "lk-7016b71a-2f4a-42a2-af92-000000000012",
+    "lk-7016b71a-2f4a-42a2-af92-000000000013",
+    "lk-7016b71a-2f4a-42a2-af92-000000000075",
+    "lk-7016b71a-2f4a-42a2-af92-000000000093",
+    "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+    "lk-8880ed40-780a-4e85-a44f-5efc8dbb895c",
+    "lk-a16ab656-09c3-4354-a179-5600c9e62d05",
+    "lk-b2ac177a-99e0-4aeb-b383-776eb8d51c24",
+    "lk-c7305b85-b891-4177-aae5-3b60c9e62d0e",
+    "lk-d0e95208-351f-439d-95fc-994af5bd74d0",
+    "lk-d15624e2-ede4-4f25-a8f7-4c11c9e62d17"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+      "inputSha256": "e100f20a06929f34a4e01658de18eb5c96a1fa7363c26ba892086f649009a509",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record uses public building without the definition in art. 1.1.1, § 2, of the Energy decree: a building often visited by the public because a public organisation is established in it. An ordinary building open to the public could be read as covered.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the definition of publiek gebouw as a condition, quoted from art. 1.1.1, § 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that art. 9.2.10/2 before 7 September 2023 stays unknown. That holds for its wording, but the archived Codex copy of 7 January 2027 heads the subsection with the note that it was inserted by the decree of 9 July 2021, art. 19, in force on 1 January 2023. The existence of the duty from that date is thus recorded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the subsection was in force from 1 January 2023 and that only the earlier wording is unknown.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a8f039c69a392a7051b3ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared)."
+      ],
+      "notes": "Read arts. 12.3.23, 9.2.10/2 and 1.1.1 of the Energy decree in the archived version and the Codex copy of 7 January 2027. The window ran until 1 January 2025 inclusive, so the exclusive end of 2 January 2025 is right, and the record clearly says it has expired. Not blind: the limitations contain lines on earlier improvement work.",
+      "attestation": {
+        "propositionSha256": "e100f20a06929f34a4e01658de18eb5c96a1fa7363c26ba892086f649009a509",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Expired transitional option for users of public buildings of at most 500 m2; no current effect for a construction company.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75": "7b6b623e42b0d0f4f0b5c7647073f6f0ed5c699a33a879f3d29c47c59193bbe1"
+      }
+    },
+    {
+      "propositionId": "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+      "inputSha256": "43ffeb4035f6208c268200ac4dc4029759b7fb9706b0f413fe69ba1282743e6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39a18eb7bd0d77dfff9e370c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1991621b8bbbadb164d30096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3b259889d8b41eb4b62671d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebffe9350b082143817be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d34be821ce8d29350b201c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f37a045ffd60f80f30ffa8c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf6a7aff8539eb6f486a972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bc47cd66237cba60e49a3bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67fbec7900d5186c672d2cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de2a19ac784b853f319af85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddf2acf31cd476ccdc04d058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ea7cff5a3afff391dca60bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-852f8f42f3baea0ce0d8755e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e17f33505cf159ab6990cfa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared)."
+      ],
+      "notes": "Read art. 5.2.6.8.1 in full, art. 5.2.6.6.1 on closure and the scope articles with the definitions. Release of the security (§ 5) and what stays in force match. The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "43ffeb4035f6208c268200ac4dc4029759b7fb9706b0f413fe69ba1282743e6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to operators of extractive-waste facilities, such as quarries run by a construction group.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6c5e2a5a-45a9-4fd1-ad9c-439fa7c49b0f",
+      "inputSha256": "9ba88fc26aeeaa83c7cbf7317a540ac539a4e68856049bea157e44d6ff67c72a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f37a045ffd60f80f30ffa8c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bc47cd66237cba60e49a3bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947e30ebf4b0082cb93a782a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67fbec7900d5186c672d2cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared)."
+      ],
+      "notes": "Read section 5.2.6 in full with the definitions for extractive waste, including the operator, and the related rubric. Duty, actor, exclusions and dates match. The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "9ba88fc26aeeaa83c7cbf7317a540ac539a4e68856049bea157e44d6ff67c72a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to operators of extractive-waste facilities, such as quarries run by a construction group; ordinary construction waste is not covered.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6d7defa0-94e0-4fc5-a186-a852a7c49b11",
+      "inputSha256": "da4adeae08ed939530c64b4c1cb1921644a46735211db2ec6e5a64554eaef4f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d7defa094e03fc58186a852",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bc6914fb616f546c4d46ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf6a7aff8539eb6f486a972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f37a045ffd60f80f30ffa8c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bc47cd66237cba60e49a3bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67fbec7900d5186c672d2cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88d50218094b45b687def22d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-977d0bb92564b6a656f2c82c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared)."
+      ],
+      "notes": "Read art. 5.2.6.8.1 in full and the scope articles of section 5.2.6 with the definitions. The adjustment of the security (§ 4), its yardstick and its actor match. The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "da4adeae08ed939530c64b4c1cb1921644a46735211db2ec6e5a64554eaef4f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to operators of extractive-waste facilities, such as quarries run by a construction group.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000012",
+      "inputSha256": "94e6b4d7f84d2f4e6a227ef5067936d72abf63f7e0b7e335ea8a20ee2eded2e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd4ee618825e515070a40fb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4889078d61a81e4103043f63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0f8751ab16284b58f536996",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad806de9b3d556aa9cc9dd4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4b39dd5f777c1d214d91bc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd79acb8b16ec50968d6c9bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0649d6b6fa10acd6ef4d3a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f53d399332bc46ddc64a3cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f3aa5cf59605956421f68a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bc47cd66237cba60e49a3bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd80d0b977ea1a66a5b73c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6518232bcec7a36ed158dfcb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared)."
+      ],
+      "notes": "Read arts. 5.2.4.0.1 to 5.2.4.0.3 and 5.2.4.3.1 to 5.2.4.3.4 and rubric 2.3.6. The groundworks for category 3 landfills, the exception for natural material and the transition for existing landfills match. The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "94e6b4d7f84d2f4e6a227ef5067936d72abf63f7e0b7e335ea8a20ee2eded2e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to contractors that build, or companies that operate, a category 3 landfill; other companies are not affected.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000013",
+      "inputSha256": "6400b1d2501b415bd7dd763c16e0445a28a4afc96f38f5c5fb71d67c3adef239",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The list of what subrubric 3.6 covers leaves out point 7: independently operated treatment of wastewater, other than urban wastewater, that comes from an activity marked X (class 1).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add point 7 of subrubric 3.6 to the list.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e11"],
+          "missingSource": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03, subrubric 3.6, point 7 (archived, not quoted by the record)"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Treatment of dewatering water is not mentioned. Rubric 3.8 includes the use of a treatment installation for it, and the definition of bedrijfsafvalwater in art. 1.1.2 leaves out bemalingswater. A treatment unit at a construction dewatering is therefore not a subrubric 3.6 installation. This matters for contractors.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that treatment of dewatering water belongs to rubric 3.8 and not to subrubric 3.6.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "missingSource": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03, rubric 3.8, and VLAREM II art. 1.1.2, definition of bedrijfsafvalwater (archived, not cited by the record)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01beb889e46389217186c73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01029e15d16140f16eb77eac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd145bacb30f3341b9b5ba3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97120ba53f3d710efb9274d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbb91123f49de3b3af9b78c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-337827fe9dae6d188f07784f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be04d3b20dba75e729fa86ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45d850d575a5309bdf13ea51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690ddb1a389381c4c106eca6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared)."
+      ],
+      "notes": "Read section 5.3.1, art. 5.3.0.1, rubric 3 with its remarks, subrubrics 3.6 and 3.8, and the wastewater definitions. The design and operating duties match, and the doubt on industrial wastewater is stated. The description of subrubric 3.6 has two gaps (f1, f2). The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "6400b1d2501b415bd7dd763c16e0445a28a4afc96f38f5c5fb71d67c3adef239",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company runs a treatment installation of subrubric 3.6; treatment of dewatering water falls under rubric 3.8.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000075",
+      "inputSha256": "0abfaacb89b323e30cd3e7560337bb913519f8fe8c39da7ee80e5f76f7fa0bd6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ab495ceaf5ab55574f0a13b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fa84675be197fc5334ccb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc6dae8361fd61befba03b54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88669e4c6c96039907cee8b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b963a884e940e8a68df37c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-213af1c792fb42dbff335d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafd1dadd5b56693fbddd637",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2c6c787eed1d70c7bacdfda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88ce722e096d2f1c8205818f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c1bbf6014d643693cbe8dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-771c269725015a8a314a71e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6526b84d86a4bdf6d2a8afd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fb1eacb6bff603c5985f7e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-489432249a5562b9000b9e07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6942fb1a66f21d939c13b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8c3e4088f66bbb9c889cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85ed4066c947e53e8adb5d7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e124f6fbafc4cc1bfc6c1c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b795208b3df5d4c73e2e99c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca6e91538f6df65f8d0892a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0b6ffa160c0c2ee06a933d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1313a067a5d2c7e6b91dfc78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared).",
+        "Groundwater decree of 24 January 1984 and spatial plans to which the article refers."
+      ],
+      "notes": "Read arts. 5.28.1.1 and 5.28.1.2, the acquired-right, change and deviation articles, rubric 28 and the definition of existing installation. Thresholds, areas and exceptions match. The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "0abfaacb89b323e30cd3e7560337bb913519f8fe8c39da7ee80e5f76f7fa0bd6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Siting rule for fertiliser storage, not for construction activity; a builder meets it only through the client’s project.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000093",
+      "inputSha256": "f06b0e3375ba90cb5ee915f4a01bd0fc4512e945b7d4dda7db013738b39e7d34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The record calls the start date unknown and ties the note \"ing. B.V.R. 19 januari 1999, art. 148, I: 1 mei 1999\" to point 5°. The note stands at the end of the article, and arts. 5.16.7.1 and 5.16.7.5 of the same section close with the same note. It thus dates the insertion of the whole article: 1 May 1999.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the start as 1 May 1999 according to the closing note of the article, and drop the statements that the start is unknown and that only point 5° is dated (/timing/0 and /timing/1).",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e1", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d8861b4192ed970de25f680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04e964ed44b76d1633b1ccc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22bfef0fdf44b7b2bc28810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9af1cbf3fc370db79d4971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d064603e84b9553288ef3c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a0a5d3e4559a080f3aa57ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3965d2587a8cf8956257ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18cca76a7c99a674a506c81a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec718c9d382f09908aa7bc09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36df91771ce7a484b7fbf967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42ae3e5363947e3a22ed46e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b69f0973f014722afc544290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e59bf2a03207531bb665cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901b41f6b84edeb491439480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812219583f2428af58a8c13f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e467cd7d429f6aad763c78b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1587211e3bc08e95ea1b1d77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a798b31ca30ffbddd8bd64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared)."
+      ],
+      "notes": "Read section 5.16.7 in full, the definition of aardgasaflevereenheden and rubric 16.9. The five points match. The start date can be read from the closing note (f1). Not blind: a limitation line describes earlier improvement work.",
+      "attestation": {
+        "propositionSha256": "f06b0e3375ba90cb5ee915f4a01bd0fc4512e945b7d4dda7db013738b39e7d34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a company that operates a natural-gas home compressor of subrubric 16.9, c), for example for its own vehicles; it is no general construction rule.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+      "inputSha256": "ae5108c00cc0c063e325d1a16a6fefc962dceaf23add51ffbfef5daff407001e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says REACH restrictions on creosote are not archived. The Dutch consolidated REACH text of 22 June 2026 is archived. Its Annex XVII, entry 31, prohibits creosote for wood treatment except in industrial installations or by professionals for in-situ re-treatment, under composition and packaging limits. A reader of the construction-site exception should be pointed to it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the statement by a reference to REACH Annex XVII, entry 31, and say that the site exception of this article does not lift that restriction.",
+          "rootCause": "STALE_NOTE",
+          "missingSource": "eu-reach-regulation-1907-2006, Annex XVII, entry 31 (archived, not cited by the record)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71a5cd3ca7099c51655d3138",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929c3aa338d66ace8bd0ab40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e0912bfc8d1741787f1c3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c3d182c7d48797db010244a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96140621710067d00ca0a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37bd316972335af936c808b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab56b748e24d114362314115",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba729b31cbce6eb359a17988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a672e2bbb41219d98cbca47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee3b80a37c4f180be215d694",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a87e0241849467e448025d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-578a328530a4fb7c2e73f333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b46d5a85ac988b6f72dd25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e75c48388c77d26a7cede4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d820cbdf247c4823fea65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edef6a60f6b88f6b416fff8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-262808132d8c877f99e19a36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4dbfe22fa7a2198b2b48bf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc87d190ff4073343abfa7d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared).",
+        "EU biocidal-product rules and federal rules on creosote."
+      ],
+      "notes": "Read arts. 5.19.1.1 to 5.19.2.2.3, rubric 19 with its introduction and 19.4, art. 3.1.1, and REACH Annex XVII, entry 31. The ban and the exception for processing linked to construction or demolition match. The remark that REACH is not archived is out of date (f1). Not blind: a limitation line describes earlier improvement work. The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "ae5108c00cc0c063e325d1a16a6fefc962dceaf23add51ffbfef5daff407001e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company with a classified wood-treatment workshop; work at the building site is outside rubric 19 as the record says.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8880ed40-780a-4e85-a44f-5efc8dbb895c",
+      "inputSha256": "4d77e6276042d40e80d0b685413c31512957329a4d6c76132631e10e4cc620ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e20de527da9e06bf4572687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2203a8e7942053626ee5ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3213d60add37bf625fed6ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188d8e25c16e6961d869ba1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e94804663eee940dbd52ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80b387df831c6b424da133d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d10800f956e060dda4fbf82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be8f8f533b4e45a3610d7337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f690caeffafc9e38df7d4dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8820aec7f0019b8e77124b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f0a978c65455df75aa2af3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f590c72c314921548115c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd79acb8b16ec50968d6c9bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0649d6b6fa10acd6ef4d3a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b20980a93014b5f8f4fc5fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85f15a1b9dfec46a8858fadb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44df85eeb306fe6a877bf2c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd6601a53e231a4e6047da7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59740c9f67410e84af050ef4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ad1f47a5dd1d423a942ac5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9a945997945e87050914a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ebf1380a80dfd92b7d97ffd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared).",
+        "Waste landfill directive 1999/31/EC, to which the annex refers.",
+        "The part of context passage p-f771d7c29977bd6ad86e3028 beyond the bundle excerpt."
+      ],
+      "notes": "Read annex 5.2.4.1, appendix A (points 1 and 2 in full; the supplied context passage on hard rock and appendix B was an excerpt and is not listed), arts. 5.2.4.0.1 to 5.2.4.0.3 and 5.2.4.1.11, and rubric 2 including 2.3.6, c), 4°. The separation from mining is supported and the actor is shown as a reading. Not blind: a limitation line describes the split of an earlier record. The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "4d77e6276042d40e80d0b685413c31512957329a4d6c76132631e10e4cc620ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to operators of underground waste storage; construction companies do not normally run one.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a16ab656-09c3-4354-a179-5600c9e62d05",
+      "inputSha256": "8136a1591d77d9892afdc456042fa9b63c883c43473c3389989f00210e3e5815",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The example says protection is required when the soil is corrosief or sterk corrosief. It omits when the soil study is required at all: arts. 5.6.1.2.4, § 3 and 5.17.4.2.4, § 3 limit it by tank capacity and by location (water-extraction area, protection zones I and II, or near stray currents). A reader could take the soil class alone as the trigger for every buried metal tank.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the soil class counts where § 3 of those articles requires the soil study, with its capacity and location limits.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e7", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a16ab65609c3a35481795600",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839439c352c2f865e907d9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b757187bc15609654ca50251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ab08eeb4a18321553821fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d657040b2ecca8ba919f03ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-861cf63ea76c5741742b0917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac07e306df4ffd434a0a0d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32476da2d24a6789c56f3572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-201430e6108c892b7088d560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f93e72319af4fe25d235fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e856b825203c2499c1a6ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared).",
+        "Codes named in annex 5.17.5, point 3.1."
+      ],
+      "notes": "Read annex 5.17.5 in full, arts. 5.6.1.2.4, 5.17.4.2.4 and 5.17.3.1.7. Point 3.3.4 is stated as written; the uncertain binding effect of point 3 is rightly left UNKNOWN. The example of when protection is needed is incomplete (f1). The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "8136a1591d77d9892afdc456042fa9b63c883c43473c3389989f00210e3e5815",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to companies that install or operate buried metal tanks with cathodic protection; other construction companies are not affected.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b2ac177a-99e0-4aeb-b383-776eb8d51c24",
+      "inputSha256": "26d1c6963dad96f5d175065f71e90244845cb33cf7128cd53f208d220f0ef4f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The Dutch text speaks of rooms where food is prepared and distributed (voorbereid en uitgedeeld). The title and the action say prepared or served / handed out. That is a possible reading but wider than the words, and the record does not say it is a reading.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use \"prepared and distributed\" in title and action, or note that the or-reading is an interpretation.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2ac177a99e0aaeb7383776e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6c0f7a3cc5db9512e8356b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09d865463330abeaba03910f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487b00b697adf4e5c7ceeb9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17b38cddffbcef15d0b4da57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aa62763a5e874c4980488d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f17cbebc7a2e3c937c48e784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebe44e3c9ead1250e784202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9469038074c22fa57f8dce4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5e0a52f32bc34548b80b73b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a969a7b615e4aa654c03e17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c8f4a37d3cee0bcfccd9a14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared)."
+      ],
+      "notes": "Read chapter 5.35 in full and rubric 35 (class 2). The four rooms and the direct-connection ban match. The Dutch joins prepared and distributed with \"en\" (f1). The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "26d1c6963dad96f5d175065f71e90244845cb33cf7128cd53f208d220f0ef4f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns operators of mourning rooms, not construction activity; relevant to a builder only as a design requirement of such a client.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c7305b85-b891-4177-aae5-3b60c9e62d0e",
+      "inputSha256": "fcb7c981984b72898efc4fa3cad43bce2560eb086b9b48a6a251a6b51ab33974",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c7305b85b89161777ae53b60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c38d5718d72e9ec632f8207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df84cddf1c3fa24c484aeb57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3699cbd865f3197c6e49a45e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf639296fe836e07187147e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba033de059c8c680614813",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48dca84373f809b9a8933643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df2e975d65e2473406885f0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df79789b06d9df092b7aac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9342f6cbf9120538a36195bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1dd714caafd0ba0040a022b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared).",
+        "Annexes 1.5.1.1 and 1.5.1.2."
+      ],
+      "notes": "Read annex 5.51.3, part 1, B in full, arts. 5.51.1.1 to 5.51.4.3, rubric 51 with its introduction and exemptions (versions of 3 November 2026 and 26 September 2027, same text) and the definition of gebruiker. Point 7° is stated as written; the open points (who reviews, how) are named. The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "fcb7c981984b72898efc4fa3cad43bce2560eb086b9b48a6a251a6b51ab33974",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Contained use of modified or pathogenic organisms is no construction activity; it concerns only a company that itself runs such an installation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d0e95208-351f-439d-95fc-994af5bd74d0",
+      "inputSha256": "3595e2c128af05ea466ad284c55067f6f224aba08b6fd66fb7a822c791b710b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record says the classification of the boring was not determined. Archived rubric 55.1 (annex 1, version from 3 November 2026) settles it for geotechnical stability borings: down to 2.5 m below ground level they are not classified; deeper ones are not classified outside a protection zone type III. Those fall under arts. 6.9.1.1 and 6.9.1.2; deeper borings inside such a zone fall under rubric 55.1 and art. 5.55.1.2. A contractor cannot see from the record which article applies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the rubric 55.1 split and the article that applies in each case, with evidence from annex 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3", "e4"],
+          "missingSource": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03, passages p-c6834de3be56f462fcd8ba52 and p-779b8663826b4b9250478780 (archived, not cited by the record)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50a3b23eef18fac2d3379951",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d87b1d3bdb3d85ebd6f1ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f23aefc5662f85a6e11b0703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared).",
+        "ISO 22475-1:2006, ISO/TS 22475-2:2006 and chapter 22 of standard specification SB260."
+      ],
+      "notes": "Read annex 5.53.1, chapter 4, arts. 5.55.1.1 to 5.55.1.3 and 6.9.1.1 to 6.9.1.3, the 2014 decree that added chapter 4, and rubric 55. The sealing duty and the contract-document exception match. The classification left open can be settled from the archive (f1). Art. 5.55.1.1 also restricts rubric 55 installations in protection zones I and II. Not blind: a limitation line describes the split of an earlier record. The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "3595e2c128af05ea466ad284c55067f6f224aba08b6fd66fb7a822c791b710b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical borings for ground stability are a usual preparation for construction works and are done by or for contractors.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d15624e2-ede4-4f25-a8f7-4c11c9e62d17",
+      "inputSha256": "083cf1f8e5cace7c62c11c7c42d456f94b1b7199ae83ce368705d433e14970ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "Art. 5.9.6.1, § 3, second sentence, defines installations for laboratory animals and leaves out installations where livestock is used for practical research (praktijkonderzoek). The record gives the exception without that limit, so a practical-research pig farm could be read as exempt.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: installations where livestock is used for practical research are not laboratory-animal installations for this exception (§ 3, second sentence).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d15624e2ede4cf25c8f74c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c838b76466f43dc529bb350a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafd1dadd5b56693fbddd637",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34030665bb225dc0df366df5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd31ffcfaa296b934e1f92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-020d9f5c70ef0bd72e1d8530",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740e3ff1afc43848dcb20658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abe1c419dcdd3e2b1f23129a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a2a056303b4e3e08c6dade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149e0225adb13bd1ac71d973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2c6c787eed1d70c7bacdfda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88ce722e096d2f1c8205818f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c1bbf6014d643693cbe8dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-771c269725015a8a314a71e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6526b84d86a4bdf6d2a8afd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf4b1778db45aaf2278b98e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3770b179f1c045d1e83b1efb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a2927a31bad7d07e3db97ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfee2d0b8d5db9062645182e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6adb0ac793193ca61bf0e1bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a137a7fed686d9005f4c4b05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17360744d20ce0488440cf06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree and its amending decrees (not archived for these provisions; not compared).",
+        "Groundwater decree of 24 January 1984 and spatial plans to which the article refers."
+      ],
+      "notes": "Read chapter 5.9 (arts. 5.9.1.1 to 5.9.6.1), arts. 3.1.1, 3.2.1.1 to 3.2.2.2, 1.2.2.1, 1.2.2ter.3 and rubric 9 with its introduction. Distances, points, areas and the acquired-right, change and deviation rules match. One limit of the laboratory-animal exception is missing (f1). The start date is the latest start among the quoted parts; the record says so, and it matches the archived versions.",
+      "attestation": {
+        "propositionSha256": "083cf1f8e5cace7c62c11c7c42d456f94b1b7199ae83ce368705d433e14970ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Siting rule for pig farms, not for construction activity; a builder meets it only through the client’s project.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.5,
+      "detail": "run by the remote factory executor at 672642ae5213b4dbbc75035688e2925921de6d76"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 10.3,
+      "detail": "run by the remote factory executor at 672642ae5213b4dbbc75035688e2925921de6d76"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+      "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03",
+      "sourceSha256": "d42301b3c4702e97d334e02dda9a44e05a7eb50ee02c5f85af7544f52b7e534b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { InvoiceMatch, PurchaseList, PurchaseOrder } from '../api/models';
+import type { InvoiceMatch, InvoiceOrderPart, PurchaseList, PurchaseOrder } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
@@ -19,10 +19,19 @@ import { amountText, receivedOf } from '../shared/purchases';
 import { localToday, shiftDays } from '../shared/today';
 import { parseQuantity } from './materials';
 
+const ORDERS_PER_INVOICE = 20;
+
+/** An order in the form, with the quantities as typed. */
+interface Chosen {
+  readonly orderId: string;
+  readonly quantities: readonly string[];
+}
+const NONE: Chosen = { orderId: '', quantities: [] };
+
 /**
- * A received invoice against its purchase order (BC13, ADR 0086 amendment; administrators). The
- * office chooses the order and the quantities on the document; the server compares them with what
- * arrived and with the order's prices. It stays unapproved until a person approves it, with a
+ * A received invoice against its purchase orders (BC13, ADR 0086 amendments; administrators). The
+ * office chooses the orders and the quantities on the document; the server compares them with what
+ * arrived and with the orders' prices. It stays unapproved until a person approves it, with a
  * reason when something differs.
  */
 @Component({
@@ -61,42 +70,76 @@ import { parseQuantity } from './materials';
             <p>{{ i18n.t('invoiceOrder.noOrders') }}</p>
           } @else {
             <form class="form" (submit)="save($event)">
-              <div class="field">
-                <label class="field-label" for="invoice-order">{{
-                  i18n.t('invoiceOrder.choose')
-                }}</label>
-                <select id="invoice-order" (change)="choose($any($event.target).value)">
-                  <option value="" [selected]="orderId() === ''">
-                    {{ i18n.t('invoiceOrder.none') }}
-                  </option>
-                  @for (group of groups(); track group.label) {
-                    <optgroup [label]="i18n.t(group.label)">
-                      @for (order of group.orders; track order.id) {
-                        <option [value]="order.id" [selected]="order.id === orderId()">
-                          {{ orderText(order) }}
-                        </option>
-                      }
-                    </optgroup>
-                  }
-                </select>
-              </div>
-              @if (order(); as order) {
-                @for (line of order.lines; track $index) {
+              @for (each of chosen(); track $index; let at = $index) {
+                <div
+                  role="group"
+                  class="form"
+                  [attr.aria-label]="chosen().length > 1 ? orderLabel(at) : null"
+                >
                   <div class="field">
-                    <label class="field-label" [attr.for]="'invoice-line-' + $index">{{
-                      i18n.t('invoiceOrder.quantity', { item: line.item, unit: unit(line.unit) })
-                    }}</label>
-                    <span class="small muted" [id]="'invoice-line-hint-' + $index">{{
-                      lineHint(order, $index)
-                    }}</span>
-                    <input
-                      [id]="'invoice-line-' + $index"
-                      inputmode="decimal"
-                      autocomplete="off"
-                      [attr.aria-describedby]="'invoice-line-hint-' + $index"
-                      [value]="quantities()[$index] ?? ''"
-                      (input)="setQuantity($index, $any($event.target).value)"
-                    />
+                    <label class="field-label" [attr.for]="fieldId(at)">{{ orderLabel(at) }}</label>
+                    <select [id]="fieldId(at)" (change)="choose(at, $any($event.target).value)">
+                      <option value="" [selected]="each.orderId === ''">
+                        {{ i18n.t('invoiceOrder.none') }}
+                      </option>
+                      @for (group of groups(at); track group.label) {
+                        <optgroup [label]="i18n.t(group.label)">
+                          @for (order of group.orders; track order.id) {
+                            <option [value]="order.id" [selected]="order.id === each.orderId">
+                              {{ orderText(order) }}
+                            </option>
+                          }
+                        </optgroup>
+                      }
+                    </select>
+                  </div>
+                  @if (orderOf(each); as order) {
+                    @for (line of order.lines; track $index) {
+                      <div class="field">
+                        <label class="field-label" [attr.for]="lineId(at, $index)">{{
+                          i18n.t('invoiceOrder.quantity', {
+                            item: line.item,
+                            unit: unit(line.unit),
+                          })
+                        }}</label>
+                        <span class="small muted" [id]="lineId(at, $index) + '-hint'">{{
+                          lineHint(order, $index)
+                        }}</span>
+                        <input
+                          [id]="lineId(at, $index)"
+                          inputmode="decimal"
+                          autocomplete="off"
+                          [attr.aria-describedby]="lineId(at, $index) + '-hint'"
+                          [value]="each.quantities[$index] ?? ''"
+                          (input)="setQuantity(at, $index, $any($event.target).value)"
+                        />
+                      </div>
+                    }
+                  }
+                  @if (chosen().length > 1) {
+                    <div>
+                      <button
+                        type="button"
+                        class="btn btn-secondary btn-small"
+                        (click)="remove(at)"
+                      >
+                        {{ i18n.t('invoiceOrder.remove', { number: at + 1 }) }}
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+              @if (ready()) {
+                @if (canAdd()) {
+                  <div>
+                    <button
+                      type="button"
+                      id="invoice-order-add"
+                      class="btn btn-secondary btn-small"
+                      (click)="add()"
+                    >
+                      {{ i18n.t('invoiceOrder.add') }}
+                    </button>
                   </div>
                 }
                 <div class="row-actions">
@@ -142,32 +185,42 @@ import { parseQuantity } from './materials';
                 · {{ i18n.t('expenseReceipts.reasonWas', { reason: match.reason }) }}
               }
             </p>
-            <ul class="facts">
-              @for (text of findings(view); track text) {
-                <li>{{ text }}</li>
+            @for (part of view.orders; track part.order.id) {
+              @if (view.orders.length > 1) {
+                <h3 class="small">{{ orderText(part.order) }}</h3>
               }
-            </ul>
-            @if (view.others.length > 0) {
-              <h3 class="small">{{ i18n.t('invoiceOrder.otherDocuments') }}</h3>
-              <ul class="facts">
-                @for (other of view.others; track other.invoiceId) {
-                  <li>
-                    <a
-                      [routerLink]="[
-                        '/withholding-checks/supplier-invoices',
-                        other.invoiceId,
-                        'order',
-                      ]"
-                      >{{ documentText(other) }}</a
-                    >
-                    · {{ i18n.t(stateKey(other.state)) }}
-                  </li>
+              @if (quantityFindings(part, view); as texts) {
+                @if (texts.length > 0) {
+                  <ul class="facts">
+                    @for (text of texts; track text) {
+                      <li>{{ text }}</li>
+                    }
+                  </ul>
                 }
-              </ul>
+              }
+              @if (part.others.length > 0) {
+                <p class="small">{{ i18n.t('invoiceOrder.otherDocuments') }}</p>
+                <ul class="facts">
+                  @for (other of part.others; track other.invoiceId) {
+                    <li>
+                      <a
+                        [routerLink]="[
+                          '/withholding-checks/supplier-invoices',
+                          other.invoiceId,
+                          'order',
+                        ]"
+                        >{{ documentText(other) }}</a
+                      >
+                      · {{ i18n.t(stateKey(other.state)) }}
+                    </li>
+                  }
+                </ul>
+              }
             }
+            <p>{{ amountFinding(view) }}</p>
             @if (match.state === 'open') {
               <form class="form" (submit)="approve($event, match.version)">
-                @if (differs(view)) {
+                @if (view.needsReason) {
                   <div class="field">
                     <label class="field-label" for="invoice-reason">{{
                       i18n.t('invoiceOrder.reason')
@@ -211,35 +264,28 @@ export default class SupplierInvoiceOrder implements OnInit {
 
   protected readonly view = signal<InvoiceMatch | null>(null);
   private readonly listed = signal<readonly PurchaseOrder[]>([]);
-  protected readonly orderId = signal('');
-  protected readonly quantities = signal<readonly string[]>([]);
+  /** The orders in the form, always at least one. */
+  protected readonly chosen = signal<readonly Chosen[]>([NONE]);
   protected readonly reason = signal('');
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
-  /** Orders of the last year that were not cancelled, and the one it is matched to if older. */
+  /** Orders of the last year that were not cancelled, and the ones it is matched to if older. */
   protected readonly orders = computed(() => {
-    const matched = this.view()?.order ?? null;
     const listed = this.listed().filter((order) => order.state !== 'cancelled');
-    return matched === null || listed.some((order) => order.id === matched.id)
-      ? listed
-      : [matched, ...listed];
+    const older = (this.view()?.orders ?? [])
+      .map((part) => part.order)
+      .filter((order) => !listed.some((each) => each.id === order.id));
+    return [...older, ...listed];
   });
-  protected readonly order = computed(
-    () => this.orders().find((order) => order.id === this.orderId()) ?? null,
-  );
-  protected readonly groups = computed(() => {
-    const invoice = this.view()?.invoice;
-    const name = invoice?.supplierName.toLowerCase();
-    const same = (order: PurchaseOrder): boolean =>
-      order.supplierNumber === null
-        ? order.supplierName.toLowerCase() === name
-        : order.supplierNumber === invoice?.companyNumber;
-    const orders = this.orders();
-    return [
-      { label: 'invoiceOrder.sameSupplier' as const, orders: orders.filter(same) },
-      { label: 'invoiceOrder.others' as const, orders: orders.filter((order) => !same(order)) },
-    ].filter((group) => group.orders.length > 0);
+  /** Whether an order was chosen, so there is something to save. */
+  protected readonly ready = computed(() => this.chosen().some((each) => each.orderId !== ''));
+  protected readonly canAdd = computed(() => {
+    const chosen = this.chosen();
+    return (
+      chosen.every((each) => each.orderId !== '') &&
+      chosen.length < Math.min(ORDERS_PER_INVOICE, this.orders().length)
+    );
   });
 
   ngOnInit(): void {
@@ -266,17 +312,55 @@ export default class SupplierInvoiceOrder implements OnInit {
 
   private show(view: InvoiceMatch): void {
     this.view.set(view);
-    this.orderId.set(view.match?.orderId ?? '');
     this.reason.set('');
     const number = new Intl.NumberFormat('en', { maximumFractionDigits: 3, useGrouping: false });
-    this.quantities.set(
-      (view.order?.lines ?? []).map((_, index) => {
-        const line = view.match?.lines.find((each) => each.orderLine === index + 1);
+    const chosen = view.orders.map(({ order, lines }) => ({
+      orderId: order.id,
+      quantities: order.lines.map((_, index) => {
+        const line = lines.find((each) => each.orderLine === index + 1);
         return line === undefined
           ? ''
           : number.format(line.quantityThousandths / 1000).replace('.', ',');
       }),
+    }));
+    this.chosen.set(chosen.length === 0 ? [NONE] : chosen);
+  }
+
+  /** The orders a block offers: not the ones another block already has. */
+  protected groups(
+    at: number,
+  ): { readonly label: MessageKey; readonly orders: readonly PurchaseOrder[] }[] {
+    const invoice = this.view()?.invoice;
+    const name = invoice?.supplierName.toLowerCase();
+    const same = (order: PurchaseOrder): boolean =>
+      order.supplierNumber === null
+        ? order.supplierName.toLowerCase() === name
+        : order.supplierNumber === invoice?.companyNumber;
+    const orders = this.orders().filter(
+      (order) => !this.chosen().some((each, index) => index !== at && each.orderId === order.id),
     );
+    return [
+      { label: 'invoiceOrder.sameSupplier' as const, orders: orders.filter(same) },
+      { label: 'invoiceOrder.others' as const, orders: orders.filter((order) => !same(order)) },
+    ].filter((group) => group.orders.length > 0);
+  }
+
+  protected orderOf(chosen: Chosen): PurchaseOrder | null {
+    return this.orders().find((order) => order.id === chosen.orderId) ?? null;
+  }
+
+  protected orderLabel(at: number): string {
+    return at === 0
+      ? this.i18n.t('invoiceOrder.choose')
+      : this.i18n.t('invoiceOrder.chooseNext', { number: at + 1 });
+  }
+
+  protected fieldId(at: number): string {
+    return at === 0 ? 'invoice-order' : `invoice-order-${String(at + 1)}`;
+  }
+
+  protected lineId(at: number, index: number): string {
+    return at === 0 ? `invoice-line-${String(index)}` : `${this.fieldId(at)}-line-${String(index)}`;
   }
 
   protected documentText(invoice: {
@@ -325,15 +409,9 @@ export default class SupplierInvoiceOrder implements OnInit {
     return `invoiceOrder.state.${state}`;
   }
 
-  protected differs(view: InvoiceMatch): boolean {
-    return (view.comparison?.lines.length ?? 0) > 0 || view.comparison?.amountDiffers === true;
-  }
-
-  /** What the server's comparison says, in sentences. */
-  protected findings(view: InvoiceMatch): string[] {
-    const { comparison, order } = view;
-    if (comparison === null || order === null) return [];
-    const texts = comparison.lines.flatMap((each) => {
+  /** What the server's comparison says about one order, in sentences. */
+  protected quantityFindings({ order, excess }: InvoiceOrderPart, view: InvoiceMatch): string[] {
+    const texts = excess.flatMap((each) => {
       const line = order.lines[each.orderLine - 1];
       return line === undefined
         ? []
@@ -345,57 +423,90 @@ export default class SupplierInvoiceOrder implements OnInit {
             }),
           ];
     });
-    if (comparison.expectedCents === null) {
-      if (texts.length === 0) texts.push(this.i18n.t('invoiceOrder.quantitiesMatch'));
-      texts.push(this.i18n.t('invoiceOrder.noPrice'));
-    } else if (comparison.amountDiffers)
-      texts.push(
-        this.i18n.t('invoiceOrder.amount', {
-          asked: this.euro(view.invoice.netCents),
-          expected: this.euro(comparison.expectedCents),
-        }),
-      );
-    return texts.length === 0 ? [this.i18n.t('invoiceOrder.matches')] : texts;
+    // With one order that matches in everything, the sentence about the amount says it all.
+    return texts.length > 0 || (view.orders.length === 1 && !view.needsReason && this.priced(view))
+      ? texts
+      : [this.i18n.t('invoiceOrder.quantitiesMatch')];
   }
 
-  protected choose(id: string): void {
-    this.orderId.set(id);
-    this.quantities.set([]);
+  private priced(view: InvoiceMatch): boolean {
+    return (view.amount?.expectedCents ?? null) !== null;
   }
 
-  protected setQuantity(index: number, text: string): void {
-    this.quantities.update((quantities) => {
-      const next = [...quantities];
-      next[index] = text;
-      return next;
+  /** The amount of the whole document against the prices of all its orders. */
+  protected amountFinding(view: InvoiceMatch): string {
+    const expected = view.amount?.expectedCents ?? null;
+    if (expected === null) return this.i18n.t('invoiceOrder.noPrice');
+    if (view.amount?.differs === true)
+      return this.i18n.t('invoiceOrder.amount', {
+        asked: this.euro(view.invoice.netCents),
+        expected: this.euro(expected),
+      });
+    return this.i18n.t(view.needsReason ? 'invoiceOrder.amountMatches' : 'invoiceOrder.matches');
+  }
+
+  protected choose(at: number, id: string): void {
+    this.change(at, () => ({ orderId: id, quantities: [] }));
+  }
+
+  protected setQuantity(at: number, index: number, text: string): void {
+    this.change(at, (chosen) => {
+      const quantities = [...chosen.quantities];
+      quantities[index] = text;
+      return { ...chosen, quantities };
     });
+  }
+
+  private change(at: number, update: (chosen: Chosen) => Chosen): void {
+    this.chosen.update((chosen) =>
+      chosen.map((each, index) => (index === at ? update(each) : each)),
+    );
+  }
+
+  protected add(): void {
+    const at = this.chosen().length;
+    this.chosen.update((chosen) => [...chosen, NONE]);
+    this.focus(this.fieldId(at));
+  }
+
+  protected remove(at: number): void {
+    this.chosen.update((chosen) => chosen.filter((_, index) => index !== at));
+    this.focus(this.fieldId(Math.max(0, at - 1)));
+  }
+
+  private focus(id: string): void {
+    setTimeout(() => document.getElementById(id)?.focus(), 0);
   }
 
   protected async save(event: Event): Promise<void> {
     event.preventDefault();
-    const order = this.order();
-    if (order === null) return;
-    const lines: { orderLine: number; quantityThousandths: number }[] = [];
-    for (const index of order.lines.keys()) {
-      const text = (this.quantities()[index] ?? '').trim();
-      if (text === '') continue;
-      const quantityThousandths = parseQuantity(text);
-      if (quantityThousandths === null) {
-        this.say('invoiceOrder.quantityInvalid', true);
-        document.getElementById(`invoice-line-${String(index)}`)?.focus();
+    const orders: { orderId: string; lines: InvoiceOrderPart['lines'] }[] = [];
+    for (const [at, chosen] of this.chosen().entries()) {
+      const order = this.orderOf(chosen);
+      if (order === null) continue;
+      const lines: { orderLine: number; quantityThousandths: number }[] = [];
+      for (const index of order.lines.keys()) {
+        const text = (chosen.quantities[index] ?? '').trim();
+        if (text === '') continue;
+        const quantityThousandths = parseQuantity(text);
+        if (quantityThousandths === null) {
+          this.say('invoiceOrder.quantityInvalid', true);
+          document.getElementById(this.lineId(at, index))?.focus();
+          return;
+        }
+        lines.push({ orderLine: index + 1, quantityThousandths });
+      }
+      if (lines.length === 0) {
+        this.say('invoiceOrder.empty', true);
+        document.getElementById(this.lineId(at, 0))?.focus();
         return;
       }
-      lines.push({ orderLine: index + 1, quantityThousandths });
+      orders.push({ orderId: order.id, lines });
     }
-    if (lines.length === 0) {
-      this.say('invoiceOrder.empty', true);
-      document.getElementById('invoice-line-0')?.focus();
-      return;
-    }
+    if (orders.length === 0) return;
     await this.act('PUT', `${this.path}/order`, {
-      orderId: order.id,
       version: this.view()?.match?.version ?? 0,
-      lines,
+      orders,
     });
   }
 
