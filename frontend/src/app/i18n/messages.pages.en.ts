@@ -6121,6 +6121,12 @@ export const pagesEn = {
   'expenseReceipts.downloaded': 'The file lists the approved receipts of this period.',
   // Correcting a rejected receipt and other days (BC14, ADR 0037 amendment).
   'expenseReceipts.noSiteThatDay': 'You were not on a site that day. Choose the day you paid.',
+  'expenseReceipts.withdraw': 'Withdraw',
+  'expenseReceipts.withdrawConfirm':
+    'Withdraw the receipt of {receipt}? It is deleted with its photo.',
+  'expenseReceipts.withdrawn': 'Receipt withdrawn. It was deleted with its photo.',
+  'expenseReceipts.withdrawLate':
+    'This receipt was not withdrawn. Look below: it may have been decided in the meantime.',
   'expenseReceipts.correct': 'Correct and send again',
   'expenseReceipts.correctTitle': 'Correct a rejected receipt',
   'expenseReceipts.correctHint':
