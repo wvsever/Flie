@@ -594,7 +594,8 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
       )
       .bind(permitFilesBefore),
     // Attached files (ADRs 0188 and 0189): an upload nobody finished, a record that is gone, and
-    // the photo of a signed fire permission past its period. Files of company papers and maintenance visits go alike.
+    // the photo of a signed fire permission past its period. Files of company papers, maintenance visits and
+    // equipment inspections go alike.
     db
       .prepare(
         `SELECT id, objectKey FROM (
@@ -605,7 +606,9 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
          UNION ALL SELECT id, object_key, created_at FROM company_paper_files
          WHERE (state = 'reserved' AND created_at < ?1) OR paper_id IS NULL
          UNION ALL SELECT id, object_key, created_at FROM appliance_visit_files
-         WHERE (state = 'reserved' AND created_at < ?1) OR visit_id IS NULL)
+         WHERE (state = 'reserved' AND created_at < ?1) OR visit_id IS NULL
+         UNION ALL SELECT id, object_key, created_at FROM equipment_inspection_files
+         WHERE (state = 'reserved' AND created_at < ?1) OR inspection_id IS NULL)
          ORDER BY created_at, id LIMIT ${SWEPT_PER_NIGHT * 5}`,
       )
       .bind(reservedBefore, permitFilesBefore),
@@ -662,6 +665,10 @@ export function deleteSweptLogs(db: D1Database, swept: SweptLogs): D1PreparedSta
     ),
     run(
       `DELETE FROM appliance_visit_files WHERE object_key ${listed}`,
+      swept.attached.map(({ objectKey }) => objectKey),
+    ),
+    run(
+      `DELETE FROM equipment_inspection_files WHERE object_key ${listed}`,
       swept.attached.map(({ objectKey }) => objectKey),
     ),
   ];

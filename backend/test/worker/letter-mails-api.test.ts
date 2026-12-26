@@ -328,7 +328,9 @@ describe('letters by e-mail', () => {
       mails: [],
     });
     expect((await read('street-invitation', SITE)).mails).toEqual([]);
-    await run('DELETE FROM site_access_notices WHERE id = ?', id);
+    // The letter goes with its notice, and the answer still says that the notice was removed.
+    const removed = await call(`/api/v1/access-notices/${id}`, { method: 'DELETE', cookie: admin });
+    expect(removed.status).toBe(200);
     expect(await count('letter_mails')).toBe(0);
     await run("UPDATE worksites SET state = 'archived' WHERE id = ?", SITE);
     expect(await reason(send(letter('access-notice', next)))).toEqual([409, 'site-archived']);

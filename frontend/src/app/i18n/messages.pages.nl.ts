@@ -6656,6 +6656,7 @@ export const pagesNl: PageMessages = {
   'equipment.save': 'Keuring noteren',
   'equipment.list': 'Genoteerde keuringen',
   'equipment.none': 'Geen keuring genoteerd.',
+  'equipment.addReport': 'Het verslag zelf toevoegen',
   'equipment.nextPassed': 'Dag van de volgende keuring voorbij',
   'equipment.inspectedShown': 'gekeurd op {date} door {company}',
   'equipment.nextShown': 'volgende uiterlijk op {date}',

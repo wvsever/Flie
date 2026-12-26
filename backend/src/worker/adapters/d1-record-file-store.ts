@@ -36,10 +36,18 @@ const TABLES = {
     action: 'maintained-appliance.visit-file',
     audited: 'COALESCE((SELECT appliance_id FROM appliance_visits WHERE id = ?4), ?4)',
   },
+  'equipment-inspection': {
+    table: 'equipment_inspection_files',
+    column: 'inspection_id',
+    resource: 'equipment-inspection',
+    action: 'equipment-inspection.file',
+    audited: '?4',
+  },
 } as const satisfies Record<RecordKind, unknown>;
 
 /**
- * The files of the company's papers (BC67, ADR 0137) and of maintenance visits (BC57, ADR 0116).
+ * The files of the company's papers (BC67, ADR 0137), of maintenance visits (BC57, ADR 0116) and of
+ * equipment inspections (BC37, ADR 0111).
  * Each change is written with an audit event on the record that holds the file's id only.
  */
 export class D1RecordFileStore implements RecordFileStore {

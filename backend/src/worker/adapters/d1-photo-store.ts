@@ -93,6 +93,8 @@ const FILE_TABLES = [
   'company_paper_files',
   // The certificates of maintenance visits (BC57, ADR 0116).
   'appliance_visit_files',
+  // The reports of equipment inspections (BC37, ADR 0111).
+  'equipment_inspection_files',
 ] as const;
 
 export class D1PhotoStore implements PhotoStore {

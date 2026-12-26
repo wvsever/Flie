@@ -21,11 +21,12 @@ export interface RecordFiles<O extends string> {
 }
 export type PaperFiles = RecordFiles<'paperId'>;
 export type VisitFiles = RecordFiles<'visitId'>;
+export type InspectionFiles = RecordFiles<'inspectionId'>;
 const FILES_PER_RECORD = 5;
 
 /**
- * The paper itself with a company paper (BC67, ADR 0137) or a maintenance visit (BC57, ADR 0116):
- * each file to download or remove, and a field to add one. The page that holds it reads the files
+ * The paper itself with a company paper (BC67, ADR 0137), a maintenance visit (BC57, ADR 0116) or
+ * an equipment inspection (BC37, ADR 0111): each file to download or remove, and a field to add one. The page that holds it reads the files
  * again after a change.
  */
 @Component({

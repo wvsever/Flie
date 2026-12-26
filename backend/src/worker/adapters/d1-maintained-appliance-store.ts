@@ -215,7 +215,8 @@ export class D1MaintainedApplianceStore implements MaintainedApplianceStore {
       this.db.prepare('DELETE FROM appliance_visits WHERE appliance_id = ?').bind(id),
       this.db.prepare('DELETE FROM maintained_appliances WHERE id = ?').bind(id),
     ]);
-    return (result?.meta.changes ?? 0) === 1;
+    // At least one: a detached file or a cascade counts in the number of rows changed too.
+    return (result?.meta.changes ?? 0) >= 1;
   }
 
   async addVisit(value: ApplianceVisit, actorId: string): Promise<'added' | 'duplicate'> {
@@ -260,6 +261,7 @@ export class D1MaintainedApplianceStore implements MaintainedApplianceStore {
       this.auditVisit('maintained-appliance.visit-removed', id, actorId, at),
       this.db.prepare('DELETE FROM appliance_visits WHERE id = ?').bind(id),
     ]);
-    return (result?.meta.changes ?? 0) === 1;
+    // At least one: a detached file or a cascade counts in the number of rows changed too.
+    return (result?.meta.changes ?? 0) >= 1;
   }
 }

@@ -6710,6 +6710,7 @@ export const pagesFr: PageMessages = {
   'equipment.save': 'Noter le contrôle',
   'equipment.list': 'Contrôles notés',
   'equipment.none': 'Aucun contrôle noté.',
+  'equipment.addReport': 'Ajouter le rapport lui-même',
   'equipment.nextPassed': 'Jour du prochain contrôle dépassé',
   'equipment.inspectedShown': 'contrôlé le {date} par {company}',
   'equipment.nextShown': 'prochain au plus tard le {date}',

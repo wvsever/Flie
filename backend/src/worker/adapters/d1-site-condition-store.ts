@@ -477,7 +477,8 @@ export class D1SiteConditionStore implements SiteConditionStore {
       this.db.prepare('DELETE FROM site_access_notices WHERE id = ?').bind(id),
       this.audit('remove', 'access-notice', id, by),
     ]);
-    return result?.meta.changes === 1;
+    // At least one: a detached file or a cascade counts in the number of rows changed too.
+    return (result?.meta.changes ?? 0) >= 1;
   }
 
   async firstPlannedOn(worksiteId: string): Promise<LocalDate | null> {
