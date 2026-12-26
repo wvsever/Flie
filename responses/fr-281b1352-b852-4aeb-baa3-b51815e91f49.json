@@ -1,0 +1,75 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T10:14:12Z",
+  "executorCommit": "4c676817fecdbbc4c5c4f09647cb998e7482b4ab",
+  "requestCommit": "a6d8116345413025d3fc787db97052c6671ca9ed",
+  "resourceUsage": {
+   "processCpuNanoseconds": 739238610,
+   "processPeakRssBytes": 1356931072,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 739238390,
+   "waitedChildCpuNanoseconds": 404615000,
+   "waitedChildPeakRssBytes": 1356931072
+  },
+  "runAttempt": "1",
+  "runId": "51932926269",
+  "startedAt": "2026-12-26T10:14:10Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "staged-names/lp-7102f2a60b0797e723635b79-IMPROVEMENT-claude-20261223-lr7g-imp.json",
+   "sha256": "a2195f71fedda50952a29664d571d9e633f3ee6f2606ee7cffb7b989cd138864"
+  },
+  {
+   "bytes": 6059,
+   "path": "submissions/fr-281b1352-b852-4aeb-baa3-b51815e91f49/propositions/lk-1c2e9c51-8b40-4662-acee-8a8acbcbdd83.json",
+   "sha256": "5eddb8f1719acb56c2b806eaf434f09ae62487e82bf6f4f976a7bbe7940be485"
+  },
+  {
+   "bytes": 6139,
+   "path": "submissions/fr-281b1352-b852-4aeb-baa3-b51815e91f49/propositions/lk-d858075e-f09a-4957-bc0d-c1ccd26b6e35.json",
+   "sha256": "d16961ca122a7900838b73f395e41ab7c96f4154d08f8b3b3e8095593211a96e"
+  },
+  {
+   "bytes": 13157,
+   "path": "submissions/fr-281b1352-b852-4aeb-baa3-b51815e91f49/propositions/lk-feffdfbb-7ec8-4a0a-9106-19cd653c4d56.json",
+   "sha256": "695322ae3f506f50ca19ca8c8afebad6db44e39225e4dc28695e63914c8e6676"
+  },
+  {
+   "bytes": 7953,
+   "path": "submissions/fr-281b1352-b852-4aeb-baa3-b51815e91f49/result.json",
+   "sha256": "9b3944c21c5534f7eb566d754dbd3b04d22d5d6f3cd9ff0a155c78d277520df7"
+  }
+ ],
+ "operation": "submit.result",
+ "requestId": "fr-281b1352-b852-4aeb-baa3-b51815e91f49",
+ "requestSha256": "e7a4be10c709c59ffbf9e2f6dc1acaa101b136e5dd783f92a9966cfad3bf8756",
+ "result": {
+  "assessments": [],
+  "corrections": [
+   "lk-1c2e9c51-8b40-4662-acee-8a8acbcbdd83",
+   "lk-d858075e-f09a-4957-bc0d-c1ccd26b6e35",
+   "lk-feffdfbb-7ec8-4a0a-9106-19cd653c4d56"
+  ],
+  "fence": 3333,
+  "next": "publish.prepare with submissionRequestIds to open a pull request branch",
+  "packageId": "lp-7102f2a60b0797e723635b79",
+  "phase": "IMPROVEMENT",
+  "publicationMode": "EXPLICIT",
+  "resultFile": "lp-7102f2a60b0797e723635b79-IMPROVEMENT-claude-20261223-lr7g-imp.json",
+  "reviewerSession": null,
+  "staged": [
+   "staged-names/lp-7102f2a60b0797e723635b79-IMPROVEMENT-claude-20261223-lr7g-imp.json",
+   "submissions/fr-281b1352-b852-4aeb-baa3-b51815e91f49/propositions/lk-1c2e9c51-8b40-4662-acee-8a8acbcbdd83.json",
+   "submissions/fr-281b1352-b852-4aeb-baa3-b51815e91f49/propositions/lk-d858075e-f09a-4957-bc0d-c1ccd26b6e35.json",
+   "submissions/fr-281b1352-b852-4aeb-baa3-b51815e91f49/propositions/lk-feffdfbb-7ec8-4a0a-9106-19cd653c4d56.json",
+   "submissions/fr-281b1352-b852-4aeb-baa3-b51815e91f49/result.json"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
