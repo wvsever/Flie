@@ -1,0 +1,184 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T01:21:02Z",
+  "executorCommit": "3066564608da67008248694a1293298cf634a3cf",
+  "requestCommit": "4267c15b6d739861914a3b819cd63ff5a7f03c51",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1674536841,
+   "processPeakRssBytes": 1007050752,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1674536901,
+   "waitedChildCpuNanoseconds": 1679825000,
+   "waitedChildPeakRssBytes": 1007050752
+  },
+  "runAttempt": "1",
+  "runId": "51876560947",
+  "startedAt": "2026-12-26T01:20:59Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-cb77f485-7813-4742-8847-c14e57a77fa3",
+ "requestSha256": "6fc868d79b91c7d7bbe701c9031c879bb812aa49d5f916856d91a4f0a35f2260",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8be598def3b6ffd5a96420d99f489376d31db5483ee658c1f3ac460761e0344c",
+   "digestVersion": "2",
+   "executorCommit": "3066564608da67008248694a1293298cf634a3cf",
+   "mainCommit": "3066564608da67008248694a1293298cf634a3cf",
+   "propositionDigests": {
+    "lk-5a02a70c-66ab-46ec-bed4-3c1cbe1c79b0": "fd216280949856c4af7860565481e6d4566de60e8b39fab7087dcc44f93cfbb0",
+    "lk-f10a29b6-c08b-4181-be61-1133674a9dc4": "84b58827c58182a4cbfdc34e903a1a515f22579a46a6cf8433ac7d999ce96e20"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "a41815a9b4991e49322a42592202cf964e9d94103163036117d64809b2bf9650",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "b2201591bd15f2b1f9aff869d644ad6854701454f5d22d6046272495dcbc4fdc",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b2201591bd15; this record has fd2162809498",
+      "propositionId": "lk-5a02a70c-66ab-46ec-bed4-3c1cbe1c79b0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fd216280949856c4af7860565481e6d4566de60e8b39fab7087dcc44f93cfbb0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8766af3aa769387cdb5a193f",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-21d00fb02717166c79faaa29",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5bcf9fe1b16efe9d9485009b",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5bcf9fe1b16efe9d9485009b",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-53073646041a525e53d0ce89",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5a02a70c-66ab-46ec-bed4-3c1cbe1c79b0",
+    "valid": true
+   },
+   {
+    "currentDigest": "1e15e4f70b9ce0f2d312e3f3b28cf04cec1c0717c8b48256bbdc802ca7ef0ecb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1e15e4f70b9c; this record has 84b58827c581",
+      "propositionId": "lk-f10a29b6-c08b-4181-be61-1133674a9dc4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "84b58827c58182a4cbfdc34e903a1a515f22579a46a6cf8433ac7d999ce96e20",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-888bab9fd733ad4cd2047e3a",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-888bab9fd733ad4cd2047e3a",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-888bab9fd733ad4cd2047e3a",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e8e046a2d64c8cee7989f67d",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e8e046a2d64c8cee7989f67d",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-92ade6e0e1ac191299f2e668",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-468516ec0598161f706a8331",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-96007c69d09fd61d224daf8b",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f10a29b6-c08b-4181-be61-1133674a9dc4",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
