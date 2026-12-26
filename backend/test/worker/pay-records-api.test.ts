@@ -1,5 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
+import { addDays } from '../../src/domain/timesheets';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // BC35, ADR 0118: hours with a sector supplement and own tools, each recorded by administrators
@@ -153,5 +155,44 @@ describe('pay records per worker', () => {
     }
     expect((await call(`${HOURS}?month=2025-06`)).status).toBe(401);
     expect((await call(TOOLS)).status).toBe(401);
+  });
+
+  it('shows a worker their own hours of two months, once the company chose it', async () => {
+    const today = localDateIn(new Date(), 'Europe/Brussels');
+    const thisMonth = `${today.slice(0, 7)}-01`;
+    const lastMonth = addDays(thisMonth, -1);
+    const older = addDays(`${lastMonth.slice(0, 7)}-01`, -1);
+    const colleague = await env.DB.prepare('SELECT id FROM workers WHERE id <> ? LIMIT 1')
+      .bind(ROBIN)
+      .first<{ id: string }>();
+    await choose({ paySpecialWork: true, payShiftHours: true });
+    for (const value of [
+      hours({ date: lastMonth }),
+      hours({ date: thisMonth, supplement: 'night', minutes: 60 }),
+      hours({ date: thisMonth }),
+      hours({ date: older }),
+      hours({ date: thisMonth, workerId: colleague?.id }),
+    ])
+      expect((await post(HOURS, value)).status).toBe(201);
+    const mine = async (who: string) =>
+      json(await call('/api/v1/me/supplement-hours', { cookie: await signIn(who) }));
+    const nothing = { enabled: false, hours: [] };
+    expect(await mine(DEMO.employee)).toEqual(nothing);
+
+    await choose({ workerOwnSupplements: true });
+    const trenches = { supplement: 'trenches', caseNo: 0, minutes: 90 };
+    const special = [
+      { date: thisMonth, ...trenches },
+      { date: lastMonth, ...trenches },
+    ];
+    expect(await mine(DEMO.employee)).toEqual({
+      enabled: true,
+      hours: [{ date: thisMonth, supplement: 'night', caseNo: 0, minutes: 60 }, ...special],
+    });
+    expect(await mine(DEMO.admin)).toEqual(nothing);
+    expect((await call('/api/v1/me/supplement-hours')).status).toBe(401);
+    // A kind the company no longer records is not shown either.
+    await choose({ payShiftHours: false });
+    expect(await mine(DEMO.employee)).toEqual({ enabled: true, hours: special });
   });
 });

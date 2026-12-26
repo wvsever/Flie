@@ -4602,6 +4602,10 @@ function payRecordDeps(c: Context): payRecords.PayRecordDeps {
 }
 
 const PAY_RECORD_HANDLERS = {
+  'me.supplementHours': siteRead(
+    (c) => payRecords.mySupplementHours(payRecordDeps(c), c.actor),
+    (value) => value,
+  ),
   'supplementHours.list': siteRead(
     (c) =>
       payRecords.listSupplementHours(payRecordDeps(c), c.actor, c.url.searchParams.get('month')),

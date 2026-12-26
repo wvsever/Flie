@@ -6932,6 +6932,8 @@ export const pagesNl: PageMessages = {
     'Werknemers zien de reiskilometers die het kantoor voor hen noteerde',
   'choices.workerScreens.signRounds':
     'Werknemers noteren de controle van de signalisatie op hun eigen werf, zodra rondes genoteerd worden',
+  'choices.workerScreens.ownSupplements':
+    'Werknemers zien de uren met een sectortoeslag die het kantoor voor hen noteerde',
   'choices.workerScreens.productSheets':
     'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag en van wat genoteerd is in de bestelwagen waarmee ze rijden',
   'choices.workerScreens.note':
@@ -10933,6 +10935,9 @@ export const pagesNl: PageMessages = {
     'Volgens deze kilometers heb je recht op een mobiliteitsdag. Spreek de dag af met je werkgever, tegen 31 maart {next}.',
   'myTravel.hint':
     'Wat het kantoor noteerde voor deze maand en vorige maand, heen en terug. Klopt er iets niet of ontbreekt er iets? Zeg het aan het kantoor.',
+  'mySupplements.title': 'Je uren met een toeslag',
+  'mySupplements.hint':
+    'Wat het kantoor noteerde voor deze maand en vorige maand. Twee lijnen op één dag kunnen over dezelfde tijd gaan, en dan telt soms maar één toeslag. Klopt er iets niet of ontbreekt er iets? Zeg het aan het kantoor.',
   'myItems.title': 'Wat je van het bedrijf kreeg',
   'myItems.number': 'nummer {number}',
   'myItems.hint':
