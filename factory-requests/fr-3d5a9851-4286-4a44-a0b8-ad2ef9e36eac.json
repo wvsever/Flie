@@ -1,0 +1,567 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3d5a9851-4286-4a44-a0b8-ad2ef9e36eac",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3236,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-bb4e95c1850ea34e15d6c669",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+      "startedAt": "2026-12-26T05:18:39Z",
+      "completedAt": "2026-12-26T05:22:56Z",
+      "assigned": [
+        "lk-350e4c06-2e51-4098-967e-f8b784f0ded1",
+        "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+        "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6",
+        "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+        "lk-51813370-81f7-431c-b6bf-6bef264ac542",
+        "lk-579a8425-cf65-45a3-b7e8-59a6c468ee0f",
+        "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
+        "lk-635fb86d-10fc-4aa9-904c-1fdeeb3e0503",
+        "lk-9d5d86bd-2881-4210-aa5c-1048a453af04",
+        "lk-d0161a57-267f-44af-8c45-9866ed38eb66"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-350e4c06-2e51-4098-967e-f8b784f0ded1",
+          "inputSha256": "21cac88eef08f6b6924e2ab33b42ccdb5407bffd3085a2822a97702eeea096e9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-472c57b10992a9fb2c851595",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-175441637636aa3749e2e1e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "21cac88eef08f6b6924e2ab33b42ccdb5407bffd3085a2822a97702eeea096e9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": true
+          },
+          "notes": "Point 1.1.2(c) first and third sentences and Part A definitions h and i match the archived text; no other active record states the same rule."
+        },
+        {
+          "propositionId": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+          "inputSha256": "9aa4dc7cdf61adcb694761f10f7c12c0acaf908ecc09d6a860d01ac8bbfb164b",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/1",
+              "explanation": "Annex III point 6.2, third paragraph, requires hold-to-run for 'de bedieningsorganen voor de in de eerste alinea bedoelde bewegingen', i.e. the control devices for the movements referred to in the first paragraph (raising, lowering and, where appropriate, other movements of the carrier). Unlike the second paragraph ('deze bedieningsorganen'), it does not limit the requirement to the control devices located inside the carrier. The record's action and condition restrict the hold-to-run rule to 'the controls inside the carrier', which narrows the binding text without support and could be read as exempting other control devices for the same carrier movements.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "State the rule as: the control devices for the carrier movements referred to in point 6.2, first paragraph (raising, lowering and, where appropriate, other movements of the carrier) must be of the hold-to-run type, except where the carrier is fully enclosed; do not limit it to controls inside the carrier (or, if a narrower reading is kept, mark it as an unresolved interpretation rather than as the text).",
+              "rootCause": "MISREAD_TEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d5eb110efd7488dd3ad4f43",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "9aa4dc7cdf61adcb694761f10f7c12c0acaf908ecc09d6a860d01ac8bbfb164b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": true
+          },
+          "notes": "Annex III point 6.2 and chapter 6 scope read in the archived consolidated text; exceptions (fully enclosed carrier; automatic stops at preset positions) are correctly stated."
+        },
+        {
+          "propositionId": "lk-4d9d4db1-ef4c-4129-897e-dc39028e66d6",
+          "inputSha256": "5bf70483f6100fcd2e4f808394cf55dd5f20c94dcf56988cc3810b0a9ddbf9f5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-472c57b10992a9fb2c851595",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "5bf70483f6100fcd2e4f808394cf55dd5f20c94dcf56988cc3810b0a9ddbf9f5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": false
+          },
+          "notes": "Historical SPLIT original; its two consequences are covered by lk-9d5d86bd and lk-350e4c06, which carry SPLIT_FROM edges. Lifecycle state is correct. The record's own lifecycle reason states an atomicity conclusion on this digest (compound record), so blindness is not attested."
+        },
+        {
+          "propositionId": "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+          "inputSha256": "f23ff48afe8c3e07f1578280abfb0c62c8ef2e9d7d5d9c06aeb2848ff6642d29",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e0e7c4d43016511e1fcd5b60",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f1cf743e40b136bc2d0e9af5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fc53959bd4cf97f1a57c02f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a690196d8972b0405c74ec13",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-20dcd5e1902bd61cb845a859",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-071c4f0f1431045f864da891",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e0997c81a3bb7aaf14b72f41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1647c3661d5181b098282cca",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "f23ff48afe8c3e07f1578280abfb0c62c8ef2e9d7d5d9c06aeb2848ff6642d29",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": true
+          },
+          "notes": "Point 1.2.2 fifth paragraph matches; the sixth paragraph fallback is correctly linked to lk-11630e36 and the point 3.3.1 reversing limit is correct. Not a duplicate of the Directive record lk-b19a7d2c."
+        },
+        {
+          "propositionId": "lk-51813370-81f7-431c-b6bf-6bef264ac542",
+          "inputSha256": "00e69226787d7d4dcfc4aceb20dfca2bbc4a97a61e6b37c04087dd16b451bb1d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-77bddf82d72443804e719841",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-addd611650199f295220ac63",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "00e69226787d7d4dcfc4aceb20dfca2bbc4a97a61e6b37c04087dd16b451bb1d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": false
+          },
+          "notes": "Historical SPLIT original; Annex XI point 2(j) items are covered by lk-d0161a57 and lk-635fb86d with SPLIT_FROM edges. Lifecycle state is correct. The record's own lifecycle reason states an atomicity conclusion on this digest (compound record), so blindness is not attested."
+        },
+        {
+          "propositionId": "lk-579a8425-cf65-45a3-b7e8-59a6c468ee0f",
+          "inputSha256": "f56254ede38a565fcb0ef40376b9ff02f0eb1a1722f5c885c1f91b67458f8c0d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The trigger for drawing up the declaration of incorporation is Art. 11(2), second subparagraph (once the Annex IV Part B technical documentation demonstrates conformity with the relevant essential requirements); the record cites Art. 11(8) only.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite Art. 11(2), second subparagraph, as the trigger for drawing up the declaration under Art. 22."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2e08b0506fe2aa93d2aeaca6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-14bf2a541758b9d75ddae6c6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-470c156abe3e23768e77bd1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5cfd5955a831fa874906bf0e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6ce89b4a15961aac8fc30b2b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ca75f58fe122a5869e3a4a0d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e0d0a91bb6a3937aacdbac87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-407b990c209ca3cb527e7000",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "f56254ede38a565fcb0ef40376b9ff02f0eb1a1722f5c885c1f91b67458f8c0d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": true
+          },
+          "notes": "Art. 22(2) and (4), Art. 11(8) and Annex V Part B point 3 match the archived text; distinct from the declaration-of-conformity record lk-8c6312ab and the Annex XI point 3 record lk-b59c0d3f."
+        },
+        {
+          "propositionId": "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
+          "inputSha256": "c380dedbd4f0834c3cd6b90782bcb9bdbb1a11cd59f233cdcd5bf5f6754a28e0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-676ea451ad11fabc340aa6e3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c3866b07ceaa4a20d95d95b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-554cb1fd2c55719410786eea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dbdb43dfa2c698735a02715",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb3129196997b68653a6d98c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b20d7c1cae891f341f9b7f8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-204768b46726578da6f94b94",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f462fe5560cb7231bccf53f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea6e049386eec56992ca7ab2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "c380dedbd4f0834c3cd6b90782bcb9bdbb1a11cd59f233cdcd5bf5f6754a28e0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": true
+          },
+          "notes": "Annex I Part B point 9 and Art. 25(3), including the module A restriction, match the archived text. Art. 25 quater emergency derogation applies only in an activated internal market emergency and does not change the reference."
+        },
+        {
+          "propositionId": "lk-635fb86d-10fc-4aa9-904c-1fdeeb3e0503",
+          "inputSha256": "c312fe76f37f059c5a5b55b981962ae4ee5aedc9e2329426314935514a256de0",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-77bddf82d72443804e719841",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-addd611650199f295220ac63",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-399e6c6ef5accefd2a2a9def",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0d0a91bb6a3937aacdbac87",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "c312fe76f37f059c5a5b55b981962ae4ee5aedc9e2329426314935514a256de0",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": true
+          },
+          "notes": "Annex XI point 2(j) second item, the 'indien van toepassing' qualifier and Art. 11(7) match the archived text."
+        },
+        {
+          "propositionId": "lk-9d5d86bd-2881-4210-aa5c-1048a453af04",
+          "inputSha256": "995e58ab811b8856a06a394716f192bc28a1c6efa1de8606297d1a5197417229",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Annex III point 1.1.1 states that the integrated-safety principles of point 1.1.2 apply in all cases also to partly completed machinery, and Part B general principle 2 makes point 1.1.2 apply in all cases; the actor names only the manufacturer of machinery or a related product.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add to the actor or a condition that, under Annex III point 1.1.1, the point 1.1.2 principles also apply in all cases to the manufacturer of partly completed machinery."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-881ea47ad6e5f0df438c12d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-472c57b10992a9fb2c851595",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-175441637636aa3749e2e1e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d8be7600869dad41c8bf733",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "995e58ab811b8856a06a394716f192bc28a1c6efa1de8606297d1a5197417229",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": true
+          },
+          "notes": "Point 1.1.2(c) first and second sentences and Part A definitions h and i match the archived text; split from lk-4d9d4db1 is coherent with lk-350e4c06."
+        },
+        {
+          "propositionId": "lk-d0161a57-267f-44af-8c45-9866ed38eb66",
+          "inputSha256": "9941de02c6c876d7658a459f54fcad727c8b59b1a999cc9a806a3ff964e59835",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-77bddf82d72443804e719841",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-addd611650199f295220ac63",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-399e6c6ef5accefd2a2a9def",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0d0a91bb6a3937aacdbac87",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated acts adopted under Art. 6 or Art. 8 of Regulation (EU) 2023/1230 that could amend Annex I or Annex III: none archived, not read",
+            "Official Journal authentic text: only the EUR-Lex consolidated Dutch text of 27 July 2026 (amendments M1 2024/2748, M2 2026/1744, corrigenda C1/C2) was read; the M1/M2 changes checked do not touch the provisions concerned"
+          ],
+          "attestation": {
+            "propositionSha256": "9941de02c6c876d7658a459f54fcad727c8b59b1a999cc9a806a3ff964e59835",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Directly applicable EU regulation applying in Belgium from 20 January 2027 (Art. 54); it binds a Belgian construction company only where the company acts as manufacturer, including by substantially modifying machinery (Art. 18), not as site employer.",
+            "blind": true
+          },
+          "notes": "Annex XI point 2(j) first item, the 'indien van toepassing' qualifier and Art. 11(7) match the archived text."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 17.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 9.4
+        }
+      ],
+      "notes": "Verified against the archived EUR-Lex consolidated Dutch text of Regulation (EU) 2023/1230 (27 July 2026) at origin/main 77b0ab43. Duplicate search over propositions/ found no other active record stating the same Regulation rule (Directive 2006/42 records are a different instrument)."
+    }
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "createdAt": "2026-12-26T05:23:18Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
