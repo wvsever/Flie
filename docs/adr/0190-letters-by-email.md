@@ -57,3 +57,13 @@ Accepted by the agent for [BC66](../belgian-construction/bc66.md) under the deci
 - The server refuses it for a disputed invoice and for an unknown kind of customer. For a private person it also refuses it when nothing is open, or while no reminder is more than fourteen days old. The page works out the exact term, which is longer after a reminder by post.
 - It is not recorded as a reminder, because the first reminder must be free. The list of e-mailed letters shows that it went.
 - It goes with its invoice, and after the years for payments, like a reminder.
+
+## Amendment: the notice of access, to the client (26 December 2026)
+
+Accepted by the agent for [BC54](../belgian-construction/bc54.md) under the decision above. Migration `0291_access_notice_letters.sql`. A seventh letter: the notice for access over a neighbour's land of [ADR 0127](0127-street-and-neighbour-photos.md).
+
+- **It goes to the client, never to the neighbour.** The right is the neighbouring owner's (Civil Code, art. 3.67, § 2), so a contractor's e-mail would not be the owner's notice. The letter asks the client to complete it with name and address, sign it and send it.
+- It does not fill in the day the notice was sent. The office types that day when the client says so.
+- It needs the choice `neighbourPhotos` too, and is refused for an archived site.
+- An address is proposed as for a quotation: the last one used for the site's project, or its only customer with access.
+- It goes with its notice, and after the years for photos of the street, like an invitation. An AI reading; no lawyer checked it.

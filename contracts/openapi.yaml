@@ -15112,7 +15112,8 @@ paths:
         While the company choice letterMails is off, enabled is false and the list is empty. from is null while the
         installation has no mail provider. suggested is the last address used for the same project, or that of its only
         customer; null when neither is certain, and always for a street-invitation or an after-sales letter. For a
-        contract-renewal it is the last address used for that contract.
+        contract-renewal it is the last address used for that contract. An access-notice goes to the client, who signs
+        it and sends it to the neighbour, so it does not count as sent on the notice.
       parameters:
         - name: kind
           in: query
@@ -22921,6 +22922,7 @@ components:
           quotation-question,
           contract-renewal,
           late-claim,
+          access-notice,
         ]
     LetterMail:
       type: object

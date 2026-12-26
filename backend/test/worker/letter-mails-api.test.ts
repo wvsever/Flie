@@ -22,7 +22,8 @@ type Kind =
   | 'payment-reminder'
   | 'quotation-question'
   | 'contract-renewal'
-  | 'late-claim';
+  | 'late-claim'
+  | 'access-notice';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -297,6 +298,40 @@ describe('letters by e-mail', () => {
     // A letter goes with its record.
     await run('DELETE FROM after_sales_files WHERE id = ?', file);
     expect(await count("letter_mails WHERE kind = 'after-sales'")).toBe(0);
+  });
+
+  it('sends a notice of access to the client, and forgets it with the notice', async () => {
+    const notice = async (): Promise<string> => {
+      const id = crypto.randomUUID();
+      await run(
+        `INSERT INTO site_access_notices (id, worksite_id, address, purpose, from_on, until_on, created_at, updated_at)
+         VALUES (?1, ?2, 'Example Street 3', 'Scaffolding (synthetic)', ?3, ?4, ?5, ?5)`,
+        id,
+        SITE,
+        addDays(today, 20),
+        addDays(today, 25),
+        `${today}T09:00:00.000Z`,
+      );
+      return id;
+    };
+    const id = await notice();
+    expect(await reason(send(letter('access-notice', id)))).toEqual([409, 'switched-off']);
+    await choose({ neighbourPhotos: true });
+    expect((await send(letter('access-notice', SITE))).status).toBe(404);
+    expect((await send(letter('access-notice', id))).status).toBe(201);
+    // The client sends the notice to the neighbour, so it does not count as sent here.
+    expect(await count('site_access_notices WHERE sent_on IS NOT NULL')).toBe(0);
+    // The next notice and the site's project propose the same client; the invitation nobody.
+    const next = await notice();
+    expect(await read('access-notice', next)).toMatchObject({
+      suggested: 'ann@example.invalid',
+      mails: [],
+    });
+    expect((await read('street-invitation', SITE)).mails).toEqual([]);
+    await run('DELETE FROM site_access_notices WHERE id = ?', id);
+    expect(await count('letter_mails')).toBe(0);
+    await run("UPDATE worksites SET state = 'archived' WHERE id = ?", SITE);
+    expect(await reason(send(letter('access-notice', next)))).toEqual([409, 'site-archived']);
   });
 
   it('reminds a customer that a contract renews, and records the first day on it', async () => {

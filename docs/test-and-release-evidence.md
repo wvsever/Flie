@@ -194,3 +194,5 @@
 | [EV-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916](evidence/ev-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916.md#ev-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916) | Every Peppol provider (BC38) |
 | [EV-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0](evidence/ev-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0.md#ev-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0) | A payment linked to a supplier invoice from the payments page (BC70) |
 | [EV-5202a7ba-6174-470f-975e-fab336af60ee](evidence/ev-5202a7ba-6174-470f-975e-fab336af60ee.md#ev-5202a7ba-6174-470f-975e-fab336af60ee) | The paper itself with a company paper (BC67) |
+| [EV-24ed5d42-2a2c-4554-82b1-ba0d61b52fd9](evidence/ev-24ed5d42-2a2c-4554-82b1-ba0d61b52fd9.md#ev-24ed5d42-2a2c-4554-82b1-ba0d61b52fd9) | Order quantities read from the invoice file (BC13) |
+| [EV-0938458a-2f8c-4727-93e4-12584354382e](evidence/ev-0938458a-2f8c-4727-93e4-12584354382e.md#ev-0938458a-2f8c-4727-93e4-12584354382e) | The notice of access e-mailed to the client (BC54) |

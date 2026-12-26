@@ -1,4 +1,5 @@
 import { expect, test } from './fixtures';
+import { syntheticUbl } from '../../frontend/src/app/testing/synthetic-ubl';
 import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 // BC13, ADR 0086. Goes offline: the app must come from the service worker.
@@ -134,8 +135,9 @@ test('ten asked, ten ordered, eight delivered offline with a photographed note: 
   await expect(supervisor.getByText('€')).toHaveCount(0);
 
   // The supplier invoices all ten: unapproved until a person says why.
-  const invoiceId = await admin.evaluate(async (name) => {
+  const { id: invoiceId, number: invoiceNumber } = await admin.evaluate(async (name) => {
     const id = crypto.randomUUID();
+    const number = `F-${id.slice(0, 6)}`;
     const response = await fetch('/api/v1/supplier-invoices', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -144,19 +146,40 @@ test('ten asked, ten ordered, eight delivered offline with a photographed note: 
         kind: 'invoice',
         companyNumber: '0876543270',
         supplierName: name,
-        number: `F-${id.slice(0, 6)}`,
+        number,
         issuedOn: new Date().toISOString().slice(0, 10),
         netCents: 12_500,
         vatCents: 2_625,
       }),
     });
     if (!response.ok) throw new Error(`Recording failed: ${String(response.status)}`);
-    return id;
+    return { id, number };
   }, supplier);
   await admin.goto(`/withholding-checks/supplier-invoices/${invoiceId}/order`);
   const chosen = await admin.getByRole('option', { name: supplier }).getAttribute('value');
   await admin.getByLabel('Order', { exact: true }).selectOption(chosen);
-  await admin.getByLabel(new RegExp(`${item.slice(0, 20)}.*quantity on the document`)).fill('10');
+  // The quantity comes from the invoice's own file, read on this device.
+  await admin.getByLabel('Read the quantities from the invoice file').setInputFiles({
+    name: 'invoice.xml',
+    mimeType: 'application/xml',
+    buffer: Buffer.from(
+      syntheticUbl({
+        number: invoiceNumber,
+        replace: [
+          [
+            '<cbc:ID>1</cbc:ID><cac:Item><cbc:Name>Synthetic roof work<',
+            `<cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode="C62">10</cbc:InvoicedQuantity><cac:Item><cbc:Name>${item}<`,
+          ],
+        ],
+      }),
+    ),
+  });
+  await expect(admin.getByText('1 of 1 lines have the same name')).toBeVisible();
+  await expectNoAxeViolations(admin);
+  await admin.getByRole('button', { name: 'Fill in these quantities' }).click();
+  await expect(
+    admin.getByLabel(new RegExp(`${item.slice(0, 20)}.*quantity on the document`)),
+  ).toHaveValue('10');
   await admin.getByRole('button', { name: 'Save', exact: true }).click();
   const comparison = admin.getByRole('region', { name: 'Comparison' });
   await expect(comparison).toContainText('10 pieces invoiced in all, 8 pieces arrived');

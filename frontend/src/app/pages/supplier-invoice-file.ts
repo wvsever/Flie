@@ -31,6 +31,16 @@ export interface SupplierInvoiceFile {
   readonly iban: string | null;
   /** The reference the supplier asks to pay with; empty when the file has none. */
   readonly paymentReference: string;
+  readonly lines: readonly InvoiceFileLine[];
+}
+
+/** One line as the file states it, to compare with an order (BC13); never recorded. */
+export interface InvoiceFileLine {
+  readonly name: string;
+  /** Below zero for a correction; null when missing or finer than an order can hold. */
+  readonly quantityThousandths: number | null;
+  /** UN/ECE Recommendation 20 or 21; empty when the file has none. */
+  readonly unitCode: string;
 }
 
 export type MissingParticular =
@@ -74,6 +84,14 @@ function cents(value: string): number | null {
   const match = /^(\d{1,9})(?:\.(\d{1,2})0*)?$/.exec(value);
   if (match === null) return null;
   return Number(match[1]) * 100 + Number((match[2] ?? '').padEnd(2, '0'));
+}
+
+/** "2.5" → 2500, "-1" → -1000; null for more than three decimals or too large a number. */
+function thousandths(value: string): number | null {
+  const match = /^(-?)(\d{1,7})(?:\.(\d{1,3})0*)?$/.exec(value);
+  if (match === null) return null;
+  const amount = Number(match[2]) * 1000 + Number((match[3] ?? '').padEnd(3, '0'));
+  return match[1] === '-' && amount !== 0 ? -amount : amount;
 }
 
 const day = (value: string): string => (/^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '');
@@ -186,6 +204,15 @@ export function readInvoiceFile(
       payableCents: payableCents !== null && payableCents !== totalCents ? payableCents : null,
       iban: readIban(text(at(paid, 'PayeeFinancialAccount'), 'ID')),
       paymentReference: text(paid, 'PaymentID'),
+      lines: lines.map((line) => {
+        const quantity = kind === 'invoice' ? 'InvoicedQuantity' : 'CreditedQuantity';
+        const item = at(line, 'Item');
+        return {
+          name: text(item, 'Name') || text(item, 'Description'),
+          quantityThousandths: thousandths(text(line, quantity)),
+          unitCode: children(line, CBC, quantity)[0]?.getAttribute('unitCode') ?? '',
+        };
+      }),
     },
   };
 }

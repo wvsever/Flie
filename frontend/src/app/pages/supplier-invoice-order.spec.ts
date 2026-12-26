@@ -7,6 +7,7 @@ import { I18n } from '../i18n/i18n.service';
 import { must } from '../testing/must';
 import { orderInvoice, purchaseDelivery, purchaseOrder } from '../testing/purchases';
 import { settle } from '../testing/settle';
+import { syntheticUbl } from '../testing/synthetic-ubl';
 import SupplierInvoiceOrder from './supplier-invoice-order';
 
 const PATH = '/api/v1/supplier-invoices/i1';
@@ -124,6 +125,60 @@ describe('SupplierInvoiceOrder (BC13)', () => {
     await settle(fixture);
     expect(root.textContent).toContain('10 pieces invoiced in all, 8 pieces arrived');
     expect(root.querySelector('.badge')?.textContent).toBe('Not approved');
+  });
+
+  it('reads the quantities from the invoice’s own file, proposes equal lines and leaves the rest to a person', async () => {
+    await render(AS_ORDERED);
+    const LINE = '<cac:InvoiceLine><cbc:ID>1</cbc:ID><cac:Item><cbc:Name>Synthetic roof work<';
+    const line = (name: string, quantity: string, code: string): string =>
+      `<cac:InvoiceLine><cbc:InvoicedQuantity unitCode="${code}">${quantity}</cbc:InvoicedQuantity><cac:Item><cbc:Name>${name}</cbc:Name></cac:Item></cac:InvoiceLine>`;
+    const choose = async (number: string): Promise<void> => {
+      const text = syntheticUbl({
+        number,
+        replace: [
+          [
+            LINE,
+            `${line('PLASTERBOARD ', '7', 'C62')}${line('Boards, second pallet', '2.5', 'ZZ')}${line('Boards by weight', '9', 'KGM')}${LINE}`,
+          ],
+        ],
+      });
+      const field = must(root.querySelector<HTMLInputElement>('#invoice-file'));
+      const file = new File([text], 'invoice.xml', { type: 'application/xml' });
+      Object.defineProperty(field, 'files', { value: [file], configurable: true });
+      field.dispatchEvent(new Event('change'));
+      await settle(fixture);
+    };
+    await choose('F-2');
+    expect(root.querySelector('[role="alert"]')?.textContent).toContain('This file is F-2 from');
+    expect(root.querySelector('#invoice-file-0')).toBeNull();
+
+    await choose('F-1');
+    expect(root.textContent).toContain('1 of 4 lines have the same name and unit');
+    const selects = [...root.querySelectorAll<HTMLSelectElement>('select[id^="invoice-file-"]')];
+    // Kilograms cannot count for pieces, and the last line has no quantity.
+    expect(selects.map((select) => [select.value, select.options.length])).toEqual([
+      ['invoice-line-0', 2],
+      ['', 2],
+      ['', 1],
+    ]);
+    const fill = (): HTMLButtonElement =>
+      must(
+        [...root.querySelectorAll('button')].find(
+          (button) => button.textContent.trim() === 'Fill in these quantities',
+        ),
+      );
+    fill().click();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLInputElement>('#invoice-line-0')?.value).toBe('7');
+    const second = must(selects[1]);
+    second.value = 'invoice-line-0';
+    second.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    fill().click();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLInputElement>('#invoice-line-0')?.value).toBe('9,5');
+    // Nothing is saved until the office saves it.
+    http.expectNone(`${PATH}/order`);
   });
 
   it('approves a difference only with a reason, and can take it back', async () => {

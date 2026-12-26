@@ -21,7 +21,8 @@ export type LetterKind =
   | 'payment-reminder'
   | 'quotation-question'
   | 'contract-renewal'
-  | 'late-claim';
+  | 'late-claim'
+  | 'access-notice';
 
 interface SentLetter {
   readonly id: string;
@@ -220,7 +221,7 @@ export class LetterMail {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   readonly kind = input.required<LetterKind>();
-  /** The site, complaint, invoice, quotation version or contract the letter is about. */
+  /** The site, complaint, invoice, quotation version, contract or notice the letter is about. */
   readonly subjectId = input.required<string>();
   /** Names the button and the part; two letters about one record can stand on one page. */
   readonly label = input<MessageKey>('letterMail.title');

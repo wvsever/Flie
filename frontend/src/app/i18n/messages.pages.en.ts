@@ -1896,7 +1896,7 @@ export const pagesEn = {
     'Your rights: you can ask to see the photos of your home, object to them or ask us to remove them. You can complain to the Data Protection Authority, Drukpersstraat 35, 1000 Brussels.',
   'siteCondition.accessTitle': 'Access over a neighbour’s land',
   'siteCondition.accessHint':
-    'A neighbour must allow access when it is needed for building or repair works, after a prior notice, unless there are legitimate reasons to refuse; damage is compensated (Civil Code, art. 3.67, § 2). The right is the neighbouring owner’s, so your client signs the notice. The article gives no form or number of days. Flie sends nothing.',
+    'A neighbour must allow access when it is needed for building or repair works, after a prior notice, unless there are legitimate reasons to refuse; damage is compensated (Civil Code, art. 3.67, § 2). The right is the neighbouring owner’s, so your client signs the notice. The article gives no form or number of days. Flie sends the neighbour nothing.',
   'siteCondition.accessNew': 'New access notice',
   'siteCondition.accessNotice': 'Notice of access to your land',
   'siteCondition.confirmAccess': 'Remove the notice for {address}?',
@@ -1917,6 +1917,12 @@ export const pagesEn = {
   'siteCondition.access.refused': 'Refused',
   'siteCondition.access.notSent': 'not sent yet',
   'siteCondition.access.sent': 'sent on {date}, no answer yet',
+  'siteCondition.mail.label': 'E-mail it to your client',
+  'siteCondition.mail.subject': 'Notice for your neighbour: {site}',
+  'siteCondition.mail.intro':
+    'Below is the notice for your neighbour about access over their land for the works. The right to ask for it is yours as the owner, so please complete it with your name and address, sign it and send it to your neighbour yourself, before the works start. Please tell {company} when you sent it and what the answer is.',
+  'siteCondition.mail.from': 'From: [your name and address]',
+  'siteCondition.mail.sign': '[Date and your signature]',
   'siteCondition.letter.from': 'From: ………………………………………… (owner)',
   'siteCondition.letter.owner': 'Address: …………………………………………',
   'siteCondition.letter.to': 'To the owner and occupant of: {address}',
@@ -5929,6 +5935,17 @@ export const pagesEn = {
   'purchases.refused.http-404': 'You were not on this site that day, or it no longer exists.',
   'purchases.refused.other': 'It was refused. Check it and try again.',
   'purchases.invoicesOpen': 'Invoices not approved yet',
+  'invoiceFile.choose': 'Read the quantities from the invoice file (optional)',
+  'invoiceFile.hint':
+    'The XML file of this invoice, as you receive it over Peppol. It is read on this device and not sent.',
+  'invoiceFile.lines': 'Lines of the invoice file',
+  'invoiceFile.noQuantity': 'The file has no quantity Flie can use here. Type it yourself.',
+  'invoiceFile.notOrdered': 'Not on an order',
+  'invoiceFile.fill': 'Fill in these quantities',
+  'invoiceFile.other': 'This file is {number} from {supplier}, not the document on this page.',
+  'invoiceFile.read':
+    '{matched} of {count} lines have the same name and unit as an order line. Choose the others yourself.',
+  'invoiceFile.filled': 'Quantities filled in: {count}. Check them, then save.',
   'invoiceOrder.open': 'Order',
   'invoiceOrder.openNamed': 'Match {number} to an order',
   'invoiceOrder.title': 'Invoice and order',
@@ -13116,7 +13133,7 @@ export const pagesEn = {
   'choices.letterMails.off': 'No: the office prints or copies them',
   'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
   'choices.letterMails.what':
-    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+    'The invitation to look at the street, the notice of access for your client to sign, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices, invitations and notices also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
   'choices.letterMails.law':
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',
