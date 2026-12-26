@@ -9432,6 +9432,7 @@ export const pagesFr: PageMessages = {
   'maintenance.openSite': 'Ouvrir le chantier',
   'maintenance.visits': 'Visites',
   'maintenance.visits.none': 'Aucune visite notée.',
+  'maintenance.visit.addCertificate': 'Ajouter l’attestation elle-même',
   'maintenance.visit.add': 'Noter une visite',
   'maintenance.visit.save': 'Noter la visite',
   'maintenance.visit.saved': 'Visite notée.',

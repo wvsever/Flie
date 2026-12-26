@@ -9183,6 +9183,7 @@ export const pagesEn = {
   'maintenance.openSite': 'Open the site',
   'maintenance.visits': 'Visits',
   'maintenance.visits.none': 'No visit recorded.',
+  'maintenance.visit.addCertificate': 'Add the certificate itself',
   'maintenance.visit.add': 'Record a visit',
   'maintenance.visit.save': 'Record visit',
   'maintenance.visit.saved': 'Visit recorded.',

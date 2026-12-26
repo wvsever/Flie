@@ -35,6 +35,7 @@ import {
   type OidcProviders,
 } from '../application/identity';
 import type { Failure, Result } from '../application/result';
+import * as recordFiles from '../application/record-files';
 import * as sites from '../application/sites';
 import * as declarations from '../application/declarations';
 import {
@@ -95,7 +96,6 @@ import * as weekendWork from '../application/weekend-work';
 import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
 import * as asbestosCheck from '../application/asbestos-check';
 import type * as attachedFiles from '../application/attached-files';
-import * as companyPaperFiles from '../application/company-paper-files';
 import * as projectDocuments from '../application/project-documents';
 import { DOCUMENT_MAX_BYTES, downloadName } from '../domain/attached-files';
 import * as firePermissions from '../application/fire-permissions';
@@ -122,6 +122,7 @@ import { D1CompliancePolicyStore } from './adapters/d1-compliance-policy-store';
 import { D1CompanyChoicesStore } from './adapters/d1-company-choices-store';
 import { myDayWithScreens } from '../application/worker-screens';
 import {
+  currentChoices,
   getCompanyChoices,
   updateCompanyChoices,
   type CompanyChoicesDeps,
@@ -151,10 +152,10 @@ import {
 } from '../application/privacy';
 import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
+import { D1RecordFileStore } from './adapters/d1-record-file-store';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
 import { D1AttachedFileStore } from './adapters/d1-attached-file-store';
-import { D1PaperFileStore } from './adapters/d1-paper-file-store';
 import { D1HandoverShareStore } from './adapters/d1-handover-share-store';
 import { D1QuotationExtraStore } from './adapters/d1-quotation-extra-store';
 import { D1RenovationLoanStore } from './adapters/d1-renovation-loan-store';
@@ -4470,50 +4471,85 @@ const signedCopies = attachedPhotoHandlers({
   remove: firePermissions.removeSignedCopy,
 });
 
-const paperFileDeps = async (c: Context): Promise<companyPaperFiles.PaperFileDeps> => ({
+const paperFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
   ...(await attachedDeps(c)),
-  attached: new D1PaperFileStore(c.env.DB),
-  registers: new D1OfficeRegisterStore(c.env.DB),
+  attached: new D1RecordFileStore(c.env.DB, 'company-paper'),
+  kind: 'company-paper',
+  nameOf: async (paperId) => {
+    const paper = await new D1OfficeRegisterStore(c.env.DB).get(REGISTERS.companyPapers, paperId);
+    const name = paper?.['name'] ?? '';
+    return paper === null ? null : typeof name === 'string' ? name : '';
+  },
+  enabled: () => Promise.resolve(true),
+});
+const visitFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'appliance-visit'),
+  kind: 'appliance-visit',
+  nameOf: async (visitId) => {
+    const { appliances } = applianceDeps(c);
+    const visit = await appliances.getVisit(visitId);
+    const appliance = visit === null ? null : await appliances.get(visit.applianceId);
+    return visit === null || appliance === null ? null : `${appliance.label} ${visit.doneOn}`;
+  },
+  enabled: async () => (await currentChoices(applianceDeps(c).choices)).maintenanceRegister,
 });
 
-/** Files attached to a record (BC40, BC43, BC61, BC62 and BC67; ADRs 0137, 0188 and 0189). */
+/** The files of one kind of record; `owner` is what the answer calls the record's id. */
+function recordFileHandlers(
+  deps: (c: Context) => Promise<recordFiles.RecordFileDeps>,
+  owner: 'paperId' | 'visitId',
+): Record<'list' | 'get' | 'put' | 'remove', Handler> {
+  const shown = ({ id, recordId, ...rest }: recordFiles.RecordFile): Record<string, unknown> => ({
+    id,
+    [owner]: recordId,
+    ...rest,
+  });
+  const fileId = (c: Context): string => c.params['fileId'] ?? '';
+  return {
+    list: siteRead(
+      async (c) => recordFiles.listRecordFiles(await deps(c), c.actor),
+      ({ files, ready }) => ({ files: files.map(shown), ready }),
+    ),
+    get: async (c) => {
+      const result = await recordFiles.openRecordFile(await deps(c), c.actor, id(c), fileId(c));
+      return result.ok
+        ? documentResponse(c, result.value, result.value.name)
+        : respond(c, result, () => null);
+    },
+    put: async (c) => {
+      if (demoRestricted(c.demo)) return demoDisabled(c);
+      if (c.env.FILES === undefined) return noPhotoStorage(c);
+      const bytes = await uploadedBytes(c, DOCUMENT_MAX_BYTES);
+      if (bytes instanceof Response) return bytes;
+      const upload = { id: fileId(c), bytes };
+      const result = await recordFiles.addRecordFile(await deps(c), c.actor, id(c), upload);
+      return respond(
+        c,
+        result,
+        ({ file, replayed }) => ({ file: shown(file), replayed }),
+        result.ok && !result.value.replayed ? 201 : 200,
+      );
+    },
+    remove: siteRead(
+      async (c) => recordFiles.removeRecordFile(await deps(c), c.actor, id(c), fileId(c)),
+      (value) => value,
+    ),
+  };
+}
+const paperFiles = recordFileHandlers(paperFileDeps, 'paperId');
+const visitFiles = recordFileHandlers(visitFileDeps, 'visitId');
+
+/** Files attached to a record (BC40, BC43, BC57, BC61, BC62 and BC67; ADRs 0116, 0137, 0188 and 0189). */
 const ATTACHED_FILE_HANDLERS = {
-  'companyPaperFiles.list': siteRead(
-    async (c) => companyPaperFiles.listPaperFiles(await paperFileDeps(c), c.actor),
-    (value) => value,
-  ),
-  'companyPaperFile.get': async (c) => {
-    const deps = await paperFileDeps(c);
-    const fileId = c.params['fileId'] ?? '';
-    const result = await companyPaperFiles.openPaperFile(deps, c.actor, id(c), fileId);
-    return result.ok
-      ? documentResponse(c, result.value, result.value.name)
-      : respond(c, result, () => null);
-  },
-  'companyPaperFile.put': async (c) => {
-    if (demoRestricted(c.demo)) return demoDisabled(c);
-    if (c.env.FILES === undefined) return noPhotoStorage(c);
-    const bytes = await uploadedBytes(c, DOCUMENT_MAX_BYTES);
-    if (bytes instanceof Response) return bytes;
-    const upload = { id: c.params['fileId'] ?? '', bytes };
-    const result = await companyPaperFiles.addPaperFile(
-      await paperFileDeps(c),
-      c.actor,
-      id(c),
-      upload,
-    );
-    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
-  },
-  'companyPaperFile.remove': siteRead(
-    async (c) =>
-      companyPaperFiles.removePaperFile(
-        await paperFileDeps(c),
-        c.actor,
-        id(c),
-        c.params['fileId'] ?? '',
-      ),
-    (value) => value,
-  ),
+  'companyPaperFiles.list': paperFiles.list,
+  'companyPaperFile.get': paperFiles.get,
+  'companyPaperFile.put': paperFiles.put,
+  'companyPaperFile.remove': paperFiles.remove,
+  'applianceVisitFiles.list': visitFiles.list,
+  'applianceVisitFile.get': visitFiles.get,
+  'applianceVisitFile.put': visitFiles.put,
+  'applianceVisitFile.remove': visitFiles.remove,
   'publicEventPhoto.get': eventPhotos.get,
   'publicEventPhoto.put': eventPhotos.put,
   'publicEventPhoto.remove': eventPhotos.remove,

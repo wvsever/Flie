@@ -105,7 +105,8 @@ test('the office keeps encrypted papers and people in the dossier, once switched
 
   const dimona = page.locator('.worker').filter({ hasText: own }).locator('[data-papers="dimona"]');
   await dimona.getByRole('button', { name: /^Record the Dimona reference/ }).click();
-  await dimona.getByLabel('Dimona reference').fill('SYNTH-DIMONA-1');
+  // By role: the button just pressed has the same words in its label until the form replaces it.
+  await dimona.getByRole('textbox', { name: 'Dimona reference' }).fill('SYNTH-DIMONA-1');
   await dimona.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(dimona).toContainText('no day of the declaration recorded');
   await expectFits(page);

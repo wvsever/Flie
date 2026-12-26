@@ -1,32 +1,35 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
 import { preparedDocument } from '../shared/file-upload';
 import { PageRun, RunMessage } from '../shared/page-run';
 import { localToday } from '../shared/today';
-import type { CompanyPaper } from './office-rules';
 
-export interface PaperFile {
+export interface RecordFile {
   readonly id: string;
-  readonly paperId: string;
   readonly contentType: string;
   readonly sizeBytes: number;
   readonly addedAt: string;
 }
-export interface PaperFiles {
-  readonly files: readonly PaperFile[];
+/** The files of every record of a kind, each naming its record under `O`. */
+export interface RecordFiles<O extends string> {
+  readonly files: readonly (RecordFile & Readonly<Record<O, string>>)[];
   /** Whether the installation has the key files are encrypted with. */
   readonly ready: boolean;
 }
-const FILES_PER_PAPER = 5;
+export type PaperFiles = RecordFiles<'paperId'>;
+export type VisitFiles = RecordFiles<'visitId'>;
+const FILES_PER_RECORD = 5;
 
 /**
- * The paper itself with a company paper (BC67, ADR 0137): each file to download or remove, and a
- * field to add one. The page that holds it reads the files again after a change.
+ * The paper itself with a company paper (BC67, ADR 0137) or a maintenance visit (BC57, ADR 0116):
+ * each file to download or remove, and a field to add one. The page that holds it reads the files
+ * again after a change.
  */
 @Component({
-  selector: 'flie-paper-files',
+  selector: 'flie-record-files',
   imports: [RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
@@ -42,7 +45,7 @@ const FILES_PER_PAPER = 5;
     }
   `,
   template: `
-    @for (one of shown(); track one.id) {
+    @for (one of files(); track one.id) {
       <span class="row-meta" data-paper-file>
         <a
           [href]="path(one.id)"
@@ -62,40 +65,43 @@ const FILES_PER_PAPER = 5;
       </span>
     }
     <flie-run-message [run]="run" />
-    @if (stored().ready && shown().length < most) {
+    @if (ready() && files().length < most) {
       <details>
         <summary class="small">
-          {{ i18n.t('paperFiles.add') }}<span class="visually-hidden">: {{ paper().name }}</span>
+          {{ i18n.t(add()) }}<span class="visually-hidden">: {{ name() }}</span>
         </summary>
-        <label class="field-label" [for]="'paper-file-' + paper().id">{{
-          i18n.t('paperFiles.choose', { name: paper().name })
+        <label class="field-label" [for]="'paper-file-' + record()">{{
+          i18n.t('paperFiles.choose', { name: name() })
         }}</label>
         <input
-          [id]="'paper-file-' + paper().id"
+          [id]="'paper-file-' + record()"
           type="file"
           accept="application/pdf,image/*"
           [disabled]="run.busy()"
-          [attr.aria-describedby]="'paper-file-hint-' + paper().id"
+          [attr.aria-describedby]="'paper-file-hint-' + record()"
           (change)="pick($any($event.target))"
         />
-        <span [id]="'paper-file-hint-' + paper().id" class="small muted">{{
+        <span [id]="'paper-file-hint-' + record()" class="small muted">{{
           i18n.t('documents.fileHint')
         }}</span>
       </details>
     }
   `,
 })
-export class PaperFileList {
-  readonly paper = input.required<CompanyPaper>();
-  readonly stored = input.required<PaperFiles>();
+export class RecordFileList {
+  /** Where the records are, such as `/company-papers`. */
+  readonly base = input.required<string>();
+  readonly record = input.required<string>();
+  /** The record in words, for the labels. */
+  readonly name = input.required<string>();
+  readonly add = input.required<MessageKey>();
+  readonly files = input.required<readonly RecordFile[]>();
+  readonly ready = input.required<boolean>();
   readonly changed = output();
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
-  protected readonly most = FILES_PER_PAPER;
-  protected readonly shown = computed(() =>
-    this.stored().files.filter(({ paperId }) => paperId === this.paper().id),
-  );
+  protected readonly most = FILES_PER_RECORD;
   protected readonly run = new PageRun(this.i18n, () => {
     this.changed.emit();
     return Promise.resolve();
@@ -107,17 +113,17 @@ export class PaperFileList {
     return `/api/v1${this.at(id)}`;
   }
   private at(id: string): string {
-    return `/company-papers/${this.paper().id}/files/${id}`;
+    return `${this.base()}/${this.record()}/files/${id}`;
   }
 
-  protected details(one: PaperFile): string {
+  protected details(one: RecordFile): string {
     const kind = one.contentType === 'application/pdf' ? 'PDF' : this.i18n.t('documents.photo');
     const size = Math.max(1, Math.round(one.sizeBytes / 1024)).toLocaleString(this.i18n.locale());
     const day = localToday(this.company.timeZone(), new Date(one.addedAt));
     return `${kind}, ${size} kB · ${this.i18n.formatLocalDate(day)}`;
   }
-  protected named(one: PaperFile): { file: string; name: string } {
-    return { file: this.details(one), name: this.paper().name };
+  protected named(one: RecordFile): { file: string; name: string } {
+    return { file: this.details(one), name: this.name() };
   }
 
   protected async pick(chooser: HTMLInputElement): Promise<void> {
@@ -137,7 +143,7 @@ export class PaperFileList {
       this.request = null;
   }
 
-  protected async remove(one: PaperFile): Promise<void> {
+  protected async remove(one: RecordFile): Promise<void> {
     if (!window.confirm(this.i18n.t('paperFiles.confirmRemove', this.named(one)))) return;
     await this.run.do(() => this.api.send('DELETE', this.at(one.id)), 'records.removed');
   }

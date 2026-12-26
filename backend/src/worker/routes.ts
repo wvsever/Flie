@@ -234,6 +234,10 @@ export type RouteId =
   | 'companyPaperFile.get'
   | 'companyPaperFile.put'
   | 'companyPaperFile.remove'
+  | 'applianceVisitFiles.list'
+  | 'applianceVisitFile.get'
+  | 'applianceVisitFile.put'
+  | 'applianceVisitFile.remove'
   | 'paperCopies.list'
   | 'paperCopies.add'
   | 'paperCopy.update'
@@ -1232,6 +1236,15 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/appliance-visits/:id', methods: { DELETE: 'applianceVisit.remove' } },
   { path: '/appliance-visits/:id/report', methods: { PUT: 'applianceVisit.report' } },
+  { path: '/appliance-visit-files', methods: { GET: 'applianceVisitFiles.list' } },
+  {
+    path: '/appliance-visits/:id/files/:fileId',
+    methods: {
+      GET: 'applianceVisitFile.get',
+      PUT: 'applianceVisitFile.put',
+      DELETE: 'applianceVisitFile.remove',
+    },
+  },
   {
     path: '/projects/:id/energy-evidence',
     methods: {

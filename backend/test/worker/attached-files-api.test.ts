@@ -571,3 +571,101 @@ describe('files of a company paper (BC67, ADR 0137)', () => {
     expect(await keys()).toEqual([]);
   });
 });
+
+describe('the certificate of a maintenance visit (BC57, ADR 0116)', () => {
+  const APPLIANCE = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000201';
+  const VISIT = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000202';
+  const pdf = { bytes: PDF, type: 'application/pdf' };
+  const file = (id: string, visit = VISIT): string => `/appliance-visits/${visit}/files/${id}`;
+  const files = async (): Promise<Record<string, unknown>> =>
+    json(await raw('GET', '/appliance-visit-files'));
+  const follow = (on: boolean): Promise<void> => choose({ maintenanceRegister: on });
+  const add = async (): Promise<string> => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', file(id), pdf)).status).toBe(201);
+    return id;
+  };
+
+  beforeEach(async () => {
+    await follow(true);
+    const appliance = {
+      id: APPLIANCE,
+      worksiteId: SITE,
+      kind: 'boiler',
+      label: 'Gas boiler (synthetic)',
+      fuel: 'gas',
+      powerWatts: 24_000,
+    };
+    await send('POST', '/maintained-appliances', appliance, 201);
+    const visit = { id: VISIT, doneOn: today, kind: 'full-service' };
+    await send('POST', `/maintained-appliances/${APPLIANCE}/visits`, visit, 201);
+  });
+
+  it('is stored sealed, downloaded under the appliance and day, and audited on the appliance', async () => {
+    const id = await add();
+    expect((await raw('PUT', file(id), pdf)).status).toBe(200);
+    expect(await files()).toEqual({
+      ready: true,
+      files: [
+        {
+          id,
+          visitId: VISIT,
+          contentType: 'application/pdf',
+          sizeBytes: PDF.length,
+          addedAt: expect.any(String) as string,
+        },
+      ],
+    });
+    const [key = ''] = await keys();
+    expect(await (await env.FILES.get(key))?.text()).not.toContain('Alex');
+    const read = await raw('GET', file(id));
+    expect(read.headers.get('content-disposition')).toBe(
+      `attachment; filename="Gas-boiler-synthetic-${today}.pdf"`,
+    );
+    expect(await read.text()).toBe(TEXT);
+    expect((await raw('GET', file(id, APPLIANCE))).status).toBe(404);
+    expect((await raw('PUT', file(crypto.randomUUID(), APPLIANCE), pdf)).status).toBe(404);
+    await send('DELETE', file(id));
+    expect([(await files())['files'], await keys()]).toEqual([[], []]);
+    expect(
+      await rows(
+        "SELECT action, resource_id, metadata FROM audit_events WHERE action LIKE '%visit-file-%' ORDER BY action",
+      ),
+    ).toEqual(
+      ['added', 'removed'].map((change) => ({
+        action: `maintained-appliance.visit-file-${change}`,
+        resource_id: APPLIANCE,
+        metadata: JSON.stringify({ fileId: id }),
+      })),
+    );
+  });
+
+  it('is for administrators only, and can only be removed while the register is off', async () => {
+    const id = await add();
+    for (const cookie of [supervisor, employee]) {
+      expect((await raw('GET', '/appliance-visit-files', { cookie })).status).toBe(403);
+      expect((await raw('GET', file(id), { cookie })).status).toBe(403);
+      expect((await raw('PUT', file(crypto.randomUUID()), { ...pdf, cookie })).status).toBe(403);
+      expect((await raw('DELETE', file(id), { cookie })).status).toBe(403);
+    }
+    await follow(false);
+    expect((await files())['files']).toEqual([]);
+    expect(await refusal(await raw('GET', file(id)))).toEqual([409, 'switched-off']);
+    expect(await refusal(await raw('PUT', file(crypto.randomUUID()), pdf))).toEqual([
+      409,
+      'switched-off',
+    ]);
+    expect((await raw('DELETE', file(id))).status).toBe(200);
+    expect(await keys()).toEqual([]);
+  });
+
+  it('goes at night once its visit or appliance is gone', async () => {
+    const id = await add();
+    await nightly();
+    expect(await keys()).toHaveLength(1);
+    await send('DELETE', `/maintained-appliances/${APPLIANCE}`);
+    expect((await raw('GET', file(id))).status).toBe(404);
+    await nightly();
+    expect([await keys(), await rows('SELECT id FROM appliance_visit_files')]).toEqual([[], []]);
+  });
+});

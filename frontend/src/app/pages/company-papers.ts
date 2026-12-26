@@ -10,7 +10,7 @@ import {
   type Mark,
   type PaperCopy,
 } from './office-rules';
-import { PaperFileList, type PaperFiles } from './paper-files';
+import { RecordFileList, type PaperFiles, type RecordFile } from './record-files';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage, type Register } from './register-page';
 
@@ -22,7 +22,7 @@ import { RegisterPage, type Register } from './register-page';
  */
 @Component({
   selector: 'flie-company-papers',
-  imports: [PaperFileList, RouterLink, RegisterForm],
+  imports: [RecordFileList, RouterLink, RegisterForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -106,9 +106,13 @@ import { RegisterPage, type Register } from './register-page';
                       </button>
                     </span>
                   }
-                  <flie-paper-files
-                    [paper]="line.paper"
-                    [stored]="files()"
+                  <flie-record-files
+                    base="/company-papers"
+                    [record]="line.paper.id"
+                    [name]="line.paper.name"
+                    add="paperFiles.add"
+                    [files]="filesOf(line.paper.id)"
+                    [ready]="files().ready"
                     (changed)="refreshFiles()"
                   />
                   @if (copying() === line.paper.id) {
@@ -247,6 +251,9 @@ export class CompanyPapers extends RegisterPage<CompanyPaper> {
   protected readonly copyPath = '/company-paper-copies';
   private readonly copies = signal<readonly PaperCopy[]>([]);
   protected readonly files = signal<PaperFiles>({ files: [], ready: true });
+  protected filesOf(paper: string): RecordFile[] {
+    return this.files().files.filter(({ paperId }) => paperId === paper);
+  }
   /** The paper a copy is being typed for. */
   protected readonly copying = signal<string | null>(null);
   protected readonly newCopy = signal<FieldValues>({});
