@@ -1,0 +1,398 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T07:35:29Z",
+  "executorCommit": "d05d59a98ded23ab3c39b108a4d87c505305d8d9",
+  "requestCommit": "71a682bcbfef2dd48295f5321e5299e149fa3d49",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1482089233,
+   "processPeakRssBytes": 1003196416,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1482089216,
+   "waitedChildCpuNanoseconds": 1427286000,
+   "waitedChildPeakRssBytes": 1003196416
+  },
+  "runAttempt": "1",
+  "runId": "51916152986",
+  "startedAt": "2026-12-26T07:35:26Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-ddc35e61-6674-40ee-83a8-2651ed9b942e",
+ "requestSha256": "53202354fce83c7db333c89934b0ef9a7d279ee512bdceb69044a61ffb0acf75",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "267973473fd31c84be4b05a37afc90b29516bddc6cdba7eed8766307215eeece",
+   "digestVersion": "2",
+   "executorCommit": "d05d59a98ded23ab3c39b108a4d87c505305d8d9",
+   "mainCommit": "d05d59a98ded23ab3c39b108a4d87c505305d8d9",
+   "propositionDigests": {
+    "lk-074fa834-efef-4f51-ada5-749c9b279c7e": "056420c0bf9e3674aa8a2fc8ef44d1a50dbc7c443c000973297f2d30f9ee14e7",
+    "lk-7016b71a-2f4a-42a2-af92-000000000111": "94552f1aaa826bf66cfe74ebba02feb7794d374625c7aa87259ae72b6745499f",
+    "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b": "4a983daca4176c33eced75806568621e7f9e6ae56a14f43fee8bc33f64ce52bb",
+    "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed": "c38ed92f5158c4f302ef000df239c9b407516d21086acc1dad9cf054bc737547"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "771cf87cadeabacec704fe9a29f6d4460dcf69eb4078fd7a6d5ea64503590433",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "e3fa4b7a88e94e55890050060ca703489ad00ae8093dec5ad8876030d674c233",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e3fa4b7a88e9; this record has c38ed92f5158",
+      "propositionId": "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c38ed92f5158c4f302ef000df239c9b407516d21086acc1dad9cf054bc737547",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c2308799c8fb3d7447bebc8f",
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c2308799c8fb3d7447bebc8f",
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ef352763ba10cd584ea9fde1",
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c2308799c8fb3d7447bebc8f",
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed",
+    "valid": true
+   },
+   {
+    "currentDigest": "39a9728739cb41cf4142c6ee1cbf14f88e4fd6b0d7be3065b968e17f4a34b539",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 39a9728739cb; this record has 056420c0bf9e",
+      "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "056420c0bf9e3674aa8a2fc8ef44d1a50dbc7c443c000973297f2d30f9ee14e7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-413f6dff82de3eb96e2d2524",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-19f86fb107ea7c7278daba5d",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+    "valid": true
+   },
+   {
+    "currentDigest": "7ff1e89543c203b15b1fe4c8da299a326b78e30b5994d1803b52f7766b1a1746",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7ff1e89543c2; this record has 4a983daca417",
+      "propositionId": "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4a983daca4176c33eced75806568621e7f9e6ae56a14f43fee8bc33f64ce52bb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d38834dddedde8f7220c418e",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-550b20685396844a876f436d",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-550b20685396844a876f436d",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-550b20685396844a876f436d",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-6824bbe639d1df3c541d2474",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-81a1b3e07d000963097c155b",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-499b552dfe31a0d2e8662ddf",
+      "sourceId": "brussels-lez-postponement-ordinance-2024-10-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-9d255a26f8fabfe444bfeeb7",
+      "sourceId": "brussels-lez-postponement-ordinance-2024-10-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-dd1f8558cdecd411b99ba9a9",
+      "sourceId": "constitutional-court-2025-174",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-dd1f8558cdecd411b99ba9a9",
+      "sourceId": "constitutional-court-2025-174",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-e6ab5d3f1932a75eddede661",
+      "sourceId": "constitutional-court-2025-174",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-550b20685396844a876f436d",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-3929148ea663350266c4f04d",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b",
+    "valid": true
+   },
+   {
+    "currentDigest": "85b6f608ad50f93a3bb56c8ecace994816ff00759243c1e3724775c566122093",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 85b6f608ad50; this record has 94552f1aaa82",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "94552f1aaa826bf66cfe74ebba02feb7794d374625c7aa87259ae72b6745499f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b980c61055345a82d1d2f1a3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a039d9ba1058e8421fee64fa",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-30d19601cf2c99135f1bf068",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7c728a530bf1d49eef8e78a9",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1a4a912de91de26c4547b4e0",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d02055c93e3680c213b808b5",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e033ae280449003aa490cc21",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-409966f54ae2115b642d6c8b",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-4c0298685057ec030ad75702",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
