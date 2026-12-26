@@ -10068,6 +10068,7 @@ export const pagesNl: PageMessages = {
   'lateClaim.state.no-terms':
     'Vul in wat jullie voorwaarden bij te late betaling vragen. Staat daar niets over in, vraag dan je adviseur wat je kunt eisen.',
   'lateClaim.letter': 'Tekst van de brief',
+  'lateClaim.mail': 'Deze brief versturen per e-mail',
   'lateClaim.doc.subject': 'Te late betaling van factuur {number}',
   'lateClaim.doc.open':
     'Factuur {number} moest uiterlijk op {day} betaald zijn. Er staat nog {amount} open.',
@@ -13168,7 +13169,6 @@ export const pagesNl: PageMessages = {
   'letterMail.title': 'Versturen per e-mail',
   'letterMail.notConfigured':
     'Deze installatie heeft geen e-maildienst, dus Flie kan deze brief niet versturen.',
-  'letterMail.write': 'Versturen per e-mail',
   'letterMail.from': 'Vertrekt van {address}.',
   'letterMail.to': 'E-mailadres',
   'letterMail.subject': 'Onderwerp',
@@ -13204,7 +13204,9 @@ export const pagesNl: PageMessages = {
   'letterMail.error.not-waiting': 'Deze versie van de offerte wacht niet meer op een antwoord.',
   'letterMail.error.not-renewing':
     'Dit contract verlengt niet meer vanzelf, of de laatste dag om zich te verzetten is voorbij.',
-  'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen herinnering.',
+  'letterMail.error.no-claim':
+    'Voor deze factuur kun je nog geen rente en kosten vragen. Kijk het soort klant en de eerste herinnering na.',
+  'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen brief.',
   'letterMail.error.nothing-open': 'Op deze factuur staat niets meer open.',
   'letterMail.error.too-many-records': 'Op deze factuur is geen plaats meer voor een notitie.',
   'letterMail.error.too-many-mails': 'De grens van 50 brieven in 24 uur is bereikt.',
@@ -13241,7 +13243,7 @@ export const pagesNl: PageMessages = {
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
   'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
   'choices.letterMails.what':
-    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, herinneringen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur, de brief met rente en kosten, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, brieven over facturen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
   'choices.letterMails.law':
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',

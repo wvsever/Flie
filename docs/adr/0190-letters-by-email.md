@@ -48,3 +48,12 @@ Accepted by the agent for [BC76](../belgian-construction/bc76.md) under the deci
 - The way to object stays a dotted place, so the office must fill it in before sending.
 - An address is proposed only from an earlier letter about the same contract, because the customer there is typed text. The letter goes with its contract.
 - The Economic Law Code, art. VI.91, § 1/1, asks for a durable medium. Flie takes an e-mail the customer can keep as one; an AI reading, no lawyer checked it.
+
+## Amendment: the letter with interest and costs (26 December 2026)
+
+Accepted by the agent for [BC66](../belgian-construction/bc66.md) under the decision above. Migration `0277_late_claim_letters.sql`. A sixth letter: the one of [ADR 0177](0177-interest-and-costs-on-late-payment.md) that asks interest and costs on a late invoice.
+
+- The page still works out the amounts, and the office reads and may change the letter. Flie keeps the letter as it went, so the amounts are in it; the calculation itself is still not stored.
+- The server refuses it for a disputed invoice and for an unknown kind of customer. For a private person it also refuses it when nothing is open, or while no reminder is more than fourteen days old. The page works out the exact term, which is longer after a reminder by post.
+- It is not recorded as a reminder, because the first reminder must be free. The list of e-mailed letters shows that it went.
+- It goes with its invoice, and after the years for payments, like a reminder.

@@ -9890,6 +9890,7 @@ export const pagesEn = {
   'lateClaim.state.no-terms':
     'Type what your terms ask for late payment. If they say nothing about it, ask your adviser what you can claim.',
   'lateClaim.letter': 'Text of the letter',
+  'lateClaim.mail': 'Send this letter by e-mail',
   'lateClaim.doc.subject': 'Late payment of invoice {number}',
   'lateClaim.doc.open': 'Invoice {number} was payable by {day}. {amount} is still open.',
   'lateClaim.doc.late': 'Invoice {number} was payable by {day}. It was paid after that day.',
@@ -12939,7 +12940,6 @@ export const pagesEn = {
   'letterMail.title': 'Send by e-mail',
   'letterMail.notConfigured':
     'This installation has no e-mail service, so Flie cannot send this letter.',
-  'letterMail.write': 'Send by e-mail',
   'letterMail.from': 'Goes out from {address}.',
   'letterMail.to': 'E-mail address',
   'letterMail.subject': 'Subject',
@@ -12974,7 +12974,9 @@ export const pagesEn = {
   'letterMail.error.not-waiting': 'This version of the quotation no longer waits for an answer.',
   'letterMail.error.not-renewing':
     'This contract no longer renews by itself, or the last day to object has passed.',
-  'letterMail.error.disputed': 'The customer disputes this invoice, so no reminder goes out.',
+  'letterMail.error.no-claim':
+    'Interest and costs cannot be asked for this invoice yet. Check the kind of customer and the first reminder.',
+  'letterMail.error.disputed': 'The customer disputes this invoice, so no letter goes out.',
   'letterMail.error.nothing-open': 'Nothing is open on this invoice.',
   'letterMail.error.too-many-records': 'This invoice has no room for another entry.',
   'letterMail.error.too-many-mails': 'The limit of 50 letters in 24 hours is reached.',
@@ -13011,7 +13013,7 @@ export const pagesEn = {
   'choices.letterMails.off': 'No: the office prints or copies them',
   'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
   'choices.letterMails.what':
-    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and reminders and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
   'choices.letterMails.law':
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',

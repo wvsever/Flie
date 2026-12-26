@@ -23,15 +23,17 @@ import {
   type RateKind,
 } from './interest-rules';
 import { lateClaim } from './late-claim-rules';
+import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
 
 /**
  * Interest and costs on one late invoice (BC66, ADR 0177), with the letter that asks for them. The
- * office types what its own terms say; nothing of it is stored, and the invoice does not change.
+ * office types what its own terms say; nothing of the calculation is stored, and the invoice does not
+ * change. The letter can go by e-mail (ADR 0190); Flie then keeps that letter as it went.
  */
 @Component({
   selector: 'flie-late-claim',
-  imports: [FormField, InterestRateForm, OfficePaper],
+  imports: [FormField, InterestRateForm, LetterMail, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (needsDay()) {
@@ -132,6 +134,14 @@ import { OfficePaper } from './office-paper';
           }
           <p class="muted small">{{ i18n.t('lateClaim.counted') }}</p>
           <flie-office-paper [label]="i18n.t('lateClaim.letter')" [paragraphs]="letter()" />
+          <flie-letter-mail
+            kind="late-claim"
+            label="lateClaim.mail"
+            [subjectId]="invoice().id"
+            [title]="i18n.t('lateClaim.doc.subject', { number: invoice().number })"
+            [paragraphs]="letter()"
+            [writtenOn]="today()"
+          />
         }
       } @else {
         <p class="notice small" role="note" data-claim-state>{{ stateText() }}</p>

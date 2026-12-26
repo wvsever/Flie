@@ -116,12 +116,12 @@ describe('LetterMail', () => {
   it('asks again when the address changes, and waits for the dotted places', async () => {
     await show({}, ['Come by on ……………']);
     await press('Send by e-mail');
-    await type('#letter-to', 'ann@example.invalid');
+    await type('[id$="-to"]', 'ann@example.invalid');
     expect(page().textContent).toContain('dotted places');
     expect(find('Send…')?.disabled).toBe(true);
-    await type('#letter-text', 'Come by on Monday');
+    await type('[id$="-text"]', 'Come by on Monday');
     await press('Send…');
-    await type('#letter-to', 'other@example.invalid');
+    await type('[id$="-to"]', 'other@example.invalid');
     expect(find('Yes, send it')).toBeNull();
   });
 
