@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-395e970b-add7-408e-b576-2d8dd219fda7",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3345,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a4f4daa9b3207d77c292d572",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+      "startedAt": "2026-12-26T11:59:15Z",
+      "completedAt": "2026-12-26T12:01:19Z",
+      "assigned": [
+        "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11",
+        "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11",
+          "inputSha256": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-0074ca14a0f1fada6ebdc238",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bee87e466dc14756a786af95",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-326ac67e985281f9b39e2c44",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b1289343d104e4149bda02b2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "ORES sheet G-04 versions later than version 07 (November 2021): not archived; whether ORES still applies version 07 is unknown",
+            "Standards referred to by the ORES connection regulation III.c.1 (NBN D 51-003, D 51-004, NBN EN 1775): not archived"
+          ],
+          "attestation": {
+            "propositionSha256": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "ORES connection condition for gas installers and developers of Walloon multi-dwelling buildings (10+ separately metered units) in the ORES area; operator requirement, not law, as the record states.",
+            "blind": true
+          },
+          "notes": "Checked against the whole archived G-04 PDF (3 pages, SHA-256 63b4f71d...4874, pdftotext): 'VOTRE INSTALLATION INTERIEURE' paragraph quoted exactly; 1 m limit applies 'dans les deux cas'; G4/G6 1-inch male threaded steel piece; other meters set with ORES. Kind reference / TECHNICAL_SPEC and the not-law limitation are correct; the connection regulation 2014 (pp. intro and III.c.1) confirms only that GRD prescriptions apply to it. R.T. Gaz 2007 art. 61 has no end-point rule. The validation sentence is a separate record (lk-80a0d42b); G-02 record lk-3e463c4f is another sheet, not a duplicate. Atomic."
+        },
+        {
+          "propositionId": "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef",
+          "inputSha256": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor",
+              "explanation": "The actor text says the sheet addresses the developer (ma\u00eetre d'ouvrage), but the cited evidence e1/e2 is only the sheet's scope sentence; the ma\u00eetre d'ouvrage is named in p-0074ca14a0f1fada6ebdc238 ('Ce local est mis \u00e0 disposition par le ma\u00eetre d'ouvrage') and in the layout-table paragraph of p-bee87e466dc14756a786af95, neither of which is quoted.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Add a quotation naming the ma\u00eetre d'ouvrage (for example 'Ce local est mis \u00e0 disposition par le ma\u00eetre d'ouvrage') as evidence for the actor, or describe the addressee neutrally as the connection applicant.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0074ca14a0f1fada6ebdc238",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bee87e466dc14756a786af95",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-326ac67e985281f9b39e2c44",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b1289343d104e4149bda02b2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "ORES sheet G-04 versions later than version 07 (November 2021): not archived; whether ORES still applies version 07 is unknown",
+            "Standards referred to by the ORES connection regulation III.c.1 (NBN D 51-003, D 51-004, NBN EN 1775): not archived"
+          ],
+          "attestation": {
+            "propositionSha256": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "ORES connection condition for gas installers and developers of Walloon multi-dwelling buildings (10+ separately metered units) in the ORES area; operator requirement, not law, as the record states.",
+            "blind": true
+          },
+          "notes": "Quote 'Pour l'ancrage des compteurs, un mur d'une \u00e9paisseur minimale de 12 cm est n\u00e9cessaire.' matches the archived G-04 PDF page 2; quantity 12 cm correct; no exception or later version archived; operator requirement correctly stated as not law. No ACTIVE duplicate (G-02 record lk-3e463c4f concerns another sheet). Atomic."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 9.6
+        }
+      ]
+    }
+  },
+  "baseCommit": "a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+  "createdAt": "2026-12-26T12:01:34Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
