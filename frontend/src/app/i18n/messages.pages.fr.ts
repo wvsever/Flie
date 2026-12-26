@@ -10160,6 +10160,7 @@ export const pagesFr: PageMessages = {
   'lateClaim.state.no-terms':
     'Saisissez ce que vos conditions prévoient en cas de retard. Si elles n’en disent rien, demandez à votre conseiller ce que vous pouvez réclamer.',
   'lateClaim.letter': 'Texte de la lettre',
+  'lateClaim.mail': 'Envoyer cette lettre par e-mail',
   'lateClaim.doc.subject': 'Paiement tardif de la facture {number}',
   'lateClaim.doc.open':
     'La facture {number} devait être payée au plus tard le {day}. Il reste {amount} à payer.',
@@ -13300,7 +13301,6 @@ export const pagesFr: PageMessages = {
   'letterMail.title': 'Envoyer par e-mail',
   'letterMail.notConfigured':
     'Cette installation n’a pas de service d’e-mail : Flie ne peut pas envoyer cette lettre.',
-  'letterMail.write': 'Envoyer par e-mail',
   'letterMail.from': 'Part de {address}.',
   'letterMail.to': 'Adresse e-mail',
   'letterMail.subject': 'Objet',
@@ -13336,7 +13336,9 @@ export const pagesFr: PageMessages = {
   'letterMail.error.not-waiting': 'Cette version du devis n’attend plus de réponse.',
   'letterMail.error.not-renewing':
     'Ce contrat n’est plus reconduit tacitement, ou le dernier jour pour s’y opposer est passé.',
-  'letterMail.error.disputed': 'Le client conteste cette facture : aucun rappel ne part.',
+  'letterMail.error.no-claim':
+    'Vous ne pouvez pas encore demander d’intérêts ni de frais pour cette facture. Vérifiez le type de client et le premier rappel.',
+  'letterMail.error.disputed': 'Le client conteste cette facture : aucune lettre ne part.',
   'letterMail.error.nothing-open': 'Il n’y a plus rien d’ouvert sur cette facture.',
   'letterMail.error.too-many-records': 'Cette facture n’a plus de place pour une note.',
   'letterMail.error.too-many-mails': 'La limite de 50 lettres en 24 heures est atteinte.',
@@ -13375,7 +13377,7 @@ export const pagesFr: PageMessages = {
   'choices.letterMails.off': 'Non : le bureau les imprime ou les copie',
   'choices.letterMails.on': 'Oui : un administrateur relit chaque lettre et l’envoie',
   'choices.letterMails.what':
-    'L’invitation à regarder la rue, les documents sur une plainte, le rappel d’une facture, la question sur un devis et le rappel qu’un contrat d’entretien sera reconduit. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les rappels et invitations aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
+    'L’invitation à regarder la rue, les documents sur une plainte, le rappel d’une facture, la lettre avec intérêts et frais, la question sur un devis et le rappel qu’un contrat d’entretien sera reconduit. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les lettres sur les factures et les invitations aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
   'choices.letterMails.law':
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',
@@ -13391,4 +13393,53 @@ export const pagesFr: PageMessages = {
   'choices.apprenticeSiteNotes.law':
     'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Dites aux personnes concernées qui voit ces remarques. Flie avertit seulement et ne bloque rien. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.apprenticeSiteNotes.link': 'Ouvrir les apprentis et jeunes travailleurs',
+  'office.due.reported.accidents': 'Accidents signalés depuis un chantier, à décider : {count}',
+  'office.due.reported.damage':
+    'Dommages ou vols signalés depuis un chantier, à compléter : {count}',
+  'siteReport.title': 'Signaler un accident ou un dommage',
+  'siteReport.hint':
+    'Le signalement part au bureau, qui le complète. Vous ne le reverrez pas ici. L’envoi demande une connexion.',
+  'siteReport.accident': 'Accident',
+  'siteReport.damage': 'Dommage ou vol',
+  'siteReport.call':
+    'Portez d’abord secours. Appelez ensuite tout de suite le bureau : certains accidents doivent être signalés immédiatement à l’inspection du travail. Ce formulaire ne remplace pas cet appel.',
+  'siteReport.crewHint':
+    'Les personnes prévues sur ce chantier ce jour-là. Pour quelqu’un d’autre, appelez le bureau.',
+  'siteReport.send': 'Envoyer au bureau',
+  'siteReport.choose': 'Choisissez',
+  'siteReport.noTool': 'Aucun de ceux-ci',
+  'siteReport.sentAccident': 'Envoyé. L’accident figure maintenant dans le registre du bureau.',
+  'siteReport.sentDamage': 'Envoyé. Vous pouvez encore ajouter des photos ci-dessous.',
+  'siteReport.photo': 'Ajouter une photo du dommage',
+  'siteReport.photoHint':
+    'Du dommage, sans personnes. Vous pouvez ajouter des photos pendant 24 heures, tant que cette page reste ouverte.',
+  'siteReport.photoSent': 'Photo envoyée.',
+  'siteReport.by': 'Signalé depuis le chantier par {name}',
+  'siteReport.error.off': 'L’entreprise n’utilise pas ceci. Appelez le bureau.',
+  'siteReport.error.archived': 'Ce chantier est archivé.',
+  'siteReport.error.full': 'La liste du bureau est pleine. Appelez le bureau.',
+  'siteReport.error.photos': 'Ce dossier contient déjà 20 photos.',
+  'siteReport.error.storage': 'Il n’y a plus de place pour des photos. Appelez le bureau.',
+  'siteReport.error.notSupervised': 'Vous n’étiez pas chef de ce chantier ce jour-là.',
+  'siteReport.error.notOnSite':
+    'Ce travailleur n’était pas prévu sur ce chantier ce jour-là. Appelez le bureau.',
+  'siteReport.error.future': 'Ce jour ou cette heure n’est pas encore passé.',
+  'choices.siteAccidentEntry.title': 'Accidents signalés sur chantier',
+  'choices.siteAccidentEntry.question':
+    'Les chefs de chantier peuvent-ils inscrire dans le registre un accident survenu sur leurs propres chantiers ?',
+  'choices.siteAccidentEntry.on': 'Oui, jusqu’à six jours en arrière',
+  'choices.siteAccidentEntry.what':
+    'Les mêmes faits que dans votre registre, sur une personne prévue là ce jour-là : jamais la lésion ni les soins. Le chef de chantier ne peut ni lire le registre ni modifier la ligne ensuite. Vous voyez qui l’a signalé et vous décidez s’il faut le déclarer. Cela ne fonctionne que tant que vous tenez le registre. Si vous choisissez Non plus tard, les lignes restent dans le registre.',
+  'choices.siteAccidentEntry.law':
+    'Aucune loi ne le demande. Un accident du travail doit être déclaré dans les huit jours : mieux vaut le savoir vite. L’accident d’un travailleur nommé est une donnée de santé (RGPD, art. 9) : décidez qui doit pouvoir le signaler et informez vos travailleurs. Une lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.siteAccidentEntry.link': 'Ouvrir le registre des accidents',
+  'choices.siteDamageEntry.title': 'Dommages et vols signalés sur chantier',
+  'choices.siteDamageEntry.question':
+    'Les chefs de chantier peuvent-ils signaler un dommage ou un vol sur leurs propres chantiers ?',
+  'choices.siteDamageEntry.on': 'Oui, jusqu’à six jours en arrière, avec photos',
+  'choices.siteDamageEntry.what':
+    'Ce qui s’est passé, quand, où, quel outil, et des photos sans personnes. Le chef de chantier ajoute des photos pendant un jour et ne lit aucun dossier. Vous ajoutez la police et le jour où l’assureur doit le savoir. Si vous choisissez Non plus tard, les dossiers restent.',
+  'choices.siteDamageEntry.law':
+    'Aucune loi ne le demande. Votre police fixe le délai pour prévenir l’assureur : mieux vaut le savoir vite. Une lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.siteDamageEntry.link': 'Ouvrir les dossiers de dommage',
 };

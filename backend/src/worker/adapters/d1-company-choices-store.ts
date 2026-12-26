@@ -164,6 +164,8 @@ const ROW_FLAGS = [
   'workerCatchUp',
   'weatherReturn',
   'apprenticeSiteNotes',
+  'siteAccidentEntry',
+  'siteDamageEntry',
   'recoveryYearJuly',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
@@ -232,6 +234,8 @@ const ROW_CARDS = [
   'workerCatchUp',
   'weatherReturn',
   'apprenticeSiteNotes',
+  'siteAccidentEntry',
+  'siteDamageEntry',
   'recoveryYear',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];

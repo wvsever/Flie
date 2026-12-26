@@ -21,7 +21,8 @@ type Kind =
   | 'after-sales'
   | 'payment-reminder'
   | 'quotation-question'
-  | 'contract-renewal';
+  | 'contract-renewal'
+  | 'late-claim';
 type Fields = Record<string, unknown>;
 
 let admin = '';
@@ -210,6 +211,65 @@ describe('letters by e-mail', () => {
       today,
     );
     expect(await reason(send(letter('payment-reminder', id)))).toEqual([409, 'nothing-open']);
+    expect(await count('letter_mails')).toBe(0);
+  });
+
+  it('sends the letter with interest and costs only when it may ask for them', async () => {
+    const id = await invoice();
+    const claim = () => send(letter('late-claim', id));
+    const know = (kind: string, disputed: string | null = null) =>
+      run(
+        `INSERT INTO invoice_collections (invoice_id, customer_kind, disputed_since, updated_at)
+         VALUES (?1, ?2, ?3, ?4) ON CONFLICT (invoice_id)
+         DO UPDATE SET customer_kind = ?2, disputed_since = ?3`,
+        id,
+        kind,
+        disputed,
+        today,
+      );
+    const entry = (kind: string, day: string, cents: number | null = null) =>
+      run(
+        `INSERT INTO invoice_payment_entries (id, invoice_id, kind, happened_on, amount_cents, channel, recorded_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        crypto.randomUUID(),
+        id,
+        kind,
+        day,
+        cents,
+        kind === 'reminder' ? 'electronic' : null,
+        today,
+      );
+    expect(await reason(claim())).toEqual([409, 'no-claim']);
+    await know('business', today);
+    expect(await reason(claim())).toEqual([409, 'disputed']);
+    await know('business');
+    expect((await claim()).status).toBe(201);
+    // It is no reminder, and each letter is listed under its own kind.
+    expect(await count('invoice_payment_entries')).toBe(0);
+    expect((await read('late-claim', id)).mails).toHaveLength(1);
+    expect(await read('payment-reminder', id)).toMatchObject({
+      suggested: 'ann@example.invalid',
+      mails: [],
+    });
+
+    // A private person first gets a reminder and fourteen days.
+    await know('consumer');
+    expect(await reason(claim())).toEqual([409, 'no-claim']);
+    await entry('reminder', addDays(today, -14));
+    expect(await reason(claim())).toEqual([409, 'no-claim']);
+    await entry('reminder', addDays(today, -15));
+    expect((await claim()).status).toBe(201);
+    await entry('payment', today, 10_000);
+    expect(await reason(claim())).toEqual([409, 'no-claim']);
+    // A business that paid late still owes the interest.
+    await know('business');
+    expect((await claim()).status).toBe(201);
+    await choose({ customerPayments: false });
+    expect(await reason(claim())).toEqual([409, 'switched-off']);
+    // The letters go with their invoice.
+    await run('DELETE FROM invoice_payment_entries');
+    await run('DELETE FROM invoice_collections');
+    await run('DELETE FROM invoices WHERE id = ?', id);
     expect(await count('letter_mails')).toBe(0);
   });
 

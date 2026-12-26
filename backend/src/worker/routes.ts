@@ -291,6 +291,9 @@ export type RouteId =
   | 'wasteRemoval.photo.get'
   | 'wasteRemoval.photo.put'
   | 'accidents.list'
+  | 'siteReports.list'
+  | 'worksite.report.form'
+  | 'worksite.report.add'
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
@@ -1372,6 +1375,12 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
   { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
+  // What supervisors enter from the site, company choices (BC37, BC73, ADR 0200).
+  { path: '/site-reports', methods: { GET: 'siteReports.list' } },
+  {
+    path: '/worksites/:id/site-reports',
+    methods: { GET: 'worksite.report.form', POST: 'worksite.report.add' },
+  },
   { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },

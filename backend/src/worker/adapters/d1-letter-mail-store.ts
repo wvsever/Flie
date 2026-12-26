@@ -17,6 +17,7 @@ const COLUMN = {
   'payment-reminder': 'invoice_id',
   'quotation-question': 'revision_id',
   'contract-renewal': 'contract_id',
+  'late-claim': 'invoice_id',
 } as const satisfies Record<LetterKind, string>;
 
 const NO_INVOICE = '0 AS disputed, 0 AS askableCents, 0 AS entries';
@@ -36,11 +37,23 @@ const FACTS: Readonly<Record<LetterKind, string>> = {
   'contract-renewal': `SELECT c.renewal_months IS NULL OR c.ended_on IS NOT NULL
       OR COALESCE(c.object_by, c.ends_on) < ?2 AS closed, ${NO_INVOICE}
     FROM maintenance_contracts c WHERE c.id = ?1`,
+  // Not for an unknown kind of customer. A private person owes nothing before a first reminder and
+  // its fourteen days, nor once all is paid (ADR 0177); the page works out the exact term.
+  'late-claim': `SELECT CASE (SELECT c.customer_kind FROM invoice_collections c WHERE c.invoice_id = i.id)
+        WHEN 'consumer' THEN ${OPEN_INVOICE_CENTS} - ${HELD_INVOICE_CENTS} <= 0
+          OR NOT EXISTS (SELECT 1 FROM invoice_payment_entries n
+            WHERE n.invoice_id = i.id AND n.kind = 'reminder' AND n.happened_on < date(?2, '-14 days'))
+        WHEN 'business' THEN 0 WHEN 'authority' THEN 0 ELSE 1 END AS closed,
+      EXISTS (SELECT 1 FROM invoice_collections c
+        WHERE c.invoice_id = i.id AND c.disputed_since IS NOT NULL) AS disputed,
+      0 AS askableCents, 0 AS entries
+    FROM invoices i WHERE i.id = ?1 AND i.kind = 'invoice' AND i.state = 'issued'`,
 };
 
 /** The project of an invoice or a quotation version; only those have one customer. */
 const PROJECT: Partial<Readonly<Record<LetterKind, string>>> = {
   'payment-reminder': 'SELECT project_id FROM invoices WHERE id = ?1',
+  'late-claim': 'SELECT project_id FROM invoices WHERE id = ?1',
   'quotation-question': `SELECT q.project_id FROM quotations q
     JOIN quotation_revisions r ON r.quotation_id = q.id WHERE r.id = ?1`,
 };
@@ -91,7 +104,8 @@ export class D1LetterMailStore implements LetterMailStore {
   ) {}
 
   async facts(kind: LetterKind, subjectId: string, on: LocalDate): Promise<LetterFacts | null> {
-    const values = kind === 'contract-renewal' ? [subjectId, on] : [subjectId];
+    const dated = kind === 'contract-renewal' || kind === 'late-claim';
+    const values = dated ? [subjectId, on] : [subjectId];
     const row = await this.db
       .prepare(FACTS[kind])
       .bind(...values)
@@ -143,10 +157,10 @@ export class D1LetterMailStore implements LetterMailStore {
   async list(kind: LetterKind, subjectId: string): Promise<LetterMail[]> {
     const { results } = await this.db
       .prepare(
-        `SELECT * FROM letter_mails WHERE ${COLUMN[kind]} = ?
+        `SELECT * FROM letter_mails WHERE ${COLUMN[kind]} = ? AND kind = ?
          ORDER BY created_at DESC, id LIMIT 100`,
       )
-      .bind(subjectId)
+      .bind(subjectId, kind)
       .all<Row>();
     return results.map(toMail);
   }

@@ -9890,6 +9890,7 @@ export const pagesEn = {
   'lateClaim.state.no-terms':
     'Type what your terms ask for late payment. If they say nothing about it, ask your adviser what you can claim.',
   'lateClaim.letter': 'Text of the letter',
+  'lateClaim.mail': 'Send this letter by e-mail',
   'lateClaim.doc.subject': 'Late payment of invoice {number}',
   'lateClaim.doc.open': 'Invoice {number} was payable by {day}. {amount} is still open.',
   'lateClaim.doc.late': 'Invoice {number} was payable by {day}. It was paid after that day.',
@@ -12939,7 +12940,6 @@ export const pagesEn = {
   'letterMail.title': 'Send by e-mail',
   'letterMail.notConfigured':
     'This installation has no e-mail service, so Flie cannot send this letter.',
-  'letterMail.write': 'Send by e-mail',
   'letterMail.from': 'Goes out from {address}.',
   'letterMail.to': 'E-mail address',
   'letterMail.subject': 'Subject',
@@ -12974,7 +12974,9 @@ export const pagesEn = {
   'letterMail.error.not-waiting': 'This version of the quotation no longer waits for an answer.',
   'letterMail.error.not-renewing':
     'This contract no longer renews by itself, or the last day to object has passed.',
-  'letterMail.error.disputed': 'The customer disputes this invoice, so no reminder goes out.',
+  'letterMail.error.no-claim':
+    'Interest and costs cannot be asked for this invoice yet. Check the kind of customer and the first reminder.',
+  'letterMail.error.disputed': 'The customer disputes this invoice, so no letter goes out.',
   'letterMail.error.nothing-open': 'Nothing is open on this invoice.',
   'letterMail.error.too-many-records': 'This invoice has no room for another entry.',
   'letterMail.error.too-many-mails': 'The limit of 50 letters in 24 hours is reached.',
@@ -13011,7 +13013,7 @@ export const pagesEn = {
   'choices.letterMails.off': 'No: the office prints or copies them',
   'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
   'choices.letterMails.what':
-    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and reminders and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice, the letter with interest and costs, the question about a quotation and the reminder that a maintenance contract renews. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and letters about invoices and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
   'choices.letterMails.law':
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',
@@ -13027,4 +13029,51 @@ export const pagesEn = {
   'choices.apprenticeSiteNotes.law':
     'The Labour Act protects workers under 18 with shorter days and more rest (arts. 31 to 34ter). Tell the people concerned who sees these notes. Flie only warns and blocks nothing. An AI reading; no lawyer checked it.',
   'choices.apprenticeSiteNotes.link': 'Open the apprentices and young workers',
+  'office.due.reported.accidents': 'Accidents entered from a site, to decide: {count}',
+  'office.due.reported.damage': 'Damage or theft entered from a site, to complete: {count}',
+  'siteReport.title': 'Report an accident or damage',
+  'siteReport.hint':
+    'It goes to the office, who completes it. You will not see it here again. Sending needs a connection.',
+  'siteReport.accident': 'Accident',
+  'siteReport.damage': 'Damage or theft',
+  'siteReport.call':
+    'Help first. Then phone the office at once: some accidents must be reported to the labour inspectorate immediately. This form does not replace that call.',
+  'siteReport.crewHint':
+    'Who was planned at this site that day. For anybody else, phone the office.',
+  'siteReport.send': 'Send to the office',
+  'siteReport.choose': 'Choose',
+  'siteReport.noTool': 'None of these',
+  'siteReport.sentAccident': 'Sent. The office now has the accident in its log.',
+  'siteReport.sentDamage': 'Sent. You can still add photos below.',
+  'siteReport.photo': 'Add a photo of the damage',
+  'siteReport.photoHint':
+    'Of the damage, without people. You can add photos for 24 hours, while this page stays open.',
+  'siteReport.photoSent': 'Photo sent.',
+  'siteReport.by': 'Entered from the site by {name}',
+  'siteReport.error.off': 'The company does not use this. Phone the office.',
+  'siteReport.error.archived': 'This site is archived.',
+  'siteReport.error.full': 'The office’s list is full. Phone the office.',
+  'siteReport.error.photos': 'This file already has 20 photos.',
+  'siteReport.error.storage': 'There is no room for more photos. Phone the office.',
+  'siteReport.error.notSupervised': 'You did not supervise this site that day.',
+  'siteReport.error.notOnSite':
+    'This worker was not planned at this site that day. Phone the office.',
+  'siteReport.error.future': 'That day or time has not come yet.',
+  'choices.siteAccidentEntry.title': 'Accidents entered on site',
+  'choices.siteAccidentEntry.question':
+    'May supervisors enter an accident at their own sites in the log?',
+  'choices.siteAccidentEntry.on': 'Yes, up to six days back',
+  'choices.siteAccidentEntry.what':
+    'The same facts as in your log, about somebody planned there that day: never the injury or the care. The supervisor cannot read the log or change the line afterwards. You see who entered it, and you decide whether it must be declared. This works only while you keep the log. If you choose No later, the lines stay in the log.',
+  'choices.siteAccidentEntry.law':
+    'No law asks for this. An accident at work must be declared within eight days, so it helps to know soon. A named worker’s accident is health data (GDPR, art. 9): decide who needs to enter it, and tell your workers. An AI reading; no lawyer checked it.',
+  'choices.siteAccidentEntry.link': 'Open the accident log',
+  'choices.siteDamageEntry.title': 'Damage and theft entered on site',
+  'choices.siteDamageEntry.question': 'May supervisors enter damage or theft at their own sites?',
+  'choices.siteDamageEntry.on': 'Yes, up to six days back, with photos',
+  'choices.siteDamageEntry.what':
+    'What happened, when, where, which tool, and photos without people. The supervisor adds photos for a day and reads no files. You add the policy and the day by which the insurer must know. If you choose No later, the files stay.',
+  'choices.siteDamageEntry.law':
+    'No law asks for this. Your policy names the term to tell the insurer, so it helps to know soon. An AI reading; no lawyer checked it.',
+  'choices.siteDamageEntry.link': 'Open the damage files',
 } as const;

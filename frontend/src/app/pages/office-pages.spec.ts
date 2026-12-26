@@ -97,6 +97,7 @@ const DIGGER = {
   nextInspectionOn: shiftDays(TODAY, -1),
 };
 const LOOKUPS: Answers = {
+  '/site-reports': { accidents: [], damage: [] },
   '/worksites': { worksites: [{ id: 's1', label: 'Harbour', state: 'active' }] },
   '/vehicles': {
     vehicles: [
@@ -550,14 +551,18 @@ describe('office pages', () => {
   it('reminds on the Overview with counts, and stays away when nothing is due', async () => {
     const some = await render(OfficeDue, {
       '/office-due': { papers: 2, tasks: 0, tools: 1, damage: 0 },
+      '/site-reports': { accidents: [{ open: true }, { open: false }], damage: [{ open: false }] },
     });
     expect([...some.root.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
+      '/accidents',
       '/company-papers',
       '/tools',
     ]);
+    expect(some.root.textContent).toContain('Accidents entered from a site, to decide: 1');
     TestBed.resetTestingModule();
     const none = await render(OfficeDue, {
       '/office-due': { papers: 0, tasks: 0, tools: 0, damage: 0 },
+      '/site-reports': { accidents: [], damage: [] },
     });
     expect(none.root.textContent.trim()).toBe('');
   });

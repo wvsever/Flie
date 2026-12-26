@@ -41,6 +41,17 @@ export class D1DamagePhotoStore implements DamagePhotoStore {
       : rows.results.flatMap((row) => (row.id === null ? [] : [toPhoto(row)]));
   }
 
+  async reportedBy(fileId: string, userId: string, since: string): Promise<boolean> {
+    const row = await this.db
+      .prepare(
+        `SELECT 1 FROM audit_events WHERE resource_type = 'damage-file' AND resource_id = ?
+           AND action = 'damage-file.reported' AND actor_user_id = ? AND occurred_at >= ? LIMIT 1`,
+      )
+      .bind(fileId, userId, since)
+      .first();
+    return row !== null;
+  }
+
   async get(id: string): Promise<DamagePhoto | null> {
     const row = await this.db
       .prepare('SELECT * FROM damage_photos WHERE id = ?')

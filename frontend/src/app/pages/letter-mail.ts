@@ -20,7 +20,8 @@ export type LetterKind =
   | 'after-sales'
   | 'payment-reminder'
   | 'quotation-question'
-  | 'contract-renewal';
+  | 'contract-renewal'
+  | 'late-claim';
 
 interface SentLetter {
   readonly id: string;
@@ -46,6 +47,7 @@ const REFUSALS = [
   'site-archived',
   'not-waiting',
   'not-renewing',
+  'no-claim',
   'disputed',
   'nothing-open',
   'too-many-records',
@@ -67,21 +69,23 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
   template: `
     @if (state(); as known) {
       @if (known.enabled) {
-        <section [attr.aria-label]="i18n.t('letterMail.title')" data-letter-mail>
+        <section [attr.aria-label]="i18n.t(label())" data-letter-mail>
           @if (known.from === null) {
             <p class="muted small">{{ i18n.t('letterMail.notConfigured') }}</p>
           } @else if (!writing()) {
             <button type="button" class="btn btn-secondary" (click)="write()">
-              {{ i18n.t('letterMail.write') }}
+              {{ i18n.t(label()) }}
             </button>
           } @else {
-            <h4>{{ i18n.t('letterMail.title') }}</h4>
+            <h4>{{ i18n.t(label()) }}</h4>
             <p class="muted small">{{ i18n.t('letterMail.from', { address: known.from }) }}</p>
             <form class="form" (submit)="ask($event)">
               <div class="field">
-                <label class="field-label" for="letter-to">{{ i18n.t('letterMail.to') }}</label>
+                <label class="field-label" [attr.for]="kind() + '-to'">{{
+                  i18n.t('letterMail.to')
+                }}</label>
                 <input
-                  id="letter-to"
+                  [id]="kind() + '-to'"
                   type="email"
                   required
                   maxlength="254"
@@ -91,11 +95,11 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
                 />
               </div>
               <div class="field">
-                <label class="field-label" for="letter-subject">{{
+                <label class="field-label" [attr.for]="kind() + '-subject'">{{
                   i18n.t('letterMail.subject')
                 }}</label>
                 <input
-                  id="letter-subject"
+                  [id]="kind() + '-subject'"
                   required
                   maxlength="200"
                   autocomplete="off"
@@ -104,18 +108,22 @@ const OPEN_PLACE = /…{2,}|\.{5,}/;
                 />
               </div>
               <div class="field">
-                <label class="field-label" for="letter-text">{{ i18n.t('letterMail.text') }}</label>
+                <label class="field-label" [attr.for]="kind() + '-text'">{{
+                  i18n.t('letterMail.text')
+                }}</label>
                 <textarea
-                  id="letter-text"
+                  [id]="kind() + '-text'"
                   rows="14"
                   required
                   maxlength="10000"
-                  [attr.aria-describedby]="openPlaces() ? 'letter-open' : null"
+                  [attr.aria-describedby]="openPlaces() ? kind() + '-open' : null"
                   [value]="text()"
                   (input)="change(text, $any($event.target).value)"
                 ></textarea>
                 @if (openPlaces()) {
-                  <span id="letter-open" class="small">{{ i18n.t('letterMail.openPlaces') }}</span>
+                  <span [id]="kind() + '-open'" class="small">{{
+                    i18n.t('letterMail.openPlaces')
+                  }}</span>
                 }
               </div>
               @if (confirming()) {
@@ -214,6 +222,8 @@ export class LetterMail {
   readonly kind = input.required<LetterKind>();
   /** The site, complaint, invoice, quotation version or contract the letter is about. */
   readonly subjectId = input.required<string>();
+  /** Names the button and the part; two letters about one record can stand on one page. */
+  readonly label = input<MessageKey>('letterMail.title');
   /** The subject and the text to start from; the office may change both. */
   readonly title = input.required<string>();
   readonly paragraphs = input.required<readonly string[]>();

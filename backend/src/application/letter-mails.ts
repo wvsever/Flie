@@ -1,8 +1,8 @@
 /**
  * Letters an administrator e-mails from Flie through the installation's mail provider (ADR 0190):
  * the invitation to look at the street (BC54), the papers about a complaint (BC64), the reminder
- * of an invoice (BC66), the question about a quotation (BC69) and the reminder that a maintenance
- * contract renews (BC76). Anyone else gets 404. Nothing goes out by itself: a person presses send
+ * of an invoice and the letter with interest and costs (BC66), the question about a quotation (BC69)
+ * and the reminder that a maintenance contract renews (BC76). Anyone else gets 404. Nothing goes out by itself: a person presses send
  * for one letter to one address. It works only while the
  * company choice `letterMails` is on and a provider is configured. A letter is written down before
  * the provider is called; without an answer nobody claims that it was sent.
@@ -42,7 +42,8 @@ export interface StoredLetterMail extends LetterMail {
 
 /** What decides whether a letter about a record may go now. */
 export interface LetterFacts {
-  /** The site is archived, the quotation no longer waits, or the contract will not renew. */
+  /** The site is archived, the quotation no longer waits, the contract will not renew, or the law
+   * lets the company ask no interest or costs yet. */
   readonly closed: boolean;
   /** For an invoice only. */
   readonly disputed: boolean;
@@ -76,6 +77,7 @@ const CLOSED: Readonly<Record<LetterKind, string>> = {
   'payment-reminder': 'nothing-open',
   'quotation-question': 'not-waiting',
   'contract-renewal': 'not-renewing',
+  'late-claim': 'no-claim',
 };
 
 export interface LetterMailDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
@@ -154,10 +156,14 @@ async function mayGo(
     'payment-reminder': choices.customerPayments,
     'quotation-question': true,
     'contract-renewal': choices.maintenanceRegister,
+    'late-claim': choices.customerPayments,
   };
   if (!choices.letterMails || !registers[kind])
     return fail({ kind: 'conflict', reason: 'switched-off' });
   if (deps.mail === null) return fail({ kind: 'conflict', reason: 'mail-not-configured' });
+  // An invoice can be both; the dispute is what the office must hear first.
+  if (kind === 'late-claim' && facts.disputed)
+    return fail({ kind: 'conflict', reason: 'disputed' });
   if (facts.closed) return fail({ kind: 'conflict', reason: CLOSED[kind] });
   if (kind === 'payment-reminder') {
     if (facts.disputed) return fail({ kind: 'conflict', reason: 'disputed' });

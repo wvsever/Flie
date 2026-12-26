@@ -1359,6 +1359,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Remarques sur les apprentis pour les chefs de chantier',
     en: 'Notes about apprentices for supervisors',
   },
+  'choice.siteAccidentEntry': {
+    nl: 'Ongevallen gemeld op de werf',
+    fr: 'Accidents signalés sur chantier',
+    en: 'Accidents entered on site',
+  },
+  'choice.siteDamageEntry': {
+    nl: 'Schade en diefstal gemeld op de werf',
+    fr: 'Dommages et vols signalés sur chantier',
+    en: 'Damage and theft entered on site',
+  },
   'choice.flexiJobs': {
     nl: 'Flexi-jobbers',
     fr: 'Travailleurs en flexi-job',

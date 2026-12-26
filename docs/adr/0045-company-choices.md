@@ -255,3 +255,7 @@ Accepted by the agent on 26 December 2026 with the [amendment of ADR 0118](0118-
 ## Amendment: drivers correct their own trips (26 December 2026)
 
 Accepted by the agent on 26 December 2026 with the [amendment of ADR 0021](0021-vehicles-and-mileage.md#amendment-26-december-2026-a-driver-corrects-their-own-trip). One more line under what a worker's phone shows, off by default: whether drivers correct the readings of their own trips of the last 7 days (`workerTripCorrections`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: what supervisors enter on site (26 December 2026)
+
+Two more questions, off by default, each a row of `company_choice_values`: whether supervisors enter an accident (`siteAccidentEntry`, which needs `accidentLog` too) and damage or theft (`siteDamageEntry`) at their own sites ([ADR 0200](0200-entered-from-the-site.md)). A body without the fields keeps them as they are.

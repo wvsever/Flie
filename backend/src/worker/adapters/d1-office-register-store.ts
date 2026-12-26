@@ -91,7 +91,7 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
   /** Written after a change, only when that change was made; before a removal with `always`. */
   private audit(
     spec: RegisterSpec,
-    action: 'added' | 'changed' | 'removed',
+    action: 'added' | 'reported' | 'changed' | 'removed',
     id: string,
     actorId: string,
     at: string,
@@ -158,6 +158,7 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
     record: RegisterRecord,
     actorId: string,
     at: string,
+    action: 'added' | 'reported' = 'added',
   ): Promise<'added' | 'duplicate' | 'full' | RegisterRefusal> {
     const names = columns(spec);
     try {
@@ -171,7 +172,7 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
              ON CONFLICT (id) DO NOTHING`,
           )
           .bind(...names.map(([name]) => record[name] ?? null), record.id, at, at, spec.max),
-        this.audit(spec, 'added', record.id, actorId, at),
+        this.audit(spec, action, record.id, actorId, at),
         ...(spec.keepsPlaces ? this.places(record.id, at) : []),
       ]);
       if (changed(result)) return 'added';

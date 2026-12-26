@@ -310,8 +310,10 @@ import { D1HazardousProductStore } from './adapters/d1-hazardous-product-store';
 import * as wasteRemovals from '../application/waste-removals';
 import { D1WasteRemovalStore } from './adapters/d1-waste-removal-store';
 import * as accidentLog from '../application/accident-log';
+import * as siteReports from '../application/site-reports';
 import * as installedDevices from '../application/installed-devices';
 import { D1AccidentStore } from './adapters/d1-accident-store';
+import { D1SiteReportStore } from './adapters/d1-site-report-store';
 import * as siteCondition from '../application/site-condition';
 import { D1SiteConditionStore } from './adapters/d1-site-condition-store';
 import * as officeRecords from '../application/office-records';
@@ -2533,6 +2535,31 @@ const ACCIDENT_HANDLERS = {
     (c) => accidentLog.removeAccident(accidentDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+const siteReportDeps = (c: Context): siteReports.SiteReportDeps => ({
+  ...officeDeps(c),
+  ...accidentDeps(c),
+  reports: new D1SiteReportStore(c.env.DB),
+  crewMessages: new D1CrewMessageStore(c.env.DB),
+});
+
+/** Accidents, damage and theft a supervisor enters from the site (BC37, BC73, ADR 0200). */
+const SITE_REPORT_HANDLERS = {
+  'siteReports.list': siteRead(
+    (c) => siteReports.listSiteReports(siteReportDeps(c), c.actor),
+    (value) => value,
+  ),
+  'worksite.report.form': siteRead(
+    (c) =>
+      siteReports.siteReportForm(siteReportDeps(c), c.actor, id(c), c.url.searchParams.get('day')),
+    (value) => value,
+  ),
+  'worksite.report.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteReports.addSiteReport(siteReportDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 function deviceDeps(c: Context): installedDevices.InstalledDeviceDeps {
@@ -6103,6 +6130,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...HAZARDOUS_PRODUCT_HANDLERS,
   ...WASTE_REMOVAL_HANDLERS,
   ...ACCIDENT_HANDLERS,
+  ...SITE_REPORT_HANDLERS,
   ...MAINTENANCE_HANDLERS,
   ...SERVICE_JOB_HANDLERS,
   ...ENERGY_EVIDENCE_HANDLERS,
