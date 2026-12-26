@@ -8,7 +8,7 @@ This round corrected 18 records with open findings from earlier rounds and gave 
 
 The first review covered 99 records: 76 passed, 20 needed a correction, 2 had to be split, 1 had to be merged. It made 0 CRITICAL, 28 MAJOR and 69 MINOR findings.
 
-In total 78 existing records changed and 30 are new. 11 records were split and 2 merged into another record. Fresh sessions read the changed and new records again; 46 of the 94 active ones have a PASS on their current text.
+In total 78 existing records changed and 31 are new. 11 records were split and 2 merged into another record. Fresh sessions read the changed and new records again; 93 of the 95 active ones have a PASS on their current text.
 
 | Session | Readings | PASS | Correction or split needed |
 |---|---:|---:|---:|
@@ -19,6 +19,9 @@ In total 78 existing records changed and 30 are new. 11 records were split and 2
 | `run-opus-round9-20261226-e` | 24 | 23 | 1 |
 | `run-opus-round9-20261226-f` | 23 | 20 | 3 |
 | `run-opus-round9-20261226-g` | 29 | 28 | 1 |
+| `run-opus-round9-20261226-h` | 19 | 16 | 3 |
+| `run-opus-round9-20261226-i` | 21 | 21 | 0 |
+| `run-opus-round9-20261226-j` | 24 | 23 | 1 |
 
 Sessions a to d read records for the first time in this format. The later sessions read corrected and new records, some more than once.
 
@@ -35,7 +38,7 @@ Sessions a to d read records for the first time in this format. The later sessio
 
 ## Limits
 
-- 9 findings are not applied: [lk-58321b3f](../propositions/lk-58321b3f-7a77-4fd9-b729-72c014a0ad52.json) (MINOR COVERAGE), [lk-0acfdf22](../propositions/lk-0acfdf22-3c6e-4598-9c73-03c32d8da3bb.json) (MINOR COVERAGE), [lk-7560e569](../propositions/lk-7560e569-cdc6-4dd4-aa3b-a51291621e6c.json) (MINOR ATOMICITY), [lk-7560e569](../propositions/lk-7560e569-cdc6-4dd4-aa3b-a51291621e6c.json) (MINOR COVERAGE), [lk-2333cbeb](../propositions/lk-2333cbeb-0b27-42fb-b455-42857c7c7fd8.json) (MINOR EXCEPTIONS), [lk-6126d818](../propositions/lk-6126d818-c75c-4686-bdb4-24c27cba64e7.json) (MINOR ATOMICITY), [lk-6126d818](../propositions/lk-6126d818-c75c-4686-bdb4-24c27cba64e7.json) (MINOR CONDITIONS), [lk-cf989c88](../propositions/lk-cf989c88-464b-4485-9fbe-78a1c9da1f4b.json) (MINOR EVIDENCE), [lk-886fc37c](../propositions/lk-886fc37c-44b9-42e0-9944-c8a66a2322d5.json) (MINOR ATOMICITY).
+- 14 findings are not applied: [lk-58321b3f](../propositions/lk-58321b3f-7a77-4fd9-b729-72c014a0ad52.json) (MINOR COVERAGE), [lk-0acfdf22](../propositions/lk-0acfdf22-3c6e-4598-9c73-03c32d8da3bb.json) (MINOR COVERAGE), [lk-7560e569](../propositions/lk-7560e569-cdc6-4dd4-aa3b-a51291621e6c.json) (MINOR ATOMICITY), [lk-7560e569](../propositions/lk-7560e569-cdc6-4dd4-aa3b-a51291621e6c.json) (MINOR COVERAGE), [lk-2333cbeb](../propositions/lk-2333cbeb-0b27-42fb-b455-42857c7c7fd8.json) (MINOR EXCEPTIONS), [lk-6126d818](../propositions/lk-6126d818-c75c-4686-bdb4-24c27cba64e7.json) (MINOR ATOMICITY), [lk-6126d818](../propositions/lk-6126d818-c75c-4686-bdb4-24c27cba64e7.json) (MINOR CONDITIONS), [lk-cf989c88](../propositions/lk-cf989c88-464b-4485-9fbe-78a1c9da1f4b.json) (MINOR EVIDENCE), [lk-886fc37c](../propositions/lk-886fc37c-44b9-42e0-9944-c8a66a2322d5.json) (MINOR ATOMICITY), [lk-e69b5b1e](../propositions/lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d.json) (MINOR TIME), [lk-8e4a0b34](../propositions/lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558.json) (MINOR ATOMICITY), [lk-1b320aad](../propositions/lk-1b320aad-917a-4ce2-ab4c-62886aa5b353.json) (MINOR ATOMICITY), [lk-f8d145c1](../propositions/lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d.json) (MINOR COVERAGE), [lk-f0e4a3ab](../propositions/lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1.json) (MINOR COVERAGE).
 - One optional suggestion, to split lk-8e4a0b34, was dismissed with a reason.
 - **Unresolved:** the archive does not settle from when the Brussels code speaks of an "EPB expert" (lk-9a6194a1). The ordinance of 7 March 2024 is needed.
 - Not checked: whether ORES, Fluvius and Synergrid still use the archived editions of their documents. They are operator rules, not law.
@@ -362,3 +365,118 @@ Sessions a to d read records for the first time in this format. The later sessio
 | [lk-608832f4](../propositions/lk-608832f4-cb9a-47e7-88b2-d4505472b646.json) | PASS | MINOR EVIDENCE: The limitation calls the findings document "the only on-site document duty in the cited text". Art. 5/1, now cited as e10, holds a second one: the record of the joint staking-out during urgent repairs must also be consultable on site at all times (passage … |
 | [lk-9a6194a1](../propositions/lk-9a6194a1-56fa-41d3-9268-084844672c1a.json) | PASS | MINOR TIME: The start date of 1 April 2024 is supported by footnote (5), which is the footnote on the term "EPB-deskundige", and the note presents that term as in force from that date. The limitations say that exactly this point is unresolved and that the "EPB expert" … |
 | [lk-a202c2f2](../propositions/lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75.json) | PASS | MINOR ATOMICITY: The twice-weekly removal of non-reusable materials has its own addressee (utility company or client), its own frequency and its own exception, separate from the storage of materials around the works. The record explains only why the power of the City is kept … |
+
+## run-opus-round9-20261226-h
+
+- Family: Opus
+- Phase: FINAL_REVIEW
+- Package: lp-8e0cfb331df3af60d4233d57
+- Result: `lp-8e0cfb331df3af60d4233d57-FINAL_REVIEW-run-opus-round9-20261226-h.json`
+- Propositions passed:
+  - lk-1b320aad-917a-4ce2-ab4c-62886aa5b353
+  - lk-23a0e312-7f05-44d7-9680-bf5af9db2fbf
+  - lk-38da1e88-faff-4e86-b110-de6ff38154b3
+  - lk-3e463c4f-0b35-480e-982b-90b278e96a69
+  - lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951
+  - lk-73f26f21-e7e8-4d39-b795-82b525c9b610
+  - lk-83bb631a-c2fb-4d06-a552-220752360fa6
+  - lk-91c54c9c-bb98-4c92-b931-3dcf15e68ee2
+  - lk-9f3f0afc-f492-4280-b5d8-b7dfaa26ccad
+  - lk-a53b319d-0932-4b4d-ae05-f7ae4f165555
+  - lk-bd7c48b4-d73e-4cdc-93a9-d8ecc85baf8b
+  - lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded
+  - lk-d9564b8e-def1-4d94-ac51-f752340078f6
+  - lk-e8d19deb-d1e5-42cc-912d-831f6cfbd5c3
+  - lk-f794f3ea-34b3-4df2-b3db-c049970dce22
+  - lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d
+
+| Proposition | Verdict | Findings |
+|---|---|---|
+| [lk-a53b319d](../propositions/lk-a53b319d-0932-4b4d-ae05-f7ae4f165555.json) | PASS | MINOR GRAPH: The record gives only the operator rule. The binding R.T. Gaz has its own rules on the same subject, not mentioned: art. 10, § 2 (the URD tells the GRD immediately of any change to its installations that requires earlier information to be adapted) and art. … |
+| [lk-1b320aad](../propositions/lk-1b320aad-917a-4ce2-ab4c-62886aa5b353.json) | PASS | MINOR TIME: The 15-day payment deadline is used without its starting point or scope. Section IX.c (cited passage p-2b1a42446c288b18d374092c) says that invoices other than the connection invoice are payable within 15 days of receipt, with the operator's account credited … |
+| [lk-44f094b9](../propositions/lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951.json) | PASS | MINOR ACTOR: The prohibition is addressed to everyone but the GRD ('Le GRD peut seul...'), so the network user itself is covered too; the actor names only installers and others acting for the URD.<br>MINOR EXCEPTIONS: The cited passage p-45609e31677f25db33cc06f2 also says that specific operating agreements may be laid down in particular connection conditions; R.T. Gaz art. 55, § 3 likewise lets the connection contract contain derogating provisions. The record omits this. |
+| [lk-8e4a0b34](../propositions/lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558.json) | CORRECT | MAJOR EXCEPTIONS: The record presents the ban on interconnecting installations on separate connections as absolute. The binding R.T. Gaz, which section III.c.4 leaves unaffected and which prevails under section II of the same regulation, art. 58, forbids it only without the …<br>MINOR GRAPH: For installations that disturb the network, R.T. Gaz art. 56, § 3 requires the GRD to consult the URD on the strictly necessary changes and the periods; the record states only that the GRD sets requirements and deadlines. |
+| [lk-3e463c4f](../propositions/lk-3e463c4f-0b35-480e-982b-90b278e96a69.json) | PASS | MINOR CONDITIONS: The same safety paragraph (passage p-c5da4925239df7309a251fef) also requires materials that can easily cause sparks or feed a fire to be kept away from the meter; the record leaves this out. |
+| [lk-f794f3ea](../propositions/lk-f794f3ea-34b3-4df2-b3db-c049970dce22.json) | PASS | MINOR LOGIC: The first entry under exceptions is a prohibition (storage within 2 m; shared space with a boiler, transformer, compressor, fridge or freezer), not a derogation from the action. A reader or tool that treats exceptions as relief would misread it. |
+| [lk-d33c25fe](../propositions/lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7.json) | CORRECT | MAJOR CURRENCY: The improvement note says that the repeal of the 1971 royal decree in Flanders was added, but no limitation in this record states it, and the source limitation still presents art. 48 of that decree as the frame. The archived Flemish decree of 29 May 2026 (in … |
+| [lk-73f26f21](../propositions/lk-73f26f21-e7e8-4d39-b795-82b525c9b610.json) | PASS | MINOR ACTOR: The Flanders note says art. 72 of the decree of 29 May 2026 holds the conformity certificate, but not that it changes the person: there the distribution network user, not the installer, submits the certificate to the operator before a new or partly new … |
+| [lk-f8d145c1](../propositions/lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d.json) | PASS | MINOR CONDITIONS: For a level 2 defect of an appliance, air supply or flue the passage also orders that the meter valve is not closed and that a 'GEVAAR' sticker or card is put on the appliance; the record names the marking only for level 1 and does not say that the meter … |
+| [lk-2d98dc16](../propositions/lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380.json) | CORRECT | MAJOR MODALITY: The record says § 6.4 is phrased as an expectation and not as a duty. That holds only for the Dutch edition. The French edition of the same version 04/2005, archived as synergrid-g6-02-gas-non-conformity-2005-fr, says the finder 'a comme devoir de signaler …<br>MINOR SCOPE: The heading of § 6.4 limits it to persons who do not act on behalf of the network operator; the record says 'anyone', although the operator's agent follows §§ 6.1-6.2 instead. |
+
+## run-opus-round9-20261226-i
+
+- Family: Opus
+- Phase: FINAL_REVIEW
+- Package: lp-85ff0cfb4736fffa1d676c75
+- Result: `lp-85ff0cfb4736fffa1d676c75-FINAL_REVIEW-run-opus-round9-20261226-i.json`
+- Propositions passed:
+  - lk-2a894660-847c-4cfe-8a49-cebc8a0efa99
+  - lk-37ef2efb-d153-4bfa-93cb-4daf235fb4b7
+  - lk-7fdba60e-deff-407a-821e-34cf77f55aec
+  - lk-8b1df79f-2337-43ae-a52d-652a998c0ea8
+  - lk-9374de91-950d-4e0a-8011-c436338082de
+  - lk-949a9e54-3cf3-4107-8e81-fb83626c8446
+  - lk-9e8fe3f5-ff6b-4ee9-8d6b-c04394221414
+  - lk-a835d4a0-8022-449a-8ed9-a467a392c8ca
+  - lk-a976bdbe-0508-4601-9c79-0a623fb638e2
+  - lk-acec67a1-9522-4b24-8573-5fab8733978b
+  - lk-b2ee843e-4329-4339-8ce2-262e465bca76
+  - lk-bcace21f-f640-44e8-a436-4418fcfca9f9
+  - lk-c34917c0-a8cb-4672-87db-137564bc8555
+  - lk-c9fd8c4d-96a9-4839-bd58-6a246e793643
+  - lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa
+  - lk-db01a635-bcf5-43d6-a14c-595d5dd70379
+  - lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc
+  - lk-e58ef1b7-59c4-48b3-a891-3065cdbde058
+  - lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d
+  - lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1
+  - lk-fad4db37-a539-403d-b13a-65f742923bd3
+
+| Proposition | Verdict | Findings |
+|---|---|---|
+| [lk-eca2c988](../propositions/lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d.json) | PASS | INFO CURRENCY: The note says the extraction replaced degree and section signs with U+FFFD. The passages now show these signs correctly and the archived HTML holds no U+FFFD. |
+| [lk-d7d7bf6f](../propositions/lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa.json) | PASS | MINOR EXCEPTIONS: Art. 15, second and third paragraphs, attach conditions to two of the deviations: additional measures from the special technical provisions in the technical or economic case, and return of the service pipe to the art. 14 depth as close to the wall entry as … |
+| [lk-c9fd8c4d](../propositions/lk-c9fd8c4d-96a9-4839-bd58-6a246e793643.json) | PASS | MINOR COVERAGE: Art. 69 of the same decree holds a second certificate duty: after a gas smell report or incident, supply is restored only if, following renewal of the installation, a fire, an explosion or a shut-off ordered by the emergency services, the network user has and …<br>MINOR ACTOR: 'Normally the owner or occupant of the building' is not in the quoted text. Art. 2, 13° defines the distribution network user as the network user of the Energy Decree who injects gas into or takes gas from a distribution network.<br>MINOR CURRENCY: The note says the quotations avoid degree signs because the extraction replaced them, but e3 quotes '1°' and the archived page holds no replaced characters. |
+| [lk-f0e4a3ab](../propositions/lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1.json) | PASS | MINOR TIME: Art. 85 § 1 of the new Code (passage p-bfbcceeb26912ed24f025c9f) deems the road signs of the 1975 regulation, which include road markings (art. 56), to keep the same meaning as the corresponding signs of the Code until 1 January 2045. The record states only …<br>MINOR CURRENCY: The note says that of the 1975 regulation only arts. 2.2, 73.1 and 78 were read, while e15 quotes art. 73.4 and the title rests on it. |
+| [lk-7fdba60e](../propositions/lk-7fdba60e-deff-407a-821e-34cf77f55aec.json) | PASS | MINOR EVIDENCE: The title and the action state the C3 disc or the red light as equipment. The only quotation on the disc is the explanatory report (e10), and no quotation covers the red light. The rule itself is in art. 5 § 3, 1°, in the cited passage … |
+| [lk-e2995875](../propositions/lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc.json) | PASS | MINOR CURRENCY: The first sentence ('The two cases of § 1 are listed as 1° and 2° without a connecting word ...') is about art. 46 of the new Code, left over from the record that was split. This record states the 1975 text, which itself links the two cases with 'of', so the …<br>MINOR EVIDENCE: The condition that the lights are compulsory for tow trucks, tractors and some other vehicles cites e12, which holds only the restriction on use. |
+
+## run-opus-round9-20261226-j
+
+- Family: Opus
+- Phase: FINAL_REVIEW
+- Package: lp-db7d75a32fbeec6701ccd3e0
+- Result: `lp-db7d75a32fbeec6701ccd3e0-FINAL_REVIEW-run-opus-round9-20261226-j.json`
+- Propositions passed:
+  - lk-1b320aad-917a-4ce2-ab4c-62886aa5b353
+  - lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380
+  - lk-379fde12-3dcb-4558-9661-1dc4a13b8a7a
+  - lk-3e463c4f-0b35-480e-982b-90b278e96a69
+  - lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951
+  - lk-4ce43ed5-c465-4e78-b9aa-6ca1493e3a9d
+  - lk-73f26f21-e7e8-4d39-b795-82b525c9b610
+  - lk-7fdba60e-deff-407a-821e-34cf77f55aec
+  - lk-8321a951-93a7-4126-ab1c-725b165cc573
+  - lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558
+  - lk-9a6194a1-56fa-41d3-9268-084844672c1a
+  - lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75
+  - lk-a53b319d-0932-4b4d-ae05-f7ae4f165555
+  - lk-a76e0e73-a69d-4506-b867-cdd7498e3539
+  - lk-c9fd8c4d-96a9-4839-bd58-6a246e793643
+  - lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7
+  - lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa
+  - lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc
+  - lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d
+  - lk-eca2c988-5d5d-4f82-9adb-5b96df9d947d
+  - lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1
+  - lk-f794f3ea-34b3-4df2-b3db-c049970dce22
+  - lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d
+
+| Proposition | Verdict | Findings |
+|---|---|---|
+| [lk-e69b5b1e](../propositions/lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d.json) | PASS | MINOR TIME: The title attaches "new wording, applies from 1 January 2028" to art. 29(3) together with Annex II, Part 5. Art. 29(3) got its present wording from art. 1, point 13(b), of Regulation (EU) 2024/2865, which applies from 1 July 2026 (art. 2(2) as replaced by … |
+| [lk-608832f4](../propositions/lk-608832f4-cb9a-47e7-88b2-d4505472b646.json) | CORRECT | MAJOR EXCEPTIONS: The exception for urgent repairs leaves out the conditions on which it rests. It says only that urgent repairs are excluded from the bar on starting and that suitable protective measures must still be taken. Art. 5/1, first paragraph, allows an immediate …<br>MINOR ATOMICITY: The record joins the contractor's bar on starting, the trial trenches, the findings document drawn up by the transporter and the upkeep of the marking, and gives no reason for keeping them together. The action also makes the contractor the one who keeps the … |
+| [lk-8e4a0b34](../propositions/lk-8e4a0b34-d18c-4112-95be-6d2aab7c6558.json) | PASS | MINOR ATOMICITY: Section III.c.4 is recorded as one obligation although it holds three separate rules with different actors and triggers: the ban on connecting installations on separate connections, the responsibility of the customer with the duty of the GRD agent to report … |
+| [lk-1b320aad](../propositions/lk-1b320aad-917a-4ce2-ab4c-62886aa5b353.json) | PASS | MINOR ATOMICITY: The record joins three independent rules of sections IX.d, IX.e and IX.f: interest and recovery costs, interruption for non-payment, and correction of invoices. They have different triggers, periods and debtors, and no reason is given for keeping them … |
+| [lk-f8d145c1](../propositions/lk-f8d145c1-7aa7-40e9-b99f-4287b0c4a65d.json) | PASS | MINOR COVERAGE: For both levels § 6.2.2 also requires the breach to be written in the intervention report, of which the end user or delegate gets a copy and signs for receipt; at level 2 an information note on the non-conformity is fixed to the sealed meter or appliance. The … |
+| [lk-f0e4a3ab](../propositions/lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1.json) | PASS | MINOR COVERAGE: The definition gives the form of the markings and their effect on white longitudinal markings, but not their own meaning. Art. 73.1, second sentence, 73.2 and 73.3 give the orange continuous and broken lines, and the stud lines, the same meaning as the white … |

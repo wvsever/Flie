@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-32141debafff2fd20281aaef",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-9",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2eeb160028cac7a4d3e7250df35ac8558fea603f",
+  "startedAt": "2026-12-26T05:59:30Z",
+  "completedAt": "2026-12-26T05:59:58Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+    }
+  ],
+  "assigned": [
+    "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+    "lk-cbb03225-601b-494d-9d84-41969acb02c5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+      "inputSha256": "aff0ecdc3598cd08e3dbebae7eb197e4454f2a31c4f89b618958966026a63534",
+      "outputSha256": "d71cab2922a7cb46e5a60fbba8adf5bf4e2b8cbc8ce260fd5b440d49ed96de66",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round9-20261226-k f1] The action makes the contractor keep the findings document consultable on site. Art. 5, fourth paragraph, only says in the passive that the document is consultable there at all times, and the record's own limitation says that the text does not name who keeps it available. The title is neutral and correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Write in the action: \"signs the on-site findings document drawn up by the transporter, which must be consultable on site at all times\".",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The action no longer names the contractor as the keeper of the findings document, because the text names no one.",
+          "resolutionEvidence": [
+            "p-c218bbbc97c7ee129e09cb22",
+            "p-e306bcb22b1291ec6570a257",
+            "p-e2cbbd99ccae0ae2383355a6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-cbb03225-601b-494d-9d84-41969acb02c5",
+      "inputSha256": "baef04b8463455e9818cb8d9478e4430cc6ad26867ddc08cf112fc72dd008dd6",
+      "outputSha256": "f73adc445a73ebb9503c9c65146868eb6f405cc35382c66741212b19593ca6f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-k f1] The record says that urgent repair works are \"not defined in the cited passage\" and gives no criterion. The same decree defines the term in art. 1, 10° (passage p-e306bcb22b1291ec6570a257): any intervention in response to an incident that endangers the safety of persons or goods, or to maintain the public service, with examples (a leak in a water or gas pipe, interruption of a network, an electrical incident, the imminent risk of an incident on a cable or pipe, subsidence of the road). This definition decides who may use the exception to the bar in art. 5. Without it a reader takes the trigger to be undefined and may start ordinary hurried repairs under art. 5/1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from art. 1, 10° (\"elke interventie als reactie op een incident dat de veiligheid van personen of goederen in het gedrang brengt, of voor het behoud van de openbare dienstverlening\") and a condition that states this definition and its non-exhaustive examples. Delete the sentence \"What counts as urgent repair works is not defined in the cited passage\" and keep the second sentence of that limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The definitions of urgent repair works and manual work (art. 1, 10° and 11°) added.",
+          "resolutionEvidence": ["e11", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-k f2] The title presents mechanical removal of up to 25 cm as generally allowed. The text allows it only where manual work is not possible and following the instructions the transporter gave beforehand; the condition in the body is correct. Art. 1, 11° also defines manual work (no tools driven by an external energy source; a suction excavator with a soft head counts as manual), which the record does not mention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Title: \"where manual work is not possible, mechanical means may remove a top layer of at most 25 cm under the transporter's prior instructions, unless the transporter allows more\". Add the art. 1, 11° definition to the related condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The definitions of urgent repair works and manual work (art. 1, 10° and 11°) added.",
+          "resolutionEvidence": ["e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}
