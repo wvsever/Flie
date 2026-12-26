@@ -1,0 +1,2108 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T08:09:14Z",
+  "executorCommit": "1eeac4a8af2467c14b198ca3e7f22b4a632add80",
+  "requestCommit": "153a516ddc600ddf80abd777873ae2dbff328fa0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 739997389,
+   "processPeakRssBytes": 1115566080,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 739997069,
+   "waitedChildCpuNanoseconds": 4271000,
+   "waitedChildPeakRssBytes": 1115566080
+  },
+  "runAttempt": "1",
+  "runId": "51919522787",
+  "startedAt": "2026-12-26T08:09:14Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-6ff31a40-d056-464f-adcf-570bd2bc2a05",
+ "requestSha256": "17fa113212cdad3d1a93f15f8297d5d3214d14320ee87255f1b6f3516070c50d",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "a6054fe4b563e3383e47a2312d6781ae76691a7f44cbf7347abb71d930c9d753",
+   "digestVersion": "2",
+   "executorCommit": "1eeac4a8af2467c14b198ca3e7f22b4a632add80",
+   "mainCommit": "1eeac4a8af2467c14b198ca3e7f22b4a632add80",
+   "propositionDigests": {
+    "lk-07fde9d5-43cc-4389-8f09-8562242e5fac": "4ddb4dfaaedd277de885bca8b87ac2e28a1386fb109cb8e63c9f321133c097d1",
+    "lk-125e3268-f612-4694-9b06-826db98c575c": "9a0d05db2d7660a2d4d7c8a030434745b300f8fcc7b073c049553c12a0384a38",
+    "lk-2333cbeb-0b27-42fb-b455-42857c7c7fd8": "64821e2dc8292f011720fe7ea453719f59412d9fe72ef0de9077d52ce463a59d",
+    "lk-255f4b65-121b-48fc-9ac5-c722e33e6f15": "4647b63e58cedb7fe698b28d1b19ff2cff618347252260253b517c65e7080d72",
+    "lk-37120b31-b638-4e78-bfa9-6b0f24cf97c9": "8b188acb786f96ed25057b9197693f7151c7df065fe04afe2edd28a112299aea",
+    "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43": "649f2d45759e3cd4b5b095533146c7d1b6af34e15059705bcf0741de54f53ec7",
+    "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1": "d09c3205d5d7737f60556504ace1ccf36a626fc02f9169a1892ba8ab36b49ead",
+    "lk-6126d818-c75c-4686-bdb4-24c27cba64e7": "6372361b1fd43c9bda53714e151f32c6292a14b7a73526bcf70e92a2949f4c91",
+    "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5": "a45e1142d0e9b399c53a046266d632b896a0c7dbc136cfdcb95b2ee920e9f411",
+    "lk-965c3bc8-6927-4300-a8a6-944ea125e4b8": "1b590805bb4d7044d2834ce4960566d6a0265b9d0a063480c8ca84fb885d0b68",
+    "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa": "18c6c7532202728473dea8a982d1879e4dae2c5c4c0cde11cc8af8b9adfb4d6c",
+    "lk-dd1b76a7-b0d7-4937-8cb9-224e17d95a27": "8425912b285d19f6b74e4f8052b799442cd7ab5bfd3a3e6d471a36f02e3b6a7f",
+    "lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc": "89b1c7370461d0f3d2576ebb25c1e241e4fb747eee8f08ba70befda810e196e0",
+    "lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1": "da34f841ae772731dea8637e4217250f4ad92b252b818e267b344ceb6fc3fbb7",
+    "lk-f7ac6c08-8d95-4ea7-aaf6-3ae074f06107": "850c9648800c9a76e062cdaeea5f6816646a730e62db0d89e0e970fee9bfd075",
+    "lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108": "8aefd95ba0613c414033306146173bd20f1a358cf9f13e3ff3ed07a6827d67b9",
+    "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a": "46c50f6266974235772966f831a3999bc5f84e2cbd4c66336f9c8f8a9f7f6033",
+    "lk-f7ac6c0c-8d95-4ea7-aaf6-3ae074f0610b": "d7e5d30ce0a7f0ea75c83091bf458e98c0964e08bcaa3d3e611f248b45d7f0b3",
+    "lk-fae55ac3-69c5-4e1c-8ed1-2c04a5f8926b": "06ab494eb7dab6ca4bf45cc955dc6dd4a67d81aa4ac5511458678bac16dbc5b1"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "63983b750962bcd1560d25ee4c0385e07cb36c75b6b936f6e5bfffe1d7acf988",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "b190f7d279bdd1ffbc3350c12274172bfaccddb05ece10588085e8ea755e926e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b190f7d279bd; this record has 64821e2dc829",
+      "propositionId": "lk-2333cbeb-0b27-42fb-b455-42857c7c7fd8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "64821e2dc8292f011720fe7ea453719f59412d9fe72ef0de9077d52ce463a59d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c3559a434cb36770f19725d4",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c3559a434cb36770f19725d4",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c3559a434cb36770f19725d4",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c3559a434cb36770f19725d4",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b076a30d27b4784040e133c2",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b076a30d27b4784040e133c2",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b076a30d27b4784040e133c2",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b076a30d27b4784040e133c2",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-de276f42559add4c0b62e38b",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-de276f42559add4c0b62e38b",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-37703ac9ca0e77655c627255",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-fe3b92f504ac68991c54cb1c",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b076a30d27b4784040e133c2",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c3559a434cb36770f19725d4",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-c3559a434cb36770f19725d4",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2333cbeb-0b27-42fb-b455-42857c7c7fd8",
+    "valid": true
+   },
+   {
+    "currentDigest": "5f64e43219021160fca452b66cea218d1e6eb4722ece75b4657ab1373dd8c4e7",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5f64e4321902; this record has 6372361b1fd4",
+      "propositionId": "lk-6126d818-c75c-4686-bdb4-24c27cba64e7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6372361b1fd43c9bda53714e151f32c6292a14b7a73526bcf70e92a2949f4c91",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f9da01f43f752454131a34bd",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f9da01f43f752454131a34bd",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c61f0894bda2c23e776e8ae1",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c61f0894bda2c23e776e8ae1",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f0b2de0e91635f375c96de83",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f0b2de0e91635f375c96de83",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c61f0894bda2c23e776e8ae1",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f0b2de0e91635f375c96de83",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f9da01f43f752454131a34bd",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6126d818-c75c-4686-bdb4-24c27cba64e7",
+    "valid": true
+   },
+   {
+    "currentDigest": "218314711a64720afdd85110425c0a5cb0338b47ec2a065237c39b6d874c98bd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 218314711a64; this record has 9a0d05db2d76",
+      "propositionId": "lk-125e3268-f612-4694-9b06-826db98c575c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9a0d05db2d7660a2d4d7c8a030434745b300f8fcc7b073c049553c12a0384a38",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aec36169b0562a76aa9daf1f",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aec36169b0562a76aa9daf1f",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-125e3268-f612-4694-9b06-826db98c575c",
+    "valid": true
+   },
+   {
+    "currentDigest": "4506628fff5627d1f73a1fce6c30bc3283ee803dc521736804d1ceb5dad3e40b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4506628fff56; this record has 4647b63e58ce",
+      "propositionId": "lk-255f4b65-121b-48fc-9ac5-c722e33e6f15",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4647b63e58cedb7fe698b28d1b19ff2cff618347252260253b517c65e7080d72",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6f317df9ab9c2a829dd3bb3f",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6f317df9ab9c2a829dd3bb3f",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4610159d3ebe1733394d90a7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7aca8284f01699e612a0c91d",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f9586dd430c274c30d44e9b3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6f317df9ab9c2a829dd3bb3f",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-95a20ac8d1bf378c82a952e6",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-95a20ac8d1bf378c82a952e6",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-4610159d3ebe1733394d90a7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-4610159d3ebe1733394d90a7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-255f4b65-121b-48fc-9ac5-c722e33e6f15",
+    "valid": true
+   },
+   {
+    "currentDigest": "00364b625733f575dc4f38a0cdc728e35359d05f88247f56457defdb8878a4be",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 00364b625733; this record has d09c3205d5d7",
+      "propositionId": "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d09c3205d5d7737f60556504ace1ccf36a626fc02f9169a1892ba8ab36b49ead",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-673468fe55f099a96234de16",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-673468fe55f099a96234de16",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-673468fe55f099a96234de16",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e9fbe03aedf2336c234fad65",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e9fbe03aedf2336c234fad65",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-632cec2f0d94240eeccc779b",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-673468fe55f099a96234de16",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-673468fe55f099a96234de16",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4610159d3ebe1733394d90a7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d1598328f41fd4dd23bbbe33",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1",
+    "valid": true
+   },
+   {
+    "currentDigest": "7c90dfa419e7fae713175aa2bddf01781ee51d4ddffb9d9962932fb27211ed0b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7c90dfa419e7; this record has 8425912b285d",
+      "propositionId": "lk-dd1b76a7-b0d7-4937-8cb9-224e17d95a27",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8425912b285d19f6b74e4f8052b799442cd7ab5bfd3a3e6d471a36f02e3b6a7f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4503db820b44041184bcc409",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4503db820b44041184bcc409",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4503db820b44041184bcc409",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4610159d3ebe1733394d90a7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f9586dd430c274c30d44e9b3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4503db820b44041184bcc409",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4610159d3ebe1733394d90a7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4610159d3ebe1733394d90a7",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d1598328f41fd4dd23bbbe33",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dd1b76a7-b0d7-4937-8cb9-224e17d95a27",
+    "valid": true
+   },
+   {
+    "currentDigest": "34ed157f67c80d258c507dedef2019fbf4fe2976fc002a42be65272747c3a802",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 34ed157f67c8; this record has 850c9648800c",
+      "propositionId": "lk-f7ac6c08-8d95-4ea7-aaf6-3ae074f06107",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "850c9648800c9a76e062cdaeea5f6816646a730e62db0d89e0e970fee9bfd075",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ffc0f3590158c7e51d0f438d",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ffc0f3590158c7e51d0f438d",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ffc0f3590158c7e51d0f438d",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-01b63d64d35d06bd826c7a10",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9c820443c607e016e306e9c1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a2526581a2cfc5e15500786a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a2526581a2cfc5e15500786a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a9868fb69f7516fdea69d605",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-aa2edba3454e27b076a45e53",
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-aba26ade3d73dcc6e97f1073",
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-999d4913b9797b9ff332b9ae",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f7ac6c08-8d95-4ea7-aaf6-3ae074f06107",
+    "valid": true
+   },
+   {
+    "currentDigest": "969e2f8ada264bbc23e9ba97f9546b5d1f9cf7eb1ad705fede9fe470ef536cb7",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 969e2f8ada26; this record has 8aefd95ba061",
+      "propositionId": "lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8aefd95ba0613c414033306146173bd20f1a358cf9f13e3ff3ed07a6827d67b9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ffc0f3590158c7e51d0f438d",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-899ba0dd3f34f17e0d10ad56",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-01b63d64d35d06bd826c7a10",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9c820443c607e016e306e9c1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a2526581a2cfc5e15500786a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a2526581a2cfc5e15500786a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a9868fb69f7516fdea69d605",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-aa2edba3454e27b076a45e53",
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-aba26ade3d73dcc6e97f1073",
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-999d4913b9797b9ff332b9ae",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f7ac6c09-8d95-4ea7-aaf6-3ae074f06108",
+    "valid": true
+   },
+   {
+    "currentDigest": "789ea6c4e950a11b7a60b01c2c12250873eedbe02ca0dc2343eec79f509796f6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 789ea6c4e950; this record has 46c50f626697",
+      "propositionId": "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "46c50f6266974235772966f831a3999bc5f84e2cbd4c66336f9c8f8a9f7f6033",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-899ba0dd3f34f17e0d10ad56",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-899ba0dd3f34f17e0d10ad56",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-899ba0dd3f34f17e0d10ad56",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-01b63d64d35d06bd826c7a10",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9c820443c607e016e306e9c1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a2526581a2cfc5e15500786a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-a2526581a2cfc5e15500786a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-a9868fb69f7516fdea69d605",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-aa2edba3454e27b076a45e53",
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-aba26ade3d73dcc6e97f1073",
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f6d19ee175f54fe6a7e9e417",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a",
+    "valid": true
+   },
+   {
+    "currentDigest": "5da94081e93ed612e39386b510ebec6907cb4c316ac98cf100b795b374ca9320",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5da94081e93e; this record has d7e5d30ce0a7",
+      "propositionId": "lk-f7ac6c0c-8d95-4ea7-aaf6-3ae074f0610b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d7e5d30ce0a7f0ea75c83091bf458e98c0964e08bcaa3d3e611f248b45d7f0b3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-899ba0dd3f34f17e0d10ad56",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fc96a644bddd313f33e53f9f",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-01b63d64d35d06bd826c7a10",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9c820443c607e016e306e9c1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c106d4462bde3b3b7daf2d45",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a2526581a2cfc5e15500786a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a2526581a2cfc5e15500786a",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a9868fb69f7516fdea69d605",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-aa2edba3454e27b076a45e53",
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-aba26ade3d73dcc6e97f1073",
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f6d19ee175f54fe6a7e9e417",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f7ac6c0c-8d95-4ea7-aaf6-3ae074f0610b",
+    "valid": true
+   },
+   {
+    "currentDigest": "9564513b7b710b8a5a695307918b56f37d0edf6721b7beb04bad5a96a78c630e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9564513b7b71; this record has 18c6c7532202",
+      "propositionId": "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "18c6c7532202728473dea8a982d1879e4dae2c5c4c0cde11cc8af8b9adfb4d6c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a718193bf9291b4549621cc6",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a718193bf9291b4549621cc6",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a718193bf9291b4549621cc6",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a718193bf9291b4549621cc6",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a718193bf9291b4549621cc6",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a718193bf9291b4549621cc6",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d5d4db045e2f51231c3d332d",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a3bff387588df5961ecfb7b0",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5de30bf068699ea96e66a910",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5de30bf068699ea96e66a910",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-5de30bf068699ea96e66a910",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-5de30bf068699ea96e66a910",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-42ee725443127d536fc8cda7",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b18340795e56ad625a163684",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5de30bf068699ea96e66a910",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-5de30bf068699ea96e66a910",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-b18340795e56ad625a163684",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-63b97ce200a8237d7528ffbd",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-63b97ce200a8237d7528ffbd",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a9cfef29e3913ae28d84e8d2",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-c518a591c8b56810a9595ca2",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa",
+    "valid": true
+   },
+   {
+    "currentDigest": "c0b55cc255d6181a053f60e4674c97d62b4f8b9e20402b90dfc0c6086c86655c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c0b55cc255d6; this record has 8b188acb786f",
+      "propositionId": "lk-37120b31-b638-4e78-bfa9-6b0f24cf97c9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8b188acb786f96ed25057b9197693f7151c7df065fe04afe2edd28a112299aea",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e1483b934767d3b19ea2a7a5",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e1483b934767d3b19ea2a7a5",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e1483b934767d3b19ea2a7a5",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e1483b934767d3b19ea2a7a5",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-da66ec27b48244ef0bde6917",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e76976572aeebbd8240d5fb6",
+      "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-58768afad98d2f34d6656904",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-58768afad98d2f34d6656904",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-24475874ed3016d83e0b6570",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-24475874ed3016d83e0b6570",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-24475874ed3016d83e0b6570",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-37120b31-b638-4e78-bfa9-6b0f24cf97c9",
+    "valid": true
+   },
+   {
+    "currentDigest": "489c1aea01d00cf4d04ebbedf80a87e18851d3ad5796c1d7698cbc9ca0984f1f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 489c1aea01d0; this record has 649f2d45759e",
+      "propositionId": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "649f2d45759e3cd4b5b095533146c7d1b6af34e15059705bcf0741de54f53ec7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b7cb2155b23c965f37f6604c",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b7cb2155b23c965f37f6604c",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b7cb2155b23c965f37f6604c",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b7cb2155b23c965f37f6604c",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-908e323813b6c59e95cc188f",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-9f51124a03406ec6396b84fa",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-65e16fc07833258e45481ac0",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-da66ec27b48244ef0bde6917",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e76976572aeebbd8240d5fb6",
+      "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-58768afad98d2f34d6656904",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-58768afad98d2f34d6656904",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-24475874ed3016d83e0b6570",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-24475874ed3016d83e0b6570",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-1f32c1e63386cb9977778baa",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-58768afad98d2f34d6656904",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-24475874ed3016d83e0b6570",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-24475874ed3016d83e0b6570",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-24475874ed3016d83e0b6570",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-6dac62130161b98b16393e97",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+    "valid": true
+   },
+   {
+    "currentDigest": "debfa959178716b54eec38c188d8c0ad12deeb5cbe5ebcf7156831c608b9cd42",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest debfa9591787; this record has 4ddb4dfaaedd",
+      "propositionId": "lk-07fde9d5-43cc-4389-8f09-8562242e5fac",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4ddb4dfaaedd277de885bca8b87ac2e28a1386fb109cb8e63c9f321133c097d1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-47a0b23ea1202b2d0795436a",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-47a0b23ea1202b2d0795436a",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-47a0b23ea1202b2d0795436a",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-47a0b23ea1202b2d0795436a",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-47a0b23ea1202b2d0795436a",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-47a0b23ea1202b2d0795436a",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-47a0b23ea1202b2d0795436a",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-07fde9d5-43cc-4389-8f09-8562242e5fac",
+    "valid": true
+   },
+   {
+    "currentDigest": "c377b4a6ef6dda29bdc0d2b3438a8831fa0a33a574cad9fe38563f726d6d7b06",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c377b4a6ef6d; this record has a45e1142d0e9",
+      "propositionId": "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a45e1142d0e9b399c53a046266d632b896a0c7dbc136cfdcb95b2ee920e9f411",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d005a8d707b3a97f83022a68",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-37fd8d60cfa27614b9b7c4be",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-d005a8d707b3a97f83022a68",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-e306bcb22b1291ec6570a257",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+    "valid": true
+   },
+   {
+    "currentDigest": "a9603efac496cf2625405d4b6d774f049168103db5e352a83f7f4096ec0f0c11",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a9603efac496; this record has 1b590805bb4d",
+      "propositionId": "lk-965c3bc8-6927-4300-a8a6-944ea125e4b8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1b590805bb4d7044d2834ce4960566d6a0265b9d0a063480c8ca84fb885d0b68",
+    "evidence": [
+     {
+      "evidenceId": "e15",
+      "passageId": "p-bfbcceeb26912ed24f025c9f",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-56dbe99cd3e8b3551561e534",
+      "sourceId": "road-code-1975",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-965c3bc8-6927-4300-a8a6-944ea125e4b8",
+    "valid": true
+   },
+   {
+    "currentDigest": "500655eb3bcb16c7eb3628b2b669813efb44c29968a602e14db4662ec2574ab1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 500655eb3bcb; this record has 06ab494eb7da",
+      "propositionId": "lk-fae55ac3-69c5-4e1c-8ed1-2c04a5f8926b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "06ab494eb7dab6ca4bf45cc955dc6dd4a67d81aa4ac5511458678bac16dbc5b1",
+    "evidence": [
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bfbcceeb26912ed24f025c9f",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-74a1f81a7c238d45fdab3120",
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-74a1f81a7c238d45fdab3120",
+      "sourceId": "public-road-code-amendment-royal-decree-2026-06-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f08596d48fdd3e066d50d863",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f08596d48fdd3e066d50d863",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-3c8dc2e3a6d5f8cf88ecbd9b",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3c8dc2e3a6d5f8cf88ecbd9b",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-bfbcceeb26912ed24f025c9f",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-bfbcceeb26912ed24f025c9f",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fae55ac3-69c5-4e1c-8ed1-2c04a5f8926b",
+    "valid": true
+   },
+   {
+    "currentDigest": "938b016c3f18262618374c578f8650a95f13611b6ee8d2c843ed37ae73a1c131",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 938b016c3f18; this record has 89b1c7370461",
+      "propositionId": "lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "89b1c7370461d0f3d2576ebb25c1e241e4fb747eee8f08ba70befda810e196e0",
+    "evidence": [
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e203cc77dc0cc85c61220747",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e203cc77dc0cc85c61220747",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-e203cc77dc0cc85c61220747",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-e203cc77dc0cc85c61220747",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-e203cc77dc0cc85c61220747",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-0ea0792f6046419d413c6e50",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-b5f39022c3539bebdd0f242a",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-da66ec27b48244ef0bde6917",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-e76976572aeebbd8240d5fb6",
+      "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-f368821688ec54215b77d170",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-c6188d3a919beb78120e861f",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-c614d0e36d71bf36aad2cc34",
+      "sourceId": "walloon-public-road-code-decree-2025",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-12a6be73b4a69e73b9a7dfdc",
+      "sourceId": "walloon-public-road-code-decree-2025",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-e203cc77dc0cc85c61220747",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-e203cc77dc0cc85c61220747",
+      "sourceId": "road-code-1975",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e2995875-21d1-41ae-823e-eeb00b7c4bbc",
+    "valid": true
+   },
+   {
+    "currentDigest": "d4e4c16f3b31381a9af9f398946e41466480b924163093b3d1c21ce2c426028a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d4e4c16f3b31; this record has da34f841ae77",
+      "propositionId": "lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "da34f841ae772731dea8637e4217250f4ad92b252b818e267b344ceb6fc3fbb7",
+    "evidence": [
+     {
+      "evidenceId": "e12",
+      "passageId": "p-174e657f5f5b2d1a65501433",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-186b5b51ba86cadcc7612ea6",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-63e386793d173c824a48ba9a",
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-174e657f5f5b2d1a65501433",
+      "sourceId": "road-code-1975",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-bfbcceeb26912ed24f025c9f",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0ea0792f6046419d413c6e50",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-b5f39022c3539bebdd0f242a",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-da66ec27b48244ef0bde6917",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e76976572aeebbd8240d5fb6",
+      "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f368821688ec54215b77d170",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-c6188d3a919beb78120e861f",
+      "sourceId": "brussels-public-road-code-2024",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-c614d0e36d71bf36aad2cc34",
+      "sourceId": "walloon-public-road-code-decree-2025",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-12a6be73b4a69e73b9a7dfdc",
+      "sourceId": "walloon-public-road-code-decree-2025",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-174e657f5f5b2d1a65501433",
+      "sourceId": "road-code-1975",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f0e4a3ab-ec1d-4445-8dbd-c650d7095ef1",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 19
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 19,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 19,
+   "valid": 19
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
