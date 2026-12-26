@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
   "kind": "prohibition",
-  "title": "Royal decree of 21 September 1988 on works near transport pipelines, art. 5 (chapter II, from 1 July 2019): except for urgent repairs, works in a protected zone may not start before the contractor has received the useful information from all transporters concerned, and may only be carried out after the contractor, in the transporter's presence, has located the installation with trial trenches (proefsleuven) and taken all protective measures; the transporter may waive the trenches or its presence, not the protective measures; the transporter draws up an on-site findings document signed by contractor and transporter that must be available on site at all times, and the contractor keeps the marking of the pipeline route on site",
+  "title": "Royal decree of 21 September 1988 on works near transport pipelines, art. 5 (chapter II, from 1 July 2019; not for clients that are transporters or recognised operators of underground public-utility works, to whom chapter III applies): except for urgent repairs, works in a protected zone may not start before the contractor has received the useful information from all transporters concerned, and may only be carried out after the contractor, in the transporter's presence, has located the installation with trial trenches (proefsleuven) and taken all protective measures; the transporter may waive the trenches or its presence, not the protective measures; the transporter draws up an on-site findings document signed by contractor and transporter that must be available on site at all times, and the contractor keeps the marking of the pipeline route on site",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -105,17 +105,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Gedurende deze werken treft de bouwheer of zijn aannemer niettemin al de passende maatregelen ten einde de veiligheid en de goede instandhouding van de vervoerinstallaties te verzekeren."
+    },
+    {
+      "id": "e11",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3",
+      "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing wanneer de werken niet onder hoofdstuk III vallen."
+    },
+    {
+      "id": "e12",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3",
+      "passageId": "p-d005a8d707b3a97f83022a68",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing wanneer de bouwheer een vervoerder is of een uitbater van ondergrondse bouwwerken van openbaar nut erkend door de minister bevoegd voor Energie, of door zijn afgevaardigde."
     }
   ],
   "actor": {
-    "text": "The contractor carrying out works in a protected zone; the transporter(s) concerned for the findings document.",
-    "evidenceIds": ["e2", "e3", "e5"]
+    "text": "The contractor carrying out works in a protected zone for a client who does not fall under chapter III; the transporter(s) concerned for the findings document.",
+    "evidenceIds": ["e2", "e3", "e5", "e11", "e12"]
   },
   "action": {
     "text": "Does not start works in the protected zone until the useful available information from all transporters concerned has been received; carries out the works only after locating the installations by trial trenches in the transporter's presence and taking all protective measures; signs the on-site findings document drawn up by the transporter and keeps it consultable on site at all times; maintains the marking of the installation route on site as fixed in that document.",
     "evidenceIds": ["e2", "e3", "e5", "e7"]
   },
   "conditions": [
+    {
+      "text": "Chapter II, and so art. 5, applies only when the works do not fall under chapter III. Chapter III applies when the client is a transporter or a recognised operator of underground public-utility works (arts. 2 and 6); arts. 6/2 to 6/4 then hold the rules.",
+      "evidenceIds": ["e11", "e12"]
+    },
     {
       "text": "Protected zone: 15 m on either side of the installation, extended where works can harm the zone's stability or the installation's integrity.",
       "evidenceIds": ["e8"]
@@ -146,6 +170,7 @@
     "The decree concerns transport installations held under a transport permit under the Act of 12 April 1965 (the transporter, vervoerder, is the holder of a transport permit, art. 1, 5°); it is not a general rule for all underground cables and pipes. Regional plan-request systems (for example the Flemish KLIP decree) are separate instruments and are not read here; the identity of the designated central point application (art. 1, 8°) is not in the text.",
     "The obligation to keep the findings document consultable on site \"at all times\" is the only on-site document duty in the cited text; the decree does not say in which form (paper or digital) it is kept. Whether a digital copy on a phone satisfies \"te allen tijde raadpleegbaar op de plaats van de uitvoering van de werken\" was not established.",
     "LR5 improvement 2026-12-26: the waiver limited to the trial trenches and the presence of the transporter; the technical code and the protection duty during urgent repairs added.",
+    "LR5 improvement 2026-12-26: the scope of chapter II against chapter III (arts. 2 and 6) added.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, vehicle or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [

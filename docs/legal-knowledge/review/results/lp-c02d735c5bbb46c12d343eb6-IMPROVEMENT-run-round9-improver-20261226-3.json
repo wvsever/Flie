@@ -1,0 +1,691 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c02d735c5bbb46c12d343eb6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-3",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "53ba564798d232ba33c57d7f6ccf0c9cafb94483",
+  "startedAt": "2026-12-26T05:41:00Z",
+  "completedAt": "2026-12-26T05:41:30Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    },
+    {
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+    }
+  ],
+  "assigned": [
+    "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+    "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+    "lk-dfe85876-249f-403e-974d-230971cfc041",
+    "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+    "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+    "lk-538de26a-afd0-4dc7-9caf-dd69161b137a",
+    "lk-fc609774-2ed4-457a-a805-dad4eeb964f9",
+    "lk-e51cac0f-632b-46bf-a0c6-ca14bcb57f39",
+    "lk-4d339ce5-f22f-466e-98c9-e5bf589ee403",
+    "lk-bfdc859a-3b1a-4534-81fb-5b9f230adb90",
+    "lk-0c794476-255b-4aaa-b7bb-d0fdcbc8ae9c",
+    "lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75",
+    "lk-29780153-35e6-43d7-878a-aa8164d64394",
+    "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+      "inputSha256": "803ba04131c86b5cf5b28ed8b739643484ff1f1e3d2556933a6544e803ee42ab",
+      "outputSha256": "a63dc2eec73260ff722c57d13087a7aafb58ba1a5f4923d6d8ef162396c9731d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The scope rule of chapter II is missing. Art. 2 applies chapter II, and so art. 5, only when the works do not fall under chapter III; art. 6 puts works whose client is a transporter or a recognised operator of underground public utility works under chapter III. The title only says \"chapter II\" and the actor is every contractor in a protected zone. A contractor working for a utility operator would read that manual small planned works need the transporters' answer and trial trenches, while art. 6/3 § 2 allows them after notice without an answer. The sibling records on arts. 3 and 6/3 do state this scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a condition: art. 5 applies only when the works do not fall under chapter III, that is, when the client is not a transporter or a recognised operator of underground public utility works (arts. 2 and 6; passages p-d706e4d2bb6c0e5462a4b30c and p-d005a8d707b3a97f83022a68). For such clients arts. 6/2 to 6/4 apply. Say the same in the title and narrow the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The scope of chapter II against chapter III (arts. 2 and 6) added.",
+          "resolutionEvidence": ["e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+      "inputSha256": "7043b0b64d216ccda763d3c3adb2d5f7a2de6963a074240d15a62c0ba8c21c3a",
+      "outputSha256": "c377b4a6ef6dda29bdc0d2b3438a8831fa0a33a574cad9fe38563f726d6d7b06",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The record relies on \"a protected zone\" but does not say how wide it is under chapter III. Art. 1, 6° fixes it there at 15 m on either side, or a smaller width agreed between the transporter and the utility operator, without the extension that applies under chapter II.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a condition from art. 1, 6°: under chapter III the zone is 15 m on either side of the installation, or a smaller width agreed between the transporter and the utility operator.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The width of the protected zone under chapter III added.",
+          "resolutionEvidence": ["e12"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-e f2] Art. 6/3 § 1, first paragraph, literally says that §§ 1 and 2 apply to small planned works other than manual works, while § 2 opens with small planned works done manually. The record reads § 2 as the rule for manual works, which its wording supports, but does not mention the inconsistency in the archived text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation noting the literal scope sentence of § 1 and that the French text was not compared.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. The width of the protected zone under chapter III added.",
+          "resolutionEvidence": ["e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-dfe85876-249f-403e-974d-230971cfc041",
+      "inputSha256": "781d0a5af22e81635bc096163552b8586b372d74ff426ddfee2105c37c67af32",
+      "outputSha256": "7d41e520b708fecd5605dcd8827ed8e1dfaa437f7db9504a7444c16b54e1e07c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The record relies on \"a protected zone\" but does not say how wide it is under chapter III. Art. 1, 6° fixes it there at 15 m on either side, or a smaller width agreed between the transporter and the utility operator, without the extension that applies under chapter II.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add a condition from art. 1, 6°: under chapter III the zone is 15 m on either side of the installation, or a smaller width agreed between the transporter and the utility operator.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The width of the protected zone under chapter III added.",
+          "resolutionEvidence": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7cd03c10ae62bc1d5673e42f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+      "inputSha256": "53891357c3ff18bc78dfb8fc085be8a225a06bdd0ce6ffb0cb9ced5123857ea2",
+      "outputSha256": "c1b58e37e36803d2eb7a580d912707a7fd4e4ea7b2cbf1af4bd7255d6920d7a1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The note of 25 December 2026 says that the transitional rules for existing tanks (section 6.5.7) were not checked against this article, but the record now states and cites art. 6.5.7.1 as an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Remove that clause. Art. 6.5.7.2 only concerns the date of the next inspection of underground tanks.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. An outdated remark on the transitional rules removed.",
+          "resolutionEvidence": [
+            "p-708dcd5c53bb0456b9209ea1",
+            "p-0f774482b41e248fe316019b",
+            "p-ad2057b3fb29f367f1e29850"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+      "inputSha256": "61e0d8d6f81b0637650918470e89d4826f8603954d7df40f5d76118bdc619e5f",
+      "outputSha256": "3ed6574af70a9283ee4720b83af6a77349dda275491cd09dcc8ed3d136a1fda0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The limitations say that § 2 of art. 2.5.1 is not covered but are silent on § 3, under which the government may impose a quality framework on contractors for building and renovation works, in force from 1 April 2024. That is the paragraph closest to a construction company.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that § 3 (possible quality framework for contractors) is not covered here, or link the record that holds it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The reference to § 3 added.",
+          "resolutionEvidence": [
+            "p-b4aeea2df51ca56fb27ee22f",
+            "p-f49d2ab5f12ff3e1dbc031d2",
+            "p-3f1e6a806880c00e6b194740"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4aeea2df51ca56fb27ee22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49d2ab5f12ff3e1dbc031d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-538de26a-afd0-4dc7-9caf-dd69161b137a",
+      "inputSha256": "3561f58ec96d267aeaac278d023def19c0604bf88b6aca98299fa0a5bd716661",
+      "outputSha256": "4e82bd41066f5b063a58713619923c8caf3af54539c37ea0f9df6a295a7031b2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] Two limitations come from the split parent: \"Context (IX.b, e4)\" refers to evidence e4, which this record does not have, and the note on the commissioning hold concerns the sibling lk-fc609774.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the e4 reference and the commissioning-hold note, or point them to lk-fc609774.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. Remarks that belong to the sibling record on putting into service removed.",
+          "resolutionEvidence": ["p-6960a1cbd78d5d3a2991f1ec"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-fc609774-2ed4-457a-a805-dad4eeb964f9",
+      "inputSha256": "fd0fe9818d29f0198ab91347fd3631a8829101f6629bdcfe8207ff0e9fb24994",
+      "outputSha256": "eecbfc7b2373fef33f3dcba7b60e49c9c4e5f78f4ab24c1a6218a003b0a58cc4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] \"Kept in service only after full payment\" can be read as immediate disconnection. IX.e lets the operator interrupt for non-payment only after contact with the URD and fifteen days after the dispatch of a registered formal notice. The record does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation or condition with the procedure of IX.e (passages p-2b1a42446c288b18d374092c and p-a8fc55b9227d923639ae1752).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The interruption procedure of IX.e added and remarks that belong to the prepayment record removed.",
+          "resolutionEvidence": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-e f2] The limitations say that the IX.b invoicing sentence was moved out of the conditions and concerns the prepayment duty, but here it is a condition again, and the prepayment duty is in the sibling record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove these two parent notes or rewrite them for this record.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The interruption procedure of IX.e added and remarks that belong to the prepayment record removed.",
+          "resolutionEvidence": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8fc55b9227d923639ae1752",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e51cac0f-632b-46bf-a0c6-ca14bcb57f39",
+      "inputSha256": "9b76ca004c3478b860f2191512fc9aaf863f3c4640a0e3a9ec51904809d520a0",
+      "outputSha256": "c5f8ce0039df00f6b72539601cbc65880e785076adf31fa76edb11f5c7c7b0b9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The record says that art. 13.4.8 was not read, but that article is in the same archived source (version 1540878, from 21 March 2026). It sets notice by registered letter with reasons, thirty days for counter-arguments, after which the decision is final, payment within sixty days and a five-year limitation period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "State these terms of art. 13.4.8 briefly, or link a record that holds them, and drop \"it was not read for this record\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The procedure of art. 13.4.8 read and stated.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96a32c9eafa2c468cc641349",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4d339ce5-f22f-466e-98c9-e5bf589ee403",
+      "inputSha256": "ae293dbe3f3664bfb7703abf281ac9d35f8c530ca62a71a6c2b440ff3031d5c7",
+      "outputSha256": "f2ca0d570ab6e33d643cc89bc3db9348b26e690a35720f0295862a2c66ee36e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The record says that art. 13.4.8 was not read, but that article is in the same archived source (version 1540878, from 21 March 2026). It sets notice by registered letter with reasons, thirty days for counter-arguments, after which the decision is final, payment within sixty days and a five-year limitation period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "State these terms of art. 13.4.8 briefly, or link a record that holds them, and drop \"it was not read for this record\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The procedure of art. 13.4.8 read and stated.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96a32c9eafa2c468cc641349",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-bfdc859a-3b1a-4534-81fb-5b9f230adb90",
+      "inputSha256": "b5b71655eac9e68a2e582320f81ca3db692de56acdb09994aee433e4dfa84640",
+      "outputSha256": "c16616dd08a96d5c225d8928765702041f2ee720eab0540cc7be70df6d32f7aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The record says that art. 13.4.8 was not read, but that article is in the same archived source (version 1540878, from 21 March 2026). It sets notice by registered letter with reasons, thirty days for counter-arguments, after which the decision is final, payment within sixty days and a five-year limitation period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "State these terms of art. 13.4.8 briefly, or link a record that holds them, and drop \"it was not read for this record\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The procedure of art. 13.4.8 read and stated.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96a32c9eafa2c468cc641349",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0c794476-255b-4aaa-b7bb-d0fdcbc8ae9c",
+      "inputSha256": "976a3892458d84ee8f5045f921c54872b8e747ad0c99b86af87a61ae7cff9f78",
+      "outputSha256": "84c01b2c6fa0a832180e05fc4f92bb6a10d894a5877ec7dfd578d1a9aa5601be",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] Several limitations come from the parent and concern storage: the storage window and waste pick-up reminder, the stacking place, the removal after a standstill and the art. 59 working day. None of these is claimed here.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep only the notes on parking and refer to lk-a202c2f2 for storage.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. Remarks on storage that belong to the sibling record removed.",
+          "resolutionEvidence": ["p-28c65a554e44af7eabfbf693", "p-71377f919189b37521664418"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75",
+      "inputSha256": "b9ce88897e8a454f2163e09ef263c7926b5132b2eaaad1537879de0977d5fc69",
+      "outputSha256": "13fe556520cad6bde73e2106e44b262f0ee809d5333f631e52e9eb40102e089d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The actor adds \"and its contractor\" with e9 as evidence, but e9 puts the twice-weekly removal on the utility company or client only, and the summons and the costs also go to the client. The other storage sentences name no actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e12"],
+          "proposedCorrection": "Say that art. 38 names the utility company or client for the twice-weekly removal and the City as authority for removal ex officio; that the other sentences are impersonal; and that the contractor is reached in practice or by contract.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The addressees of each storage rule named, and the reason given for keeping the power of the City in this record.",
+          "resolutionEvidence": [
+            "p-28c65a554e44af7eabfbf693",
+            "p-40ebc12a29a94fcbca3a6684",
+            "p-71377f919189b37521664418"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round9-20261226-e f2] The City's power to summon, remove ex officio and recover costs has its own actor and trigger, yet it is a condition of the storage duty and no reason for keeping it here is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e20", "e21"],
+          "proposedCorrection": "Move it to its own record, or explain why it is kept with the storage duty.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The addressees of each storage rule named, and the reason given for keeping the power of the City in this record.",
+          "resolutionEvidence": [
+            "p-28c65a554e44af7eabfbf693",
+            "p-40ebc12a29a94fcbca3a6684",
+            "p-71377f919189b37521664418"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-29780153-35e6-43d7-878a-aa8164d64394",
+      "inputSha256": "9ba0aacf32568b2d4d96819b655f982e794c3312c2d7a83e4c508b96646715d1",
+      "outputSha256": "27277ac8fd6500e9328eb17a2c29b8ad3d6b0696d4fb98f239c270376f80d861",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The ban is impersonal (\"Het is verboden ... te vullen\") and must be displayed at the dispenser of self-service stations, so it also addresses the person who fills there. The actor names only the operator or the operator's appointee.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Say that the text names no addressee: the ban covers whoever fills, including a driver at a self-service station; the operator or appointee is named only for asking for the certificate, and the display duty rests on the station.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The addressees described as the text has them.",
+          "resolutionEvidence": [
+            "p-64ef32f62e7ec7914f0fd324",
+            "p-f3480a381e2960978446f584",
+            "p-91bc893f83584fa577bba9d1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64ef32f62e7ec7914f0fd324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+      "inputSha256": "6130846762fc331e8122d3e7e4485305ad4f700b58674f2a0995f04f8efa6187",
+      "outputSha256": "9b3b6f069e6e1c9a30cbe628ae456614ddd603e4424c5e2541b465cefc917dba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round9-20261226-e f1] The title announces questions 12 to 15, but only questions 13 and 14 and the Q2 request are stated. Question 12 (why the discharge is not classified in rubric 3.8) and question 15 (for rubric 3.8: description and effects of the discharge, expected concentrations of hazardous substances, impact calculation in the listed cases) are left out without notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Limit the title to questions 13 and 14 and the Q2 request, and add a limitation that questions 12 and 15 also have to be answered and are not covered, or link records that hold them.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The title limited to the questions that the record states; questions 12 and 15 named as not covered.",
+          "resolutionEvidence": [
+            "p-8ceb41955f3238539e2dced1",
+            "p-ad48a4af4c997e9ac0b3dca8",
+            "p-1e1387f6ab0fb476f20e5e6d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6129 none existed for these records. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}
