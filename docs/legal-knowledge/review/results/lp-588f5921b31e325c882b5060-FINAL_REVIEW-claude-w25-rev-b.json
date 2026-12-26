@@ -1,0 +1,404 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-588f5921b31e325c882b5060",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+  "startedAt": "2026-12-26T01:10:32Z",
+  "completedAt": "2026-12-26T01:17:07Z",
+  "assigned": [
+    "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e",
+    "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b",
+    "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+    "lk-c222253d-cf7f-44b2-bc62-b358df08778e",
+    "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e",
+      "inputSha256": "0d0f2418ab03bdf12975c6f29151c29f4ab45d8f692c39d4f99a1004cc56a698",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Paragraph 5 holds three normative sentences (cascade gate, pH/BOD5/suspended-solids limits for non-classified discharges, express plant-operator consent above 10 m3/h into the public sewer). They share actor and trigger and were replaced together by art. 47 of the decree of 21 June 2024, so keeping them in one threshold record is defensible, but the record does not explain the non-split as the atomicity probe asks.",
+          "proposedCorrection": "Add one limitation sentence explaining why the three sentences of paragraph 5 stay in one record (same actor and trigger, one replaced paragraph), or split the cascade gate and the 10 m3/h sewer condition from the discharge limits.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation says the non-classified reading rests on the wording and the part of VLAREM II and was not verified. Art. 46 of the decree of 21 June 2024 (commenced 8 April 2025 with arts. 44-47 by the ministerial decree of 30 September 2024) renamed section 6.2.2 'Niet-ingedeelde lozingen van hemelwater, van bemalingswater, ...'; both archived Codex copies show that heading. This supports the reading.",
+          "proposedCorrection": "Cite the section 6.2.2 heading as replaced by art. 46 of the decree of 21 June 2024 as support for the non-classified scope.",
+          "evidenceIds": ["e5", "e6"],
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27ddae99831f2ceaf0d166c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822db08c92b0ec348d5a46bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b1044a25c32b00e726f689d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0927fee846853838b956c29c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cafc00278df0126aa3c5101",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fafaac3c3276ca2d8722b8b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees (only Codex Vlaanderen consolidations were read)",
+        "Flemish government decree of 9 May 2008 (earlier wording of art. 6.2.2.1.2 paragraph 5 for discharges started before 8 April 2025): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0d0f2418ab03bdf12975c6f29151c29f4ab45d8f692c39d4f99a1004cc56a698",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-site dewatering whose discharge is not classified is common for Belgian construction companies in Flanders; the record names the discharger and keeps the classification question open.",
+        "blind": true
+      },
+      "notes": "Paragraph 5 text, art. 67 transition and 8 April 2025 commencement checked against the archived VLAREM II consolidations (incl. 13 December 2026), the decree of 21 June 2024 and the ministerial decree of 30 September 2024. No active duplicate found; art. 5.53.6.1.3 paragraph 5 is a separate article."
+    },
+    {
+      "propositionId": "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b",
+      "inputSha256": "e1d44de8a3412de7feaec673f6ddcca5de6a8eae9e975026d9f69c9666f1aeff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Paragraph 9 is impersonal ('Het is verboden ... te vullen'); at a self-service station the person filling may be a customer, not the operator or an appointee. The actor text narrows the prohibition.",
+          "proposedCorrection": "State the actor as anyone filling at the station, with the operator of the subrubric 16.4 installation responsible for compliance.",
+          "evidenceIds": ["e6"],
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d79e3cfab5097dc64ab6660",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04747077dacd459c98c6ed1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees (only Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "e1d44de8a3412de7feaec673f6ddcca5de6a8eae9e975026d9f69c9666f1aeff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates an LPG refuelling installation of subrubric 16.4; the record states this condition and leaves the classification of a given fuelling point open.",
+        "blind": false
+      },
+      "notes": "Art. 5.16.4.4.7 paragraph 9, art. 5.16.4.4.0 6 and art. 5.16.4.4.10 paragraph 2 read in the archived consolidation; the 13 December 2026 Codex table shows no later version. Split original lk-dd0cf62c is in SPLIT state; no active duplicate. Blind false: the record text describes earlier LR5 improvements, and while checking the split original for duplication its lifecycle note naming an earlier initial review was seen."
+    },
+    {
+      "propositionId": "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+      "inputSha256": "0397672267b386e0237f18624a772cc3cbfac78a8feba799d79b35acc81bd625",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-572f98e7f93f53e03073c68a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f61c82ddf76f187b9da439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2299fb3f49a03d011abafa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed2c2c1a5ff86665f3982d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees (only Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "0397672267b386e0237f18624a772cc3cbfac78a8feba799d79b35acc81bd625",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company storing flammable liquids under rubric 6.4 is reached only if the installation is class 1; the record keeps that class-1 question and the fuel's classification open.",
+        "blind": false
+      },
+      "notes": "Arts. 5.6.1.1.1, 5.6.1.1.7 and 4.1.4.2, rubrics 6.4 and 17.3.2.1.1 and the art. 1.1.2 definition checked; the decree of 6 September 2024 amends other articles of section 5.6.1 but not 5.6.1.1.1 or 5.6.1.1.7. Blind false: member listed in knownReviewExposure and the record text names an earlier Fable review.",
+      "dependencyDigests": {
+        "lk-ad3e1b94-394b-447d-a5f3-f3181d59fe07": "d725c01ca42de0a8458dfa4875d320db991b330c954a29aa4c6c9ba939b190a1"
+      }
+    },
+    {
+      "propositionId": "lk-c222253d-cf7f-44b2-bc62-b358df08778e",
+      "inputSha256": "828980ba0d745f90060dadcb7ecb9b618bb2985c6eee36189fae64792dcc5e6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f50a3374425bce14aea75a4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees (only Codex Vlaanderen consolidations were read)",
+        "Product rules that art. 5.16.4.4.7 paragraph 2, 2 means by the test date, stamp and retest term 'voorgeschreven in artikel 5.16.4.2.1' (not in archived art. 5.16.4.2.1; disclosed in the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "828980ba0d745f90060dadcb7ecb9b618bb2985c6eee36189fae64792dcc5e6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates an LPG refuelling installation of subrubric 16.4; the record states this condition and the permit derogation for in-company vehicles.",
+        "blind": false
+      },
+      "notes": "Paragraph 2 with 1 and 2, art. 5.16.4.4.0 opening words and 6, scope art. 5.16.4.1.1 and art. 5.16.4.2.1 read in the archived consolidation. No active duplicate. Blind false: the record text describes earlier LR5 improvements, and the split original's lifecycle note naming an earlier initial review was seen."
+    },
+    {
+      "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+      "inputSha256": "fa13c405184f22d06004a3e6485349ea910751de9b4d6e361d13a555ab09c22c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "Rubric 53 exception d also covers a dewatering carried out for an archaeological preliminary investigation under the Onroerenderfgoeddecreet, and includes useful use up to 5,000 m3 a year; the record's paraphrase omits both.",
+          "proposedCorrection": "Add the archaeological preliminary investigation alternative and the 5,000 m3 useful-use inclusion to the rubric 53 exception d paraphrase.",
+          "evidenceIds": ["e12", "e13"],
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 68 of the decree of 21 June 2024 has applications and notifications filed before a relevant amending provision decided on the classification list valid when they were filed. The record states which discharges are classified from the 3 November 2026 list without mentioning this transitional rule.",
+          "proposedCorrection": "Add a limitation that, under art. 68 of the decree of 21 June 2024, whether a permitted or notified discharge counts as classified may follow the classification list valid on its filing date.",
+          "evidenceIds": ["e23"],
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/6",
+          "explanation": "The integral water policy decree context (sanitation contract and written permission) is a separate subject already stated as a rule in lk-84133a1c-d40c-4a0c-886d-54385754537d; repeating it here makes the reference record broader than the scope of paragraph 5.",
+          "proposedCorrection": "Reduce the sanitation-contract part to a pointer to lk-84133a1c-d40c-4a0c-886d-54385754537d and keep only the statement that the plant operator's consent is set by paragraph 5.",
+          "evidenceIds": ["e14", "e15"],
+          "id": "f3",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822db08c92b0ec348d5a46bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b1044a25c32b00e726f689d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0927fee846853838b956c29c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42f094a977d869041f4ce8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cafc00278df0126aa3c5101",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fafaac3c3276ca2d8722b8b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of VLAREM II and its amending decrees (only Codex Vlaanderen consolidations were read)",
+        "Flemish government decree of 9 May 2008 (earlier wording of paragraph 5): not archived",
+        "Art. 1.1.2 definition of milieutechnische eenheid: not quoted in the record and not read here"
+      ],
+      "attestation": {
+        "propositionSha256": "fa13c405184f22d06004a3e6485349ea910751de9b4d6e361d13a555ab09c22c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-site dewatering in Flanders is core construction activity; the record sets out which dewatering discharges the paragraph 5 limits reach and leaves fact-dependent questions open.",
+        "blind": true
+      },
+      "notes": "Rubric 3 note 2 h, rubric 3.8 exclusions a-d and rubric 53 exception d read in the 3 November 2026 per-rubric sources; art. 5.53.6.1.1 and 5.53.6.1.3 (incl. paragraph 5) read; art. 2.6.2.1 of the water policy decree read in the cited passages. Reference record that points to the rule record; not a duplicate.",
+      "dependencyDigests": {
+        "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e": "0d0f2418ab03bdf12975c6f29151c29f4ab45d8f692c39d4f99a1004cc56a698"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.7
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}
