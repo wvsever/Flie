@@ -1,0 +1,716 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-438e919bc0488cc263c498cc",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T02:43:48Z",
+  "completedAt": "2026-12-26T02:47:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b"
+    }
+  ],
+  "assigned": [
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0007",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0011",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0012",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0014",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0018",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0019",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001a",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001b",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0007",
+      "inputSha256": "08a91ab692bccfeb60814e88bb7e5f11fc20dd823cf761fe80cb614c7634530d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0af81d151156b3b8cc50725d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 28 renewal, distinct rule"
+        },
+        {
+          "passageId": "p-9f04403be525c3644a10137e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 30 exchange"
+        },
+        {
+          "passageId": "p-ec7c391134630582e6f1f026",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 35(2) printouts, separate duty"
+        },
+        {
+          "passageId": "p-93c49f6942fd4bcef9ac5fa6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 26(2) ordinary residence"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2 definitions"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "08a91ab692bccfeb60814e88bb7e5f11fc20dd823cf761fe80cb614c7634530d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a driver of a Belgian construction company only when driving a vehicle within Art. 3 of Regulation 165/2014 (Regulation 561/2006 scope, no Member State exemption); the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 29(4) first sentence verified verbatim: driver requests replacement from ordinary-residence Member State within seven calendar days of damage, malfunction, loss or theft. Authority 8-working-day issue is a separate rule. One rule; no penalty stated."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+      "inputSha256": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 29(5) permits driving without a card for at most 15 calendar days (or longer to return the vehicle to the undertaking) with one proviso only: the driver can show he cannot present or use the card in that period. The Art. 35(2) printout duty is a separate obligation that applies whenever the card is damaged, defective, lost or stolen; the record presents it as a condition of the Art. 29(5) permission, which combines two rules and changes the Boolean logic (a missing printout would appear to remove the permission rather than be a separate infringement).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Remove conditions[1] and evidence e2-e4 from this record and state the Art. 35(2) printout and hand-recording duty in its own obligation record (no other record currently states it); keep conditions[0] as Art. 29(4) circumstances plus demonstrable inability to present or use the card.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The summary of Art. 35(2) omits that the start-of-journey printout must also carry the Art. 34(5)(b)(ii)-(iv) times and that at the end the driver hand-records other work, availability and rest not recorded by the tachograph since the first printout.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "In the separate Art. 35(2) record, state both printouts with all required entries, identification and signature.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0af81d151156b3b8cc50725d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7c391134630582e6f1f026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74dceaf0e2e68304a6702714",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 36 documents"
+        },
+        {
+          "passageId": "p-df2db74d0b8b34e1e274e169",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34 country symbols"
+        },
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34(5)(b) times referenced by Art. 35(2)(a)(ii)"
+        },
+        {
+          "passageId": "p-df90a8facb09d087c9dd5b32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34(5)(b) categories"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2 definitions"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a driver of a Belgian construction company only when driving a vehicle within Art. 3 of Regulation 165/2014 (Regulation 561/2006 scope, no Member State exemption); the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 29(5) wording, 15 calendar days and return-to-undertaking extension verified. Art. 35(2) printout duty bundled as a condition; split."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0011",
+      "inputSha256": "23445aba7f32510094414efeaea01844d257a5ecb8ac69f78a0f434c8e30a85f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 26(2) second subparagraph (persons with personal and occupational ties in different places, living alternately in two or more Member States: residence is the place of personal ties if they return there regularly; that condition lapses for a fixed-term assignment) is only pointed to in a limitation, not stated; the definition is also expressly limited to Art. 26 (\"In dit artikel\").",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the second-subparagraph rule as an exception with its own quotation, and note the definition is given for Art. 26.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93c49f6942fd4bcef9ac5fa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ce49504010cb6081c1cbc4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 26(7a)-(9)"
+        },
+        {
+          "passageId": "p-88d6af229c06efae5dd03e33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 25 and chapter V heading"
+        },
+        {
+          "passageId": "p-0af81d151156b3b8cc50725d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Arts. 28-29 use the same term"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2 definitions"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "23445aba7f32510094414efeaea01844d257a5ecb8ac69f78a0f434c8e30a85f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a driver of a Belgian construction company only when driving a vehicle within Art. 3 of Regulation 165/2014 (Regulation 561/2006 scope, no Member State exemption); the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 26(2) first subparagraph verified verbatim (185 days per calendar year, personal and occupational ties, or close personal ties)."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0012",
+      "inputSha256": "dee0adca0d3754db2aca2af51ff77784366433d7a8c19e4f3ce6b6d75db03c03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 35(1) requires the driver to keep a damaged driver card together with any replacement sheet; the record does not mention how this retention duty sits with the Art. 29(2) return duty, and the regulation sets no deadline for the return.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation that Art. 35(1) separately requires keeping a damaged card and that Art. 29(2) states no return deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0af81d151156b3b8cc50725d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7c391134630582e6f1f026",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 35(1) retention of damaged card"
+        },
+        {
+          "passageId": "p-9f04403be525c3644a10137e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 30"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2 definitions"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "dee0adca0d3754db2aca2af51ff77784366433d7a8c19e4f3ce6b6d75db03c03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a driver of a Belgian construction company only when driving a vehicle within Art. 3 of Regulation 165/2014 (Regulation 561/2006 scope, no Member State exemption); the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 29(2) first sentence verified verbatim; theft and loss reporting are separate rules."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0014",
+      "inputSha256": "97eb6b81bc75a776fb7be7ba0b80f5d9e4ae9542dabec847c57a7431d44a4450",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9d59b55bd15f713238df5fbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ce49504010cb6081c1cbc4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 26 end"
+        },
+        {
+          "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 28"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2(2)(f) driver card definition"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "97eb6b81bc75a776fb7be7ba0b80f5d9e4ae9542dabec847c57a7431d44a4450",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a driver of a Belgian construction company only when driving a vehicle within Art. 3 of Regulation 165/2014 (Regulation 561/2006 scope, no Member State exemption); the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 27(1) verified verbatim. Distinct from the Art. 27(2) one-card/own-card prohibition and the Art. 2(2)(f) definition records, so not a duplicate."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0018",
+      "inputSha256": "562c27fb4684b2f6351e3f0ffd3a3b97d5207981cb280462183132ba54950f6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81ea1865bb480c5a06a73166",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 31(5) and chapter VI heading"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 33 undertaking duties"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2 definitions"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "562c27fb4684b2f6351e3f0ffd3a3b97d5207981cb280462183132ba54950f6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as transport undertaking (own-account transport included) only for vehicles within Art. 3 of Regulation 165/2014; the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 32(1) both sentences verified verbatim; parallel duty for digital and analogue equipment, one rule. Art. 32(2)-(5) are stated in other records."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0019",
+      "inputSha256": "400dc97b92f6bba97de2ea2a56104a386c6038ec03514ae7c2aa8a26e1af6b81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 32"
+        },
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2 definitions"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "400dc97b92f6bba97de2ea2a56104a386c6038ec03514ae7c2aa8a26e1af6b81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as transport undertaking (own-account transport included) only for vehicles within Art. 3 of Regulation 165/2014; the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 33(1) second subparagraph verified verbatim: sufficient sheets and only approved models suited to the installed equipment."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001a",
+      "inputSha256": "5499ef52340fe5643072fc3439357f6f65d6f901df558e92075e733835e00983",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 32"
+        },
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2 definitions"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "5499ef52340fe5643072fc3439357f6f65d6f901df558e92075e733835e00983",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as transport undertaking (own-account transport included) only for vehicles within Art. 3 of Regulation 165/2014; the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 33(1) third subparagraph verified verbatim; actor undertaking and driver."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001b",
+      "inputSha256": "3d0f0d5d0712815e1c86c0b6c2421e57a7d9d9ded060655c436ce681fb17547b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 33"
+        },
+        {
+          "passageId": "p-df90a8facb09d087c9dd5b32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34(5)-(6)"
+        },
+        {
+          "passageId": "p-9d59b55bd15f713238df5fbe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 27(2) defective card ban, separate record"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2 definitions"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "3d0f0d5d0712815e1c86c0b6c2421e57a7d9d9ded060655c436ce681fb17547b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a driver of a Belgian construction company only when driving a vehicle within Art. 3 of Regulation 165/2014 (Regulation 561/2006 scope, no Member State exemption); the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 34(2) verified verbatim (unamended B text)."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001c",
+      "inputSha256": "f49fc917fe0248cde118c95dc986fb8d0620b05012db0c13ce329f0b2f4accc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 33"
+        },
+        {
+          "passageId": "p-df90a8facb09d087c9dd5b32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34(5)"
+        },
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope (Regulation 561/2006 vehicles, Member State exemptions)"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3(5) national extension"
+        },
+        {
+          "passageId": "p-04bc9560e46f9ed37d21638d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2 definitions"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48 application dates (and Art. 41/46/47 read in the archived HTML)"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated versions of Regulation (EU) No 165/2014 after 31 December 2024 and any later amending act: not archived, so currency after that date stays unknown.",
+        "Belgian national implementing measures (competent authority, procedure, sanctions under Art. 41) and Regulation (EC) No 561/2006 Art. 3/13 exemptions as applied in Belgium: not assessed for this record; scope for a specific construction vehicle stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "f49fc917fe0248cde118c95dc986fb8d0620b05012db0c13ce329f0b2f4accc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a driver of a Belgian construction company only when driving a vehicle within Art. 3 of Regulation 165/2014 (Regulation 561/2006 scope, no Member State exemption); the record states that limitation.",
+        "blind": true
+      },
+      "notes": "Art. 34(4) first subparagraph verified verbatim; the analogue multi-manning rule is a separate record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.6
+    }
+  ],
+  "notes": "Verified against the archived Dutch EUR-Lex consolidation of 31 December 2024 (M1 2020/1054, M2 2024/1230), read in full for Arts. 1-3, 25-36, 41, 46-48. Duplicate search over propositions found no record restating the same rules."
+}
