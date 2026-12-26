@@ -1,0 +1,403 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-edc2254d7d49f0f5bd57dc35",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-275"
+  },
+  "baseCommit": "ceb2894b97b27d82266fd707ea7d61d053c6017f",
+  "startedAt": "2026-12-26T17:13:48Z",
+  "completedAt": "2026-12-26T17:16:59Z",
+  "assigned": [
+    "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+    "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+    "lk-4b64ca25-66e1-4051-abcb-200758f78a60",
+    "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+    "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+    "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+      "inputSha256": "0482a43f0c16ce426b084514cc27be0f30a68a18527b371417b4b8d11e06b3df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Art. 113, third paragraph, point (c)(i) makes Chapter III, Section 2 apply from 2 December 2027 for Annex III systems; the single value 2028-08-02 is the later limb (c)(ii). Date-based search between those two days would treat the Annex III duty as not yet started. The timing field and the note both state the earlier date, and neither date has been reached, so nothing is hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Before 2 December 2027, split the record by classification route (Art. 6(2)/Annex III from 2027-12-02; Art. 6(1)/Annex I Section A from 2028-08-02).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c95c6f70291caf1e55973c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c22ea4e81264bdd1b658ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744, Official Journal text (read only as consolidated)"
+      ],
+      "notes": "Read Art. 2, 11, 16(a), 111, 113, Annex I and Annex IV point 1 in the consolidated text of 27 July 2026. Annex IV point 1(a) and (c) support the action. Art. 113(c) as replaced by M1 has two start dates; the recorded one is the later, so no part is dated too early. Art. 2(2) removes Annex I Section B products (machinery is point 21 there) and the note limits the 2028 date to Section A correctly. Art. 111(2) and the 2030 date for public-authority systems are stated. No end date seen.",
+      "attestation": {
+        "propositionSha256": "0482a43f0c16ce426b084514cc27be0f30a68a18527b371417b4b8d11e06b3df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: binds a construction company only if it is the provider, i.e. develops or has developed a high-risk AI system and puts it on the market or into service under its own name; a company that only uses bought AI is a deployer, not bound by this duty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1c0f7031-d78f-44a1-a8cd-89196b940e06",
+      "inputSha256": "c4934e6962602e1464b252f3816966bf2219d260f715f27c6c7884346a655628",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "1 July 2026 is the date of the consolidation, not the day the rule started. The wording is marked M2 (Regulation (EU) No 286/2011); Art. 3 of that act, read on EUR-Lex through a web extract, applies it to mixtures from 1 June 2015, the day on which Art. 62 also applies Title II to mixtures. The date is later than necessary; the note says so openly and the rule is not hidden today.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ],
+          "proposedCorrection": "Archive Regulation (EU) No 286/2011 and use 2015-06-01 with its Art. 3 and CLP Art. 62 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation (EU) No 286/2011, Art. 3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3efd81747f64b514160325d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) No 286/2011 is not archived; only its Art. 2-3 were checked, through a web extract of EUR-Lex"
+      ],
+      "notes": "Annex I point 3.1.3.2 stands under M2 and the next marker (B) starts only at 3.1.3.3, so the whole quoted rule is 2011 text, unchanged up to the 1 July 2026 consolidation. The single-route allowance needs both limbs (route followed for all ingredients and no data on several routes) and the record keeps both. Art. 4(1) and 4(6) are B text; 4(6) is correctly limited to an unchanged composition. The date is safe but late.",
+      "attestation": {
+        "propositionSha256": "c4934e6962602e1464b252f3816966bf2219d260f715f27c6c7884346a655628",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies when a company itself makes, imports or changes the composition of a mixture and places it on the market; a builder that uses purchased products relies on the supplier classification.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4b64ca25-66e1-4051-abcb-200758f78a60",
+      "inputSha256": "03c29a6e47cae2485eb951cbee1fa8a4d0655ee42de0fb2b50d9fe52279bf416",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The value is the consolidation date. The sentence on pictogram, signal word and hazard statements is M2 text; Art. 3 of Regulation (EU) No 286/2011 (EUR-Lex, web extract) applies it to mixtures from 1 June 2015, as Art. 62 does for Title III. Later than necessary, stated in the note, and the label rule is visible today.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Archive Regulation (EU) No 286/2011 and use 2015-06-01 with its Art. 3 and CLP Art. 62 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation (EU) No 286/2011, Art. 3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3efd81747f64b514160325d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) No 286/2011 is not archived; only its Art. 2-3 were checked, through a web extract of EUR-Lex"
+      ],
+      "notes": "The last sentence of point 3.1.3.2 supports the action literally: most severe category for pictogram and signal word, all applicable hazard statements. It is M2 text. Art. 4(4), B text, puts labelling on suppliers before placing on the market. Art. 61(7) and (8) and the 2024 amendments do not touch this sentence. The date is safe but late.",
+      "attestation": {
+        "propositionSha256": "03c29a6e47cae2485eb951cbee1fa8a4d0655ee42de0fb2b50d9fe52279bf416",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty is the supplier's; it matters to a construction company that resupplies mixtures, and otherwise as the label it finds on acutely toxic products on site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+      "inputSha256": "741434fa1966896d6ea7acd2a89bb8c876a4075252a9afbda604202d003f393d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The conditions are empty, while point 4.4.4.1 (e1) requires the table 4.4.1 elements only for substances and mixtures that meet the PMT or vPvM classification criteria. The title and the quotation show the limit, so the duty is not misread, but the structured field omits it.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the condition: the substance or mixture meets the criteria for classification as PMT or vPvM (Annex I, section 4.4).",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ab5be143e9220eee8f5cdea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b78ec5238529ccc199054db",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Delegated Regulation (EU) 2023/707 and its corrigendum of 18 November 2024 (read only as consolidated)"
+      ],
+      "notes": "Section 4.4 stands under marker M32 with C15 corrections in table 4.4.1. Points 4.4.4.2 and 4.4.4.3 set the start themselves: substances 1 May 2025, mixtures 1 May 2026. The rule quoted covers both, so 1 May 2026 is not too early for either; the note gives the substance date. The substance stock relief ended on 1 November 2026 and the mixture relief runs to 1 May 2028, both as the note says. C15 (18 November 2024) precedes the date. The mixture dates are absent from timing, but the note states them.",
+      "attestation": {
+        "propositionSha256": "741434fa1966896d6ea7acd2a89bb8c876a4075252a9afbda604202d003f393d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty is the supplier's; a construction company meets EUH450/EUH451 labels on substances and mixtures it buys, and is bound itself only if it supplies them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+      "inputSha256": "a511f96d8aca02463e27dd6a6528ebba0d07d61d01b843c3056ec747c561d5d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "1 July 2026 is the consolidation date. The permission is M12 text; Art. 3 of Regulation (EU) 2016/918 (EUR-Lex, web extract) applies it from 1 February 2018, with earlier voluntary use under Art. 2. The recorded date is later than necessary, but the note says the rule may be older and the permission is visible today.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Archive Regulation (EU) 2016/918 and use 2018-02-01 with its Art. 3 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation (EU) 2016/918, Art. 3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6d19ee175f54fe6a7e9e417",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2016/918 is not archived; only its Art. 2-3 and the item on point 2.8 were checked, through a web extract of EUR-Lex"
+      ],
+      "notes": "The last paragraph of Annex II point 2.8 stands under M12, directly after the M2 duty; the next marker (B) starts at 2.9. \"kan ... worden weggelaten\" is a permission and the record states it as one, only for the substance concerned. Points 2.4 and 2.5 (isocyanates, low-molecular epoxy) are B text. Dependency record lk-f7ac6c0b read, without review fields; its duty matches the first paragraph. The date is safe but late.",
+      "attestation": {
+        "propositionSha256": "a511f96d8aca02463e27dd6a6528ebba0d07d61d01b843c3056ec747c561d5d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to isocyanate foams and epoxy products common in construction: the supplier may omit EUH208 for that substance, so its absence on the label does not show that no sensitiser is present.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a": "46c50f6266974235772966f831a3999bc5f84e2cbd4c66336f9c8f8a9f7f6033"
+      }
+    },
+    {
+      "propositionId": "lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027",
+      "inputSha256": "cd13f432d898f4ef0f89e350dd7a792c234048762b36fdd3ece114abe420d580",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0b3355eee7dfeec6b5a7846",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bc7e291cf9ca9767e659e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3511dbd00ad5bf8f8be37f67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c859798c1e2c414a4bada513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c106d4462bde3b3b7daf2d45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2526581a2cfc5e15500786a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba26ade3d73dcc6e97f1073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "P314 row and point 3.9.4.1 with table 3.9.5 are B text for categories 1 and 2. The newest wording in the record is point 1.5.2.4.1 (M37): Annex I point 10 of Regulation 2024/2865, listed for 1 July 2026 in Art. 2(2) as replaced by Regulation 2025/2439. Art. 29(1), also used, is Art. 1 point 13 of the same act and is in the same list. No part starts later; the 2028 list (Art. 2(3a)) covers other points. The 125 ml relief covers only category 2 not supplied to the public, as recorded. Art. 61(7) relief to 1 July 2028 is stated correctly.",
+      "attestation": {
+        "propositionSha256": "cd13f432d898f4ef0f89e350dd7a792c234048762b36fdd3ece114abe420d580",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty is the supplier's; a construction company reads P314 on products classified STOT RE 1 or 2 that its workers use, and the record states no duty for a mere user.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.9,
+      "detail": "run by the remote factory executor at ceb2894b97b27d82266fd707ea7d61d053c6017f"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.6,
+      "detail": "run by the remote factory executor at ceb2894b97b27d82266fd707ea7d61d053c6017f"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ]
+}
