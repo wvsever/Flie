@@ -172,13 +172,19 @@ test('a supervisor records a round of the signs and a spill offline, and each ar
   await reminder.scrollIntoViewIfNeeded();
   await admin.screenshot({ path: 'test-results/sign-reminder.png' });
   await reminder.getByRole('link').first().click();
-  await admin.getByRole('button', { name: 'In order', exact: true }).click();
-  await expect(admin.getByText('A round is recorded today.')).toBeVisible();
-  const answered = admin.waitForResponse((response) =>
-    response.url().endsWith('/api/v1/missing-sign-rounds'),
+  // The page counts a round it still has to send, so wait until the server has it.
+  const saved = admin.waitForResponse(
+    (response) => response.url().endsWith('/sign-rounds') && response.request().method() === 'POST',
   );
+  await admin.getByRole('button', { name: 'In order', exact: true }).click();
+  expect((await saved).status()).toBe(201);
+  await expect(admin.getByText('A round is recorded today.')).toBeVisible();
+  const missing = await admin.evaluate(
+    async () => (await (await fetch('/api/v1/missing-sign-rounds')).json()) as unknown,
+  );
+  expect(missing).toEqual({ sites: [] });
   await admin.goto('/');
-  expect(await (await answered).json()).toEqual({ sites: [] });
+  await expect(admin.getByText('Working now', { exact: true })).toBeVisible();
   await expect(reminder).toHaveCount(0);
   await choose(admin, ['Rounds along the road signs', 'Pollution on site'], false);
   await admin.goto(`/sites/${HARBOUR}/pollution`);
