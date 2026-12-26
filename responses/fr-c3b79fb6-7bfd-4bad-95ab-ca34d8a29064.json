@@ -1,0 +1,526 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T10:12:14Z",
+  "executorCommit": "4c676817fecdbbc4c5c4f09647cb998e7482b4ab",
+  "requestCommit": "d579dd6da28302eb1d375d5dc991024a98d9a606",
+  "resourceUsage": {
+   "processCpuNanoseconds": 11212386927,
+   "processPeakRssBytes": 999149568,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 11212387029,
+   "waitedChildCpuNanoseconds": 1739654000,
+   "waitedChildPeakRssBytes": 999149568
+  },
+  "runAttempt": "1",
+  "runId": "51932660173",
+  "startedAt": "2026-12-26T10:11:59Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-c3b79fb6-7bfd-4bad-95ab-ca34d8a29064",
+ "requestSha256": "a0e531f8a5d4fdb6ad4e363a444511ea02bc68d0768fba68934a4006717b6a43",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "a0cc0945b24fe79e0a019829a7242226626b01a87cda4b38679c40c2ce17d1b1",
+   "digestVersion": "2",
+   "executorCommit": "4c676817fecdbbc4c5c4f09647cb998e7482b4ab",
+   "mainCommit": "4c676817fecdbbc4c5c4f09647cb998e7482b4ab",
+   "propositionDigests": {
+    "lk-0f84b621-94a9-427d-b472-3f1f94746028": "9354b2fba42b3e262559e8b13daba7cd39dbc39d74c8718e8f780c5e4c3e6bf0",
+    "lk-12fbfc6b-8bcc-4526-90cc-9e24b42dffe0": "d76bcca2f9716dd4d2f7b54776c3b79aa9d2a883cc9d41fce12918025c137c5f",
+    "lk-1ae83f8e-255f-459c-a603-9016966faed2": "35638674e38b6a817694806450287961d49d7c4bef6e4b4316c0a9b3c6694f14",
+    "lk-24fdfc70-f5f0-420d-b4a5-a4c3f0a21492": "5aa5b1ccdb3268710a781d8c4939554b0aa126fa8267c6602143d0699fc55942",
+    "lk-80a0d42b-69f2-4a28-a7cc-d1268f1e3b85": "889ccb272deaf7b66fc30ee96dfe891f4364dc17c6745601ec13e620f296d8d4",
+    "lk-8dbae19e-882c-420d-8c93-ba6c841e1cdf": "66874db58dbf2defd156c85ce81562c0759590bd0469eea5ad931601a6b6beac",
+    "lk-d1f098e2-236a-4b85-8f69-68e364f567cf": "855157f073c2cc603d1ed5ad668b041eab32072aab4e2e65129094ec19972a4f",
+    "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+    "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+    "lk-f794f3ea-34b3-4df2-b3db-c049970dce22": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4"
+   },
+   "sourcesDigest": "7d6cf6014bfd04f1d199d267d4bc76c03856652ebf0752d20f3697422267d608",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "e2aa567afd6b772b8d05f4eec68e8232b579cd24147e4187f16a5dcade7d9458",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "48ab5bd4d3eb9f7b655ac9f28656050f20eef3217cb8c09b2375326a7315bd75"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 95304fcc8aef; main is 4c676817fecd",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+    "diagnostics": [],
+    "digest": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-be827efa44a5df5c853cedc6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-a20c0c94d6f8a565594134e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9354b2fba42b3e262559e8b13daba7cd39dbc39d74c8718e8f780c5e4c3e6bf0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0f84b621-94a9-427d-b472-3f1f94746028",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "d76bcca2f9716dd4d2f7b54776c3b79aa9d2a883cc9d41fce12918025c137c5f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-12fbfc6b-8bcc-4526-90cc-9e24b42dffe0",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "35638674e38b6a817694806450287961d49d7c4bef6e4b4316c0a9b3c6694f14",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1ae83f8e-255f-459c-a603-9016966faed2",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "5aa5b1ccdb3268710a781d8c4939554b0aa126fa8267c6602143d0699fc55942",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-24fdfc70-f5f0-420d-b4a5-a4c3f0a21492",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "889ccb272deaf7b66fc30ee96dfe891f4364dc17c6745601ec13e620f296d8d4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-be827efa44a5df5c853cedc6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-be827efa44a5df5c853cedc6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5123295a1a0360ac519c424f",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a20c0c94d6f8a565594134e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-80a0d42b-69f2-4a28-a7cc-d1268f1e3b85",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "66874db58dbf2defd156c85ce81562c0759590bd0469eea5ad931601a6b6beac",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8dbae19e-882c-420d-8c93-ba6c841e1cdf",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "855157f073c2cc603d1ed5ad668b041eab32072aab4e2e65129094ec19972a4f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d1f098e2-236a-4b85-8f69-68e364f567cf",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bee87e466dc14756a786af95",
+      "sourceId": "ores-gas-meter-room-g04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
