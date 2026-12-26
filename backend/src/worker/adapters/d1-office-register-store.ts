@@ -1,5 +1,6 @@
 import type {
   OfficeDue,
+  OwnItem,
   OfficeRegisterStore,
   RegisterRecord,
   RegisterRefusal,
@@ -227,6 +228,18 @@ export class D1OfficeRegisterStore implements OfficeRegisterStore {
       )
       .bind(worksiteId)
       .all<SiteTool>();
+    return rows.results;
+  }
+
+  async itemsWith(workerId: string): Promise<OwnItem[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, kind, name, identifier, quantity, given_on AS givenOn FROM worker_items
+         WHERE worker_id = ? AND returned_on IS NULL
+         ORDER BY given_on DESC, name COLLATE NOCASE, id LIMIT 500`,
+      )
+      .bind(workerId)
+      .all<OwnItem>();
     return rows.results;
   }
 

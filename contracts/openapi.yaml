@@ -7093,6 +7093,40 @@ paths:
                           items: { type: string, format: date }
                           description: The dates its origin names; the origin itself is left out.
         '401': { $ref: '#/components/responses/Problem' }
+  /me/worker-items:
+    get:
+      operationId: getMyWorkerItems
+      summary: What the company handed to the signed-in member and is not back yet (BC72, ADR 0138).
+      description: >-
+        The member's own lines only, last handed over first. While the company choice workerItems or workerOwnItems is
+        off, or without a worker record, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: The member's own lines, at most 500.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, items]
+                properties:
+                  enabled: { type: boolean }
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, kind, name, identifier, quantity, givenOn]
+                      properties:
+                        id: { type: string, format: uuid }
+                        kind:
+                          {
+                            type: string,
+                            enum: [protective, clothing, key, phone, tool, badge, other],
+                          }
+                        name: { type: string }
+                        identifier: { type: [string, 'null'] }
+                        quantity: { type: integer }
+                        givenOn: { type: string, format: date }
+        '401': { $ref: '#/components/responses/Problem' }
   /me/weather-return:
     get:
       operationId: getMyWeatherReturn
@@ -16480,6 +16514,7 @@ paths:
                 workerEnergyPhoto: { type: boolean }
                 workerProductSheets: { type: boolean }
                 workerServiceJobs: { type: boolean }
+                workerOwnItems: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -24029,6 +24064,7 @@ components:
           workerEnergyPhoto,
           workerProductSheets,
           workerServiceJobs,
+          workerOwnItems,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -24185,6 +24221,11 @@ components:
           description: >-
             A worker reads the appliance or the complaint a work order of theirs was made for, and records the visit or
             the repair (BC57, BC64, ADR 0176); only while maintenanceRegister or afterSales is on too.
+        workerOwnItems:
+          type: boolean
+          description: >-
+            Workers read what the company handed to them and is not back (BC72, ADR 0138); GET /me/worker-items lists
+            it only while this and workerItems are both on.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]

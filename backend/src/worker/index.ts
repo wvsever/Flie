@@ -1165,6 +1165,10 @@ const SITE_HANDLERS = {
     (c) => myCatchUpRest(c.sites, c.actor),
     (value) => value,
   ),
+  'me.workerItems': siteRead(
+    (c) => officeRegisters.myWorkerItems(officeDeps(c), c.actor),
+    (value) => value,
+  ),
   'me.weatherReturn': siteRead(
     (c) => weatherStops.myWeatherReturn(c.sites, c.actor),
     (value) => value,

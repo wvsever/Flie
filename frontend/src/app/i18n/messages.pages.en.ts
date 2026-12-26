@@ -6785,6 +6785,8 @@ export const pagesEn = {
     'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
   'choices.workerScreens.serviceJobs':
     'Workers open the appliance or complaint of their work order, and record the visit or repair',
+  'choices.workerScreens.ownItems':
+    'Workers see what the company handed to them, once the office records it',
   'choices.workerScreens.productSheets':
     'Workers open the safety data sheets of their sites of today and of what is recorded in the van they drive',
   'choices.workerScreens.note':
@@ -10718,6 +10720,10 @@ export const pagesEn = {
   'workerItems.sign': 'Date and signature: ……………………………',
   'workerItems.source':
     'The employer provides protective equipment free of charge, and maintains and replaces it (Code on well-being at work, art. IX.2-3 and IX.2-20). Flie works out no deduction from a wage. Not checked by a specialist.',
+  'myItems.title': 'What you received from the company',
+  'myItems.number': 'number {number}',
+  'myItems.hint':
+    'This is what the office wrote down. Is something wrong, or did you hand it in? Tell the office.',
   'damage.title': 'Damage and theft',
   'damage.hint':
     'One file per event, with what the insurer asks: the facts, the amounts and photos.',
@@ -10840,7 +10846,7 @@ export const pagesEn = {
   'choices.workerItems.off': 'No: the office keeps it elsewhere',
   'choices.workerItems.on': 'Yes: the office records it per worker',
   'choices.workerItems.what':
-    'Per thing: the worker, the kind, a name and number, how many, and the days it was handed over and returned. Only administrators see it. It is part of a worker’s data export and erasure. If you choose No later, the lines are hidden, not deleted.',
+    'Per thing: the worker, the kind, a name and number, how many, and the days it was handed over and returned. Administrators see it; workers see their own lines only if you also switch that on under what a worker’s phone shows. It is part of a worker’s data export and erasure. If you choose No later, the lines are hidden, not deleted.',
   'choices.workerItems.law':
     'The employer provides protective equipment free of charge, and maintains and replaces it (Code on well-being at work, art. IX.2-3 and IX.2-20). We found no text that asks for this list. Not checked by a specialist.',
   'choices.workerItems.link': 'Open the list',

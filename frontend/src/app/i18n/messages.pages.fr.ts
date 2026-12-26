@@ -6978,6 +6978,8 @@ export const pagesFr: PageMessages = {
     'Les conducteurs voient jusqu’à quand le certificat de contrôle de leur véhicule est valable (sur la carte des trajets)',
   'choices.workerScreens.serviceJobs':
     'Les travailleurs ouvrent l’appareil ou la plainte de leur bon de travail, et notent la visite ou la réparation',
+  'choices.workerScreens.ownItems':
+    'Les travailleurs voient ce que l’entreprise leur a remis, dès que le bureau le note',
   'choices.workerScreens.productSheets':
     'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour et de ce qui est noté dans la camionnette qu’ils conduisent',
   'choices.workerScreens.note':
@@ -11006,6 +11008,10 @@ export const pagesFr: PageMessages = {
   'workerItems.sign': 'Date et signature : ……………………………',
   'workerItems.source':
     'L’employeur fournit gratuitement les équipements de protection, les entretient et les remplace (Code du bien-être au travail, art. IX.2-3 et IX.2-20). Flie ne calcule aucune retenue sur le salaire. Non vérifié par un spécialiste.',
+  'myItems.title': 'Ce que vous avez reçu de l’entreprise',
+  'myItems.number': 'numéro {number}',
+  'myItems.hint':
+    'C’est ce que le bureau a noté. Une erreur, ou l’avez-vous déjà rendu ? Dites-le au bureau.',
   'damage.title': 'Dommages et vols',
   'damage.hint':
     'Un dossier par événement, avec ce que l’assureur demande : les faits, les montants et des photos.',
@@ -11131,7 +11137,7 @@ export const pagesFr: PageMessages = {
   'choices.workerItems.off': 'Non : le bureau le tient ailleurs',
   'choices.workerItems.on': 'Oui : le bureau le note par travailleur',
   'choices.workerItems.what':
-    'Par objet : le travailleur, le type, un nom et un numéro, combien, et les jours de remise et de retour. Seuls les administrateurs le voient. Cela fait partie de l’export et de l’effacement des données d’un travailleur. Si vous choisissez Non plus tard, les lignes sont masquées, pas supprimées.',
+    'Par objet : le travailleur, le type, un nom et un numéro, combien, et les jours de remise et de retour. Les administrateurs le voient ; les travailleurs ne voient leurs propres lignes que si vous l’activez aussi sous ce que montre le téléphone d’un travailleur. Cela fait partie de l’export et de l’effacement des données d’un travailleur. Si vous choisissez Non plus tard, les lignes sont masquées, pas supprimées.',
   'choices.workerItems.law':
     'L’employeur fournit gratuitement les équipements de protection, les entretient et les remplace (Code du bien-être au travail, art. IX.2-3 et IX.2-20). Nous n’avons trouvé aucun texte qui demande cette liste. Non vérifié par un spécialiste.',
   'choices.workerItems.link': 'Ouvrir la liste',

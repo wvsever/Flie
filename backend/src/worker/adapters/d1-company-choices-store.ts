@@ -131,6 +131,7 @@ const ROW_FLAGS = [
   'teamWork',
   'workerProductSheets',
   'workerServiceJobs',
+  'workerOwnItems',
   'wasteRegister',
   'regionalFlemishAsbestos',
   'regionalFlemishDischarge',

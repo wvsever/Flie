@@ -6920,6 +6920,8 @@ export const pagesNl: PageMessages = {
     'Bestuurders zien tot wanneer het keuringsbewijs van hun voertuig geldig is (op de rittenkaart)',
   'choices.workerScreens.serviceJobs':
     'Werknemers openen het toestel of de klacht van hun werkbon, en registreren het bezoek of de herstelling',
+  'choices.workerScreens.ownItems':
+    'Werknemers zien wat het bedrijf hen meegaf, zodra het kantoor dat bijhoudt',
   'choices.workerScreens.productSheets':
     'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag en van wat genoteerd is in de bestelwagen waarmee ze rijden',
   'choices.workerScreens.note':
@@ -10909,6 +10911,10 @@ export const pagesNl: PageMessages = {
   'workerItems.sign': 'Datum en handtekening: ……………………………',
   'workerItems.source':
     'De werkgever geeft beschermingsmiddelen gratis, onderhoudt en vervangt ze (Codex over het welzijn op het werk, art. IX.2-3 en IX.2-20). Flie berekent geen inhouding op het loon. Niet nagekeken door een specialist.',
+  'myItems.title': 'Wat je van het bedrijf kreeg',
+  'myItems.number': 'nummer {number}',
+  'myItems.hint':
+    'Dit heeft het kantoor genoteerd. Klopt er iets niet, of gaf je het al terug? Zeg het aan het kantoor.',
   'damage.title': 'Schade en diefstal',
   'damage.hint':
     'Eén dossier per voorval, met wat de verzekeraar vraagt: de feiten, de bedragen en foto’s.',
@@ -11033,7 +11039,7 @@ export const pagesNl: PageMessages = {
   'choices.workerItems.off': 'Nee: het kantoor houdt het elders bij',
   'choices.workerItems.on': 'Ja: het kantoor noteert het per werknemer',
   'choices.workerItems.what':
-    'Per stuk: de werknemer, de soort, een naam en nummer, hoeveel, en de dagen van meegeven en teruggeven. Alleen beheerders zien het. Het zit in de gegevensexport en het wissen van een werknemer. Kiest u later Nee, dan worden de regels verborgen, niet verwijderd.',
+    'Per stuk: de werknemer, de soort, een naam en nummer, hoeveel, en de dagen van meegeven en teruggeven. Beheerders zien het; werknemers zien hun eigen regels alleen als u dat ook aanzet bij wat de telefoon van een werknemer toont. Het zit in de gegevensexport en het wissen van een werknemer. Kiest u later Nee, dan worden de regels verborgen, niet verwijderd.',
   'choices.workerItems.law':
     'De werkgever geeft beschermingsmiddelen gratis, onderhoudt en vervangt ze (Codex over het welzijn op het werk, art. IX.2-3 en IX.2-20). We vonden geen tekst die deze lijst vraagt. Niet nagekeken door een specialist.',
   'choices.workerItems.link': 'Lijst openen',
