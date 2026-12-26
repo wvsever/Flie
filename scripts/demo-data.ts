@@ -3075,6 +3075,8 @@ async function companyChoices(): Promise<{
     workerProductSheets: true,
     // And a technician notes the visit on the work order of an appliance or a complaint (BC57, BC64).
     workerServiceJobs: true,
+    // And workers read what the company handed to them (BC72).
+    workerOwnItems: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.

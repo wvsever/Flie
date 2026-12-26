@@ -633,6 +633,41 @@ describe('tools and things handed to workers', () => {
     await choose({ workerItems: false });
     expect((await api('DELETE', `${path}/${harness.id}`)).status).toBe(200);
   });
+
+  it('shows a worker their own things that are not back, only while the company chose both', async () => {
+    const path = '/me/worker-items';
+    const mine = async (cookie = employee) =>
+      json<{ enabled: boolean; items: Fields[] }>(await api('GET', path, undefined, cookie));
+    const hidden = { enabled: false, items: [] };
+    await choose({ workerItems: true });
+    const { id: own } = await row<{ id: string }>(
+      `SELECT id FROM workers WHERE user_id = '${DEMO.employee}'`,
+    );
+    const { id: other } = await row<{ id: string }>(
+      `SELECT id FROM workers WHERE id <> '${own}' LIMIT 1`,
+    );
+    const harness = await add('/worker-items', { ...item(), workerId: own });
+    await add('/worker-items', { ...item(), workerId: other, name: 'Of a colleague' });
+    await add('/worker-items', { ...item(), workerId: own, name: 'Back', returnedOn: today });
+    expect(await mine()).toEqual(hidden);
+    await choose({ workerOwnItems: true });
+    const { enabled, items } = await mine();
+    expect(enabled).toBe(true);
+    expect(items.map(({ id }) => id)).toEqual([harness.id]);
+    expect(Object.keys(items[0] ?? {}).sort()).toEqual([
+      'givenOn',
+      'id',
+      'identifier',
+      'kind',
+      'name',
+      'quantity',
+    ]);
+    // Somebody without a worker record, and nobody signed in.
+    expect((await mine(admin)).items).toEqual([]);
+    expect((await api('GET', path, undefined, '')).status).toBe(401);
+    await choose({ workerItems: false });
+    expect(await mine()).toEqual(hidden);
+  });
 });
 
 describe('damage files', () => {

@@ -235,3 +235,7 @@ Accepted by the agent on 24 December 2026 with [ADR 0198](0198-own-asbestos-remo
 ## Amendment: notes about apprentices for supervisors (25 December 2026)
 
 Chosen by the project owner on 25 December 2026, with the [amendment of ADR 0144](0144-apprentices.md#amendment-notes-for-supervisors-25-december-2026). One more card, off by default: whether supervisors see the day's notes about apprentices at their own sites (`apprenticeSiteNotes`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: a worker's own list of things received (26 December 2026)
+
+Accepted by the agent on 26 December 2026 with the [amendment of ADR 0138](0138-tools-and-items.md#amendment-what-a-worker-was-handed-for-that-worker-26-december-2026). One more line under what a worker's phone shows, off by default: whether workers see what the company handed to them (`workerOwnItems`, a row of `company_choice_values`). It needs `workerItems` too. A body without the field keeps its stored value.

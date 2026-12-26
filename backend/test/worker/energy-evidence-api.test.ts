@@ -132,8 +132,8 @@ describe('energy evidence of a project', () => {
       ['material', work.material, 0, 'Mineral wool 160 mm (demo)'],
       ['photo', work.photo, 0, 'Insulate the roof (demo)'],
     ]);
-    // Neither a price nor who booked it travels along.
-    expect(JSON.stringify(records)).not.toMatch(/4321|price|Robin/);
+    // Neither a price nor who booked it travels along. A random id may hold the same digits.
+    expect(JSON.stringify(records)).not.toMatch(/:"?4321\b|price|Robin/);
     const links = [
       { kind: 'delivery', recordId: delivered, line: 1 },
       { kind: 'photo', recordId: work.photo, line: 0 },

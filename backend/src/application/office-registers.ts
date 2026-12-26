@@ -26,6 +26,16 @@ export type RegisterRecord = RegisterFields & {
 /** `unknown`: a record it names does not exist. `taken`: another line already has its place. */
 export type RegisterRefusal = 'unknown' | 'taken';
 
+/** A thing the company handed to the worker who reads it. */
+export interface OwnItem {
+  readonly id: string;
+  readonly kind: string;
+  readonly name: string;
+  readonly identifier: string | null;
+  readonly quantity: number;
+  readonly givenOn: LocalDate;
+}
+
 /** Where a tool was, from a day the office typed, or else from when it was recorded. */
 export interface ToolPlace {
   readonly worksiteId: string | null;
@@ -68,6 +78,8 @@ export interface OfficeRegisterStore {
   toolPlaces(id: string): Promise<ToolPlace[] | null>;
   /** What is at a site and not gone, by name. */
   siteTools(worksiteId: string): Promise<SiteTool[]>;
+  /** What a worker was handed and did not return, newest first. */
+  itemsWith(workerId: string): Promise<OwnItem[]>;
   due(today: LocalDate): Promise<OfficeDue>;
 }
 
@@ -244,6 +256,24 @@ export async function listSiteTools(
     today: day,
     tools: await deps.registers.siteTools(worksiteId),
   });
+}
+
+/**
+ * What the signed-in worker still has from the company (BC72, ADR 0138 amendment of 26 December
+ * 2026): their own lines only, while the company keeps the list and shows it to workers.
+ */
+export async function myWorkerItems(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly enabled: boolean; readonly items: readonly OwnItem[] }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const [choices, worker] = await Promise.all([
+    currentChoices(deps.choices),
+    deps.store.findWorkerByUser(actor.userId),
+  ]);
+  if (!choices.workerItems || !choices.workerOwnItems || worker === null)
+    return ok({ enabled: false, items: [] });
+  return ok({ enabled: true, items: await deps.registers.itemsWith(worker.id) });
 }
 
 /** What asks for a look, as counts only. */

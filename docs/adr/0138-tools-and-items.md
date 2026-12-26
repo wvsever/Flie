@@ -14,7 +14,7 @@ A hired machine that stays a weekend too long costs money, and an office often d
 - **Things handed to a worker** (`worker_items`) are personal data, so they are a company choice, off by default (`workerItems`, [ADR 0045](0045-company-choices.md)). A line holds the worker, the kind, a name and number, how many, and the days given and returned. No size, value, signature or health. While the choice is off the server lists, adds and changes nothing; a line can still be removed.
 - **The page for a worker who leaves** ([ADR 0095](0095-worker-leaving.md)) names what is not returned. A return can be recorded after the last day.
 - **A receipt** prints what one worker still has, to sign on paper. Flie works out no deduction from a wage.
-- **Administrators only**, for both; a site's supervisors read its tools since 25 December 2026 (last amendment).
+- **Administrators only**, for both; a site's supervisors read its tools since 25 December 2026, and a worker their own items since 26 December 2026 (amendments below).
 
 ## Retention, export and erasure
 
@@ -22,11 +22,11 @@ Under ended-record retention: a tool gone before the cutoff, unless a damage fil
 
 ## Alternatives considered
 
-Linking a tool to a worker, which would make the whole register personal data; showing workers their own list, which waits for a request.
+Linking a tool to a worker, which would make the whole register personal data; showing workers their own list, left out at first and built on 26 December 2026 (last amendment).
 
 ## Consequences
 
-Not built: a scan code, and a worker's view. A supervisor sees the tools at their site since 25 December 2026 (last amendment). An inspection can start from a tool since 25 December 2026 ([ADR 0111](0111-equipment-inspections.md)). For a specialist: whether a company needs this list of protective equipment, for which no text was found.
+Not built: a scan code. A supervisor sees the tools at their site since 25 December 2026, and a worker their own items since 26 December 2026 (amendments below). An inspection can start from a tool since 25 December 2026 ([ADR 0111](0111-equipment-inspections.md)). For a specialist: whether a company needs this list of protective equipment, for which no text was found.
 
 ## Amendment: a list per place, and tools at a closed site (25 December 2026)
 
@@ -52,3 +52,12 @@ Accepted by the agent for [BC72](../belgian-construction/bc72.md). No migration 
 - It shows the name, number, kind, day placed, end of hire and next inspection, with a mark as far ahead as the office's own reminder: seven days for a hire, thirty for an inspection.
 - The hire company, cost per day and papers stay with the office. Tools in a vehicle or marked as gone are not listed.
 - It is for reading. A supervisor who finds a difference tells the office, which keeps the register.
+
+## Amendment: what a worker was handed, for that worker (26 December 2026)
+
+Accepted by the agent for [BC72](../belgian-construction/bc72.md). No migration and no new data.
+
+- A company choice, off by default (`workerOwnItems`, under what a worker's phone shows, [ADR 0045](0045-company-choices.md)). It works only while `workerItems` is on too.
+- Today then shows the signed-in worker what the office recorded for them and is not back: the name, how many, the kind, the number and the day (`GET /me/worker-items`). Nobody sees a colleague's lines, and a supervisor sees none of their crew's.
+- It is for reading. It asks for no confirmation and is no receipt; the signature stays on paper. A worker who sees a mistake tells the office.
+- It needs a connection, and the card is hidden while there is nothing to show.

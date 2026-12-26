@@ -180,3 +180,39 @@ test('a theft with a photo and a summary, and the products on board of a van', a
   await expect(aboard).toContainText('UN 1950 (demo)');
   await expectNoAxeViolations(page);
 });
+
+test('a worker reads what the company handed to them, once the company shows it', async ({
+  page,
+  baseURL,
+}) => {
+  await setCompanyChoices(baseURL, { workerItems: true, workerOwnItems: false });
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/worker-items');
+  // Robin's worker record in the seed.
+  await page
+    .getByLabel('Worker', { exact: true })
+    .selectOption('5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02');
+  await page.getByLabel('Kind', { exact: true }).selectOption('key');
+  await page.getByLabel('What', { exact: true }).fill('Site key (demo)');
+  await page.getByLabel('Serial or key number').fill('SYNTH-K1');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Returned today: Site key/ })).toBeVisible();
+
+  await page.context().clearCookies();
+  await signInAs(page, /Robin Worker/);
+  const own = page.getByRole('region', { name: 'What you received from the company' });
+  await expect(page.getByRole('button', { name: 'Start work' })).toBeVisible();
+  await expect(own).toHaveCount(0);
+
+  await setCompanyChoices(baseURL, { workerOwnItems: true });
+  await page.reload();
+  await expect(own).toContainText('Site key (demo)');
+  await expect(own).toContainText('number SYNTH-K1');
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+  await expectNoAxeViolations(page);
+  await setCompanyChoices(baseURL, { workerItems: false, workerOwnItems: false });
+});
