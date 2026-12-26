@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-607f0f59-00c0-4a90-bd06-ffba30cbe63e",
   "kind": "reference",
-  "title": "Annex I category of specified cold-metal presses",
+  "title": "Regulation (EU) 2023/1230, Annex I Part B point 9: presses for cold-working metals with manual loading or unloading (Art. 25(3) procedures)",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
   "evidence": [
@@ -15,32 +15,59 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Persen, met inbegrip van buigmachines, voor koude metaalbewerking, waarbij het materiaal met de hand wordt toegevoerd en/of afgevoerd en de beweegbare werktuigen een slaglengte kunnen hebben van meer dan 6 mm en een snelheid van meer dan 30 mm/s."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-fb3129196997b68653a6d98c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Categorieën van machines of verwante producten waarvoor een van de in artikel 25, lid 3, bedoelde procedures moet worden gevolgd"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-204768b46726578da6f94b94",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als de machine of het verwante product in bijlage I, deel B, is opgenomen, passen fabrikanten of de in artikel 18 bedoelde natuurlijke personen of rechtspersonen een van de volgende procedures toe:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-4f462fe5560cb7231bccf53f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de categorie machines of verwante producten in bijlage I, deel B, is opgenomen en de machine of het verwante product niet werd vervaardigd overeenkomstig de geharmoniseerde normen of gemeenschappelijke specificaties die alle relevante essentiële gezondheids- en veiligheidseisen voor die categorie machines of verwante producten bestrijken, passen de fabrikanten, waaronder de in artikel 18 bedoelde natuurlijke personen of rechtspersonen, een van de in punt b), c) of d), van dit lid bedoelde procedures toe."
     }
   ],
   "actor": {
-    "text": "Manufacturer assessing Annex I category",
-    "evidenceIds": ["e1"]
+    "text": "Manufacturer, or person treated as manufacturer under Art. 18, choosing the conformity assessment procedure",
+    "evidenceIds": ["e3"]
   },
   "action": {
-    "text": "Identify the listed cold-metal presses including bending machines with manual feeding or removal and moving tool travel greater than 6 mm and speed greater than 30 mm/s.",
-    "evidenceIds": ["e1"]
+    "text": "Treat as an Annex I Part B (point 9) category: presses, including press-brakes, for the cold working of metals, with manual loading and/or unloading, whose movable working parts can have a travel exceeding 6 mm and a speed exceeding 30 mm/s; for this category one of the Art. 25(3) procedures applies, and internal production control (module A) is available only where harmonised standards or common specifications covering all relevant essential health and safety requirements for the category were applied.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "All elements together: press (including press-brake) for cold working of metals; manual loading and/or unloading; movable working parts that can have a travel of more than 6 mm and a speed of more than 30 mm/s. The text refers to what the working parts can do ('kunnen hebben'), not to a current setting.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Navigational or source-context reference only; not a standalone executable legal obligation. Check the operative text and applicable version.",
-    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule."
+    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+    "LR5 improvement 2026-12-26: the entry is placed in Annex I Part B (point 9) and its consequence under Art. 25(3) is stated; the conditions state that all elements apply together and that the thresholds concern what the working parts can reach."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "8f6a82a4869a81c8e939cc80010cfe6f12066e6f7d82afd3218c3149b3585ebd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex I part B point 9 of Regulation (EU) 2023/1230 was read with the rest of Annex I and the quote matches; it tells the company that press brakes it buys or substantially modifies fall under the Annex I procedures."
-  }
+  "review": null
 }

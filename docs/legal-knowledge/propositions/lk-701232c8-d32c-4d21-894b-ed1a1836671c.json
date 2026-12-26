@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-701232c8-d32c-4d21-894b-ed1a1836671c",
   "kind": "threshold",
   "title": "Flemish decree of 20 December 2013 on exceptional transport, arts. 6/1 and 7: one escort vehicle with a traffic coordinator is needed above 30 m length (up to 35 m), 3.50 m width (up to 4.50 m) or 90 t; two escort vehicles above 35 m (up to 40 m), 4.50 m width (up to 5.00 m), 4.80 m height, 180 t, for police-escort movements, stopping traffic on roads up to 70 km/h or restricted speed on motorways; three above 40 m, 5.00 m width or for bridge crossings with extra vehicles or temporary bridges; escort is done by a recognised escort company with recognised escorts and liability insurance",
@@ -236,7 +236,8 @@
     "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3…), text updated to 8 December 2020; the header states entry into force as 'onbepaald' (art. 14 links it to the enforcement decree on special road transport). Whether and since when each article applies, and later amendments, were not verified.",
     "Art. 6/1 (recognised escort companies, in force 1 April 2022 per the archive note) is outside the assigned passages and used as context.",
     "Art. 12 lets an agricultural vehicle within stated limits be signalled by a single warning vehicle instead, by way of derogation from art. 7 (except § 2, 5° to 7°); not covered here.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-26: split by article. Art. 7 (number and position of escort vehicles by dimension, mass and manoeuvre) and art. 6/1 (escort only by a recognised escort company, inserted in 2020 with effect from 1 April 2022, with a different actor) are now lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f and lk-3cea8cff-72ff-411d-aee3-510ad9193933; this record is kept unchanged as history."
   ],
   "secondOpinions": [
     {
@@ -246,5 +247,13 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the art. 7 escort-vehicle thresholds with the separately inserted art. 6/1 rule on who may carry out the escort, which has a different actor. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f",
+      "lk-3cea8cff-72ff-411d-aee3-510ad9193933"
+    ]
+  }
 }

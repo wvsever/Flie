@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85",
   "kind": "obligation",
-  "title": "AREI conforming installation conformity report records endorsed plans and next visit deadline",
+  "title": "AREI Book 1 subsection 6.4.6.4, point b.6 (from 1 November 2026): for a domestic low or very low voltage installation found conforming, the conformity inspection report before commissioning confirms that the agent-visitor signed the single-line diagram(s) and location plan(s) as seen and states the latest date for the control visit of Book 1 chapter 6.5",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"],
   "evidence": [
@@ -45,11 +45,51 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Publicatie: 15 september 2026"
+    },
+    {
+      "id": "e5",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+      "passageId": "p-348be597606062dd821819dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onderafdeling 6.4.6.4. Inhoud van het verslag van de gelijkvormigheidscontrole voor huishoudelijke instal-\nlaties"
+    },
+    {
+      "id": "e6",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+      "passageId": "p-4e6da689153a47b444bce521",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Na de gelijkvormigheidscontrole moet een verslag opgesteld worden overeenkomstig hetzij onderafdeling\n6.4.6.4. voor huishoudelijke installaties hetzij onderafdeling 6.4.6.5. voor niet-huishoudelijke installaties."
+    },
+    {
+      "id": "e7",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+      "passageId": "p-c401ca455a5aeb77f903ac13",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onderafdeling 6.4.6.5. Inhoud van het verslag voor de gelijkvormigheidscontrole voor niet huishoudelijke\ninstallaties"
+    },
+    {
+      "id": "e8",
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+      "passageId": "p-9c0c09916c03c358777c4e58",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vorm en de inhoud van het verslag."
     }
   ],
   "actor": {
-    "text": "Inspection agent preparing the conformity inspection report.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Inspection agent (agent-bezoeker) of the recognised body preparing the conformity inspection report before commissioning of a domestic low or very low voltage electrical installation.",
+    "evidenceIds": ["e1", "e2", "e5"]
   },
   "action": {
     "text": "Record that the single-line diagram(s) and location plan(s) have been signed as seen; state the latest date of the control visit under Book 1 chapter 6.5.",
@@ -57,7 +97,11 @@
   },
   "conditions": [
     {
-      "text": "Installation declared conforming under the amended subsection 6.4.6.4(b.6).",
+      "text": "The installation is a domestic low or very low voltage installation: subsection 6.4.6.4 governs the content of the conformity inspection report for domestic installations; for non-domestic installations subsection 6.4.6.5 applies, under which the ministers for Energy and for well-being at work may set further rules on the form and content of the report.",
+      "evidenceIds": ["e5", "e6", "e7", "e8"]
+    },
+    {
+      "text": "The installation is declared conforming (replaced point b.6).",
       "evidenceIds": ["e1"]
     }
   ],
@@ -70,18 +114,10 @@
   ],
   "quantities": [],
   "limitations": [
-    "Research package rq-1238360db2061f1fd71666f843056d6e; archived Royal Decree of 13 August 2026, NUMAC 2026006432. Article 4 and archived publication metadata indicate 1 November 2026; verify authentic publication, later changes, transition and current consolidated Book 1 before operational use.",
+    "Research package rq-1238360db2061f1fd71666f843056d6e; archived Royal Decree of 13 August 2026, NUMAC 2026006432. Article 4 and archived publication metadata indicate 1 November 2026; the authentic Belgian Official Gazette copy is not archived. The archived FOD Economie coordinated Book 1 (version 07) carries the replaced point b.6 of 6.4.6.4 and its version table lists the decree as applying from 1 November 2026 (publisher note, not law); later changes and transition were not verified.",
     "The Report to the King is interpretive context, not independently binding wording. No executable rule. Empty collections do not imply absence.",
-    "Verify the surrounding subsection and installation category. Do not infer the inspection interval from this wording; chapter 6.5 determines it."
+    "Scope and subsection headings are read in the FOD Economie coordinated Book 1 (version 07), not in an official consolidation. Ministerial rules under 6.4.6.5 for non-domestic installations are not archived and are UNKNOWN. Do not infer the inspection interval from this wording; chapter 6.5 determines it.",
+    "LR5 improvement 2026-12-26: limited to domestic installations (subsection 6.4.6.4 heading and the 6.4.6.1 split between 6.4.6.4 and 6.4.6.5), quoted from the archived coordinated Book 1. Not yet independently reviewed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7",
-    "propositionSha256": "87182b669dca1d579c04eaf8b9c733a89be371b7b1dbd6a95f5fe3b2b1fb121a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read arts. 1 to 4 and the header of the royal decree of 13 August 2026; the new point b.6 of 6.4.6.4 has the conformity report confirm the signed diagrams and plans and give the latest date of the next control visit, which a site's inspection record holds."
-  }
+  "review": null
 }

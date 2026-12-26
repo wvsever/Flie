@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Machines en verwante producten moeten zodanig zijn ontworpen en gebouwd dat alle plaatsen waar tijdens de werking, de afstelling, het onderhoud en de reiniging ervan handelingen moeten worden verricht, veilig kunnen worden bereikt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-881ea47ad6e5f0df438c12d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verplichtingen die zijn vervat in de essentiële veiligheids- en gezondheidseisen zijn alleen van toepassing indien het gevaar in kwestie bij de betrokken machine of het betrokken verwante product aanwezig is wanneer die machine of dat product op de door de fabrikant bedoelde wijze, dan wel in voorzienbare abnormale omstandigheden wordt gebruikt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-881ea47ad6e5f0df438c12d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in deze bijlage vermelde essentiële veiligheids- en gezondheidseisen zijn dwingend; gezien de stand van de techniek is het evenwel mogelijk dat de daarin gestelde doelen niet kunnen worden bereikt. In dat geval moeten die doelstellingen bij het ontwerp en de bouw van de machine of het verwante product zoveel mogelijk worden nagestreefd."
     }
   ],
   "actor": {
@@ -25,22 +45,24 @@
     "text": "Design and build safe access to all places requiring operation, adjustment, maintenance or cleaning.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Applies only where the hazard concerned is present when the machinery or related product is used as intended by the manufacturer or in foreseeable abnormal circumstances (Annex III Part B point 2).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Where the state of the art does not allow the objective to be met, it must be pursued as far as possible in the design and construction of the machinery or related product (Annex III Part B point 3).",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
-    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule."
+    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+    "LR5 improvement 2026-12-26: added the Annex III Part B general principles: point 2 limits the requirement to hazards present in intended use or foreseeable abnormal circumstances; point 3 keeps it mandatory but, where the state of the art does not allow the objective to be met, requires it to be pursued as far as possible."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "35fc03c6b1581fbfb94d007cab4de267c0c4dd7bd6d04b6e04e9bc4b48cd7c75",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex III point 1.6.2 of Regulation (EU) 2023/1230 was read with points 1.6.1 and 1.6.3 and supports the claim; a design requirement for machines the company buys or substantially modifies (Art. 18)."
-  }
+  "review": null
 }

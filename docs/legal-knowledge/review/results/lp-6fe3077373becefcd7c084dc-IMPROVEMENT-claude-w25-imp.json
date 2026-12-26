@@ -1,0 +1,450 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6fe3077373becefcd7c084dc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:47Z",
+  "completedAt": "2026-12-26T04:19:29Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    },
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "sourceSha256": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c"
+    },
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-08-13",
+      "sourceSha256": "448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af"
+    },
+    {
+      "sourceId": "brussels-public-road-code-2024",
+      "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7"
+    },
+    {
+      "sourceId": "electrical-installations-book-1-v07-2026",
+      "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335"
+    }
+  ],
+  "assigned": [
+    "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+    "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9",
+    "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85",
+    "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+      "inputSha256": "3713b8e6704a9e357f8fe29a17cb156a14440219401fd47807cde9474a5cc138",
+      "outputSha256": "16af9c31fff347a08d7ac923d5f048b33894a09699f0750592d370d9a498d658",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independent rules from different sections of the decree: art. 6 (Chapter 2, section 1: every road user takes all measures to avoid damaging the road, drivers moderating speed, reducing load or taking another route) and art. 21 (Chapter 4, section 3: vehicles with metal tracks may not drive on the public road, except military vehicles). They have different actors, modality (duty vs ban) and exceptions; one record per rule is required.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) an obligation record for art. 6 (evidence e1, e3) and (b) a prohibition record for art. 21 with the military-vehicle exception (evidence e2, e3); keep the works-zone limitation on (b).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 6 (Chapter 2, section 1, general rules of conduct for road users) is a duty of every road user to avoid damaging the road, art. 21 (end of Chapter 4) a ban on vehicles with metal tracks with its own armed-forces exception (p-498e0d7e8a7350900093648d, p-3c9f3730c4123846a82daf57). Split into lk-9f70318f-8524-420c-a700-af037c945d54 (art. 6, obligation) and lk-e508f637-eb5c-4a37-adcb-7b783bea4b38 (art. 21, prohibition, armed-forces exception and the works-zone limitation); both keep the art. 26 start of 1 June 2027. The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-498e0d7e8a7350900093648d",
+            "p-3c9f3730c4123846a82daf57"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 20 § 3, first paragraph (in force 9 July 2026) excludes priority vehicles on a priority mission from the whole decree except arts. 4 and 5, so also from arts. 6 and 21; only the military exception of art. 21 is listed.",
+          "proposedCorrection": "Add the art. 20 § 3 priority-vehicle exclusion to both successor records, citing p-13e7549d444d60ec1ff7f202.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 20 § 3, first paragraph, reads 'Met uitzondering van artikel 4 en 5 is dit besluit niet van toepassing op prioritaire voertuigen die een prioritaire opdracht uitvoeren' (p-13e7549d444d60ec1ff7f202), so it also covers arts. 6 and 21. Added as an exception to both successors lk-9f70318f-8524-420c-a700-af037c945d54 and lk-e508f637-eb5c-4a37-adcb-7b783bea4b38, together with the art. 2 scope (traffic on and use of the public road; rail vehicles excluded, p-1122bb64cf72ac3b180d5b3f).",
+          "resolutionEvidence": ["p-13e7549d444d60ec1ff7f202", "p-1122bb64cf72ac3b180d5b3f"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separate rules from different articles: art. 6 (general duty of every road user to take all measures to avoid damaging the road, by reducing speed or load or taking another route) and art. 21 (ban on vehicles with metal tracks on the public road, with an exception for military vehicles). They differ in actor (any road user vs. vehicles with metal tracks), trigger and modality (duty of care vs. absolute prohibition) and have separate exceptions.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) art. 6 duty of road users to avoid damaging the road (e1, e3) and (b) art. 21 ban on vehicles with metal tracks on the public road, with the military exception (e2, e3); keep the 1 June 2027 timing and the works-zone limitation with (b).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 6 (Chapter 2, section 1, general rules of conduct for road users) is a duty of every road user to avoid damaging the road, art. 21 (end of Chapter 4) a ban on vehicles with metal tracks with its own armed-forces exception (p-498e0d7e8a7350900093648d, p-3c9f3730c4123846a82daf57). Split into lk-9f70318f-8524-420c-a700-af037c945d54 (art. 6, obligation) and lk-e508f637-eb5c-4a37-adcb-7b783bea4b38 (art. 21, prohibition, armed-forces exception and the works-zone limitation); both keep the art. 26 start of 1 June 2027. The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-498e0d7e8a7350900093648d",
+            "p-3c9f3730c4123846a82daf57"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 20 § 3 excludes priority vehicles on a priority mission from the decree except arts. 4 and 5; this also covers arts. 6 and 21 and is not mentioned.",
+          "proposedCorrection": "Add the art. 20 § 3 priority-vehicle exclusion (p-13e7549d444d60ec1ff7f202) to each successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 20 § 3, first paragraph, reads 'Met uitzondering van artikel 4 en 5 is dit besluit niet van toepassing op prioritaire voertuigen die een prioritaire opdracht uitvoeren' (p-13e7549d444d60ec1ff7f202), so it also covers arts. 6 and 21. Added as an exception to both successors lk-9f70318f-8524-420c-a700-af037c945d54 and lk-e508f637-eb5c-4a37-adcb-7b783bea4b38, together with the art. 2 scope (traffic on and use of the public road; rail vehicles excluded, p-1122bb64cf72ac3b180d5b3f).",
+          "resolutionEvidence": ["p-13e7549d444d60ec1ff7f202", "p-1122bb64cf72ac3b180d5b3f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-498e0d7e8a7350900093648d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c9f3730c4123846a82daf57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13e7549d444d60ec1ff7f202",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1122bb64cf72ac3b180d5b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881605a4836e3740491f9d56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcdb5c755f3298d55eb53cbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a94efe2bb17a0b30d529401",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13809dd6c3e77781282c85be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f28c5d71766005926f25b9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Federal Code of the public road (royal decree of 3 June 2024), whose art. 2 definitions the Brussels code adopts, and the royal decree of 1 December 1975: archived but not read for this improvement; the definitions are not stated in the successors.",
+        "Amendments to the Brussels code after the Justel text update of 29 June 2026: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split by article into lk-9f70318f-8524-420c-a700-af037c945d54 (art. 6) and lk-e508f637-eb5c-4a37-adcb-7b783bea4b38 (art. 21); art. 2 scope and art. 20 § 3 priority-vehicle exclusion added to both; original marked SPLIT.",
+      "successorIds": [
+        "lk-9f70318f-8524-420c-a700-af037c945d54",
+        "lk-e508f637-eb5c-4a37-adcb-7b783bea4b38"
+      ]
+    },
+    {
+      "propositionId": "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9",
+      "inputSha256": "25e2fd02492c042e5a0a687f23ecead18a4451133bd35a503b8abdbe4a316079",
+      "outputSha256": "f6ccd79bb4e34d52d269291a397b89191cb526d17882e36db38cfd1fa5fb2e61",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 3 replaces the second paragraph of 6.5.7.2 b.6. Subsection 6.5.7.2 is headed 'Inhoud van het verslag van het controlebezoek voor huishoudelijke installaties' (Book 1 v07, p-48e6942bf0559854d641bdca); the content of control visit reports for non-domestic installations is left to ministerial rules in 6.5.7.3. The record states the duty for every conforming installation, without the domestic restriction.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit title, actor and conditions to control visit reports for domestic low and very low voltage installations (Book 1, subsection 6.5.7.2), citing the subsection heading; note that 6.5.7.3 governs non-domestic installations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived FOD Economie coordinated Book 1 version 07: the subsection is headed 'Onderafdeling 6.5.7.2. Inhoud van het verslag van het controlebezoek voor huishoudelijke installaties' (p-48e6942bf0559854d641bdca), 6.5.7.1 sends domestic installations to 6.5.7.2 and non-domestic installations to 6.5.7.3 (p-d3b099b675dac0b0abb0c1ba), and 6.5.7.3 lets the ministers set further rules on the form and content of the report (p-37e1fc6b7ea2f85b64338d0f). Title, actor and conditions are now limited to domestic low and very low voltage installations, with 6.5.7.3 named for non-domestic installations (its ministerial rules UNKNOWN). The other reviewer passed the record without this point; the subsection heading supports the finding.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "p-48e6942bf0559854d641bdca",
+            "p-d3b099b675dac0b0abb0c1ba",
+            "p-37e1fc6b7ea2f85b64338d0f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3501155fd83e314914ec267d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-956619f0d723404d1dfd1ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec8cfdaad3e8b248e36aab7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48e6942bf0559854d641bdca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3b099b675dac0b0abb0c1ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e1fc6b7ea2f85b64338d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3285f0194ebdba92e11c2fb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efd2d1defdc2953e0afb74af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a910d2167b313c5fa98e82c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dee6a3e4ce57861467d5333",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette copy of the royal decree of 13 August 2026: not archived; publication date from the archived Justel record.",
+        "Ministerial rules under Book 1 subsection 6.5.7.3 for non-domestic installations: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-26: limited to domestic installations (subsection 6.5.7.2), citing the archived coordinated Book 1 version 07."
+    },
+    {
+      "propositionId": "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85",
+      "inputSha256": "87182b669dca1d579c04eaf8b9c733a89be371b7b1dbd6a95f5fe3b2b1fb121a",
+      "outputSha256": "18abcbda419a496bc27f4b708937ff314881ecbe0f6a085eafd07bdab75926a7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 2 replaces 6.4.6.4 b.6. Subsection 6.4.6.4 is headed 'Inhoud van het verslag van de gelijkvormigheidscontrole voor huishoudelijke installaties' (Book 1 v07, p-a0653b4a41366a05848ee512 / p-348be597606062dd821819dc); non-domestic report content is left to ministerial rules in 6.4.6.5. The record states the duty for every conforming installation without the domestic restriction.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Limit title, actor and conditions to conformity inspection reports before commissioning of domestic low and very low voltage installations (Book 1, subsection 6.4.6.4), citing the heading; note that 6.4.6.5 governs non-domestic installations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived FOD Economie coordinated Book 1 version 07: the subsection is headed 'Onderafdeling 6.4.6.4. Inhoud van het verslag van de gelijkvormigheidscontrole voor huishoudelijke installaties' (p-348be597606062dd821819dc), 6.4.6.1 sends domestic installations to 6.4.6.4 and non-domestic installations to 6.4.6.5 (p-4e6da689153a47b444bce521), and 6.4.6.5 lets the ministers set further rules on the form and content of the report (p-c401ca455a5aeb77f903ac13, p-9c0c09916c03c358777c4e58). Title, actor and conditions are now limited to domestic low and very low voltage installations, with 6.4.6.5 named for non-domestic installations (its ministerial rules UNKNOWN). The other reviewer passed the record without this point; the subsection heading supports the finding.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-348be597606062dd821819dc",
+            "p-4e6da689153a47b444bce521",
+            "p-c401ca455a5aeb77f903ac13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a910d2167b313c5fa98e82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-956619f0d723404d1dfd1ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec8cfdaad3e8b248e36aab7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-348be597606062dd821819dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e6da689153a47b444bce521",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c401ca455a5aeb77f903ac13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0c09916c03c358777c4e58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0653b4a41366a05848ee512",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efd2d1defdc2953e0afb74af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2b30ff0e4fbbcd29a229386",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3501155fd83e314914ec267d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette copy of the royal decree of 13 August 2026: not archived; publication date from the archived Justel record.",
+        "Ministerial rules under Book 1 subsection 6.4.6.5 for non-domestic installations: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-26: limited to domestic installations (subsection 6.4.6.4), citing the archived coordinated Book 1 version 07."
+    },
+    {
+      "propositionId": "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a",
+      "inputSha256": "9a9d8fd244b65156dffa270041e71939bdeae3cd964c0dff1eec734cca6ce5bd",
+      "outputSha256": "b52af861399ee346e50c53921fef87c61ab7ee696ace84244a6d5bd58f848095",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The commencement is settled by binding text and is not in conflict. Art. 36 (identical in the Dutch and French text of the Gazette) sets entry into force on the first day of the second month after publication; the archived Gazette page image (page 42221, header 'BELGISCH STAATSBLAD — 10.08.2026') and the Justel 'Publicatie: 10 augustus 2026' line both give publication on 10 August 2026, so the decree entered into force on 1 October 2026. The Justel line 'Inwerkingtreding : 10 augustus 2026' is database metadata, not law, and cannot override art. 36. The record treats this metadata as a competing source, leaves the date as 'authoritative verification pending' and is framed as a statement about archive metadata rather than a legal rule.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Restate as: the royal decree of 20 July 2026 (NUMAC 2026005788) enters into force on 1 October 2026 (art. 36; published in the Belgian Official Gazette of 10 August 2026), citing art. 36 and the Gazette page; keep the Justel 'Inwerkingtreding' annotation only as a limitation noting the database discrepancy.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 36 (Justel p-22a5f98a03a3ce1da345486c; Gazette copy p-167b966a860b20681e9a22bf, Dutch and French) sets entry into force on the first day of the second month after the month of publication, and the Gazette page header 'BELGISCH STAATSBLAD — 10.08.2026' (p-d98e891945eb14fc361af3fe) and the Justel 'Publicatie: 10 augustus 2026' (p-b0944917b2c6e77705a46f36) give publication on 10 August 2026, so 1 October 2026. Title, action and timing now state the rule; the Justel 'Inwerkingtreding' field is kept only as metadata that does not displace art. 36. The search of the archived Justel text found no other commencement provision.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "p-22a5f98a03a3ce1da345486c",
+            "p-167b966a860b20681e9a22bf",
+            "p-d98e891945eb14fc361af3fe",
+            "p-b0944917b2c6e77705a46f36"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record presents the entry into force as an unresolved conflict between art. 36 and the Justel field 'Inwerkingtreding: 10 augustus 2026', and treats no date as established. The Justel field is publisher metadata, not law. The binding art. 36 with the archived Belgian Official Gazette copy (page header 'BELGISCH STAATSBLAD — 10.08.2026', p-d98e891945eb14fc361af3fe; art. 36 in p-167b966a860b20681e9a22bf) fixes entry into force on 1 October 2026; nothing in the archived text sets an earlier date for any article.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "State that the royal decree of 20 July 2026 enters into force on 1 October 2026 (art. 36; published in the Belgian Official Gazette of 10 August 2026), citing the Gazette copy; record the Justel date of 10 August 2026 only as a metadata discrepancy in the limitations; retitle accordingly.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 36 (Justel p-22a5f98a03a3ce1da345486c; Gazette copy p-167b966a860b20681e9a22bf, Dutch and French) sets entry into force on the first day of the second month after the month of publication, and the Gazette page header 'BELGISCH STAATSBLAD — 10.08.2026' (p-d98e891945eb14fc361af3fe) and the Justel 'Publicatie: 10 augustus 2026' (p-b0944917b2c6e77705a46f36) give publication on 10 August 2026, so 1 October 2026. Title, action and timing now state the rule; the Justel 'Inwerkingtreding' field is kept only as metadata that does not displace art. 36. The search of the archived Justel text found no other commencement provision.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "p-22a5f98a03a3ce1da345486c",
+            "p-167b966a860b20681e9a22bf",
+            "p-d98e891945eb14fc361af3fe",
+            "p-b0944917b2c6e77705a46f36"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d98e891945eb14fc361af3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bcf1609e0e3e078d498675c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f5adf44e85955ebb5413f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfaeccb55f4277291b4fa4c8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b7b96ab846f77480066c904d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Corrigenda and later amendments of the royal decree of 20 July 2026: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-26: restated as the art. 36 commencement rule with publication on 10 August 2026 (in force 1 October 2026); the Justel entry-into-force field kept as metadata only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10332 propositions, worktree at main 380015697522 with the corrections and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10332 records, 4749 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-f57498d4-5d59-443c-be8c-b444450bb2a5 and validate.history fr-0e209276-724b-489c-b52f-c324535a270b",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main 380015697522, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-6fe3077373becefcd7c084dc, fence 3196 (scope improvement:lp-bba1e9a03cb200c33a3dacd5), routed by improvement.plan fr-572abe79-337d-4b6d-9eac-89449313db98. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-bba1e9a03cb200c33a3dacd5; all MAJOR and MINOR findings resolved, none dismissed. lk-2605bc8b split into lk-9f70318f-8524-420c-a700-af037c945d54 (art. 6) and lk-e508f637-eb5c-4a37-adcb-7b783bea4b38 (art. 21), review null, no secondOpinions; three records corrected. No typed edge in the corpus points to lk-2605bc8b. No twin with the same defect found outside the package (the other records citing the royal decree of 13 August 2026 or the art. 36 commencement of the royal decree of 20 July 2026 do not carry it). No Machinery Directive record in this package. REMARKS records of the plan left unchanged (not assigned). Follow-ups named for their minor remarks: lk-140f79dd-cb87-4f6c-89d9-2e8e77892da7 (Brussels Code art. 19) lacks the same art. 20 § 3 priority-vehicle exclusion now added to the two art. 6 and art. 21 successors; lk-8c76d543-5b0c-4327-a3a4-d5b8ab065ce1 has an open minor remark that its EU-UK exception is worded more broadly than Annex 31, Part B, Section 2, Article 1 and Article 465(2) (exception scope; not verified in this improvement); lk-9bed14c9-598c-49b5-8af1-fb73b030dc49 and lk-bdfb1dde-98cc-4345-8cea-a84ef6ab5ed7 give no commencement although art. 36 with the 10 August 2026 publication gives 1 October 2026 (incomplete, not wrong)."
+}

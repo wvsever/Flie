@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3f31831b-fd93-4a46-9056-577177f56dbb",
   "kind": "obligation",
   "title": "Directive: goods-only carrier prohibition marking",
@@ -15,6 +15,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Op machines die uitsluitend zijn bedoeld voor het hijsen of heffen van goederen en die zijn uitgerust met een drager die toegankelijk is voor personen, moet duidelijk en onuitwisbaar vermeld staan dat het heffen van personen verboden is. Deze vermelding moet duidelijk zichtbaar zijn op iedere plaats waar toegang mogelijk is."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Rectificatie, PB L 169, 4.7.2023, blz. 35 ((EU) 2023/1230)"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
     }
   ],
   "actor": {
@@ -32,20 +72,40 @@
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Last day: 19 January 2027. Regulation (EU) 2023/1230 repeals Directive 2006/42/EC with effect from 20 January 2027 (Article 51(2); date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35).",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "From 20 January 2027 Regulation (EU) 2023/1230 applies (Article 54, second paragraph; certain articles apply from earlier dates).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
-    "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule."
+    "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule.",
+    "LR5 improvement 2026-12-26: added the end of application of Directive 2006/42/EC (last day 19 January 2027; Regulation (EU) 2023/1230, Article 51(2), date as corrected by corrigendum C1), the general application of the Regulation from 20 January 2027 (Article 54) and the transitional rule of Article 52(1), quoted from the archived Dutch consolidated text of the Regulation. The corresponding requirement of the Regulation is not stated in this record."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "8c2f1c65c33fe3e915420b2e4725720f7a5c901772a226972090b79305cc7689",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex I point 4.3.3 was read; the 'lifting persons prohibited' marking on goods-only machinery is stated correctly and is something a site can check on hoists it uses. It is a manufacturer's design or information duty under Directive 2006/42/EC, which Regulation (EU) 2023/1230 art. 51 repeals from 20 January 2027, and matters for machinery the company buys or modifies, not as an employer inspection duty."
+  "review": null,
+  "legalValidity": {
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-20",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Exclusive; the last day is 19 January 2027. Regulation (EU) 2023/1230, Article 51(2), repeals the Directive with effect from 20 January 2027, the date as corrected by corrigendum C1."
+    },
+    "transitional": [
+      {
+        "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+        "evidenceIds": ["e5"]
+      }
+    ],
+    "verifiedOn": "2026-12-26"
   }
 }

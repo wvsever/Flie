@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1ae9a6bc-1c56-441f-8fcf-e5ca297508ed",
   "kind": "threshold",
   "title": "Directive: A-weighted sound power reporting",
@@ -25,6 +25,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Wanneer de machine zeer grote afmetingen heeft, kan de aanduiding van het A-gewogen geluidsvermogen worden vervangen door de aanduiding van de A-gewogen niveaus van de geluidsemissiedruk op gespecificeerde plaatsen rondom de machine."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-a8cf2320dd6bf00fd05b0266",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als specifieke richtlijnen van de Gemeenschap andere voorschriften geven voor het meten van het geluidsdruk- of geluidsvermogenniveau, moeten deze richtlijnen worden toegepast en zijn de desbetreffende bepalingen van dit punt niet van toepassing;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-134b4650c569fd5d76d35979",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Rectificatie, PB L 169, 4.7.2023, blz. 35 ((EU) 2023/1230)"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
     }
   ],
   "actor": {
@@ -45,9 +95,26 @@
     {
       "text": "For very large machinery, the A-weighted sound power may be replaced by A-weighted emission sound pressure levels at specified positions around the machine.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Where specific Community directives lay down other requirements for measuring the sound pressure level or the sound power level, those directives apply and the corresponding provisions of point 1.7.4.2(u) do not (last paragraph of point (u)). This displaces the measurement provisions, not the duty to state the value.",
+      "evidenceIds": ["e3"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Last day: 19 January 2027. Regulation (EU) 2023/1230 repeals Directive 2006/42/EC with effect from 20 January 2027 (Article 51(2); date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35).",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "From 20 January 2027 Regulation (EU) 2023/1230 applies (Article 54, second paragraph; certain articles apply from earlier dates).",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "quantities": [
     {
       "text": "Above 80 dB(A); emission reporting threshold, not worker exposure limit.",
@@ -56,18 +123,11 @@
   ],
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
-    "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule."
+    "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule.",
+    "LR5 improvement 2026-12-26: added the last paragraph of point 1.7.4.2(u) (specific Community directives on measuring sound levels displace the measurement provisions of point (u)). Not stated here: under Annex I, point 1.7.4.3, sales literature describing the performance characteristics of the machinery must contain the same information on emissions as the instructions.",
+    "LR5 improvement 2026-12-26: added the end of application of Directive 2006/42/EC (last day 19 January 2027; Regulation (EU) 2023/1230, Article 51(2), date as corrected by corrigendum C1), the general application of the Regulation from 20 January 2027 (Article 54) and the transitional rule of Article 52(1), quoted from the archived Dutch consolidated text of the Regulation. The corresponding requirement of the Regulation is not stated in this record."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "56dac4f1b9ffc197b7ae7d99fef1c022f85b4928a36edc6c7a41185be4df5794",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex I point 1.7.4.2 (u) was read with the paragraphs after it; the proposition now also quotes the very-large-machine alternative. The 80 dB(A) value is an instruction-reporting threshold. It is a manufacturer's design or information duty under Directive 2006/42/EC, which Regulation (EU) 2023/1230 art. 51 repeals from 20 January 2027, and matters for machinery the company buys or modifies, not as an employer inspection duty."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Opus",
@@ -75,5 +135,20 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-20",
+      "evidenceIds": ["e4", "e5"],
+      "note": "Exclusive; the last day is 19 January 2027. Regulation (EU) 2023/1230, Article 51(2), repeals the Directive with effect from 20 January 2027, the date as corrected by corrigendum C1."
+    },
+    "transitional": [
+      {
+        "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+        "evidenceIds": ["e7"]
+      }
+    ],
+    "verifiedOn": "2026-12-26"
+  }
 }
