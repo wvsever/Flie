@@ -1,0 +1,310 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T06:57:43Z",
+  "executorCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "requestCommit": "a638681fa053f68e58a8b11c778128764fbe9c7d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 152111875,
+   "processPeakRssBytes": 1048330240,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 152112070,
+   "waitedChildCpuNanoseconds": 3228000,
+   "waitedChildPeakRssBytes": 1048330240
+  },
+  "runAttempt": "1",
+  "runId": "51912089806",
+  "startedAt": "2026-12-26T06:57:43Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-77293882-cfc5-4ecc-bb0e-705d2bdc2120",
+ "requestSha256": "947f1c6c4c6f6706d0374b874552b5419c045e434ae8f4c492b3bb9b5df9b375",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "76e77f0ea6c12d78d0d2dd3ac288752e109b5e987f8348b6d87ecfeb52851f22",
+   "digestVersion": "2",
+   "executorCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+   "mainCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+   "propositionDigests": {
+    "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43": "489c1aea01d00cf4d04ebbedf80a87e18851d3ad5796c1d7698cbc9ca0984f1f",
+    "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912": "ee5db9f8607276f17262c61b6d4b85f2cac88fc0249f7ced1bf6cd734ba9b1f2"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "e65d226319dc3500d0fbcb5f98ed4c63b5c19e72cdf7166bba5eaf20ca4efc69",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "aadf4f98d876bd5a165c6557ed011f45fd2dd9f61a74550a9394a8b8d66fe635",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest aadf4f98d876; this record has ee5db9f86072",
+      "propositionId": "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ee5db9f8607276f17262c61b6d4b85f2cac88fc0249f7ced1bf6cd734ba9b1f2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8eb248211980f1f29b602aba",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8eb248211980f1f29b602aba",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8eb248211980f1f29b602aba",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8eb248211980f1f29b602aba",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8eb248211980f1f29b602aba",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8eb248211980f1f29b602aba",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5735a62f2d011337dc9263ea",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8db9db0dceb81639ba56fbd9",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-8db9db0dceb81639ba56fbd9",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-8db9db0dceb81639ba56fbd9",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8f82ff2c749227bbb7adc4ae",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8f82ff2c749227bbb7adc4ae",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8db9db0dceb81639ba56fbd9",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912",
+    "valid": true
+   },
+   {
+    "currentDigest": "c64628e1d963296db5ed7fef9a06a0c10afff6f8a96c25fe35b7ad1b817b8976",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c64628e1d963; this record has 489c1aea01d0",
+      "propositionId": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "489c1aea01d00cf4d04ebbedf80a87e18851d3ad5796c1d7698cbc9ca0984f1f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b7cb2155b23c965f37f6604c",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b7cb2155b23c965f37f6604c",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b7cb2155b23c965f37f6604c",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b7cb2155b23c965f37f6604c",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b2ce302adbbd2f976e6f4d26",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-9edebcbea145579c61781777",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-908e323813b6c59e95cc188f",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-9f51124a03406ec6396b84fa",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-65e16fc07833258e45481ac0",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-da66ec27b48244ef0bde6917",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e76976572aeebbd8240d5fb6",
+      "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
