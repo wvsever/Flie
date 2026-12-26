@@ -1,0 +1,615 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-014ebc7da8c92a7fe85e5d03",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round9-improver-20261226-1",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+  "startedAt": "2026-12-26T05:28:12Z",
+  "completedAt": "2026-12-26T05:36:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    },
+    {
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "sourceSha256": "5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3"
+    },
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    }
+  ],
+  "assigned": [
+    "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+    "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+    "lk-dfe85876-249f-403e-974d-230971cfc041",
+    "lk-e2500539-d84e-43a5-a6c4-f592766650ca",
+    "lk-29780153-35e6-43d7-878a-aa8164d64394",
+    "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+    "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+    "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0",
+    "lk-e5bdcf77-0247-44fe-8948-1ea7d97fdab5",
+    "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+    "lk-2ae9b0e8-b667-4ad6-9094-b620e6bdf29a",
+    "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-608832f4-cb9a-47e7-88b2-d4505472b646",
+      "inputSha256": "8333051f3365f63fb8b4d9bcb60d11e27051f644db7a19ac12f789efff6c32a6",
+      "outputSha256": "803ba04131c86b5cf5b28ed8b739643484ff1f1e3d2556933a6544e803ee42ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Article 5 first paragraph exempts urgent repairs from the information-before-start bar specifically. Its second paragraph is without prejudice to the transporter's technical-code obligations and requires all protection/preservation measures; the third paragraph allows only a waiver of trenches or presence, not a general waiver of protection. The title's 'unless the transporter waives' risks extending that waiver to protective measures. Article 5/1 urgent repairs independently require appropriate protection and separate procedure.",
+          "proposedCorrection": "Limit waiver strictly to trial trench execution or attendance; explicitly preserve all protection measures and transporter technical-code duties; link separate urgent-repair rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "resolutionNote": "Accepted after reading the archived text. The waiver limited to the trial trenches and the presence of the transporter; the technical code and the protection duty during urgent repairs added.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c218bbbc97c7ee129e09cb22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cbbd99ccae0ae2383355a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5",
+      "inputSha256": "8cd5acffe4ee47dee1c8e88fbf0db534b1af0b67a548cc1e14545db06577cbc9",
+      "outputSha256": "7043b0b64d216ccda763d3c3adb2d5f7a2de6963a074240d15a62c0ba8c21c3a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Article 6/3 §2 specifies the client electronic notice, contractor telephone confirmation and possibility that transporter chooses to attend at start. If hard top layer exceeds 25 cm the immediate telephone notification may be made by the transporter wishing to work, utility operator or contractor. The proposition assigns the stop and reporting broadly to contractor, and says contractor signs the record; the text instead requires joint on-site recording, without express signature language in §2. Two working days run from stop notification, after appointment; continuation is conditional on permission and any additional measures.",
+          "proposedCorrection": "Preserve all authorized notifying actors, optional transporter attendance, exact joint recording rather than unsupported mandatory signature, and conditional permission/timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "resolutionNote": "Accepted after reading the archived text. The persons who may report a thicker top layer, the optional presence of the transporter and the joint record (the text does not ask for a signature) stated.",
+          "resolutionEvidence": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37fd8d60cfa27614b9b7c4be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-dfe85876-249f-403e-974d-230971cfc041",
+      "inputSha256": "ac710721e5fa531b7a6cb6a17665d42bf273e549a8768b141b58288d3ef3e976",
+      "outputSha256": "781d0a5af22e81635bc096163552b8586b372d74ff426ddfee2105c37c67af32",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Article 6/4 permits immediate urgent repair only after notice and consultation. Mechanical removal of the upper layer is restricted to manual impossibility and prior transporter instructions. The stop exception is the transporter's or utility operator's assessment of safety of persons or goods, not contractor discretion. Joint staking and recording follow only when continuation by mechanical means is not authorized and temporary urgent-repair solution is inappropriate; immediate action then required. Written confirmation by the working transporter or utility operator within eight days differs from Chapter II 24-hour confirmation.",
+          "proposedCorrection": "Bind prior instructions, distinguish responsible actors, condition joint staking and immediate action on denied continuation plus inappropriate temporary solution, preserve separate eight-day confirmation and narrow safety exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "resolutionNote": "Accepted after reading the archived text. The prior rules of the transporter, who judges the safety exception, when joint staking-out follows and who confirms in writing stated.",
+          "resolutionEvidence": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7cd03c10ae62bc1d5673e42f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d005a8d707b3a97f83022a68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e2500539-d84e-43a5-a6c4-f592766650ca",
+      "inputSha256": "be7548c82c8c12d8c10f38802b249a802e0e957e2f00fa6838d3e3f464497594",
+      "outputSha256": "9dcb5893a8968f0c6f1d72606cf962d9cf2915b7d00d120d5f29413c37b0ab34",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt62-lr7c-20261220-1723 f1] Article 3 supports the design-stage client/designer consultation, immediate electronic notification and handoff, but separately imposes a fifteen-working-day transporter response with existing and planned installation situation plans and pre/post-start safety rules. Consultation expressly determines general and particular instructions and location methods; these are not fully structured. Article 1(8) includes designated and connected recognized applications. Separate actor/deadline responsibilities and preserve Chapter II exclusion of small planned and urgent works.",
+          "proposedCorrection": "Split design notification, transporter reply, consultation and information handoff with precise contents, central point definition and links to contractor Article 4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-07fde9d5-43cc-4389-8f09-8562242e5fac, lk-002612de-23f0-4659-b3e2-1309738ddc61. Split into lk-07fde9d5-43cc-4389-8f09-8562242e5fac, lk-002612de-23f0-4659-b3e2-1309738ddc61 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-47a0b23ea1202b2d0795436a",
+            "p-d706e4d2bb6c0e5462a4b30c",
+            "p-e306bcb22b1291ec6570a257"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47a0b23ea1202b2d0795436a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d706e4d2bb6c0e5462a4b30c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e306bcb22b1291ec6570a257",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-07fde9d5-43cc-4389-8f09-8562242e5fac",
+        "lk-002612de-23f0-4659-b3e2-1309738ddc61"
+      ]
+    },
+    {
+      "propositionId": "lk-29780153-35e6-43d7-878a-aa8164d64394",
+      "inputSha256": "21bf59d4193e8827a35c000182e602114f7e4e3add0224746ae5bf47a001eba9",
+      "outputSha256": "9ba0aacf32568b2d4d96819b655f982e794c3312c2d7a83e4c508b96646715d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.16.4.4.0, opening words and 6° (version from 1 October 2019, same subsection 5.16.4.4, unchanged in the 13 December 2026 consolidation) provides that the environmental permit may, for refuelling motor vehicles that stay within the company and are refuelled with LPG on site, impose conditions that derogate from subsection 5.16.4.4, which includes art. 5.16.4.4.7 § 1. The record states the rule as unconditional and omits this derogation, which is exactly the case of a construction company's own LPG fuelling point for in-company vehicles (e.g. forklifts); other active records of the same subsection carry it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add as an exception, with evidence from p-856abbf196f87981d9073c1f: 'For motor vehicles that stay within the company and are refuelled with LPG on site, the environmental permit may impose conditions that derogate from subsection 5.16.4.4, including this paragraph (art. 5.16.4.4.0, 6°); the permit then governs.' Keep the limitation that whether a company point is a subrubric 16.4 installation and what its permit says is not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The possible derogation by permit for vehicles that stay within the company added.",
+          "resolutionEvidence": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64ef32f62e7ec7914f0fd324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+      "inputSha256": "4cce266d18947240946ba71f9cb188289bb6862603432530a895bf054417c9f5",
+      "outputSha256": "53891357c3ff18bc78dfb8fc085be8a225a06bdd0ce6ffb0cb9ced5123857ea2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e2"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.5.7.1 (version from 1 January 2025, same chapter 6.5) provides that tanks first filled before 1 August 1995 are existing tanks and that, without prejudice to the other provisions, the chapter's provisions on construction and installation methods ('constructie- en de installatiewijzen') do not apply to them; a replacement tank must comply. The record states art. 6.5.1.2 as applying to every chapter 6.5 installation and only says section 6.5.7 was not checked. At least the third and fourth sentences (inaccessible pipes laid in a fuel-tight sloping trough or pipe leading to a collection pit) are installation-method rules that, on this text, do not apply to existing tanks, so the record overstates the obligation for pre-1995 installations.",
+          "proposedCorrection": "Add art. 6.5.7.1 as evidence and an exception: for existing tanks (first filled before 1 August 1995) the chapter's construction and installation-method rules do not apply, which on its wording covers the trough/pipe containment of inaccessible pipes; state whether protection against damage/corrosion and leak-tightness remain applicable as operating rules or keep that point UNKNOWN; note that a replacement tank must meet the chapter except prohibition/distance rules. Consider splitting the containment requirement from the protection and leak-tightness requirements, since the exception affects them differently.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The exception for existing tanks (art. 6.5.7.1) added.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6.5.7.1 (section 6.5.7, conditions for existing tanks, version from 1 January 2025, archived in the same source) provides that, without prejudice to the other provisions of chapter 6.5, the provisions of the chapter on prohibition/distance rules and on construction and installation methods do not apply to existing tanks, i.e. tanks first filled before 1 August 1995, and that a replacement tank must comply except for prohibition/distance rules. At least the requirement to lay inaccessible pipes in a fuel-tight trough or pipe sloping to a collection pit is an installation-method rule, so the record states as unconditional a duty from which existing tanks are exempt; its limitation says the transitional rules were not checked although the text is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. 6.5.7.1: for existing tanks (first filled before 1 August 1995) the chapter 6.5 provisions on construction and installation methods do not apply (the trough/pipe requirement for inaccessible pipes at least, and possibly the protection requirement); the leak-tightness duty, as an operating duty, still applies; a replacement tank must comply. Mark which parts of art. 6.5.1.2 count as construction or installation methods as an interpretation, not settled by the text, and remove the not-checked statement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception for existing tanks (art. 6.5.7.1) added.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+      "inputSha256": "61d5c823b9fbc362623fc2426c845b3cc3130efd6969767e816336b5e4cc3a25",
+      "outputSha256": "e047c403fbb7c614bac5f439b8f51494a05386902e992810347276912ac9f722",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states the same rule as the ACTIVE record lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0: ORES IV.k repeats R.T. Gaz art. 105 word for word, and lk-1e2de4d7 already states that rule for every Walloon gas connection whatever its capacity; the only added element (the URD as the party bound under ORES section II) does not make a separate rule, so the corpus holds the same duty twice.",
+          "proposedCorrection": "Merge into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 (keep it): add the ORES IV.k repetition for connections below 250 m³(n)/h and the ORES section II actor statement there, as it already does for the 2015 regulation, then mark this record MERGED with the MERGED_FROM back-edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. Merged into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0. Merged into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0.",
+          "resolutionEvidence": [
+            "p-d8a7e5958731ad1f466a1df2",
+            "p-afcd98fd8fa896f903c85aaa",
+            "p-aef29745394a5365abdde89c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the record states the same obligation, in identical words, as the ACTIVE record lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 (R.T. Gaz art. 105), which already applies to every Walloon gas connection whatever its capacity and already carries the operator-condition repetition for 250 m3(n)/h or more; the < 250 m3(n)/h IV.k sentence adds no different actor, condition, consequence or scope (section II only names the URD, who is already the network user concerned). The record itself says it holds only a word-for-word repetition of art. 105.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Merge into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 (keep lk-1e2de4d7): add the ORES/Synergrid < 250 m3(n)/h IV.k repetition (p-d8a7e5958731ad1f466a1df2) and its section II precedence clause as a further condition or evidence there, give lk-1e2de4d7 a MERGED_FROM back-edge, and mark this record MERGED.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. Merged into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0. Merged into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0.",
+          "resolutionEvidence": [
+            "p-d8a7e5958731ad1f466a1df2",
+            "p-afcd98fd8fa896f903c85aaa",
+            "p-aef29745394a5365abdde89c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef29745394a5365abdde89c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": ["lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0"]
+    },
+    {
+      "propositionId": "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0",
+      "inputSha256": "ee94de64f748f9c9f566ea191e5d4bd3e44b6d8c4977011bf509f39685b4a308",
+      "outputSha256": "12ba96779448c06c382842e3722862e3407904d07f93e4f87f5179faf5df7a94",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aef29745394a5365abdde89c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87019ae447ae4f487385c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0272cff2c6afc453f32f4a51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c35e49509a1e5c2b471484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "No finding of its own: it took over the duplicate record lk-3878be20."
+    },
+    {
+      "propositionId": "lk-e5bdcf77-0247-44fe-8948-1ea7d97fdab5",
+      "inputSha256": "376a13b35ecee192c62eba1c6cff3458721ad7908c30cec4e261f57fa70cb876",
+      "outputSha256": "8cb71a0614d8283b81430d6f8157bac652ca40146314bb4b4d26f70989f419b3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] IX.c holds two independently amendable rules with different actors and their own exception: (1) unless the offer provides otherwise, the URD or its agent pays the full offer amount before the connection works (first paragraph); (2) except where payment of the connection amounts to ordering it, the connection is put into service or kept in service only after full payment of the related invoices (second paragraph, a GRD-side commissioning and continuity condition covering all connection invoices, including supplements under IX.b, not only the prepayment). Recasting (2) as a 'consequence of non-payment' of (1) is not in the text, and the corpus states the identical paragraphs of the >=250 regulation as two records (lk-62283e95 and lk-6c5d6878).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into two successors: (a) prepayment of the full offer amount before the works unless the offer sets special terms (e1); (b) commissioning or keeping in service only after full payment of the related invoices, except where payment of the connection amounts to ordering it (e2, e3), with the IX.b invoicing sentence (e4) as context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-538de26a-afd0-4dc7-9caf-dd69161b137a, lk-fc609774-2ed4-457a-a805-dad4eeb964f9. Split into lk-538de26a-afd0-4dc7-9caf-dd69161b137a, lk-fc609774-2ed4-457a-a805-dad4eeb964f9 because it combined separate articles.",
+          "resolutionEvidence": ["p-6960a1cbd78d5d3a2991f1ec", "p-2b1a42446c288b18d374092c"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m³(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m³(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-538de26a-afd0-4dc7-9caf-dd69161b137a, lk-fc609774-2ed4-457a-a805-dad4eeb964f9. Split into lk-538de26a-afd0-4dc7-9caf-dd69161b137a, lk-fc609774-2ed4-457a-a805-dad4eeb964f9 because it combined separate articles.",
+          "resolutionEvidence": ["p-6960a1cbd78d5d3a2991f1ec", "p-2b1a42446c288b18d374092c"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] IX.c contains two distinct rules in two sentences: (1) unless the offer sets special terms, the URD or its agent pays the full offer amount before the connection works (prepayment duty of the URD); (2) except where payment of the connection amounts to ordering it, the connection may be put or kept in service only after full payment of the related invoices (a commissioning and continued-service hold applied by the GRD, which covers the invoices, i.e. the offer amount plus any supplements under IX.b, and can affect a connection already in service). The second sentence is not merely the consequence of breaching the first: it has its own trigger (commissioning or continued service), object (all related invoices, not only the offer amount), actor and exception. The record joins them, and calls the second a 'consequence of non-payment'. The parallel ≥250 m³(n)/h regulation is split into one record per paragraph (lk-62283e95, lk-6c5d6878).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) the prepayment duty: unless the offer provides special terms, the URD or its agent pays the full offer amount before the connection works (e1); and (b) the commissioning hold: except where payment of the connection amounts to ordering it, the GRD puts or keeps the connection in service only after full payment of the related invoices (e2, e3), with the IX.b invoicing sentence (e4) as context for (b).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-538de26a-afd0-4dc7-9caf-dd69161b137a, lk-fc609774-2ed4-457a-a805-dad4eeb964f9. Split into lk-538de26a-afd0-4dc7-9caf-dd69161b137a, lk-fc609774-2ed4-457a-a805-dad4eeb964f9 because it combined separate articles.",
+          "resolutionEvidence": ["p-6960a1cbd78d5d3a2991f1ec", "p-2b1a42446c288b18d374092c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-538de26a-afd0-4dc7-9caf-dd69161b137a",
+        "lk-fc609774-2ed4-457a-a805-dad4eeb964f9"
+      ]
+    },
+    {
+      "propositionId": "lk-9a6194a1-56fa-41d3-9268-084844672c1a",
+      "inputSha256": "b41d212b60a09b6c78cfc76f33802eab8ec183682510eea56bc33dc57d1d7ada",
+      "outputSha256": "61e0d8d6f81b0637650918470e89d4826f8603954d7df40f5d76118bdc619e5f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "[Opus claude-20261224-lr7-dates-146 f1] 1 April 2024 is not the start of the approval of 'EPB experts'. Ordinance of 7 March 2024 (numac 2024002045), read in French on etaamb.openjustice.be, art. 79 § 1: the government fixes the entry into force of, among others, art. 9 §§ 12 and 13, art. 10 § 1, 1° and 2° (the replacement of 'EPB adviser' and 'certifier' by 'EPB expert') and art. 55, 1°. Only 'EPB controller' (art. 10 § 1, 3°) changed on 1 April 2024. The archived current text of art. 2.1.1, 15° and 16°, still defines the EPB adviser and the certifier. A Brussels Environment document on the reform puts the start of the EPB expert approval at 2027 at the earliest, as a forecast that depends on a ministerial decree. The Justel footnote in e12 conflicts with art. 79. The record sends a company to an approval that did not exist on that date; the approvals in force are those of the EPB adviser and the certifier.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Describe the approvals in force (EPB adviser of art. 2.1.1, 15°, certifier of 16°, EPB controller of 18°, auditor, technician) and keep 2024-04-01 only for the 'EPB controller' wording. State that the 'EPB expert' wording has no start date yet under art. 79 § 1 of the ordinance of 7 March 2024, and archive that article. Record the conflict with the Justel footnote.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e2", "e3", "e12"],
+          "missingSource": "Ordinance of 7 March 2024, art. 79 (numac 2024002045); any later decree that fixes the entry into force of art. 10 § 1, 1° and 2°",
+          "resolutionNote": "Accepted after reading the archived text. The persons described by the definitions now in force, and the conflict about the start of the \"EPB expert\" wording recorded.",
+          "resolutionEvidence": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4aeea2df51ca56fb27ee22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49d2ab5f12ff3e1dbc031d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f1e6a806880c00e6b194740",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-2ae9b0e8-b667-4ad6-9094-b620e6bdf29a",
+      "inputSha256": "a1a448e6b35fd1a249f2b924957f466becdcaa2fe7af7cd08d3057d270e13904",
+      "outputSha256": "fcc5789aaeb275c4c7c6c05e16e04258ce7b02e682b3a943378ccb4ed9fb5973",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.4.10 §1, §1/0, §1/0/1 and §1/1 provide distinct triggers and outcomes: discretionary expert sanction, correction order, correction-default enforcement, and mandatory suspension-breach sanction. The owner-to-tenant copy duty is yet another actor-specific obligation.",
+          "proposedCorrection": "Separate the distinct sanctions, correction and delivery duties into atomic claims or link existing equivalent records; preserve the common correction procedure and all evidence. Distinguish mandatory and discretionary effects.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-e51cac0f-632b-46bf-a0c6-ca14bcb57f39, lk-797e836b-ad47-461b-9d57-b8e45455df42, lk-ea4407c0-9bd4-4081-a3a5-4888656b5df9, lk-4d339ce5-f22f-466e-98c9-e5bf589ee403, lk-bfdc859a-3b1a-4534-81fb-5b9f230adb90. Split into lk-e51cac0f-632b-46bf-a0c6-ca14bcb57f39, lk-797e836b-ad47-461b-9d57-b8e45455df42, lk-ea4407c0-9bd4-4081-a3a5-4888656b5df9, lk-4d339ce5-f22f-466e-98c9-e5bf589ee403, lk-bfdc859a-3b1a-4534-81fb-5b9f230adb90 because it combined separate articles.",
+          "resolutionEvidence": ["p-33f28e5774e123ef79c2683d"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] The cited actor is only the energy expert, but the claim also assigns an owner-to-tenant duty and a VEKA delivery alternative; the suspended expert predicate is not limited to the expert who issued the original faulty EPC.",
+          "proposedCorrection": "Assign actors and conditions to separate claims, keeping VEKA as decision maker and owner/user/tenant as applicable recipient.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e8"],
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-e51cac0f-632b-46bf-a0c6-ca14bcb57f39, lk-797e836b-ad47-461b-9d57-b8e45455df42, lk-ea4407c0-9bd4-4081-a3a5-4888656b5df9, lk-4d339ce5-f22f-466e-98c9-e5bf589ee403, lk-bfdc859a-3b1a-4534-81fb-5b9f230adb90. Split into lk-e51cac0f-632b-46bf-a0c6-ca14bcb57f39, lk-797e836b-ad47-461b-9d57-b8e45455df42, lk-ea4407c0-9bd4-4081-a3a5-4888656b5df9, lk-4d339ce5-f22f-466e-98c9-e5bf589ee403, lk-bfdc859a-3b1a-4534-81fb-5b9f230adb90 because it combined separate articles.",
+          "resolutionEvidence": ["p-33f28e5774e123ef79c2683d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-e51cac0f-632b-46bf-a0c6-ca14bcb57f39",
+        "lk-797e836b-ad47-461b-9d57-b8e45455df42",
+        "lk-ea4407c0-9bd4-4081-a3a5-4888656b5df9",
+        "lk-4d339ce5-f22f-466e-98c9-e5bf589ee403",
+        "lk-bfdc859a-3b1a-4534-81fb-5b9f230adb90"
+      ]
+    },
+    {
+      "propositionId": "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d",
+      "inputSha256": "39fcd9f8a2a2f2e8c46cac7ed0c5c09c4d27f97d7d23c11d6ad2c85e293d08bd",
+      "outputSha256": "96a3cf7f11854de98d663e79222fdf545349c76f904e9355aa58e07e4899285e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins the Ghent interpretative note's rule on vehicles in the site zone (no parking of passenger cars; site vans or trucks only if needed for the works and in line with the permit, otherwise lawful parking elsewhere) with the Code's art. 38 storage regime for materials, unregistered vehicles and equipment (zones of the signalling plan, safe stacking, start and end terms, standstill, twice-weekly waste removal, ex officio removal). The parking rule has a different subject (vehicles of the site and its workers, not stored materials), a different trigger (parking, not storage) and sits in a separately amendable Ghent addition to the Code text; the corpus already keeps the comparable parking rule of the Ghent police regulation on works (art. 11, § 1, lk-67ebad50-4854-42a5-8ae5-63510d5b46c1) as its own record. The limitation's justification ('the whole record concerns use of the site zone') does not meet the one-actor/trigger/consequence rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8", "e22", "e23"],
+          "proposedCorrection": "Keep this record as SPLIT history and create two successors: (1) the art. 38 interpretative note on vehicles in the site zone (e1, e8, e22, e23); (2) the art. 38 storage regime (remaining claims). Consider whether the twice-weekly removal of non-reusable materials (e9-e11) should also stand alone. Re-read each successor's title so it claims only its own rule.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-0c794476-255b-4aaa-b7bb-d0fdcbc8ae9c, lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75. Split into lk-0c794476-255b-4aaa-b7bb-d0fdcbc8ae9c, lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75 because it combined separate articles.",
+          "resolutionEvidence": [
+            "p-28c65a554e44af7eabfbf693",
+            "p-40ebc12a29a94fcbca3a6684",
+            "p-71377f919189b37521664418"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-0c794476-255b-4aaa-b7bb-d0fdcbc8ae9c",
+        "lk-a202c2f2-97dd-4f99-af9e-0d2b2e571a75"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6152 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}
