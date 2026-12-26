@@ -1,0 +1,423 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-571e97dc-6e4b-4519-b6bf-998e790a6487",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3173,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-f4e65916210686d579c372ad",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "startedAt": "2026-12-26T02:43:48Z",
+      "completedAt": "2026-12-26T02:47:33Z",
+      "assigned": [
+        "lk-1ae9a6bc-1c56-441f-8fcf-e5ca297508ed",
+        "lk-1c3ba560-9811-4adf-95ee-117bf4c507fa",
+        "lk-21b93f65-7073-4f69-a052-f746e9b33a11",
+        "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+        "lk-3ae14b2d-6154-4f3e-af0b-9db0d23fcb2f",
+        "lk-3f31831b-fd93-4a46-9056-577177f56dbb",
+        "lk-3f8602f0-b49e-470f-81be-25d5a076e2db",
+        "lk-407cd7be-6c77-43fa-9236-dd635e59e8a7",
+        "lk-4148199d-e014-42e5-86ef-931f2553e7d2",
+        "lk-4250f5ad-0a7d-4c64-85ae-fd11e4ff0ae2"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1ae9a6bc-1c56-441f-8fcf-e5ca297508ed",
+          "inputSha256": "56dac4f1b9ffc197b7ae7d99fef1c022f85b4928a36edc6c7a41185be4df5794",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-71d07508087de5c8675431d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a8cf2320dd6bf00fd05b0266",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a431b80d0c0a20805d0e8622",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8eac84e920379f74701b5735",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "56dac4f1b9ffc197b7ae7d99fef1c022f85b4928a36edc6c7a41185be4df5794",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Annex I 1.7.4.2(u) third indent and following paragraph verified in the 30.05.2026 consolidated text: sound power must be stated in the instructions when workplace A-weighted emission pressure exceeds 80 dB(A); very large machinery may substitute emission pressure at specified positions. Annex I general principle 2 makes 1.7.4 apply in all cases. Directive in force until repeal on 20 January 2027 (Regulation (EU) 2023/1230 Art. 51(2), 54); limitation flags the transition. No active duplicate found."
+        },
+        {
+          "propositionId": "lk-1c3ba560-9811-4adf-95ee-117bf4c507fa",
+          "inputSha256": "379aeedbc3be4e46bd4860f1124c760d2ea10a101b7580020e48e2f4489751e7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record combines two separately lettered instruction-content items of Annex I 1.7.4.2: (r) description of user adjustment/maintenance work and preventive measures, and (s) instructions for safe adjustment and maintenance including protective measures. Same actor, trigger and consequence, so not blocking, but they are independently amendable (the Regulation 2023/1230 counterpart reworded item r).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Optionally split into one record for item (r) and one for item (s), or state in the action that both are distinct mandatory items of the instructions under 1.7.4.2.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-71d07508087de5c8675431d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a431b80d0c0a20805d0e8622",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8cf2320dd6bf00fd05b0266",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "379aeedbc3be4e46bd4860f1124c760d2ea10a101b7580020e48e2f4489751e7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Quotes match Annex I 1.7.4.2(r) and (s). Instructions duty is on the manufacturer/authorised representative and applies in all cases (general principle 2). Regulation counterpart lk-cc861f4f is a different instrument (applies from 20 January 2027), not a duplicate."
+        },
+        {
+          "propositionId": "lk-21b93f65-7073-4f69-a052-f746e9b33a11",
+          "inputSha256": "784a027dc61f5bc4bcdd8d0be6e0f85afaaa68e59aad6d41664f1024d5f51353",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-83c5b0a4c03a06713f95fa78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-59ebe0960a9fea20794eae1d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-de3a838ede2dd2c1c4bacbc3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "784a027dc61f5bc4bcdd8d0be6e0f85afaaa68e59aad6d41664f1024d5f51353",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Annex I 3.6.3.1 first indent verified; Part 3 applies to machinery presenting hazards due to mobility (3.1.1(a)). Value above 2.5 m/s2 must be given, otherwise the fact must be stated; record captures both. Whole-body item is a separate record (lk-01679f54). No duplicate."
+        },
+        {
+          "propositionId": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+          "inputSha256": "33e87afcda86ba6655a9d81a58803d41959af38d165d4e1d1a4f54f0f9842f89",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-30cec0516e9f0e7000be71c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9898ac6a79d5f076470ac7ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b22e0002183a0e61222d75ab",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "33e87afcda86ba6655a9d81a58803d41959af38d165d4e1d1a4f54f0f9842f89",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Annex I 4.1.2.5(c) verified: coefficient for textile-fibre ropes or slings normally 7 under the stated material and manufacture conditions, generally higher otherwise; definition of working coefficient in 4.1.1(c). The knot/splice restriction in the same point is a separate rule not claimed here. Regulation counterpart lk-23b12f89 is a different instrument, not a duplicate."
+        },
+        {
+          "propositionId": "lk-3ae14b2d-6154-4f3e-af0b-9db0d23fcb2f",
+          "inputSha256": "cccbb21e5fc6824689cf3190b14601735ccd42e772fbe15ab92b586f8af9ddce",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2c9f989af39c0eb51f4086e8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7a4cb4eabc0aa291ee667153",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8ac18cd8d1f0ca68022d498",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "cccbb21e5fc6824689cf3190b14601735ccd42e772fbe15ab92b586f8af9ddce",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Annex I 3.4.3 first paragraph verified, including the greater-risk exception. Deflection-limiting volume and testing paragraphs are related but separate. Regulation counterpart lk-a779ab06 is a different instrument."
+        },
+        {
+          "propositionId": "lk-3f31831b-fd93-4a46-9056-577177f56dbb",
+          "inputSha256": "8c2f1c65c33fe3e915420b2e4725720f7a5c901772a226972090b79305cc7689",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f035a7b7ccec3d744a6c5cea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-08e9d744b30d176880638d72",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78ba41d93c7fd1f22faeee60",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "8c2f1c65c33fe3e915420b2e4725720f7a5c901772a226972090b79305cc7689",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Annex I 4.3.3 third paragraph verified; Part 4 applies to machinery presenting lifting hazards. Regulation counterpart lk-74878828 is a different instrument."
+        },
+        {
+          "propositionId": "lk-3f8602f0-b49e-470f-81be-25d5a076e2db",
+          "inputSha256": "adf92914ea5a8925e9812aa8bd99917749a15d66193ccefff3bdd4e5c392b50b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7a4cb4eabc0aa291ee667153",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bffae9e99e94336ffb6b10ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c9f989af39c0eb51f4086e8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "adf92914ea5a8925e9812aa8bd99917749a15d66193ccefff3bdd4e5c392b50b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Annex I 3.3.4 first paragraph verified (hold-to-run travel; no travel while starting the engine). Driver definition in 3.1.1(b) includes pedestrian-controlled. No duplicate found."
+        },
+        {
+          "propositionId": "lk-407cd7be-6c77-43fa-9236-dd635e59e8a7",
+          "inputSha256": "93a4b9a61f0db41dfd3cf2a1dd6abe232e60fb89f23646323d07dee0a6446762",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2c9f989af39c0eb51f4086e8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7a4cb4eabc0aa291ee667153",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8ac18cd8d1f0ca68022d498",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "93a4b9a61f0db41dfd3cf2a1dd6abe232e60fb89f23646323d07dee0a6446762",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Annex I 3.4.7 first paragraph verified; removable mechanical transmission devices are products within Art. 1(1)(f). Further guarding rules of 3.4.7 are separate. No duplicate found."
+        },
+        {
+          "propositionId": "lk-4148199d-e014-42e5-86ef-931f2553e7d2",
+          "inputSha256": "4eaa60b74a6a336719f4f185e4125e3f042ab18ade914aa1a83809a41adf422c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9013f8c77a19a98c1a4d2aba",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "4eaa60b74a6a336719f4f185e4125e3f042ab18ade914aa1a83809a41adf422c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Annex IV item 9 verified in the consolidated directive text read locally; consequence (choice of procedure under Art. 12(3)-(4)) read in Art. 12. Regulation Annex I counterpart lk-607f0f59 is a different instrument."
+        },
+        {
+          "propositionId": "lk-4250f5ad-0a7d-4c64-85ae-fd11e4ff0ae2",
+          "inputSha256": "3db6739ee0999fec58be1d6d9f0b82a955dd6865cd91a368077da36e04c87a02",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-71d07508087de5c8675431d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a431b80d0c0a20805d0e8622",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8cf2320dd6bf00fd05b0266",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (Royal Decree of 12 August 2008 on machinery) is not archived in legal-sources; Belgian implementing wording and penalties not verified.",
+            "Harmonised standards referenced via Article 7 are not archived (not law; not needed for the stated rule)."
+          ],
+          "attestation": {
+            "propositionSha256": "3db6739ee0999fec58be1d6d9f0b82a955dd6865cd91a368077da36e04c87a02",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binding on a Belgian construction company only where it acts as manufacturer or authorised representative (Art. 2(i) includes making machinery for own use); otherwise relevant as procurement/acceptance information, not a site-employer duty.",
+            "blind": true
+          },
+          "notes": "Annex I 1.7.4.2(u) second indent verified: peak C-weighted value above 63 Pa (130 dB re 20 uPa) must be stated; no statement duty below the threshold. No duplicate found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 14.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.7
+        }
+      ],
+      "notes": "Reviewed against the archived consolidated Directive 2006/42/EC (NL, 30.05.2026, sha 45e81277...) and Regulation (EU) 2023/1230 Arts. 51, 52, 54 for currency (directive repealed from 20 January 2027). Record text shows no earlier review conclusion."
+    }
+  },
+  "baseCommit": "b14cee5c1e3f6923be1805ef43e17da4d139dbf5",
+  "createdAt": "2026-12-26T02:47:58Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
