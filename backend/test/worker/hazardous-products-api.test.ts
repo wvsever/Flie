@@ -295,6 +295,15 @@ describe('hazardous products', () => {
       { worksiteId: HARBOUR, name: 'Old glue (demo)', diisocyanates: 'unknown' },
       { worksiteId: HARBOUR, name: 'PU foam (demo)', diisocyanates: 'yes' },
     ]);
+    // The Plan page asks about the training for the whole week, only where the answer is yes.
+    const inUse = async () =>
+      (await json<{ diisocyanateProducts: unknown[] }>(await get('/safety'))).diisocyanateProducts;
+    expect(await inUse()).toEqual([{ worksiteId: HARBOUR, name: 'PU foam (demo)' }]);
+    await env.DB.prepare("UPDATE worksites SET state = 'archived' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    expect(await inUse()).toEqual([]);
+    await env.DB.prepare("UPDATE worksites SET state = 'active' WHERE id = ?").bind(HARBOUR).run();
     const dossier = await json<{ products: unknown[] }>(
       await send('POST', `/worksites/${HARBOUR}/inspection-dossiers`, {
         inspector: 'well-being',

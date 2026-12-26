@@ -507,6 +507,64 @@ describe('signs (BC87): encrypted, and removed in four ways', () => {
   });
 });
 
+describe('jobs that pump today (BC88)', () => {
+  const before = (days: number): string =>
+    new Date(Date.parse(`${DAY}T00:00:00Z`) - days * 86_400_000).toISOString().slice(0, 10);
+  const running = async (cookie = sam): Promise<unknown> =>
+    (await get<{ jobs: unknown }>('/running-pumps', cookie)).jobs;
+  const start = async (site: string, fields: Body = {}): Promise<string> => {
+    const id = crypto.randomUUID();
+    const job = { id, label: 'Basement', startedOn: before(30), ...fields };
+    expect((await add(`/worksites/${site}/pumping-jobs`, admin, job)).status).toBe(201);
+    return id;
+  };
+
+  it('gives the day of the last reading, to the office and to the site’s own supervisor', async () => {
+    expect(await running(admin)).toEqual([]);
+    await choose({ pumpingLog: true });
+    const here = await start(HARBOUR);
+    const there = await start(YARD);
+    expect(await running(admin)).toHaveLength(2);
+    const mine = (await running()) as Body[];
+    expect(mine.map(({ id }) => id)).toContain(here);
+    expect(mine[0]).toMatchObject({ label: 'Basement', startedOn: before(30), lastReadOn: null });
+
+    for (const readOn of [before(9), before(2)])
+      await add(`/pumping-jobs/${here}/readings`, sam, { meter: 'A', readOn, litres: 1200 });
+    expect(await running(admin)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: here, lastReadOn: before(2) }) as unknown,
+        expect.objectContaining({ id: there, lastReadOn: null }) as unknown,
+      ]),
+    );
+
+    expect((await send('GET', '/running-pumps', robin)).status).toBe(403);
+    await env.DB.prepare('DELETE FROM assignments').run();
+    expect(await running()).toEqual([]);
+    await choose({ pumpingLog: false });
+    expect(await running(admin)).toEqual([]);
+  });
+
+  it('leaves out jobs that stopped or did not start, and sites elsewhere or archived', async () => {
+    await choose({ pumpingLog: true });
+    await start(HARBOUR, { stoppedOn: before(1) });
+    await start(HARBOUR, { startedOn: null });
+    await start(HARBOUR, { startedOn: before(-1) });
+    expect(await running(admin)).toEqual([]);
+    const id = await start(HARBOUR, { stoppedOn: DAY });
+    expect(await running(admin)).toMatchObject([{ id }]);
+    const change = async (field: 'region' | 'state' | 'country', value: string) => {
+      await env.DB.prepare(`UPDATE worksites SET ${field} = ? WHERE id = ?`)
+        .bind(value, HARBOUR)
+        .run();
+      return running(admin);
+    };
+    expect(await change('region', 'brussels')).toEqual([]);
+    expect(await change('region', 'flanders')).toHaveLength(1);
+    expect(await change('state', 'archived')).toEqual([]);
+  });
+});
+
 describe('pumping (BC88)', () => {
   const path = `/worksites/${HARBOUR}/pumping`;
   const lastYear = Number(DAY.slice(0, 4)) - 1;

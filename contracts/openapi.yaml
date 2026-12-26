@@ -3487,8 +3487,19 @@ paths:
                     firstSiteDays,
                     siteFirstDays,
                     profiles,
+                    diisocyanateProducts,
                   ]
                 properties:
+                  diisocyanateProducts:
+                    type: array
+                    description: >-
+                      Products in use on active sites that somebody marked as containing diisocyanates (BC49, ADR 0114).
+                    items:
+                      type: object
+                      required: [worksiteId, name]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        name: { type: string }
                   profiles: { type: array, items: { $ref: '#/components/schemas/SafetyProfile' } }
                   qualifications:
                     { type: array, items: { $ref: '#/components/schemas/SafetyQualification' } }
@@ -12957,6 +12968,49 @@ paths:
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /running-pumps:
+    get:
+      operationId: listRunningPumps
+      summary: Jobs that pump groundwater today, with the day of their last meter reading (BC88, ADR 0152).
+      description: >-
+        On every active Belgian site for administrators, a supervisor's own today. Not on a Brussels or Walloon site.
+        Empty while the company choice pumpingLog is off. The page works out whether a reading is asked.
+      responses:
+        '200':
+          description: The jobs, without readings or who made them.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, jobs]
+                properties:
+                  today: { type: string, format: date }
+                  jobs:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          id,
+                          label,
+                          worksiteId,
+                          siteLabel,
+                          acknowledgedOn,
+                          startedOn,
+                          stoppedOn,
+                          lastReadOn,
+                        ]
+                      properties:
+                        id: { type: string, format: uuid }
+                        label: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        siteLabel: { type: string }
+                        acknowledgedOn: { type: [string, 'null'], format: date }
+                        startedOn: { type: string, format: date }
+                        stoppedOn: { type: [string, 'null'], format: date }
+                        lastReadOn: { type: [string, 'null'], format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /missing-sign-rounds:
     get:
       operationId: listMissingSignRounds

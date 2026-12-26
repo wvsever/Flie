@@ -324,6 +324,11 @@ export interface SafetyAnswer {
   /** Per worker and site; absent where the page has not read them. */
   readonly siteFirstDays?: readonly SiteFirstDay[];
   readonly profiles: readonly SafetyProfile[];
+  /** Products in use that somebody marked as containing diisocyanates; absent from an older server. */
+  readonly diisocyanateProducts?: readonly {
+    readonly worksiteId: string;
+    readonly name: string;
+  }[];
 }
 
 /** A site's requirements and its crew's validity, for administrators and its supervisors. */

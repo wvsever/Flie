@@ -32,3 +32,9 @@ Not built: reading a meter from a photo, and Brussels and Walloon rules. For a s
 ## Amendment, 25 December 2026: the weekly office e-mail
 
 The weekly e-mail ([ADR 0137](0137-office-registers.md)) counts the same jobs of last year as the Overview, from 1 January until 14 March and only while the log is kept.
+
+## Amendment, 26 December 2026: a reading that is still asked
+
+While the choice is on, the Overview names each job whose meter reading of today or of this week is not recorded yet; administrators see every site, supervisors their own. It asks exactly what the site's own page asks: the first five working days after the start, then once a week. The server answers with the jobs that pump today and the day of their last reading, and the page works out the rest, so the rule stays in one place. It names nobody and gives no reading. Jobs on Brussels, Walloon, foreign and archived sites are left out. A site without a recorded region counts as possibly Flemish, as before. The line says "yet" and never that a rule is broken.
+
+It looks at the job, not at each meter: with two meters, one reading takes the line away. No migration. Evidence: [EV-baadaef9-d044-4b24-b74b-b8f6d7dc7a02](../evidence/ev-baadaef9-d044-4b24-b74b-b8f6d7dc7a02.md).

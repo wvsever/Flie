@@ -5503,6 +5503,11 @@ export const pagesNl: PageMessages = {
   'planSafety.item': '{name} op {site} op {date}',
   'planSafety.itemDays': '{name} op {site}: {days} geplande dagen, van {from} tot {to}',
   'planSafety.open': 'Vul het in voor {name} in het dossier',
+  'planTraining.title': 'Opleiding voor PU-schuim en lijm',
+  'planTraining.hint':
+    'Deze medewerkers staan gepland waar een product met diisocyanaten in gebruik is, en er is geen opleiding genoteerd die op die dagen geldt. Flie weet niet wie het product zal gebruiken. Een opmerking blokkeert de planning nooit. Gelezen door AI; geen jurist keek dit na.',
+  'planTraining.text':
+    '{products}: wie ermee werkt of dat werk leidt, heeft eerst de opleiding over diisocyanaten nodig.',
   'planLending.title': 'Eigen werknemers op het project van een ander bedrijf',
   'planLending.question': 'Wordt {name} ter beschikking gesteld van een ander bedrijf?',
   'planLending.item':
@@ -12677,6 +12682,9 @@ export const pagesNl: PageMessages = {
   'pumping.startedOn': 'Bemaling gestart op',
   'pumping.stoppedOn': 'Bemaling gestopt op',
   'pumping.consentOn': 'Toelating om te lozen gegeven op',
+  'pumping.open.today': 'Bemaling op {site}, {job}: vandaag nog geen meterstand genoteerd.',
+  'pumping.open.week': 'Bemaling op {site}, {job}: deze week nog geen meterstand genoteerd.',
+  'pumping.openMore': 'En nog {count} bemalingen zonder meterstand.',
   'pumping.asked.today':
     'Vandaag geen meterstand. Op elk van de eerste vijf werkdagen na de start wordt er een gevraagd.',
   'pumping.asked.week':

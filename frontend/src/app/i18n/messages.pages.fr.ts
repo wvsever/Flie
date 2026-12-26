@@ -5549,6 +5549,11 @@ export const pagesFr: PageMessages = {
   'planSafety.item': '{name} à {site} le {date}',
   'planSafety.itemDays': '{name} à {site} : {days} jours planifiés, du {from} au {to}',
   'planSafety.open': 'Enregistrez-la pour {name} dans le dossier',
+  'planTraining.title': 'Formation pour mousses PU et colles',
+  'planTraining.hint':
+    'Ces travailleurs sont planifiés là où un produit contenant des diisocyanates est utilisé, sans formation notée valable ces jours-là. Flie ne sait pas qui manipulera le produit. Une remarque ne bloque jamais le planning. Lecture par une IA ; aucun juriste ne l’a vérifiée.',
+  'planTraining.text':
+    '{products} : qui l’utilise ou dirige ce travail doit d’abord suivre la formation sur les diisocyanates.',
   'planLending.title': "Vos travailleurs sur le projet d'une autre entreprise",
   'planLending.question': "{name} est-il mis à disposition d'une autre entreprise ?",
   'planLending.item':
@@ -12797,6 +12802,9 @@ export const pagesFr: PageMessages = {
   'pumping.startedOn': 'Pompage commencé le',
   'pumping.stoppedOn': 'Pompage arrêté le',
   'pumping.consentOn': 'Accord de déversement donné le',
+  'pumping.open.today': 'Pompage sur {site}, {job} : aucun relevé du compteur aujourd’hui.',
+  'pumping.open.week': 'Pompage sur {site}, {job} : aucun relevé du compteur cette semaine.',
+  'pumping.openMore': 'Et encore {count} pompages sans relevé.',
   'pumping.asked.today':
     'Pas de relevé aujourd’hui. Il en faut un à chacun des cinq premiers jours ouvrables après le début.',
   'pumping.asked.week':
