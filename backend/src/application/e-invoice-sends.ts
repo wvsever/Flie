@@ -1,9 +1,10 @@
 /**
- * Sending an issued invoice or credit note over Peppol through the provider the installation
- * configured (BC38, ADR 0184), for administrators only; anyone else gets 404. The browser makes
+ * Sending an issued invoice or credit note over Peppol through the provider the administrator
+ * chose (BC38, ADR 0184, ADR 0205), for administrators only; anyone else gets 404. The browser makes
  * the file; the server checks that it states the invoice as issued, writes the send down before it
  * calls the provider, and lets an invoice go out once. When no answer comes, nobody claims it was
- * sent: the same file is offered again under the same id.
+ * sent: the same file is offered again under the same id where the provider takes a repeat once, and
+ * anywhere else the office looks at the provider and says what happened.
  */
 import { MAX_FILE_LENGTH, readInvoiceFile } from '../domain/e-invoice-file';
 import { hasPermission } from '../domain/roles';
@@ -11,6 +12,9 @@ import type {
   EInvoiceProvider,
   InvoiceSend,
   InvoiceSendStore,
+  ListedSend,
+  NextStep,
+  ProviderKind,
   SendAnswer,
   StatusAnswer,
   StoredSend,
@@ -21,13 +25,17 @@ import type { SiteDeps } from './sites';
 
 export interface EInvoiceSendDeps extends Pick<SiteDeps, 'clock'> {
   readonly sends: InvoiceSendStore;
-  /** Null unless the installation configured one. */
+  /** Null unless one was chosen. */
   readonly provider: EInvoiceProvider | null;
 }
 
 export interface InvoiceSends {
-  /** The provider's name, or null while none is configured. */
-  readonly provider: string | null;
+  /** Null while none is chosen. */
+  readonly provider: {
+    readonly label: string;
+    readonly kind: ProviderKind;
+    readonly test: boolean;
+  } | null;
   readonly sends: readonly InvoiceSend[];
 }
 
@@ -39,14 +47,30 @@ function administrator(actor: Actor | null): Result<Actor> {
   return hasPermission(actor.role, 'invoices:manage') ? ok(actor) : fail({ kind: 'not-found' });
 }
 
-const shown = (value: StoredSend): InvoiceSend => ({
+/** The reference of a send whose outcome a person looked up; no provider knows it. */
+const SETTLED = 'said-by-office';
+
+/** What can be done about a send, given the provider chosen now. */
+export function nextStep(send: ListedSend, provider: EInvoiceProvider | null): NextStep | null {
+  if (send.state === 'delivered' || send.state === 'refused') return null;
+  const same = provider?.name === send.provider;
+  if (send.state === 'sent')
+    return same && provider.asks && send.providerReference !== SETTLED ? 'ask' : 'return';
+  // These two answers say that the provider did not look at the document at all.
+  const untouched = send.failure === 'unauthorized' || send.failure === 'rate-limited';
+  return same && (provider.repeatSafe || untouched) ? 'retry' : 'check';
+}
+
+const shown = (value: ListedSend, provider: EInvoiceProvider | null): InvoiceSend => ({
   id: value.id,
   invoiceId: value.invoiceId,
   provider: value.provider,
+  test: value.test,
   state: value.state,
   failure: value.failure,
   createdAt: value.createdAt,
   updatedAt: value.updatedAt,
+  next: nextStep(value, provider),
 });
 
 export async function listInvoiceSends(
@@ -58,9 +82,14 @@ export async function listInvoiceSends(
   if (!allowed.ok) return allowed;
   if (!UUID.test(invoiceId) || (await deps.sends.issued(invoiceId)) === null)
     return fail({ kind: 'not-found' });
+  const { provider } = deps;
+  const sends = await deps.sends.list(invoiceId);
   return ok({
-    provider: deps.provider?.name ?? null,
-    sends: await deps.sends.list(invoiceId),
+    provider:
+      provider === null
+        ? null
+        : { label: provider.label, kind: provider.kind, test: provider.test },
+    sends: sends.map((send) => shown(send, provider)),
   });
 }
 
@@ -109,14 +138,15 @@ async function ask(
     answer = await provider.send({
       idempotencyKey: send.id,
       kind: issued.kind,
+      number: issued.number,
       xml: send.xml,
       ...parties,
     });
   }
   const next = after(send, answer, nowOf(deps));
-  if (await deps.sends.answer(next, send.state, actor.userId)) return ok(shown(next));
+  if (await deps.sends.answer(next, send.state, actor.userId)) return ok(shown(next, provider));
   const latest = await deps.sends.get(send.id);
-  return latest === null ? fail({ kind: 'not-found' }) : ok(shown(latest));
+  return latest === null ? fail({ kind: 'not-found' }) : ok(shown(latest, provider));
 }
 
 export async function sendInvoice(
@@ -140,7 +170,7 @@ export async function sendInvoice(
   const existing = await deps.sends.get(id);
   if (existing !== null)
     return existing.invoiceId === invoiceId && existing.xml === xml
-      ? ok({ send: shown(existing), replayed: true })
+      ? ok({ send: shown(existing, deps.provider), replayed: true })
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
 
   const read = readInvoiceFile(xml, issued);
@@ -150,6 +180,7 @@ export async function sendInvoice(
     id,
     invoiceId,
     provider: deps.provider.name,
+    test: deps.provider.test,
     state: 'unconfirmed',
     failure: null,
     providerReference: null,
@@ -173,12 +204,47 @@ export async function followUpSend(
   if (!allowed.ok) return allowed;
   const send = UUID.test(id) ? await deps.sends.get(id) : null;
   if (send === null) return fail({ kind: 'not-found' });
-  if (send.state === 'delivered' || send.state === 'refused') return ok(shown(send));
+  if (send.state === 'delivered' || send.state === 'refused') return ok(shown(send, deps.provider));
   if (deps.provider === null) return fail({ kind: 'conflict', reason: 'switched-off' });
   // Another provider knows nothing about it, and would send the invoice a second time.
   if (deps.provider.name !== send.provider)
     return fail({ kind: 'conflict', reason: 'other-provider' });
+  // Offered again, this provider could send it twice; or it has no way to say what happened.
+  const next = nextStep(send, deps.provider);
+  if (next !== 'retry' && next !== 'ask') return fail({ kind: 'conflict', reason: 'look-first' });
   return ask(deps, deps.provider, allowed.value, send);
+}
+
+/**
+ * Writes down what the office found at the provider: that an unanswered send went out, or that one
+ * did not arrive, after which the invoice can be sent again. Only where Flie cannot find out.
+ */
+export async function settleSend(
+  deps: EInvoiceSendDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<InvoiceSend>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const send = UUID.test(id) ? await deps.sends.get(id) : null;
+  if (send === null) return fail({ kind: 'not-found' });
+  const outcome = ((raw ?? {}) as Record<string, unknown>)['outcome'];
+  if (outcome !== 'sent' && outcome !== 'refused')
+    return fail({ kind: 'invalid', field: 'outcome', reason: 'format' });
+  const next = nextStep(send, deps.provider);
+  if (next !== 'check' && !(next === 'return' && outcome === 'refused'))
+    return fail({ kind: 'conflict', reason: 'not-open' });
+  const value: StoredSend = {
+    ...send,
+    state: outcome,
+    failure: null,
+    providerReference: outcome === 'sent' ? SETTLED : send.providerReference,
+    updatedAt: nowOf(deps),
+  };
+  return (await deps.sends.answer(value, send.state, allowed.value.userId))
+    ? ok(shown(value, deps.provider))
+    : fail({ kind: 'conflict', reason: 'not-open' });
 }
 
 /** The file exactly as it was handed over. */

@@ -13391,4 +13391,168 @@ export const pagesFr: PageMessages = {
   'choices.apprenticeSiteNotes.law':
     'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Dites aux personnes concernées qui voit ces remarques. Flie avertit seulement et ne bloque rien. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.apprenticeSiteNotes.link': 'Ouvrir les apprentis et jeunes travailleurs',
+  // The company's Peppol provider (BC38, ADR 0205).
+  'peppol.title': 'Fournisseur Peppol',
+  'peppol.linkHint': 'qui envoie et reçoit vos factures structurées',
+  'peppol.intro':
+    'Choisissez le fournisseur que votre entreprise utilise déjà pour ses factures structurées. Flie lui remet vos factures et lit, là où c’est possible, ce que vos fournisseurs ont envoyé. Le prix se règle entre votre entreprise et lui.',
+  'peppol.untested':
+    'Les auteurs de Flie n’avaient pas de compte chez ces fournisseurs : chaque connexion a été construite d’après leur documentation et essayée uniquement avec des réponses inventées. Commencez dans l’environnement de test.',
+  'peppol.now': 'Connecté actuellement',
+  'peppol.none': 'Pas encore de fournisseur : Flie crée les fichiers et n’envoie rien.',
+  'peppol.testNow': 'Environnement de test : rien n’arrive chez vos clients.',
+  'peppol.realNow': 'Environnement réel : les factures arrivent chez vos clients.',
+  'peppol.unusable':
+    'Les clés enregistrées ne sont plus lisibles. Saisissez-les à nouveau ci-dessous.',
+  'peppol.check': 'Vérifier la connexion',
+  'peppol.check.reached': 'Votre fournisseur a répondu. Documents en attente : {count}.',
+  'peppol.check.cannot-check':
+    'Ce fournisseur n’offre rien que Flie puisse demander sans envoyer. Envoyez une facture dans son environnement de test, ou une vraie, pour voir si cela fonctionne.',
+  'peppol.check.unauthorized': 'Votre fournisseur n’a pas accepté les clés.',
+  'peppol.check.rate-limited': 'Votre fournisseur demande d’attendre un moment.',
+  'peppol.check.unavailable': 'Votre fournisseur n’a pas donné de réponse lisible par Flie.',
+  'peppol.remove': 'Déconnecter',
+  'peppol.removeConfirm':
+    'Déconnecter {label} ? Flie oublie ses clés. Ce qui a été envoyé et reçu reste noté.',
+  'peppol.removed': 'Déconnecté.',
+  'peppol.saved': 'Enregistré.',
+  'peppol.choose': 'Votre fournisseur',
+  'peppol.chooseFirst': 'Choisissez…',
+  'peppol.known': 'Fournisseurs que Flie connaît',
+  'peppol.others': 'Tout autre fournisseur',
+  'peppol.kind.other': 'Un autre fournisseur avec une interface (API)',
+  'peppol.kind.mail': 'Par e-mail au fournisseur',
+  'peppol.kind.hand': 'Vous-même sur le site du fournisseur',
+  'peppol.about.other':
+    'Décrivez l’interface d’après la documentation technique de votre fournisseur. La personne qui gère vos logiciels peut vous aider.',
+  'peppol.about.mail':
+    'Pour un fournisseur qui vous donne une adresse e-mail pour les factures sortantes en UBL. Flie y envoie le fichier ; vous vérifiez chez lui s’il est parti.',
+  'peppol.about.hand':
+    'Téléchargez chaque fichier depuis la facture, chargez-le sur le site de votre fournisseur et notez-le dans Flie. Cela fonctionne avec tout fournisseur qui accepte un fichier UBL.',
+  'peppol.noMail':
+    'Cette installation ne peut pas encore envoyer d’e-mails. La personne qui la gère doit d’abord le configurer.',
+  'peppol.noKey':
+    'Cette installation n’a pas de clé de chiffrement (OFFICIAL_ID_KEY), donc Flie n’enregistre aucune clé de fournisseur. L’e-mail et l’envoi par vous-même fonctionnent sans.',
+  'peppol.demo': 'Cette démonstration ne connecte aucun vrai fournisseur.',
+  'peppol.can': 'Ce que Flie peut faire avec {label}',
+  'peppol.can.send': 'Envoyer des factures et des notes de crédit',
+  'peppol.can.ask': 'Demander si elles sont arrivées',
+  'peppol.can.receive': 'Lire les factures des fournisseurs',
+  'peppol.cannot.ask':
+    'Pas : demander si elles sont arrivées. Vous le vérifiez chez le fournisseur.',
+  'peppol.cannot.receive':
+    'Pas : lire les factures des fournisseurs. Vous ouvrez le fichier vous-même.',
+  'peppol.done':
+    'Dès que vous enregistrez ou mettez de côté une facture reçue, Flie la marque comme lue chez votre fournisseur, si une telle marque existe. Un autre logiciel qui reprend les nouvelles factures de la même boîte peut alors la sauter.',
+  'peppol.note.own-use':
+    'Selon la documentation de Billit, une clé API sert uniquement à connecter votre propre entreprise. Le numéro est l’identifiant (party ID) de votre entreprise chez Billit.',
+  'peppol.note.partner-key':
+    'En plus de votre propre clé, ce fournisseur demande une clé pour le logiciel lui-même. Demandez-la au fournisseur.',
+  'peppol.note.peppol-only':
+    'L’envoi d’un fichier prêt demande l’abonnement « Peppol Only » de Scrada.',
+  'peppol.note.unread':
+    'Flie n’a pas pu lire la documentation de ce fournisseur ; la connexion suit un programme open source publié qui l’utilise. Essayez d’abord l’environnement de test.',
+  'peppol.note.send-only':
+    'Ce fournisseur ne signale les factures reçues qu’à une adresse web ou par e-mail, ce que Flie ne reprend pas.',
+  'peppol.docs': 'Documentation de {label}',
+  'peppol.environment': 'Environnement',
+  'peppol.environment.test': 'Test : rien n’arrive chez vos clients',
+  'peppol.environment.real': 'Réel : les factures arrivent chez vos clients',
+  'peppol.sameAddress':
+    'Ce fournisseur a une seule adresse pour les deux : pour le test, utilisez les clés d’une entreprise ou équipe de test.',
+  'peppol.label': 'Nom du fournisseur',
+  'peppol.address': 'Adresse e-mail pour les factures sortantes',
+  'peppol.field.account': 'Numéro de votre entreprise chez le fournisseur',
+  'peppol.field.user': 'Nom d’utilisateur',
+  'peppol.field.email': 'Adresse e-mail de connexion',
+  'peppol.field.clientId': 'ID de l’entreprise (client_id)',
+  'peppol.field.apiKey': 'Clé API',
+  'peppol.field.apiSecret': 'Secret API',
+  'peppol.field.password': 'Mot de passe',
+  'peppol.field.vendorKey': 'Clé du logiciel (vendor_api_key)',
+  'peppol.field.appSecret': 'Secret du logiciel (application secret)',
+  'peppol.field.key': 'Clé, jeton ou mot de passe',
+  'peppol.field.secondKey': 'Deuxième clé',
+  'peppol.stored': 'Enregistré. Laissez vide pour le garder.',
+  'peppol.secretHint':
+    'Flie enregistre les clés chiffrées et ne les montre à personne, pas même à vous.',
+  'peppol.error.required': 'Remplissez : {field}.',
+  'peppol.error.format': 'Ceci n’est pas utilisable : {field}.',
+  'peppol.error.stale': 'Quelqu’un d’autre a modifié ceci entre-temps. Rechargez la page.',
+  'peppol.api.address': 'Adresse et connexion',
+  'peppol.api.send': 'Envoi',
+  'peppol.api.follow': 'Demander ce qu’il en est (facultatif)',
+  'peppol.api.receive': 'Réception (facultatif)',
+  'peppol.api.placeholders':
+    'Un chemin commence par / et peut contenir {account}, {sender}, {receiver}, {number} et {id} ; pour un document aussi {reference}. Les champs s’écrivent comme data.id.',
+  'peppol.api.baseUrl': 'Adresse de l’interface (https)',
+  'peppol.api.auth': 'Connexion',
+  'peppol.api.auth.bearer': 'Jeton (Authorization: Bearer)',
+  'peppol.api.auth.headers': 'Clé dans un en-tête',
+  'peppol.api.auth.basic': 'Nom d’utilisateur et mot de passe (Basic)',
+  'peppol.api.auth.oauth': 'OAuth 2 client credentials',
+  'peppol.api.headerName': 'Nom de l’en-tête de la clé',
+  'peppol.api.secondHeaderName': 'En-tête d’une deuxième clé (facultatif)',
+  'peppol.api.tokenUrl': 'Adresse qui donne le jeton (https)',
+  'peppol.api.scope': 'Scope (facultatif)',
+  'peppol.api.headers': 'Autres en-têtes, un par ligne, comme Nom: valeur (pas de clés)',
+  'peppol.api.sendPath': 'Chemin pour une facture (POST)',
+  'peppol.api.creditNotePath': 'Chemin pour une note de crédit, si différent',
+  'peppol.api.body': 'Comment le fichier est transmis',
+  'peppol.api.body.xml': 'Comme le XML lui-même',
+  'peppol.api.body.json': 'Dans un champ JSON, comme texte',
+  'peppol.api.body.json-base64': 'Dans un champ JSON, en base64',
+  'peppol.api.body.multipart': 'Comme fichier téléversé (multipart)',
+  'peppol.api.bodyField': 'Champ qui contient le fichier',
+  'peppol.api.bodyExtra': 'Autres champs, un par ligne, comme nom = valeur',
+  'peppol.api.referenceField': 'Champ de la réponse avec le numéro du document',
+  'peppol.api.idempotencyHeader':
+    'En-tête contre le double envoi (seulement si le fournisseur le promet)',
+  'peppol.api.statusPath': 'Chemin qui donne l’état (GET)',
+  'peppol.api.statusField': 'Champ avec l’état',
+  'peppol.api.deliveredWords': 'Valeurs qui signifient « remise », séparées par des virgules',
+  'peppol.api.refusedWords': 'Valeurs qui signifient « refusée », séparées par des virgules',
+  'peppol.api.inboxPath': 'Chemin de la liste des nouveaux documents (GET)',
+  'peppol.api.inboxList': 'Champ avec la liste, vide si la réponse est la liste',
+  'peppol.api.inboxReference': 'Champ avec le numéro du document',
+  'peppol.api.inboxSender': 'Champ avec l’expéditeur (facultatif)',
+  'peppol.api.inboxDate': 'Champ avec la date (facultatif)',
+  'peppol.api.documentPath': 'Chemin d’un document (GET)',
+  'peppol.api.documentIn': 'Où se trouve le XML',
+  'peppol.api.documentIn.body': 'La réponse elle-même',
+  'peppol.api.documentIn.field': 'Dans un champ, comme texte',
+  'peppol.api.documentIn.base64': 'Dans un champ, en base64',
+  'peppol.api.documentIn.link': 'Dans un champ avec un lien',
+  'peppol.api.documentField': 'Champ avec le XML ou le lien',
+  'peppol.api.donePath': 'Chemin pour en marquer un comme lu (facultatif)',
+  'peppol.api.doneMethod': 'Méthode pour cela',
+  'inbox.testNow':
+    'Ceci est l’environnement de test de {label} : ce ne sont pas de vraies factures.',
+  'inbox.unknownDate': 'date inconnue',
+  'inbox.error.too-large':
+    'Cette facture est trop volumineuse pour Flie. Téléchargez-la chez votre fournisseur et ouvrez le fichier ci-dessous.',
+  'eInvoice.send.through': 'Par {label}.',
+  'eInvoice.send.testNow':
+    'Ceci est l’environnement de test de {label} : rien n’arrive chez votre client.',
+  'eInvoice.send.test': 'Test',
+  'eInvoice.send.startTest': 'Envoyer comme test',
+  'eInvoice.send.confirmTest': 'Envoyer {number} à l’environnement de test ?',
+  'eInvoice.send.startHand': 'Je l’ai chargée chez {label}',
+  'eInvoice.send.hand':
+    'Téléchargez le fichier de la facture électronique, chargez-le sur le site de {label} et notez-le ici.',
+  'eInvoice.send.confirmHand':
+    'Noter que vous avez chargé {number} chez {label} ? Flie ne la proposera plus.',
+  'eInvoice.send.yesHand': 'Oui, noter',
+  'eInvoice.send.look':
+    'Vérifiez chez votre fournisseur si elle est partie. Flie ne la renvoie pas de lui-même, car votre client pourrait la recevoir deux fois.',
+  'eInvoice.send.wentOut': 'Elle est partie',
+  'eInvoice.send.notOut': 'Elle n’est pas partie',
+  'eInvoice.send.notArrived': 'Elle n’est pas arrivée',
+  'eInvoice.send.notArrivedConfirm':
+    'Noter que cette facture n’est pas arrivée ? Vous pourrez alors la renvoyer. Vérifiez d’abord chez votre fournisseur : sinon votre client pourrait la recevoir deux fois.',
+  'eInvoice.send.state.returned': 'N’est pas partie, comme noté par le bureau.',
+  'eInvoice.send.error.look-first':
+    'Vérifiez d’abord chez votre fournisseur, puis notez ici ce qu’il en est.',
+  'eInvoice.send.error.not-open': 'Quelqu’un a déjà noté ce qu’il en est. Rechargez la page.',
+  'eInvoice.connect': 'Connecter votre fournisseur Peppol',
 };

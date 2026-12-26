@@ -2,6 +2,7 @@ import { ApplicationRef } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { InvoiceDetail, InvoiceLine } from '../api/models';
 import { settle } from '../testing/settle';
 import { EInvoice } from './e-invoice';
@@ -284,7 +285,7 @@ describe('the structured invoice file', () => {
 describe('the e-invoice card', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
   });
   afterEach(() => {

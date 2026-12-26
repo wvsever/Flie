@@ -67,8 +67,8 @@ export interface Env {
   /** Secret. */
   readonly MAIL_API_KEY?: string;
   /**
-   * Handing structured invoices to a Peppol provider (ADR 0184): "mock" sends nothing and answers
-   * on a loopback host only. No real provider is supported yet; any other value is off.
+   * Structured invoices (ADR 0184): "mock" sends nothing and answers on a loopback host only, while
+   * the company chose no provider. A real one is connected in Settings (ADR 0205), not here.
    */
   readonly EINVOICE_PROVIDER?: string;
   /** Material rows the nightly retention run deletes, 1 to 1000; 12 when unset. */

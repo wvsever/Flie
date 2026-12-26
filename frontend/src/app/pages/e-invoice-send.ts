@@ -14,11 +14,19 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 
 /** Refusals worded here; anything else gets the general message. */
-const REFUSALS = ['already-sent', 'switched-off', 'other-provider', 'amounts', 'parties'];
+const REFUSALS = [
+  'already-sent',
+  'switched-off',
+  'other-provider',
+  'look-first',
+  'not-open',
+  'amounts',
+  'parties',
+];
 
 /**
  * Handing the structured file of an issued invoice to the company's Peppol provider (BC38,
- * ADR 0184). It shows only where the installation configured a provider or something was sent
+ * ADR 0184, ADR 0205). It shows only where the company chose a provider or something was sent
  * before. A send is confirmed first, because it cannot be taken back, and nothing is called sent
  * before the provider said so.
  */
@@ -29,14 +37,27 @@ const REFUSALS = ['already-sent', 'switched-off', 'other-provider', 'amounts', '
     @if (state(); as known) {
       @if (known.provider !== null || known.sends.length > 0) {
         <h3>{{ i18n.t('eInvoice.send.title') }}</h3>
-        @if (known.provider === 'mock') {
-          <p class="small" data-e-invoice="mock">{{ i18n.t('eInvoice.send.mock') }}</p>
+        @if (known.provider; as provider) {
+          @if (provider.kind === 'mock') {
+            <p class="small" data-e-invoice="mock">{{ i18n.t('eInvoice.send.mock') }}</p>
+          } @else {
+            <p class="small" [class.notice]="provider.test" data-e-invoice="provider">
+              {{
+                i18n.t(provider.test ? 'eInvoice.send.testNow' : 'eInvoice.send.through', {
+                  label: provider.label,
+                })
+              }}
+            </p>
+          }
         }
         @if (known.sends.length > 0) {
           <ul class="rows" data-e-invoice="sends">
             @for (send of known.sends; track send.id) {
               <li class="row">
                 <span>
+                  @if (send.test) {
+                    <strong>{{ i18n.t('eInvoice.send.test') }}:</strong>
+                  }
                   {{ stateText(send) }}
                   <span class="small muted">{{
                     i18n.formatDate(send.updatedAt, company.timeZone(), 'short')
@@ -44,17 +65,42 @@ const REFUSALS = ['already-sent', 'switched-off', 'other-provider', 'amounts', '
                   @if (send.failure !== null) {
                     <span class="small"> {{ failureText(send) }}</span>
                   }
+                  @if (send.next === 'check') {
+                    <span class="small"> {{ i18n.t('eInvoice.send.look') }}</span>
+                  }
                 </span>
-                @if (canFollowUp(send)) {
+                @if (send.next === 'check') {
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    (click)="settle(send, 'sent')"
+                  >
+                    {{ i18n.t('eInvoice.send.wentOut') }}
+                  </button>
+                }
+                @if (send.next === 'check' || send.next === 'return') {
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    (click)="settle(send, 'refused')"
+                  >
+                    {{
+                      i18n.t(
+                        send.next === 'check' ? 'eInvoice.send.notOut' : 'eInvoice.send.notArrived'
+                      )
+                    }}
+                  </button>
+                }
+                @if (send.next === 'ask' || send.next === 'retry') {
                   <button
                     type="button"
                     class="btn btn-secondary"
                     [disabled]="busy()"
                     (click)="followUp(send)"
                   >
-                    {{
-                      i18n.t(send.state === 'sent' ? 'eInvoice.send.ask' : 'eInvoice.send.retry')
-                    }}
+                    {{ i18n.t(send.next === 'ask' ? 'eInvoice.send.ask' : 'eInvoice.send.retry') }}
                   </button>
                 }
                 <button type="button" class="btn btn-secondary" (click)="download(send)">
@@ -65,11 +111,26 @@ const REFUSALS = ['already-sent', 'switched-off', 'other-provider', 'amounts', '
           </ul>
         }
         @if (known.provider !== null && !out()) {
+          @if (known.provider.kind === 'hand') {
+            <p>{{ i18n.t('eInvoice.send.hand', { label: known.provider.label }) }}</p>
+          }
           @if (confirming()) {
-            <p>{{ i18n.t('eInvoice.send.confirm', { number: number(), customer: customer() }) }}</p>
+            <p>
+              {{
+                i18n.t(wording('confirm'), {
+                  number: number(),
+                  customer: customer(),
+                  label: known.provider.label,
+                })
+              }}
+            </p>
             <div class="actions">
               <button type="button" class="btn" [disabled]="busy()" (click)="send()">
-                {{ i18n.t('eInvoice.send.yes') }}
+                {{
+                  i18n.t(
+                    known.provider.kind === 'hand' ? 'eInvoice.send.yesHand' : 'eInvoice.send.yes'
+                  )
+                }}
               </button>
               <button type="button" class="btn btn-secondary" (click)="confirming.set(false)">
                 {{ i18n.t('chain.cancel') }}
@@ -83,7 +144,7 @@ const REFUSALS = ['already-sent', 'switched-off', 'other-provider', 'amounts', '
                 [disabled]="busy() || xml() === null"
                 (click)="confirming.set(true)"
               >
-                {{ i18n.t('eInvoice.send.start') }}
+                {{ i18n.t(wording('start'), { label: known.provider.label }) }}
               </button>
             </p>
           }
@@ -133,17 +194,23 @@ export class EInvoiceSend {
 
   /** Whether the invoice is with the provider, or may be: then it does not go a second time. */
   protected out(): boolean {
-    return (this.state()?.sends ?? []).some((send) => send.state !== 'refused');
-  }
-
-  protected canFollowUp(send: InvoiceSend): boolean {
-    return (
-      (send.state === 'sent' || send.state === 'unconfirmed') &&
-      this.state()?.provider === send.provider
+    // A test leaves the real one still to do, and the other way round.
+    const test = this.state()?.provider?.test ?? false;
+    return (this.state()?.sends ?? []).some(
+      (send) => send.state !== 'refused' && send.test === test,
     );
   }
 
+  protected wording(what: 'start' | 'confirm'): MessageKey {
+    const provider = this.state()?.provider;
+    const sort = provider?.kind === 'hand' ? 'Hand' : provider?.test === true ? 'Test' : '';
+    return `eInvoice.send.${what}${sort}`;
+  }
+
   protected stateText(send: InvoiceSend): string {
+    // Refused without a reason: the office said so.
+    if (send.state === 'refused' && send.failure === null)
+      return this.i18n.t('eInvoice.send.state.returned');
     return this.i18n.t(`eInvoice.send.state.${send.state}` as MessageKey);
   }
 
@@ -165,6 +232,12 @@ export class EInvoiceSend {
 
   protected async followUp(send: InvoiceSend): Promise<void> {
     await this.run(() => this.api.send('POST', `/invoice-sends/${send.id}/follow-up`, {}));
+  }
+
+  protected async settle(send: InvoiceSend, outcome: 'sent' | 'refused'): Promise<void> {
+    if (outcome === 'refused' && !window.confirm(this.i18n.t('eInvoice.send.notArrivedConfirm')))
+      return;
+    await this.run(() => this.api.send('POST', `/invoice-sends/${send.id}/settle`, { outcome }));
   }
 
   private async run(action: () => Promise<unknown>): Promise<void> {

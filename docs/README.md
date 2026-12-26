@@ -179,6 +179,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Matching a bank file decision | [docs/adr/0178-matching-a-bank-file.md](adr/0178-matching-a-bank-file.md) |
 | Handing invoices to a Peppol provider decision | [docs/adr/0184-handing-invoices-to-a-peppol-provider.md](adr/0184-handing-invoices-to-a-peppol-provider.md) |
 | Invoices waiting at the Peppol provider decision | [docs/adr/0185-invoices-waiting-at-the-peppol-provider.md](adr/0185-invoices-waiting-at-the-peppol-provider.md) |
+| Every Peppol provider decision | [docs/adr/0205-every-peppol-provider.md](adr/0205-every-peppol-provider.md) |
+| Keys of the Peppol provider decision | [docs/adr/0206-keys-of-the-peppol-provider.md](adr/0206-keys-of-the-peppol-provider.md) |
 | Declaring subcontractors in Catena decision | [docs/adr/0187-declaring-subcontractors-in-catena.md](adr/0187-declaring-subcontractors-in-catena.md) |
 | Documents of a project decision | [docs/adr/0188-documents-of-a-project.md](adr/0188-documents-of-a-project.md) |
 | Photos of events and signed papers decision | [docs/adr/0189-photos-of-events-and-signed-papers.md](adr/0189-photos-of-events-and-signed-papers.md) |

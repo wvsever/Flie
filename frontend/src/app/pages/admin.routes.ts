@@ -200,6 +200,8 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // The company's Peppol provider (BC38, ADR 0205), linked from Settings and from an e-invoice.
+  { path: 'settings/peppol', loadComponent: () => import('./peppol-provider') },
   // The company's privacy papers, and its log of requests and incidents (BC63, ADR 0119).
   {
     path: 'settings/privacy-papers',

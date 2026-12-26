@@ -30,3 +30,7 @@ An AI reading; no lawyer checked it. The Dutch and French texts need a native sp
 
 - **Recording every document by itself.** Wrong and double invoices would be booked without anybody looking.
 - **Storing the documents.** It would make Flie an archive with its own legal conditions, which ADR 0080 left out.
+
+## Amendment, 26 December 2026
+
+Real providers can now be connected by the company's administrator: [ADR 0205](0205-every-peppol-provider.md). It also says what a very large document does, and that Flie marks documents that were dealt with as read at the provider.

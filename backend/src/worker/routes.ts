@@ -112,7 +112,12 @@ export type RouteId =
   | 'invoiceSends.list'
   | 'invoiceSends.send'
   | 'invoiceSends.followUp'
+  | 'invoiceSends.settle'
   | 'invoiceSends.file'
+  | 'eInvoiceConnection.get'
+  | 'eInvoiceConnection.save'
+  | 'eInvoiceConnection.remove'
+  | 'eInvoiceConnection.check'
   | 'letterMails.list'
   | 'letterMails.send'
   | 'letterMails.retry'
@@ -963,6 +968,17 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'invoiceSends.list', POST: 'invoiceSends.send' },
   },
   { path: '/invoice-sends/:id/follow-up', methods: { POST: 'invoiceSends.followUp' } },
+  { path: '/invoice-sends/:id/settle', methods: { POST: 'invoiceSends.settle' } },
+  // The company's Peppol provider (BC38, ADR 0205).
+  {
+    path: '/e-invoice-connection',
+    methods: {
+      GET: 'eInvoiceConnection.get',
+      PUT: 'eInvoiceConnection.save',
+      DELETE: 'eInvoiceConnection.remove',
+    },
+  },
+  { path: '/e-invoice-connection/check', methods: { POST: 'eInvoiceConnection.check' } },
   { path: '/e-invoice-inbox', methods: { GET: 'eInvoiceInbox.list' } },
   { path: '/e-invoice-inbox/document', methods: { GET: 'eInvoiceInbox.read' } },
   { path: '/e-invoice-inbox/set-aside', methods: { POST: 'eInvoiceInbox.setAside' } },

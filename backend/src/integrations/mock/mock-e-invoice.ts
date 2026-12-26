@@ -62,6 +62,13 @@ const interrupted = new Set<string>();
  */
 export const mockEInvoiceProvider: EInvoiceProvider = {
   name: 'mock',
+  label: 'Mock',
+  kind: 'mock',
+  test: false,
+  repeatSafe: true,
+  asks: true,
+  receives: true,
+  done: () => Promise.resolve(),
   send({ idempotencyKey, xml }: EInvoiceDocument): Promise<SendAnswer> {
     const reference = /<cbc:BuyerReference>([^<]*)</.exec(xml)?.[1] ?? '';
     if (reference.includes('MOCK-REJECT'))

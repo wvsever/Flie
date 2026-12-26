@@ -105,9 +105,10 @@ const OPEN = `SELECT
   ) AS certificatesEnding,
   ${POLLUTION('')} AS pollution,
   (SELECT COUNT(DISTINCT f.invoice_id) FROM invoice_sends f
-   WHERE f.updated_at >= date(?1, '-${String(SEND_UNTIL_DAYS)} days')
+   WHERE f.test = 0 AND f.updated_at >= date(?1, '-${String(SEND_UNTIL_DAYS)} days')
      AND (f.state = 'unconfirmed' OR (f.state = 'refused' AND NOT EXISTS (
-       SELECT 1 FROM invoice_sends o WHERE o.invoice_id = f.invoice_id AND o.state <> 'refused')))
+       SELECT 1 FROM invoice_sends o WHERE o.invoice_id = f.invoice_id AND o.test = 0
+         AND o.state <> 'refused')))
   ) AS invoicesNotSent,
   (SELECT json_group_array(json_object('worksiteId', id, 'worksiteLabel', label, 'count', n)) FROM (
      SELECT s.id, s.label, COUNT(*) AS n FROM site_safety_records r
