@@ -1,0 +1,449 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-0db3ba43-60fc-49b4-aa9b-273b805be249",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3290,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-3ef8d1dbef89e72c1fcf5b98",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "startedAt": "2026-12-26T08:24:49Z",
+      "completedAt": "2026-12-26T08:28:27Z",
+      "assigned": [
+        "lk-e69b5b02-7c94-4d96-b9e5-4fd963ef5001",
+        "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+        "lk-e69b5b08-7c94-4d96-b9e5-4fd963ef5007",
+        "lk-e69b5b0d-7c94-4d96-b9e5-4fd963ef500c",
+        "lk-e69b5b11-7c94-4d96-b9e5-4fd963ef5010",
+        "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+        "lk-e69b5b15-7c94-4d96-b9e5-4fd963ef5014",
+        "lk-e69b5b16-7c94-4d96-b9e5-4fd963ef5015",
+        "lk-e69b5b17-7c94-4d96-b9e5-4fd963ef5016",
+        "lk-e69b5b18-7c94-4d96-b9e5-4fd963ef5017"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-e69b5b02-7c94-4d96-b9e5-4fd963ef5001",
+          "inputSha256": "030321849793de1c3b6da6d7f41006800ffcd869e9f964ff31170d2f2e28d765",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6bc7e291cf9ca9767e659e84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6ddde2d322ae7d5e9a70d0ff",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d1cad31b3385f64c2201e3f4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "030321849793de1c3b6da6d7f41006800ffcd869e9f964ff31170d2f2e28d765",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "Point 3.10.1.3 (inserted by M19) matches the quote verbatim in the 01.07.2026 consolidation; this is a definition, so no timing applies. No active duplicate found."
+        },
+        {
+          "propositionId": "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+          "inputSha256": "67072a13dce333172d1710ce3d746971e34288ba816bcfa54e63fc2bd4f46938",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "Note 1 belongs to Table 3.11.2, the general concentration limits of point 3.11.3.1.1. Point 3.11.3.4 applies the mixture criteria of 3.11.3.1 only from 1 May 2026 at the latest, and mixtures placed on the market before 1 May 2026 need not be classified under them until 1 May 2028. The record states the duty without any timing, so it reads as applying now to every mixture, including legacy mixtures still in the transition period.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a timing entry quoting point 3.11.3.4 (p-78eabc3c9c249102542f8d2e): mixtures from 1 May 2026 at the latest; mixtures placed on the market before 1 May 2026 not until 1 May 2028. Alternatively state as a limitation that the note forms part of the 3.11.3.1 mixture criteria subject to that transition.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The CLP note says an SDS must be available on request; the duty to provide it on request rests on REACH Article 31(3), which the record mentions only as 'current REACH obligations'.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name REACH Article 31(3) in the limitation as the provision that carries the SDS-on-request duty, without stating it as quoted law unless it is quoted."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-24414755f55fe4fb69110694",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78eabc3c9c249102542f8d2e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-278f2f9bc1ffc1fc8aeb3b1c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "67072a13dce333172d1710ce3d746971e34288ba816bcfa54e63fc2bd4f46938",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "The quote matches Note 1 to Table 3.11.2. The mixture transition in 3.11.3.4 is missing. This is a different rule from the 4.2 note record lk-f7ac6c06-8d95-4ea7-aaf6-3ae074f06105."
+        },
+        {
+          "propositionId": "lk-e69b5b08-7c94-4d96-b9e5-4fd963ef5007",
+          "inputSha256": "5f5da1c8747501942bf81f43276aed40524144fa855e62a21168a963cfe6edaa",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-78eabc3c9c249102542f8d2e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-278f2f9bc1ffc1fc8aeb3b1c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a5da1ef971fb17cf8841a5d9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "5f5da1c8747501942bf81f43276aed40524144fa855e62a21168a963cfe6edaa",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "Point 4.1.1.1(a) matches verbatim. The limitation correctly says the definition is not a discharge rule. No duplicate found."
+        },
+        {
+          "propositionId": "lk-e69b5b0d-7c94-4d96-b9e5-4fd963ef500c",
+          "inputSha256": "375d3b4a0cbffe5e77083d726593025d9b0db7e850401b7097a82356c28e8aa8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-38ebcd2024b08b45db52df28",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c950b060ede42e4f8eccea9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac73333b91d61249bc65f767",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "375d3b4a0cbffe5e77083d726593025d9b0db7e850401b7097a82356c28e8aa8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "Points 4.2.4.1-4.2.4.3 and the dates match verbatim. Regulations 2024/2865 and 2025/2439 (both read) do not change these dates."
+        },
+        {
+          "propositionId": "lk-e69b5b11-7c94-4d96-b9e5-4fd963ef5010",
+          "inputSha256": "37e7354debf009354c137b6d97cdde7852d1997033b9e805f64d6890a2a59574",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6897d85eed5ceb3f05afce46",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c068a7f1465d4125135a13c5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e29e119da830b4f9823cda8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "37e7354debf009354c137b6d97cdde7852d1997033b9e805f64d6890a2a59574",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "Points 4.3.4.1-4.3.4.3 and the dates match verbatim. 2024/2865 and 2025/2439 do not change these dates."
+        },
+        {
+          "propositionId": "lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013",
+          "inputSha256": "4050bae4af5fbbe75e72f7b692a71442a4cff24cc3096d9ff5d727a67f26c5b1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "explanation": "The mixture timing (1 May 2026; legacy mixtures until 1 May 2028) is also stated in the active record lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 (CLP Annex I 4.4.4.3). The scope is not the same (this record also covers substances and the label elements), so it is not a true duplicate, but the overlap should be linked to stop the two from drifting apart.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Link lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 as related, or narrow one record so the mixture transition lives in one place."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7dad0d12521d48082e2d49d8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ab5be143e9220eee8f5cdea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7b78ec5238529ccc199054db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bb86ebb53a2fbf949d5983c7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "4050bae4af5fbbe75e72f7b692a71442a4cff24cc3096d9ff5d727a67f26c5b1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "Points 4.4.4.1-4.4.4.3 match verbatim. The mixture timing overlaps with lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9 (MINOR)."
+        },
+        {
+          "propositionId": "lk-e69b5b15-7c94-4d96-b9e5-4fd963ef5014",
+          "inputSha256": "e3e246c2b58350e0fb904ae538af61de6a978e55d117d7c1d5159e35953dfb09",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7b78ec5238529ccc199054db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bb86ebb53a2fbf949d5983c7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-106f9f5a605d16125a55633d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "e3e246c2b58350e0fb904ae538af61de6a978e55d117d7c1d5159e35953dfb09",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "The Annex II Part 1 intro matches. I read Art. 25(1) in the archived text: it applies to substances and mixtures classified as hazardous. The 2024/2865 Annex II amendments touch only Parts 3 and 5."
+        },
+        {
+          "propositionId": "lk-e69b5b16-7c94-4d96-b9e5-4fd963ef5015",
+          "inputSha256": "e18c0d4459bca31e85eefe58272a2cfaebaae85cd07b3fcf8f252c7b39fa3fe5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The evidence quotes only the EUH066 wording. Annex II 1.2.4 assigns it to substances and mixtures that may cause concern for dry, flaking or cracking skin but do not meet the skin irritation criteria of Annex I 3.2, on the basis of observations or relevant evidence, and under Article 25(1) only to classified substances and mixtures. 'Preserve ... where assigned by supplier' is an internal practice, not a CLP duty.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Quote the 1.2.4 criteria sentence and state that the supplier assigns EUH066 under Article 25(1); keep the preservation step as a company practice in the limitations."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bb86ebb53a2fbf949d5983c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-106f9f5a605d16125a55633d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffc0f3590158c7e51d0f438d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "e18c0d4459bca31e85eefe58272a2cfaebaae85cd07b3fcf8f252c7b39fa3fe5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "The EUH066 wording matches 1.2.4. The applicability criteria are missing from the record (MINOR)."
+        },
+        {
+          "propositionId": "lk-e69b5b17-7c94-4d96-b9e5-4fd963ef5016",
+          "inputSha256": "edad89aa56b76d2d5e134a8941a541d177e59d6a1c5069af741e0ae8793666fe",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-106f9f5a605d16125a55633d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ffc0f3590158c7e51d0f438d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-899ba0dd3f34f17e0d10ad56",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "edad89aa56b76d2d5e134a8941a541d177e59d6a1c5069af741e0ae8793666fe",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "Annex II 2.3, second paragraph, matches verbatim; Part 2 applies to mixtures through Art. 25(6). REACH Annex XVII entry 47 record lk-8613ef7f-5e55-465e-9675-d79d41c2aacf is a separate instrument, not a duplicate."
+        },
+        {
+          "propositionId": "lk-e69b5b18-7c94-4d96-b9e5-4fd963ef5017",
+          "inputSha256": "6e7d6f1a2e89b9855b15f112cda920d443fea158c2197bc95565aaf95496f0f5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-106f9f5a605d16125a55633d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ffc0f3590158c7e51d0f438d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-899ba0dd3f34f17e0d10ad56",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal publications of Regulation (EU) 2023/707 (inserted the Annex I 3.11 and 4.2-4.4 hazard classes) not separately read; relied on the archived 01.07.2026 Dutch consolidation"
+          ],
+          "attestation": {
+            "propositionSha256": "6e7d6f1a2e89b9855b15f112cda920d443fea158c2197bc95565aaf95496f0f5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "CLP hazard-communication rules bind suppliers; a Belgian construction company receives and relies on this supplier information as a user of products and is itself bound when it places substances or mixtures on the market.",
+            "blind": true
+          },
+          "notes": "Annex II 2.3, first paragraph, and the EUH203 wording match verbatim. The H317 exception is captured. No duplicate found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 7.1
+        }
+      ],
+      "notes": "Blind initial review of the prepared bundle fr-f5ed3515-5225-4ba6-a429-98aca82fa505 with local archived CLP 01.07.2026 consolidation, Regulation 2024/2865 and Regulation 2025/2439."
+    }
+  },
+  "baseCommit": "9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+  "createdAt": "2026-12-26T08:28:47Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
