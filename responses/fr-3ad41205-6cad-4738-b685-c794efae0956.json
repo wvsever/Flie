@@ -1,0 +1,137 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T02:22:49Z",
+  "executorCommit": "39a6e83e67a0faea98cf7b8f1114a4ece98fab16",
+  "requestCommit": "e4caf488f91f063b3db7f8ba34cabb62695c47e6",
+  "resourceUsage": {
+   "processCpuNanoseconds": 11713551391,
+   "processPeakRssBytes": 1013514240,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 11713550900,
+   "waitedChildCpuNanoseconds": 1502999000,
+   "waitedChildPeakRssBytes": 1013514240
+  },
+  "runAttempt": "1",
+  "runId": "51883224097",
+  "startedAt": "2026-12-26T02:22:35Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 3623,
+   "path": "responses/fr-3ad41205-6cad-4738-b685-c794efae0956/plan.json",
+   "sha256": "82a179759be3ee48bdd5711a96e07b743b5c666e95658a10dbd6ea455a272302"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-3ad41205-6cad-4738-b685-c794efae0956",
+ "requestSha256": "052158b2d360266c6e10bd1942dc589d8e307e82afd436d740ec154beff949de",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 4,
+   "NO_EDIT": 0,
+   "RECHECK": 0,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "39fcf7ade2fa075d8803a4640e3ca8bd79f996a085622a64f2ff946fb55442ba",
+    "id": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+    "pinnedDigest": "39fcf7ade2fa075d8803a4640e3ca8bd79f996a085622a64f2ff946fb55442ba",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-f1f75247acdbf6097a2ecca2-FINAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-f1f75247acdbf6097a2ecca2-FINAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "47d8a3ab1db2499a275ad475666f039b0388851a598cdf140799cd1dc8b49c6c",
+    "id": "lk-8751857c-1324-44b2-ab4f-0d3d19aea378",
+    "pinnedDigest": "47d8a3ab1db2499a275ad475666f039b0388851a598cdf140799cd1dc8b49c6c",
+    "readinessReasons": [
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "4c22f1617d16f232399085fe241c73bbc7cf166b56135d179c7a8c1a40727037",
+    "id": "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
+    "pinnedDigest": "4c22f1617d16f232399085fe241c73bbc7cf166b56135d179c7a8c1a40727037",
+    "readinessReasons": [
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "c1708b2467eec7355b3ea053d11b9b4327a2aef926a779ab7041649194376782",
+    "id": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+    "pinnedDigest": "c1708b2467eec7355b3ea053d11b9b4327a2aef926a779ab7041649194376782",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-8ba7a22bbca1a412a208f0a2-FINAL_REVIEW-claude-20261224-lr7-dates-215.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "39fcf7ade2fa075d8803a4640e3ca8bd79f996a085622a64f2ff946fb55442ba",
+      "id": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2"
+     },
+     {
+      "digest": "47d8a3ab1db2499a275ad475666f039b0388851a598cdf140799cd1dc8b49c6c",
+      "id": "lk-8751857c-1324-44b2-ab4f-0d3d19aea378"
+     },
+     {
+      "digest": "4c22f1617d16f232399085fe241c73bbc7cf166b56135d179c7a8c1a40727037",
+      "id": "lk-8d665199-220d-43fd-bb11-31e554e87cd8"
+     },
+     {
+      "digest": "c1708b2467eec7355b3ea053d11b9b4327a2aef926a779ab7041649194376782",
+      "id": "lk-d88df858-7265-44d8-bf92-d9a2af248217"
+     }
+    ],
+    "packageId": "lp-8f6e46dabd8299c6e7884fe5",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-cd00fcbdd4add0e0199ab69b"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
