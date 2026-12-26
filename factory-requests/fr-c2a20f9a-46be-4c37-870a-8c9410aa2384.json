@@ -1,0 +1,1540 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-c2a20f9a-46be-4c37-870a-8c9410aa2384",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3316,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-2c0e01004caaec016c3f1b40",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-imp"
+      },
+      "baseCommit": "daddd966a29bb68165a4714ef5ada19a806fa87a",
+      "startedAt": "2026-12-26T09:19:51Z",
+      "completedAt": "2026-12-26T09:19:51Z",
+      "assigned": [
+        "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+        "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+        "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+        "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+          "inputSha256": "932e6147a5620fd8c5879da4517a8b32f05680061b9502163e0f91d21bbacfa6",
+          "outputSha256": "fb76f282a1471c354fcc01552084eebcc514cfca3227c71c940fa2c6fa300751",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/2",
+              "resolution": "RESOLVED",
+              "explanation": "The record gives only the name \"standard garages and body shops\". The archived list of 31 May 2015, which Annex I footnote (4) applies, limits the rubric by the parts present and by their size.",
+              "resolutionNote": "The description is stated with quotes.",
+              "resolutionEvidence": [
+                "p-4b62adab5e717eb82d53e244",
+                "p-c7229b4b8a49cfd7132d585f",
+                "p-2ebd3a08a1626ef4de84cc50",
+                "p-d11cff20420eec52b17c367e"
+              ],
+              "evidenceIds": [
+                "e7",
+                "e16",
+                "e17",
+                "e18"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/conditions/3",
+              "resolution": "RESOLVED",
+              "explanation": "The limits above which a garage is no longer a standard garage were missing.",
+              "resolutionNote": "The main limits are given as examples, with quotes.",
+              "resolutionEvidence": [
+                "p-d11cff20420eec52b17c367e",
+                "p-49b105b44bf008ce18793099",
+                "p-35a7b037ca77b32b700f2378",
+                "p-2a260a4191c0305a7e1c88aa",
+                "p-bd67d94cf8bd1e22694a9b97",
+                "p-6e8b2c24870b0f1838f4cd39"
+              ],
+              "evidenceIds": [
+                "e18",
+                "e21",
+                "e22",
+                "e23",
+                "e24",
+                "e25",
+                "e26",
+                "e27"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/4",
+              "resolution": "RESOLVED",
+              "explanation": "The limits depend on the area, which was not defined.",
+              "resolutionNote": "Definition added with quotes.",
+              "resolutionEvidence": [
+                "p-4b62adab5e717eb82d53e244",
+                "p-0e522184d89e41a40e359e0f",
+                "p-e2bc2da9c389707b5ba82f16"
+              ],
+              "evidenceIds": [
+                "e7",
+                "e30",
+                "e28",
+                "e29"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/1",
+              "resolution": "RESOLVED",
+              "explanation": "The exceptions under 2°, g) were missing.",
+              "resolutionNote": "Added with quotes.",
+              "resolutionEvidence": [
+                "p-4b62adab5e717eb82d53e244",
+                "p-225496d6d8767dd50fe51e42",
+                "p-49b105b44bf008ce18793099"
+              ],
+              "evidenceIds": [
+                "e7",
+                "e19",
+                "e20"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "resolution": "RESOLVED",
+              "explanation": "The limitations did not say which text of the VLAREM I list was used.",
+              "resolutionNote": "Updated: the unofficial consolidation is named and what stays undecided is stated.",
+              "resolutionEvidence": [
+                "p-c7229b4b8a49cfd7132d585f"
+              ],
+              "evidenceIds": [
+                "e16"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The VLAREM I list of 31 May 2015 was not quoted.",
+              "resolutionNote": "Quotes e16 to e30 added; existing evidence unchanged.",
+              "resolutionEvidence": [
+                "p-c7229b4b8a49cfd7132d585f",
+                "p-2ebd3a08a1626ef4de84cc50",
+                "p-d11cff20420eec52b17c367e",
+                "p-225496d6d8767dd50fe51e42",
+                "p-49b105b44bf008ce18793099",
+                "p-35a7b037ca77b32b700f2378",
+                "p-2a260a4191c0305a7e1c88aa",
+                "p-bd67d94cf8bd1e22694a9b97",
+                "p-6e8b2c24870b0f1838f4cd39",
+                "p-0e522184d89e41a40e359e0f",
+                "p-e2bc2da9c389707b5ba82f16"
+              ],
+              "evidenceIds": [
+                "e16",
+                "e17",
+                "e18",
+                "e19",
+                "e20",
+                "e21",
+                "e22",
+                "e23",
+                "e24",
+                "e25",
+                "e26",
+                "e27",
+                "e28",
+                "e29",
+                "e30"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The check date was that of the earlier version of the record.",
+              "resolutionNote": "Check date set to 25 December 2026; the proven start date and the open end are unchanged.",
+              "resolutionEvidence": [
+                "p-b564b7b32e629bfb1133cd69"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4b62adab5e717eb82d53e244",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7229b4b8a49cfd7132d585f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ebd3a08a1626ef4de84cc50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d11cff20420eec52b17c367e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49b105b44bf008ce18793099",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-35a7b037ca77b32b700f2378",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a260a4191c0305a7e1c88aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd67d94cf8bd1e22694a9b97",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6e8b2c24870b0f1838f4cd39",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0e522184d89e41a40e359e0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e2bc2da9c389707b5ba82f16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-225496d6d8767dd50fe51e42",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+          "inputSha256": "a97aa0b21a7b3675b879d82a25f873bdf8f877f732a66d461a9abc08c5ef2b6a",
+          "outputSha256": "b1214c570cb4324fe03a59ae348e18c81f083b6fd05b127388ecb4f69d09b673",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+              "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+              "resolutionEvidence": [
+                "p-1cca5de0d8dd87bf6fa9d5bb"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+          "inputSha256": "2d3022f8dc6568663c192b1cd59659eff7ef5ea4b7bdad02505ba3c51d4b66ee",
+          "outputSha256": "bea1dc11d4779567b3e5527d5e5c4a2c449d32e5d5a53c49b99dfbb8b34d4b92",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The fee applies for a fixed term, but the record has no start or end date, so search could show it as current after 2027.",
+              "resolutionNote": "Start 2026-01-01 and exclusive end 2028-01-01 added from art. 1.",
+              "resolutionEvidence": [
+                "p-48b447cdbbf192925474d73d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-48b447cdbbf192925474d73d",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+          "inputSha256": "d288fcd4561dfbbaf0e2091a36cc6923f22bbb56ab338ddab702e5c6fe255476",
+          "outputSha256": "f33a190d760f3223e8bace1d97de2516b1c86c444265cea3aada6bd1cd38b861",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "resolution": "RESOLVED",
+              "explanation": "The record gave 1 January 2028 as settled. An adopted act that is not archived may postpone it. The record also did not say that an older rule on the same material already exists.",
+              "resolutionNote": "Kept 1 January 2028, which the archived texts prove; added a warning to check the date, and the recital that shows the older rule.",
+              "resolutionEvidence": [
+                "p-d029ceb961b5521cfe079d26",
+                "p-aa2edba3454e27b076a45e53",
+                "p-d58cbf9eabef4408dd5e0256"
+              ],
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e11"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The notes did not mention the adopted but not archived act that may postpone the start and replace Part 5.",
+              "resolutionNote": "Start and open end unchanged; both notes now name the act and the start note says the date must be checked.",
+              "resolutionEvidence": [
+                "p-d029ceb961b5521cfe079d26",
+                "p-aa2edba3454e27b076a45e53",
+                "p-d58cbf9eabef4408dd5e0256"
+              ],
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e6",
+                "e11"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "resolution": "RESOLVED",
+              "explanation": "The adopted act that may postpone the date was not named, and the list held remarks on earlier editing rounds.",
+              "resolutionNote": "Named the act as orientation only, not as evidence; removed the editing remarks; stated what is not worked out.",
+              "resolutionEvidence": [
+                "p-aa2edba3454e27b076a45e53"
+              ],
+              "evidenceIds": [
+                "e4"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor",
+              "resolution": "RESOLVED",
+              "explanation": "The record said that the text names no actor. Art. 4(4) makes suppliers responsible for labelling under Title III, which holds art. 29, and art. 2, point 26, defines supplier.",
+              "resolutionNote": "Named the supplier with both provisions.",
+              "resolutionEvidence": [
+                "p-405745b0e3832d4c8d0ce39b",
+                "p-d96e06a8aeaa6bdf07a449d1",
+                "p-42af2978fd14645258f6be37"
+              ],
+              "evidenceIds": [
+                "e1",
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action",
+              "resolution": "RESOLVED",
+              "explanation": "The record did not say what the copy must hold or in which language.",
+              "resolutionNote": "Listed the label elements of art. 17(1), the language rule of art. 17(2) and the place of a required UFI.",
+              "resolutionEvidence": [
+                "p-405745b0e3832d4c8d0ce39b",
+                "p-01b63d64d35d06bd826c7a10",
+                "p-9e3dfd11e100fe82dab3ff41"
+              ],
+              "evidenceIds": [
+                "e1",
+                "e9",
+                "e12"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "resolution": "RESOLVED",
+              "explanation": "The condition called the material \"a hazardous mixture named in Part 5\" without saying which.",
+              "resolutionNote": "Named the material and the classification as hazardous.",
+              "resolutionEvidence": [
+                "p-405745b0e3832d4c8d0ce39b",
+                "p-9c820443c607e016e306e9c1"
+              ],
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "resolution": "RESOLVED",
+              "explanation": "The exclusion of waste in art. 1(3) was missing.",
+              "resolutionNote": "Added it.",
+              "resolutionEvidence": [
+                "p-cd0ed5b48853f9812d028a62"
+              ],
+              "evidenceIds": [
+                "e10"
+              ]
+            },
+            {
+              "id": "f8",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The supplier duty, label content, UFI place, waste exclusion and older rule had no evidence in the record.",
+              "resolutionNote": "Added exact quotes for them; the existing evidence is unchanged.",
+              "resolutionEvidence": [
+                "p-d96e06a8aeaa6bdf07a449d1",
+                "p-42af2978fd14645258f6be37",
+                "p-01b63d64d35d06bd826c7a10",
+                "p-cd0ed5b48853f9812d028a62",
+                "p-d58cbf9eabef4408dd5e0256",
+                "p-9e3dfd11e100fe82dab3ff41"
+              ],
+              "evidenceIds": [
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d029ceb961b5521cfe079d26",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d58cbf9eabef4408dd5e0256",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-405745b0e3832d4c8d0ce39b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-42af2978fd14645258f6be37",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-01b63d64d35d06bd826c7a10",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9c820443c607e016e306e9c1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cd0ed5b48853f9812d028a62",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-22825790-99bc-417b-baa9-f9b02a26fec5 and validate.history fr-a525642d-7747-4579-beb4-41ba2e456aa2",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+    },
+    "propositions": {
+      "lk-1241ac74-12bd-45b8-9241-925e1d39cefe": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+        "kind": "reference",
+        "title": "VLAREBO Annex I: historical rubric 15.5. category A",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-73f4066aabe0c68c1915ab42",
+            "versionId": "1356683",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "15.5."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-73f4066aabe0c68c1915ab42",
+            "versionId": "1356683",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-73f4066aabe0c68c1915ab42",
+            "versionId": "1356683",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "A"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-cb728d0ab4e198c709a5925f",
+            "versionId": "1356683",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "Overeenkomstig artikel 21, eerste lid, 1°, van het besluit van de Vlaamse Regering van 14 december 2007 houdende vaststelling van het Vlaams reglement betreffende de bodemsanering en de bodembescherming wordt de lijst van risico-inrichtingen waarvan de exploitatie voor 1 juni 2015 is aangevat, in de onderstaande tabel vastgesteld."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-cb728d0ab4e198c709a5925f",
+            "versionId": "1356683",
+            "versionStart": "2019-04-01",
+            "versionEnd": "",
+            "quote": "A= Inrichting waarvoor conform het Bodemdecreet en dit besluit een oriënterend bodemonderzoek verplicht is bij overdracht, sluiting en faillissement, en om de twintig jaar."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-4b62adab5e717eb82d53e244",
+            "versionId": "1540429",
+            "versionStart": "2016-02-01",
+            "versionEnd": "",
+            "quote": "(1) In deze lijst worden de inrichtingen voorafgegaan door een nummer dat overeenstemt met de indelingsrubriek uit de indelingslijst in bijlage 1 van VLAREM I zoals die van kracht was op 31 mei 2015. Deze nummervermelding is echter louter indicatief, wat inhoudt dat een eventuele wijziging van voormelde indelingslijst geen invloed heeft op de verplichtingen voor de exploitant en overdrager die voortvloeien uit het Bodemdecreet of het VLAREBO."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-4b62adab5e717eb82d53e244",
+            "versionId": "1540429",
+            "versionStart": "2016-02-01",
+            "versionEnd": "",
+            "quote": "(4) De toelichtingen, opmerkingen en uitzonderingen die worden vermeld in de omschrijving van de rubrieken en subrubrieken in de indelingslijst in bijlage 1 van VLAREM I zoals die van kracht was op 31 mei 2015 zijn van overeenkomstige toepassing op de overeenstemmende rubrieken en subrubrieken, vermeld in bovenstaande tabel."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-b564b7b32e629bfb1133cd69",
+            "versionId": "1494946",
+            "versionStart": "2024-02-12",
+            "versionEnd": "",
+            "quote": "1° in bijlage I, gevoegd bij dit besluit (kolom 'Categorie'): de risico-inrichtingen waarvan de exploitatie is aangevat voor 1 juni 2015;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-b564b7b32e629bfb1133cd69",
+            "versionId": "1494946",
+            "versionStart": "2024-02-12",
+            "versionEnd": "",
+            "quote": "2° In kolom 8 van de indelingslijst, vermeld in artikel 5.2.1, § 1, van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid: de risico-inrichtingen waarvan de exploitatie is aangevat na 31 mei 2015;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-b564b7b32e629bfb1133cd69",
+            "versionId": "1494946",
+            "versionStart": "2024-02-12",
+            "versionEnd": "",
+            "quote": "1° inrichtingen waarvan de sluiting dateert van voor 11 februari 1946;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-b564b7b32e629bfb1133cd69",
+            "versionId": "1494946",
+            "versionStart": "2024-02-12",
+            "versionEnd": "",
+            "quote": "2° tijdelijke inrichtingen en activiteiten als vermeld in artikel 5.1.1, 11°, van Titel V van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-b564b7b32e629bfb1133cd69",
+            "versionId": "1494946",
+            "versionStart": "2024-02-12",
+            "versionEnd": "",
+            "quote": "3° mobiele of verplaatsbare inrichtingen of activiteiten als vermeld in artikel 5.1.1, 10°, van Titel V van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-b564b7b32e629bfb1133cd69",
+            "versionId": "1494946",
+            "versionStart": "2024-02-12",
+            "versionEnd": "",
+            "quote": "4° de aanwending van afvalstoffen voor een functionele verharding boven op een bestaande bodem waarbij de afvalstoffen duidelijk onderscheidbaar zijn van het bodemmateriaal;"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-b564b7b32e629bfb1133cd69",
+            "versionId": "1494946",
+            "versionStart": "2024-02-12",
+            "versionEnd": "",
+            "quote": "5° inrichtingen in het kader van bodemsaneringswerken waarvoor het conformiteitsattest van het bodemsaneringsproject of beperkt bodemsaneringsproject geldt als meldingsakte of omgevingsvergunning."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-vlarebo-2007",
+            "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+            "passageId": "p-8321c7c4196dfeb5727f7fc3",
+            "versionId": "1540305",
+            "versionStart": "2014-10-04",
+            "versionEnd": "",
+            "quote": "15.5. STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN A"
+          },
+          {
+            "id": "e16",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-c7229b4b8a49cfd7132d585f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "15.5. STANDAARDGARAGES EN - 3 A\nCAROSSERIEBEDRIJVEN\nGarages en/of carrosseriebedrijven die:\n1° ten minste één of meer van de\nvolgende onderdelen omvatten:\na) werkplaatsen voor het nazicht, het\nherstellen en het onderhouden van\nmotorvoertuigen (al of niet met\ninbegrip van\ncarrosseriewerkzaamheden) met\ngebruik van maximum 4\nschouwputten of hefbruggen,\nwanneer volledig of gedeeltelijk\ngelegen in een gebied ander dan\nindustriegebied, respectievelijk\nmaximum 10 schouwputten of\nhefbruggen, wanneer volledig"
+          },
+          {
+            "id": "e17",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-2ebd3a08a1626ef4de84cc50",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gelegen in industriegebied\nb) installaties voor het mechanisch,\npneumatisch of elektrostatisch\naanbrengen van\nbedekkingsmiddelen waarmee\nenkel producten voor het\noverspuiten van voertuigen\nworden aangebracht met een\nmaximaal gehalte aan vluchtige\norganische stoffen, zoals conform\nde EG-richtlijn 2004/42/EG\nbepaald in bijlage 2B van het\nkoninklijk besluit van 7 oktober\n2005 inzake de reductie van het\ngehalte aan vluchtige organische\nstoffen in bepaalde verven en\nvernissen en in producten voor het\noverspuiten van voertuigen (zie B\nvan voetnota onder rubriek 4.3,\nb)), met een geïnstalleerde totale"
+          },
+          {
+            "id": "e18",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-d11cff20420eec52b17c367e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "drijfkracht van 5 kW tot en met 25\nkW wanneer volledig of\ngedeeltelijk gelegen in gebied\nander dan industriegebied,\nrespectievelijk van 5 kW tot en\nmet 60 kW wanneer volledig\ngelegen in industriegebied\n2° en verder, benevens de niet-\ningedeelde aanhorigheden, uitsluitend\nbijkomend één of meer van de\nvolgende onderdelen omvatten:"
+          },
+          {
+            "id": "e19",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-225496d6d8767dd50fe51e42",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "g) al dan niet overdekte ruimte\nwaarin:\nUitzonderingen:\n1) De opslag van voertuigwrakken\nof afgedankte voertuigen op de\nplaats van productie is niet\ningedeeld in onderhavige\nrubriek 15.5.2°.g) indien de\nopslag gebeurt in functie van\neen regelmatige afvoer."
+          },
+          {
+            "id": "e20",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-49b105b44bf008ce18793099",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2) De opslag van voertuigwrakken\nof afgedankte voertuigen\nontstaan uit de\naanvaardingsplicht,\nterugnameplicht of de vrijwillige\nterugname, is niet ingedeeld in\nonderhavige rubriek 15.5.2°.g)\nindien de opslag gebeurt bij de\neindverkoper, tussenhandelaar,\nproducent of invoerder van de\nstoffen en indien de opslag\ngebeurt in functie van een\nregelmatige afvoer."
+          },
+          {
+            "id": "e21",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-49b105b44bf008ce18793099",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1° maximaal 25 ton of 25\nvoertuigwrakken of afgedankte\nvoertuigen die noch\nvloeistoffen, noch andere\ngevaarlijke onderdelen\nbevatten, gestald worden"
+          },
+          {
+            "id": "e22",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-35a7b037ca77b32b700f2378",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° maximaal 5 ton of 5\nvoertuigwrakken of afgedankte\nvoertuigen die nog wel\nvloeistoffen en/of andere\ngevaarlijke onderdelen\nbevatten, gestald worden;\n3° maximaal 25 geaccidenteerde\nvoertuigen gestald worden"
+          },
+          {
+            "id": "e23",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-35a7b037ca77b32b700f2378",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "afgedankte voertuigen zijn\nenkel afkomstig van erkende\ncentra"
+          },
+          {
+            "id": "e24",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-2a260a4191c0305a7e1c88aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "m) opslagplaatsen voor P3-producten\nmet een totaal inhoudsvermogen\nvan 100 liter tot en met 20.000\nliter"
+          },
+          {
+            "id": "e25",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-bd67d94cf8bd1e22694a9b97",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "p) brandstofverdeelinstallaties voor\nmotorvoertuigen voor de verdeling\nvan P3-producten waarmee\nuitsluitend eigen voertuigen\nworden bevoorraad met maximaal\néén verdeelslang"
+          },
+          {
+            "id": "e26",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-bd67d94cf8bd1e22694a9b97",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "r) installaties voor het mechanisch\nbehandelen van metalen met een\ngeïnstalleerde totale drijfkracht\nvan 5 kW tot en met 100 kW\nwanneer volledig of gedeeltelijk"
+          },
+          {
+            "id": "e27",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-6e8b2c24870b0f1838f4cd39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gelegen in gebied ander dan\nindustriegebied, respectievelijk\nvan 5 kW tot en met 200 kW\nwanneer volledig gelegen in\nindustriegebied"
+          },
+          {
+            "id": "e28",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-0e522184d89e41a40e359e0f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "uitvoeringsplan of een behoorlijk\nvergunde, niet vervallen\nverkavelingsvergunning.\nAls de bestemming is vastgelegd in\neen ruimtelijk uitvoeringsplan,\nwordt onder “industriegebied” de\ncategorie van gebiedsaanduiding\n“bedrijvigheid” verstaan, met\nuitzondering van de volgende\ngebiedsaanduidingen die onder deze\ncategorie vallen:\n- specifiek regionaal"
+          },
+          {
+            "id": "e29",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-0e522184d89e41a40e359e0f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bedrijventerrein voor kantoren;\n- specifiek regionaal\nbedrijventerrein voor kleinhandel;\n- buffer voor bedrijventerreinen"
+          },
+          {
+            "id": "e30",
+            "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+            "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8",
+            "passageId": "p-e2bc2da9c389707b5ba82f16",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in deze rubriek vermelde\ngebieden betreffen de gebieden\nzoals bepaald door de\nstedenbouwkundige voorschriften\nvan een goedgekeurd plan van\naanleg, een ruimtelijk"
+          }
+        ],
+        "actor": {
+          "text": "Installation described by historical rubric 15.5. (STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN)",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e15"
+          ]
+        },
+        "action": {
+          "text": "Archived Annex I assigns category A.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e15"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Operation began before 1 June 2015. Match actual installation, historical definitions and applicable exceptions.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "The classification is subject to Article 21 VLAREBO and to the historical VLAREM I rubric descriptions and exceptions in force on 31 May 2015. The rubric number is indicative; the description controls. For operations begun after 31 May 2015, the applicable classification is not this historical Annex I row.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e4"
+            ]
+          },
+          {
+            "text": "What a standard garage or body shop is, under the description of rubric 15.5 in the VLAREM I list of 31 May 2015, applied by Annex I footnote (4) and read in the unofficial consolidation of that list. 1° It has at least one of these: (a) a workshop for checking, repairing and maintaining motor vehicles, with or without body work, using at most 10 inspection pits or lifts if it lies wholly in an industrial area, and at most 4 otherwise; (b) an installation for applying coatings mechanically, pneumatically or electrostatically, with only vehicle refinishing products within the VOC limits named there, and a total installed power of 5 kW up to 60 kW wholly in an industrial area, and up to 25 kW otherwise. 2° Apart from unclassified accessories, it has only (uitsluitend) the additional parts listed there under a) to w), each within its own limit.",
+            "evidenceIds": [
+              "e7",
+              "e16",
+              "e17",
+              "e18"
+            ]
+          },
+          {
+            "text": "Examples of the limits under 2°: stalling at most 25 tonnes or 25 end-of-life vehicles without liquids or other hazardous parts (from recognised centres only), at most 5 tonnes or 5 that still contain them, and at most 25 crashed vehicles; storage of P3 products from 100 up to 20,000 litres; one fuel hose for P3 products that serves only the operator's own vehicles; metalworking up to 200 kW wholly in an industrial area and up to 100 kW otherwise. A garage that has other parts, or exceeds a limit, does not meet this description; look for its other rows, such as 15.2 or 15.3.",
+            "evidenceIds": [
+              "e7",
+              "e18",
+              "e21",
+              "e22",
+              "e23",
+              "e24",
+              "e25",
+              "e26",
+              "e27"
+            ]
+          },
+          {
+            "text": "Areas, remark of rubric 15 in the VLAREM I list of 31 May 2015, applied by Annex I footnote (4) and read in the unofficial consolidation of that list: the areas are those set by the planning rules of an approved plan (plan van aanleg), a regional zoning plan (ruimtelijk uitvoeringsplan) or a properly granted, unexpired allotment permit. If a ruimtelijk uitvoeringsplan sets the use, \"industrial area\" means its category \"bedrijvigheid\" (business activity), except the designations specific regional business park for offices, specific regional business park for retail, and buffer for business parks. Such an area counts as an area other than industrial area.",
+            "evidenceIds": [
+              "e7",
+              "e30",
+              "e28",
+              "e29"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Article 21 excludes installations closed before 11 February 1946, temporary and mobile installations or activities as defined there, specified functional paving using distinguishable waste on existing soil, and installations within soil-remediation works whose conformity certificate counts as notification or environmental permit.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ]
+          },
+          {
+            "text": "Exceptions under point 2°, g), of rubric 15.5 in the same list: end-of-life vehicles stored at the place of production in function of a regular removal, and end-of-life vehicles from an acceptance or take-back duty or voluntary take-back stored at the final seller, intermediary, producer or importer in function of a regular removal, are not classified under rubric 15.5, 2°, g).",
+            "evidenceIds": [
+              "e7",
+              "e19",
+              "e20"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Legend: exploratory soil investigation on transfer, closure and bankruptcy, and every twenty years.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from archived Codex version 1356683. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.",
+          "No executable rule, eligibility determination or government submission.",
+          "The historical category alone does not determine the actual investigation due date or whether a new investigation is required. Check the operative schedule (Articles 61–62 as applicable), Article 64 transfer exemptions, site history and the full historical rubric text. No generic construction-site obligation is inferred.",
+          "LR5 improvement 2026-12-25: lk-7016b71a-2f4a-42a2-af92-000000000125, which stated the same Annex I rubric 15.5 category A row from the per-rubric Codex item version 1540305 (from 2014-10-04, no end date), was merged into this record; its quotation is carried over as e15. The stated rule and its dates did not change.",
+          "The VLAREM I list of 31 May 2015 was read in an unofficial consolidation (EMIS, published by OVAM); the official text of that list is not archived. Points a) to w) under 2° are not all restated here; read them before treating a garage as a standard garage. The list says elsewhere that some parts of such a garage are not classified separately, for example under rubrics 3, 4.3 and 17.",
+          "LR5 improvement 2026-12-25: the description of a standard garage, its limits and exceptions were added from the archived consolidation of the VLAREM I list of 31 May 2015, which the record had not used."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2024-02-12",
+            "evidenceIds": [
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 21 of VLAREBO, the latest start among the quoted passages. This is the day from which all quoted versions apply together, not the day the classification first applied. The Annex I row and legend are quoted from the version of 1 April 2019. The footnotes are quoted from an annex version of 1 February 2016."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        },
+        "relationships": [
+          {
+            "type": "MERGED_FROM",
+            "target": "lk-7016b71a-2f4a-42a2-af92-000000000125",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e15"
+            ],
+            "note": "lk-7016b71a-2f4a-42a2-af92-000000000125 stated the same VLAREBO Annex I rubric 15.5 category A row from the per-rubric Codex item version 1540305 (from 2014-10-04), whose row text and category match the Annex I table version 1356683 quoted here; merged into this record."
+          }
+        ]
+      },
+      "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+        "kind": "threshold",
+        "title": "Directive: textile lifting sling working coefficient",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-30cec0516e9f0e7000be71c8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de gebruikscoëfficiënt van kabels of stroppen van textielvezel hangt af van het materiaal, de wijze van vervaardiging, de afmetingen en het gebruik. De coëfficiënt moet zodanig worden gekozen dat een adequaat veiligheidsniveau is gewaarborgd; deze coëfficiënt bedraagt in de regel 7, op voorwaarde dat de gebruikte materialen van een zeer goede, gecontroleerde kwaliteit zijn en dat de wijze van vervaardiging geschikt is voor de beoogde gebruiksomstandigheden. Indien dit niet het geval is, wordt de coëfficiënt in de regel op een hogere waarde vastgelegd om een gelijkwaardig veiligheidsniveau te bieden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-26ead602469a1923ba8f064a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-134b4650c569fd5d76d35979",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Rectificatie, PB L 169, 4.7.2023, blz. 35 ((EU) 2023/1230)"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-a06daab11490f2b92f419673",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-bd60525390b43d8906f5cfe8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-851996009f9512abcb30cabd",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruikscoëfficiënten voor componenten zijn niet voldoende voor machines die bestemd zijn voor het heffen of hijsen van personen en moeten in de regel worden verdubbeld."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-directive-2006-42",
+            "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+            "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij passen die bepalingen toe met ingang van 29 december 2009."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer or authorised representative within the scope of the cited machinery directive provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Select an adequate working coefficient based on material, manufacture, dimensions and use; normally seven if high controlled material quality and suitable manufacturing conditions are satisfied; generally higher otherwise for equivalent safety. For machinery intended for lifting persons the coefficient is as a general rule doubled (Annex I, point 6.1.1).",
+          "evidenceIds": [
+            "e1",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Normal value requires controlled high-quality materials and suitable manufacturing.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Generally higher if conditions are not fulfilled.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Machinery intended for lifting persons: the working coefficients for components laid down in Annex I, points 4.1.2.4 and 4.1.2.5, are not sufficient and must as a general rule be doubled (Annex I, point 6.1.1, second paragraph).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Last day: 19 January 2027. Regulation (EU) 2023/1230 repeals Directive 2006/42/EC with effect from 20 January 2027 (Article 51(2); date as corrected by corrigendum C1, OJ L 169, 4.7.2023, p. 35).",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "From 20 January 2027 Regulation (EU) 2023/1230 applies (Article 54, second paragraph; certain articles apply from earlier dates).",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Normally 7, subject to conditions.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "For machinery intended for lifting persons, as a general rule doubled (Annex I, point 6.1.1).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: added the end of application of Directive 2006/42/EC (last day 19 January 2027; Regulation (EU) 2023/1230, Article 51(2), date as corrected by corrigendum C1), the general application of the Regulation from 20 January 2027 (Article 54) and the transitional rule of Article 52(1), quoted from the archived Dutch consolidated text of the Regulation. The corresponding requirement of the Regulation is not stated in this record.",
+          "LR5 improvement 2026-12-26: added the derogation of Annex I, point 6.1.1, second paragraph, of Directive 2006/42/EC (working coefficients of points 4.1.2.4 and 4.1.2.5 not sufficient for machinery intended for lifting persons and as a general rule doubled), quoted from the archived Dutch text."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2009-12-29",
+            "evidenceIds": [
+              "e7"
+            ],
+            "note": "Article 26(1): Member States apply the provisions that transpose the Directive from 29 December 2009. The quoted passages of the Directive are original text in the archived consolidation, not marked as amended. The Belgian transposition is not archived, so its own start date is not verified."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2027-01-20",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ],
+            "note": "Exclusive; the last day is 19 January 2027. Regulation (EU) 2023/1230, Article 51(2), repeals the Directive with effect from 20 January 2027, the date as corrected by corrigendum C1."
+          },
+          "transitional": [
+            {
+              "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+              "evidenceIds": [
+                "e5"
+              ]
+            }
+          ],
+          "verifiedOn": "2026-12-26"
+        }
+      },
+      "lk-b43240ac-5d39-4fab-9abe-19606bedc483": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+        "kind": "financial",
+        "title": "Antwerp LEZ late registration fee 2026-2027 (price regulation art. 6): EUR 75 per registration, excluding VAT",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-08548d3c7884c36666f3d063",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "reglement, bedraagt voor alle motorvoertuigen 75 euro per registratie."
+          },
+          {
+            "id": "e2",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-48b447cdbbf192925474d73d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Met ingang van 1 januari 2026 en voor een periode eindigend op 31 december 2027 wordt een\nretributie geheven op de diensten verleend aan voertuigen die overeenkomstig het besluit van de\nVlaamse Regering betreffende lage-emissiezones geen toegang hebben tot de lage-emissiezone\nAntwerpen"
+          },
+          {
+            "id": "e3",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-48b447cdbbf192925474d73d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De tarieven in dit reglement zijn exclusief btw"
+          },
+          {
+            "id": "e4",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-352af652db8dc45425ac221d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De retributies bedoeld in dit reglement zijn verschuldigd door de titularis van de nummerplaat,\nde bestuurder van het betrokken voertuig of in voorkomende geval de aanvrager van de toegang\ntot de lage-emissiezone. Zij zijn hoofdelijk gehouden tot betaling van de verschuldigde retributie."
+          },
+          {
+            "id": "e5",
+            "sourceId": "antwerp-lez-price-regulation-2026-2027",
+            "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+            "passageId": "p-08548d3c7884c36666f3d063",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De retributie voor de laattijdige registratie, zoals bedoeld in artikel 3.4, §2 en 6.3, §2 van het LEZ-"
+          }
+        ],
+        "actor": {
+          "text": "The holder of the number plate, the driver of the vehicle concerned or, where applicable, the applicant for access to the low-emission zone; they are jointly and severally liable for the fee (art. 9).",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Pay the fee of EUR 75 per registration for a late registration as referred to in arts. 3.4, § 2 and 6.3, § 2 of the LEZ regulation, for all motor vehicles. The rate excludes VAT and follows the applicable VAT rules (art. 1).",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The registration is a late registration as referred to in arts. 3.4, § 2 and 6.3, § 2 of the Antwerp LEZ regulation.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "The fee is levied on the services provided to vehicles that, under the Flemish Government decree on low-emission zones, have no access to the Antwerp low-emission zone (art. 1).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The price regulation applies from 1 January 2026 for a period ending on 31 December 2027 (art. 1).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "EUR 75 per late registration, excluding VAT.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026–2027. Official five-page PDF visually cross-checked against the archived extraction.",
+          "Not an administrative fine. When a late registration is possible, its deadline and its effect on an administrative fine are set in the LEZ regulation (arts. 3.2, § 2 and 6.2, § 2 in the archived copy antwerp-lez-regulation-2023-12-18), which this record does not state; whether that copy is the version in force in 2026-2027 was not verified.",
+          "Split on 25 December 2026 from lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31; this record states only the art. 6 late-registration fee. The day-pass fee of art. 5 is in lk-0d7638cf-46a8-4963-8bd3-efc28064f58a.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the art. 6 late-registration fee."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-01-01",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Art. 1 of the Antwerp fee regulation for 2026-2027 (council decision of 15 December 2025). What applied before 2026 is in an earlier fee regulation that is not archived."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2028-01-01",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Exclusive end: art. 1 sets a period that ends on 31 December 2027. Fees for 2028 are not archived."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+        "kind": "obligation",
+        "title": "CLP Regulation art. 29(3) with Annex II, Part 5 (new wording, applies from 1 January 2028): ready-mixed cement and concrete in the wet state that is hazardous and offered to the public without packaging is accompanied by a copy of the label elements of art. 17",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-405745b0e3832d4c8d0ce39b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Stortklaar cement en beton in natte toestand gaan vergezeld van een afschrift van de etiketteringselementen overeenkomstig artikel 17."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-9c820443c607e016e306e9c1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3. Indien een gevaarlijke stof of gevaarlijk mengsel als bedoeld in deel 5 van bijlage II aan het publiek wordt aangeboden zonder verpakking, wordt de etiketteringsinformatie verstrekt overeenkomstig de bepaling die in dat deel naar die stof of dat mengsel verwijst."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-clp-amending-regulation-2024-2865",
+            "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+            "passageId": "p-d029ceb961b5521cfe079d26",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "deel 5 wordt vervangen door:\n“DEEL 5: GEVAARLIJKE STOFFEN EN MENGSELS WAAROP ARTIKEL 29, LID 3, VAN TOEPASSING IS\nStortklaar cement en beton in natte toestand gaan vergezeld van een afschrift van de etiketteringselementen overeenkomstig artikel 17."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+            "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b",
+            "passageId": "p-aa2edba3454e27b076a45e53",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "“3 bis. Artikel 1, punten 14, 15, punt c), 26 en 27, bijlage I, punten 2 en 3, en bijlage II, punt 2, zijn van toepassing met ingang van 1 januari 2028.”"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+            "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b",
+            "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "mogen stoffen en mengsels tot en met 31 december 2027 worden ingedeeld, geëtiketteerd en verpakt overeenkomstig Verordening (EG) nr. 1272/2008, zoals gewijzigd bij artikel 1, punt 14, punt 15, c), en punt 26 van deze verordening en bijlage I, punten 2 en 3, en bijlage II, punt 2, bij deze verordening."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+            "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b",
+            "passageId": "p-aa2edba3454e27b076a45e53",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "“2. Artikel 1, punt 3, punt b), artikel 1, punten 4 tot en met 7, artikel 1, punt 12, punt a), artikel 1, punt 13, artikel 1, punt 15, punt a) en b), artikel 1, punten 17, 18, 22 en 23, bijlage I, punten 4, 8, 10 en 11, en bijlage II, punt 1, zijn van toepassing met ingang van 1 juli 2026.”"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4. Indien een stof of mengsel als gevaarlijk is ingedeeld, zorgen de leveranciers ervoor dat die stof of dat mengsel geëtiketteerd en verpakt wordt overeenkomstig de titels III en IV voordat zij het in de handel brengen."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-42af2978fd14645258f6be37",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "26. „leverancier”: een fabrikant, importeur, downstreamgebruiker of distributeur die een stof als zodanig, of in een mengsel, of een mengsel in de handel brengt;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-01b63d64d35d06bd826c7a10",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1. Als gevaarlijk ingedeelde stoffen en mengsels die zijn verpakt, worden van een etiket voorzien dat de volgende elementen bevat:\na) de naam, het adres en het telefoonnummer van de leverancier(s);\nb) de nominale hoeveelheid van de stof of het mengsel in de aan het publiek aangeboden verpakking, tenzij die hoeveelheid elders op de verpakking wordt vermeld;\nc) productidentificaties zoals vermeld in artikel 18;\nd) indien toepasselijk, gevarenpictogrammen overeenkomstig artikel 19;\ne) indien toepasselijk, signaalwoorden overeenkomstig artikel 20;\nf) indien toepasselijk, gevarenaanduidingen overeenkomstig artikel 21;\ng) indien toepasselijk, de toepasselijke veiligheidsaanbevelingen overeenkomstig artikel 22;\nh) indien toepasselijk, een rubriek voor aanvullende informatie overeenkomstig artikel 25.\n2. Het etiket wordt gesteld in de officiële taal of talen van de lidstaat (lidstaten) waar de stof of het mengsel in de handel wordt gebracht, tenzij door de betrokken lidstaat (lidstaten) anders wordt bepaald."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-cd0ed5b48853f9812d028a62",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3. Afvalstoffen als omschreven in Richtlijn 2006/12/EG van het Europees Parlement en de Raad van 5 april 2006 betreffende afvalstoffen ( 2 ) zijn geen stof, mengsel of voorwerp in de zin van artikel 2 van deze verordening."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-clp-amending-regulation-2024-2865",
+            "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20",
+            "passageId": "p-d58cbf9eabef4408dd5e0256",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verordening (EG) nr. 1272/2008 bevat geen regels voor de etikettering van chemische stoffen die zonder verpakking aan het grote publiek worden geleverd, behalve voor stortklaar cement en beton in natte toestand."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-clp-regulation-1272-2008",
+            "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+            "passageId": "p-9e3dfd11e100fe82dab3ff41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In het geval van niet-verpakte mengsels moet de UFI op het veiligheidsinformatieblad worden vermeld of moet de UFI, naargelang het geval, worden opgenomen in het in artikel 29, lid 3, bedoelde afschrift van de etiketteringselementen."
+          }
+        ],
+        "actor": {
+          "text": "The supplier: the manufacturer, importer, downstream user or distributor that places the hazardous ready-mixed cement or wet concrete on the market (art. 4(4) and art. 2, point 26). Part 5 itself names no actor.",
+          "evidenceIds": [
+            "e1",
+            "e7",
+            "e8"
+          ]
+        },
+        "action": {
+          "text": "Makes sure that a copy of the label elements of art. 17 goes with the material. As far as each applies, these are: name, address and telephone number of the supplier(s); product identifiers; hazard pictograms; signal words; hazard statements; precautionary statements; and supplemental information (art. 17(1)). The nominal quantity is also in that list, but only for a package offered to the public. The label is in the official language or languages of the Member State where the material is placed on the market, unless that State provides otherwise (art. 17(2)). For an unpackaged mixture, a required UFI goes on the safety data sheet or, as the case may be, in this copy (Annex VIII, Part A, point 5.3).",
+          "evidenceIds": [
+            "e1",
+            "e9",
+            "e12"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The ready-mixed cement or wet concrete is classified as hazardous and is offered to the public without packaging (art. 29(3) with Annex II, Part 5).",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Waste is not a substance or mixture under the CLP Regulation (art. 1(3)), so this rule does not cover it.",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "This wording of Part 5 was brought in by Annex II, point 2, of Regulation (EU) 2024/2865. That point applies from 1 January 2028 (art. 2(3a) of that regulation, inserted by Regulation (EU) 2025/2439). The consolidated CLP text prints the new wording without this date. CHECK THIS DATE BEFORE RELYING ON IT: an EU act that was adopted in November 2026 but is not archived here may postpone it (see limitations).",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Until 31 December 2027 the new wording may already be followed by way of derogation from the Part 5 that applied on 9 December 2024 (art. 2(6) of Regulation (EU) 2024/2865, added by Regulation (EU) 2025/2439).",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Before this wording applies there is no gap to rely on: recital 20 of Regulation (EU) 2024/2865 says that the CLP Regulation already had a labelling rule for unpackaged ready-mixed cement and wet concrete supplied to the general public. That former Part 5 is not archived.",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The start date may move. A regulation simplifying the chemicals rules (Council document PE-CONS 48/1/26, procedure 2025/0531 (COD)) was adopted in November 2026. It is not archived. According to web pages read on 26 December 2026, for orientation only and not as evidence, it would replace Part 5 again, keep a rule on ready-mixed cement and wet concrete, and make both that text and the point quoted here apply from 18 months after its own entry into force. No publication in the Official Journal was found on that day, but the search could not rule it out. Until publication and entry into force are confirmed, 1 January 2028 is the date in the archived law. Check the Official Journal before relying on it.",
+          "Verify application dates and scope; a delivery ticket or digital record is not automatically sufficient unless all applicable requirements are met.",
+          "The former Part 5, which applies until this wording does, is not archived, so its exact words on ready-mixed cement and concrete are UNKNOWN here. Whether a delivery to a professional building site is an offer \"to the public\" is not settled by the texts read; for professional users the safety data sheet rules of REACH art. 31 must be checked separately.",
+          "Not worked out here: when the mixture needs a unique formula identifier (UFI). The other exclusions of art. 1 (such as customs supervision, controlled scientific research and defence) are not listed as exceptions.",
+          "Read in the consolidated text of 1 July 2026 and the two archived amending regulations only. Later amendments are not archived. Empty arrays are not proof of absence. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2028-01-01",
+            "evidenceIds": [
+              "e4",
+              "e3",
+              "e6",
+              "e11"
+            ],
+            "note": "Future rule; 1 January 2028 is the date in the archived law. Annex II, point 2, of Regulation (EU) 2024/2865, which replaces Part 5, applies from 1 January 2028 (Art. 2(3 bis), inserted by Regulation (EU) 2025/2439; the earlier date was 1 July 2026). Until 31 December 2027 this wording may be followed voluntarily; the former Part 5 is not archived, but recital 20 of Regulation (EU) 2024/2865 says that a rule on ready-mixed cement and wet concrete already existed. The present Art. 29(3) starts earlier, on 1 July 2026 (Art. 1, point 13). The date must be checked before use: an act adopted in November 2026 (PE-CONS 48/1/26), not archived and not found in the Official Journal on 26 December 2026, may postpone it to 18 months after that act enters into force."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived texts. The adopted but not archived act PE-CONS 48/1/26 may replace this Part 5 with a new text."
+          },
+          "verifiedOn": "2026-12-26"
+        }
+      }
+    }
+  },
+  "baseCommit": "daddd966a29bb68165a4714ef5ada19a806fa87a",
+  "createdAt": "2026-12-26T09:19:56Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
