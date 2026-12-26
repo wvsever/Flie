@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-20b4dad1428fd678aca509e6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "b14cee5c1e3f6923be1805ef43e17da4d139dbf5",
+  "startedAt": "2026-12-26T02:43:48Z",
+  "completedAt": "2026-12-26T02:48:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-477cdf79-4661-445a-8d1b-bde7e6bfbc69",
+    "lk-4e72a70d-20b4-4542-9f88-8f98965d57c0",
+    "lk-5965eec3-508b-4d70-84a4-d927fb335478",
+    "lk-67559f4f-1e9a-4571-9244-882b4af1ab1e",
+    "lk-6abc4817-783c-4c33-9d65-fc51f6dc4a87",
+    "lk-6baed3cb-7bc3-484e-a040-162a1717934a",
+    "lk-744bb7d5-27ec-48f4-a5ce-f648972a4bd9",
+    "lk-75d1645f-563c-4454-b497-235f40ef6d29",
+    "lk-839c0236-9695-41b8-a4cb-5165f4651899",
+    "lk-8a2cc747-05dc-4d76-a124-39ec3e75c0b9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-477cdf79-4661-445a-8d1b-bde7e6bfbc69",
+      "inputSha256": "cc75e91e54672491d4f8d8256ffcab9fe4ef18f90ac2219356e139e31468ad8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Regulation (EU) 2023/1230 art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and art. 54 applies the Regulation from that date; art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record mentions the transition only generally and gives no end date, although the date is less than a month after this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027, and point to the corresponding Regulation (EU) 2023/1230 Annex III requirement for later products.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d911b07c1b2c4e88260444",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b60c2787da4c26788d3313",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I point 1.5.15 referred to by 6.3.2"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "cc75e91e54672491d4f8d8256ffcab9fe4ef18f90ac2219356e139e31468ad8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex I 6.3.2, third paragraph (unamended text). Chapter 6 scope and the 1.5.15 condition are checked. No active duplicate among the Directive records."
+    },
+    {
+      "propositionId": "lk-4e72a70d-20b4-4542-9f88-8f98965d57c0",
+      "inputSha256": "2e89d5cabdbc7ad6b7fabebaca71518c4f8f385ab57c2427b0c83e281c5f1851",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Regulation (EU) 2023/1230 art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and art. 54 applies the Regulation from that date; art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record mentions the transition only generally and gives no end date, although the date is less than a month after this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027, and point to the corresponding Regulation (EU) 2023/1230 Annex III requirement for later products.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I chapter 3 scope and 3.1.1 definitions"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "2e89d5cabdbc7ad6b7fabebaca71518c4f8f385ab57c2427b0c83e281c5f1851",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex I 3.3.2, first paragraph, within chapter 3 (mobility). 'Bestuurder' is defined in 3.1.1(b). No active duplicate."
+    },
+    {
+      "propositionId": "lk-5965eec3-508b-4d70-84a4-d927fb335478",
+      "inputSha256": "3172f8e4016449f16aa65217ee690b7648908313f8c24fd0b89701d78399481c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Regulation (EU) 2023/1230 art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and art. 54 applies the Regulation from that date; art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record mentions the transition only generally and gives no end date, although the date is less than a month after this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027, and point to the corresponding Regulation (EU) 2023/1230 Annex III requirement for later products.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Annex I 3.3.3, second paragraph, sets two linked requirements: an unconditional main braking mechanism and, where necessary for safety, an independent emergency braking device. The record states both, while its title names only the emergency device. The conditions correctly attach only to the emergency device, so the meaning is right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle as main and emergency braking of self-propelled machinery, or split the main-brake requirement into its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a27051d422b400d1e9eb18f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I chapter 3 scope and 3.1.1 definitions"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "3172f8e4016449f16aa65217ee690b7648908313f8c24fd0b89701d78399481c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex I 3.3.3, second paragraph. The condition is correctly limited to the emergency device. No active duplicate."
+    },
+    {
+      "propositionId": "lk-67559f4f-1e9a-4571-9244-882b4af1ab1e",
+      "inputSha256": "33ddcb03506b62f4c91d457a11a2dd68cf013d3d76b8dd18146de207ae224ffc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b22e0002183a0e61222d75ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ce1c2c4c0402e201ec1f653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08e9d744b30d176880638d72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83c5b0a4c03a06713f95fa78",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I chapter 4 scope and 4.1.1 definitions"
+        },
+        {
+          "passageId": "p-de3a838ede2dd2c1c4bacbc3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I 4.1.1 test definitions and 4.1.2.3 test coefficients"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "33ddcb03506b62f4c91d457a11a2dd68cf013d3d76b8dd18146de207ae224ffc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quotes match Annex I 4.1.3 and are read with the 4.1.1(e)-(f) test definitions and 4.1.2.3. The tests apply to lifting machinery only and are tied to placing on the market or first putting into service. lk-1a20601d (4.1.2.3 coefficient) is a separate rule."
+    },
+    {
+      "propositionId": "lk-6abc4817-783c-4c33-9d65-fc51f6dc4a87",
+      "inputSha256": "1b69c1ae6e0f0d559919beed9a495983f00cb52f24cf92d411795232f63f6087",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Regulation (EU) 2023/1230 art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and art. 54 applies the Regulation from that date; art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record mentions the transition only generally and gives no end date, although the date is less than a month after this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027, and point to the corresponding Regulation (EU) 2023/1230 Annex III requirement for later products.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e8f0b6a9500190c8da4313d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eb5932ddcbf0dae8a0629f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ccaa1c6d3a6e580c6718e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8cf2320dd6bf00fd05b0266",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I chapter 2 scope"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "1b69c1ae6e0f0d559919beed9a495983f00cb52f24cf92d411795232f63f6087",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex I 2.3(c). Chapter 2 scope covers woodworking machinery. No active duplicate."
+    },
+    {
+      "propositionId": "lk-6baed3cb-7bc3-484e-a040-162a1717934a",
+      "inputSha256": "299665d85cb3f58604eb190b5db2405feba3d4bc6f6a47225774b7bfe9df115a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Regulation (EU) 2023/1230 art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and art. 54 applies the Regulation from that date; art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record mentions the transition only generally and gives no end date, although the date is less than a month after this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027, and point to the corresponding Regulation (EU) 2023/1230 Annex III requirement for later products.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d911b07c1b2c4e88260444",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "299665d85cb3f58604eb190b5db2405feba3d4bc6f6a47225774b7bfe9df115a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex I 6.3.3 within chapter 6. No active duplicate."
+    },
+    {
+      "propositionId": "lk-744bb7d5-27ec-48f4-a5ce-f648972a4bd9",
+      "inputSha256": "97e20e3b619e125c09b0a7c7ead1ca64f90558521b04127a352d1067e688a8e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Regulation (EU) 2023/1230 art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and art. 54 applies the Regulation from that date; art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record mentions the transition only generally and gives no end date, although the date is less than a month after this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027, and point to the corresponding Regulation (EU) 2023/1230 Annex III requirement for later products.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bffae9e99e94336ffb6b10ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I chapter 3 scope and 3.1.1 definitions"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "97e20e3b619e125c09b0a7c7ead1ca64f90558521b04127a352d1067e688a8e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex I 3.3.4, fourth paragraph, for machinery with a pedestrian driver. The exception and the speed requirement are stated. No active duplicate."
+    },
+    {
+      "propositionId": "lk-75d1645f-563c-4454-b497-235f40ef6d29",
+      "inputSha256": "2622fe25552bfdb845dad94013eaa50c18940694097737b314b074970b90d03f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Regulation (EU) 2023/1230 art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and art. 54 applies the Regulation from that date; art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record mentions the transition only generally and gives no end date, although the date is less than a month after this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027, and point to the corresponding Regulation (EU) 2023/1230 Annex III requirement for later products.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 1(2)(e) excludes agricultural and forestry tractors (except equipment fitted to them) and motor vehicles and their trailers covered by the vehicle type-approval rules (except machinery mounted on them). So 'machine used for towing or intended to be towed' covers only machinery within the Directive, not those tractors or road trailers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the condition or limitations that the art. 1(2)(e) vehicle exclusions apply.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a4cb4eabc0aa291ee667153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9f989af39c0eb51f4086e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ac18cd8d1f0ca68022d498",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59600590ae86543e3ea22cbb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I chapter 3 scope and 3.1.1 definitions"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "2622fe25552bfdb845dad94013eaa50c18940694097737b314b074970b90d03f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quote matches Annex I 3.4.6, first paragraph. The second paragraph (drawbar support) is a separate rule. No active duplicate."
+    },
+    {
+      "propositionId": "lk-839c0236-9695-41b8-a4cb-5165f4651899",
+      "inputSha256": "ee2cfbfe2c690761e8d6af7663508f437f7534401d2cdbbfdca6096ab835411a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Regulation (EU) 2023/1230 art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and art. 54 applies the Regulation from that date; art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record mentions the transition only generally and gives no end date, although the date is less than a month after this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027, and point to the corresponding Regulation (EU) 2023/1230 Annex III requirement for later products.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d911b07c1b2c4e88260444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-241683d68744746965522f25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-851996009f9512abcb30cabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "ee2cfbfe2c690761e8d6af7663508f437f7534401d2cdbbfdca6096ab835411a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quote matches the last paragraph of Annex I 6.4.1, under 6.4 (machinery serving fixed landings). This is separate from the general 6.3.1 requirement. No active duplicate."
+    },
+    {
+      "propositionId": "lk-8a2cc747-05dc-4d76-a124-39ec3e75c0b9",
+      "inputSha256": "81cebe2166b0fc31e5b987a8fa8143522bfb4c977ae2b0d7052679ad7a99dcaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Regulation (EU) 2023/1230 art. 51(2) repeals Directive 2006/42/EC with effect from 20 January 2027 and art. 54 applies the Regulation from that date; art. 52(1) lets products placed on the market under the Directive before 20 January 2027 still be made available. The record mentions the transition only generally and gives no end date, although the date is less than a month after this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the requirement applies to machinery placed on the market or put into service until 19 January 2027, and point to the corresponding Regulation (EU) 2023/1230 Annex III requirement for later products.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30cec0516e9f0e7000be71c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b22e0002183a0e61222d75ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ce1c2c4c0402e201ec1f653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83c5b0a4c03a06713f95fa78",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I chapter 4 scope and 4.1.1 definitions"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(1) scope"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 1(2) exclusions"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 2 definitions (manufacturer, putting into service)"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive art. 5(1) manufacturer duties before placing on market"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Directive arts 26-29 and Annex I general principles 1-3"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I general principle 4"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 51(2): Directive repealed from 20 January 2027"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 52 transitional provisions"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2023/1230 art. 54 application from 20 January 2027"
+        }
+      ],
+      "unreadSources": [
+        "Belgian royal decree of 12 August 2008 transposing Directive 2006/42/EC (machinery), not archived: the national implementing text, sanctions and any Belgian particulars were not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "81cebe2166b0fc31e5b987a8fa8143522bfb4c977ae2b0d7052679ad7a99dcaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it acts as manufacturer (including machinery built for its own use, art. 2(i)) or as authorised representative. As a machine user, the requirement only informs which equipment it selects.",
+        "blind": true
+      },
+      "notes": "Quotes match Annex I 4.1.2.8.5, second paragraph, under 4.1.2.8 (machinery serving fixed landings, chapter 4). lk-d847f682 (4.1.2.8.2) is a separate rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.7
+    }
+  ],
+  "notes": "Blind initial review against the archived Dutch consolidated text of Directive 2006/42/EC (30 May 2026) and Regulation (EU) 2023/1230 (27 July 2026) on main b14cee5. The prepared bundle was built at bd9c6cb, and the member digests are unchanged on main."
+}
