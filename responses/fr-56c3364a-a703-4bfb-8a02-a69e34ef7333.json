@@ -1,0 +1,58 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T01:54:29Z",
+  "executorCommit": "390850ee6e81382a609ce5dfb553b465b03a993f",
+  "requestCommit": "231d5ddaf7e6bbf7d1c4d1c3abf72149aaa57305",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9324244832,
+   "processPeakRssBytes": 951177216,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9324245127,
+   "waitedChildCpuNanoseconds": 5973890000,
+   "waitedChildPeakRssBytes": 951177216
+  },
+  "runAttempt": "1",
+  "runId": "51880164201",
+  "startedAt": "2026-12-26T01:53:59Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-56c3364a-a703-4bfb-8a02-a69e34ef7333",
+ "requestSha256": "91cd93ec2463ec553c3d5fdab8563c64ef046fcd774ca06a82a4e39380003c76",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-26T05:54:07Z",
+   "fence": 3149,
+   "members": [
+    {
+     "digest": "019d06fe564b38fed522074a3a507dcedf61ab0a625a68351c9cb74f9c6cb77e",
+     "id": "lk-7016b71a-2f4a-42a2-af92-000000000155"
+    }
+   ],
+   "packageId": "lp-0bf4b523605987cbe43fa0ca",
+   "role": "IMPROVER",
+   "session": "claude-w25-imp",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e11",
+    "passageId": "p-7d7f5f77d3bf5b5c91dd2382",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "sourceId": "ovam-vlarem-i-annex1-2015-05-31"
+   }
+  ],
+  "fence": 3149,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 5966,
+  "waitingReviews": {}
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
