@@ -1,0 +1,590 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-4326ba8e-9da6-409f-bb99-84a2883e1f11",
+  "sessionId": "claude-20261224-lr7-dates-268",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3325,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-6b08b061b7868aa01bfc7fa9",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-268"
+      },
+      "baseCommit": "89d039efe71e98120e65aa9237c1921ed300ed66",
+      "startedAt": "2026-12-26T09:43:52Z",
+      "completedAt": "2026-12-26T09:50:17Z",
+      "assigned": [
+        "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+        "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+        "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+        "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+          "inputSha256": "fb76f282a1471c354fcc01552084eebcc514cfca3227c71c940fa2c6fa300751",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The start date 12 February 2024 is that of the current Article 21 text, not of the Annex I row that sets category A. The archived row and legend start on 1 April 2019 (item 1356683), and the same row stands in item 1540305 from 4 October 2014. The note says this openly, but a query for a date before 2024 would wrongly treat the classification as not yet applicable.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e4",
+                "e8",
+                "e15"
+              ],
+              "proposedCorrection": "Use the start of the archived Annex I table (2019-04-01) as the start, and mention the later Article 21 version in the note.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0d986d75fe995ccf0ddf52a2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e522184d89e41a40e359e0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1f50b94d22c8544ae11381a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-225496d6d8767dd50fe51e42",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a260a4191c0305a7e1c88aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ebd3a08a1626ef4de84cc50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-35a7b037ca77b32b700f2378",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49b105b44bf008ce18793099",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a3232b69258982227193f33",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b4c3c69e62fa3a0291f17a3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b62adab5e717eb82d53e244",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-59cb3a79cff14d96a18fe533",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-667a627ee408a6e85ee980a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e8b2c24870b0f1838f4cd39",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73f4066aabe0c68c1915ab42",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7da4c5088106141503cb3b75",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8321c7c4196dfeb5727f7fc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd67d94cf8bd1e22694a9b97",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7229b4b8a49cfd7132d585f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cd60fb431077a832820be5b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d11cff20420eec52b17c367e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e2bc2da9c389707b5ba82f16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ed03268162a6e284f069ec81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9c84475edb48ed67ae4e308",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fa17aca5b9710e21edad3f9f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official text of the VLAREM I classification list as in force on 31 May 2015 (only the unofficial EMIS consolidation published by OVAM is archived)",
+            "Bodemdecreet provisions on transfer, closure and bankruptcy"
+          ],
+          "notes": "Row 15.5 category A, legend and footnotes 1 and 4 match the archived Annex I. Article 21: the split at 1 June 2015 and all five exclusions are complete; the added point 3 on PFAS fire drills is unrelated. In the 2015 list I read rubric 15.5 from 1° to point w), with the remark on areas: 4 or 10 lifts, 25 or 60 kW, the sample limits, both exceptions to 2°, g) and the three excluded area types are right, and \"uitsluitend\" is respected. The statement that other rubrics (3, 4.3) leave out parts of such a garage is confirmed there. Articles 61 and 62 were seen: the due date follows that schedule (Article 62 has a new version from 6 December 2026), and the record correctly sends the reader there. The list passages are flagged unverified because the source is secondary; the record says so.",
+          "attestation": {
+            "propositionSha256": "fb76f282a1471c354fcc01552084eebcc514cfca3227c71c940fa2c6fa300751",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company whose own vehicle workshop or body shop began operating before 1 June 2015 and fits the rubric 15.5 description falls under this row; it does not cover construction sites.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-33d7b75e-70b4-4d4a-a37d-d1bbad259c77",
+          "inputSha256": "b1214c570cb4324fe03a59ae348e18c81f083b6fd05b127388ecb4f69d09b673",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Point 4.1.2.5(c) covers textile fibre ropes as well as slings (\"kabels of stroppen van textielvezel\"). The action never names the object and the title names only slings, so ropes are lost.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Start the action with \"For textile fibre ropes and slings (Annex I, point 4.1.2.5(c)), select an adequate working coefficient ...\" and adapt the title.",
+              "rootCause": "MISREAD_TEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-134b4650c569fd5d76d35979",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-30cec0516e9f0e7000be71c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78ba41d93c7fd1f22faeee60",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-851996009f9512abcb30cabd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-909fa74a6da28427fa26b1fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9898ac6a79d5f076470ac7ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b22e0002183a0e61222d75ab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bac9f24bd11e80fc2b7a7fd3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bb8064710bb3c640aaf123ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5d9aa3c950b8ca397067b2a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db41a88cfdc049dcde96a703",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008)"
+          ],
+          "notes": "Read point 4.1.2.5 (a) to (f), 4.1.2.4 and 6.1.1. Coefficient 7 \"in de regel\", its two conditions, the generally higher value otherwise and the doubling for lifting persons are all stated with the right strength. The knot ban in (c) and the type tests in (f) are separate duties and their absence does not mislead. Article 26(1) gives 29 December 2009. Articles 51(2), 52(1) and 54 of Regulation 2023/1230, in the consolidation of 27 July 2026 that already includes amendment 2026/1744, still give 20 January 2027; the exclusive end date and last day 19 January 2027 are right. The Directive is still current on the review date. The Regulation keeps the same coefficient in its own annex and adds straps; the record says that it does not state that text.",
+          "attestation": {
+            "propositionSha256": "b1214c570cb4324fe03a59ae348e18c81f083b6fd05b127388ecb4f69d09b673",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds the manufacturer or authorised representative. A construction company is bound only if it makes slings or places them on the market itself; otherwise it is a product requirement for the slings it buys and uses.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+          "inputSha256": "bea1dc11d4779567b3e5527d5e5c4a2c449d32e5d5a53c49b99dfbb8b34d4b92",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "Article 10 says that the fee must be paid within the periods set in the LEZ regulation. The record does not mention a payment period. In the archived 2023 LEZ regulation, proof of payment must reach the fining officer within 30 calendar days of the notice of the fine.",
+              "resolution": "OPEN",
+              "evidenceIds": [],
+              "proposedCorrection": "Add: \"The fee must be paid within the periods set in the LEZ regulation (art. 10)\", with the Article 10 passage as evidence.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-08548d3c7884c36666f3d063",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-352af652db8dc45425ac221d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-48b447cdbbf192925474d73d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6154b78493be8af4fc34c5d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a022cc548459e00d17749a7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8cc0195d918f2709bf13580e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-afd5fcfe543068f7a61d82b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c22d4a76358daa1a6d0cbf04",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d1f313d8137a2155ef34b6eb",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The version of the Antwerp LEZ regulation in force in 2026-2027 (only the text of 18 December 2023 is archived)"
+          ],
+          "notes": "Read the whole five-page price regulation. Article 6: EUR 75 per registration for all motor vehicles; Article 1: 1 January 2026 to 31 December 2027, excluding VAT; Article 9: joint and several liability of plate holder, driver or applicant. The refund rules of Articles 7 and 8 concern permits and day passes only, so the empty exceptions list is right. End date 1 January 2028 is correctly exclusive. The archived LEZ regulation, Articles 3.2, 3.4, 6.2 and 6.3, confirms that timely registration is free and that the late one is linked to a fine. The copy on antwerpen.be shows the same Article 6 text.",
+          "attestation": {
+            "propositionSha256": "bea1dc11d4779567b3e5527d5e5c4a2c449d32e5d5a53c49b99dfbb8b34d4b92",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company whose vans, lorries or cars are registered late for the Antwerp low-emission zone owes this fee, as plate holder or applicant.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d",
+          "inputSha256": "f33a190d760f3223e8bace1d97de2516b1c86c444265cea3aada6bd1cd38b861",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-01b63d64d35d06bd826c7a10",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1a21edf7b5fa8e75da6b83c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e771df0230b297d19153f7a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-405745b0e3832d4c8d0ce39b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-42261f18ca80ae08fca0d007",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-42af2978fd14645258f6be37",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-61cd2a31e9b52b3136954791",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-67cc19028c4b748098ba99da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6cae4502e68066d33c1d5a58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70db84ea2d270ae6b5a8764b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-769d9662a5b2c3624a051268",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-85de53858830bd1745a1ecdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e8b133d626665d0406ae3b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c820443c607e016e306e9c1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4315751692ea9a2e263535b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c58944fbb536e7780d2adf9e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cd0ed5b48853f9812d028a62",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d029ceb961b5521cfe079d26",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0f41771cba642cd320a7318",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d146310f1f6688d219cf0aa9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d1a2936f6e929413b25e034a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d58cbf9eabef4408dd5e0256",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d8b472b8b264f6a18d27c7a8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da938c6a63e251e320275530",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df7777feabbe958d68afedd7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fe3675b2482262ca67eefc32",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex II, Part 5, of the CLP Regulation as it applied before this wording",
+            "Final act of procedure 2025/0531(COD): no Official Journal publication found",
+            "REACH Article 31"
+          ],
+          "notes": "Future rule, clearly presented as such in title, timing and validity. Annex II, point 2, of Regulation 2024/2865 brings in the wording; Article 2(3a), inserted by Regulation 2025/2439, sets 1 January 2028; Article 2(6) allows early use until 31 December 2027. Article 29(3) itself applies from 1 July 2026 (point 13). The supplier as actor follows from Articles 4(4) and 2(26), and the record says that Part 5 names nobody. The Article 17 list, the language rule and the UFI sentence of Annex VIII point 5.3 are correct. Article 61(7) and (8), the relabelling relief for goods already on the market, do not name Part 5 and hardly matter for wet concrete. Web check: PE-CONS 48/1/26 REV 1, in a stored copy of November 2026, moves the Article 2(3a) date to 18 months after its entry into force and keeps the concrete rule; it has no OJ reference there and none was found, so the warning in the record is right.",
+          "attestation": {
+            "propositionSha256": "f33a190d760f3223e8bace1d97de2516b1c86c444265cea3aada6bd1cd38b861",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies from 1 January 2028 to a construction or concrete company that itself supplies hazardous wet concrete or ready-mixed cement unpackaged to the public; a contractor that only receives concrete is not the bound party.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 89d039efe71e98120e65aa9237c1921ed300ed66",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 89d039efe71e98120e65aa9237c1921ed300ed66",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 8.8
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "antwerp-lez-price-regulation-2026-2027",
+          "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c"
+        },
+        {
+          "sourceId": "antwerp-lez-regulation-2023-12-18",
+          "sourceSha256": "42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f"
+        },
+        {
+          "sourceId": "eu-clp-amending-regulation-2024-2865",
+          "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+        },
+        {
+          "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+          "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        },
+        {
+          "sourceId": "eu-machinery-directive-2006-42",
+          "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        },
+        {
+          "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+          "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+        }
+      ]
+    }
+  },
+  "baseCommit": "89d039efe71e98120e65aa9237c1921ed300ed66",
+  "createdAt": "2026-12-26T09:50:18Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
