@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c23ac62cfd4dbe873eb594be",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4a307a8d53511cb19265449725d05e976f7f1abd",
+  "startedAt": "2026-12-25T23:05:56Z",
+  "completedAt": "2026-12-25T23:08:53Z",
+  "assigned": [
+    "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+    "lk-290a6499-51fa-4200-9775-9b45211ccaf0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+      "inputSha256": "d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked, while the limitations record that the archived Codex consolidation of 13 December 2026 was compared and lists only the 1 October 2019 version of art. 5.32.8.2.2.1; I confirmed the same wording in that consolidation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Align the note: no end date in the archived texts; the Codex consolidation of 13 December 2026 lists only the version from 1 October 2019; Official Gazette amendments not checked."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6462a4e2b1c2cccaa5a5bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "scope art. 5.32.8.1.1; hotel/apartment exception keeps only water treatment, water quality and chemicals storage, so the architectural rule does not reach them"
+        },
+        {
+          "passageId": "p-e314e1aae33aa11d42d45f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9825f35ee96adeca1327b5db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab93d0fba0dbc9eab3c3fa41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c61c841647ac93461b6b400e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f31e80b87638e65549cb8d17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "minister's report, explanatory only"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of VLAREM II and of the decree of 3 May 2019 (only Codex Vlaanderen consolidations and the decree copy were read)",
+        "Consolidated versions of art. 1.1.2 between 1 October 2019 and November 2026 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds operators of classified rubric 32.8 baths in Flanders; a construction company is concerned only when building such a bath to the operator's order, as the record states.",
+        "blind": false
+      },
+      "notes": "Verified against flemish-vlarem-ii-1995 (arts. 5.32.8.1.1, 5.32.8.2.1.2, 5.32.8.2.2.1-4, 5.32.8.3.1, subsection headings, art. 1.1.2 definitions), the Codex consolidation of 13 December 2026 (same wording) and the decree of 3 May 2019 (art. 2 definitions, art. 306). The placement-versus-definition ambiguity is real and correctly left to a human decision; no duplicate active record found (lk-e84218fd is the SPLIT original). Blind false: while searching propositions for duplicates I incidentally saw the lifecycle note of the split original, which summarises earlier review requests on that predecessor and names this session."
+    },
+    {
+      "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+      "inputSha256": "3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe63b1fb2b5080806ac03053",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7c14940e11209a1d52d2c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b006366cb1108faae43652c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3891b22d-79b7-46bd-be93-370db8d51c25": "57f128f1ea6b38b22c9e80566f395b71e237a3fa976d3e58c9462a95f2f9d039"
+      },
+      "unreadSources": [
+        "Flemish Government decree of 27 March 1985 on the delimitation of water-catchment areas and protection zones (not archived/read; zone delimitation only)",
+        "Belgian Official Gazette publications of VLAREM II; versions of art. 6.9.1.1ter before 1 October 2019"
+      ],
+      "attestation": {
+        "propositionSha256": "3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company making or using a non-classified boring or groundwater extraction deeper than 2.5 m in a type I or II drinking-water protection zone in Flanders is directly bound.",
+        "blind": true
+      },
+      "notes": "Verified the article text in flemish-vlarem-ii-1995 and the Codex consolidation of 13 December 2026 (same wording, only version 01/10/2019), chapter scope art. 6.9.0.1 and Part 6 heading, and the separate classified prohibitions in arts. 5.53.1.4 and 5.55.1.1; also read the rest of section 6.9.1 (arts. 6.9.1.1 to 6.9.1.4) and found no derogation from this prohibition. Only active record for art. 6.9.1.1ter; no duplicate. Dewatering (art. 6.9.1.4) is a separate rule, correctly left out."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a307a8d53511cb19265449725d05e976f7f1abd",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a307a8d53511cb19265449725d05e976f7f1abd",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ]
+}
