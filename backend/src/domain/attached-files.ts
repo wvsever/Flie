@@ -37,7 +37,7 @@ export const DOCUMENT_MAX_BYTES = 5 * 1024 * 1024;
 export const DOCUMENTS_PER_PROJECT = 100;
 export const PHOTOS_PER_EVENT = 10;
 /** The files of one company paper (BC67): a certificate and what came with it. */
-export const FILES_PER_PAPER = 5;
+export const FILES_PER_RECORD = 5;
 /** A signed paper has a few pages. */
 export const PHOTOS_PER_PERMISSION = 4;
 /** How long the photo of a signed paper stays while the company set no period for ended records. */

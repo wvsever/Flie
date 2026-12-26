@@ -9350,6 +9350,7 @@ export const pagesNl: PageMessages = {
   'maintenance.openSite': 'Werf openen',
   'maintenance.visits': 'Beurten',
   'maintenance.visits.none': 'Geen beurt genoteerd.',
+  'maintenance.visit.addCertificate': 'Het attest zelf toevoegen',
   'maintenance.visit.add': 'Een beurt noteren',
   'maintenance.visit.save': 'Beurt noteren',
   'maintenance.visit.saved': 'Beurt genoteerd.',

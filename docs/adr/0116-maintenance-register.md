@@ -10,7 +10,7 @@ A heating or cooling firm must know which customer's appliance is due, leave the
 
 - **A company choice, off by default** (`maintenance_register`, migration 0163), under **Settings → Company choices** ([ADR 0045](0045-company-choices.md)). While it is off the server lists, adds and changes nothing and no screen shows the register. Switching it off deletes nothing.
 - **An appliance** stands at an existing site, so the customer's address is not kept twice. It holds what the plate says. Only a name and a site are asked for; a fact nobody typed is null and shown as not known.
-- **A visit** is one act on one day: a boiler's first inspection, full or partial service; for a refrigerant its installation, leak check, leak repair, what was added or recovered, and taking out of service. It names the technician from the workers in Flie, their certificate number and where the certificate is kept. **Flie keeps a reference, never a copy**, as for other documents ([ADR 0031](0031-subcontractor-dossier.md)). This departs from the ticket, which said that the certificate is attached.
+- **A visit** is one act on one day: a boiler's first inspection, full or partial service; for a refrigerant its installation, leak check, leak repair, what was added or recovered, and taking out of service. It names the technician from the workers in Flie, their certificate number and where the certificate is kept. **Flie keeps a reference, never a copy** (changed by the amendment of 26 December 2026), as for other documents ([ADR 0031](0031-subcontractor-dossier.md)). This departs from the ticket, which said that the certificate is attached.
 - **Dates are worked out in the browser, as advice.** Flemish boilers (decision of 8 December 2006, art. 8, 4°): yearly for solid fuel and for liquid fuel from 20 kW, every two years for gas from 20 kW, at most three months more. A service within those three months does not move the next day. Without a full service Flie counts from the first inspection and says so. Below 20 kW the table names no interval for gas or liquid fuel.
 - **The Flemish report** (art. 15, § 7): thirty days after a first inspection or full service, for visits from 1 July 2024, until the office notes the day it reported. Flie sends nothing.
 - **Leak checks** (Regulation (EU) 2024/573, arts. 4 and 5): 12, 6 or 3 months by CO2 equivalent for HFCs or by weight for HFOs, doubled with leak detection, with the exceptions for sealed equipment, and a recheck within a month of a repair. For a blend Flie compares both measures and says *unknown* when they differ. A missing fact gives *unknown*, never "no check needed".
@@ -26,7 +26,7 @@ A customer address of its own, which would duplicate sites; an official certific
 
 ## Consequences
 
-A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: reminders by e-mail, attached certificates, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
+A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: reminders by e-mail, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.
 
 *24 December 2026:* the technician's page is a company choice of its own ([ADR 0176](0176-technicians-job-page.md)). An order made from an appliance is linked to it.
 
@@ -46,3 +46,13 @@ Evidence: [EV-7b0e2c41-5d3f-4a86-9c1e-28f6d7a4b935](../evidence/ev-7b0e2c41-5d3f
 ## Amendment, 25 December 2026: maintenance on the Overview
 
 While `maintenanceRegister` is on and holds appliances, the Overview says how many jobs have a last day within 30 days or passed, and the first of those days. The server returns only the number of appliances; the browser then reads the register and the sites and works the days out with the same rules as the Maintenance page. Appliances whose next day is unknown are left out of the line; the page lists them. The thirty days are a choice, not a legal period. Not built: a reminder by e-mail, because the server doesn't know the regional rules.
+
+### Amendment, 26 December 2026: the certificate itself
+
+Accepted by the agent. The accepted ticket says that the certificate is attached after a visit; the first slice kept only a reference. An administrator can now add it to its visit: a PDF or a photo, at most five files per visit and 5 MB each. Adding one is never asked for, and Flie neither reads nor judges it.
+
+- **The same files as a company paper's** ([ADR 0137](0137-office-registers.md)): sealed with the installation's key, served as a download, counted in the storage budget, for administrators only. Without the key nothing can be added or opened; removing still works. A table of its own (migration 0292, `appliance_visit_files`).
+- **While the company does not follow maintenance**, files are neither listed, opened nor added. They can still be removed.
+- **Removal.** A file goes when an administrator removes it. When its visit or appliance goes, by hand or under retention, the next nightly run deletes row and object. The audit keeps that a file was added or removed, on the appliance, never its name.
+- **Erasure.** A certificate names the technician and the customer. Erasing either leaves the file, because the company may have to keep the certificate; an administrator removes it by hand when it need not be kept. For how long it must be kept is not settled here.
+- **The technician** still adds no file from the job page ([ADR 0176](0176-technicians-job-page.md)).
