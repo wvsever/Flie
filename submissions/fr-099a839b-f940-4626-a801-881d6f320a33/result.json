@@ -1,0 +1,496 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ed00cec1fbc49a4a8da25c53",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+  "startedAt": "2026-12-26T02:43:48Z",
+  "completedAt": "2026-12-26T02:48:55Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "exceptional-vehicles-royal-decree-2010",
+      "sourceSha256": "651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54"
+    }
+  ],
+  "assigned": [
+    "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001d",
+    "lk-c8e4a5d2-8b19-4f37-9ca0-6e32f7b815d4",
+    "lk-d7b3e8c1-f549-4e0a-9c2b-8106d53a9ef4",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441b1",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441b5",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441b6",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441b7",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441b8",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441b9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee",
+      "inputSha256": "1be7ed76e5f03c8bea7c38a6af5d88e5f94051932bb2333cd1d3a0c52c760041",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record combines the art. 1, 2° definition of an exceptional vehicle and the art. 2, § 1 four-category classification with two unrelated, independently amendable definitions (art. 1, 3° werkdag and art. 1, 5° verkeerscoördinator), which are stored as 'conditions' although they condition nothing in the classification.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Split: keep one record for the exceptional-vehicle definition with the art. 2 category classification (adding the art. 2, § 2 definitions of enkelvoudig voertuig and sleep); move the werkdag definition and the verkeerscoördinator definition into separate definition records with full quotes.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 14, first paragraph, of the archived besluit makes it enter into force on the same date as the Flemish government decree on enforcement of the protection of road infrastructure in case of special road transport, and the Justel header gives entry into force as 'onbepaald'; only art. 11 has its own date (1 April 2022). Nothing archived shows that arts. 1-2 have entered into force, while the archived federal royal decree of 2 June 2010 on exceptional vehicles (not repealed for Flanders, with Flemish-specific articles amended up to 2018-2019 and its own category article 4) is the regime visibly still maintained. The action nevertheless presents the 2013 categories as determining the permit type and escort.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State in timing that entry into force of arts. 1-2 is UNKNOWN (art. 14: tied to an enforcement decree not archived) and phrase the action as the classification the besluit will apply once in force; point to the royal decree of 2 June 2010 (art. 4 and the Flemish-specific articles) as the archived regime to check for current Flemish permits, without asserting which applies.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/3/quote",
+          "explanation": "Quotes e3 and e4 are cut at a mis-encoded character ('offici', 'verkeersco'); e4 alone does not show the content of the definition the condition states.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Quote the definitions up to the encoding gap and from it onwards (e.g. 'de begeleider die de leiding heeft over het uitzonderlijk vervoer')."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-775a4cd0ff6f94c990c713ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c3203adb749151dfa997634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ddb2903bfaa5edeebd58c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b7ccd9047bbfdf1e3801339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2afd9d2b6d7b2542e665657a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c6865e04b44c6768b848751",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1594777903c8c2345d90a2aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f82ff2c749227bbb7adc4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9526292f50fab1163582eee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80036ae54231cfe3bb714904",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree on enforcement of the protection of road infrastructure in case of special road transport (art. 14 entry-into-force trigger; not archived)",
+        "Flemish decree (decreet) of 3 May 2013 on protecting road infrastructure in case of special road transport (not archived)",
+        "Codex Vlaanderen version of the besluit of 20 December 2013 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1be7ed76e5f03c8bea7c38a6af5d88e5f94051932bb2333cd1d3a0c52c760041",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies moving cranes, machines or prefab elements on Flemish roads may run exceptional transports; whether this besluit already governs them is unknown.",
+        "blind": true
+      },
+      "notes": "Read the full archived Dutch consolidation (arts. 1-15, art. 14 entry into force) and the header and arts. 3/1-4 of the royal decree of 2 June 2010."
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc001d",
+      "inputSha256": "ec180784c319bb69d4e36becd5a3f8cc6ed32343ee5a2f5da7c0a342dd56b3a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df90a8facb09d087c9dd5b32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EUR-Lex consolidations of Regulation (EU) 165/2014 after 31 December 2024 (not archived; later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "ec180784c319bb69d4e36becd5a3f8cc6ed32343ee5a2f5da7c0a342dd56b3a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that operates goods vehicles within the scope of Regulation 561/2006 (subject to its own and Belgian exemptions).",
+        "blind": true
+      },
+      "notes": "Art. 34(4), second subparagraph, matches the quote; the digital counterpart is a separate record. No duplicate found."
+    },
+    {
+      "propositionId": "lk-c8e4a5d2-8b19-4f37-9ca0-6e32f7b815d4",
+      "inputSha256": "b6c10e7be65c50a432a7ca592c2e27400a0c2f1ab6231cbdd2dd469794e1ed80",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df90a8facb09d087c9dd5b32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EUR-Lex consolidations of Regulation (EU) 165/2014 after 31 December 2024 (not archived; later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "b6c10e7be65c50a432a7ca592c2e27400a0c2f1ab6231cbdd2dd469794e1ed80",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that operates goods vehicles within the scope of Regulation 561/2006 (subject to its own and Belgian exemptions).",
+        "blind": true
+      },
+      "notes": "Art. 34(1) first two sentences as amended by Regulation 2020/1054 (M1); the third sentence (no use beyond intended period) is a separate rule. No duplicate found."
+    },
+    {
+      "propositionId": "lk-d7b3e8c1-f549-4e0a-9c2b-8106d53a9ef4",
+      "inputSha256": "01840a273d5186e41e428af2f7072dfb49da3f8b0aabf47974312b0f0c3e1818",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 3(5) lets Member States extend tachograph installation and use to all vehicles in domestic transport; the record mentions only the exemption powers of art. 3(2)-(3).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation noting the art. 3(5) national extension power and that Belgian use of arts. 3(2), 3(3) and 3(5) is set by the royal decree of 17 October 2016."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a926786f8325bec131cafe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506532382832644847f0cab1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EUR-Lex consolidations of Regulation (EU) 165/2014 after 31 December 2024 (not archived; later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "01840a273d5186e41e428af2f7072dfb49da3f8b0aabf47974312b0f0c3e1818",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that operates goods vehicles within the scope of Regulation 561/2006 (subject to its own and Belgian exemptions).",
+        "blind": true
+      },
+      "notes": "Art. 3(1)-(3) quoted correctly; art. 3(4)-(4 bis) smart-tachograph retrofit and art. 3(5) read as context."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441b1",
+      "inputSha256": "3e482d3ca83c84f8b4ce1f5db07122bd79d9cd8aefe07489bbcfd784a585d95b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-239834d85500a9b5e18005e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca2b0c2de7b28806bce44ce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bdee9ecbb511e02af69bfd2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EUR-Lex consolidations of Regulation (EU) 165/2014 after 31 December 2024 (not archived; later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "3e482d3ca83c84f8b4ce1f5db07122bd79d9cd8aefe07489bbcfd784a585d95b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that operates goods vehicles within the scope of Regulation 561/2006 (subject to its own and Belgian exemptions).",
+        "blind": true
+      },
+      "notes": "Art. 9(7) read with art. 9(1)-(8); the no-automatic-penalty rule of art. 9(8) is a separate record."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441b5",
+      "inputSha256": "b91873e5574bcc626643c6383e3993e63dba608fb771f04c009f34b7b56da5a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 32(3) third sentence also bars any device in the vehicle that can be used for that purpose; it is not covered here or, as far as found, elsewhere.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a separate prohibition record for the art. 32(3) third sentence (no manipulation device on board)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81ea1865bb480c5a06a73166",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EUR-Lex consolidations of Regulation (EU) 165/2014 after 31 December 2024 (not archived; later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "b91873e5574bcc626643c6383e3993e63dba608fb771f04c009f34b7b56da5a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that operates goods vehicles within the scope of Regulation 561/2006 (subject to its own and Belgian exemptions).",
+        "blind": true
+      },
+      "notes": "Art. 32(3) first two sentences quoted correctly."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441b6",
+      "inputSha256": "26de028c8dead72092acd8064658a5a4a3f7ac1bdcc1b37b6f593a74cd38c6dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81ea1865bb480c5a06a73166",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EUR-Lex consolidations of Regulation (EU) 165/2014 after 31 December 2024 (not archived; later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "26de028c8dead72092acd8064658a5a4a3f7ac1bdcc1b37b6f593a74cd38c6dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that operates goods vehicles within the scope of Regulation 561/2006 (subject to its own and Belgian exemptions).",
+        "blind": true
+      },
+      "notes": "Art. 32(4) with the art. 21 field-test exception; matches the text."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441b7",
+      "inputSha256": "a378829ad982cd42709bf26b7c5bbce405ccc38f5e8cd389b835bb8f5ad954cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a2f8c2de38ff3dea5fe30b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EUR-Lex consolidations of Regulation (EU) 165/2014 after 31 December 2024 (not archived; later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "a378829ad982cd42709bf26b7c5bbce405ccc38f5e8cd389b835bb8f5ad954cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that operates goods vehicles within the scope of Regulation 561/2006 (subject to its own and Belgian exemptions).",
+        "blind": true
+      },
+      "notes": "Art. 33(2), second sentence; the record-sheet retention and copy duty of the first sentence is in a separate record (lk-9b1e6f4a), not a duplicate."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441b8",
+      "inputSha256": "8d096679a4d53fc6a3db27eea373482a82531201f46b599a2f59c08f68fadbff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d381903e3d2e080597308407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df90a8facb09d087c9dd5b32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dd9dcbd9d05f24e844b3013",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EUR-Lex consolidations of Regulation (EU) 165/2014 after 31 December 2024 (not archived; later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "8d096679a4d53fc6a3db27eea373482a82531201f46b599a2f59c08f68fadbff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that operates goods vehicles within the scope of Regulation 561/2006 (subject to its own and Belgian exemptions).",
+        "blind": true
+      },
+      "notes": "Art. 34(3)(b) with the art. 34(5)(b)(ii)-(iv) periods; matches the text."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441b9",
+      "inputSha256": "b2165a4989e165fabbe3ca1c907b3751ab1917f5e060d9d51cff8e7223c51797",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-df2db74d0b8b34e1e274e169",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52d0c77698c0e5ef85f8c653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec7c391134630582e6f1f026",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EUR-Lex consolidations of Regulation (EU) 165/2014 after 31 December 2024 (not archived; later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "b2165a4989e165fabbe3ca1c907b3751ab1917f5e060d9d51cff8e7223c51797",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that operates goods vehicles within the scope of Regulation 561/2006 (subject to its own and Belgian exemptions).",
+        "blind": true
+      },
+      "notes": "Art. 34(7), first and fourth subparagraphs; the automatic-location exemption covers the first-subparagraph data only, as the record says; border-crossing duty disclosed as out of scope."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.9,
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.7,
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
