@@ -1,0 +1,1139 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-03ac3e28-9e79-4d71-91e1-0ef394d76de6",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3199,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-d82bdcd7bfd91ff487e3ff36",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+      "startedAt": "2026-12-26T03:59:47Z",
+      "completedAt": "2026-12-26T04:14:27Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "exceptional-vehicles-royal-decree-2010",
+          "sourceSha256": "651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54"
+        },
+        {
+          "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+          "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b"
+        }
+      ],
+      "assigned": [
+        "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee",
+          "inputSha256": "1be7ed76e5f03c8bea7c38a6af5d88e5f94051932bb2333cd1d3a0c52c760041",
+          "outputSha256": "1be7ed76e5f03c8bea7c38a6af5d88e5f94051932bb2333cd1d3a0c52c760041",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] The archived Justel text gives entry into force as 'onbepaald' and art. 14 makes the decree enter into force on the same date as a not-archived Flemish enforcement decree on special road transport; the text update runs to 8 December 2020 with entry into force still undetermined. Meanwhile the archived royal decree of 2 June 2010 on exceptional vehicles (in force 1 July 2010, updated to 13 August 2024, repealed only for the Brussels Region) contains in its art. 4 the same four categories and is the instrument shown in force for Flanders. The record presents classification under the 2013 decree as an operative duty although its legal force is not established; the limitation alone does not cure an affirmative operative action.",
+              "proposedCorrection": "State that the 2013 decree's articles have an undetermined entry into force (art. 14) and that their applicability is UNKNOWN; do not present them as current law. Base any operative category rule on the royal decree of 2 June 2010, art. 4 (with art. 2_VLAAMS_GEWEST definitions) as a separate, current record.",
+              "missingSource": "Flemish government decree on enforcement of the protection of road infrastructure in special road transport (referred to in art. 14 of the 2013 decree): not archived",
+              "rootCause": "STALE_VERSION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; both reviews agree and the text supports them. Art. 14, first paragraph (p-8f82ff2c749227bbb7adc4ae), makes the decree enter into force on the same date as the Flemish government decree on enforcement of the protection of road infrastructure in special road transport, which is not archived, and the Justel header (p-775a4cd0ff6f94c990c713ac) reads 'Inwerkingtreding : onbepaald'; only art. 11 (as replaced in 2020) has its own date, 1 April 2022. Each successor (lk-9978f556-2a67-4145-a0fd-90cbede8b770, lk-690264a3-7840-4777-b819-64b99436f3ba, lk-113d1a07-e366-466d-a3f0-47fb302d84c6, lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5) now quotes art. 14 and the header, states in timing that entry into force is UNKNOWN, phrases the action as what the decree provides ('under this decree') and says in a limitation that applicability today is UNKNOWN and not stated as current law. The archived royal decree of 2 June 2010 (in force 1 July 2010; archive note records repeal for the Brussels-Capital Region only; own categories in art. 4) is named in a limitation of the definition and category successors without asserting which instrument applies. A separate record for the 2010 royal decree art. 4 categories does not exist and is outside this package. The original is kept unchanged as history and marked SPLIT.",
+              "resolutionEvidence": [
+                "p-775a4cd0ff6f94c990c713ac",
+                "p-8f82ff2c749227bbb7adc4ae"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f2] One record combines several independently amendable rules: the art. 1, 2 definition of exceptional vehicle, the art. 1, 3 working-day definition, the art. 1, 5 traffic-coordinator definition and the art. 2, par. 1 four-category classification. Working day and traffic coordinator are unrelated to classification and serve the permit-procedure and escort articles.",
+              "proposedCorrection": "Split into: (a) exceptional-vehicle definition; (b) four-category classification (art. 2, par. 1-2, with the 2018 articulated-bus amendment); (c) working-day definition; (d) traffic-coordinator definition, each with the force/applicability limitation of f1.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 1, 2\u00b0 (exceptional vehicle), 1, 3\u00b0 (working day), 1, 5\u00b0 (traffic coordinator) and art. 2, \u00a7\u00a7 1-2 (four categories) are separately numbered, independently amendable provisions (p-5a7eee1e83fc36bc7bc9a389, p-4c3203adb749151dfa997634, p-2ddb2903bfaa5edeebd58c61). The reviews differ on whether the exceptional-vehicle definition stays with the categories; one rule per record is followed, so the split gives four successors: lk-9978f556-2a67-4145-a0fd-90cbede8b770 (art. 1, 2\u00b0), lk-690264a3-7840-4777-b819-64b99436f3ba (art. 2, \u00a7\u00a7 1-2, with the \u00a7 2 definitions of single vehicle and combination and the 2018 articulated-bus amendment; DEPENDS_ON lk-9978f556-2a67-4145-a0fd-90cbede8b770), lk-113d1a07-e366-466d-a3f0-47fb302d84c6 (art. 1, 3\u00b0) and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 (art. 1, 5\u00b0 with the 4\u00b0 and 6\u00b0 terms it uses). Each carries SPLIT_FROM lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee; the original is marked SPLIT with these successorIds.",
+              "resolutionEvidence": [
+                "p-5a7eee1e83fc36bc7bc9a389",
+                "p-4c3203adb749151dfa997634",
+                "p-2ddb2903bfaa5edeebd58c61"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence/2",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f3] Quotes e3 ('... en offici') and e4 ('verkeersco') are cut at a non-ASCII character, so they do not themselves contain the defined content ('officiele feestdagen uitgesloten'; 'de begeleider die de leiding heeft over het uitzonderlijk vervoer') on which conditions 0 and 1 rely.",
+              "proposedCorrection": "Requote the complete art. 1, 3 and 5 definitions.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The archived passage p-5a7eee1e83fc36bc7bc9a389 matches the full definitions; lk-113d1a07-e366-466d-a3f0-47fb302d84c6 quotes 'werkdag : elke dag van de week, zaterdagen, zondagen en offici\u00eble feestdagen uitgesloten;' and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 quotes 'verkeersco\u00f6rdinator : de begeleider die de leiding heeft over het uitzonderlijk vervoer;' in full (validated by validate.proposition). The original keeps its cut quotes as history.",
+              "resolutionEvidence": [
+                "p-5a7eee1e83fc36bc7bc9a389"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-b f1] The record combines the art. 1, 2\u00b0 definition of an exceptional vehicle and the art. 2, \u00a7 1 four-category classification with two unrelated, independently amendable definitions (art. 1, 3\u00b0 werkdag and art. 1, 5\u00b0 verkeersco\u00f6rdinator), which are stored as 'conditions' although they condition nothing in the classification.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Split: keep one record for the exceptional-vehicle definition with the art. 2 category classification (adding the art. 2, \u00a7 2 definitions of enkelvoudig voertuig and sleep); move the werkdag definition and the verkeersco\u00f6rdinator definition into separate definition records with full quotes.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted. Art. 1, 2\u00b0 (exceptional vehicle), 1, 3\u00b0 (working day), 1, 5\u00b0 (traffic coordinator) and art. 2, \u00a7\u00a7 1-2 (four categories) are separately numbered, independently amendable provisions (p-5a7eee1e83fc36bc7bc9a389, p-4c3203adb749151dfa997634, p-2ddb2903bfaa5edeebd58c61). The reviews differ on whether the exceptional-vehicle definition stays with the categories; one rule per record is followed, so the split gives four successors: lk-9978f556-2a67-4145-a0fd-90cbede8b770 (art. 1, 2\u00b0), lk-690264a3-7840-4777-b819-64b99436f3ba (art. 2, \u00a7\u00a7 1-2, with the \u00a7 2 definitions of single vehicle and combination and the 2018 articulated-bus amendment; DEPENDS_ON lk-9978f556-2a67-4145-a0fd-90cbede8b770), lk-113d1a07-e366-466d-a3f0-47fb302d84c6 (art. 1, 3\u00b0) and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 (art. 1, 5\u00b0 with the 4\u00b0 and 6\u00b0 terms it uses). Each carries SPLIT_FROM lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee; the original is marked SPLIT with these successorIds.",
+              "resolutionEvidence": [
+                "p-5a7eee1e83fc36bc7bc9a389",
+                "p-4c3203adb749151dfa997634",
+                "p-2ddb2903bfaa5edeebd58c61"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f2] Art. 14, first paragraph, of the archived besluit makes it enter into force on the same date as the Flemish government decree on enforcement of the protection of road infrastructure in case of special road transport, and the Justel header gives entry into force as 'onbepaald'; only art. 11 has its own date (1 April 2022). Nothing archived shows that arts. 1-2 have entered into force, while the archived federal royal decree of 2 June 2010 on exceptional vehicles (not repealed for Flanders, with Flemish-specific articles amended up to 2018-2019 and its own category article 4) is the regime visibly still maintained. The action nevertheless presents the 2013 categories as determining the permit type and escort.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "State in timing that entry into force of arts. 1-2 is UNKNOWN (art. 14: tied to an enforcement decree not archived) and phrase the action as the classification the besluit will apply once in force; point to the royal decree of 2 June 2010 (art. 4 and the Flemish-specific articles) as the archived regime to check for current Flemish permits, without asserting which applies.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted; both reviews agree and the text supports them. Art. 14, first paragraph (p-8f82ff2c749227bbb7adc4ae), makes the decree enter into force on the same date as the Flemish government decree on enforcement of the protection of road infrastructure in special road transport, which is not archived, and the Justel header (p-775a4cd0ff6f94c990c713ac) reads 'Inwerkingtreding : onbepaald'; only art. 11 (as replaced in 2020) has its own date, 1 April 2022. Each successor (lk-9978f556-2a67-4145-a0fd-90cbede8b770, lk-690264a3-7840-4777-b819-64b99436f3ba, lk-113d1a07-e366-466d-a3f0-47fb302d84c6, lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5) now quotes art. 14 and the header, states in timing that entry into force is UNKNOWN, phrases the action as what the decree provides ('under this decree') and says in a limitation that applicability today is UNKNOWN and not stated as current law. The archived royal decree of 2 June 2010 (in force 1 July 2010; archive note records repeal for the Brussels-Capital Region only; own categories in art. 4) is named in a limitation of the definition and category successors without asserting which instrument applies. A separate record for the 2010 royal decree art. 4 categories does not exist and is outside this package. The original is kept unchanged as history and marked SPLIT.",
+              "resolutionEvidence": [
+                "p-775a4cd0ff6f94c990c713ac",
+                "p-8f82ff2c749227bbb7adc4ae"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence/3/quote",
+              "explanation": "[Opus claude-w25-rev-b f3] Quotes e3 and e4 are cut at a mis-encoded character ('offici', 'verkeersco'); e4 alone does not show the content of the definition the condition states.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Quote the definitions up to the encoding gap and from it onwards (e.g. 'de begeleider die de leiding heeft over het uitzonderlijk vervoer').",
+              "resolutionNote": "Accepted. The archived passage p-5a7eee1e83fc36bc7bc9a389 matches the full definitions; lk-113d1a07-e366-466d-a3f0-47fb302d84c6 quotes 'werkdag : elke dag van de week, zaterdagen, zondagen en offici\u00eble feestdagen uitgesloten;' and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 quotes 'verkeersco\u00f6rdinator : de begeleider die de leiding heeft over het uitzonderlijk vervoer;' in full (validated by validate.proposition). The original keeps its cut quotes as history.",
+              "resolutionEvidence": [
+                "p-5a7eee1e83fc36bc7bc9a389"
+              ]
+            }
+          ],
+          "successorIds": [
+            "lk-9978f556-2a67-4145-a0fd-90cbede8b770",
+            "lk-690264a3-7840-4777-b819-64b99436f3ba",
+            "lk-113d1a07-e366-466d-a3f0-47fb302d84c6",
+            "lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5"
+          ],
+          "passages": [
+            {
+              "passageId": "p-775a4cd0ff6f94c990c713ac",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c3203adb749151dfa997634",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ddb2903bfaa5edeebd58c61",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8f82ff2c749227bbb7adc4ae",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1594777903c8c2345d90a2aa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9526292f50fab1163582eee9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-80036ae54231cfe3bb714904",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Flemish government decree on enforcement of the protection of road infrastructure in case of special road transport (art. 14 entry-into-force trigger): not archived; whether and when it entered into force is unknown.",
+            "Flemish decree (decreet) of 3 May 2013 on protecting road infrastructure in case of special road transport: not archived.",
+            "Official Belgian State Gazette publication of the decree of 20 December 2013 and of the amending decrees of 26 October 2018 and 30 October 2020, and the Codex Vlaanderen version: not read; only the archived Justel consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-26: split into lk-9978f556-2a67-4145-a0fd-90cbede8b770 (art. 1, 2\u00b0), lk-690264a3-7840-4777-b819-64b99436f3ba (art. 2, \u00a7\u00a7 1-2), lk-113d1a07-e366-466d-a3f0-47fb302d84c6 (art. 1, 3\u00b0) and lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5 (art. 1, 5\u00b0); each successor states that entry into force is unknown under art. 14. The original's digest is unchanged (only lifecycle and schemaVersion, both outside the digest)."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10334 propositions, worktree at main 380015697522 with the SPLIT marker and 4 new successor records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10334 records, 4752 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-e8160712-4da9-4c14-9f5a-35c30dc9c10a and validate.history fr-20548791-2357-414a-b642-0a2b79ee26dc",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 5 records at main 380015697522, 0 diagnostics beyond NEW_RECORD info; expectedDigests matched"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-d82bdcd7bfd91ff487e3ff36, fence 3199 (scope improvement:lp-ed00cec1fbc49a4a8da25c53), routed by improvement.plan fr-ef7e9223-fe5e-4c55-b277-26e155cbbeb9. Findings handled: the two published blind Opus INITIAL_REVIEW results of lp-ed00cec1fbc49a4a8da25c53; all MAJOR and MINOR findings for lk-250abc55 resolved, none dismissed. No typed edge in the corpus points to lk-250abc55. Twins not edited (outside the package): lk-659d6326-0e96-4d4c-9ad9-f20680af6659, lk-6162f193-fbf0-4bc9-b007-c842efb47688, lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef, lk-701232c8-d32c-4d21-894b-ed1a1836671c, lk-4e91b1d8-0463-4c2a-93f9-fcd480021572 and lk-be9bc141-2892-4625-8d3e-d017e040d40e cite the same decree with the 'onbepaald' entry-into-force limitation but state its duties operatively."
+    },
+    "propositions": {
+      "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee",
+        "kind": "definition",
+        "title": "Flemish decree of 20 December 2013 on protecting road infrastructure during exceptional transport, arts. 1-2: an exceptional vehicle exceeds the maximum dimensions or masses of the traffic and technical regulations because of its construction or indivisible load; working days exclude Saturdays, Sundays and public holidays; category 1 is up to 19 m single vehicle, 27 m combination, 3.50 m wide with legal height and mass; categories 2, 3 and 4 follow from exceeding length, width (4.25 m, 5.00 m), height (4.50 m, 4.80 m) or mass (90 t, 120 t) limits",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "20 DECEMBER 2013. - Besluit van de Vlaamse Regering betreffende de bescherming van de verkeersinfrastructuur in geval van uitzonderlijk vervoer"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "uitzonderlijk voertuig : een voertuig of een sleep waarvan de afmetingen, de eigenmassa, de massa onder de assen of de massa in beladen toestand, vanwege zijn constructie of zijn ondeelbare lading, de maxima, vermeld in het algemeen reglement op de politie van het wegverkeer en het technisch reglement, overschrijden;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "werkdag : elke dag van de week, zaterdagen, zondagen en offici"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "verkeersco"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de lengte van een enkelvoudig voertuig is kleiner dan of gelijk aan 19,00 meter;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "c) de breedte is groter dan 3,50 meter en kleiner dan of gelijk aan 4,25 meter;\nd) de hoogte overschrijdt de grenzen, vermeld in het koninklijk besluit van 1 december 1975 en het koninklijk besluit van 15 maart 1968, en is kleiner dan of gelijk aan 4,50 meter;\ne) de massa overschrijdt de grenzen, bepaald in het koninklijk besluit van 15 maart 1968, en is kleiner dan of gelijk aan 90,000 ton;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-2ddb2903bfaa5edeebd58c61",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "c) de breedte is groter dan 5,00 meter;\nd) de hoogte is groter dan 4,80 meter;\ne) de massa is groter dan 120,000 ton."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "b) de lengte van een sleep [1 of een gelede bus]1 is kleiner dan of gelijk aan 27,00 meter;\nc) de breedte is kleiner dan of gelijk aan 3,50 meter;\nd) de hoogte en massa voldoen aan bepalingen van het koninklijk besluit van 1 december 1975 en het koninklijk besluit van 15 maart 1968;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de lengte van een enkelvoudig voertuig is groter dan 19,00 meter en kleiner dan of gelijk aan 22,00 meter;\nb) de lengte van een sleep is groter dan 27,00 meter en kleiner dan of gelijk aan 30,00 meter;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de lengte van een enkelvoudig voertuig is groter dan 22,00 meter en kleiner dan of gelijk aan 28,00 meter;\nb) de lengte van een sleep is groter dan 30,00 meter en kleiner dan of gelijk aan 35,00 meter;\nc) de breedte is groter dan 4,25 meter en kleiner dan of gelijk aan 5,00 meter;\nd) de hoogte is groter dan 4,50 meter en kleiner dan of gelijk aan 4,80 meter;\ne) de massa is groter dan 90,000 ton en kleiner dan of gelijk aan 120,000 ton;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de lengte van een enkelvoudig voertuig is groter dan 28,00 meter;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-2ddb2903bfaa5edeebd58c61",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "b) de lengte van een sleep is groter dan 35,00 meter;"
+          }
+        ],
+        "actor": {
+          "text": "Companies moving cranes, machines or prefab elements whose vehicle or load exceeds the legal maxima.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Classify the transport as exceptional and by category to determine permit type and escort.",
+          "evidenceIds": [
+            "e2",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Working days exclude Saturdays, Sundays and official public holidays.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "The traffic coordinator is the escort in charge of the transport.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Category 1: single vehicle up to 19 m, combination (or, since the 2018 amendment, articulated bus) up to 27 m, width up to 3.50 m, height and mass within the traffic and technical regulations.",
+            "evidenceIds": [
+              "e5",
+              "e8"
+            ]
+          },
+          {
+            "text": "Category 2 (at least one): single vehicle over 19 m up to 22 m, combination over 27 m up to 30 m, width over 3.50 m up to 4.25 m, height above the legal limit up to 4.50 m, mass above the legal limit up to 90 t.",
+            "evidenceIds": [
+              "e9",
+              "e6"
+            ]
+          },
+          {
+            "text": "Category 3 (at least one): single vehicle over 22 m up to 28 m, combination over 30 m up to 35 m, width over 4.25 m up to 5.00 m, height over 4.50 m up to 4.80 m, mass over 90 t up to 120 t.",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "Category 4 (at least one): single vehicle over 28 m, combination over 35 m, width over 5.00 m, height over 4.80 m or mass over 120 t.",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Decree of 20 December 2013, consolidated text as archived.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Lengths 19/22/28 m and 27/30/35 m; widths 3.50/4.25/5.00 m; heights 4.50/4.80 m; masses 90/120 t.",
+            "evidenceIds": [
+              "e5",
+              "e8",
+              "e9",
+              "e6",
+              "e10",
+              "e11",
+              "e12",
+              "e7"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3\u2026), text updated to 8 December 2020; the header states entry into force as 'onbepaald' (art. 14 links it to the enforcement decree on special road transport). Whether and since when each article applies, and later amendments, were not verified.",
+          "Evidence e4 marks the defined term 'verkeersco\u00f6rdinator' (art. 1, 5\u00b0: the escort in charge of the transport); the extraction cuts it at a garbled character.",
+          "Art. 2, \u00a7 1, 1\u00b0, b) was amended by the Flemish government decree of 26 October 2018 (in force 7 December 2018 per the archive note) to add articulated buses; art. 2, \u00a7 3 (steered axles above 19 m and 27 m) is not part of this proposition.",
+          "Flie does not decide whether a load is exceptional; the permit authority does.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Claude Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+          }
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining four separately amendable definitions of arts. 1 and 2 (exceptional vehicle, the four categories, working day, traffic coordinator). Split by definition; the successors also state that the decree's entry into force is unknown under art. 14. The text of this record is kept unchanged as history. LR5 improvement 2026-12-26.",
+          "successorIds": [
+            "lk-9978f556-2a67-4145-a0fd-90cbede8b770",
+            "lk-690264a3-7840-4777-b819-64b99436f3ba",
+            "lk-113d1a07-e366-466d-a3f0-47fb302d84c6",
+            "lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5"
+          ]
+        }
+      },
+      "lk-9978f556-2a67-4145-a0fd-90cbede8b770": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-9978f556-2a67-4145-a0fd-90cbede8b770",
+        "kind": "definition",
+        "title": "Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, art. 1, 2\u00b0: an exceptional vehicle is a vehicle or combination whose dimensions, own mass, axle mass or laden mass exceed the maxima of the general traffic regulation and the technical regulation because of its construction or indivisible load; entry into force of the decree unknown (art. 14)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "20 DECEMBER 2013. - Besluit van de Vlaamse Regering betreffende de bescherming van de verkeersinfrastructuur in geval van uitzonderlijk vervoer"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tekstbijwerking tot 08-12-2020"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Inwerkingtreding : onbepaald"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8f82ff2c749227bbb7adc4ae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op dezelfde datum als het besluit van de Vlaamse Regering betreffende de handhaving inzake de bescherming van de verkeersinfrastructuur in geval van bijzonder wegtransport"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "uitzonderlijk voertuig : een voertuig of een sleep waarvan de afmetingen, de eigenmassa, de massa onder de assen of de massa in beladen toestand, vanwege zijn constructie of zijn ondeelbare lading, de maxima, vermeld in het algemeen reglement op de politie van het wegverkeer en het technisch reglement, overschrijden;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "technisch reglement : het koninklijk besluit van 15 maart 1968"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "algemeen reglement op de politie van het wegverkeer : het koninklijk besluit van 1 december 1975"
+          }
+        ],
+        "actor": {
+          "text": "Users of vehicles or combinations on Flemish public roads, such as construction companies moving cranes, machines or prefab elements.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Under this decree, treat as an exceptional vehicle ('uitzonderlijk voertuig') a vehicle or combination ('sleep') whose dimensions, own mass, mass under the axles or laden mass exceed the maxima of the general traffic regulation and the technical regulation because of its construction or its indivisible load.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The technical regulation is the royal decree of 15 March 1968; the general traffic regulation is the royal decree of 1 December 1975 (art. 1, 10\u00b0 and 11\u00b0).",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Entry into force UNKNOWN. Art. 14, first paragraph, makes the decree enter into force on the same date as the Flemish government decree on enforcement ('handhaving') of the protection of road infrastructure in special road transport, which is not archived; the archived Justel header gives entry into force as 'onbepaald' (text updated to 8 December 2020).",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3\u2026), text updated to 8 December 2020. Art. 14 ties its entry into force to a Flemish enforcement decree on special road transport that is not archived, and the header gives entry into force as 'onbepaald'. Whether this provision applies today is UNKNOWN: it is stated as the text reads, not as current law. The Official Gazette publication and the Codex Vlaanderen version were not read.",
+          "The archived royal decree of 2 June 2010 on the road traffic of exceptional vehicles (in force 1 July 2010; its archive note records repeal for the Brussels-Capital Region only; text updated to 13 August 2024) has its own definition of an exceptional vehicle (art. 3) and its own four categories (art. 4), with Flemish Region variants of other articles. Which of the two instruments governs exceptional transport in the Flemish Region today is not established here.",
+          "The maxima themselves are in the royal decrees of 1 December 1975 and 15 March 1968 and are not part of this proposition. Flie does not decide whether a load is exceptional; the permit authority does.",
+          "LR5 improvement 2026-12-26: split from lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee; this record holds only the art. 1, 2\u00b0 definition (with the art. 1, 10\u00b0 and 11\u00b0 references it uses). Entry into force is stated as unknown under art. 14. Quotations re-checked against the archived text.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee",
+            "evidenceIds": [
+              "e5"
+            ],
+            "note": "Atomic successor: art. 1, 2\u00b0 definition of an exceptional vehicle."
+          }
+        ],
+        "review": null
+      },
+      "lk-690264a3-7840-4777-b819-64b99436f3ba": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-690264a3-7840-4777-b819-64b99436f3ba",
+        "kind": "definition",
+        "title": "Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, art. 2, \u00a7\u00a7 1-2: four categories of exceptional vehicles; category 1 up to 19 m single vehicle, 27 m combination or articulated bus, 3.50 m wide with legal height and mass; categories 2, 3 and 4 when at least one length, width (4.25 m, 5.00 m), height (4.50 m, 4.80 m) or mass (90 t, 120 t) limit is exceeded; entry into force of the decree unknown (art. 14)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "20 DECEMBER 2013. - Besluit van de Vlaamse Regering betreffende de bescherming van de verkeersinfrastructuur in geval van uitzonderlijk vervoer"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tekstbijwerking tot 08-12-2020"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Inwerkingtreding : onbepaald"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8f82ff2c749227bbb7adc4ae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op dezelfde datum als het besluit van de Vlaamse Regering betreffende de handhaving inzake de bescherming van de verkeersinfrastructuur in geval van bijzonder wegtransport"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De uitzonderlijke voertuigen bestaan uit de volgende vier categorie\u00ebn uitzonderlijke voertuigen"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de lengte van een enkelvoudig voertuig is kleiner dan of gelijk aan 19,00 meter;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "b) de lengte van een sleep [1 of een gelede bus]1 is kleiner dan of gelijk aan 27,00 meter;\nc) de breedte is kleiner dan of gelijk aan 3,50 meter;\nd) de hoogte en massa voldoen aan bepalingen van het koninklijk besluit van 1 december 1975 en het koninklijk besluit van 15 maart 1968;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de lengte van een enkelvoudig voertuig is groter dan 19,00 meter en kleiner dan of gelijk aan 22,00 meter;\nb) de lengte van een sleep is groter dan 27,00 meter en kleiner dan of gelijk aan 30,00 meter;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "c) de breedte is groter dan 3,50 meter en kleiner dan of gelijk aan 4,25 meter;\nd) de hoogte overschrijdt de grenzen, vermeld in het koninklijk besluit van 1 december 1975 en het koninklijk besluit van 15 maart 1968, en is kleiner dan of gelijk aan 4,50 meter;\ne) de massa overschrijdt de grenzen, bepaald in het koninklijk besluit van 15 maart 1968, en is kleiner dan of gelijk aan 90,000 ton;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de lengte van een enkelvoudig voertuig is groter dan 22,00 meter en kleiner dan of gelijk aan 28,00 meter;\nb) de lengte van een sleep is groter dan 30,00 meter en kleiner dan of gelijk aan 35,00 meter;\nc) de breedte is groter dan 4,25 meter en kleiner dan of gelijk aan 5,00 meter;\nd) de hoogte is groter dan 4,50 meter en kleiner dan of gelijk aan 4,80 meter;\ne) de massa is groter dan 90,000 ton en kleiner dan of gelijk aan 120,000 ton;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-4c3203adb749151dfa997634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de lengte van een enkelvoudig voertuig is groter dan 28,00 meter;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-2ddb2903bfaa5edeebd58c61",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "b) de lengte van een sleep is groter dan 35,00 meter;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-2ddb2903bfaa5edeebd58c61",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "c) de breedte is groter dan 5,00 meter;\nd) de hoogte is groter dan 4,80 meter;\ne) de massa is groter dan 120,000 ton."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-2ddb2903bfaa5edeebd58c61",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "enkelvoudig voertuig : een motorvoertuig dat als enig voertuig deel uitmaakt van het transport;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-2ddb2903bfaa5edeebd58c61",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "sleep : elke groep van voertuigen die aan elkaar gekoppeld zijn om door dezelfde kracht te worden voortbewogen."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-2ddb2903bfaa5edeebd58c61",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Inwerkingtreding : 07-12-2018"
+          }
+        ],
+        "actor": {
+          "text": "Users of exceptional vehicles on Flemish public roads, such as construction companies moving cranes, machines or prefab elements.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Under this decree, place an exceptional vehicle in category 1, 2, 3 or 4 according to its length, width, height and mass.",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e8",
+            "e10",
+            "e11"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Category 1 (all conditions): single vehicle up to 19 m, combination (or, since the 2018 amendment, articulated bus) up to 27 m, width up to 3.50 m, height and mass within the royal decrees of 1 December 1975 and 15 March 1968.",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "Category 2 (at least one): single vehicle over 19 m up to 22 m, combination over 27 m up to 30 m, width over 3.50 m up to 4.25 m, height above the legal limits up to 4.50 m, mass above the limits of the royal decree of 15 March 1968 up to 90 t.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Category 3 (at least one): single vehicle over 22 m up to 28 m, combination over 30 m up to 35 m, width over 4.25 m up to 5.00 m, height over 4.50 m up to 4.80 m, mass over 90 t up to 120 t.",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "Category 4 (at least one): single vehicle over 28 m, combination over 35 m, width over 5.00 m, height over 4.80 m or mass over 120 t.",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e13"
+            ]
+          },
+          {
+            "text": "In \u00a7 1, a single vehicle ('enkelvoudig voertuig') is a motor vehicle that is the only vehicle of the transport; a combination ('sleep') is any group of vehicles coupled together to be moved by the same power (art. 2, \u00a7 2).",
+            "evidenceIds": [
+              "e14",
+              "e15"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Entry into force UNKNOWN. Art. 14, first paragraph, makes the decree enter into force on the same date as the Flemish government decree on enforcement ('handhaving') of the protection of road infrastructure in special road transport, which is not archived; the archived Justel header gives entry into force as 'onbepaald' (text updated to 8 December 2020).",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "The words 'of een gelede bus' in art. 2, \u00a7 1, 1\u00b0, b) were inserted by the Flemish government decree of 26 October 2018, in force 7 December 2018 according to the archive note; this does not settle the entry into force of the decree itself.",
+            "evidenceIds": [
+              "e7",
+              "e16"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Lengths 19/22/28 m (single vehicle) and 27/30/35 m (combination); widths 3.50/4.25/5.00 m; heights 4.50/4.80 m; masses 90/120 t.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3\u2026), text updated to 8 December 2020. Art. 14 ties its entry into force to a Flemish enforcement decree on special road transport that is not archived, and the header gives entry into force as 'onbepaald'. Whether this provision applies today is UNKNOWN: it is stated as the text reads, not as current law. The Official Gazette publication and the Codex Vlaanderen version were not read.",
+          "The archived royal decree of 2 June 2010 on the road traffic of exceptional vehicles (in force 1 July 2010; its archive note records repeal for the Brussels-Capital Region only; text updated to 13 August 2024) has its own definition of an exceptional vehicle (art. 3) and its own four categories (art. 4), with Flemish Region variants of other articles. Which of the two instruments governs exceptional transport in the Flemish Region today is not established here.",
+          "The permit types linked to the categories (art. 5), the escort rules (arts. 6-7) and art. 2, \u00a7 3 (steered axles above 19 m and 27 m) are not part of this proposition. Flie does not decide the category of a transport; the permit authority does.",
+          "LR5 improvement 2026-12-26: split from lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee; this record holds only the art. 2, \u00a7\u00a7 1-2 classification, now with the \u00a7 2 definitions of single vehicle and combination. Entry into force is stated as unknown under art. 14. Quotations re-checked against the archived text.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee",
+            "evidenceIds": [
+              "e5"
+            ],
+            "note": "Atomic successor: art. 2, \u00a7\u00a7 1-2 classification into four categories."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-9978f556-2a67-4145-a0fd-90cbede8b770",
+            "evidenceIds": [
+              "e5"
+            ],
+            "note": "The categories divide the exceptional vehicles defined in art. 1, 2\u00b0."
+          }
+        ],
+        "review": null
+      },
+      "lk-113d1a07-e366-466d-a3f0-47fb302d84c6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-113d1a07-e366-466d-a3f0-47fb302d84c6",
+        "kind": "definition",
+        "title": "Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, art. 1, 3\u00b0: a working day is every day of the week except Saturdays, Sundays and official public holidays; entry into force of the decree unknown (art. 14)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "20 DECEMBER 2013. - Besluit van de Vlaamse Regering betreffende de bescherming van de verkeersinfrastructuur in geval van uitzonderlijk vervoer"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tekstbijwerking tot 08-12-2020"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Inwerkingtreding : onbepaald"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8f82ff2c749227bbb7adc4ae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op dezelfde datum als het besluit van de Vlaamse Regering betreffende de handhaving inzake de bescherming van de verkeersinfrastructuur in geval van bijzonder wegtransport"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "werkdag : elke dag van de week, zaterdagen, zondagen en offici\u00eble feestdagen uitgesloten;"
+          }
+        ],
+        "actor": {
+          "text": "Anyone counting a period in working days under this decree, such as an applicant for an exceptional-transport permit or a user requesting a police escort.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Count as a working day every day of the week, excluding Saturdays, Sundays and official public holidays.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Entry into force UNKNOWN. Art. 14, first paragraph, makes the decree enter into force on the same date as the Flemish government decree on enforcement ('handhaving') of the protection of road infrastructure in special road transport, which is not archived; the archived Justel header gives entry into force as 'onbepaald' (text updated to 8 December 2020).",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3\u2026), text updated to 8 December 2020. Art. 14 ties its entry into force to a Flemish enforcement decree on special road transport that is not archived, and the header gives entry into force as 'onbepaald'. Whether this provision applies today is UNKNOWN: it is stated as the text reads, not as current law. The Official Gazette publication and the Codex Vlaanderen version were not read.",
+          "The decree does not list the official public holidays. The periods counted in working days (permit procedure in art. 3, police-escort request in art. 6) are not part of this proposition.",
+          "LR5 improvement 2026-12-26: split from lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee; this record holds only the art. 1, 3\u00b0 definition, quoted in full. Entry into force is stated as unknown under art. 14.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee",
+            "evidenceIds": [
+              "e5"
+            ],
+            "note": "Atomic successor: art. 1, 3\u00b0 definition of a working day."
+          }
+        ],
+        "review": null
+      },
+      "lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-393e4caf-46b3-4240-a0de-7cb4a1c368d5",
+        "kind": "definition",
+        "title": "Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, art. 1, 4\u00b0 to 6\u00b0: the traffic coordinator is the escort in charge of the exceptional transport; an escort is the driver or passenger of an escort vehicle, the vehicle accompanying an exceptional vehicle other than police vehicles; entry into force of the decree unknown (art. 14)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "20 DECEMBER 2013. - Besluit van de Vlaamse Regering betreffende de bescherming van de verkeersinfrastructuur in geval van uitzonderlijk vervoer"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tekstbijwerking tot 08-12-2020"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-775a4cd0ff6f94c990c713ac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Inwerkingtreding : onbepaald"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-8f82ff2c749227bbb7adc4ae",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op dezelfde datum als het besluit van de Vlaamse Regering betreffende de handhaving inzake de bescherming van de verkeersinfrastructuur in geval van bijzonder wegtransport"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "verkeersco\u00f6rdinator : de begeleider die de leiding heeft over het uitzonderlijk vervoer;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "begeleider : de bestuurder of passagier van een begeleidingsvoertuig;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+            "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+            "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "begeleidingsvoertuig : het voertuig dat een uitzonderlijk voertuig begeleidt, met uitzondering van de voertuigen van politiediensten;"
+          }
+        ],
+        "actor": {
+          "text": "Users organising an escorted exceptional transport and the escorts they deploy.",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Treat as traffic coordinator ('verkeersco\u00f6rdinator') the escort who is in charge of the exceptional transport.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "An escort ('begeleider') is the driver or passenger of an escort vehicle; an escort vehicle accompanies an exceptional vehicle and excludes police vehicles (art. 1, 4\u00b0 and 6\u00b0).",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Entry into force UNKNOWN. Art. 14, first paragraph, makes the decree enter into force on the same date as the Flemish government decree on enforcement ('handhaving') of the protection of road infrastructure in special road transport, which is not archived; the archived Justel header gives entry into force as 'onbepaald' (text updated to 8 December 2020).",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3\u2026), text updated to 8 December 2020. Art. 14 ties its entry into force to a Flemish enforcement decree on special road transport that is not archived, and the header gives entry into force as 'onbepaald'. Whether this provision applies today is UNKNOWN: it is stated as the text reads, not as current law. The Official Gazette publication and the Codex Vlaanderen version were not read.",
+          "The coordinator's duties and powers (arts. 8-10), the cases needing one (art. 7) and recognition (art. 11, in force 1 April 2022 under art. 14, second paragraph) are not part of this proposition.",
+          "LR5 improvement 2026-12-26: split from lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee; this record holds only the art. 1, 5\u00b0 definition, quoted in full, with the art. 1, 4\u00b0 and 6\u00b0 terms it uses. Entry into force is stated as unknown under art. 14.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-250abc55-c5fc-4c7d-897c-14d1e0e156ee",
+            "evidenceIds": [
+              "e5"
+            ],
+            "note": "Atomic successor: art. 1, 5\u00b0 definition of the traffic coordinator."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "createdAt": "2026-12-26T04:14:48Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
