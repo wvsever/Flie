@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa",
   "kind": "threshold",
-  "title": "Flemish natural-gas distribution safety decree of 29 May 2026, art. 14: distribution pipes are laid at a burial depth of at least 60 cm at construction (measured from the top of the pipe including coating, or of the casing, to the planned surface level), at least 80 cm for medium-pressure category C pipes, and at least 1.2 m below the rail foot at railway crossings and below the lowest theoretical and practical bed profile at watercourse crossings, over the full length of the crossing",
+  "title": "Flemish natural-gas distribution safety decree of 29 May 2026, art. 14: gas pipes of the distribution network, both distribution pipes and service pipes, are laid at a burial depth of at least 60 cm at construction (measured from the top of the pipe including coating, or of the casing, to the planned surface level), at least 80 cm for medium-pressure category C pipes, and at least 1.2 m below the rail foot at railway crossings and below the lowest theoretical and practical bed profile at watercourse crossings, over the full length of the crossing",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -165,11 +165,61 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In het geval, vermeld in het eerste lid, 3°, wordt de dienstleiding zo dicht mogelijk bij de muurdoorvoer terug naar de ingravingsdiepte, vermeld in artikel 14, gebracht."
+    },
+    {
+      "id": "e17",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53",
+      "passageId": "p-b18340795e56ad625a163684",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "20° leiding: het deel van een distributie-installatie dat bestemd is voor de distributie van aardgas, met inbegrip van zowel de distributieleiding als de dienstleiding;"
+    },
+    {
+      "id": "e18",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53",
+      "passageId": "p-63b97ce200a8237d7528ffbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "9° dienstleiding: de leiding die de verbinding vormt tussen de distributieleiding, vanaf het aansluitingspunt, en de meter;"
+    },
+    {
+      "id": "e19",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53",
+      "passageId": "p-63b97ce200a8237d7528ffbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "6° binneninstallatie: de leiding met toebehoren na de meter;"
+    },
+    {
+      "id": "e20",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53",
+      "passageId": "p-a9cfef29e3913ae28d84e8d2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dienstleidingen kunnen:\n1° geheel of gedeeltelijk ondergronds zijn;\n2° ingegraven, of niet-ingegraven maar onder het maaiveld, zijn;\n3° bovengronds zijn."
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-natural-gas-distribution-safety-decree-2026-05-29",
+      "sourceSha256": "c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53",
+      "passageId": "p-c518a591c8b56810a9595ca2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 26 juli 2026"
     }
   ],
   "actor": {
-    "text": "Whoever lays distribution pipes for the network operator (the article names no actor).",
-    "evidenceIds": ["e1"]
+    "text": "Whoever lays distribution pipes or service pipes for the network operator (the article names no actor).",
+    "evidenceIds": ["e1", "e17"]
   },
   "action": {
     "text": "Lays pipes at no less than the minimum burial depth at the time of construction.",
@@ -183,6 +233,14 @@
     {
       "text": "The decree covers new installations, and extensions and complete relocations over more than 100 m. Repairs, smaller adaptations and repair-like replacements may follow either this decree or the rules in force when the installation was laid (art. 3).",
       "evidenceIds": ["e13"]
+    },
+    {
+      "text": "A pipe (leiding) is any part of a distribution installation meant for the distribution of natural gas, both the distribution pipe and the service pipe (art. 2, 20°). The service pipe connects the distribution pipe to the meter (art. 2, 9°). The indoor installation after the meter is not covered.",
+      "evidenceIds": ["e17", "e18", "e19"]
+    },
+    {
+      "text": "A burial depth concerns buried pipes. A service pipe may also run above ground, or below ground level without being buried (art. 12).",
+      "evidenceIds": ["e20"]
     }
   ],
   "exceptions": [
@@ -229,20 +287,7 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-26",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "9564513b7b710b8a5a695307918b56f37d0edf6721b7beb04bad5a96a78c630e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Arts. 2, 3, 4, 13 to 16, 77 and 78 read; depths, reference points and the three deviations of art. 15 match. The dependency on art. 3 was read; it adds that extensions and relocations count when designed after entry into force. Not triggered: indoor pipes after the meter.",
-    "digestVersion": "2",
-    "sessionId": "run-opus-round9-20261226-j",
-    "reviewedAt": "2026-12-26T05:56:37Z",
-    "result": "docs/legal-knowledge/review/results/lp-db7d75a32fbeec6701ccd3e0-FINAL_REVIEW-run-opus-round9-20261226-j.json"
-  },
+  "review": null,
   "relationships": [
     {
       "type": "DEPENDS_ON",
@@ -250,5 +295,18 @@
       "evidenceIds": ["e13"],
       "note": "Art. 3 sets the scope of the decree."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-07-26",
+      "evidenceIds": ["e21"],
+      "note": "Entry into force that Justel shows for the Flemish Government Decree of 29 May 2026 on the safety of natural-gas distribution; the decree has no start clause of its own. Arts. 2, 3, 12, 14, 15 and 78 are original text. Art. 78 applies Arts. 14 and 15 also to installations designed earlier whose construction starts or continues after that day."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
+  }
 }

@@ -85,6 +85,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§ 3. In afwijking van § 1, de verkeersborden F111 en F113 met een zonale geldigheid of met de vermelding \"Fietsstraat\" die overeenstemmen met het koninklijk besluit van 1 december 1975 houdende algemeen reglement op de politie van het wegverkeer en van het gebruik van de openbare weg, worden tot 1 januari 2035 geacht dezelfde betekenis te hebben als de respectievelijke verkeerstekens in dit besluit."
+    },
+    {
+      "id": "e16",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce",
+      "passageId": "p-72333dac1a20a6467933c6d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op [1 1 juni 2027]1."
+    },
+    {
+      "id": "e17",
+      "sourceId": "public-road-code-royal-decree-2024",
+      "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce",
+      "passageId": "p-bfbcceeb26912ed24f025c9f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 1. De verkeerstekens bedoeld in het koninklijk besluit van 1 december 1975 betreffende de politie over het wegverkeer en het gebruik van de openbare weg worden tot 1 januari 2045 geacht dezelfde betekenis te hebben als de respectievelijke verkeerstekens in dit besluit."
     }
   ],
   "actor": {
@@ -108,6 +128,10 @@
   ],
   "timing": [
     {
+      "text": "The transition starts with the Code, on 1 June 2027 (art. 86).",
+      "evidenceIds": ["e16"]
+    },
+    {
       "text": "General transition until 1 January 2045 (the French text of § 1 was re-worded by art. 57 of the 2026 decree with the same date); F17, F18 and the 72.5 and 72.6 markings until 1 June 2030; F111 and F113 until 1 January 2035.",
       "evidenceIds": ["e4", "e5", "e6", "e15"]
     }
@@ -121,22 +145,10 @@
     "In the 1975 copy the images of F17, F18 and the 72.5 and 72.6 markings are not included (\"Model niet opgenomen\", \"Beeld niet opgenomen\"); their meaning is read from the captions and headings only. Art. 85.33 of the 1975 regulation lets school transport vehicles and taxis use bus lanes until 31 May 2027 even without the sign or word of art. 72.5 (date set by art. 61 of the royal decree of 30 June 2026); it was read as context and is not a claim here.",
     "The regions may set their own transition for their own signs; not read for this record.",
     "Split on 26 December 2026 from lk-eeaa3b14-b5fd-4678-958d-f94d028210d4; this record states only the transition for signs and markings.",
+    "LR7 improvement 2026-12-26: start date and end date added.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, vehicle or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-26",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "500655eb3bcb16c7eb3628b2b669813efb44c29968a602e14db4662ec2574ab1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Applies to signs of the 1975 regulation that remain in place after 1 June 2027, which construction drivers and signalling contractors still meet.",
-    "digestVersion": "2",
-    "sessionId": "run-opus-round9-20261226-f",
-    "reviewedAt": "2026-12-26T05:44:49Z",
-    "result": "docs/legal-knowledge/review/results/lp-1522aea09d7c6ccc7e60b87d-FINAL_REVIEW-run-opus-round9-20261226-f.json"
-  },
+  "review": null,
   "relationships": [
     {
       "type": "SPLIT_FROM",
@@ -144,5 +156,20 @@
       "evidenceIds": ["e4"],
       "note": "Atomic successor: the transition for signs and markings."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-06-01",
+      "evidenceIds": ["e16"],
+      "note": "Future rule, not yet in force: art. 86 of the royal decree of 3 June 2024 (Code of the public road), as changed by art. 58 of the royal decree of 30 June 2026, lets art. 85 start on 1 June 2027. A further postponement after 31 August 2026 was not checked."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2045-01-01",
+      "evidenceIds": ["e17"],
+      "note": "Exclusive end of the general rule: \"tot 1 januari 2045\" is read as up to and including 31 December 2044; the text does not say whether 1 January 2045 itself is included. The exceptions end earlier: F17, F18 and the markings of arts. 72.5 and 72.6 on 1 June 2030, F111 and F113 with zonal validity or marked \"Fietsstraat\" on 1 January 2035."
+    },
+    "verifiedOn": "2026-12-26"
+  }
 }
