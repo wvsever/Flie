@@ -42,7 +42,6 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./public-advance').then((m) => m.PublicAdvancePage),
   },
   // Toilets, washing place, canteen and first aid on a site (BC80, ADR 0149).
-  { path: 'sites/:id/facilities', loadComponent: () => import('./site-facilities') },
   // Pumped groundwater of a calendar year (BC88, ADR 0152).
   { path: 'pumping-years', loadComponent: () => import('./pumping-year') },
   // Complaints and repairs after handover, a company choice (BC64, ADR 0130).

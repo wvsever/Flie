@@ -557,6 +557,8 @@ export interface SignStores {
   readonly calls: LogStore<SignCall>;
   /** A record of any kind, to remove it. */
   readonly any: Pick<LogStore<object>, 'links' | 'remove'>;
+  /** The day of the last round on each of these sites that has one; never needs the key. */
+  lastRounds(worksiteIds: readonly string[]): Promise<ReadonlyMap<string, LocalDate>>;
   /** The records of a site, of every kind. */
   ids(worksiteId: string): Promise<string[]>;
   /** Null where the installation has no key: then nothing is stored or read. */
@@ -659,6 +661,62 @@ export async function readSignLog(
       byDay(a.madeOn + (a.madeTime ?? ''), b.madeOn + (b.madeTime ?? '')),
     ),
     calls: [...calls].sort((a, b) => byDay(a.receivedOn, b.receivedOn)),
+  });
+}
+
+export interface MissingRound {
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  /** Null where no round was ever recorded. */
+  readonly lastOn: LocalDate | null;
+}
+/**
+ * The sites where a street permit covers today and no round is recorded for today: every site for
+ * administrators, a supervisor's own. Only where rounds are made already, or in Wallonia, the one
+ * region with a daily check; a permit elsewhere asks for no round of itself.
+ */
+export async function missingRounds(
+  deps: SignDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly sites: readonly MissingRound[] }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const day = await today(deps);
+  const [choices, scope] = await Promise.all([
+    currentChoices(deps.choices),
+    admin ? ('active' as const) : deps.store.worksiteIdsForUser(actor.userId, day, 'supervisor'),
+  ]);
+  if (!choices.signRounds || deps.signs.files === null || scope.length === 0)
+    return ok({ sites: [] });
+  const permits = await deps.permits.list(scope);
+  const covered = [
+    ...new Set(
+      permits
+        .filter(({ validFrom, validUntil }) => validFrom <= day && day <= validUntil)
+        .map(({ worksiteId }) => worksiteId),
+    ),
+  ];
+  if (covered.length === 0) return ok({ sites: [] });
+  const [sites, last] = await Promise.all([
+    deps.store.listWorksites(covered),
+    deps.signs.lastRounds(covered),
+  ]);
+  return ok({
+    sites: sites
+      .filter(
+        ({ id, state, country, region }) =>
+          state === 'active' &&
+          country === 'BE' &&
+          (last.has(id) || region === 'wallonia') &&
+          last.get(id) !== day,
+      )
+      .map(({ id, label }) => ({
+        worksiteId: id,
+        siteLabel: label,
+        lastOn: last.get(id) ?? null,
+      })),
   });
 }
 

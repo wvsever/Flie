@@ -3187,6 +3187,10 @@ const SITE_LOG_HANDLERS = {
     const deps = await signDeps(c);
     return siteLogs.changeInLog(deps, siteLogs.signLogs(deps).contact, c.actor, id(c), b);
   }),
+  'signRounds.missing': siteRead(
+    async (c) => siteLogs.missingRounds(await signDeps(c), c.actor),
+    (value) => value,
+  ),
   'signRound.update': siteMutation(async (c, b) => {
     const deps = await signDeps(c);
     return siteLogs.changeInLog(deps, siteLogs.signLogs(deps).round, c.actor, id(c), b);

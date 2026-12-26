@@ -9,6 +9,7 @@ import { Session } from '../session/session.service';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import PumpingYear from './pumping-year';
+import { SignRoundReminder } from './sign-round-reminder';
 import SiteFacilities from './site-facilities';
 import { SiteLogLinks } from './site-log-links';
 import SitePublicEvents from './site-public-events';
@@ -310,6 +311,30 @@ describe('SiteSigns', () => {
   });
 });
 
+describe('SignRoundReminder', () => {
+  it('names five sites with their last round, counts the others, and is quiet without any', async () => {
+    await render(SignRoundReminder, 'supervisor', {});
+    const one = (n: number) => ({
+      worksiteId: `s${String(n)}`,
+      siteLabel: `Site ${String(n)} (demo)`,
+      lastOn: n === 1 ? null : '2026-12-01',
+    });
+    await answer('/missing-sign-rounds', { sites: [1, 2, 3, 4, 5, 6, 7].map(one) });
+    const lines = [...root.querySelectorAll('li')].map(({ textContent }) => textContent.trim());
+    expect(lines).toHaveLength(6);
+    expect(lines[0]).toBe('Signs at Site 1 (demo): no round recorded yet, also not for today.');
+    expect(lines[1]).toContain('Last round: 1 Dec 2026.');
+    expect(lines[5]).toBe('And 2 more sites without a round today.');
+    expect(root.querySelector('a')?.getAttribute('href')).toBe('/sites/s1/signs');
+  });
+
+  it('shows nothing when no site is without a round', async () => {
+    await render(SignRoundReminder, 'admin', {});
+    await answer('/missing-sign-rounds', { sites: [] });
+    expect(root.querySelector('[data-sign-rounds]')).toBeNull();
+  });
+});
+
 describe('SitePumping', () => {
   const path = `/worksites/${SITE}/pumping`;
   const job = {
@@ -432,6 +457,18 @@ describe('SiteFacilities', () => {
     expect(text('article')).toContain('Main contractor');
   });
 
+  it('shows a supervisor who provides what, and nothing to fill in', async () => {
+    await render(SiteFacilities, 'supervisor');
+    const toilets = { by: 'main-contractor', from: '2027-03-01', paper: 'Site binder (demo)' };
+    const card = { otherWorkers: 6, showerWork: null, items: { ...items, toilets }, version: 1 };
+    await answer(path, { ...page, committee: null, planned: [], card });
+    expect(text('[data-provided="toilets"] .row-meta')).toBe(
+      'Main contractor · From 1 Mar 2027 · Where the written agreement is kept: Site binder (demo)',
+    );
+    expect(text('[data-provided="taps"] .row-meta')).toBe('Not agreed yet');
+    expect(root.querySelectorAll('form, button, article, [data-not-counted]')).toHaveLength(0);
+  });
+
   it('gives no numbers under another committee, and says so when nobody is planned', async () => {
     await render(SiteFacilities, 'admin');
     await answer(path, { ...page, committee: '149.01' });
@@ -507,10 +544,10 @@ describe('SiteLogLinks', () => {
     ]);
   });
 
-  it('shows a supervisor only the tools while every choice is off, and abroad', async () => {
+  it('shows a supervisor the tools and facilities while every choice is off, and only tools abroad', async () => {
     await render(SiteLogLinks, 'supervisor', inputs);
     await answer('/company-choices', {});
-    expect(links()).toEqual([`/sites/${SITE}/tools`]);
+    expect(links()).toEqual([`/sites/${SITE}/tools`, `/sites/${SITE}/facilities`]);
     fixture.componentRef.setInput('country', 'NL');
     await settle(fixture);
     expect(links()).toEqual([`/sites/${SITE}/tools`]);

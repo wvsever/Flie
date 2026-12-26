@@ -172,5 +172,6 @@
 | [EV-f1b452c5-9dc8-4aa7-a281-5c353c03df56](evidence/ev-f1b452c5-9dc8-4aa7-a281-5c353c03df56.md#ev-f1b452c5-9dc8-4aa7-a281-5c353c03df56) | A supplier's invoice that covers several orders (BC13) |
 | [EV-3daea9cd-2c43-4a83-9358-7adba24c0e7d](evidence/ev-3daea9cd-2c43-4a83-9358-7adba24c0e7d.md#ev-3daea9cd-2c43-4a83-9358-7adba24c0e7d) | The tools at a site, for its supervisors (BC72) |
 | [EV-70b11be4-b5c3-4331-95c6-4ec8d2bfcaae](evidence/ev-70b11be4-b5c3-4331-95c6-4ec8d2bfcaae.md#ev-70b11be4-b5c3-4331-95c6-4ec8d2bfcaae) | A day's travel or special work for a whole crew (BC35) |
+| [EV-95727015-6229-43a7-86e6-327992c9f5e9](evidence/ev-95727015-6229-43a7-86e6-327992c9f5e9.md#ev-95727015-6229-43a7-86e6-327992c9f5e9) | Facilities for supervisors and a missing round along the signs (BC80, BC87) |
 | [EV-0d93e712-048e-46d4-90e7-ddcb7e76814e](evidence/ev-0d93e712-048e-46d4-90e7-ddcb7e76814e.md#ev-0d93e712-048e-46d4-90e7-ddcb7e76814e) | The last day to answer a creditor's claim, maintenance and more toilets on the Overview, returns for pumped water in the weekly e-mail, and a note on a project billed both ways (BC82, BC57, BC80, BC88, BC10) |
 | [EV-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e](evidence/ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e.md#ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e) | Notes about apprentices for supervisors (BC75) |

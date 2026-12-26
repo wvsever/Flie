@@ -12525,6 +12525,11 @@ export const pagesFr: PageMessages = {
   'signs.round': 'Tournée',
   'signs.madeToday': 'Une tournée est notée aujourd’hui.',
   'signs.noneToday': 'Aucune tournée notée aujourd’hui.',
+  'signs.missing':
+    'Signalisation sur {site} : aucune tournée notée aujourd’hui. Dernière tournée : {day}.',
+  'signs.missingFirst':
+    'Signalisation sur {site} : aucune tournée notée jusqu’ici, ni aujourd’hui.',
+  'signs.missingMore': 'Et encore {count} chantiers sans tournée aujourd’hui.',
   'signs.noPermitToday': 'Aucune autorisation ne couvre ce jour : aucune tournée n’est demandée.',
   'signs.reason': 'Pourquoi',
   'signs.reason.daily': 'Tournée quotidienne',
@@ -12648,6 +12653,8 @@ export const pagesFr: PageMessages = {
   'facilities.title': 'Toilettes, lavabos, réfectoire et premiers secours',
   'facilities.hint':
     'Ce que la convention du secteur demande pour les personnes planifiées ensemble, et qui le fournit. Planifier reste possible, quoi qu’il manque.',
+  'facilities.supervisorHint':
+    'Qui fournit quoi sur ce chantier, comme le bureau l’a noté. Si quelque chose est faux ou manque, demandez au bureau.',
   'facilities.numbers': 'Les nombres',
   'facilities.otherCommittee':
     'Vos ouvriers ne relèvent pas de la commission paritaire 124. L’arrêté royal du 25 janvier 2001 demande des toilettes, des lavabos et un endroit pour manger, sans nombres. Consultez la convention de votre secteur.',
