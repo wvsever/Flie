@@ -1,0 +1,1478 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2bdb79911f67cfae60784909",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-244"
+  },
+  "baseCommit": "d0edce4dbbd2e876ee0fc6a58230a364218e2265",
+  "startedAt": "2026-12-26T00:55:34Z",
+  "completedAt": "2026-12-26T01:04:45Z",
+  "assigned": [
+    "lk-1450dd83-b3b5-4dbd-8182-07f893d73aa8",
+    "lk-217578b3-e045-48bf-97e7-d291f2fd60dd",
+    "lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60",
+    "lk-40b5938b-1243-48cf-b897-09b963cab401",
+    "lk-563f7a9f-9df8-4dba-964e-b623db4183f5",
+    "lk-8c58ee6a-e30a-47f4-8be0-271b265b8ae1",
+    "lk-8ddf65e8-de23-420c-914b-9b010ff4e51e",
+    "lk-8ecab534-4488-4667-b826-282b7e617789",
+    "lk-90655a58-4fe1-462d-983d-6c21a480df3f",
+    "lk-98a43b64-1007-49e1-a977-4986122757cf",
+    "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+    "lk-a839a181-b903-4834-a14b-8794642fd9a7",
+    "lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2",
+    "lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200",
+    "lk-dc6594b5-4e6a-4e1f-af50-79eee058d9bc",
+    "lk-e37a76e9-f322-467a-ae17-b08807ba8367",
+    "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6",
+    "lk-fb3fb308-4736-4574-9e61-cdf10a6faad0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1450dd83-b3b5-4dbd-8182-07f893d73aa8",
+      "inputSha256": "a9d0a6f7658728f2773d350d58389beaf13a70b07157dd941ca4d00516a1b3a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "OPEN",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "The note says the archived text is 'updated to 30 November 2026'. Its heading says it is consolidated to 9 July 2026. Only the change list names the decree of 17 September 2026, published on 30 November 2026; that decree is not worked into the text. The conclusion (OPEN_ENDED) is unaffected: arts. 29 and 30 of that decree change only arts. 1, 2° and 7.",
+          "proposedCorrection": "Write: 'No end date in the archived text (consolidated to 9 July 2026). Its change list also names a decree of 17 September 2026, published on 30 November 2026, that only amends arts. 1 and 7 …'.",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2d2913cc3af35b2a46166a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdbd9a0101ac056454001b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a32375f48ff0e21d6e0137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51296c12a5d7292f03f9eb8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The text itself sets 24 passes from 15 July 2022; art. 4, 1° of the decree of 30 June 2022 added it, in force on 11 July 2022. Date right. blind false: the limitations report conclusions of earlier reviews.",
+      "attestation": {
+        "propositionSha256": "a9d0a6f7658728f2773d350d58389beaf13a70b07157dd941ca4d00516a1b3a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company vans and lorries that enter the Brussels low-emission zone fall under these rules.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-217578b3-e045-48bf-97e7-d291f2fd60dd",
+      "inputSha256": "487dd0ba8f56a09ef681a3cb1f5f7dd9185fbfca3bdef3984633448d075e40e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 49, § 1 of the decree of 4 April 2019 brings the ordinance into force on 1 October 2019, with exceptions that do not include art. 64; the note under art. 95 of the ordinance confirms it. The split start of art. 39, § 1 (1 December 2020) is disclosed in the note. No amendment or end date in the archived texts. blind false: the limitations report earlier review conclusions.",
+      "attestation": {
+        "propositionSha256": "487dd0ba8f56a09ef681a3cb1f5f7dd9185fbfca3bdef3984633448d075e40e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that works on public roads in Brussels must keep to these working hours.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-027670f8-8353-4067-81e2-4f9016623cfd": "6f8ff57908f883c1c4a78c6918911b450530c432800c72d9e4ef6aed9c3b9fc8",
+        "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2": "919ba700c9fa56514f1817edbbd61ade254c4f2b670636b07b84d0995da6ce75",
+        "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0": "1485226dcde491db3f2ed3abaa65711596684ce6b3558f9edc705bbceee29f21"
+      }
+    },
+    {
+      "propositionId": "lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60",
+      "inputSha256": "2c559aba0d3dc305ede98965f9bbb0628f4262e4b4fb0134bb6b75d344427fcc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-90f8705c877880c34acf2e13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c73fd46a998767f32527b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd18d83ac8d215753e56ce20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2044f0c61efd9cf1de57ad8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dc293202e1f5e21f8f553d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3fdeaa6fc535c96101b8f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb26acb5764c0bdb2c0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f19299a479d57c05e657b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31127e0a193f59980d01f5bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138719c2af8462ff183336c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f9a4d1c9a860251b31466c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-431c2981957dfc02b77c7e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 3, 2° of the decree of 18 February 2011 enters into force six months after publication (21 March 2011), so on 21 September 2011; the rest on 31 March 2011. Arts. 35/1 and 38 (older applications) are described correctly in the note. The 2017 version of art. 2 only changes names. Date right, no end date.",
+      "attestation": {
+        "propositionSha256": "2c559aba0d3dc305ede98965f9bbb0628f4262e4b4fb0134bb6b75d344427fcc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and designers of publicly accessible buildings in Flanders must build to these norms.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d": "c75bbbeacdd23aebb8594bc3e92cc3c6453b04320380637804310ee9ead42911",
+        "lk-b975175c-0947-4605-a972-0fb8f089dc99": "c40279a3e6497dcfc148f65a4354a64df1547161928f3e1a363ae61bf971bded"
+      }
+    },
+    {
+      "propositionId": "lk-40b5938b-1243-48cf-b897-09b963cab401",
+      "inputSha256": "bb6d65dd63b2a59b2d50cc8531859e18bf4b3f12ac2db04c0f13ef8e1855a71d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "explanation": "Later than necessary. Art. 9 of the decree of 10 February 2023 applies since 2 October 2023 (art. 22, first paragraph). The date used is the start of the archived version of VLAREM II art. 6.2.2.1.2, but art. 47 of the decree of 21 June 2024 replaced only § 5 of that article; § 4, which the record uses, did not change then. The date leaves out permit applications of 2 October 2023 to 7 April 2025. The note discloses the earlier start of the main rule.",
+          "proposedCorrection": "Set the value to 2023-10-02 and keep in the note that the rule applies on public domain to applications filed from 7 January 2025.",
+          "evidenceIds": ["e4", "e8", "e9", "e1"],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50078d8aa3150b14ad0ac494",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c00a75c77bfe7fca58bfa324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9bb62197a1b895e2d3ed92c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe5f12546ef3572901e53383",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09787f3f20b4f9d28d51b5c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a7fac83783015e8050afec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e230f7c7fa07d865dd073e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read the whole 2023 decree with arts. 21 and 22, VLAREM II art. 6.2.2.1.2, the decree of 21 June 2024 and the ministerial decree of 30 September 2024 that sets 8 April 2025.",
+      "attestation": {
+        "propositionSha256": "bb6d65dd63b2a59b2d50cc8531859e18bf4b3f12ac2db04c0f13ef8e1855a71d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to rainwater from roofs and paving on Flemish building projects.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-563f7a9f-9df8-4dba-964e-b623db4183f5",
+      "inputSha256": "9e225c200ad05113bb8feaa2e8d64fc59f2003ddcf957bf80c1db09bca4d494f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "OPEN",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "The note says the archived text is 'updated to 30 November 2026'. Its heading says it is consolidated to 9 July 2026. Only the change list names the decree of 17 September 2026, published on 30 November 2026; that decree is not worked into the text. The conclusion (OPEN_ENDED) is unaffected: arts. 29 and 30 of that decree change only arts. 1, 2° and 7.",
+          "proposedCorrection": "Write: 'No end date in the archived text (consolidated to 9 July 2026). Its change list also names a decree of 17 September 2026, published on 30 November 2026, that only amends arts. 1 and 7 …'.",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2d2913cc3af35b2a46166a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The fees of art. 6, § 4 come from art. 4 of the decree of 30 June 2022, in force on 11 July 2022 (art. 14). The other parts are older. Date right. blind false: the limitations report conclusions of earlier reviews.",
+      "attestation": {
+        "propositionSha256": "9e225c200ad05113bb8feaa2e8d64fc59f2003ddcf957bf80c1db09bca4d494f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company vans and lorries that enter the Brussels low-emission zone fall under these rules.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8c58ee6a-e30a-47f4-8be0-271b265b8ae1",
+      "inputSha256": "3a6b4bfe981fa856f617825bf8aa83095f41a852927600ec77e12840648e755b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-725a7450bb705e8d4032ede0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59e35640296a3abc938e7354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a776ac00eec56d51154acdfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e08199b064c493c14a985c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b2d7bfbff649d14f7b6335",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba68005486b43a8eaf006501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5.204 itself reads this way since 1 January 2021, but the record names the Mijn VerbouwPremie, which exists only since chapter 1 was replaced from 1 July 2022 (decree of 4 February 2022, arts. 36 and 50). The later date is therefore justified and the note explains it. No later version of art. 5.204 in the Codex API.",
+      "attestation": {
+        "propositionSha256": "3a6b4bfe981fa856f617825bf8aa83095f41a852927600ec77e12840648e755b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Clients who renovate a home claim this Flemish premium on the basis of the contractor's works and invoices; it does not oblige the contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8ddf65e8-de23-420c-914b-9b010ff4e51e",
+      "inputSha256": "a65a28a236abb4781d4a0742fbeba9d6d6bf891183b30e4f9edaeffa4e6817d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f55f8f05f4b3dc44d80915cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06b96f6f112cc5194a622f67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-868159875e95c5a03d70a8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a108166025a0c99da4f5f90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Arts. 5.193 and 5.194 read in full; versions from 1 July 2025. I read the unarchived amending decree of 23 May 2025 through the Codex open-data API: art. 33 made the present wording of art. 5.194, in force 1 July 2025; applications filed before that date keep the older chapter. Date right, no end date found.",
+      "attestation": {
+        "propositionSha256": "a65a28a236abb4781d4a0742fbeba9d6d6bf891183b30e4f9edaeffa4e6817d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Clients who renovate a home claim this Flemish premium on the basis of the contractor's works and invoices; it does not oblige the contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8ecab534-4488-4667-b826-282b7e617789",
+      "inputSha256": "b04455725f7d6dff2db40abb2b569d5b4750788779e57b0d88ce2a53948827e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c6217b968390facb620008dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5.189 read in full. Version from 1 January 2026, no end date and no later version in the Codex open-data API on 26 December 2026. The two amending decrees are not archived; I read them through that API: decree of 12 December 2025 (art. 15, brings the wording '1° tot en met 6°' for the verbouwlening) and decree of 19 December 2025 (art. 11, technical references to § 1 of art. 6.4.1/1). Both enter into force on 1 January 2026 and have no transitional rule for art. 5.189. The list of eight categories itself dates from the decree of 23 May 2025 (1 July 2025), under which applications filed before 1 July 2025 keep the older chapter. The quoted wording as a whole starts on 1 January 2026, so the date is right.",
+      "attestation": {
+        "propositionSha256": "b04455725f7d6dff2db40abb2b569d5b4750788779e57b0d88ce2a53948827e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Clients who renovate a home claim this Flemish premium on the basis of the contractor's works and invoices; it does not oblige the contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-90655a58-4fe1-462d-983d-6c21a480df3f",
+      "inputSha256": "411bb194c7e6ac5774fae38f0f85c5847028f66b66a528e29597229b83d127e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "OPEN",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "The note says the archived text is 'updated to 30 November 2026'. Its heading says it is consolidated to 9 July 2026. Only the change list names the decree of 17 September 2026, published on 30 November 2026; that decree is not worked into the text. The conclusion (OPEN_ENDED) is unaffected: arts. 29 and 30 of that decree change only arts. 1, 2° and 7.",
+          "proposedCorrection": "Write: 'No end date in the archived text (consolidated to 9 July 2026). Its change list also names a decree of 17 September 2026, published on 30 November 2026, that only amends arts. 1 and 7 …'.",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c92ddc9bf5e3fe842256af00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 1 of the LEZ decree: the archived consolidated copy does not print its table legibly"
+      ],
+      "notes": "Art. 5 was replaced by art. 3 of the decree of 30 June 2022, in force on publication, 11 July 2022 (art. 14; only art. 13 deviates). Date right. blind false: the limitations report conclusions of earlier reviews.",
+      "attestation": {
+        "propositionSha256": "411bb194c7e6ac5774fae38f0f85c5847028f66b66a528e29597229b83d127e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company vans and lorries that enter the Brussels low-emission zone fall under these rules.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-e37a76e9-f322-467a-ae17-b08807ba8367": "319c0cf93eb1374fb9a347691996a2eecfad8bc29be71a5ccaf3cb0693ab8718"
+      }
+    },
+    {
+      "propositionId": "lk-98a43b64-1007-49e1-a977-4986122757cf",
+      "inputSha256": "6cc128958aa69a381a27d9768209bdb2f50325d89c7ad7a6c2ff702e45962d24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc1cce1d424e11d92169c700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e2e0692a5638d4e13159b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e47a22c4e22272e0110b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21d00fb02717166c79faaa29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5222f89cc173a4b940c73992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bcf9fe1b16efe9d9485009b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7a21a54fcd654e04658921a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29c985816bdef491cdbf1827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b6db1a697e4a6e468260d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be05a0ba324973c518970bd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-857cc5a32cdaa20de305cd0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full text of the amending decree of 17 December 2021 (not archived; only its reference and start date were seen in the Codex API)"
+      ],
+      "notes": "Arts. 5.196 and 5.201 are in the version from 25 April 2022 (decree of 17 December 2021); arts. 5.200, 5.202 and 5.206 from 1 January 2021. The latest start is the right one. No end date; art. 5.201 has no later version in the Codex API.",
+      "attestation": {
+        "propositionSha256": "6cc128958aa69a381a27d9768209bdb2f50325d89c7ad7a6c2ff702e45962d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Clients who renovate a home claim this Flemish premium on the basis of the contractor's works and invoices; it does not oblige the contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5",
+      "inputSha256": "0397672267b386e0237f18624a772cc3cbfac78a8feba799d79b35acc81bd625",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "explanation": "Much later than necessary. The register duty of art. 5.6.1.1.7 applies since 1 June 2015 and the 5-year retention of art. 4.1.4.2 since 23 February 2017. The date used is only the start of the copied version of the definitions article 1.1.2, whose definition of flammable liquids reads the same in the earlier archived version. The decree of 11 September 2026 changed rubric 38.1, not rubrics 6.4 and 17.3. The note discloses the earlier duty and the rule applies today, so nothing is hidden now.",
+          "proposedCorrection": "Set the value to 2017-02-23 and state in the note that the definition and rubrics are quoted from later copies; first verify since when the quoted wording of rubrics 6.4 and 17.3 applies, and use that date if it is later.",
+          "evidenceIds": ["e4", "e12", "e7", "e5", "e8"],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-572f98e7f93f53e03073c68a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f61c82ddf76f187b9da439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2299fb3f49a03d011abafa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0757740560e4a7619726e12c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cb6be9a58efa360ed48daf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa0e166a226a0e54c523dab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74a5f7c63978ac49c1dd2210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed2c2c1a5ff86665f3982d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f725a91dfe35a4f57c26d2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Earlier versions of rubrics 6.4 and 17.3 of the classification list"],
+      "notes": "Read arts. 5.6.1.1.7, 5.6.1.1.1, 4.1.4.2 and the definition; the decree of 6 September 2024 does not change art. 5.6.1.1.7. Not verified: since when the quoted wording of rubrics 6.4 and 17.3 applies. blind false: a limitation refers to an earlier review.",
+      "attestation": {
+        "propositionSha256": "0397672267b386e0237f18624a772cc3cbfac78a8feba799d79b35acc81bd625",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to a construction company that operates a class 1 storage of flammable liquids, which few do; most depots stay below that threshold.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-ad3e1b94-394b-447d-a5f3-f3181d59fe07": "d725c01ca42de0a8458dfa4875d320db991b330c954a29aa4c6c9ba939b190a1"
+      }
+    },
+    {
+      "propositionId": "lk-a839a181-b903-4834-a14b-8794642fd9a7",
+      "inputSha256": "41fef807d8337aae1df016568047cdf035f7eb65d66c420e8149af6fe1715d38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3010681a894f7d09f07470be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6adef4ee871791f69adbffe5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 5.186 read in full. Chapter replaced by art. 36 of the decree of 4 February 2022, in force on 1 July 2022 (art. 50). Codex API: no later version, no end date.",
+      "attestation": {
+        "propositionSha256": "41fef807d8337aae1df016568047cdf035f7eb65d66c420e8149af6fe1715d38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Clients who renovate a home claim this Flemish premium on the basis of the contractor's works and invoices; it does not oblige the contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2",
+      "inputSha256": "e92435b832d9e505993e3ee9af0b500df2c78d98abbe21ff46b5004b9abd64af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "OPEN",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "The note says the archived text is 'updated to 30 November 2026'. Its heading says it is consolidated to 9 July 2026. Only the change list names the decree of 17 September 2026, published on 30 November 2026; that decree is not worked into the text. The conclusion (OPEN_ENDED) is unaffected: arts. 29 and 30 of that decree change only arts. 1, 2° and 7.",
+          "proposedCorrection": "Write: 'No end date in the archived text (consolidated to 9 July 2026). Its change list also names a decree of 17 September 2026, published on 30 November 2026, that only amends arts. 1 and 7 …'.",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80e4e4c9ebcd1f962c981f24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0299c0c237396fbf7972cccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dada938609ad70edf55137ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c13bde9c0a7aff6b697be2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae8186a4b17ef6f709f88d4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e51683e78c4cf5b158892870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e503f007db3deec9a824c91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0236988158e4bc22d4716474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2d2913cc3af35b2a46166a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 4 of the decree of 14 March 2024 changed the purchase deadline; art. 8 puts that article into force on publication, 26 March 2024. Date right.",
+      "attestation": {
+        "propositionSha256": "e92435b832d9e505993e3ee9af0b500df2c78d98abbe21ff46b5004b9abd64af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company vans and lorries that enter the Brussels low-emission zone fall under these rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cf64e87b-9f60-4e71-b2ac-b28fbd34e200",
+      "inputSha256": "2c71f394acfe149f293136eb593b4c50f4d139cf8b35f4c9b6d623dbe9dc7fd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "explanation": "Later than necessary. The scope article 6.2.2.1.1 stands since 4 October 2014. The boundary parts the record uses (arts. 4.2.1.1 and 4.2.9.1, rubric 3 note 2 h) and rubric 3.8) come from the decree of 21 June 2024 (arts. 3 and 55), in force on 8 April 2025. The version of the list from 3 November 2026 changed only rubric 38.1 (decree of 11 September 2026). The note says it is later than necessary; the rule is not hidden today.",
+          "proposedCorrection": "Set the value to 2025-04-08 and state that rubric 3 is quoted from a later copy with the same wording.",
+          "evidenceIds": ["e13", "e14", "e16", "e11", "e17"],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b34b3832274f2c53aba4cbe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd925775a03119aa2c496c7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf77ef008f2f82df17f6226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbea27a63f47bcc5017927a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b749efec27c5d65606202d98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3063657d44c3313626995d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9594fc4aefe84d6c98cbbaec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98e485dc9a4e8e263c9b4f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f571e90fb394a2356df34c23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ad620e55d7ca9b37cffb095",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad4f376a7ea5bdb7973ea7b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Read art. 6.2.2.1.1, chapter 4.2 scope, rubric 3, and the decrees of 21 June 2024, 30 September 2024 and 11 September 2026.",
+      "attestation": {
+        "propositionSha256": "2c71f394acfe149f293136eb593b4c50f4d139cf8b35f4c9b6d623dbe9dc7fd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building sites discharge rainwater and dewatering water, so this scope rule decides which discharge conditions apply.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-dc6594b5-4e6a-4e1f-af50-79eee058d9bc",
+      "inputSha256": "cb3e6576272fc7fcaf3c9439bfa4208c756151d96c072e658e30b82377bb696c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e71109fe32c97219fea69c11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899123ec4736f127739e6ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9661e9ce4d5372a45f7a01f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f3f0581f323f662a4330c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29d300aa4e02604a7fa5b310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add39ae0d4a652f71496b682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a696bec69b476ff02baaccee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d327ddd4d30a6a30ab737e61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548b95fe74676b4d2f762508",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 1 of the Ghent regulation (map)",
+        "VRT NWS article of 7 July 2025 on the opening of the Verapaz bridge (access refused by the site)"
+      ],
+      "notes": "The present boundary took effect when the Verapaz bridge was taken into use. The city page says July 2025 without a day, so 1 August 2025 is a safe start and the note says why. I looked for the exact day on the web: a search showed news items of 7 and 11 July 2025, but the article could not be opened, so I found no usable day. The council decision of December 2025 changes art. 6, not art. 3.",
+      "attestation": {
+        "propositionSha256": "cb3e6576272fc7fcaf3c9439bfa4208c756151d96c072e658e30b82377bb696c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company vehicles of categories M, N and T that drive into the centre of Ghent fall under this zone.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e37a76e9-f322-467a-ae17-b08807ba8367",
+      "inputSha256": "319c0cf93eb1374fb9a347691996a2eecfad8bc29be71a5ccaf3cb0693ab8718",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "explanation": "Later than necessary. Art. 5, § 4 has its present wording since 11 July 2022 (decree of 30 June 2022, arts. 3 and 14). The date used is that of the last change to annex 1 (decree of 14 March 2024, art. 7), which concerns only one emission-class entry for heavy vehicles. The record states no content of annex 1, so that change does not alter what it says. The note discloses the earlier start and the rule is not hidden today.",
+          "proposedCorrection": "Set the value to 2022-07-11 and keep the annex 1 change of 5 April 2024 in the note.",
+          "evidenceIds": ["e3", "e2", "e5"],
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "OPEN",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "The note says the archived text is 'updated to 30 November 2026'. Its heading says it is consolidated to 9 July 2026. Only the change list names the decree of 17 September 2026, published on 30 November 2026; that decree is not worked into the text. The conclusion (OPEN_ENDED) is unaffected: arts. 29 and 30 of that decree change only arts. 1, 2° and 7.",
+          "proposedCorrection": "Write: 'No end date in the archived text (consolidated to 9 July 2026). Its change list also names a decree of 17 September 2026, published on 30 November 2026, that only amends arts. 1 and 7 …'.",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c92ddc9bf5e3fe842256af00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eab78c71211a6557868d0995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee7d2ac626062c002db2286e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4d1d8c7aa578680c469931",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 1 of the LEZ decree: the archived consolidated copy does not print its table legibly"
+      ],
+      "notes": "Read the full decree copy, the 2022 gazette text and the decree of 14 March 2024 with its commencement article. The postponement ordinances concern the stages of art. 5, § 1, not § 4. blind false: the limitations report conclusions of earlier reviews.",
+      "attestation": {
+        "propositionSha256": "319c0cf93eb1374fb9a347691996a2eecfad8bc29be71a5ccaf3cb0693ab8718",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company vans and lorries that enter the Brussels low-emission zone fall under these rules.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6",
+      "inputSha256": "dcd9887e97a8cee360f8648a1a85e89168e6a5ffc9e2fc4d0926e8bdc502e58c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a39630564231c3c48a68b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c4c9293170448c0da47777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce3621ff4b2c0a36eec7c686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c38e20ce50ebd8c9651c9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8671cdd393691dcf5bedd2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b305f72801aa9e877a501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953d71056089535ed79a5b0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement and transitional clauses of the decree of 11 September 2020 (not archived)"
+      ],
+      "notes": "Art. 11 is in its version from 23 October 2020 (archive and Codex API; decree of 11 September 2020, art. 6, published 13 October 2020); the other quoted parts are older. The adopted successor of art. 17 of the 2014 decree has no start date yet and the note says so. blind false: a limitation refers to an earlier review.",
+      "attestation": {
+        "propositionSha256": "dcd9887e97a8cee360f8648a1a85e89168e6a5ffc9e2fc4d0926e8bdc502e58c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that applies for a permit for a change to its depot or for a temporary installation such as a site plant can use this simplified procedure.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4": "21819d9528987ca27617e027b14c199afd8d80c253bdc17943b72f13779d03db"
+      }
+    },
+    {
+      "propositionId": "lk-fb3fb308-4736-4574-9e61-cdf10a6faad0",
+      "inputSha256": "dbb25c4390bd7fc6579100b4344f4bf3babc8c3d63fcd5a50df3e90e38a2f504",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "OPEN",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "The note says the archived text is 'updated to 30 November 2026'. Its heading says it is consolidated to 9 July 2026. Only the change list names the decree of 17 September 2026, published on 30 November 2026; that decree is not worked into the text. The conclusion (OPEN_ENDED) is unaffected: arts. 29 and 30 of that decree change only arts. 1, 2° and 7.",
+          "proposedCorrection": "Write: 'No end date in the archived text (consolidated to 9 July 2026). Its change list also names a decree of 17 September 2026, published on 30 November 2026, that only amends arts. 1 and 7 …'.",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2d2913cc3af35b2a46166a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b40343b9edc2fcfa3c93f431",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 1 with definition 18° was replaced by art. 1 of the decree of 30 June 2022, in force on 11 July 2022. Date right. blind false: the limitations report conclusions of earlier reviews.",
+      "attestation": {
+        "propositionSha256": "dbb25c4390bd7fc6579100b4344f4bf3babc8c3d63fcd5a50df3e90e38a2f504",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company vans and lorries that enter the Brussels low-emission zone fall under these rules.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.9,
+      "detail": "run by the remote factory executor at d0edce4dbbd2e876ee0fc6a58230a364218e2265"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 10.6,
+      "detail": "run by the remote factory executor at d0edce4dbbd2e876ee0fc6a58230a364218e2265"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-lez-amendment-2026-09-17",
+      "sourceSha256": "2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "sourceSha256": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e"
+    },
+    {
+      "sourceId": "brussels-lez-gazette-2022-07-11",
+      "sourceSha256": "3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c"
+    },
+    {
+      "sourceId": "brussels-lez-ordinance-2025-03-21",
+      "sourceSha256": "2e29c20ab6852eee969a9f95fa15f2b6848a2ac8ad47fba94ce3daf72537d39e"
+    },
+    {
+      "sourceId": "brussels-lez-postponement-ordinance-2024-10-17",
+      "sourceSha256": "d065abcae519197d9e5ff7b7802de65b1f6d14269576dbee4992c223d401b115"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+    },
+    {
+      "sourceId": "flemish-accessibility-amendment-decree-2011-02-18",
+      "sourceSha256": "981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0"
+    },
+    {
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-explosives-amendment-decree-2026-09-11",
+      "sourceSha256": "a5a092932a6f5538a2147aa221efbfffc2a0bd0fd4f2bf8c177feb8a68a12de8"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30",
+      "sourceSha256": "74b178232b90b0c1c03ab8fef2dd96b3105cf7677ab20380e5fbd5ba9480e34f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    },
+    {
+      "sourceId": "ghent-lez-page-verapaz",
+      "sourceSha256": "1812e4549a50f6432f638bd04e545ac01c7f4c26b2b145dd5578483c26ba6cd0"
+    },
+    {
+      "sourceId": "ghent-lez-regulation-2026",
+      "sourceSha256": "9bdd2c43da4dd821f30c8c2d11ece796f5090ccaf8bef434a30dd5e281b0e32d"
+    }
+  ]
+}

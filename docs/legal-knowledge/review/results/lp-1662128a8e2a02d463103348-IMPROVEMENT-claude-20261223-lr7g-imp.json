@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1662128a8e2a02d463103348",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "3066564608da67008248694a1293298cf634a3cf",
+  "startedAt": "2026-12-26T01:27:15Z",
+  "completedAt": "2026-12-26T01:27:15Z",
+  "assigned": [
+    "lk-5a02a70c-66ab-46ec-bed4-3c1cbe1c79b0",
+    "lk-f10a29b6-c08b-4181-be61-1133674a9dc4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5a02a70c-66ab-46ec-bed4-3c1cbe1c79b0",
+      "inputSha256": "b2201591bd15f2b1f9aff869d644ad6854701454f5d22d6046272495dcbc4fdc",
+      "outputSha256": "fd216280949856c4af7860565481e6d4566de60e8b39fab7087dcc44f93cfbb0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Arts. 5.197, 5.200 and 5.203 are archived in versions from 1 January 2021, the day on which the Besluit Vlaamse Codex Wonen van 2021 entered into force (art. 7.52). The adaptation premium existed before under a decree of 21 December 2018, whose text is not archived.",
+          "resolutionEvidence": [
+            "p-8766af3aa769387cdb5a193f",
+            "p-21d00fb02717166c79faaa29",
+            "p-5bcf9fe1b16efe9d9485009b",
+            "p-53073646041a525e53d0ce89"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8766af3aa769387cdb5a193f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21d00fb02717166c79faaa29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bcf9fe1b16efe9d9485009b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53073646041a525e53d0ce89",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f10a29b6-c08b-4181-be61-1133674a9dc4",
+      "inputSha256": "1e15e4f70b9ce0f2d312e3f3b28cf04cec1c0717c8b48256bbdc802ca7ef0ecb",
+      "outputSha256": "84b58827c58182a4cbfdc34e903a1a515f22579a46a6cf8433ac7d999ce96e20",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 50, 2°, of the decree of 4 February 2022 (1 July 2022); art. 6 is not an exception, and the archived 2027 version of the Energy Decision still holds the definitions.",
+          "resolutionEvidence": [
+            "p-888bab9fd733ad4cd2047e3a",
+            "p-e8e046a2d64c8cee7989f67d",
+            "p-92ade6e0e1ac191299f2e668",
+            "p-468516ec0598161f706a8331",
+            "p-96007c69d09fd61d224daf8b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-888bab9fd733ad4cd2047e3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92ade6e0e1ac191299f2e668",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-468516ec0598161f706a8331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96007c69d09fd61d224daf8b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-cb77f485-7813-4742-8847-c14e57a77fa3 and validate.history fr-6875b489-cf7f-4b11-98d6-9e1de52fe47e",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}
