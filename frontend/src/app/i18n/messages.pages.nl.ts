@@ -6924,6 +6924,8 @@ export const pagesNl: PageMessages = {
     'Werknemers zien wat het bedrijf hen meegaf, zodra het kantoor dat bijhoudt',
   'choices.workerScreens.ownTravel':
     'Werknemers zien de reiskilometers die het kantoor voor hen noteerde',
+  'choices.workerScreens.signRounds':
+    'Werknemers noteren de controle van de signalisatie op hun eigen werf, zodra rondes genoteerd worden',
   'choices.workerScreens.productSheets':
     'Werknemers openen de veiligheidsinformatiebladen van hun werven van vandaag en van wat genoteerd is in de bestelwagen waarmee ze rijden',
   'choices.workerScreens.note':
@@ -10913,6 +10915,11 @@ export const pagesNl: PageMessages = {
   'workerItems.sign': 'Datum en handtekening: ……………………………',
   'workerItems.source':
     'De werkgever geeft beschermingsmiddelen gratis, onderhoudt en vervangt ze (Codex over het welzijn op het werk, art. IX.2-3 en IX.2-20). Flie berekent geen inhouding op het loon. Niet nagekeken door een specialist.',
+  'mySigns.title': 'Controle van de signalisatie',
+  'mySigns.hint':
+    'Bekijk de borden, lampen en afsluitingen rond het werk en tik aan wat je zag. Is iets gevaarlijk? Bel meteen je werfleider. Je naam wordt bij de controle bewaard, je locatie niet.',
+  'mySigns.waiting': 'Bewaard op deze telefoon. Wordt verstuurd zodra er bereik is.',
+  'mySigns.at': '{answer}: {site}',
   'myTravel.title': 'Je reiskilometers',
   'myTravel.month': '{month}: {km} km',
   'myTravel.year': 'Telt mee voor een mobiliteitsdag in {year}: {km} van {limit} km.',

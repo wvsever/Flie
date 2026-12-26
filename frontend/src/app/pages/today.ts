@@ -22,6 +22,7 @@ import { FirstAidCard } from './first-aid-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
 import { MyCatchUpRest } from './my-catch-up-rest';
+import { MySignRounds } from './my-sign-rounds';
 import { MyTravel } from './my-travel';
 import { MyWorkerItems } from './my-worker-items';
 import { MyWeatherReturn } from './my-weather-return';
@@ -62,6 +63,7 @@ import { MyWorkOrders } from './work-orders';
     MyWeatherReturn,
     MyWorkerItems,
     MyTravel,
+    MySignRounds,
     MyWorkOrders,
     OfficialRegistration,
     Overview,
@@ -298,6 +300,7 @@ import { MyWorkOrders } from './work-orders';
               <flie-my-weather-return />
               <flie-my-catch-up-rest />
               <flie-my-safety />
+              <flie-my-sign-rounds />
               <flie-my-product-sheets />
               <flie-my-worker-items />
               <flie-my-travel />

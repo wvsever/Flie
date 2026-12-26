@@ -6982,6 +6982,8 @@ export const pagesFr: PageMessages = {
     'Les travailleurs voient ce que l’entreprise leur a remis, dès que le bureau le note',
   'choices.workerScreens.ownTravel':
     'Les travailleurs voient les kilomètres de trajet que le bureau a notés pour eux',
+  'choices.workerScreens.signRounds':
+    'Les travailleurs notent le contrôle de la signalisation sur leur propre chantier, dès que des tournées sont notées',
   'choices.workerScreens.productSheets':
     'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour et de ce qui est noté dans la camionnette qu’ils conduisent',
   'choices.workerScreens.note':
@@ -11010,6 +11012,11 @@ export const pagesFr: PageMessages = {
   'workerItems.sign': 'Date et signature : ……………………………',
   'workerItems.source':
     'L’employeur fournit gratuitement les équipements de protection, les entretient et les remplace (Code du bien-être au travail, art. IX.2-3 et IX.2-20). Flie ne calcule aucune retenue sur le salaire. Non vérifié par un spécialiste.',
+  'mySigns.title': 'Contrôle de la signalisation',
+  'mySigns.hint':
+    'Regardez les panneaux, lampes et barrières autour du travail, puis touchez ce que vous avez vu. Un danger ? Appelez tout de suite votre chef de chantier. Votre nom est conservé avec le contrôle, pas votre position.',
+  'mySigns.waiting': 'Conservé sur ce téléphone. Envoyé dès qu’il y a du réseau.',
+  'mySigns.at': '{answer} : {site}',
   'myTravel.title': 'Vos kilomètres de trajet',
   'myTravel.month': '{month} : {km} km',
   'myTravel.year': 'Compte pour un jour de mobilité en {year} : {km} sur {limit} km.',
