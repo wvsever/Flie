@@ -230,6 +230,10 @@ export type RouteId =
   | 'companyPapers.add'
   | 'companyPaper.update'
   | 'companyPaper.remove'
+  | 'companyPaperFiles.list'
+  | 'companyPaperFile.get'
+  | 'companyPaperFile.put'
+  | 'companyPaperFile.remove'
   | 'paperCopies.list'
   | 'paperCopies.add'
   | 'paperCopy.update'
@@ -1163,6 +1167,15 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/company-papers/:id',
     methods: { PUT: 'companyPaper.update', DELETE: 'companyPaper.remove' },
+  },
+  { path: '/company-paper-files', methods: { GET: 'companyPaperFiles.list' } },
+  {
+    path: '/company-papers/:id/files/:fileId',
+    methods: {
+      GET: 'companyPaperFile.get',
+      PUT: 'companyPaperFile.put',
+      DELETE: 'companyPaperFile.remove',
+    },
   },
   { path: '/company-paper-copies', methods: { GET: 'paperCopies.list', POST: 'paperCopies.add' } },
   {

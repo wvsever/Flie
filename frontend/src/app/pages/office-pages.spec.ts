@@ -33,7 +33,12 @@ async function render<T>(page: Type<T>, answers: Answers) {
   const answer = async (): Promise<void> => {
     for (let round = 0; round < 5; round += 1) {
       for (const request of http.match((one) => one.method === 'GET'))
-        request.flush(answers[request.request.url.replace('/api/v1', '')] ?? list());
+        request.flush(
+          answers[request.request.url.replace('/api/v1', '')] ??
+            (request.request.url.endsWith('/company-paper-files')
+              ? { files: [], ready: true }
+              : list()),
+        );
       await settle(fixture);
     }
   };
@@ -124,6 +129,66 @@ describe('office pages', () => {
     sent.flush({});
     await page.answer();
     expect(page.root.querySelector('[role="status"]')?.textContent).toContain('Saved.');
+  });
+
+  it('adds the paper itself once, offers it as a download and removes it after a question', async () => {
+    const answers: Record<string, unknown> = { '/company-papers': list(PAPER) };
+    const page = await render(CompanyPapers, answers);
+    const url = /^\/api\/v1\/company-papers\/p1\/files\/[0-9a-f-]{36}$/;
+    const choose = async (file: File): Promise<void> => {
+      const input = page.root.querySelector<HTMLInputElement>('#paper-file-p1');
+      if (input === null) throw new Error('no file field');
+      Object.defineProperty(input, 'files', { value: [file], configurable: true });
+      input.dispatchEvent(new Event('change'));
+      await settle(page.fixture);
+    };
+    const sent = () => page.http.expectOne((one) => one.method === 'PUT' && url.test(one.url));
+    await choose(new File(['text'], 'note.txt', { type: 'text/plain' }));
+    expect(page.root.querySelector('[role="alert"]')?.textContent).toContain('PDF or a photo');
+
+    const pdf = new File(['%PDF-1.7'], 'lease.pdf', { type: 'application/pdf', lastModified: 1 });
+    await choose(pdf);
+    const lost = sent();
+    lost.error(new ProgressEvent('error'));
+    await page.answer();
+    await choose(pdf);
+    const again = sent();
+    expect(again.request.url).toBe(lost.request.url);
+    expect(again.request.body).toBe(pdf);
+    again.flush({});
+    const added = {
+      id: 'f1',
+      paperId: 'p1',
+      contentType: 'application/pdf',
+      sizeBytes: 2048,
+      addedAt: `${TODAY}T10:00:00.000Z`,
+    };
+    answers['/company-paper-files'] = {
+      files: [added, { ...added, id: 'f2', paperId: 'p2' }],
+      ready: true,
+    };
+    await page.answer();
+    const links = [...page.root.querySelectorAll<HTMLAnchorElement>('[data-paper-file] a')];
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/api/v1/company-papers/p1/files/f1',
+    ]);
+    expect(links[0]?.textContent).toContain('PDF, 2 kB');
+
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const remove = page.root.querySelector<HTMLButtonElement>('[data-paper-file] button');
+    remove?.click();
+    await settle(page.fixture);
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining('Yard lease (demo)'));
+    page.http
+      .expectOne({ method: 'DELETE', url: '/api/v1/company-papers/p1/files/f1' })
+      .flush({ removed: true });
+    answers['/company-paper-files'] = { files: [], ready: false };
+    await page.answer();
+    expect(page.root.querySelector('[data-paper-file]')).toBeNull();
+    // Without the installation's key nothing can be added, and the page says why.
+    expect(page.root.querySelector('#paper-file-p1')).toBeNull();
+    expect(page.root.textContent).toContain('must first set the key');
+    confirm.mockRestore();
   });
 
   it('keeps the id when the same line is sent again, and a new one after a change', async () => {

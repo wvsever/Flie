@@ -193,3 +193,4 @@
 | [EV-af96aceb-aabb-44e2-acc6-5f7358731700](evidence/ev-af96aceb-aabb-44e2-acc6-5f7358731700.md#ev-af96aceb-aabb-44e2-acc6-5f7358731700) | Papers beside an engagement and people at a company (BC4, BC11, BC36) |
 | [EV-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916](evidence/ev-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916.md#ev-9b7d2c14-6f3e-4a85-b0c1-3e58d2f7a916) | Every Peppol provider (BC38) |
 | [EV-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0](evidence/ev-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0.md#ev-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0) | A payment linked to a supplier invoice from the payments page (BC70) |
+| [EV-5202a7ba-6174-470f-975e-fab336af60ee](evidence/ev-5202a7ba-6174-470f-975e-fab336af60ee.md#ev-5202a7ba-6174-470f-975e-fab336af60ee) | The paper itself with a company paper (BC67) |

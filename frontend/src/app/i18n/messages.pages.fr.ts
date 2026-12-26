@@ -10823,6 +10823,13 @@ export const pagesFr: PageMessages = {
   'office.due.tasks': 'Tâches annuelles non cochées : {count}',
   'office.due.tools': 'Outils avec une fin de location ou un jour de contrôle : {count}',
   'office.due.damage': 'Dossiers de dommage que l’assureur attend : {count}',
+  'paperFiles.add': 'Ajouter le document lui-même',
+  'paperFiles.choose': 'Fichier pour {name}',
+  'paperFiles.open': 'Télécharger {file} de {name}',
+  'paperFiles.removeOne': 'Supprimer {file} de {name}',
+  'paperFiles.confirmRemove':
+    'Supprimer ce fichier de « {name} » ? {file}. Il est effacé définitivement.',
+  'paperFiles.added': 'Fichier ajouté.',
   'companyPapers.title': 'Documents de l’entreprise',
   'companyPapers.hint':
     'Assurances, baux, agréation et contrats, avec leur jour de fin et le dernier jour pour résilier. Recopiez les jours du document : Flie ne calcule aucun délai.',

@@ -10536,6 +10536,12 @@ export const pagesEn = {
   'office.due.tasks': 'Yearly tasks not ticked: {count}',
   'office.due.tools': 'Tools with a hire end or inspection day: {count}',
   'office.due.damage': 'Damage files the insurer waits for: {count}',
+  'paperFiles.add': 'Add the paper itself',
+  'paperFiles.choose': 'File for {name}',
+  'paperFiles.open': 'Download {file} of {name}',
+  'paperFiles.removeOne': 'Remove {file} of {name}',
+  'paperFiles.confirmRemove': 'Remove this file of “{name}”? {file}. It is deleted for good.',
+  'paperFiles.added': 'File added.',
   'companyPapers.title': 'Company papers',
   'companyPapers.hint':
     'Insurance, leases, recognition and contracts, with the day they end and the last day to give notice. Type the days from the paper: Flie works out no term.',

@@ -26,6 +26,19 @@ test('company papers, the office year and the reminder on the Overview', async (
   await expect(list).toContainText('Notice day soon');
   await expectNoAxeViolations(page);
 
+  // The lease itself, stored encrypted and only ever downloaded.
+  await list.getByText('Add the paper itself').click();
+  await expectNoAxeViolations(page);
+  await list.getByLabel('File for Yard lease (demo)').setInputFiles({
+    name: 'lease.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.7\nInvented lease\n%%EOF'),
+  });
+  await expect(list.getByRole('status')).toContainText('File added.');
+  const downloading = page.waitForEvent('download');
+  await list.getByRole('link', { name: /^Download PDF.* of Yard lease/ }).click();
+  expect((await downloading).suggestedFilename()).toBe('Yard-lease-demo.pdf');
+
   await page.getByRole('button', { name: 'Note a copy: Yard lease (demo)' }).click();
   await list.getByLabel('Copy sent to').fill('Example Bank (demo)');
   await expectNoAxeViolations(page);

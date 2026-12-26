@@ -10727,6 +10727,13 @@ export const pagesNl: PageMessages = {
   'office.due.tasks': 'Jaarlijkse taken die niet afgevinkt zijn: {count}',
   'office.due.tools': 'Gereedschap met een einde van huur of een keuringsdag: {count}',
   'office.due.damage': 'Schadedossiers waarop de verzekeraar wacht: {count}',
+  'paperFiles.add': 'Het document zelf toevoegen',
+  'paperFiles.choose': 'Bestand voor {name}',
+  'paperFiles.open': '{file} van {name} downloaden',
+  'paperFiles.removeOne': '{file} van {name} verwijderen',
+  'paperFiles.confirmRemove':
+    'Dit bestand van “{name}” verwijderen? {file}. Het wordt definitief gewist.',
+  'paperFiles.added': 'Bestand toegevoegd.',
   'companyPapers.title': 'Bedrijfspapieren',
   'companyPapers.hint':
     'Verzekeringen, huur, erkenning en contracten, met de dag waarop ze eindigen en de laatste dag om op te zeggen. Typ de dagen over van het papier: Flie berekent geen termijn.',

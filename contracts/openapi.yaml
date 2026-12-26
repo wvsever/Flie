@@ -9833,6 +9833,89 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /company-paper-files:
+    get:
+      operationId: listCompanyPaperFiles
+      summary: The files added to the company's papers (administrators, BC67, ADR 0137).
+      responses:
+        '200':
+          description: Oldest first, and whether the installation has the key files are encrypted with.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [files, ready]
+                properties:
+                  ready: { type: boolean }
+                  files:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, paperId, contentType, sizeBytes, addedAt]
+                      properties:
+                        id: { type: string, format: uuid }
+                        paperId: { type: string, format: uuid }
+                        contentType:
+                          {
+                            type: string,
+                            enum: [application/pdf, image/webp, image/jpeg, image/png],
+                          }
+                        sizeBytes: { type: integer }
+                        addedAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /company-papers/{id}/files/{fileId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - { name: fileId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      operationId: getCompanyPaperFile
+      summary: The paper itself, as a download (administrators).
+      description: Served as an attachment with no-store, nosniff and a sandbox policy.
+      responses:
+        '200':
+          description: The file.
+          content:
+            application/pdf: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putCompanyPaperFile
+      summary: Add the paper itself, under an id the client chose (administrators).
+      description: >-
+        A PDF, WebP, JPEG or PNG of at most 5 MiB, told by its bytes (422 type or size), stored encrypted (ADR 0153);
+        without the installation's key 503 personal-data-key-missing. The same file again answers 200; another file under
+        the same id 409 mutation-reused. At most five per paper (409 too-many-records). 409 storage-budget.
+      requestBody:
+        required: true
+        content:
+          application/pdf: { schema: { type: string, format: binary } }
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: Stored before. }
+        '201': { description: Stored. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeCompanyPaperFile
+      summary: Remove one file of a paper; needs no key (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /company-paper-copies:
     get:
       operationId: listCompanyPaperCopies

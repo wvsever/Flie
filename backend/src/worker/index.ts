@@ -95,6 +95,7 @@ import * as weekendWork from '../application/weekend-work';
 import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
 import * as asbestosCheck from '../application/asbestos-check';
 import type * as attachedFiles from '../application/attached-files';
+import * as companyPaperFiles from '../application/company-paper-files';
 import * as projectDocuments from '../application/project-documents';
 import { DOCUMENT_MAX_BYTES, downloadName } from '../domain/attached-files';
 import * as firePermissions from '../application/fire-permissions';
@@ -153,6 +154,7 @@ import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
 import { D1AttachedFileStore } from './adapters/d1-attached-file-store';
+import { D1PaperFileStore } from './adapters/d1-paper-file-store';
 import { D1HandoverShareStore } from './adapters/d1-handover-share-store';
 import { D1QuotationExtraStore } from './adapters/d1-quotation-extra-store';
 import { D1RenovationLoanStore } from './adapters/d1-renovation-loan-store';
@@ -4438,9 +4440,13 @@ type AttachedPhotoCall<D, T> = (
 ) => Promise<Result<T>>;
 
 /** Downloaded, never shown in Flie's own origin: a file from outside may hold anything. */
-function documentResponse(c: Context, { file, bytes }: attachedFiles.OpenedFile): Response {
+function documentResponse(
+  c: Context,
+  { file, bytes }: attachedFiles.OpenedFile,
+  title = file.document?.title ?? '',
+): Response {
   const { contentType } = file.content;
-  const name = downloadName(file.document?.title ?? '', contentType);
+  const name = downloadName(title, contentType);
   const response = photoResponse(c, contentType, bytes.byteLength, bytes);
   response.headers.set('content-disposition', `attachment; filename="${name}"`);
   response.headers.set('content-security-policy', "default-src 'none'; sandbox");
@@ -4460,8 +4466,50 @@ const signedCopies = attachedPhotoHandlers({
   remove: firePermissions.removeSignedCopy,
 });
 
-/** Files attached to a record (BC40, BC43, BC61 and BC62; ADRs 0188 and 0189). */
+const paperFileDeps = async (c: Context): Promise<companyPaperFiles.PaperFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1PaperFileStore(c.env.DB),
+  registers: new D1OfficeRegisterStore(c.env.DB),
+});
+
+/** Files attached to a record (BC40, BC43, BC61, BC62 and BC67; ADRs 0137, 0188 and 0189). */
 const ATTACHED_FILE_HANDLERS = {
+  'companyPaperFiles.list': siteRead(
+    async (c) => companyPaperFiles.listPaperFiles(await paperFileDeps(c), c.actor),
+    (value) => value,
+  ),
+  'companyPaperFile.get': async (c) => {
+    const deps = await paperFileDeps(c);
+    const fileId = c.params['fileId'] ?? '';
+    const result = await companyPaperFiles.openPaperFile(deps, c.actor, id(c), fileId);
+    return result.ok
+      ? documentResponse(c, result.value, result.value.name)
+      : respond(c, result, () => null);
+  },
+  'companyPaperFile.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await uploadedBytes(c, DOCUMENT_MAX_BYTES);
+    if (bytes instanceof Response) return bytes;
+    const upload = { id: c.params['fileId'] ?? '', bytes };
+    const result = await companyPaperFiles.addPaperFile(
+      await paperFileDeps(c),
+      c.actor,
+      id(c),
+      upload,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'companyPaperFile.remove': siteRead(
+    async (c) =>
+      companyPaperFiles.removePaperFile(
+        await paperFileDeps(c),
+        c.actor,
+        id(c),
+        c.params['fileId'] ?? '',
+      ),
+    (value) => value,
+  ),
   'publicEventPhoto.get': eventPhotos.get,
   'publicEventPhoto.put': eventPhotos.put,
   'publicEventPhoto.remove': eventPhotos.remove,
