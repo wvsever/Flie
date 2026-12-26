@@ -1,0 +1,726 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-0e209276-724b-489c-b52f-c324535a270b",
+  "sessionId": "claude-w25-imp",
+  "operation": "validate.history",
+  "parameters": {
+    "propositions": {
+      "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+        "kind": "prohibition",
+        "title": "Brussels Code of the public road arts. 6 and 21 (from 1 June 2027): road users must take all measures to avoid damaging the road, if necessary by reducing speed or load or following another route, and vehicles with metal tracks may not drive on the public road",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-498e0d7e8a7350900093648d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De weggebruiker moet alle maatregelen treffen waardoor beschadiging van de weg vermeden kan worden. Hiertoe moeten de bestuurders, hetzij hun snelheid matigen of de lading van hun voertuig verminderen, hetzij een andere weg volgen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-3c9f3730c4123846a82daf57",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voertuigen met metalen rupsbanden mogen niet op de openbare weg rijden. Deze bepalingen gelden niet voor de voertuigen van de krijgsmacht."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-c6188d3a919beb78120e861f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op [1 1 juni 2027]1, met uitzondering van artikel 24, dat in werking treedt op de tiende dag na de bekendmaking van dit besluit in het Belgisch Staatsblad."
+          }
+        ],
+        "actor": {
+          "text": "Road users and drivers on the Brussels public road, including drivers of tracked construction machinery.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Must avoid damaging the road (reduce speed or load, or take another route) and must not drive vehicles with metal tracks on the public road.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Military vehicles are excepted from the metal-track ban.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Applies from 1 June 2027 (art. 26).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Brussels government decree of 29 August 2024 on the Brussels Code of the public road, text updated to 29 June 2026 (SHA-256 064b1486\u2026, source status FUTURE_EFFECTIVE). The Justel copy replaces accented characters with a placeholder character, which the quotations keep. Amendments after 29 June 2026 were not verified.",
+          "Under its art. 26 the decree enters into force on 1 June 2027 (art. 24 earlier); until then the corresponding rules of the royal decree of 1 December 1975 apply in Brussels (not verified here). It applies together with the federal Code of the public road (royal decree of 3 June 2024), whose definitions it adopts (art. 1).",
+          "Whether a tracked machine working within a fenced works zone on the public road under a works permit is 'driving on the public road' is not settled by this text; check the works permit and the road manager's conditions.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "LR5 improvement 2026-12-26: split by article into lk-9f70318f-8524-420c-a700-af037c945d54 (art. 6, duty to avoid damaging the road) and lk-e508f637-eb5c-4a37-adcb-7b783bea4b38 (art. 21, metal-track ban with the armed-forces exception), because the two articles have different actors, modality and exceptions; use the successors, not this text."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+          }
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two independent rules of the Brussels Code of the public road: art. 6 (every road user's duty to avoid damaging the road) and art. 21 (ban on vehicles with metal tracks, with an armed-forces exception). Original meaning and history are kept.",
+          "successorIds": [
+            "lk-9f70318f-8524-420c-a700-af037c945d54",
+            "lk-e508f637-eb5c-4a37-adcb-7b783bea4b38"
+          ]
+        }
+      },
+      "lk-9f70318f-8524-420c-a700-af037c945d54": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-9f70318f-8524-420c-a700-af037c945d54",
+        "kind": "obligation",
+        "title": "Brussels Code of the public road art. 6 (from 1 June 2027): every road user must take all measures by which damage to the road can be avoided; to that end drivers must moderate their speed or reduce the load of their vehicle, or follow another road",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-498e0d7e8a7350900093648d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De weggebruiker moet alle maatregelen treffen waardoor beschadiging van de weg vermeden kan worden. Hiertoe moeten de bestuurders, hetzij hun snelheid matigen of de lading van hun voertuig verminderen, hetzij een andere weg volgen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-c6188d3a919beb78120e861f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op [1 1 juni 2027]1, met uitzondering van artikel 24, dat in werking treedt op de tiende dag na de bekendmaking van dit besluit in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-13e7549d444d60ec1ff7f202",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Met uitzondering van artikel 4 en 5 is dit besluit niet van toepassing op prioritaire voertuigen die een prioritaire opdracht uitvoeren."
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-1122bb64cf72ac3b180d5b3f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement geldt voor het verkeer op de openbare weg en het gebruik ervan.\nSpoorvoertuigen die van de openbare weg gebruik maken, vallen niet onder de toepassing van dit besluit."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-881605a4836e3740491f9d56",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 2. De definities uit artikel 2 van de federale Code van de openbare weg zijn van toepassing op dit besluit."
+          }
+        ],
+        "actor": {
+          "text": "Every road user on the Brussels public road; the means named in the second sentence (speed, load, route) are addressed to drivers, including drivers of heavy construction vehicles and machinery.",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Must take all measures by which damage to the road can be avoided. To that end drivers must either moderate their speed or reduce the load of their vehicle, or follow another road.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies to traffic on and use of the public road (art. 2).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Rail vehicles using the public road are outside the decree (art. 2).",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Priority vehicles carrying out a priority mission are outside the decree except arts. 4 and 5, so also outside art. 6 (art. 20 \u00a7 3).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Applies from 1 June 2027 (art. 26).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Brussels government decree of 29 August 2024 on the Brussels Code of the public road, text updated to 29 June 2026 (SHA-256 064b1486\u2026, source status FUTURE_EFFECTIVE). The Justel copy replaces accented characters with a placeholder character, which the quotations keep. Amendments after 29 June 2026 were not verified.",
+          "Under its art. 26 the decree enters into force on 1 June 2027 (art. 24 earlier); until then the corresponding rules of the royal decree of 1 December 1975 apply in Brussels (not verified here). It applies together with the federal Code of the public road (royal decree of 3 June 2024), whose art. 2 definitions it adopts (art. 1 \u00a7 2); those definitions (for example of road user, driver and priority vehicle) are not stated here.",
+          "Art. 2 limits the decree to traffic on and use of the public road and excludes rail vehicles using the public road. Art. 20 \u00a7 3 (inserted by the decree of 18 June 2026, Justel note: in force 9 July 2026, but the Code itself applies only from 1 June 2027) excludes priority vehicles carrying out a priority mission from the whole decree except arts. 4 and 5. Art. 20 \u00a7 2 (administration vehicles) does not name art. 6.",
+          "The text does not say which measure is required in a given case or set a load or speed figure; mass limits and exceptional transport are governed by other articles (for example arts. 16 to 19) and are not stated here.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist. Sanctions for breach are not stated here.",
+          "LR5 improvement 2026-12-26: split from lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d; states art. 6 only (the metal-track ban of art. 21 is in lk-e508f637-eb5c-4a37-adcb-7b783bea4b38). The art. 2 scope and the art. 20 \u00a7 3 priority-vehicle exclusion were added from the archived text. Not yet independently reviewed."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 6 (duty to avoid damaging the road)."
+          }
+        ],
+        "review": null
+      },
+      "lk-e508f637-eb5c-4a37-adcb-7b783bea4b38": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e508f637-eb5c-4a37-adcb-7b783bea4b38",
+        "kind": "prohibition",
+        "title": "Brussels Code of the public road art. 21 (from 1 June 2027): vehicles with metal tracks may not drive on the public road; the ban does not apply to vehicles of the armed forces",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-3c9f3730c4123846a82daf57",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voertuigen met metalen rupsbanden mogen niet op de openbare weg rijden. Deze bepalingen gelden niet voor de voertuigen van de krijgsmacht."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-c6188d3a919beb78120e861f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op [1 1 juni 2027]1, met uitzondering van artikel 24, dat in werking treedt op de tiende dag na de bekendmaking van dit besluit in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-13e7549d444d60ec1ff7f202",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Met uitzondering van artikel 4 en 5 is dit besluit niet van toepassing op prioritaire voertuigen die een prioritaire opdracht uitvoeren."
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-public-road-code-2024",
+            "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7",
+            "passageId": "p-1122bb64cf72ac3b180d5b3f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement geldt voor het verkeer op de openbare weg en het gebruik ervan.\nSpoorvoertuigen die van de openbare weg gebruik maken, vallen niet onder de toepassing van dit besluit."
+          }
+        ],
+        "actor": {
+          "text": "Drivers of vehicles with metal tracks on the Brussels public road, including tracked construction machinery.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Vehicles with metal tracks may not drive on the public road.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies to traffic on and use of the public road (art. 2).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Vehicles of the armed forces are excepted (art. 21, second sentence).",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Priority vehicles carrying out a priority mission are outside the decree except arts. 4 and 5, so also outside art. 21 (art. 20 \u00a7 3).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Rail vehicles using the public road are outside the decree (art. 2).",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Applies from 1 June 2027 (art. 26).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Brussels government decree of 29 August 2024 on the Brussels Code of the public road, text updated to 29 June 2026 (SHA-256 064b1486\u2026, source status FUTURE_EFFECTIVE). The Justel copy replaces accented characters with a placeholder character, which the quotations keep. Amendments after 29 June 2026 were not verified.",
+          "Under its art. 26 the decree enters into force on 1 June 2027 (art. 24 earlier); until then the corresponding rules of the royal decree of 1 December 1975 apply in Brussels (not verified here). It applies together with the federal Code of the public road (royal decree of 3 June 2024), whose art. 2 definitions it adopts (art. 1 \u00a7 2); those definitions (for example of road user, driver and priority vehicle) are not stated here.",
+          "Art. 2 limits the decree to traffic on and use of the public road and excludes rail vehicles using the public road. Art. 20 \u00a7 3 (inserted by the decree of 18 June 2026, Justel note: in force 9 July 2026, but the Code itself applies only from 1 June 2027) excludes priority vehicles carrying out a priority mission from the whole decree except arts. 4 and 5. Art. 20 \u00a7 2 (administration vehicles) does not name art. 21.",
+          "Whether a tracked machine working within a fenced works zone on the public road under a works permit is 'driving on the public road' is not settled by this text; check the works permit and the road manager's conditions.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist. Sanctions for breach are not stated here.",
+          "LR5 improvement 2026-12-26: split from lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d; states art. 21 only (the art. 6 duty to avoid damaging the road is in lk-9f70318f-8524-420c-a700-af037c945d54). The art. 2 scope and the art. 20 \u00a7 3 priority-vehicle exclusion were added from the archived text. Not yet independently reviewed."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 21 (ban on vehicles with metal tracks, armed-forces exception)."
+          }
+        ],
+        "review": null
+      },
+      "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9",
+        "kind": "obligation",
+        "title": "AREI Book 1 subsection 6.5.7.2, point b.6 (from 1 November 2026): for a domestic low or very low voltage installation found conforming, the control visit report also states that the single-line diagram(s) and location plan(s) were endorsed again by the recognised body",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "arei-amendment-royal-decree-2026-08-13",
+            "sourceSha256": "448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af",
+            "passageId": "p-3501155fd83e314914ec267d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de installatie conform is, vermeldt het verslag van het controlebezoek bovendien dat het (de) eendraadsschema('s) en het (de) situatieplan(en) opnieuw geviseerd werden door het erkend organisme."
+          },
+          {
+            "id": "e2",
+            "sourceId": "arei-amendment-royal-decree-2026-08-13",
+            "sourceSha256": "448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af",
+            "passageId": "p-956619f0d723404d1dfd1ed6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op de eerste dag van de tweede maand na die waarin het is bekendgemaakt in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e3",
+            "sourceId": "arei-amendment-royal-decree-2026-08-13",
+            "sourceSha256": "448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af",
+            "passageId": "p-ec8cfdaad3e8b248e36aab7f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Publicatie: 15 september 2026"
+          },
+          {
+            "id": "e4",
+            "sourceId": "electrical-installations-book-1-v07-2026",
+            "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+            "passageId": "p-48e6942bf0559854d641bdca",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onderafdeling 6.5.7.2. Inhoud van het verslag van het controlebezoek voor huishoudelijke installaties"
+          },
+          {
+            "id": "e5",
+            "sourceId": "electrical-installations-book-1-v07-2026",
+            "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+            "passageId": "p-d3b099b675dac0b0abb0c1ba",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Na het controlebezoek moet een verslag opgesteld worden overeenkomstig hetzij onderafdeling 6.5.7.2. voor\nhuishoudelijke installaties hetzij onderafdeling 6.5.7.3. voor niet-huishoudelijke installaties."
+          },
+          {
+            "id": "e6",
+            "sourceId": "electrical-installations-book-1-v07-2026",
+            "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+            "passageId": "p-37e1fc6b7ea2f85b64338d0f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onderafdeling 6.5.7.3. Inhoud van het verslag van het controlebezoek voor niet-huishoudelijke installaties\nDe Ministers die respectievelijk Energie en het welzijn van de werknemers bij de uitvoering van hun werk onder\nhun bevoegdheid hebben, kunnen, ieder voor wat hem betreft, nadere regels vaststellen met betrekking tot de\nvorm en de inhoud van het verslag."
+          }
+        ],
+        "actor": {
+          "text": "Recognised body (erkend organisme) drawing up the control visit report for a domestic low or very low voltage electrical installation.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "State in the control visit report that the single-line diagram(s) and location plan(s) were endorsed again by the recognised body.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The installation is a domestic low or very low voltage installation: subsection 6.5.7.2 governs the content of the control visit report for domestic installations; for non-domestic installations subsection 6.5.7.3 applies, under which the ministers for Energy and for well-being at work may set further rules on the form and content of the report.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "text": "The installation is found conforming (amended second paragraph of point b.6).",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Applies to the control visit report; amendment effective first day of second month after publication, implying 1 November 2026.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Research package rq-1238360db2061f1fd71666f843056d6e; archived Royal Decree of 13 August 2026, NUMAC 2026006432. Article 4 and archived publication metadata indicate 1 November 2026; the authentic Belgian Official Gazette copy is not archived. The archived FOD Economie coordinated Book 1 (version 07) carries the amended wording in point b.6 of 6.5.7.2 and its version table lists the decree as applying from 1 November 2026 (publisher note, not law); later changes and transition were not verified.",
+          "The Report to the King is interpretive context, not independently binding wording. No executable rule. Empty collections do not imply absence.",
+          "Scope and subsection headings are read in the FOD Economie coordinated Book 1 (version 07), not in an official consolidation. The other reporting requirements of subsection 6.5.7.2 are not stated here. Ministerial rules under 6.5.7.3 for non-domestic installations are not archived and are UNKNOWN. Does not itself prescribe the inspection interval.",
+          "LR5 improvement 2026-12-26: limited to domestic installations (subsection 6.5.7.2 heading and the 6.5.7.1 split between 6.5.7.2 and 6.5.7.3), quoted from the archived coordinated Book 1. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85",
+        "kind": "obligation",
+        "title": "AREI Book 1 subsection 6.4.6.4, point b.6 (from 1 November 2026): for a domestic low or very low voltage installation found conforming, the conformity inspection report before commissioning confirms that the agent-visitor signed the single-line diagram(s) and location plan(s) as seen and states the latest date for the control visit of Book 1 chapter 6.5",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "arei-amendment-royal-decree-2026-08-13",
+            "sourceSha256": "448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af",
+            "passageId": "p-5a910d2167b313c5fa98e82c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de installatie conform is, bevestigt het verslag van de gelijkvormigheidscontrole dat de agent-bezoeker het (de) eendraadsschema('s) en het (de) situatieplan(en) voor gezien heeft getekend."
+          },
+          {
+            "id": "e2",
+            "sourceId": "arei-amendment-royal-decree-2026-08-13",
+            "sourceSha256": "448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af",
+            "passageId": "p-5a910d2167b313c5fa98e82c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bovendien vermeldt hij de datum waarop het in hoofdstuk 6.5. van het Boek 1 voorziene controlebezoek uiterlijk moet plaatshebben."
+          },
+          {
+            "id": "e3",
+            "sourceId": "arei-amendment-royal-decree-2026-08-13",
+            "sourceSha256": "448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af",
+            "passageId": "p-956619f0d723404d1dfd1ed6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op de eerste dag van de tweede maand na die waarin het is bekendgemaakt in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e4",
+            "sourceId": "arei-amendment-royal-decree-2026-08-13",
+            "sourceSha256": "448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af",
+            "passageId": "p-ec8cfdaad3e8b248e36aab7f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Publicatie: 15 september 2026"
+          },
+          {
+            "id": "e5",
+            "sourceId": "electrical-installations-book-1-v07-2026",
+            "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+            "passageId": "p-348be597606062dd821819dc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onderafdeling 6.4.6.4. Inhoud van het verslag van de gelijkvormigheidscontrole voor huishoudelijke instal-\nlaties"
+          },
+          {
+            "id": "e6",
+            "sourceId": "electrical-installations-book-1-v07-2026",
+            "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+            "passageId": "p-4e6da689153a47b444bce521",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Na de gelijkvormigheidscontrole moet een verslag opgesteld worden overeenkomstig hetzij onderafdeling\n6.4.6.4. voor huishoudelijke installaties hetzij onderafdeling 6.4.6.5. voor niet-huishoudelijke installaties."
+          },
+          {
+            "id": "e7",
+            "sourceId": "electrical-installations-book-1-v07-2026",
+            "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+            "passageId": "p-c401ca455a5aeb77f903ac13",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onderafdeling 6.4.6.5. Inhoud van het verslag voor de gelijkvormigheidscontrole voor niet huishoudelijke\ninstallaties"
+          },
+          {
+            "id": "e8",
+            "sourceId": "electrical-installations-book-1-v07-2026",
+            "sourceSha256": "339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335",
+            "passageId": "p-9c0c09916c03c358777c4e58",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "vorm en de inhoud van het verslag."
+          }
+        ],
+        "actor": {
+          "text": "Inspection agent (agent-bezoeker) of the recognised body preparing the conformity inspection report before commissioning of a domestic low or very low voltage electrical installation.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Record that the single-line diagram(s) and location plan(s) have been signed as seen; state the latest date of the control visit under Book 1 chapter 6.5.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The installation is a domestic low or very low voltage installation: subsection 6.4.6.4 governs the content of the conformity inspection report for domestic installations; for non-domestic installations subsection 6.4.6.5 applies, under which the ministers for Energy and for well-being at work may set further rules on the form and content of the report.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "The installation is declared conforming (replaced point b.6).",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Report includes the latest control-visit date; amendment effective first day of second month after publication, implying 1 November 2026.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Research package rq-1238360db2061f1fd71666f843056d6e; archived Royal Decree of 13 August 2026, NUMAC 2026006432. Article 4 and archived publication metadata indicate 1 November 2026; the authentic Belgian Official Gazette copy is not archived. The archived FOD Economie coordinated Book 1 (version 07) carries the replaced point b.6 of 6.4.6.4 and its version table lists the decree as applying from 1 November 2026 (publisher note, not law); later changes and transition were not verified.",
+          "The Report to the King is interpretive context, not independently binding wording. No executable rule. Empty collections do not imply absence.",
+          "Scope and subsection headings are read in the FOD Economie coordinated Book 1 (version 07), not in an official consolidation. Ministerial rules under 6.4.6.5 for non-domestic installations are not archived and are UNKNOWN. Do not infer the inspection interval from this wording; chapter 6.5 determines it.",
+          "LR5 improvement 2026-12-26: limited to domestic installations (subsection 6.4.6.4 heading and the 6.4.6.1 split between 6.4.6.4 and 6.4.6.5), quoted from the archived coordinated Book 1. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a",
+        "kind": "deadline",
+        "title": "Royal decree of 20 July 2026 amending AREI Book 3 chapter 7.1 (NUMAC 2026005788): enters into force on 1 October 2026, the first day of the second month after its publication in the Belgian Official Gazette of 10 August 2026 (art. 36)",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "arei-amendment-royal-decree-2026-07-20",
+            "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+            "passageId": "p-22a5f98a03a3ce1da345486c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op de eerste dag van de tweede maand na die waarin het is bekendgemaakt in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e2",
+            "sourceId": "arei-amendment-royal-decree-2026-07-20",
+            "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+            "passageId": "p-b0944917b2c6e77705a46f36",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Publicatie: 10 augustus 2026"
+          },
+          {
+            "id": "e3",
+            "sourceId": "arei-amendment-royal-decree-2026-07-20",
+            "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+            "passageId": "p-b0944917b2c6e77705a46f36",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Inwerkingtreding : 10 augustus 2026"
+          },
+          {
+            "id": "e4",
+            "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+            "sourceSha256": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c",
+            "passageId": "p-d98e891945eb14fc361af3fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "BELGISCH STAATSBLAD \u2014 10.08.2026 \u2014 MONITEUR BELGE 42221"
+          },
+          {
+            "id": "e5",
+            "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+            "sourceSha256": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c",
+            "passageId": "p-167b966a860b20681e9a22bf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 36. Dit besluit treedt in werking op de eerste dag van de tweede"
+          }
+        ],
+        "actor": {
+          "text": "Royal decree of 20 July 2026 amending parts of chapter 7.1 of AREI Book 3 (installations for the transmission and distribution of electrical energy), NUMAC 2026005788.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Enters into force on the first day of the second month after the month in which it is published in the Belgian Official Gazette (art. 36).",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Published in the Belgian Official Gazette of 10 August 2026, so in force from 1 October 2026.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "The Justel header field 'Inwerkingtreding : 10 augustus 2026' repeats the publication date; it is database metadata and does not displace art. 36.",
+            "evidenceIds": [
+              "e3",
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Research package rq-edaf4f19e610056a7f5a14b304891048; Royal Decree of 20 July 2026, NUMAC 2026005788. Book 3 chapter 7.1 concerns electricity transmission and distribution installations; not general building wiring.",
+          "The publication date rests on the archived Justel record and on an archived excerpt of the Gazette issue (PDF pages 13 to 26 of a copy hosted by a third party, registry status SECONDARY_SOURCE), whose page header reads 10.08.2026 and whose art. 36 matches the Justel text in Dutch and French. No other commencement or transitional provision was found in the archived Justel text of arts. 1 to 37. Corrigenda and later amendments are not archived and were not verified.",
+          "No executable rule. Empty collections do not imply absence.",
+          "LR5 improvement 2026-12-26: restated as the commencement rule of art. 36 with the Gazette publication of 10 August 2026 (1 October 2026); the Justel 'Inwerkingtreding' field is recorded as metadata only. Not yet independently reviewed."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "createdAt": "2026-12-26T04:16:44Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
