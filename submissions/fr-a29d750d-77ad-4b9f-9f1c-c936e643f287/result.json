@@ -1,0 +1,614 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-089d5b597c03b86307b499af",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "startedAt": "2026-12-26T03:59:52Z",
+  "completedAt": "2026-12-26T04:18:31Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b"
+    },
+    {
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45"
+    },
+    {
+      "sourceId": "public-road-code-royal-decree-2024",
+      "sourceSha256": "49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce"
+    }
+  ],
+  "assigned": [
+    "lk-3e599a14-74a4-4a18-8af9-e2880215f5a4",
+    "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+    "lk-701232c8-d32c-4d21-894b-ed1a1836671c",
+    "lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef",
+    "lk-ec4f6e84-7a33-4b69-98a8-d7440ad4c748"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3e599a14-74a4-4a18-8af9-e2880215f5a4",
+      "inputSha256": "7b874a3d0f230956a57db9e50234c388a79262b2be9c4e7b9ad6fb876c64ffbd",
+      "outputSha256": "c5c778dcff7881185920b5bc64e93cad39500addf826822e82217a5c1dabb4ed",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the art. 30 load-arrangement duty with the art. 40 immobilisation rule. Art. 40 is a separate, independently amendable consequence with its own trigger (breach of arts. 30-34, art. 39 on bicycle trailers, or the 1968 mass rules) and is filed under /timing. Distinct trigger and consequence need their own record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) art. 30 load arrangement and securing (§§ 1-6) and (b) art. 40 duty to unload, unhitch or put away the vehicle at the nearest place on breach of arts. 30-34, 39 or the mass rules, otherwise detention; keep this record as SPLIT with successor edges.",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both reviews agree and the text supports them. Art. 40 (p-620a91b8a870e2da896bd3db) is a separate article with its own trigger: a breach of arts. 30-34 or art. 39, and by its second paragraph of the mass provisions of the royal decree of 15 March 1968, wider than art. 30 (p-bf9c4c7d1ef43d4e9de7ff64). Split into lk-f18b2aac-101e-4421-a04d-9225c4a36db4 (art. 30 §§ 1-6) and lk-06606e95-c01c-449c-804b-c7978491d6fa (art. 40, with a DEPENDS_ON edge to the art. 30 successor); original marked SPLIT with successorIds, both successors carry SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-620a91b8a870e2da896bd3db",
+            "p-bf9c4c7d1ef43d4e9de7ff64",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 49 also exempts federal and local police and armed-forces vehicles from arts. 30-34 where incompatible with their nature or use, and art. 48 exempts priority vehicles using blue lights and siren from the decree (except arts. 4-5); only art. 47 is listed.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add arts. 48 and 49 as exceptions (passages p-65e16fc07833258e45481ac0, p-a164929194ad5925de1c17d5).",
+          "resolutionNote": "Accepted. Art. 48 (p-65e16fc07833258e45481ac0) makes the decree inapplicable, except arts. 4-5, to priority vehicles using blue lights and the special sound device, and art. 49 (p-a164929194ad5925de1c17d5) exempts police and armed-forces vehicles from arts. 30-34 where incompatible. Both quoted and listed as exceptions in lk-f18b2aac-101e-4421-a04d-9225c4a36db4; art. 48 also in lk-06606e95-c01c-449c-804b-c7978491d6fa, arts. 47 and 49 noted there as limiting the trigger.",
+          "resolutionEvidence": [
+            "p-65e16fc07833258e45481ac0",
+            "p-a164929194ad5925de1c17d5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f3] The title states art. 30 § 1 3°, 5°, 6° and §§ 4-6 (noise, open doors, extendable supports), but these parts are not quoted in the evidence; they are in the cited passage p-bf9c4c7d1ef43d4e9de7ff64.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote the remaining § 1 points and §§ 4-6 in the successor record.",
+          "resolutionNote": "Accepted. Art. 30 § 1, 3°, 5° and 6° and §§ 4-6 are now quoted in lk-f18b2aac-101e-4421-a04d-9225c4a36db4 from p-bf9c4c7d1ef43d4e9de7ff64 and cited in the action; the limitation saying only some conditions are quoted is not carried over.",
+          "resolutionEvidence": [
+            "p-bf9c4c7d1ef43d4e9de7ff64"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 40 is a separate immobilisation rule whose scope (breach of arts. 30-34, 39 and the mass rules of the royal decree of 15 March 1968) is wider than art. 30; joining it to the art. 30 load-securing duty makes the record compound and misplaces an enforcement consequence in timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ],
+          "proposedCorrection": "Keep this record to art. 30 (§§ 1-6) and move art. 40 into its own record with its full scope.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; same as the other review's atomicity finding. The art. 40 immobilisation rule is now its own record lk-06606e95-c01c-449c-804b-c7978491d6fa with its full trigger (arts. 30-34, 39 and the 1968 mass rules) as conditions, not timing; lk-f18b2aac-101e-4421-a04d-9225c4a36db4 holds art. 30 §§ 1-6.",
+          "resolutionEvidence": [
+            "p-620a91b8a870e2da896bd3db",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The title states the art. 30 § 4 (noise) and § 5 (open doors fixed within the outline) duties, but no evidence quote supports them.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add quotes for art. 30 §§ 4-6 or remove them from the title.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted. Art. 30 §§ 4-6 (noise, open doors fixed within the outline, extendable load support) are quoted in lk-f18b2aac-101e-4421-a04d-9225c4a36db4 from p-bf9c4c7d1ef43d4e9de7ff64.",
+          "resolutionEvidence": [
+            "p-bf9c4c7d1ef43d4e9de7ff64"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f3] Art. 49 (police and armed-forces vehicles, where incompatible) and art. 48 (priority vehicles using blue lights) also disapply arts. 30-34; not construction-relevant but the exceptions list names only art. 47.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention arts. 48 and 49 in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Arts. 48 and 49 are quoted and listed as exceptions in lk-f18b2aac-101e-4421-a04d-9225c4a36db4 (p-65e16fc07833258e45481ac0, p-a164929194ad5925de1c17d5).",
+          "resolutionEvidence": [
+            "p-65e16fc07833258e45481ac0",
+            "p-a164929194ad5925de1c17d5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf9c4c7d1ef43d4e9de7ff64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-620a91b8a870e2da896bd3db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b92dc41e6055b2e204862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e16fc07833258e45481ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a164929194ad5925de1c17d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6762ca3144d028b8f36710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0f2cf87c1dd2beaea7b65b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 15 March 1968 (general technical regulation for motor vehicles and trailers), mass provisions: not archived with this source, not read.",
+        "Belgian Official Gazette text of the Flemish traffic regulation: not read; the archived Justel consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split into lk-f18b2aac-101e-4421-a04d-9225c4a36db4 (art. 30 §§ 1-6, load arrangement and securing, with arts. 47-49 exceptions) and lk-06606e95-c01c-449c-804b-c7978491d6fa (art. 40, unload, unhitch or put away on a breach, otherwise detention; DEPENDS_ON lk-f18b2aac-101e-4421-a04d-9225c4a36db4); original marked SPLIT.",
+      "successorIds": [
+        "lk-f18b2aac-101e-4421-a04d-9225c4a36db4",
+        "lk-06606e95-c01c-449c-804b-c7978491d6fa"
+      ]
+    },
+    {
+      "propositionId": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+      "inputSha256": "fcdcad8b5bbd0e9c983435119b1ec23c36ec453ccc25514e46e825b03f304776",
+      "outputSha256": "c64628e1d963296db5ed7fef9a06a0c10afff6f8a96c25fe35b7ad1b817b8976",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 16 sets three exceptions to the art. 15 parking-disc rules: § 1 where a special arrangement exists for municipal parking-card holders (card displayed instead), § 2 vehicles used by persons with a disability displaying the disability parking card (titular transported or driving), and § 3 vehicles parked in front of the entrance of a property when the registration plate is legibly displayed at the entrance. The record lists only signage as an exception and describes art. 16 in the limitations merely as a municipal-card arrangement, so the obligation is stated broader than the law.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the three art. 16 exceptions with quotes from p-b2ce302adbbd2f976e6f4d26 and correct the limitation describing art. 16.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviews agree and the text supports them. Art. 16 (p-b2ce302adbbd2f976e6f4d26) disapplies art. 15 in three cases: § 1 a special arrangement for municipal parking-card holders (card displayed, replaces the disc), § 2 vehicles used by persons with a disability displaying the card (only with the holder transported or driving), § 3 vehicles parked in front of a property entrance with the registration legibly displayed there. Quoted as e8-e13, the art. 2, 1° definition of the municipal parking card as e17, all three added as exceptions; the limitation that described art. 16 only as a municipal-card arrangement was rewritten.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e17",
+            "p-b2ce302adbbd2f976e6f4d26"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 15 § 2 third paragraph also prohibits showing incorrect indications on the disc, and art. 19 § 1 second paragraph requires the disc under art. 15 where a parking meter is out of order; neither is mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention them or state they are not covered.",
+          "resolutionNote": "Accepted. Art. 15 § 2, third paragraph (no incorrect indications, e15) is in the title and action; art. 19 § 1, second paragraph (disc under art. 15 where a meter or machine is out of order, e16) is a new condition.",
+          "resolutionEvidence": [
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 16 disapplies the art. 15 parking-disc rules where a special arrangement exists for holders of a municipal parking card (§ 1, the card then replaces the disc), for vehicles displaying a disability parking card (§ 2) and for vehicles parked in front of a property entrance showing their registration (§ 3); the record states the disc duty without these exceptions, and the municipal card is directly relevant to contractor parking.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 16 §§ 1-3 as exceptions with quotes from p-b2ce302adbbd2f976e6f4d26; note art. 23 (licence-plate based control) in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; same as the other review's art. 16 finding: the three art. 16 exceptions are added with quotations e8-e13 and e17. Art. 23 was not read for this correction and is not cited.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e17"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 15 § 2 third paragraph also prohibits showing incorrect indications on the disc; and where there is no windscreen the disc goes on the front of the vehicle.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally add both points.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. The prohibition of incorrect indications (e15) and the rule that the disc goes on the front of the vehicle where there is no windscreen (e14) are in the title and action.",
+          "resolutionEvidence": [
+            "e14",
+            "e15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7cb2155b23c965f37f6604c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9edebcbea145579c61781777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ce302adbbd2f976e6f4d26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-908e323813b6c59e95cc188f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Municipal parking regulations: not archived, not read.",
+        "Belgian Official Gazette text of the Flemish traffic regulation: not read; the archived Justel consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-26: art. 16 §§ 1-3 exceptions, art. 15 no-windscreen and incorrect-indication rules and art. 19 § 1 out-of-order meter rule added; stale encoding and royal-decree notes corrected; formal review set to null because it no longer binds the new digest."
+    },
+    {
+      "propositionId": "lk-701232c8-d32c-4d21-894b-ed1a1836671c",
+      "inputSha256": "3f4c68209b3376ea684eefd85ae31f2eb8ef466d7af6f1aa10d2a5b80a831805",
+      "outputSha256": "d114330528e8ee20f53898d73f483aa3325da8d5936dd3c30605035b5f9d6485",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins art. 7 (number and position of escort vehicles by dimension, mass and manoeuvre thresholds) with art. 6/1 (escort may only be done by a recognised escort company with recognised escorts and liability insurance). Art. 6/1 has a different actor (the escort company) and was inserted and is amendable separately (BVR 30 October 2020, in force 1 April 2022); the limitations even call it context outside the assigned passages while the title and a condition claim it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into an art. 7 threshold record and an art. 6/1 recognised-escort-company record; keep this record as SPLIT with successor edges.",
+          "evidenceIds": [
+            "e5",
+            "e13",
+            "e14"
+          ],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; verified against the text, which the other review did not contest on this point. Art. 6/1 (p-d29ffd2058d82c605b74d2fb), inserted by the decree of 30 October 2020 with effect from 1 April 2022 per the Justel note, governs who may carry out the escort (a recognised escort company) and has a different actor from art. 7 (p-fffbe15065f518d591668aab), which sets the number and position of escort vehicles. Split into lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f (art. 7) and lk-3cea8cff-72ff-411d-aee3-510ad9193933 (art. 6/1, DEPENDS_ON the art. 7 successor because it applies 'in de gevallen en onder de voorwaarden, vermeld in artikel 7'); original marked SPLIT with successorIds, successors carry SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-d29ffd2058d82c605b74d2fb",
+            "p-fffbe15065f518d591668aab",
+            "e5",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The position rule is stated only for § 1; under §§ 2 and 3 one escort vehicle drives in front and another behind, and on motorways and four-lane roads all may drive behind. The title also omits that one of the two or three escort vehicles carries the traffic coordinator.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the §§ 2-3 positions and the coordinator in each escort configuration.",
+          "resolutionNote": "Accepted. lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f states the positions for § 1 (front, rear on motorways and such four-lane roads), § 2 (one front, one rear; both may drive at the rear) and § 3 (one front, another rear; all three may drive at the rear), and the title says one escort vehicle in each configuration carries the traffic coordinator (quotations e19-e24).",
+          "resolutionEvidence": [
+            "p-fffbe15065f518d591668aab"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The position condition gives only § 1 (front, or rear on motorways and four-lane roads); under §§ 2-3 one vehicle drives in front and another at the rear, and on such roads all may drive at the rear.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "Add the §§ 2-3 positions.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. The §§ 2-3 positions are conditions in lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f, quoted from p-fffbe15065f518d591668aab.",
+          "resolutionEvidence": [
+            "p-fffbe15065f518d591668aab",
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fffbe15065f518d591668aab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d29ffd2058d82c605b74d2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5735a62f2d011337dc9263ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b532059e6d54b9b4ddcafe63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f82ff2c749227bbb7adc4ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish government decree of 30 October 2020 on the recognition of escort companies and escorts: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split into lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f (art. 7 escort-vehicle thresholds and positions, with the art. 12 agricultural derogation) and lk-3cea8cff-72ff-411d-aee3-510ad9193933 (art. 6/1 recognised escort company; DEPENDS_ON lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f); original marked SPLIT.",
+      "successorIds": [
+        "lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f",
+        "lk-3cea8cff-72ff-411d-aee3-510ad9193933"
+      ]
+    },
+    {
+      "propositionId": "lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef",
+      "inputSha256": "3f8c3b5a7e00b8b463233eba4a71f070a93f3d6f4b8a6e33abdbabfd236ac736",
+      "outputSha256": "7c891b076bb8d81f0adbdc58cdec3fad462bf2926adaee34457b0289cc0cc1a5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the user's duty to designate the traffic coordinator in writing and the coordinator's duties (arts. 8-9: lead, follow route and permit, report obstacles, pre-departure checks, departure signal) with the powers of the coordinator or escort under art. 10 (may stop cross traffic, hold traffic at red lights, stop traffic on roads up to 70 km/h, prevent overtaking). Different actors and modalities (obligation versus power) in separately numbered articles need separate records.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) arts. 8-9 designation and duties of the traffic coordinator and (b) art. 10 powers of the coordinator or escort; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; verified against the text. Arts. 8-9 (p-c29bf470229fe4df0787f386, p-2d2b5e550fd4aa1f77c7d719) set the user's written designation and the coordinator's duties, while art. 10 (p-8eb248211980f1f29b602aba) gives the coordinator or escort a watching duty and powers ('is bevoegd om') to regulate traffic: a different actor set and modality in a separate article. Split into lk-5f1be6f7-c108-483e-bd34-07280ebf60ad (arts. 8-9) and lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912 (art. 10); original marked SPLIT with successorIds, successors carry SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-c29bf470229fe4df0787f386",
+            "p-2d2b5e550fd4aa1f77c7d719",
+            "p-8eb248211980f1f29b602aba"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 12 § 1 derogates from arts. 8-11 for agricultural vehicles within stated limits, and art. 8 also has the coordinator give instructions to the other drivers, with escorts working under those instructions; neither is mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Note the art. 12 derogation and the art. 8 instruction rule in the successors.",
+          "resolutionNote": "Accepted. The art. 12 § 1 derogation for agricultural vehicles (p-5735a62f2d011337dc9263ea) is an exception in both successors, and the art. 8 rules that the coordinator takes the necessary measures and instructs the other drivers, with escorts working under those directions, are in lk-5f1be6f7-c108-483e-bd34-07280ebf60ad.",
+          "resolutionEvidence": [
+            "p-5735a62f2d011337dc9263ea",
+            "p-c29bf470229fe4df0787f386"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 10, first paragraph (the coordinator or escort watches over the journey and gives road users the necessary directions) and art. 8 (coordinator takes all needed measures and instructs the other drivers; the escort follows the coordinator's directions) are not stated.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally add these duties.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. The art. 10 first-paragraph duty (watch over the journey and give road users directions) is the action of lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912; the art. 8 measures, instructions to other drivers and the escorts' work under the coordinator's directions are in lk-5f1be6f7-c108-483e-bd34-07280ebf60ad.",
+          "resolutionEvidence": [
+            "p-8eb248211980f1f29b602aba",
+            "p-c29bf470229fe4df0787f386"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c29bf470229fe4df0787f386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eb248211980f1f29b602aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5735a62f2d011337dc9263ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b532059e6d54b9b4ddcafe63",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish government decree of 30 October 2020 on the recognition of escort companies and escorts: not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split into lk-5f1be6f7-c108-483e-bd34-07280ebf60ad (arts. 8-9 designation and duties of the traffic coordinator) and lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912 (art. 10 duty and powers of the coordinator or escort); original marked SPLIT.",
+      "successorIds": [
+        "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+        "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912"
+      ]
+    },
+    {
+      "propositionId": "lk-ec4f6e84-7a33-4b69-98a8-d7440ad4c748",
+      "inputSha256": "7dd1426ec61d83e935c338a7f6f34e58d493efa009393aaa478c4d16d060cdc4",
+      "outputSha256": "2515a30725faee990dec02786ac4391bf5f311c9a340e3d966e15944c8de7123",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 12 § 2, 2° also limits to 25 km/h the vehicles referred to in art. 40 § 2 of the royal decree of 3 June 2024 when they tow more than one vehicle; the record neither states nor excludes it. Art. 50 also exempts competent persons from arts. 8-13 where their task justifies it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add § 2, 2° (or state it is not covered) and the art. 50 exemption.",
+          "resolutionNote": "Accepted. Art. 12 § 2, 2° (p-687b9e156e44b1b8bedb8d59) also limits to 25 km/h the vehicles of art. 40 § 2 of the royal decree of 3 June 2024 when they tow more than one vehicle; quoted as e7, with art. 40 §§ 1-2 of that decree (p-4dc1c75a2f5f2ae36dd0d734, including the works-contractor combinations of § 2, 2°) as e8-e10. The art. 50 exemption of competent persons (p-cc9d0a9dc66e79cdca0c12f4) is quoted (e11) and listed as an exception.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-687b9e156e44b1b8bedb8d59",
+            "p-4dc1c75a2f5f2ae36dd0d734"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 12 § 2, 2° in the cited passage also limits to 25 km/h the vehicles in art. 40 § 2 of the royal decree of 3 June 2024 when towing more than one vehicle; that list includes combinations used by works contractors between their base and the site or between sites (art. 40 § 2, 2°). The record presents the 25 km/h limit as applying only to emergency or auxiliary coupling and omits this construction-specific limb without saying so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4"
+          ],
+          "proposedCorrection": "Add art. 12 § 2, 2° with a quote, citing art. 40 § 2, 2° of the royal decree of 3 June 2024 (p-4dc1c75a2f5f2ae36dd0d734) as context.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted; both reviews agree and the text supports them. The title, actor, condition and quantity now include art. 12 § 2, 2° (e7) and identify the works-contractor combinations between base and site or between sites in art. 40 § 2, 2° of the royal decree of 3 June 2024 (e10), with that decree described as context.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-4dc1c75a2f5f2ae36dd0d734"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 50 (competent persons where their task justifies it) and art. 48 (priority vehicles) also disapply art. 12; not construction-relevant.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 50 (e11) and art. 48 (e12, priority vehicles using blue lights and the special sound device) are listed as exceptions.",
+          "resolutionEvidence": [
+            "e11",
+            "e12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687b9e156e44b1b8bedb8d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dc1c75a2f5f2ae36dd0d734",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9d0a9dc66e79cdca0c12f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e16fc07833258e45481ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b92dc41e6055b2e204862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 15 March 1968 (technical regulation): not archived with this source, not read.",
+        "Belgian Official Gazette text of the Flemish traffic regulation: not read; the archived Justel consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-26: art. 12 § 2, 2° (25 km/h for art. 40 § 2 combinations of the royal decree of 3 June 2024 towing more than one vehicle) and the art. 50 and 48 exemptions added; stale encoding and royal-decree notes corrected; formal review set to null because it no longer binds the new digest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10336 propositions, worktree at main 380015697522 with the five corrections and 6 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10336 records, 4755 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-76ba4b61-6d09-4818-9dfd-950203d056e0 and validate.history fr-a4c61b68-22fb-486a-9218-2a02fba9976a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 11 records at main 380015697522, 0 errors, all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-089d5b597c03b86307b499af, fence 3200 (scope improvement:lp-64a9f16a0affc707ab4c8d21), routed by improvement.plan fr-2c89b92a-10f5-4f28-8ba6-b4a38da33978. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings on the five IMPROVE records resolved, none dismissed. No Machinery Directive record is in the package. Splits: lk-3e599a14 into lk-f18b2aac-101e-4421-a04d-9225c4a36db4 and lk-06606e95-c01c-449c-804b-c7978491d6fa; lk-701232c8 into lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f and lk-3cea8cff-72ff-411d-aee3-510ad9193933; lk-b019e1cd into lk-5f1be6f7-c108-483e-bd34-07280ebf60ad and lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912 (successors review null, no secondOpinions). No typed edge in the corpus points to any of the three split originals. Twins not edited (outside this package): lk-37120b31-b638-4e78-bfa9-6b0f24cf97c9, lk-7faacbf9-6c11-48bb-bd1b-800657e38c73, lk-e5a094e3-91fe-4a62-93a4-846724783c13, lk-6730e5c5-2edd-4a33-a6f4-4cde93fe18f7 and lk-a4759219-47fb-4299-8358-b44829055791 keep the stale Flemish traffic regulation note that the extraction uses a replacement character (the current extraction decodes the Latin-1 HTML); the first three also say the royal decree of 3 June 2024 is not archived, though public-road-code-royal-decree-2024 is. REMARKS follow-up: lk-659d6326-0e96-4d4c-9ad9-f20680af6659 counts a lead time in working days without the art. 1, 3° definition of the 2013 decree ('werkdag' excludes Saturdays, Sundays and official holidays), which could mislead about a date."
+}
