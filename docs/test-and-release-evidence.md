@@ -189,3 +189,4 @@
 | [EV-0d93e712-048e-46d4-90e7-ddcb7e76814e](evidence/ev-0d93e712-048e-46d4-90e7-ddcb7e76814e.md#ev-0d93e712-048e-46d4-90e7-ddcb7e76814e) | The last day to answer a creditor's claim, maintenance and more toilets on the Overview, returns for pumped water in the weekly e-mail, and a note on a project billed both ways (BC82, BC57, BC80, BC88, BC10) |
 | [EV-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e](evidence/ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e.md#ev-f17ee84d-f03f-49f4-b4c6-8d1fae3d821e) | Notes about apprentices for supervisors (BC75) |
 | [EV-af96aceb-aabb-44e2-acc6-5f7358731700](evidence/ev-af96aceb-aabb-44e2-acc6-5f7358731700.md#ev-af96aceb-aabb-44e2-acc6-5f7358731700) | Papers beside an engagement and people at a company (BC4, BC11, BC36) |
+| [EV-f9d96416-82f4-4953-8708-d45a0215d8e7](evidence/ev-f9d96416-82f4-4953-8708-d45a0215d8e7.md#ev-f9d96416-82f4-4953-8708-d45a0215d8e7) | Encrypted work permits (BC4, BC36) |

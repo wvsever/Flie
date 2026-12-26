@@ -257,6 +257,8 @@ describe('the ready-to-start check (ADR 0202)', () => {
     // Another key does not open the renewal; the check still answers.
     const other = btoa('x'.repeat(32));
     const closed = await send('GET', `ready-check?date=${today}`, undefined, admin, other);
-    expect((await json<Answer>(closed)).permitRenewals).toEqual([]);
+    const answer = await json<Answer>(closed);
+    expect(answer.permitRenewals).toEqual([]);
+    expect(permits(answer)).toEqual([]);
   });
 });

@@ -187,6 +187,7 @@ import {
   setPosting,
   updateDocument,
   type DossierDeps,
+  removeWorkPermit,
 } from '../application/dossier';
 import * as agents from '../application/agents';
 import * as proposals from '../application/agent-proposals';
@@ -271,6 +272,7 @@ import { sendOfficeMail } from '../application/office-mail';
 import * as officeRegisters from '../application/office-registers';
 import { REGISTERS, type RegisterSpec } from '../domain/office-registers';
 import { D1DamagePhotoStore } from './adapters/d1-damage-photo-store';
+import { sealOlderPermits } from './adapters/d1-work-permits';
 import { D1OfficeMailLog } from './adapters/d1-office-mail-log';
 import { D1OfficeRegisterStore } from './adapters/d1-office-register-store';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
@@ -940,7 +942,7 @@ async function shownRequest(
 
 const proposalDeps = (context: Context): proposals.ProposalDeps => ({
   ...context.sites,
-  proposals: new D1AgentProposalStore(context.env.DB),
+  proposals: new D1AgentProposalStore(context.env.DB, () => recordSealer(context.env)),
 });
 
 /** Body-taking site handlers: parse JSON, run the use case, map the result. */
@@ -1046,6 +1048,10 @@ const SITE_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
+  'dossierDocument.remove': siteRead(
+    (c) => removeWorkPermit(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
   'worksite.regionalRules.get': siteRead(
     (c) => readRegionalRules(c.sites, c.actor, id(c)),
     (value) => value,
@@ -6307,7 +6313,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     purchases: new D1PurchaseStore(env.DB),
     purchaseInvoices: new D1PurchaseInvoiceStore(env.DB),
     chain: new D1ChainStore(env.DB),
-    dossier: new D1DossierStore(env.DB),
+    dossier: new D1DossierStore(env.DB, () => recordSealer(env)),
     agencyInvoices: new D1AgencyInvoiceStore(env.DB),
     invoices: new D1InvoiceStore(env.DB),
     taxCodes: new D1TaxCodeStore(env.DB),
@@ -6652,6 +6658,7 @@ export default {
     // The weekly e-mail about the office's own dates (BC67, ADR 0137), after the other reminders.
     const paperMails =
       paperReminders.run === 'done' ? paperReminders.sent + paperReminders.failed : 0;
+    const sealer = await recordSealer(env);
     const officeMail = await sendOfficeMail({
       choices: nightlySites.choices,
       paperworkSources: {
@@ -6662,7 +6669,7 @@ export default {
           demo !== 'misconfigured' && signInProviders(env).offered.length > 0,
         ),
       },
-      log: new D1OfficeMailLog(env.DB, new D1InspectionVisitStore(env.DB, await recordSealer(env))),
+      log: new D1OfficeMailLog(env.DB, new D1InspectionVisitStore(env.DB, sealer), sealer),
       mail: nightlySites.mail,
       company: () => deps.store.getCompany(),
       clock: deps.clock,
@@ -6692,5 +6699,11 @@ export default {
         auditEvents: kept.records?.audit?.deleted ?? null,
       }),
     );
+    // Work permits from before they were encrypted (ADR 0209), after retention deleted what may
+    // go. A night that sent the weekly e-mail has no calls to D1 left for it; the next one does it.
+    // Counts only.
+    if (officeMail.run === 'done') return;
+    const sealed = await sealOlderPermits(env.DB, sealer);
+    console.log(JSON.stringify({ level: 'info', message: 'work permits sealed', ...sealed }));
   },
 } satisfies ExportedHandler<Env>;

@@ -33,9 +33,22 @@ export interface OnwardSubcontracting {
   readonly projectLabel: string;
 }
 
+/** A work permit the installation's key does not open. */
+export interface UnreadablePermit {
+  readonly id: string;
+  readonly workerId: string;
+}
+
 export interface DossierStore {
-  /** Current documents of active workers and active employers. */
-  list(): Promise<DossierDocument[]>;
+  /**
+   * Current documents of active workers and active employers. A work permit is kept encrypted (ADR
+   * 0209); one that does not open is named apart, so the rest of the dossier still shows. The other
+   * readings throw `UnreadableRecord` or `MissingRecordKey` instead of leaving one out silently.
+   */
+  list(): Promise<{
+    readonly documents: DossierDocument[];
+    readonly unreadable: UnreadablePermit[];
+  }>;
   get(id: string): Promise<DossierDocument | null>;
   /** Documents of this worker or employer that are not withdrawn. */
   countCurrent(subject: {
@@ -51,6 +64,8 @@ export interface DossierStore {
     expectedVersion: number,
     now: string,
   ): Promise<boolean>;
+  /** Deletes a work permit for good, also without the key; false when there is none by that id. */
+  removePermit(actorId: string, id: string, now: string): Promise<boolean>;
   onwardSubcontracting(): Promise<OnwardSubcontracting[]>;
   /**
    * Current documents of the given workers and employers, leaving out inactive workers and
@@ -142,6 +157,7 @@ export async function readDossier(
 ): Promise<
   Result<{
     readonly documents: DossierDocument[];
+    readonly unreadablePermits: readonly UnreadablePermit[];
     readonly onwardSubcontracting: OnwardSubcontracting[];
     /** Null while the company has not switched the choice on (ADR 0045). */
     readonly limosaSeen: readonly LimosaSeen[] | null;
@@ -149,13 +165,14 @@ export async function readDossier(
 > {
   const allowed = dossierAdministrator(actor);
   if (!allowed.ok) return allowed;
-  const [documents, onwardSubcontracting, seen] = await Promise.all([
+  const [{ documents, unreadable }, onwardSubcontracting, seen] = await Promise.all([
     deps.dossier.list(),
     deps.dossier.onwardSubcontracting(),
     limosaSeenDays(deps),
   ]);
   return ok({
     documents,
+    unreadablePermits: unreadable,
     onwardSubcontracting,
     limosaSeen:
       seen === null ? null : [...seen].map(([engagementId, seenOn]) => ({ engagementId, seenOn })),
@@ -243,6 +260,9 @@ export async function updateDocument(
   if (current.withdrawnOn !== null) return fail({ kind: 'conflict', reason: 'withdrawn' });
   const read = readDocument(body, current.workerId === null ? 'employer' : 'worker', current);
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  // A work permit is kept apart, encrypted (ADR 0209), so neither becomes the other.
+  if ((read.fields.kind === 'work-permit') !== (current.kind === 'work-permit'))
+    return fail({ kind: 'invalid', field: 'kind', reason: 'not-allowed' });
   const checkChanged = read.fields.checkedOn !== current.checkedOn;
   const document: DossierDocument = {
     ...current,
@@ -257,6 +277,23 @@ export async function updateDocument(
   if (!(await deps.dossier.update(allowed.value.userId, document, version, deps.clock.now())))
     return fail({ kind: 'conflict', reason: 'stale-version' });
   return ok(document);
+}
+
+/**
+ * Deletes a work permit for good (ADR 0209), also when the key is missing. Every other document is
+ * withdrawn instead, so an id of one answers 404 like an unknown id.
+ */
+export async function removeWorkPermit(
+  deps: DossierDeps,
+  actor: Actor | null,
+  id: string,
+): Promise<Result<{ readonly removed: true }>> {
+  const allowed = dossierAdministrator(actor);
+  if (!allowed.ok) return allowed;
+  return UUID.test(id) &&
+    (await deps.dossier.removePermit(allowed.value.userId, id, deps.clock.now()))
+    ? ok({ removed: true })
+    : fail({ kind: 'not-found' });
 }
 
 /** Records how a worker is engaged: unknown, domestic, posted to Belgium or exempt. */

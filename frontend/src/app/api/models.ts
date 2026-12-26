@@ -185,6 +185,8 @@ export interface DossierDocument {
 
 export interface DossierAnswer {
   readonly documents: readonly DossierDocument[];
+  /** Work permits the installation's key does not open (ADR 0209); absent from an older server. */
+  readonly unreadablePermits?: readonly { readonly id: string; readonly workerId: string }[];
   readonly onwardSubcontracting: readonly {
     readonly employerId: string;
     readonly projectId: string;

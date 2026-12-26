@@ -24,7 +24,7 @@ The rules, read in the saved texts:
 
 ## Consequences
 
-- **The permit's own reference and dates stay in `dossier_documents`,** which Flie does not encrypt itself. That record was accepted on 3 December 2026, before the owner's condition. Moving it is a separate decision.
+- **The permit's own reference and dates** were first left in `dossier_documents`, not encrypted by Flie. [ADR 0209](0209-encrypted-work-permits.md) moves them to an encrypted table.
 - The end of a Dimona is not recorded, although it has its own term (art. 9).
 - A list of who has no reference is only as good as what the office typed.
 

@@ -93,6 +93,7 @@ export type RouteId =
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
+  | 'dossierDocument.remove'
   | 'worksite.dossier.get'
   | 'worksite.regionalRules.get'
   | 'agencyInvoices.get'
@@ -936,7 +937,10 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
-  { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
+  {
+    path: '/dossier-documents/:id',
+    methods: { PATCH: 'dossierDocument.update', DELETE: 'dossierDocument.remove' },
+  },
   {
     path: '/worksites/:id/regional-rules',
     methods: { GET: 'worksite.regionalRules.get' },

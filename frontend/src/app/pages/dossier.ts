@@ -77,6 +77,8 @@ interface WorkerLine {
   readonly long: LongPosting | null;
   /** Safety qualifications (BC8, ADR 0039). */
   readonly safety: readonly SafetyQualification[];
+  /** Ids of work permits that cannot be decrypted (ADR 0209). */
+  readonly unreadable: readonly string[];
   /** The Dimona reference and the permit's renewal (ADR 0202); null while not kept or asked. */
   readonly dimona: readonly PaperLine[] | null;
   readonly renewal: readonly PaperLine[] | null;
@@ -349,6 +351,7 @@ interface WithholdingLine {
                 [documents]="line.documents"
                 [kinds]="workerKinds"
                 [workerId]="line.worker.id"
+                [unreadable]="line.unreadable"
                 [today]="today()"
                 (changed)="reload()"
               />
@@ -492,6 +495,9 @@ export class Dossier implements OnInit {
             engagement,
             startsLater,
             documents: own,
+            unreadable: (this.dossier().unreadablePermits ?? []).flatMap((permit) =>
+              permit.workerId === worker.id ? [permit.id] : [],
+            ),
             limosaSeenOn,
             // For work not started yet, what will hold on its first day.
             questions: adviserQuestions(

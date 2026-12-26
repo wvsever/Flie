@@ -519,7 +519,8 @@ export async function readyCheckInputs(
     deps.store.listWorkers(),
     deps.store.listEngagements(),
     workerIds.size === 0 ? Promise.resolve([]) : deps.store.listEmployers(),
-    workerIds.size === 0 ? Promise.resolve([]) : deps.dossier.list(),
+    // A permit that does not open is left out: without the key the check says nothing about one.
+    workerIds.size === 0 ? [] : deps.dossier.list().then(({ documents }) => documents),
     siteIds.length === 0 ? Promise.resolve([]) : deps.store.listWorksites(siteIds),
     siteIds.length === 0 ? Promise.resolve([]) : deps.permits.list(siteIds),
     workerIds.size === 0 ? Promise.resolve([]) : deps.safety.listForWorkers([...workerIds]),

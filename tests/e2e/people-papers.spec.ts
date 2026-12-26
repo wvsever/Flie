@@ -112,10 +112,18 @@ test('the office keeps encrypted papers and people in the dossier, once switched
   if (process.env['E2E_SCREENS'] === '1')
     await page.screenshot({ path: testInfo.outputPath('people-papers.png'), fullPage: true });
 
+  // The permit itself is stored encrypted too, and can be removed (ADR 0209).
+  const crew = page.locator('.worker').filter({ hasText: posted });
+  const permit = crew.locator('flie-dossier-documents .row').filter({ hasText: 'Work permit' });
+  await expect(permit).toHaveCount(1);
+
   for (const card of [contacts, partners, renewal, dimona]) {
     await card.getByRole('button', { name: /^Remove/ }).click();
     await card.getByRole('button', { name: /^Yes, remove/ }).click();
     await expect(card).toContainText('Nothing recorded yet.');
   }
+  await permit.getByRole('button', { name: /^Remove/ }).click();
+  await permit.getByRole('button', { name: /^Yes, remove/ }).click();
+  await expect(permit).toHaveCount(0);
   await setCompanyChoices(baseURL, Object.fromEntries(CHOICES.map((choice) => [choice, false])));
 });

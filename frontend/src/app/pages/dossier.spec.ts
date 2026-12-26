@@ -305,6 +305,36 @@ describe('Dossier', () => {
     http.verify();
   });
 
+  it('removes a work permit after a second press, also one that cannot be decrypted', async () => {
+    const permit = document({ workerId: 'w1', kind: 'work-permit' });
+    const a1 = document({ workerId: 'w1' });
+    const { fixture, http, root, text, answer } = await render({
+      documents: [permit, a1],
+      unreadablePermits: [{ id: 'lost', workerId: 'w2' }],
+      onwardSubcontracting: [],
+    });
+    expect(text()).toContain('Flie cannot decrypt this permit');
+    const removals = () => [
+      ...root.querySelectorAll<HTMLButtonElement>('button[aria-label^="Remove"]'),
+    ];
+    // The A1 certificate is only withdrawn.
+    expect(removals()).toHaveLength(2);
+    const lost = root.querySelector<HTMLButtonElement>('[data-unreadable] button');
+    lost?.click();
+    await settle(fixture);
+    http.expectNone('/api/v1/dossier-documents/lost');
+    expect(removals()).toHaveLength(1);
+    root.querySelector<HTMLButtonElement>('[data-unreadable] button')?.click();
+    await settle(fixture);
+    const request = http.expectOne('/api/v1/dossier-documents/lost');
+    expect(request.request.method).toBe('DELETE');
+    request.flush({ removed: true });
+    await settle(fixture);
+    answer({ documents: [permit, a1], unreadablePermits: [], onwardSubcontracting: [] });
+    await settle(fixture);
+    expect(root.querySelector('[data-unreadable]')).toBeNull();
+  });
+
   it('lists a worker whose engagement starts within 30 days, so documents can be recorded before work', async () => {
     const later = (id: string, name: string, days: number): Worker => {
       const base = worker(id, name, SUB.id, 'posted');

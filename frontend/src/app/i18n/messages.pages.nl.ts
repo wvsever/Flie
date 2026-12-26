@@ -4675,6 +4675,8 @@ export const pagesNl: PageMessages = {
   'dossier.withdraw': 'Intrekken',
   'dossier.withdrawOf': '{document} intrekken',
   'dossier.none': 'Geen documenten ingevuld.',
+  'dossier.unreadable':
+    'Flie kan deze vergunning niet ontcijferen: de sleutel van deze installatie ontbreekt of is niet dezelfde als bij het bewaren. Je kunt ze wel verwijderen.',
   'dossier.add': 'Een document toevoegen',
   'dossier.addButton': 'Toevoegen',
   'dossier.kind': 'Document',

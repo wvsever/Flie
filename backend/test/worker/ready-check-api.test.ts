@@ -213,10 +213,12 @@ describe('the ready-to-start check reads', () => {
         validUntil: null,
       },
     ]) {
-      const response = await post('/dossier-documents', {
-        id: crypto.randomUUID(),
-        workerId: ROBIN,
-        ...document,
+      // A work permit is stored encrypted (ADR 0209).
+      const response = await call('/api/v1/dossier-documents', {
+        method: 'POST',
+        cookie: admin,
+        env: { OFFICIAL_ID_KEY: btoa('k'.repeat(32)) },
+        body: { id: crypto.randomUUID(), workerId: ROBIN, ...document },
       });
       expect(response.status, await response.clone().text()).toBe(201);
     }

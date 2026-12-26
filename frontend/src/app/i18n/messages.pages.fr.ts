@@ -4721,6 +4721,8 @@ export const pagesFr: PageMessages = {
   'dossier.withdraw': 'Retirer',
   'dossier.withdrawOf': 'Retirer {document}',
   'dossier.none': 'Aucun document renseigné.',
+  'dossier.unreadable':
+    'Flie ne peut pas déchiffrer ce permis : la clé de l’installation manque ou n’est pas celle de l’enregistrement. Vous pouvez toujours le supprimer.',
   'dossier.add': 'Ajouter un document',
   'dossier.addButton': 'Ajouter',
   'dossier.kind': 'Document',

@@ -4587,6 +4587,8 @@ export const pagesEn = {
   'dossier.withdraw': 'Withdraw',
   'dossier.withdrawOf': 'Withdraw {document}',
   'dossier.none': 'No documents recorded.',
+  'dossier.unreadable':
+    'Flie cannot decrypt this permit: the installation’s key is missing or not the one it was saved with. You can still remove it.',
   'dossier.add': 'Add a document',
   'dossier.addButton': 'Add',
   'dossier.kind': 'Document',

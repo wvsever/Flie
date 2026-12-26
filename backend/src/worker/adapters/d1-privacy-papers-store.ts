@@ -26,7 +26,7 @@ const HOLDS: Readonly<Record<string, readonly string[]>> = {
   payRecords: ['wage_categories', 'travel_days', 'supplement_hours', 'own_tools'],
   safety: ['safety_qualifications', 'welcome_records', 'workstation_sheets'],
   accidents: ['accident_log'],
-  dossier: ['dossier_documents', 'lending_notes'],
+  dossier: ['dossier_documents', 'sealed_work_permits', 'lending_notes'],
   attendance: ['official_submissions'],
   customers: ['customers'],
   invoices: ['invoices'],

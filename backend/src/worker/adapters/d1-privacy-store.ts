@@ -587,19 +587,25 @@ const SECTIONS: readonly Section[] = [
     // The dossier (BC4, ADR 0031): the documents recorded for this person, withdrawn ones too.
     name: 'dossierDocuments',
     by: 'worker',
+    // Its work permits (ADR 0209).
+    opens: 'sealed_work_permits.sealed',
     sql: `SELECT id, kind, label, reference, issuing_country AS issuingCountry,
             valid_from AS validFrom, valid_until AS validUntil, note, checked_on AS checkedOn,
-            withdrawn_on AS withdrawnOn
-          FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
+            withdrawn_on AS withdrawnOn, NULL AS sealed
+          FROM dossier_documents WHERE worker_id = ?1
+          UNION ALL SELECT id, 'work-permit', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, sealed
+          FROM sealed_work_permits WHERE worker_id = ?1 ORDER BY validFrom`,
   },
   {
     // What the company's agents propose about them and still waits (ADR 0071).
     name: 'agentProposals',
     by: 'worker',
+    opens: 'sealed_permit_proposals.sealed',
     sql: `SELECT p.id, a.display_name AS agent, p.kind, p.label, p.reference,
             p.issuing_country AS issuingCountry, p.valid_from AS validFrom,
-            p.valid_until AS validUntil, p.source, p.created_at AS createdAt
+            p.valid_until AS validUntil, p.source, p.created_at AS createdAt, s.sealed
           FROM agent_proposals p JOIN agents a ON a.id = p.agent_id
+          LEFT JOIN sealed_permit_proposals s ON s.id = p.id
           WHERE p.worker_id = ?1 ORDER BY p.created_at`,
   },
   {
@@ -848,11 +854,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
     // Without the key the export still says that the record exists and could not be read.
     return Promise.all(
       rows.map(async ({ sealed, ...row }) => {
-        const facts = await sealer?.open(scope, String(row['id']), String(sealed));
-        return {
-          ...row,
-          ...(typeof facts === 'object' && facts !== null ? facts : { unreadable: true }),
-        };
+        // Null where only some records are encrypted, such as the dossier (ADR 0209).
+        if (typeof sealed !== 'string') return row;
+        const facts = await sealer?.open(scope, String(row['id']), sealed);
+        if (typeof facts !== 'object' || facts === null) return { ...row, unreadable: true };
+        const all: Record<string, unknown> = { ...row, ...facts };
+        // Another member's id, as in the dossier's other documents.
+        delete all['checkedBy'];
+        return all;
       }),
     );
   }
@@ -1134,6 +1143,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
+      this.db.prepare('DELETE FROM sealed_work_permits WHERE worker_id = ?1').bind(w),
       // What an agent proposed about them (ADR 0071); decided proposals no longer name anyone.
       this.db.prepare('DELETE FROM agent_proposals WHERE worker_id = ?1').bind(w),
       // Photos of snags they took (BC19, ADR 0040); the snags themselves stay, signed by the label.

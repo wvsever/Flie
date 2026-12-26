@@ -27,6 +27,7 @@ export function execStatements(sql: string): string {
 export async function resetDatabase(): Promise<void> {
   await env.DB.batch(
     [
+      'sealed_permit_proposals',
       'agent_proposals',
       'damage_photos',
       'damage_files',
@@ -155,6 +156,7 @@ export async function resetDatabase(): Promise<void> {
       'apprentices',
       'sealed_worker_records',
       'sealed_employer_records',
+      'sealed_work_permits',
       'vehicle_paper_reminders',
       'vehicle_papers',
       'quotation_tenders',

@@ -37,6 +37,7 @@ import type {
   SweepRecord,
 } from '../../application/retention-ports';
 import { CLEAR_PROPOSAL } from './d1-agent-proposal-store';
+import { CLEAR_SEALED_PROPOSALS } from './d1-work-permits';
 
 /** Where the record an audit event describes lives; looked up by primary key. */
 const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
@@ -1133,6 +1134,8 @@ export class D1RetentionStore implements RetentionStore {
                         WHERE state = 'waiting' AND created_at < ?2 LIMIT ?3)`,
         )
         .bind(now, waitingBefore, limit),
+      // What an encrypted one said goes too (ADR 0209).
+      this.db.prepare(CLEAR_SEALED_PROPOSALS),
       // A null cutoff matches nothing.
       this.db
         .prepare(

@@ -2835,11 +2835,22 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [documents, onwardSubcontracting, limosaSeen]
+                required: [documents, unreadablePermits, onwardSubcontracting, limosaSeen]
                 properties:
                   documents:
                     type: array
                     items: { $ref: '#/components/schemas/DossierDocument' }
+                  unreadablePermits:
+                    type: array
+                    description: >-
+                      Work permits that the installation's key does not open (ADR 0209). They can only be removed.
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [id, workerId]
+                      properties:
+                        id: { type: string, format: uuid }
+                        workerId: { type: string, format: uuid }
                   onwardSubcontracting:
                     type: array
                     items:
@@ -2871,7 +2882,8 @@ paths:
         A worker's kinds are limosa, a1, work-permit and qualification; an employer's liability-insurance,
         accident-insurance, ten-year-insurance, recognition and other (422). A qualification and another document
         need a label, a ten-year insurance and a recognition may have one, and only an A1 has an issuing country. At most 20 current documents per worker or employer (409 too-many-documents). The id is
-        chosen by the client: the same request again answers 200.
+        chosen by the client: the same request again answers 200. A work permit is stored encrypted (ADR 0209): 503
+        personal-data-key-missing without a key.
       requestBody:
         required: true
         content:
@@ -2910,6 +2922,7 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /dossier-documents/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -2940,6 +2953,17 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkPermit
+      summary: Deletes a work permit for good, also without the encryption key (ADR 0209).
+      description: >-
+        Administrators only. Any other document is withdrawn instead, so its id answers 404 here. The audit keeps that
+        a permit was there, never what it said.
+      responses:
+        '200': { description: Deleted. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /agency-invoices:
     get:
       operationId: getAgencyInvoiceWeek
