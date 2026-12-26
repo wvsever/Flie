@@ -1,0 +1,2294 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T01:21:09Z",
+  "executorCommit": "3066564608da67008248694a1293298cf634a3cf",
+  "requestCommit": "4267c15b6d739861914a3b819cd63ff5a7f03c51",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1343339830,
+   "processPeakRssBytes": 1077178368,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1343339954,
+   "waitedChildCpuNanoseconds": 10026000,
+   "waitedChildPeakRssBytes": 1077178368
+  },
+  "runAttempt": "1",
+  "runId": "51876560947",
+  "startedAt": "2026-12-26T01:21:08Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-952e149c-ebfe-4094-948a-96a781a14e61",
+ "requestSha256": "3ad8fe32bc811dc234f24d6b55fce8b050a58398b107c44996cfd8b64323f0d2",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "b758ece562c116ba96b34be579ff4aeddae303dedc5c4bcc9889b6d8c5cfe14d",
+   "digestVersion": "2",
+   "executorCommit": "3066564608da67008248694a1293298cf634a3cf",
+   "mainCommit": "3066564608da67008248694a1293298cf634a3cf",
+   "propositionDigests": {
+    "lk-0b0de976-a97c-404c-9778-39bce6ef86a8": "d4dde31f0e37ef41987d5c8ed8d4290712a3b71ac83793e077e0361185536100",
+    "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18": "6085f3306124d4d8bb60b149e08d7473f0c564d31d26eb2a0fe20a6661168a7b",
+    "lk-408360ec-33dc-4ca9-8f79-21bea130a36a": "0deec85a16ffe7e680733171cb21e34dcad681b29b14c9905d1315dc2f420a7c",
+    "lk-54232385-de2f-4b86-9b89-5f2b0db4fa3c": "1877129fd535b4615cb0b89195462eda9b1966f90e71fd0e81755acd4cb85706",
+    "lk-6c27854f-1936-45ac-9565-3daf96a8d58e": "ee404dc10318f7e2a56869c4cc06e7a6ce6b25906e7a037f9f5dcd42f693f435",
+    "lk-7016b71a-2f4a-42a2-af92-000000000015": "7a4c10dd0c562e1f3544416b7b1955d72452829fb0888de3f134f92725176847",
+    "lk-7016b71a-2f4a-42a2-af92-000000000016": "8ea36e09f58938845e1b715d1eaa9ddc7ba0f57b000c240468498f936d5b0a03",
+    "lk-7016b71a-2f4a-42a2-af92-000000000098": "df2802aa1a4790249feb7cb9f25c5d3b21a57236ef00c3200ecd37eaa92a8999",
+    "lk-7016b71a-2f4a-42a2-af92-000000000108": "fcc816aa45d5e46b9f3b1235d86303d32eedee828171a7c66c2d939ce0e50a24",
+    "lk-8751857c-1324-44b2-ab4f-0d3d19aea378": "47d8a3ab1db2499a275ad475666f039b0388851a598cdf140799cd1dc8b49c6c",
+    "lk-8d665199-220d-43fd-bb11-31e554e87cd8": "4c22f1617d16f232399085fe241c73bbc7cf166b56135d179c7a8c1a40727037",
+    "lk-ee1a482c-c1b6-4391-9932-d61462887b58": "88f3c90cd1e0353946de64f30453a246c8244ea3061b123626628b3d686a79ad",
+    "lk-f6614c23-766b-4afd-8833-aba406a52c4d": "601a7fca211eef322e88801c57d6fff46f2f7e98da7cb23c9589f0b9661769ef"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "e0d3678cdd1ab80f7f6c74d72694d2256d77b6c9b64c25a69a0c84150c986fea",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "60b314655ee56df97493a35df6df6ab41086fcda7de399ab68d77f10d78b1f34",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 60b314655ee5; this record has 47d8a3ab1db2",
+      "propositionId": "lk-8751857c-1324-44b2-ab4f-0d3d19aea378",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "47d8a3ab1db2499a275ad475666f039b0388851a598cdf140799cd1dc8b49c6c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7cdb8370cb6fee163447277f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3aa2cbd231975e303c7fdc98",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7b0c95757707b118b55623ef",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-691ce4e670ac16b0c322dd9a",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1b6870d6ae7d8452326ccb70",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b670569378bf5169617d2c78",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-56b1af6a0d609d6b5c4022f2",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-46afd83410b5a3d2fc87313c",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-366ffa492b817df8c66ea865",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-c14017dfad418b0fa86ae148",
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2024-04-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-84b6c25ce6ec732945340123",
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2024-04-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-b05cc8705d70beacb6c51f8f",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8751857c-1324-44b2-ab4f-0d3d19aea378",
+    "valid": true
+   },
+   {
+    "currentDigest": "98e8e93ee70d295e007e7a58edb7a9c753c955f53be95defb3005c6d2a943f96",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 98e8e93ee70d; this record has 601a7fca211e",
+      "propositionId": "lk-f6614c23-766b-4afd-8833-aba406a52c4d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "601a7fca211eef322e88801c57d6fff46f2f7e98da7cb23c9589f0b9661769ef",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ddc9049ae83ece9391952850",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ddc9049ae83ece9391952850",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ddc9049ae83ece9391952850",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ddc9049ae83ece9391952850",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ddc9049ae83ece9391952850",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ddc9049ae83ece9391952850",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ddc9049ae83ece9391952850",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b670569378bf5169617d2c78",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-56b1af6a0d609d6b5c4022f2",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-46afd83410b5a3d2fc87313c",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-366ffa492b817df8c66ea865",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f6614c23-766b-4afd-8833-aba406a52c4d",
+    "valid": true
+   },
+   {
+    "currentDigest": "e6fde5c71c29fc71a03186095e8c82f26fee51343dee58e97e1f630761dac700",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e6fde5c71c29; this record has 1877129fd535",
+      "propositionId": "lk-54232385-de2f-4b86-9b89-5f2b0db4fa3c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1877129fd535b4615cb0b89195462eda9b1966f90e71fd0e81755acd4cb85706",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-210e18fce3106f990e9e4b33",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-210e18fce3106f990e9e4b33",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3936393b4dec9452a70c30a2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3936393b4dec9452a70c30a2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3936393b4dec9452a70c30a2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3936393b4dec9452a70c30a2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3936393b4dec9452a70c30a2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-337ca84f75aa468b8a3d124f",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-337ca84f75aa468b8a3d124f",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-337ca84f75aa468b8a3d124f",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-1128f5caa89dc491b9e83c8f",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-1128f5caa89dc491b9e83c8f",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-54232385-de2f-4b86-9b89-5f2b0db4fa3c",
+    "valid": true
+   },
+   {
+    "currentDigest": "beb4f3e008f7991e5114fbca70693f4710b209b67a27126923540d3ade7db96f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest beb4f3e008f7; this record has d4dde31f0e37",
+      "propositionId": "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d4dde31f0e37ef41987d5c8ed8d4290712a3b71ac83793e077e0361185536100",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e6a6b51961651870335f8bc3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e6a6b51961651870335f8bc3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e6a6b51961651870335f8bc3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4b62adab5e717eb82d53e244",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4b62adab5e717eb82d53e244",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5ec9643f4e6c5838931d3e99",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ebd4450c8c76bf131a38bf47",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-bb2dea57996875406ae9a152",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-bb2dea57996875406ae9a152",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-5b453807cb29b27be1b4e915",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-8113e05375bbcbd57db75ac1",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-8d5f231af0e1173990f091ea",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-e0158b08939f852a6eaf211b",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-c906e22c66b096a7057ac557",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-f0216ae822f6264ce3f2c042",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-56cee290d9a28027087beb00",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-56cee290d9a28027087beb00",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-6e355e7879563ce5f934f198",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-de36f2c950e8477374be3ebf",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-626b95a9c550efcb30e39df0",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+    "valid": true
+   },
+   {
+    "currentDigest": "28614dc68ae6e61c92e41b7e2fe16c22e1402ae94faa0f638715ad5b912b8b51",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 28614dc68ae6; this record has 0deec85a16ff",
+      "propositionId": "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0deec85a16ffe7e680733171cb21e34dcad681b29b14c9905d1315dc2f420a7c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3f25c0c310ea490484d1ec0e",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d37e6331c3be775f7b67dab2",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d37e6331c3be775f7b67dab2",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d37e6331c3be775f7b67dab2",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d37e6331c3be775f7b67dab2",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d37e6331c3be775f7b67dab2",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-57d6aa2d8ec269ac464ec189",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-57d6aa2d8ec269ac464ec189",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-57d6aa2d8ec269ac464ec189",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-57d6aa2d8ec269ac464ec189",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-57d6aa2d8ec269ac464ec189",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-57d6aa2d8ec269ac464ec189",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-57d6aa2d8ec269ac464ec189",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-57d6aa2d8ec269ac464ec189",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-4c26cbbf4b8071721c8ef43e",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-4c26cbbf4b8071721c8ef43e",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-4c26cbbf4b8071721c8ef43e",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-565e0ef37d511bcb2e0adaef",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-9f103f083f4f5511ae688ffd",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-9f103f083f4f5511ae688ffd",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-c7229b4b8a49cfd7132d585f",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-1d732ba02e9abf6219d0ab9d",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-5ec9643f4e6c5838931d3e99",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-ebd4450c8c76bf131a38bf47",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-bb2dea57996875406ae9a152",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-bb2dea57996875406ae9a152",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-47fb6ee60e565957fb295137",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-2bc3e3075fb363b8476392d4",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-59e918ff339cca14bf8ab17c",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-47fb6ee60e565957fb295137",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-32e8e269fcec1c46d814ef2a",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-408360ec-33dc-4ca9-8f79-21bea130a36a",
+    "valid": true
+   },
+   {
+    "currentDigest": "014471e2c745a51b7859c69204647692499722f8839ecc0a3fc3a869844b6c23",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 014471e2c745; this record has ee404dc10318",
+      "propositionId": "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ee404dc10318f7e2a56869c4cc06e7a6ce6b25906e7a037f9f5dcd42f693f435",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-99e973e7180e48e80a4900cf",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-22816d4edede6200c82a2a4e",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-99e973e7180e48e80a4900cf",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-99e973e7180e48e80a4900cf",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a3b8677900575155d26288ba",
+      "sourceId": "flemish-dabm-decree-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a3b8677900575155d26288ba",
+      "sourceId": "flemish-dabm-decree-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5ec9643f4e6c5838931d3e99",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ebd4450c8c76bf131a38bf47",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-bb2dea57996875406ae9a152",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-1525021332a20f911ba28f64",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-91b257234afbfd0f06fd8b1a",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-7070783f5b21753df632941f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-495fa598aba771ad91d1021b",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-409966f54ae2115b642d6c8b",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-bff8c138a6da30620272ba66",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-ad332716d4b93dac7d5e1cde",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-72e5a738b91f4b82d9fff046",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-1cc6f670adecf049a59f2ce5",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+    "valid": true
+   },
+   {
+    "currentDigest": "edc612eb50d3e1b99094c8ddca0445a48111994641ca78c11fef2b2ba8067929",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest edc612eb50d3; this record has df2802aa1a47",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000098",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "df2802aa1a4790249feb7cb9f25c5d3b21a57236ef00c3200ecd37eaa92a8999",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b64933fbc3944967935420ba",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e4eade3c2e83b957d11b808d",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0b564fa0820959decd886341",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-63ca356359262872fe45ece6",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-be255456f6295b7ea5c6376a",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-5ec9643f4e6c5838931d3e99",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-ebd4450c8c76bf131a38bf47",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-bb2dea57996875406ae9a152",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-bb2dea57996875406ae9a152",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-c906e22c66b096a7057ac557",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f0216ae822f6264ce3f2c042",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-56cee290d9a28027087beb00",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-56cee290d9a28027087beb00",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-6e355e7879563ce5f934f198",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-de36f2c950e8477374be3ebf",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-626b95a9c550efcb30e39df0",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-32e8e269fcec1c46d814ef2a",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000098",
+    "valid": true
+   },
+   {
+    "currentDigest": "ab95b2594dffd816a6cfb2a16f9954f166803d06097f0d8ddc4f38fb7d7846ed",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ab95b2594dff; this record has fcc816aa45d5",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fcc816aa45d5e46b9f3b1235d86303d32eedee828171a7c66c2d939ce0e50a24",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ed03268162a6e284f069ec81",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-69d966f71da0e8828495b495",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4b62adab5e717eb82d53e244",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4b62adab5e717eb82d53e244",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-30d19601cf2c99135f1bf068",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-7070783f5b21753df632941f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6c42be50ae432ae1e943743f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6c42be50ae432ae1e943743f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-6c42be50ae432ae1e943743f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-69d966f71da0e8828495b495",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-864ee21f1c7656767cdd93b1",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-c071c72be889963d6d2cd669",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-c071c72be889963d6d2cd669",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b39f9caca83ab5eeea53d686",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-004f6d790b6f12f6b602326e",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-b39f9caca83ab5eeea53d686",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-004f6d790b6f12f6b602326e",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-004f6d790b6f12f6b602326e",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-c8a950830e02e6b36ed5a30b",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-7d0c7c382adf80a2f7016b99",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-5db72949b5e6899066798ef4",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-0fba26945ce5940abec23440",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-41aa36736058a80c40139ec6",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-c906e22c66b096a7057ac557",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-f0216ae822f6264ce3f2c042",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-56cee290d9a28027087beb00",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-56cee290d9a28027087beb00",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-6e355e7879563ce5f934f198",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-de36f2c950e8477374be3ebf",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-626b95a9c550efcb30e39df0",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-5ec9643f4e6c5838931d3e99",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-ebd4450c8c76bf131a38bf47",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-bb2dea57996875406ae9a152",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-bb2dea57996875406ae9a152",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "valid": true
+   },
+   {
+    "currentDigest": "d5766ac2fce2dce37236bb1cc83c272132892f2de59bbf4be5dd5cbda117f34a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d5766ac2fce2; this record has 88f3c90cd1e0",
+      "propositionId": "lk-ee1a482c-c1b6-4391-9932-d61462887b58",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "88f3c90cd1e0353946de64f30453a246c8244ea3061b123626628b3d686a79ad",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-21e809de639142ac5015ab75",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-21e809de639142ac5015ab75",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-21e809de639142ac5015ab75",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f74e9e4c95cd430f64135d4a",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1c57a4c977ef2c4e79620047",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-90dca65d0595dbe20a64e255",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e4bd613e027208511758215f",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-dd21ee0031dfe004fad89eaa",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-526068b0af03f07f67f4407e",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-4e9e00198ad5a2a7f8c7170b",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3055dffbba9b9d5451d8814c",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f3fa961199e40ec881d162ff",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-490876bbb803797d1105ec47",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-490876bbb803797d1105ec47",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-249bc6a48b44d16b96006a10",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-bdb3167304c98d66eb7e1e69",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-80e28e756395ad9c5ef71178",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-af7dd40d0e5faf6aaef94a7a",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-af7dd40d0e5faf6aaef94a7a",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-af7dd40d0e5faf6aaef94a7a",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-40af349db8ce4902ccd16f5e",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-74af18caec36e0f8648a9ff1",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-92c93f871f810ae9ca235d5a",
+      "sourceId": "flemish-vlarel-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ee1a482c-c1b6-4391-9932-d61462887b58",
+    "valid": true
+   },
+   {
+    "currentDigest": "e9c8ee4fbe9caac3540a76e350e42ef16825d234f44d00497937259868cf3fe0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e9c8ee4fbe9c; this record has 6085f3306124",
+      "propositionId": "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6085f3306124d4d8bb60b149e08d7473f0c564d31d26eb2a0fe20a6661168a7b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3fd39da858d4c052495ee8b5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-73e99e509109228d03df1c06",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fb07b75d63add8055124b2e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7cf6a7aff8539eb6f486a972",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-16a809f212b3d35a4fe16c72",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-955c4ae9f76315cbd948e178",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4ad7574fb2ac926baa9965df",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-06bc6914fb616f546c4d46ce",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e2bda0b5ecc44a133874b14b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+    "valid": true
+   },
+   {
+    "currentDigest": "84dc4cd53f55cb17418962af380f5249a4a8449964c541e243a20e3f1ecc78b9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 84dc4cd53f55; this record has 7a4c10dd0c56",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000015",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7a4c10dd0c562e1f3544416b7b1955d72452829fb0888de3f134f92725176847",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9706b9a81ae8469647d98d50",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e441ea997c66d07e30e989d8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0d72c7e08c0708f8aa9ff89c",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-177ef3b38459a606f3451472",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f5d820cbdf247c4823fea65f",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-793d3fd5fc485f34c5110bdd",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-231bb9ab807d78c21f35c16c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5b539a484b5d330c5db0b562",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-771c269725015a8a314a71e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-1d26ed08da7f0a08e7467395",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-9cc7bd580decffd86f33ddef",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-48da6d7684e6d9148a1ac489",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000015",
+    "valid": true
+   },
+   {
+    "currentDigest": "2ea8b2a504a920a95e8cc6aa9f581860e33a4bc4d0fa229c946ef12dcd6c5058",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2ea8b2a504a9; this record has 8ea36e09f589",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000016",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8ea36e09f58938845e1b715d1eaa9ddc7ba0f57b000c240468498f936d5b0a03",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9c51ab8e48cb5b0274cd3b25",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e441ea997c66d07e30e989d8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0d72c7e08c0708f8aa9ff89c",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-177ef3b38459a606f3451472",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2d8611463e548640f87050fb",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2c8828b4eef2965779fa72f3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e032e7321bad36f5c8cb80d8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f5d820cbdf247c4823fea65f",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-793d3fd5fc485f34c5110bdd",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-231bb9ab807d78c21f35c16c",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-5b539a484b5d330c5db0b562",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-771c269725015a8a314a71e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b9a42b4b6ac6d8f803830a7d",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-1d26ed08da7f0a08e7467395",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-9cc7bd580decffd86f33ddef",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000016",
+    "valid": true
+   },
+   {
+    "currentDigest": "f216dab0bd2ec7bceb3a6cd18538749c96ef7e552e2179d109f60e9c6a8b1106",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f216dab0bd2e; this record has 4c22f1617d16",
+      "propositionId": "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4c22f1617d16f232399085fe241c73bbc7cf166b56135d179c7a8c1a40727037",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-137b6716a2c4b691c50b33d8",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b300ee527a0f6db5ae8b17b9",
+      "sourceId": "mvp-contractor-certificate-asbestos-roof-removal",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-68a0f0c9ad02c6908f877225",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-93a40dcfd65f01503833296d",
+      "sourceId": "mvp-contractor-certificate-floor-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-68d48797b95bb3763f9e7aef",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-3d3c499c64e49a15a3e8d0d0",
+      "sourceId": "mvp-contractor-certificate-heat-pump-boiler",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-b6fdb0fddb664ee916406da7",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-87a40191172b92bfbd487d15",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-e5fa3f6a417e2bcaadb01998",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-542f259396ebc80ab4022127",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-fec7157511f2ca759a3d25ba",
+      "sourceId": "mvp-contractor-certificate-outer-wall-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-0ced43d9ce297f92c3da6053",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e49",
+      "passageId": "p-4cff94df0f62584029a25609",
+      "sourceId": "mvp-contractor-certificate-roof-insulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e50",
+      "passageId": "p-781e64e75e9b60e55f455f5c",
+      "sourceId": "mvp-guidance-floor",
+      "valid": true
+     },
+     {
+      "evidenceId": "e51",
+      "passageId": "p-781e64e75e9b60e55f455f5c",
+      "sourceId": "mvp-guidance-floor",
+      "valid": true
+     },
+     {
+      "evidenceId": "e52",
+      "passageId": "p-c89aff7b2fd61f0b81d33df1",
+      "sourceId": "mvp-guidance-heat-pump",
+      "valid": true
+     },
+     {
+      "evidenceId": "e53",
+      "passageId": "p-ea8a47e9bfa7b5c31b0f0cbc",
+      "sourceId": "mvp-guidance-floor",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 13
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 13,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 13,
+   "valid": 13
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
