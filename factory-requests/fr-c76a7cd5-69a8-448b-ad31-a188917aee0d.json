@@ -1,0 +1,435 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-c76a7cd5-69a8-448b-ad31-a188917aee0d",
+  "sessionId": "claude-w25-imp",
+  "operation": "validate.history",
+  "parameters": {
+    "propositions": {
+      "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+        "kind": "obligation",
+        "title": "Monitored operational stop with power maintained",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-fc53959bd4cf97f1a57c02f1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien om operationele redenen een stopopdracht moet worden gegeven die de energievoorziening van de aandrijvingen niet onderbreekt, moet de stoptoestand worden bewaakt en gehandhaafd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Punt 1.2.4 is niet van toepassing op de verplaatsingsfunctie."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Monitor and maintain stopped state when operational reasons require a stop command without interrupting drive energy supply.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Operational need for stop with drive energy maintained.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Point 1.2.4 (stopping) does not apply to the travel function of machinery (Annex III point 3.3.3).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: added the Annex III point 3.3.3 exception: point 1.2.4, which contains this requirement, does not apply to the travel function; point 3.3.3 sets separate slowing-down, stopping, braking and parking requirements for self-propelled machinery."
+        ],
+        "review": null
+      },
+      "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3",
+        "kind": "exception",
+        "title": "Crisis machinery: national exceptional authorisation",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 25 kan een lidstaat op grond van een naar behoren gemotiveerd verzoek van een marktdeelnemer toestemming verlenen voor het in de handel brengen of het in bedrijf stellen op het grondgebied van die lidstaat"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "waarvoor de in artikel 25 bedoelde conformiteitsbeoordelingsprocedures die de betrokkenheid van een aangemelde instantie vereisen, niet zijn uitgevoerd"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "aan alle toepasselijke essenti\u00eble gezondheids- en veiligheidseisen van bijlage III is voldaan"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-ea6e049386eec56992ca7ab2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 25 ter tot en met 25 sexies van deze verordening zijn alleen van toepassing indien de Commissie op grond van artikel 28 van Verordening (EU) 2024/2747 een uitvoeringshandeling met betrekking tot onder deze verordening vallende machines en verwante producten heeft vastgesteld."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-ea6e049386eec56992ca7ab2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 25 ter tot en met 25 sexies van deze verordening zijn alleen van toepassing op machines en verwante producten die op grond van artikel 18, lid 4, van Verordening (EU) 2024/2747 als crisisrelevante goederen zijn aangemerkt."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-ea6e049386eec56992ca7ab2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 25 ter tot en met 25 sexies van deze verordening zijn alleen van toepassing tijdens de noodfase voor de interne markt die overeenkomstig artikel 18 van Verordening (EU) 2024/2747 is geactiveerd."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "van specifieke machines of verwante producten die zijn opgenomen in de in artikel 25 bis, lid 1, bedoelde uitvoeringshandeling"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-c6eb612e62971498c4bd4cbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zolang een in lid 2 of lid 3 bedoelde uitvoeringshandeling niet is vastgesteld, is de door een bevoegde nationale autoriteit in \u00e9\u00e9n lidstaat verleende vergunning alleen geldig op het grondgebied van die lidstaat en op het grondgebied van alle andere lidstaten waarvan de bevoegde nationale autoriteiten de geldigheid van die vergunning hebben erkend v\u00f3\u00f3r de vaststelling van een dergelijke uitvoeringshandeling."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-7f2386768b3b0e08a11cdd0e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een einddatum van de geldigheid van de vergunning, die niet later mag vallen dan de laatste dag van de periode waarvoor de noodfase voor de interne markt is geactiveerd overeenkomstig artikel 18 van Verordening (EU) 2024/2747;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-7f2386768b3b0e08a11cdd0e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van de artikelen 4, 23 en 24 worden machines of verwante producten waarvoor overeenkomstig lid 1 van dit artikel een vergunning is verleend, niet voorzien van de CE-markering en is artikel 4 daarop niet van toepassing."
+          }
+        ],
+        "actor": {
+          "text": "Member State receiving a duly reasoned economic operator request.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "May authorise, on that Member State's territory, the placing on the market or putting into service of specific machinery or related products listed in the Article 25 bis(1) implementing act for which the Article 25 conformity assessment procedures requiring a notified body have not been carried out, where compliance with all applicable essential health and safety requirements of Annex III has been demonstrated in accordance with the procedures referred to in the authorisation.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The Commission has adopted an implementing act under Article 28 of Regulation (EU) 2024/2747 concerning machinery and related products covered by Regulation (EU) 2023/1230, and the specific products are listed in that implementing act (Art. 25 bis(1); Art. 25 quater(1)).",
+            "evidenceIds": [
+              "e4",
+              "e7"
+            ]
+          },
+          {
+            "text": "The machinery or related products are designated as crisis-relevant goods under Article 18(4) of Regulation (EU) 2024/2747 (Art. 25 bis(2)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Only during the internal market emergency mode activated under Article 18 of Regulation (EU) 2024/2747 (Art. 25 bis(3)).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "A duly reasoned request from an economic operator, and demonstration that all applicable essential health and safety requirements of Annex III are met in accordance with the procedures referred to in the authorisation (Art. 25 quater(1)).",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Each authorisation states an end date of validity, no later than the last day of the period for which the internal market emergency mode is activated under Article 18 of Regulation (EU) 2024/2747 (Art. 25 quater(6)(c)).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from selected archived passages of P1-006; not exhaustive. Empty exceptions does not establish that none exist. Verify surrounding provisions, scope, role, applicable version and Belgian implementation before use.",
+          "Regulation (EU) 2023/1230 generally applies from 20 January 2027; exceptions, including crisis amendments and their effective dates, require separate verification. Do not equate manufacturer requirements with ordinary site employer duties.",
+          "LR5 improvement 2026-12-26: conditions now state all three Art. 25 bis(1)-(3) prerequisites (implementing act under Art. 28 of Regulation (EU) 2024/2747, designation as crisis-relevant goods under its Art. 18(4), activated internal market emergency mode under its Art. 18); action states the territorial scope of Art. 25 quater(1); timing states the end-date rule of Art. 25 quater(6)(c). Until a Union implementing act under Art. 25 quater(2) or (3) is adopted, the authorisation is valid only on that Member State's territory and in Member States that recognised it (Art. 25 quater(4)); authorised products do not carry the CE marking and Art. 4 does not apply to them (Art. 25 quater(7)). Chapter IV bis was inserted by Regulation (EU) 2024/2748 (marked M1 in the archived consolidated text); neither Regulation (EU) 2024/2748 nor Regulation (EU) 2024/2747 is archived, so the application date of the inserted chapter and whether any implementing act, designation or emergency mode exists remain UNKNOWN."
+        ],
+        "review": null
+      },
+      "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+        "kind": "obligation",
+        "title": "Regulation: Module H CE marking and notified body identification",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-5784f793e5a2863ad21b4ec6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5.1. De fabrikant moet overeenkomstig deze verordening de vereiste CE-markering en, onder verantwoordelijkheid van de in punt 3.1 bedoelde aangemelde instantie, het identificatienummer van die instantie aanbrengen op elk afzonderlijk product dat aan de toepasselijke eisen van deze verordening voldoet."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-2fea25b6d33a34e80a7239de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in punten 3.1, 3.5, 5 en 6 vervatte verplichtingen van de fabrikant kunnen namens en onder de verantwoordelijkheid van de fabrikant worden vervuld door de gemachtigde van de fabrikant, op voorwaarde dat zij in het mandaat gespecificeerd zijn."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision; the manufacturer's authorised representative may fulfil this obligation on behalf and under the responsibility of the manufacturer where specified in the mandate (Annex IX point 8).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Affix required CE marking and, under responsibility of notified body referred to in point 3.1, its identification number to each individual product satisfying applicable Regulation requirements.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Full quality assurance module H; product satisfies applicable requirements.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: actor now records that Annex IX point 8 allows the authorised representative to fulfil the point 5 obligations on behalf and under the responsibility of the manufacturer where the mandate specifies them."
+        ],
+        "review": null
+      },
+      "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+        "kind": "obligation",
+        "title": "Stop command priority",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-fc53959bd4cf97f1a57c02f1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De stopopdracht aan de machine of het verwante product moet voorrang hebben op startopdrachten."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-eb2dacab1225dd1cdf18d9f5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Punt 1.2.4 is niet van toepassing op de verplaatsingsfunctie."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer designing machinery controls",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Ensure stop commands take priority over start commands.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Point 1.2.4 (stopping) does not apply to the travel function of machinery (Annex III point 3.3.3).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: added the Annex III point 3.3.3 exception: point 1.2.4, which contains this requirement, does not apply to the travel function; point 3.3.3 sets separate slowing-down, stopping, braking and parking requirements for self-propelled machinery."
+        ],
+        "review": null
+      },
+      "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9",
+        "kind": "obligation",
+        "title": "Regulation: prevention of lifting load deviation and unexpected free fall",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-b3ad709470042de5f5b142d1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten moeten zo zijn ontworpen en gebouwd dat de lasten niet op gevaarlijke wijze uit hun baan of onverwachts in een vrije val kunnen geraken, zelfs niet wanneer de krachtbron geheel of gedeeltelijk uitvalt of wanneer de bediener ophoudt de machine te bedienen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f37b26ad2cd5044b3162bb03",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines of verwante producten waaraan risico\u2019s in verband met hijs- of hefverrichtingen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related products presenting hazards due to lifting operations (Annex III Part 4).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Design and build machinery so loads cannot dangerously leave their path or unexpectedly free-fall, even during total or partial power failure or when the operator ceases operating the machinery.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: actor narrowed to machinery or related products presenting hazards due to lifting operations, the scope of Annex III Part 4 in which this requirement sits."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "createdAt": "2026-12-26T04:07:33Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
