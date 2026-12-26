@@ -44,3 +44,7 @@ Still not built: entry by a foreman, the link with an absence, and a fitness sta
 ## Amendment, 26 December 2026: entered from the site
 
 A company can let a supervisor add an accident at their own site. Reading, changing and deciding stay with administrators ([ADR 0200](0200-entered-from-the-site.md)).
+
+## Amendment, 26 December 2026: kept encrypted
+
+The facts of a line are sealed, in the table `accident_records` ([ADR 0201](0201-encrypted-accident-log.md)). Reading and adding need the installation's key; removing does not.

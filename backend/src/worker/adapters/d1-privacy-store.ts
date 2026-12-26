@@ -7,6 +7,7 @@ import type {
   PrivacyStore,
 } from '../../application/privacy-ports';
 import type { RecordSealer } from '../../application/sealed-records';
+import { ACCIDENT_SCOPE, UNSEALED_FACTS } from './d1-accident-store';
 import type { ErasureFacts } from '../../domain/erasure';
 import { exportSealedRecords } from './d1-sealed-record-store';
 
@@ -676,14 +677,15 @@ const SECTIONS: readonly Section[] = [
           FROM privacy_log WHERE worker_id = ?1 ORDER BY received_on`,
   },
   {
-    // Their accidents and first aid (BC37, ADR 0112), also while the company switched the log off.
+    // Their accidents and first aid (BC37, ADR 0112), also while the company switched the log off;
+    // `facts` holds a line that was not sealed yet (ADR 0201).
     name: 'accidents',
     by: 'worker',
-    sql: `SELECT id, place, happened_on AS happenedOn, happened_at AS happenedAt, told_on AS toldOn,
-            commuting, activity, event, protection, police, third_party AS thirdParty, witnesses,
-            measures, handling, worsened_on AS worsenedOn, declared_on AS declaredOn,
-            insurer_reference AS insurerReference, created_at AS recordedAt
-          FROM accident_log WHERE worker_id = ?1 ORDER BY happened_on, happened_at`,
+    opens: ACCIDENT_SCOPE,
+    sql: `SELECT id, sealed, NULL AS facts, created_at AS recordedAt
+          FROM accident_records WHERE worker_id = ?1
+          UNION ALL SELECT id, NULL, ${UNSEALED_FACTS}, created_at
+          FROM accident_log WHERE worker_id = ?1 ORDER BY 4, 1`,
   },
   {
     // Work they did on boilers and cooling in service (BC57, ADR 0116).
@@ -847,8 +849,11 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
     const sealer = await this.sealer();
     // Without the key the export still says that the record exists and could not be read.
     return Promise.all(
-      rows.map(async ({ sealed, ...row }) => {
-        const facts = await sealer?.open(scope, String(row['id']), String(sealed));
+      rows.map(async ({ sealed, facts: readable, ...row }) => {
+        const facts: unknown =
+          typeof readable === 'string'
+            ? JSON.parse(readable)
+            : await sealer?.open(scope, String(row['id']), String(sealed));
         return {
           ...row,
           ...(typeof facts === 'object' && facts !== null ? facts : { unreadable: true }),
@@ -1145,9 +1150,11 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'accident' AND resource_id IN (
-             SELECT id FROM accident_log WHERE worker_id = ?1)`,
+             SELECT id FROM accident_records WHERE worker_id = ?1
+             UNION ALL SELECT id FROM accident_log WHERE worker_id = ?1)`,
         )
         .bind(w),
+      this.db.prepare('DELETE FROM accident_records WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM accident_log WHERE worker_id = ?1').bind(w),
       // Letters about a vehicle's fine (BC60, ADR 0128): the link to them ends for good, and the
       // letter no longer shows whom the vehicle was assigned to.

@@ -36,6 +36,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'not-supervised': 'siteReport.error.notSupervised',
   'not-on-site': 'siteReport.error.notOnSite',
   'not-after-today': 'siteReport.error.future',
+  'personal-data-key-missing': 'records.error.noKey',
 };
 
 /**

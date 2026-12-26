@@ -54,6 +54,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'not-after-today': 'accidents.future',
   'before-accident': 'accidents.before',
   'stale-version': 'accidents.stale',
+  // The lines are kept encrypted (ADR 0201).
+  'personal-data-key-missing': 'records.error.noKey',
+  'personal-data-unreadable': 'records.error.unreadable',
 };
 
 /**

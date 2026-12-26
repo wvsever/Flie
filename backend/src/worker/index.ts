@@ -2532,7 +2532,7 @@ function accidentDeps(c: Context): accidentLog.AccidentDeps {
   return {
     ...c.sites,
     choices: new D1CompanyChoicesStore(c.env.DB),
-    accidents: new D1AccidentStore(c.env.DB),
+    accidents: new D1AccidentStore(c.env.DB, () => recordSealer(c.env)),
   };
 }
 
@@ -6905,6 +6905,17 @@ export default {
       limit: Math.max(0, REMINDERS_PER_NIGHT - permitMails - paperMails),
     });
     console.log(JSON.stringify({ level: 'info', message: 'office mail', ...officeMail }));
+    // Lines of the accident log from before they were encrypted (BC37, ADR 0201), one batch a night;
+    // opening the log moves the rest. Nothing moves without the key. The night of the weekly e-mail
+    // has no call to D1 to spare. Counts only.
+    const sealedAccidents =
+      officeMail.run === 'done'
+        ? 0
+        : await new D1AccidentStore(env.DB, () => recordSealer(env)).sealOldLines();
+    if (sealedAccidents > 0)
+      console.log(
+        JSON.stringify({ level: 'info', message: 'accident lines sealed', sealedAccidents }),
+      );
     const kept = await retention.retentionMaintenance(nightlySites, now);
     console.log(
       JSON.stringify({

@@ -103,7 +103,9 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'vehicle-load': 'SELECT 1 FROM vehicle_loads r WHERE r.id = a.resource_id',
   'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
   'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
-  accident: 'SELECT 1 FROM accident_log r WHERE r.id = a.resource_id',
+  // The second table holds lines that were not sealed yet (ADR 0201).
+  accident: `SELECT 1 FROM accident_records r WHERE r.id = a.resource_id
+    UNION ALL SELECT 1 FROM accident_log r WHERE r.id = a.resource_id`,
   'privacy-log': 'SELECT 1 FROM privacy_log r WHERE r.id = a.resource_id',
   'maintained-appliance': 'SELECT 1 FROM maintained_appliances r WHERE r.id = a.resource_id',
   'condition-round': 'SELECT 1 FROM condition_rounds r WHERE r.id = a.resource_id',
@@ -234,7 +236,9 @@ const WORKER_REFERENCED = `((
   OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM supplement_hours t WHERE t.worker_id = w.id)
-  OR EXISTS (SELECT 1 FROM team_work_members t WHERE t.worker_id = w.id)))`;
+  OR EXISTS (SELECT 1 FROM team_work_members t WHERE t.worker_id = w.id)
+  -- The accident log (BC37) follows the company's own number of years.
+  OR EXISTS (SELECT 1 FROM accident_records t WHERE t.worker_id = w.id)))`;
 const SITE_REFERENCED = `((
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
@@ -2043,17 +2047,30 @@ export class D1RetentionStore implements RetentionStore {
     today: LocalDate,
     limit: number,
   ): Promise<{ accidentLog: DeletedAccidents; sickPayClaims: DeletedSickPayClaims }> {
-    const old = `SELECT a.id FROM accident_log a WHERE a.happened_on < ?1
+    const old = `SELECT a.id FROM accident_records a WHERE a.kept_from < ?1
+      ORDER BY a.kept_from, a.id LIMIT ?2`;
+    // Lines that were not sealed yet, for want of a key (ADR 0201).
+    const unsealed = `SELECT a.id FROM accident_log a WHERE a.happened_on < ?1
       ORDER BY a.happened_on, a.id LIMIT ?2`;
     const oldClaims = `SELECT c.id FROM sick_pay_claims c WHERE c.first_day < ?1
       ORDER BY c.first_day, c.id LIMIT ?2`;
-    const [auditEvents, accidents, claimEvents, claims] = await this.db.batch([
+    const [auditEvents, accidents, oldEvents, oldLines, claimEvents, claims] = await this.db.batch([
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'accident' AND resource_id IN (${old})`,
         )
         .bind(accidentsBefore, limit),
-      this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(accidentsBefore, limit),
+      this.db
+        .prepare(`DELETE FROM accident_records WHERE id IN (${old})`)
+        .bind(accidentsBefore, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'accident' AND resource_id IN (${unsealed})`,
+        )
+        .bind(accidentsBefore, limit),
+      this.db
+        .prepare(`DELETE FROM accident_log WHERE id IN (${unsealed})`)
+        .bind(accidentsBefore, limit),
       this.db
         .prepare(
           `DELETE FROM audit_events
@@ -2067,7 +2084,10 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare('UPDATE apprentices SET adult_on = NULL WHERE adult_on <= ?').bind(today),
     ]);
     return {
-      accidentLog: { accidents: changes(accidents), auditEvents: changes(auditEvents) },
+      accidentLog: {
+        accidents: changes(accidents) + changes(oldLines),
+        auditEvents: changes(auditEvents) + changes(oldEvents),
+      },
       sickPayClaims: { claims: changes(claims), auditEvents: changes(claimEvents) },
     };
   }

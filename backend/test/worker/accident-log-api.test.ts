@@ -3,10 +3,14 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
-import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
+import { call as request, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
 // BC37, ADR 0112: the accident and first-aid log, a company choice that is off by default. All
 // accidents here are invented.
+// The log is kept encrypted (ADR 0201), so these requests have a synthetic key.
+const KEY = { OFFICIAL_ID_KEY: btoa(String.fromCharCode(...Array(32).keys())) };
+const call = (path: string, options: Parameters<typeof request>[1] = {}) =>
+  request(path, { ...options, env: { ...KEY, ...options.env } });
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const PATH = '/api/v1/accidents';
 const today = localDateIn(new Date(), 'Europe/Brussels');
@@ -75,7 +79,7 @@ async function choose(change: Record<string, unknown>): Promise<void> {
 async function runMaintenance(): Promise<void> {
   await worker.scheduled(
     { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
-    workerEnv(),
+    workerEnv(KEY),
   );
 }
 const audits = async (type: string) =>
@@ -214,7 +218,7 @@ describe('accident and first-aid log', () => {
       body: { workerId, confirmName: person?.display_name },
     });
     expect(erased.status).toBe(200);
-    expect(await env.DB.prepare('SELECT count(*) AS n FROM accident_log').first('n')).toBe(0);
+    expect(await env.DB.prepare('SELECT count(*) AS n FROM accident_records').first('n')).toBe(0);
     expect(await audits('accident')).toEqual([]);
   });
 
@@ -223,7 +227,7 @@ describe('accident and first-aid log', () => {
     const year = Number(today.slice(0, 4));
     for (const back of [3, 1])
       expect((await post(slip({ happenedOn: `${String(year - back)}-06-01` }))).status).toBe(201);
-    const left = () => env.DB.prepare('SELECT count(*) AS n FROM accident_log').first('n');
+    const left = () => env.DB.prepare('SELECT count(*) AS n FROM accident_records').first('n');
     await runMaintenance();
     expect(await left()).toBe(2);
     await choose({ accidentLog: false, accidentYears: 2 });
@@ -236,5 +240,122 @@ describe('accident and first-aid log', () => {
       years: { accidentYears: 2 },
     });
     expect(await left()).toBe(1);
+  });
+
+  describe('encrypted (ADR 0201)', () => {
+    /** A line as the release before the encryption stored it. */
+    const old = async (id: string, happenedOn = day): Promise<void> => {
+      await env.DB.prepare(
+        `INSERT INTO accident_log (id, worker_id, worksite_id, place, happened_on, happened_at, told_on,
+           commuting, activity, event, protection, police, third_party, witnesses, measures, handling,
+           version, created_at, updated_at)
+         VALUES (?1, ?2, ?3, 'Depot', ?4, '10:20', ?4, 1, 'Climbing (demo)', 'Slipped (demo)',
+           '["helmet"]', 'no', 'unknown', 'yes', NULL, 'undecided', 3, ?5, ?5)`,
+      )
+        .bind(id, workerId, HARBOUR, happenedOn, `${happenedOn}T12:00:00.000Z`)
+        .run();
+    };
+    const rows = async (table: string) =>
+      (await env.DB.prepare(`SELECT * FROM ${table} ORDER BY id`).all()).results;
+    const NO_KEY = { OFFICIAL_ID_KEY: undefined };
+
+    it('stores neither the day nor anything typed in a readable form', async () => {
+      await choose({ accidentLog: true });
+      const one = slip();
+      await post(one);
+      const [row] = await rows('accident_records');
+      expect(row).toMatchObject({ worker_id: workerId, kept_from: `${day.slice(0, 4)}-12-31` });
+      expect(row?.['sealed']).toMatch(/^v1\./);
+      expect(JSON.stringify(row)).not.toMatch(/ladder|Harbour Lane|helmet|undecided|10:20/);
+      expect(await rows('accident_log')).toEqual([]);
+    });
+
+    it('moves the lines from before, whole and once, when the log is opened', async () => {
+      await choose({ accidentLog: true });
+      const ids = Array.from({ length: 103 }, () => crypto.randomUUID()).sort();
+      for (const id of ids) await old(id);
+      const { accidents } = await list();
+      expect(accidents.map((line) => line['id'])).toEqual(ids);
+      expect(accidents[0]).toEqual({
+        id: ids[0],
+        workerId,
+        worksiteId: HARBOUR,
+        place: 'Depot',
+        happenedOn: day,
+        happenedAt: '10:20',
+        toldOn: day,
+        commuting: true,
+        activity: 'Climbing (demo)',
+        event: 'Slipped (demo)',
+        protection: ['helmet'],
+        police: 'no',
+        thirdParty: 'unknown',
+        witnesses: 'yes',
+        measures: null,
+        handling: 'undecided',
+        worsenedOn: null,
+        declaredOn: null,
+        insurerReference: null,
+        version: 3,
+        recordedAt: `${day}T12:00:00.000Z`,
+      });
+      expect(await rows('accident_log')).toEqual([]);
+      expect((await list()).accidents).toHaveLength(103);
+    });
+
+    it('moves them at night too, also while the log is off, and never without the key', async () => {
+      await old(crypto.randomUUID());
+      const night = (overrides = {}) =>
+        worker.scheduled(
+          { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+          workerEnv({ ...KEY, ...overrides }),
+        );
+      await night(NO_KEY);
+      expect(await rows('accident_log')).toHaveLength(1);
+      await night();
+      expect(await rows('accident_log')).toEqual([]);
+      expect(await rows('accident_records')).toHaveLength(1);
+    });
+
+    it('stores and reads nothing without the key, and still removes', async () => {
+      await choose({ accidentLog: true });
+      const sealed = slip();
+      const unsealed = crypto.randomUUID();
+      await post(sealed);
+      await old(unsealed);
+      const without = (path: string, method: string, body?: unknown) =>
+        call(path, { method, cookie: admin, env: NO_KEY, ...(body === undefined ? {} : { body }) });
+      for (const response of [
+        await without(PATH, 'GET'),
+        await without(PATH, 'POST', slip()),
+        await without(`${PATH}/${sealed.id}`, 'PUT', { ...sealed, version: 1 }),
+      ])
+        expect(await reasonOf(response)).toEqual([503, undefined, 'personal-data-key-missing']);
+      for (const id of [sealed.id, unsealed])
+        expect((await without(`${PATH}/${id}`, 'DELETE')).status).toBe(200);
+      expect([await rows('accident_records'), await rows('accident_log')]).toEqual([[], []]);
+      expect((await audits('accident')).map(([action]) => action)).toEqual([
+        'accident.added',
+        'accident.removed',
+        'accident.removed',
+      ]);
+    });
+
+    it('deletes and exports a line that was not sealed yet as well', async () => {
+      await old(crypto.randomUUID());
+      const exported = await json<{ sections: Record<string, Record<string, unknown>[]> }>(
+        await call(`/api/v1/privacy/export?workerId=${workerId}`, { cookie: admin }),
+      );
+      expect(exported.sections['accidents']).toMatchObject([
+        { event: 'Slipped (demo)', commuting: true },
+      ]);
+      await env.DB.prepare('DELETE FROM accident_log').run();
+      await old(crypto.randomUUID(), `${String(Number(today.slice(0, 4)) - 11)}-06-01`);
+      await worker.scheduled(
+        { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+        workerEnv(NO_KEY),
+      );
+      expect(await rows('accident_log')).toEqual([]);
+    });
   });
 });

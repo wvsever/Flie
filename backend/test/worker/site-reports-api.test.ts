@@ -3,10 +3,22 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
-import { call, DEMO, json, ORIGIN, resetDatabase, signIn, workerEnv } from '../support/api';
+import {
+  call as request,
+  DEMO,
+  json,
+  ORIGIN,
+  resetDatabase,
+  signIn,
+  workerEnv,
+} from '../support/api';
 
 // BC37 and BC73, ADR 0200: a supervisor enters an accident, damage or theft from the site. Both are
 // company choices that are off by default. Every site, person and event here is invented.
+// The log is kept encrypted (ADR 0201), so these requests have a synthetic key.
+const KEY = { OFFICIAL_ID_KEY: btoa(String.fromCharCode(...Array(32).keys())) };
+const call = (path: string, options: Parameters<typeof request>[1] = {}) =>
+  request(path, { ...options, env: { ...KEY, ...options.env } });
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const REPORTS = `/api/v1/worksites/${HARBOUR}/site-reports`;

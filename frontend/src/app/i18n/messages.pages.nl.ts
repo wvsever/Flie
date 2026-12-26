@@ -6707,7 +6707,7 @@ export const pagesNl: PageMessages = {
   'choices.accidents.off': 'Nee: het kantoor houdt het elders bij',
   'choices.accidents.on': 'Ja: beheerders noteren elk ongeval in Flie',
   'choices.accidents.note':
-    'Dit zijn gegevens over de gezondheid van een werknemer bij naam. Het logboek bevat wie, wanneer, waar, wat er gebeurde en wat het kantoor besliste, en geen letsel, verzorging, arbeidsongeschiktheid of loon. Alleen beheerders zien het, en elke raadpleging wordt geregistreerd. Vraag uw adviseur wat de privacywetgeving van u vraagt voor u het inschakelt. Uitschakelen verbergt het logboek en verwijdert niets.',
+    'Dit zijn gegevens over de gezondheid van een werknemer bij naam. Het logboek bevat wie, wanneer, waar, wat er gebeurde en wat het kantoor besliste, en geen letsel, verzorging, arbeidsongeschiktheid of loon. Alleen beheerders zien het, en elke raadpleging wordt geregistreerd. Het wordt versleuteld bewaard, en daarvoor is de sleutel voor persoonsgegevens van de installatie nodig. Vraag uw adviseur wat de privacywetgeving van u vraagt voor u het inschakelt. Uitschakelen verbergt het logboek en verwijdert niets.',
   'choices.accidents.years': 'Aantal jaren dat een regel bewaard blijft',
   'choices.accidents.yearsHint':
     'Van 1 tot 30. Oudere regels worden ’s nachts verwijderd, ook als het logboek uit staat.',

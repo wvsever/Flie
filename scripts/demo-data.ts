@@ -3093,8 +3093,6 @@ async function companyChoices(): Promise<{
     regionalDewatering: true,
     // On here so the demo shows it; off in a new installation (ADR 0111).
     equipmentRegister: true,
-    // Also on here only (ADR 0112).
-    accidentLog: true,
     // Boilers and cooling in service, and energy evidence per project: on here only (ADR 0116, 0117).
     maintenanceRegister: true,
     energyEvidence: true,
@@ -3108,7 +3106,8 @@ async function companyChoices(): Promise<{
     // On in the demo only (ADR 0127).
     neighbourPhotos: true,
     // Pollution and pumping per site; on in the demo only (ADRs 0150, 0152). The rounds along the
-    // signs stay off: they are kept encrypted, and the public demo has no key (ADR 0151).
+    // signs and the accident log (ADR 0201) stay off: they are kept encrypted, and the public demo has
+    // no key (ADR 0151).
     pollutionLog: true,
     pumpingLog: true,
     // What supervisors record on site on public works; on in the demo only (ADR 0097).
@@ -3172,7 +3171,6 @@ async function companyChoices(): Promise<{
     trainingRecords: true,
     apprentices: true,
     apprenticeSiteNotes: true,
-    siteAccidentEntry: true,
     siteDamageEntry: true,
     version: 0,
   });
@@ -4467,46 +4465,6 @@ async function safetyRecords(): Promise<number> {
     `/worksites/${siteIds.mechelen}/safety-records`,
   );
   return kept.records.length;
-}
-
-/**
- * The log of accidents and first aid (BC37, ADR 0112): one the office still has to declare and one
- * with first aid only. Invented people and events; no injury is recorded.
- */
-async function accidentLog(): Promise<number> {
-  const common = {
-    worksiteId: siteIds.mechelen,
-    place: text.accidents.place,
-    commuting: false,
-    police: 'no',
-    thirdParty: 'no',
-  };
-  const lines = [
-    {
-      ...common,
-      workerId: workerOf('e6'),
-      happenedOn: addDays(today, -3),
-      toldOn: addDays(today, -3),
-      happenedAt: '10:20',
-      ...text.accidents.ladder,
-      protection: ['helmet', 'shoes'],
-      witnesses: 'yes',
-      handling: 'declare',
-    },
-    {
-      ...common,
-      workerId: workerOf('e7'),
-      happenedOn: addDays(today, -16),
-      toldOn: addDays(today, -16),
-      happenedAt: '14:05',
-      ...text.accidents.pallet,
-      protection: ['gloves', 'shoes'],
-      witnesses: 'no',
-      handling: 'first-aid',
-    },
-  ];
-  for (const line of lines) await api('admin', 'POST', '/accidents', { id: randomUUID(), ...line });
-  return (await api<{ accidents: unknown[] }>('admin', 'GET', '/accidents')).accidents.length;
 }
 
 /**
@@ -6135,10 +6093,10 @@ const DATE_COLUMNS = new Set([
   'report_by',
   'answer_by',
   'counted_on',
-  // The accident and first-aid log (BC37).
+  // Damage files (BC73).
   'happened_on',
+  // Pollution notices (BC84).
   'told_on',
-  'worsened_on',
   'stop_date',
   // Letters on weekend work (BC22): the day of work and the day of the letter.
   'work_date',
@@ -6267,7 +6225,6 @@ const CLOCK_TIMES = new Set([
   'absences.ends_at',
   'absence_request_days.starts_at',
   'absence_request_days.ends_at',
-  'accident_log.happened_at',
   'damage_files.happened_at',
   'vehicle_letters.facts_at',
 ]);
@@ -6530,7 +6487,6 @@ async function main(): Promise<void> {
     const products = await hazardousProducts();
     const receiptsMissing = await wasteRemovals();
     const officeDue = await officeRegisters(papers.van1.vehicleId);
-    const accidents = await accidentLog();
     const maintained = await appliances();
     const handedOver = await afterHandover();
     const noticed = await undelivered();
@@ -6929,7 +6885,6 @@ async function main(): Promise<void> {
         'two places next to Mechelen looked at before the work, and one access notice to send',
         condition.places === 2 && condition.notices === 1,
       ],
-      ['an accident to declare and one with first aid only', accidents === 2],
       ['a part-time shift announced late', partTimeLate],
       ['one day of team work and one of separate tasks confirmed', teamDays === 2],
       ['the agency worker in a confirmed team of three or more', agencyTeam >= 3],

@@ -6578,7 +6578,7 @@ export const pagesEn = {
   'choices.accidents.off': 'No: the office keeps it elsewhere',
   'choices.accidents.on': 'Yes: administrators record each accident in Flie',
   'choices.accidents.note':
-    'This is data about a named worker’s health. It holds who, when, where, what happened and what the office decided, and no injury, care, incapacity or pay. Only administrators see it, and each reading is recorded. Ask your adviser what privacy law asks of you before you switch it on. Switching it off hides the log and deletes nothing.',
+    'This is data about a named worker’s health. It holds who, when, where, what happened and what the office decided, and no injury, care, incapacity or pay. Only administrators see it, and each reading is recorded. It is stored encrypted, which needs the installation’s key for personal data. Ask your adviser what privacy law asks of you before you switch it on. Switching it off hides the log and deletes nothing.',
   'choices.accidents.years': 'Years to keep a line',
   'choices.accidents.yearsHint':
     'From 1 to 30. Older lines are deleted at night, also while the log is off.',
