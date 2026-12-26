@@ -18,7 +18,7 @@ Supplier invoices ([ADR 0080](0080-supplier-invoices.md)), payments and withhold
 
 ## Not in this slice
 
-A payment file for the bank, a link made from the payment screen, and an e-mailed reminder.
+A payment file for the bank (added the same day, see below), a link made from the payment screen (added on 26 December 2026, see below), and an e-mailed reminder.
 
 ## Alternatives considered
 
@@ -28,3 +28,7 @@ A payment file for the bank, a link made from the payment screen, and an e-maile
 ## Amendment: a payment file (24 December 2026)
 
 The browser can make a file with transfers for the bank, and the server remembers which invoices went into it ([ADR 0179](0179-payment-file-for-the-bank.md), migration 0241). Flie still pays nothing and never says that a payment may be made.
+
+## Amendment: linking from the payments page (26 December 2026)
+
+Accepted by the agent. The page with the payments to a company ([ADR 0053](0053-advice-before-a-payment.md)) now shows under each payment which supplier invoices it settled and what of it no invoice names. With something left and an open invoice of the same company, the office links one there: first the invoice whose number the payment's reference names, then one of exactly that amount, then by due day. It uses the same request and the same refusals as the list of invoices to pay, where a link is undone. If the invoices cannot be read, the payments stay as they were. No migration and no new data. Evidence: [EV-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0](../evidence/ev-c3325cae-3cff-4277-87e7-0ac0aa6ab6f0.md).

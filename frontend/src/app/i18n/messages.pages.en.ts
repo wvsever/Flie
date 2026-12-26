@@ -7334,6 +7334,11 @@ export const pagesEn = {
     'Record what your company paid a company, by hand. Each payment keeps the withholding check that counted on that day: the latest one made on or before it.',
   'payments.never':
     'Flie makes and blocks no payment and never says one is cleared. The amounts withheld are the ones you enter or confirm. A payment to a self-employed person is personal data: record only what your company needs.',
+  'payments.forInvoice': '{amount} for invoice {number}',
+  'payments.notLinked': '{amount} is not linked to an invoice yet',
+  'payments.link': 'Link to an invoice',
+  'payments.linkNamed': 'Link the payment of {day} to an invoice',
+  'payments.linkTo': 'Supplier invoice',
   'payments.record': 'Record a payment',
   'payments.recordFor': 'Payments to {name}',
   'payments.correctTitle': 'Correct a payment',

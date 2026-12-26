@@ -7475,6 +7475,11 @@ export const pagesNl: PageMessages = {
     'Leg met de hand vast wat je bedrijf aan een ander bedrijf betaalde. Elke betaling bewaart de controle inhoudingsplicht die op die dag telde: de laatste van op of vóór die dag.',
   'payments.never':
     'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. De ingehouden bedragen zijn die welke jij invult of bevestigt. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
+  'payments.forInvoice': '{amount} voor factuur {number}',
+  'payments.notLinked': '{amount} is nog niet aan een factuur gekoppeld',
+  'payments.link': 'Aan een factuur koppelen',
+  'payments.linkNamed': 'De betaling van {day} aan een factuur koppelen',
+  'payments.linkTo': 'Leveranciersfactuur',
   'payments.record': 'Een betaling vastleggen',
   'payments.recordFor': 'Betalingen aan {name}',
   'payments.correctTitle': 'Een betaling verbeteren',

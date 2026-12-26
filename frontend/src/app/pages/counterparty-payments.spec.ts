@@ -18,6 +18,7 @@ import {
   type PaymentEntry,
   type PaymentListing,
 } from './counterparty-payment-rules';
+import type { ToPay } from './supplier-to-pay-rules';
 import type { WithholdingListing } from './withholding-check-rules';
 
 const ROOFER = '0876543270';
@@ -108,6 +109,44 @@ const LISTING: PaymentListing = {
   years: 7,
 };
 
+const TO_PAY = '/api/v1/supplier-invoices-to-pay';
+const INVOICE = {
+  id: 'i1',
+  kind: 'invoice',
+  companyNumber: ROOFER,
+  supplierName: 'Roofing Example (synthetic)',
+  number: 'R-7',
+  issuedOn: '2026-12-01',
+  dueOn: '2026-12-20',
+  projectId: null,
+  netCents: 100_000,
+  vatCents: 0,
+  openCents: 100_000,
+  approval: null,
+} as const;
+const OPEN: ToPay = {
+  documents: [
+    INVOICE,
+    { ...INVOICE, id: 'i2', number: 'SYNTH-1', openCents: 60_050, dueOn: null },
+    { ...INVOICE, id: 'i3', number: 'OTHER', companyNumber: '0102030439' },
+    { ...INVOICE, id: 'i4', number: 'PAID', openCents: 0 },
+    { ...INVOICE, id: 'i5', number: 'CREDIT', kind: 'credit-note' },
+  ],
+  settlements: [],
+  payments: [
+    {
+      paymentId: 'e1',
+      companyNumber: ROOFER,
+      paidOn: '2026-12-10',
+      invoiceReference: '=SYNTH-1',
+      totalCents: 125_050,
+      leftCents: 125_050,
+    },
+  ],
+  filed: [],
+  truncated: false,
+};
+
 describe('CounterpartyPaymentsPage', () => {
   let fixture: ComponentFixture<CounterpartyPaymentsPage>;
   let http: HttpTestingController;
@@ -131,6 +170,8 @@ describe('CounterpartyPaymentsPage', () => {
   });
   afterEach(() => {
     vi.restoreAllMocks();
+    // The invoices beside the payments are read again with each list; most tests don't need them.
+    http.match(TO_PAY);
     http.verify();
     fixture.destroy();
   });
@@ -240,6 +281,72 @@ describe('CounterpartyPaymentsPage', () => {
     expect(root.querySelectorAll('[data-earlier]')).toHaveLength(1);
   });
 
+  it('links a payment to an open invoice, the one it names first, and shows what is left', async () => {
+    http.expectOne(TO_PAY).flush(OPEN);
+    await settle(fixture);
+    await press('Link to an invoice');
+    const field = root.querySelector<HTMLSelectElement>('#link-invoice-e1');
+    expect([...(field?.options ?? [])].map(({ value }) => value)).toEqual(['i2', 'i1']);
+    const amount = (): string | undefined =>
+      root.querySelector<HTMLInputElement>('#link-amount-e1')?.value;
+    expect(amount()).toBe('600.50');
+    if (field === null) throw new Error('no invoice');
+    field.value = 'i1';
+    field.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(amount()).toBe('1000.00');
+    field.value = 'i2';
+    field.dispatchEvent(new Event('change'));
+    await settle(fixture);
+
+    const url = '/api/v1/supplier-invoices/i2/settlements';
+    await press('Link');
+    const refused = http.expectOne(url);
+    refused.flush(
+      { type: 'about:blank', status: 400, field: 'amountCents', reason: 'over-invoice' },
+      { status: 400, statusText: 'Bad Request' },
+    );
+    await settle(fixture);
+    expect(root.querySelector('[role=alert]')?.textContent).toContain('more than is open');
+    await press('Link');
+    const sent = http.expectOne(url);
+    // The same link again keeps its id, so a lost answer adds it once.
+    expect(sent.request.body).toEqual(refused.request.body);
+    expect(sent.request.body).toMatchObject({
+      paymentId: 'e1',
+      creditNoteId: null,
+      paidOn: null,
+      amountCents: 60_050,
+    });
+    sent.flush({});
+    await settle(fixture);
+    http.expectOne(`${PATH}?companyNumber=${ROOFER}`).flush(LISTING);
+    await settle(fixture);
+    const link = { creditNoteId: null, paidOn: null, on: '2026-12-10', amountCents: 60_050 };
+    http.expectOne(TO_PAY).flush({
+      ...OPEN,
+      settlements: [
+        { ...link, id: 's1', invoiceId: 'i2', paymentId: 'e1', cancelled: false },
+        { ...link, id: 's2', invoiceId: 'i1', paymentId: 'other', cancelled: false },
+      ],
+      payments: OPEN.payments.map((payment) => ({ ...payment, leftCents: 65_000 })),
+    });
+    await settle(fixture);
+    expect([...root.querySelectorAll('[data-linked]')].map((p) => p.textContent.trim())).toEqual([
+      '€600.50 for invoice SYNTH-1',
+    ]);
+    expect(root.querySelector('[data-left]')?.textContent).toContain('€650.00 is not linked');
+    expect(root.querySelector('#link-invoice-e1')).toBeNull();
+  });
+
+  it('keeps the payments usable when the invoices cannot be read', async () => {
+    http.expectOne(TO_PAY).error(new ProgressEvent('error'));
+    await settle(fixture);
+    expect(root.querySelector('flie-payment-invoices')).toBeNull();
+    expect(root.querySelector('.notice-error')).toBeNull();
+    expect(text()).toContain('€1,250.50');
+  });
+
   it('deletes every payment only after a confirmation that names the company and the count', async () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     await press('Delete all payments to this company');
@@ -291,6 +398,7 @@ describe('CounterpartyPaymentsPage opened from Before a payment', () => {
     expect(root.querySelector<HTMLInputElement>('#paid-amount')?.value).toBe(paid);
     expect(root.querySelector<HTMLInputElement>('#withheld-rsz')?.value).toBe(rsz);
     expect(drafts.take()).toBeNull();
+    http.match(TO_PAY);
     http.verify();
     fixture.destroy();
   });
