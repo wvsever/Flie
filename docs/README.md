@@ -179,6 +179,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Matching a bank file decision | [docs/adr/0178-matching-a-bank-file.md](adr/0178-matching-a-bank-file.md) |
 | Handing invoices to a Peppol provider decision | [docs/adr/0184-handing-invoices-to-a-peppol-provider.md](adr/0184-handing-invoices-to-a-peppol-provider.md) |
 | Invoices waiting at the Peppol provider decision | [docs/adr/0185-invoices-waiting-at-the-peppol-provider.md](adr/0185-invoices-waiting-at-the-peppol-provider.md) |
+| Every Peppol provider decision | [docs/adr/0205-every-peppol-provider.md](adr/0205-every-peppol-provider.md) |
+| Keys of the Peppol provider decision | [docs/adr/0206-keys-of-the-peppol-provider.md](adr/0206-keys-of-the-peppol-provider.md) |
 | Declaring subcontractors in Catena decision | [docs/adr/0187-declaring-subcontractors-in-catena.md](adr/0187-declaring-subcontractors-in-catena.md) |
 | Documents of a project decision | [docs/adr/0188-documents-of-a-project.md](adr/0188-documents-of-a-project.md) |
 | Photos of events and signed papers decision | [docs/adr/0189-photos-of-events-and-signed-papers.md](adr/0189-photos-of-events-and-signed-papers.md) |
@@ -191,6 +193,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Worksheet for catch-up rest and the limit of 143 hours decision | [docs/adr/0182-recovery-worksheet.md](adr/0182-recovery-worksheet.md) |
 | Estimate of a job against its recorded cost decision | [docs/adr/0191-estimate-against-cost.md](adr/0191-estimate-against-cost.md) |
 | Defects reported by customers decision | [docs/adr/0193-defects-reported-by-customers.md](adr/0193-defects-reported-by-customers.md) |
+| Dimona reference and permit renewal decision | [docs/adr/0202-papers-beside-an-engagement.md](adr/0202-papers-beside-an-engagement.md) |
+| Working partners and contact persons decision | [docs/adr/0203-people-at-a-company.md](adr/0203-people-at-a-company.md) |
 | Weeks given to payroll decision | [docs/adr/0199-weeks-given-to-payroll.md](adr/0199-weeks-given-to-payroll.md) |
 | Acceptance records per phase and signed on screen decision | [docs/adr/0194-acceptance-records.md](adr/0194-acceptance-records.md) |
 | Asbestos, pumped water, working hours and dewatering per region decision | [docs/adr/0197-more-regional-rules.md](adr/0197-more-regional-rules.md) |

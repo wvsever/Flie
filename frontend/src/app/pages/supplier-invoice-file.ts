@@ -105,6 +105,14 @@ function readParty(party: Element | null): Party {
   };
 }
 
+/** Some providers pass on the envelope a document travelled in; the invoice is inside it. */
+const unwrapped = (root: Element): Element =>
+  root.localName === 'StandardBusinessDocument'
+    ? ([...root.children].find(
+        (child) => `${child.namespaceURI ?? ''} ${child.localName}` in ROOTS,
+      ) ?? root)
+    : root;
+
 export function readInvoiceFile(
   xml: string,
 ): { readonly file: SupplierInvoiceFile } | { readonly problem: FileProblem } {
@@ -112,7 +120,7 @@ export function readInvoiceFile(
   if (/<!DOCTYPE/i.test(xml)) return { problem: 'not-xml' };
   const parsed = new DOMParser().parseFromString(xml, 'application/xml');
   if (parsed.getElementsByTagName('parsererror').length > 0) return { problem: 'not-xml' };
-  const root = parsed.documentElement;
+  const root = unwrapped(parsed.documentElement);
   const kind = ROOTS[`${root.namespaceURI ?? ''} ${root.localName}`];
   if (kind === undefined) return { problem: 'not-an-invoice' };
   const currency = text(root, 'DocumentCurrencyCode');

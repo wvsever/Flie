@@ -11601,6 +11601,98 @@ export const pagesNl: PageMessages = {
   'choices.workerRequests.law':
     'Tijdskrediet, voorspelbaarder werk en de redenen van een ontslag hebben elk een eigen antwoorddag (cao’s nr. 103 en 109; wet van 7 oktober 2022).',
   'choices.workerRequests.link': 'Open de schriftelijke vragen',
+  'ready.code.dimona-missing':
+    'geen Dimona-kenmerk genoteerd. Dit zegt niet dat de aangifte ontbreekt: kijk ze na en noteer het kenmerk in het dossier. De aangifte moet er zijn ten laatste wanneer het werk begint (koninklijk besluit van 5 november 2002, art. 8).',
+  'ready.code.work-permit-ended':
+    'de arbeidsvergunning in het dossier liep af op {date} en er is geen later document genoteerd. Vraag of er een nieuwe is, en vul die in het dossier in.',
+  'ready.permit.asked': 'De verlenging is gevraagd op {date}.',
+  'officeRecords.error.phone':
+    'Dit telefoonnummer klopt niet. Gebruik cijfers en spaties, met een plus vooraan voor een ander land.',
+  'officeRecords.error.email': 'Dit e-mailadres klopt niet.',
+  'officeRecords.error.length': 'Een tekst is te lang.',
+  'peoplePapers.none': 'Nog niets genoteerd.',
+  'peoplePapers.partners': 'Werkende vennoten en helpers',
+  'peoplePapers.partners.add': 'Een vennoot of helper toevoegen',
+  'peoplePapers.contacts': 'Contactpersonen',
+  'peoplePapers.contacts.add': 'Een contactpersoon toevoegen',
+  'peoplePapers.renewal': 'Verlenging van de arbeidsvergunning',
+  'peoplePapers.renewal.add': 'Verlenging noteren',
+  'peoplePapers.renewal.asked': 'Gevraagd op {date}',
+  'peoplePapers.renewal.noPaper': 'geen tijdelijk document genoteerd',
+  'peoplePapers.renewal.until': 'tijdelijk document tot en met {date}',
+  'peoplePapers.renewal.ended':
+    'Het tijdelijke document is afgelopen. Vraag naar de beslissing en vul de nieuwe vergunning in.',
+  'peoplePapers.dimona': 'Dimona-aangifte',
+  'peoplePapers.dimona.add': 'Dimona-kenmerk noteren',
+  'peoplePapers.dimona.noDay': 'geen dag van de aangifte genoteerd',
+  'peoplePapers.dimona.on': 'aangegeven op {date}',
+  'peoplePapers.dimona.late':
+    'De aangifte is van na het begin van deze tewerkstelling ({date}). Vraag je sociaal secretariaat of dit klopt.',
+  'peoplePapers.role.partner': 'Werkende vennoot',
+  'peoplePapers.role.helper': 'Zelfstandige helper',
+  'peoplePapers.partner.startsOn': 'begonnen op {date}',
+  'peoplePapers.partner.registeredOn': 'ingeschreven op {date}',
+  'peoplePapers.partner.endsOn': 'gestopt op {date}',
+  'peoplePapers.partner.not-registered':
+    'Geen dag van inschrijving in de KBO genoteerd. Wie meewerkt aan werken in onroerende staat, wordt ingeschreven voor hij of zij begint (koninklijk besluit nr. 38, art. 23bis/1 en 23bis/2). Een partner die alleen als meewerkende echtgenoot helpt, valt daar niet onder.',
+  'peoplePapers.partner.registered-late':
+    'Ingeschreven na het begin. De inschrijving moet er zijn voor de activiteit start.',
+  'peoplePapers.partner.report-end':
+    'Meld het einde in de KBO, ten laatste op {date} (binnen vijftien dagen).',
+  'peoplePapers.contact.forPosting': 'verbindingspersoon voor gedetacheerden',
+  'peoplePapers.liaison':
+    'Dit bedrijf detacheert iemand naar België, en er is geen verbindingspersoon genoteerd. Een werkgever die detacheert, duidt die aan voor het werk begint (wet van 5 maart 2002, art. 7/2). Vraag wie het is.',
+  'peoplePapers.field.reference': 'Dimona-kenmerk',
+  'peoplePapers.field.declaredOn': 'Dag van de aangifte',
+  'peoplePapers.field.askedOn': 'Dag waarop de verlenging is gevraagd',
+  'peoplePapers.field.temporaryUntil': 'Laatste dag van het tijdelijke document',
+  'peoplePapers.field.name': 'Naam',
+  'peoplePapers.field.role': 'Rol',
+  'peoplePapers.field.startsOn': 'Begin van de activiteit',
+  'peoplePapers.field.registeredOn': 'Dag van inschrijving in de KBO',
+  'peoplePapers.field.endsOn': 'Einde van de activiteit',
+  'peoplePapers.field.task': 'Functie',
+  'peoplePapers.field.phone': 'Telefoon',
+  'peoplePapers.field.email': 'E-mail',
+  'peoplePapers.field.forPosting': 'Is de verbindingspersoon voor gedetacheerde werknemers',
+  'peoplePapers.hint.temporaryUntil':
+    'Alleen als de overheid een document gaf voor de tijd tot de beslissing.',
+  'peoplePapers.hint.registeredOn': 'Zoals het bedrijf het toont. Noteer geen rijksregisternummer.',
+  'choices.dimonaReferences.title': 'Kenmerk van de Dimona-aangifte',
+  'choices.dimonaReferences.question':
+    'Wil je per tewerkstelling het kenmerk van de Dimona-aangifte noteren, en zien voor wie het ontbreekt?',
+  'choices.dimonaReferences.on': 'Ja, per tewerkstelling',
+  'choices.dimonaReferences.what':
+    'Het kenmerk en de dag van de aangifte. Versleuteld bewaard en altijd te verwijderen. Alleen beheerders zien het. Flie doet zelf geen aangifte.',
+  'choices.dimonaReferences.law':
+    'De aangifte gebeurt ten laatste wanneer het werk begint (koninklijk besluit van 5 november 2002, art. 8). Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.dimonaReferences.link': 'Open het dossier',
+  'choices.permitRenewals.title': 'Verlenging van arbeidsvergunningen',
+  'choices.permitRenewals.question':
+    'Wil je noteren wanneer de verlenging van een arbeidsvergunning is gevraagd, en gewaarschuwd worden als een vergunning is afgelopen?',
+  'choices.permitRenewals.on': 'Ja, per vergunning',
+  'choices.permitRenewals.what':
+    'De dag van de aanvraag en de laatste dag van een tijdelijk document. Versleuteld bewaard en altijd te verwijderen. Geen nationaliteit, reden of kopie. De vergunning zelf en haar einddag blijven bij de documenten in het dossier.',
+  'choices.permitRenewals.law':
+    'In Vlaanderen en Wallonië vraag je de verlenging ten laatste twee maanden voor het einde. Voor Brussel vond Flie geen termijn. Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.permitRenewals.link': 'Open het dossier',
+  'choices.workingPartners.title': 'Werkende vennoten en helpers',
+  'choices.workingPartners.question':
+    'Wil je per bedrijf noteren welke vennoten en helpers meewerken, en of ze in de KBO zijn ingeschreven?',
+  'choices.workingPartners.on': 'Ja, per bedrijf',
+  'choices.workingPartners.what':
+    'Naam, rol, begin, einde en de dag van inschrijving. Versleuteld bewaard en altijd te verwijderen. Geen rijksregisternummer en geen aandelen. Alleen beheerders zien het.',
+  'choices.workingPartners.law':
+    'Sinds 1 juli 2024 worden ze ingeschreven voor ze beginnen, en wordt het einde binnen vijftien dagen gemeld (koninklijk besluit nr. 38, art. 23bis/1 en 23bis/2). Flie schrijft niemand in en houdt niets tegen.',
+  'choices.workingPartners.link': 'Open het dossier',
+  'choices.companyContacts.title': 'Contactpersonen bij andere bedrijven',
+  'choices.companyContacts.question': 'Wil je per onderaannemer noteren wie je kunt bereiken?',
+  'choices.companyContacts.on': 'Ja, per bedrijf',
+  'choices.companyContacts.what':
+    'Naam, functie, telefoon, e-mail en of het de verbindingspersoon voor gedetacheerden is. Versleuteld bewaard en altijd te verwijderen. Alleen beheerders zien het.',
+  'choices.companyContacts.law':
+    'Een werkgever die naar België detacheert, duidt voor het werk begint een verbindingspersoon aan (wet van 5 maart 2002, art. 7/2). Flie waarschuwt alleen en houdt niets tegen.',
+  'choices.companyContacts.link': 'Open het dossier',
   'contract.fact.urgentRepair':
     'Dringende herstelling of dringend onderhoud waarvoor de klant u liet komen',
   'contract.hint.urgentRepair':
@@ -13308,4 +13400,162 @@ export const pagesNl: PageMessages = {
   'choices.siteDamageEntry.law':
     'Geen wet vraagt dit. Uw polis bepaalt binnen welke termijn u de verzekeraar verwittigt, dus het helpt om het snel te weten. Een AI-lezing; geen jurist keek ze na.',
   'choices.siteDamageEntry.link': 'Open de schadedossiers',
+  // The company's Peppol provider (BC38, ADR 0205).
+  'peppol.title': 'Peppol-aanbieder',
+  'peppol.linkHint': 'wie je gestructureerde facturen verstuurt en ontvangt',
+  'peppol.intro':
+    'Kies de aanbieder die je bedrijf al gebruikt voor gestructureerde facturen. Flie geeft er je facturen aan en leest, waar dat kan, wat je leveranciers stuurden. Wat dat kost, regelt je bedrijf met de aanbieder.',
+  'peppol.untested':
+    'De makers van Flie hadden bij deze aanbieders geen account: elke verbinding is gebouwd op de documentatie van de aanbieder en alleen met verzonnen antwoorden geprobeerd. Begin in de testomgeving.',
+  'peppol.now': 'Nu verbonden',
+  'peppol.none': 'Nog geen aanbieder: Flie maakt de bestanden en verstuurt niets.',
+  'peppol.testNow': 'Testomgeving: er komt niets bij je klanten aan.',
+  'peppol.realNow': 'Echte omgeving: facturen komen bij je klanten aan.',
+  'peppol.unusable': 'De bewaarde sleutels zijn niet meer leesbaar. Vul ze hieronder opnieuw in.',
+  'peppol.check': 'Verbinding controleren',
+  'peppol.check.reached': 'Je aanbieder antwoordde. Documenten die er wachten: {count}.',
+  'peppol.check.cannot-check':
+    'Deze aanbieder heeft niets dat Flie kan vragen zonder te versturen. Verstuur één factuur in de testomgeving, of een echte, om te zien of het werkt.',
+  'peppol.check.unauthorized': 'Je aanbieder aanvaardde de sleutels niet.',
+  'peppol.check.rate-limited': 'Je aanbieder vraagt om even te wachten.',
+  'peppol.check.unavailable': 'Je aanbieder gaf geen antwoord dat Flie kan lezen.',
+  'peppol.remove': 'Verbinding verbreken',
+  'peppol.removeConfirm':
+    'Verbinding met {label} verbreken? Flie vergeet de sleutels. Wat verstuurd en ontvangen is, blijft genoteerd.',
+  'peppol.removed': 'Verbinding verbroken.',
+  'peppol.saved': 'Opgeslagen.',
+  'peppol.choose': 'Je aanbieder',
+  'peppol.chooseFirst': 'Kies…',
+  'peppol.known': 'Aanbieders die Flie kent',
+  'peppol.others': 'Elke andere aanbieder',
+  'peppol.kind.other': 'Een andere aanbieder met een koppeling (API)',
+  'peppol.kind.mail': 'Per e-mail naar de aanbieder',
+  'peppol.kind.hand': 'Zelf op de website van de aanbieder',
+  'peppol.about.other':
+    'Beschrijf de koppeling volgens de technische documentatie van je aanbieder. Wie je software beheert, kan helpen.',
+  'peppol.about.mail':
+    'Voor een aanbieder die je een e-mailadres geeft voor uitgaande facturen in UBL. Flie stuurt het bestand daarheen; bij de aanbieder zie je of het vertrok.',
+  'peppol.about.hand':
+    'Download elk bestand bij de factuur, laad het op de website van je aanbieder en noteer in Flie dat je dat deed. Dit werkt met elke aanbieder die een UBL-bestand aanvaardt.',
+  'peppol.noMail':
+    'Deze installatie kan nog geen e-mail versturen. Wie ze beheert, moet dat eerst instellen.',
+  'peppol.noKey':
+    'Deze installatie heeft geen encryptiesleutel (OFFICIAL_ID_KEY), dus bewaart Flie geen sleutels van aanbieders. Per e-mail en zelf versturen werkt zonder.',
+  'peppol.demo': 'Deze demonstratie verbindt geen echte aanbieder.',
+  'peppol.can': 'Wat Flie met {label} kan',
+  'peppol.can.send': 'Facturen en creditnota’s versturen',
+  'peppol.can.ask': 'Vragen of ze aankwamen',
+  'peppol.can.receive': 'Facturen van leveranciers lezen',
+  'peppol.cannot.ask': 'Niet: vragen of ze aankwamen. Dat bekijk je bij de aanbieder.',
+  'peppol.cannot.receive': 'Niet: facturen van leveranciers lezen. Je opent het bestand zelf.',
+  'peppol.done':
+    'Zodra je een ontvangen factuur noteert of opzijlegt, markeert Flie ze bij je aanbieder als gelezen, als die zo’n markering heeft. Andere software die nieuwe facturen uit dezelfde postbus haalt, kan ze dan overslaan.',
+  'peppol.note.own-use':
+    'Volgens de documentatie van Billit dient een API-sleutel alleen om je eigen bedrijf te verbinden. Het nummer is het partij-ID van je bedrijf bij Billit.',
+  'peppol.note.partner-key':
+    'Naast je eigen sleutel vraagt deze aanbieder een sleutel voor de software zelf. Vraag die aan bij de aanbieder.',
+  'peppol.note.peppol-only':
+    'Een kant-en-klaar bestand versturen vraagt het abonnement “Peppol Only” van Scrada.',
+  'peppol.note.unread':
+    'Flie kon de documentatie van deze aanbieder zelf niet lezen; de verbinding volgt een gepubliceerd opensourceprogramma dat ze gebruikt. Probeer eerst de testomgeving.',
+  'peppol.note.send-only':
+    'Deze aanbieder meldt ontvangen facturen alleen aan een webadres of per e-mail, en dat neemt Flie niet op.',
+  'peppol.docs': 'Documentatie van {label}',
+  'peppol.environment': 'Omgeving',
+  'peppol.environment.test': 'Test: er komt niets bij je klanten aan',
+  'peppol.environment.real': 'Echt: facturen komen bij je klanten aan',
+  'peppol.sameAddress':
+    'Deze aanbieder heeft één adres voor beide: gebruik voor de testomgeving de sleutels van een testbedrijf of testteam.',
+  'peppol.label': 'Naam van de aanbieder',
+  'peppol.address': 'E-mailadres voor uitgaande facturen',
+  'peppol.field.account': 'Nummer van je bedrijf bij de aanbieder',
+  'peppol.field.user': 'Gebruikersnaam',
+  'peppol.field.email': 'E-mailadres waarmee je aanmeldt',
+  'peppol.field.clientId': 'Bedrijfs-ID (client_id)',
+  'peppol.field.apiKey': 'API-sleutel',
+  'peppol.field.apiSecret': 'API-geheim',
+  'peppol.field.password': 'Wachtwoord',
+  'peppol.field.vendorKey': 'Sleutel van de software (vendor_api_key)',
+  'peppol.field.appSecret': 'Geheim van de software (application secret)',
+  'peppol.field.key': 'Sleutel, token of wachtwoord',
+  'peppol.field.secondKey': 'Tweede sleutel',
+  'peppol.stored': 'Bewaard. Laat leeg om hem te houden.',
+  'peppol.secretHint':
+    'Flie bewaart sleutels versleuteld en toont ze aan niemand, ook niet aan jou.',
+  'peppol.error.required': 'Vul in: {field}.',
+  'peppol.error.format': 'Dit is niet bruikbaar: {field}.',
+  'peppol.error.stale': 'Iemand anders wijzigde dit intussen. Laad de pagina opnieuw.',
+  'peppol.api.address': 'Adres en aanmelding',
+  'peppol.api.send': 'Versturen',
+  'peppol.api.follow': 'Vragen wat ermee gebeurde (optioneel)',
+  'peppol.api.receive': 'Ontvangen (optioneel)',
+  'peppol.api.placeholders':
+    'Een pad begint met / en mag {account}, {sender}, {receiver}, {number} en {id} bevatten; over een document ook {reference}. Velden schrijf je als data.id.',
+  'peppol.api.baseUrl': 'Adres van de koppeling (https)',
+  'peppol.api.auth': 'Aanmelding',
+  'peppol.api.auth.bearer': 'Token (Authorization: Bearer)',
+  'peppol.api.auth.headers': 'Sleutel in een header',
+  'peppol.api.auth.basic': 'Gebruikersnaam en wachtwoord (Basic)',
+  'peppol.api.auth.oauth': 'OAuth 2 client credentials',
+  'peppol.api.headerName': 'Naam van de header met de sleutel',
+  'peppol.api.secondHeaderName': 'Header van een tweede sleutel (optioneel)',
+  'peppol.api.tokenUrl': 'Adres dat het token geeft (https)',
+  'peppol.api.scope': 'Scope (optioneel)',
+  'peppol.api.headers': 'Andere headers, één per regel, als Naam: waarde (geen sleutels)',
+  'peppol.api.sendPath': 'Pad voor een factuur (POST)',
+  'peppol.api.creditNotePath': 'Pad voor een creditnota, als dat anders is',
+  'peppol.api.body': 'Hoe het bestand meegaat',
+  'peppol.api.body.xml': 'Als de XML zelf',
+  'peppol.api.body.json': 'In een JSON-veld, als tekst',
+  'peppol.api.body.json-base64': 'In een JSON-veld, in base64',
+  'peppol.api.body.multipart': 'Als geüpload bestand (multipart)',
+  'peppol.api.bodyField': 'Veld met het bestand',
+  'peppol.api.bodyExtra': 'Andere velden, één per regel, als naam = waarde',
+  'peppol.api.referenceField': 'Veld van het antwoord met het nummer van het document',
+  'peppol.api.idempotencyHeader':
+    'Header tegen dubbel versturen (alleen als de aanbieder dat belooft)',
+  'peppol.api.statusPath': 'Pad dat de status geeft (GET)',
+  'peppol.api.statusField': 'Veld met de status',
+  'peppol.api.deliveredWords': 'Waarden die ‘afgeleverd’ betekenen, met komma’s',
+  'peppol.api.refusedWords': 'Waarden die ‘geweigerd’ betekenen, met komma’s',
+  'peppol.api.inboxPath': 'Pad van de lijst met nieuwe documenten (GET)',
+  'peppol.api.inboxList': 'Veld met de lijst, leeg als het antwoord de lijst is',
+  'peppol.api.inboxReference': 'Veld met het nummer van het document',
+  'peppol.api.inboxSender': 'Veld met de afzender (optioneel)',
+  'peppol.api.inboxDate': 'Veld met de datum (optioneel)',
+  'peppol.api.documentPath': 'Pad van één document (GET)',
+  'peppol.api.documentIn': 'Waar de XML staat',
+  'peppol.api.documentIn.body': 'Het antwoord zelf',
+  'peppol.api.documentIn.field': 'In een veld, als tekst',
+  'peppol.api.documentIn.base64': 'In een veld, in base64',
+  'peppol.api.documentIn.link': 'In een veld met een link',
+  'peppol.api.documentField': 'Veld met de XML of de link',
+  'peppol.api.donePath': 'Pad om er één als gelezen te markeren (optioneel)',
+  'peppol.api.doneMethod': 'Methode daarvoor',
+  'inbox.testNow': 'Dit is de testomgeving van {label}: dit zijn geen echte facturen.',
+  'inbox.unknownDate': 'datum onbekend',
+  'inbox.error.too-large':
+    'Deze factuur is te groot voor Flie. Download ze bij je aanbieder en open het bestand hieronder.',
+  'eInvoice.send.through': 'Via {label}.',
+  'eInvoice.send.testNow': 'Dit is de testomgeving van {label}: er komt niets bij je klant aan.',
+  'eInvoice.send.test': 'Test',
+  'eInvoice.send.startTest': 'Als test versturen',
+  'eInvoice.send.confirmTest': '{number} naar de testomgeving versturen?',
+  'eInvoice.send.startHand': 'Ik heb ze bij {label} geladen',
+  'eInvoice.send.hand':
+    'Download het e-factuurbestand, laad het op de website van {label} en noteer het hier.',
+  'eInvoice.send.confirmHand':
+    'Noteren dat je {number} bij {label} hebt geladen? Flie biedt ze dan niet meer aan.',
+  'eInvoice.send.yesHand': 'Ja, noteren',
+  'eInvoice.send.look':
+    'Kijk bij je aanbieder of ze vertrokken is. Flie verstuurt ze niet zelf opnieuw, want je klant zou ze twee keer kunnen krijgen.',
+  'eInvoice.send.wentOut': 'Ze is vertrokken',
+  'eInvoice.send.notOut': 'Ze is niet vertrokken',
+  'eInvoice.send.notArrived': 'Ze is niet aangekomen',
+  'eInvoice.send.notArrivedConfirm':
+    'Noteren dat deze factuur niet aankwam? Daarna kun je ze opnieuw versturen. Kijk eerst bij je aanbieder: anders kan je klant ze twee keer krijgen.',
+  'eInvoice.send.state.returned': 'Niet vertrokken, zoals het kantoor noteerde.',
+  'eInvoice.send.error.look-first': 'Kijk eerst bij je aanbieder en noteer hier wat er gebeurde.',
+  'eInvoice.send.error.not-open': 'Iemand noteerde al wat er gebeurde. Laad de pagina opnieuw.',
+  'eInvoice.connect': 'Je Peppol-aanbieder verbinden',
 };

@@ -210,3 +210,7 @@ Accepted by the agent and built locally for [BC36](../belgian-construction-plan.
 - **The rule.** After twelve months of posting in Belgium the posting employer owes more Belgian terms, or after eighteen when it sent a reasoned notice before the twelfth month ended (Act of 5 March 2002, art. 5, § 2, `posting-act-2002`).
 - **What shows.** From 90 days before the thirteenth month, a posted worker's part of the dossier names the last day for that notice and both days, and suggests asking the posting employer. After that day it says that the posting passed twelve months. The 90 days are Flie's choice.
 - **What Flie does not know.** It counts from the engagement's start. An earlier posting, and the months of a posted worker who was replaced for the same task at the same place, count too; the page says so. Whether a notice was sent is not recorded.
+
+## Amendment, 26 December 2026: encrypted lines in the dossier
+
+While the company switches them on, the dossier also shows a Dimona reference and a permit's renewal per engagement ([ADR 0202](0202-papers-beside-an-engagement.md)), and working partners, helpers and contact persons per company ([ADR 0203](0203-people-at-a-company.md)). The documents of this ADR do not change.

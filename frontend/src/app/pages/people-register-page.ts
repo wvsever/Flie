@@ -38,7 +38,17 @@ const REASONS = [
   'before-request',
   'personal-data-key-missing',
   'personal-data-unreadable',
+  'phone',
+  'email',
+  'length',
 ] as const;
+
+/** The words for a refusal or a failure of these registers. */
+export function registerErrorKey(error: unknown): MessageKey {
+  if (!(error instanceof ApiError)) return 'error.generic';
+  const reason = REASONS.find((known) => known === error.reason);
+  return reason === undefined ? error.messageKey() : `officeRecords.error.${reason}`;
+}
 
 export type Stored<F> = F & { readonly id: string; readonly version: number };
 export interface RegisterNotice {
@@ -165,12 +175,7 @@ export abstract class RegisterPage<F extends object> {
   }
 
   protected fail(error: unknown): void {
-    let key: MessageKey = 'error.generic';
-    if (error instanceof ApiError) {
-      const reason = REASONS.find((known) => known === error.reason);
-      key = reason === undefined ? error.messageKey() : `officeRecords.error.${reason}`;
-    }
-    this.notice.set({ text: this.i18n.t(key), error: true });
+    this.notice.set({ text: this.i18n.t(registerErrorKey(error)), error: true });
   }
 }
 

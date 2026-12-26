@@ -133,7 +133,12 @@ export type ReadyCode =
   // is recorded, or on a site without a region; administrators only.
   | 'operator-before-placing'
   | 'operator-before-service'
-  | 'operator-region-unknown';
+  | 'operator-region-unknown'
+  // BC11, ADR 0202: an own worker with no Dimona reference recorded; administrators only.
+  | 'dimona-missing'
+  // BC36, ADR 0202: the work permit on file ended before the day and no later paper is recorded;
+  // administrators only.
+  | 'work-permit-ended';
 
 /** Devices the network operator is told of; an oil boiler is not one. */
 export type OperatorDevice = 'solar' | 'battery' | 'heat-pump' | 'charging-point';
@@ -173,6 +178,8 @@ export interface ReadyItem {
   readonly kinds?: readonly DossierKind[];
   readonly label?: string;
   readonly endedOn?: string;
+  /** For work-permit-ended: the day its renewal was asked for, where recorded. */
+  readonly askedOn?: string;
   readonly reason?: string;
   readonly action?: string | null;
   /** For safety-missing (BC8, ADR 0039): the site and the kinds the company requires there. */
@@ -412,6 +419,8 @@ export interface ReadyCheckAnswer {
   readonly untoldDevices?: readonly UntoldDevices[];
   /** Administrators only, while the company keeps flexi-jobs (BC89, ADR 0154). */
   readonly flexiJobs?: true;
+  readonly dimonaMissing?: readonly string[];
+  readonly permitRenewals?: readonly ReadyRenewal[];
   /** Administrators only, while the company keeps apprentices (BC75, ADR 0180). */
   readonly apprentices?: true;
   /** Supervisors only, while the company chose it (ADR 0144 amendment). */
@@ -427,6 +436,13 @@ export interface ReadyCheckAnswer {
   readonly starts?: readonly ComingStart[];
   /** Administrators only (BC28, ADR 0048 amendment): days planned or worked abroad. */
   readonly abroad?: AbroadAnswer;
+}
+
+/** The recorded days about the renewal of a planned worker's permit (BC36, ADR 0202). */
+export interface ReadyRenewal {
+  readonly workerId: string;
+  readonly askedOn: string;
+  readonly temporaryUntil: string | null;
 }
 
 /** A day an own worker was planned, or worked in an approved week, on a site outside Belgium. */
@@ -513,6 +529,10 @@ export interface ReadyInputs {
   readonly coordination?: readonly ReadyCoordination[];
   /** Contracts a customer may still withdraw from (BC79); absent for a supervisor. */
   readonly withdrawals?: readonly OpenWithdrawal[];
+  /** Own workers without a Dimona reference (BC11, ADR 0202); absent while the choice is off. */
+  readonly dimonaMissing?: readonly string[];
+  /** Recorded renewals (BC36, ADR 0202); absent while the choice is off, and then nothing asks. */
+  readonly permitRenewals?: readonly ReadyRenewal[];
   /** Days abroad (BC28, ADR 0048 amendment); absent for a supervisor. */
   readonly abroad?: AbroadAnswer;
 }
@@ -557,12 +577,16 @@ function workerItems(
       label: document.label ?? '',
       endedOn: document.validUntil ?? '',
     });
+  // An own worker stays declared in Belgium on a site abroad too, so this comes first.
+  if (inputs.dimonaMissing?.includes(workerId) === true)
+    items.push({ ...base, kind: 'gap', code: 'dimona-missing' });
   // ADR 0048 amendment of 7 December 2026: the posting, Limosa and A1-to-Belgium questions are
   // about work done in Belgium. A worker planned that day only on sites abroad raises none.
   const inBelgium = shifts.some(
     (shift) => shift.workerId === workerId && countryOf(inputs, shift.worksiteId) === BELGIUM,
   );
   if (!inBelgium) return items;
+  items.push(...workPermitItems(workerId, name, own, inputs));
   if (engagement.postingStatus === 'unknown' && engagement.ownCompany !== true)
     items.push({ ...base, kind: 'unknown', code: 'posting-unknown' });
   // Each missing document is its own question: an A1 certificate never clears the Limosa one.
@@ -583,6 +607,40 @@ function workerItems(
         : { ...base, kind: 'unknown', code: 'posted-without', kinds: [missing] },
     );
   return items;
+}
+
+/**
+ * BC36, ADR 0202: the work permit on file ended before that day, with no later one and no paper
+ * recorded that covers the wait for its renewal. A worker with no permit on file gives nothing:
+ * Flie does not know who needs one, and never asks a nationality.
+ */
+function workPermitItems(
+  workerId: string,
+  name: string,
+  own: readonly ReadyDocument[],
+  { date, permitRenewals }: ReadyInputs,
+): ReadyItem[] {
+  if (permitRenewals === undefined) return [];
+  const permits = own.filter((document) => document.kind === 'work-permit');
+  if (permits.some((permit) => current(permit, date))) return [];
+  const ended = permits
+    .flatMap(({ validUntil }) => (validUntil !== null && validUntil < date ? [validUntil] : []))
+    .sort()
+    .at(-1);
+  if (ended === undefined) return [];
+  const renewal = permitRenewals.find((record) => record.workerId === workerId);
+  if ((renewal?.temporaryUntil ?? '') >= date) return [];
+  return [
+    {
+      subject: 'worker',
+      id: workerId,
+      name,
+      kind: 'gap',
+      code: 'work-permit-ended',
+      endedOn: ended,
+      ...(renewal === undefined ? {} : { askedOn: renewal.askedOn }),
+    },
+  ];
 }
 
 function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {

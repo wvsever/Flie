@@ -46,6 +46,8 @@ interface SupplierInvoiceListing {
   readonly years: number;
   /** The Peppol provider whose inbox can be read, or null. */
   readonly provider: string | null;
+  readonly providerLabel?: string | null;
+  readonly providerTest?: boolean;
 }
 
 /**
@@ -86,6 +88,8 @@ interface SupplierInvoiceListing {
       @if (listing()?.provider; as provider) {
         <flie-e-invoice-inbox
           [provider]="provider"
+          [label]="listing()?.providerLabel ?? provider"
+          [test]="listing()?.providerTest === true"
           [changed]="changes()"
           (opened)="receive($event)"
         />

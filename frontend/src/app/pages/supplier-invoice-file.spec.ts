@@ -8,6 +8,13 @@ const read = (options: Parameters<typeof syntheticUbl>[0] = {}): SupplierInvoice
 };
 
 describe('reading a supplier’s UBL file (BC38, ADR 0080)', () => {
+  it('takes the invoice out of the envelope it travelled in', () => {
+    const [head = '', ...rest] = syntheticUbl({}).split('?>');
+    const wrapped = `${head}?><sh:StandardBusinessDocument xmlns:sh="http://www.unece.org/cefact/namespaces/StandardBusinessDocumentHeader"><sh:StandardBusinessDocumentHeader/>${rest.join('?>')}</sh:StandardBusinessDocument>`;
+    expect(readInvoiceFile(wrapped)).toEqual({ file: read() });
+    expect(readInvoiceFile('<StandardBusinessDocument/>')).toEqual({ problem: 'not-an-invoice' });
+  });
+
   it('takes the main facts and finds nothing missing in a complete one', () => {
     expect(read()).toEqual({
       kind: 'invoice',

@@ -1302,3 +1302,49 @@ describe('readyCheck, own asbestos removal (BC48, ADR 0198)', () => {
     ]);
   });
 });
+
+describe('readyCheck, papers beside an engagement (BC11 and BC36, ADR 0202)', () => {
+  const codes = (over: Partial<ReadyInputs>) =>
+    readyCheck(inputs(over)).items.map(({ code, endedOn, askedOn }) => ({
+      code,
+      endedOn,
+      askedOn,
+    }));
+  const permit = (validUntil: string | null) =>
+    document({ workerId: 'w1', kind: 'work-permit', validUntil });
+  const ended = shiftDays(DAY, -1);
+
+  it('names an own worker without a Dimona reference, on a site abroad too', () => {
+    expect(codes({ dimonaMissing: ['w1'] }).map(({ code }) => code)).toEqual(['dimona-missing']);
+    expect(codes({ dimonaMissing: ['w2'] })).toEqual([]);
+    const abroad = { ...worksite('s1', 'Harbour Lane'), countryCode: 'NL' };
+    expect(
+      codes({ dimonaMissing: ['w1'], worksites: [abroad] }).some(
+        ({ code }) => code === 'dimona-missing',
+      ),
+    ).toBe(true);
+  });
+
+  it('names a permit that ended, with the day its renewal was asked for', () => {
+    const documents = [permit(shiftDays(DAY, -400)), permit(ended)];
+    expect(codes({ documents, permitRenewals: [] })).toEqual([
+      { code: 'work-permit-ended', endedOn: ended, askedOn: undefined },
+    ]);
+    const askedOn = shiftDays(DAY, -70);
+    const renewal = (temporaryUntil: string | null) => [
+      { workerId: 'w1', askedOn, temporaryUntil },
+    ];
+    for (const until of [null, ended])
+      expect(codes({ documents, permitRenewals: renewal(until) })).toEqual([
+        { code: 'work-permit-ended', endedOn: ended, askedOn },
+      ]);
+    expect(codes({ documents, permitRenewals: renewal(DAY) })).toEqual([]);
+  });
+
+  it('says nothing while the choice is off, without a permit, or while one is valid that day', () => {
+    expect(codes({ documents: [permit(ended)] })).toEqual([]);
+    expect(codes({ documents: [], permitRenewals: [] })).toEqual([]);
+    expect(codes({ documents: [permit(ended), permit(DAY)], permitRenewals: [] })).toEqual([]);
+    expect(codes({ documents: [permit(null)], permitRenewals: [] })).toEqual([]);
+  });
+});

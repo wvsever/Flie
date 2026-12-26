@@ -259,3 +259,7 @@ Accepted by the agent on 26 December 2026 with the [amendment of ADR 0021](0021-
 ## Amendment: what supervisors enter on site (26 December 2026)
 
 Two more questions, off by default, each a row of `company_choice_values`: whether supervisors enter an accident (`siteAccidentEntry`, which needs `accidentLog` too) and damage or theft (`siteDamageEntry`) at their own sites ([ADR 0200](0200-entered-from-the-site.md)). A body without the fields keeps them as they are.
+
+## Amendment: papers beside an engagement and people at a company (26 December 2026)
+
+Agreed by the owner on 26 December 2026. Four choices, off by default, each a row of `company_choice_values`: `dimonaReferences` and `permitRenewals` ([ADR 0202](0202-papers-beside-an-engagement.md)), `workingPartners` and `companyContacts` ([ADR 0203](0203-people-at-a-company.md)). A body without the fields keeps the stored values.

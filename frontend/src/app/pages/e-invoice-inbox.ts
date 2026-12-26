@@ -16,7 +16,7 @@ import { formatCompanyNumber } from './chain';
 interface InboxDocument {
   readonly reference: string;
   readonly sender: string | null;
-  readonly receivedOn: string;
+  readonly receivedOn: string | null;
 }
 
 export interface OpenedDocument {
@@ -24,7 +24,7 @@ export interface OpenedDocument {
   readonly xml: string;
 }
 
-const REASONS = ['unauthorized', 'rate-limited', 'unavailable', 'switched-off'];
+const REASONS = ['unauthorized', 'rate-limited', 'unavailable', 'switched-off', 'too-large'];
 
 /**
  * Invoices waiting at the company's Peppol provider (BC38, ADR 0185). Asked for when somebody
@@ -39,6 +39,10 @@ const REASONS = ['unauthorized', 'rate-limited', 'unavailable', 'switched-off'];
       <p class="small muted">{{ i18n.t('inbox.hint') }}</p>
       @if (provider() === 'mock') {
         <p class="small">{{ i18n.t('inbox.mock') }}</p>
+      } @else {
+        <p class="small" [class.notice]="test()">
+          {{ i18n.t(test() ? 'inbox.testNow' : 'eInvoice.send.through', { label: label() }) }}
+        </p>
       }
       <p>
         <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="look()">
@@ -64,7 +68,12 @@ const REASONS = ['unauthorized', 'rate-limited', 'unavailable', 'switched-off'];
             <span>
               {{ from(document) }}
               <span class="small muted"
-                >{{ i18n.formatLocalDate(document.receivedOn) }} · {{ document.reference }}</span
+                >{{
+                  document.receivedOn === null
+                    ? i18n.t('inbox.unknownDate')
+                    : i18n.formatLocalDate(document.receivedOn)
+                }}
+                · {{ document.reference }}</span
               >
             </span>
             <button
@@ -95,6 +104,9 @@ export class EInvoiceInbox {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   readonly provider = input.required<string>();
+  /** What people call the provider, and whether it is its test environment. */
+  readonly label = input('');
+  readonly test = input(false);
   /** Goes up when an invoice was recorded or removed, so that an open list is asked for again. */
   readonly changed = input(0);
   readonly opened = output<OpenedDocument>();

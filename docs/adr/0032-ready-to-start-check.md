@@ -197,3 +197,7 @@ Built from the extension of [BC11](../belgian-construction-plan.md#ticket-bc11) 
 - **What stays where it is.** The phone call to pipeline operators and the Flemish chain check remain items of the same check, because they do not hang on a site's first planned day in the same way. GIPOD's sixty-day project request is not counted down: it depends on facts Flie does not record.
 - **Limits.** A site planned further ahead than 60 days, with no region or with no permit recorded, shows nothing. The [BC12](../belgian-construction-plan.md#ticket-bc12) calendar is not used, because none of these terms is in working days.
 - **Not validated** by a specialist; the Dutch and French texts need a native speaker's review.
+
+## Amendment, 26 December 2026: no Dimona reference, and an ended work permit
+
+Two more lines for administrators, each only while its company choice is on ([ADR 0202](0202-papers-beside-an-engagement.md)): an own worker without a recorded Dimona reference, and a work permit on file that ended with no later paper recorded. `GET /ready-check` then also returns `dimonaMissing`, `permitRenewals` and the work permits.

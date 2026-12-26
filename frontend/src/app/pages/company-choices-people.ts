@@ -30,6 +30,10 @@ export interface PeopleChoices {
   readonly flexiJobs: boolean;
   readonly studentContracts: boolean;
   readonly workerRequests: boolean;
+  readonly dimonaReferences: boolean;
+  readonly permitRenewals: boolean;
+  readonly workingPartners: boolean;
+  readonly companyContacts: boolean;
 }
 export type PeopleChoiceCard = Exclude<keyof PeopleChoices, 'sickPayListYears'>;
 
@@ -46,6 +50,10 @@ const CARDS: readonly { readonly card: PeopleChoiceCard; readonly link: string }
   { card: 'flexiJobs', link: '/plan/flexi-jobs' },
   { card: 'studentContracts', link: '/plan/student-contracts' },
   { card: 'workerRequests', link: '/plan/worker-requests' },
+  { card: 'dimonaReferences', link: '/dossier' },
+  { card: 'permitRenewals', link: '/dossier' },
+  { card: 'workingPartners', link: '/dossier' },
+  { card: 'companyContacts', link: '/dossier' },
 ];
 
 /**
@@ -170,6 +178,10 @@ export class CompanyChoicesPeople {
       flexiJobs: stored.flexiJobs ?? false,
       studentContracts: stored.studentContracts ?? false,
       workerRequests: stored.workerRequests ?? false,
+      dimonaReferences: stored.dimonaReferences ?? false,
+      permitRenewals: stored.permitRenewals ?? false,
+      workingPartners: stored.workingPartners ?? false,
+      companyContacts: stored.companyContacts ?? false,
     };
   });
   protected readonly years = linkedSignal(() => String(this.stored().sickPayListYears ?? 2));

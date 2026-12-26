@@ -59,10 +59,15 @@ import { MissingRecordKey, UnreadableRecord } from '../application/sealed-record
 import * as workerContracts from '../application/worker-contracts';
 import { contractEngagementStore } from './adapters/d1-contract-engagement-store';
 import {
+  companyContactStore,
+  D1EngagementPapers,
+  dimonaStore,
   flexiJobStore,
   noticeNumberStore,
+  permitRenewalStore,
   studentContractStore,
   workerRequestStore,
+  workingPartnerStore,
 } from './adapters/d1-sealed-record-store';
 import { recordSealer } from './adapters/record-cipher';
 import * as time from '../application/time';
@@ -343,7 +348,10 @@ import { D1ReceiptStore } from './adapters/d1-receipt-store';
 import * as letterMails from '../application/letter-mails';
 import { D1LetterMailStore } from './adapters/d1-letter-mail-store';
 import { D1InvoiceSendStore } from './adapters/d1-invoice-send-store';
-import { eInvoiceProvider } from './e-invoice-provider';
+import * as eInvoiceConnection from '../application/e-invoice-connection';
+import type { EInvoiceProvider } from '../application/e-invoice-ports';
+import { D1EInvoiceConnectionStore } from './adapters/d1-e-invoice-connection-store';
+import { eInvoiceProvider, isDemo, providerCatalog } from './e-invoice-provider';
 import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
 import * as interestRates from '../application/interest-rates';
 import { D1InterestRateStore } from './adapters/d1-interest-rate-store';
@@ -2052,6 +2060,7 @@ const SITE_PERMIT_HANDLERS = {
           facilities: new D1SiteFacilitiesStore(c.env.DB),
           devices: new D1InstalledDeviceStore(c.env.DB),
           apprentices: apprenticeStore(c.env.DB),
+          papers: new D1EngagementPapers(c.env.DB, () => recordSealer(c.env)),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2709,6 +2718,62 @@ const OFFICE_RECORD_HANDLERS = {
   'apprentice.remove': siteRead(
     (c) => officeRecords.removeOfficeRecord(apprenticeDeps(c), c.actor, id(c)),
     (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** The four routes of a register whose store needs only the database and the key. */
+const sealedRegister = <F extends object, P extends string, S extends string>(
+  list: P,
+  one: S,
+  register: officeRecords.Register<F>,
+  store: (
+    db: D1Database,
+    key: () => ReturnType<typeof recordSealer>,
+  ) => officeRecords.OfficeRecordStore<F>,
+): Record<`${P}.list` | `${P}.add` | `${S}.update` | `${S}.remove`, Handler> => {
+  const deps = (c: Context): officeRecords.OfficeRecordDeps<F> => ({
+    ...c.sites,
+    records: store(c.env.DB, () => recordSealer(c.env)),
+  });
+  return {
+    [`${list}.list`]: siteRead(
+      (c) => officeRecords.listOfficeRecords(register, deps(c), c.actor),
+      (value) => value,
+    ),
+    [`${list}.add`]: registerAdd(register, deps),
+    [`${one}.update`]: registerUpdate(register, deps),
+    [`${one}.remove`]: siteRead(
+      (c) => officeRecords.removeOfficeRecord(deps(c), c.actor, id(c)),
+      (value) => value,
+    ),
+  } as Record<`${P}.list` | `${P}.add` | `${S}.update` | `${S}.remove`, Handler>;
+};
+
+/** Papers beside an engagement (ADR 0202) and people at a company (ADR 0203), all encrypted. */
+const PEOPLE_PAPER_HANDLERS = {
+  ...sealedRegister(
+    'dimonaReferences',
+    'dimonaReference',
+    officeRecords.DIMONA_REGISTER,
+    dimonaStore,
+  ),
+  ...sealedRegister(
+    'permitRenewals',
+    'permitRenewal',
+    officeRecords.PERMIT_RENEWAL_REGISTER,
+    permitRenewalStore,
+  ),
+  ...sealedRegister(
+    'workingPartners',
+    'workingPartner',
+    officeRecords.WORKING_PARTNER_REGISTER,
+    workingPartnerStore,
+  ),
+  ...sealedRegister(
+    'companyContacts',
+    'companyContact',
+    officeRecords.COMPANY_CONTACT_REGISTER,
+    companyContactStore,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -3802,14 +3867,31 @@ const COUNTERPARTY_PAYMENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** The company's own Peppol provider, or null (ADR 0205). */
+const peppolProvider = (c: Context): Promise<EInvoiceProvider | null> =>
+  eInvoiceProvider(c.env, new URL(c.request.url).hostname, mailSender(c.env));
+
+const connectionDeps = async (c: Context): Promise<eInvoiceConnection.ConnectionDeps> => ({
+  clock: c.sites.clock,
+  connections: new D1EInvoiceConnectionStore(c.env.DB),
+  catalog: providerCatalog,
+  sealer: await recordSealer(c.env),
+  mail: mailSender(c.env) !== null,
+  demo: isDemo(c.env),
+  provider: () => peppolProvider(c),
+});
+
 /** Invoices received from suppliers (BC38, ADR 0080). */
-function supplierInvoiceDeps(c: Context): supplierInvoices.SupplierInvoiceDeps {
+async function supplierInvoiceDeps(c: Context): Promise<supplierInvoices.SupplierInvoiceDeps> {
+  const provider = await peppolProvider(c);
   return {
     supplierInvoices: new D1SupplierInvoiceStore(c.env.DB),
     store: c.sites.store,
     clock: c.sites.clock,
     years: new D1RetentionStore(c.env.DB),
-    provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname)?.name ?? null,
+    provider: provider?.receives === true ? provider.name : null,
+    providerLabel: provider?.label ?? null,
+    providerTest: provider?.test ?? false,
   };
 }
 
@@ -3845,23 +3927,24 @@ const SUPPLIER_INVOICE_HANDLERS = {
     purchaseInvoices.decideInvoice(purchaseInvoiceDeps(c), c.actor, id(c), b),
   ),
   'supplierInvoices.list': siteRead(
-    (c) => supplierInvoices.listSupplierInvoices(supplierInvoiceDeps(c), c.actor),
+    async (c) => supplierInvoices.listSupplierInvoices(await supplierInvoiceDeps(c), c.actor),
     (value) => value,
   ),
   'supplierInvoices.record': (c) =>
     withJson(c, async (body) => {
       const result = await supplierInvoices.recordSupplierInvoice(
-        supplierInvoiceDeps(c),
+        await supplierInvoiceDeps(c),
         c.actor,
         body,
       );
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
-  'supplierInvoice.link': siteMutation((c, b) =>
-    supplierInvoices.linkSupplierInvoice(supplierInvoiceDeps(c), c.actor, id(c), b),
+  'supplierInvoice.link': siteMutation(async (c, b) =>
+    supplierInvoices.linkSupplierInvoice(await supplierInvoiceDeps(c), c.actor, id(c), b),
   ),
   'supplierInvoice.remove': siteRead(
-    (c) => supplierInvoices.removeSupplierInvoice(supplierInvoiceDeps(c), c.actor, id(c)),
+    async (c) =>
+      supplierInvoices.removeSupplierInvoice(await supplierInvoiceDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -3880,16 +3963,16 @@ function customerPaymentDeps(c: Context): customerPayments.CustomerPaymentDeps {
   return { ...c.sites, customerPayments: new D1CustomerPaymentStore(c.env.DB) };
 }
 
-const invoiceSendDeps = (c: Context): invoiceSends.EInvoiceSendDeps => ({
+const invoiceSendDeps = async (c: Context): Promise<invoiceSends.EInvoiceSendDeps> => ({
   clock: c.sites.clock,
   sends: new D1InvoiceSendStore(c.env.DB),
-  provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
+  provider: await peppolProvider(c),
 });
 
-const inboxDeps = (c: Context): eInvoiceInbox.InboxDeps => ({
+const inboxDeps = async (c: Context): Promise<eInvoiceInbox.InboxDeps> => ({
   clock: c.sites.clock,
   receipts: new D1ReceiptStore(c.env.DB),
-  provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
+  provider: await peppolProvider(c),
 });
 
 const letterMailDeps = (c: Context): letterMails.LetterMailDeps => ({
@@ -4007,40 +4090,61 @@ const OFFICE_MONEY_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
     }),
   'eInvoiceInbox.list': siteRead(
-    (c) => eInvoiceInbox.listInbox(inboxDeps(c), c.actor),
+    async (c) => eInvoiceInbox.listInbox(await inboxDeps(c), c.actor),
     (value) => value,
   ),
   'eInvoiceInbox.read': siteRead(
-    (c) =>
+    async (c) =>
       eInvoiceInbox.readInboxDocument(
-        inboxDeps(c),
+        await inboxDeps(c),
         c.actor,
         new URL(c.request.url).searchParams.get('reference'),
       ),
     (value) => value,
   ),
-  'eInvoiceInbox.setAside': siteMutation((c, b) =>
-    eInvoiceInbox.setInboxDocumentAside(inboxDeps(c), c.actor, b),
+  'eInvoiceInbox.setAside': siteMutation(async (c, b) =>
+    eInvoiceInbox.setInboxDocumentAside(await inboxDeps(c), c.actor, b),
   ),
   'invoiceSends.list': siteRead(
-    (c) => invoiceSends.listInvoiceSends(invoiceSendDeps(c), c.actor, id(c)),
+    async (c) => invoiceSends.listInvoiceSends(await invoiceSendDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'invoiceSends.send': (c) =>
     withJson(
       c,
       async (body) => {
-        const result = await invoiceSends.sendInvoice(invoiceSendDeps(c), c.actor, id(c), body);
+        const result = await invoiceSends.sendInvoice(
+          await invoiceSendDeps(c),
+          c.actor,
+          id(c),
+          body,
+        );
         return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
       },
       // The file, with room for the characters JSON escapes.
       1_100_000,
     ),
-  'invoiceSends.followUp': siteMutation((c) =>
-    invoiceSends.followUpSend(invoiceSendDeps(c), c.actor, id(c)),
+  'invoiceSends.followUp': siteMutation(async (c) =>
+    invoiceSends.followUpSend(await invoiceSendDeps(c), c.actor, id(c)),
+  ),
+  'invoiceSends.settle': siteMutation(async (c, b) =>
+    invoiceSends.settleSend(await invoiceSendDeps(c), c.actor, id(c), b),
+  ),
+  'eInvoiceConnection.get': siteRead(
+    async (c) => eInvoiceConnection.getConnection(await connectionDeps(c), c.actor),
+    (value) => value,
+  ),
+  'eInvoiceConnection.save': siteMutation(async (c, b) =>
+    eInvoiceConnection.saveConnection(await connectionDeps(c), c.actor, b),
+  ),
+  'eInvoiceConnection.remove': siteMutation(async (c, b) =>
+    eInvoiceConnection.removeConnection(await connectionDeps(c), c.actor, b),
+  ),
+  'eInvoiceConnection.check': siteMutation(async (c) =>
+    eInvoiceConnection.checkConnection(await connectionDeps(c), c.actor),
   ),
   'invoiceSends.file': siteRead(
-    (c) => invoiceSends.readSentFile(invoiceSendDeps(c), c.actor, id(c)),
+    async (c) => invoiceSends.readSentFile(await invoiceSendDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'letterMails.list': siteRead(
@@ -6141,6 +6245,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...INSPECTION_VISIT_HANDLERS,
   ...OFFICE_HANDLERS,
   ...OFFICE_RECORD_HANDLERS,
+  ...PEOPLE_PAPER_HANDLERS,
   ...SEALED_RECORD_HANDLERS,
   ...CONDITION_HANDLERS,
   ...SITE_LOG_HANDLERS,

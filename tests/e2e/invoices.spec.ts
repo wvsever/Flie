@@ -199,6 +199,29 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await expect(sheet).toContainText(/Corrects invoice \d{4}-0002\./);
   await expectNoAxeViolations(page);
 
+  // A company whose provider has no interface loads the file there itself and notes it (ADR 0205).
+  const connect = (method: string, body: unknown): Promise<void> =>
+    page.evaluate(
+      async ([verb, facts]) => {
+        const response = await fetch('/api/v1/e-invoice-connection', {
+          method: verb,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(facts),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+      },
+      [method, body] as const,
+    );
+  await connect('PUT', { provider: 'hand', label: 'Example Portal (demo)', version: 0 });
+  await page.reload();
+  await eInvoice.getByLabel('Reference your customer asked for').fill('Order 7 (demo)');
+  await eInvoice.getByRole('button', { name: 'I loaded it at Example Portal (demo)' }).click();
+  await eInvoice.getByRole('button', { name: 'Yes, note it' }).click();
+  await expect(eInvoice).toContainText('Your provider took it.');
+  await expect(eInvoice.getByRole('button', { name: 'It did not arrive' })).toBeVisible();
+  await expectNoAxeViolations(page);
+  await connect('DELETE', { version: 1 });
+
   // Back on the list: three numbers, no gap; the corrected hours are billable again.
   await page.getByRole('link', { name: 'All invoices' }).click();
   await expect(page.getByRole('link', { name: /^Invoice \d{4}-0001$/ })).toBeVisible();

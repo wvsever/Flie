@@ -196,6 +196,10 @@ describe('CompanyChoicesPage', () => {
       'Flexi-job workers',
       'Student contracts',
       'Written requests of workers',
+      'Reference of the Dimona declaration',
+      'Renewal of work permits',
+      'Working partners and helpers',
+      'Contact persons at other companies',
       'Size of your company',
       'Letters that a creditor claims what you owe',
       'Visits by an inspector',
@@ -339,6 +343,10 @@ describe('CompanyChoicesPage', () => {
       'flexiJobs',
       'studentContracts',
       'workerRequests',
+      'dimonaReferences',
+      'permitRenewals',
+      'workingPartners',
+      'companyContacts',
     ])
       expect(radio(name, 'false').checked).toBe(true);
     expect(root.querySelector('#sick-pay-list-years')).toBeNull();
@@ -509,6 +517,10 @@ describe('CompanyChoicesPage', () => {
       flexiJobs: false,
       studentContracts: false,
       workerRequests: false,
+      dimonaReferences: false,
+      permitRenewals: false,
+      workingPartners: false,
+      companyContacts: false,
       companySize: null,
       paymentHolds: false,
       paymentHoldYears: 5,
