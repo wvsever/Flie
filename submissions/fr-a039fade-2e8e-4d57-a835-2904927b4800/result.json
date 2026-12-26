@@ -1,0 +1,585 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-873dd64f377cbab8f65f8972",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffaf1406659dba035b77b8830c5b23c26df6ad20",
+  "startedAt": "2026-12-26T08:56:43Z",
+  "completedAt": "2026-12-26T09:08:15Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a779ab06-0cd1-4f4a-9c54-ea5fe0f8b489",
+      "inputSha256": "7123d5780334a4256a57066bc49fac8681f1ae545634120d43be1fb35309ab2a",
+      "outputSha256": "7123d5780334a4256a57066bc49fac8681f1ae545634120d43be1fb35309ab2a",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to construction machinery specifications and equipment checks, with direct design duties for manufacturers.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a799c6ac-24cd-4cd7-8fa5-538d2838c77a",
+      "inputSha256": "ad4abe2b794ae9415e898a3cfb8bc9b80900db522ae0c4fd56ae6dc3b0eb6424",
+      "outputSha256": "ad4abe2b794ae9415e898a3cfb8bc9b80900db522ae0c4fd56ae6dc3b0eb6424",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to supplier verification for self-propelled plant with carried persons and falling-object risk.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34d7ca322e8b09ca38fe3c7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a9635287-c5d3-4e1f-84d0-c78fe56f7888",
+      "inputSha256": "9848110835f2e2f542083e22bfec5821ab9b7d15bf158a57e3a910d97d24f8e4",
+      "outputSha256": "5f399d43bb66da7dd630760ddb070a3a9d7d0b2cc241ba1abf8279c8f1aff8ab",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-ec4c4574-76df-4fdd-919c-2e056263c693",
+        "lk-8732ebeb-10da-4b78-a900-cfd63260c5af"
+      ],
+      "notes": "LR5 improvement 2026-12-26: split into lk-ec4c4574-76df-4fdd-919c-2e056263c693 and lk-8732ebeb-10da-4b78-a900-cfd63260c5af, one per sentence of the last paragraph of Annex III Part B point 1; both successors name the manufacturer of partly completed machinery (Part B point 5). No typed edge in the corpus points to this record. Original marked SPLIT, review set to null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to automated machinery integrators and manufacturers, including construction equipment integration.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the text supports it. The last paragraph of Annex III Part B point 1 holds two sentences with distinct triggers: 'De risicobeoordeling en de risicoreductie omvatten de gevaren die tijdens de levenscyclus ... zouden kunnen optreden ... omdat het de beoogde ontwikkeling betreft van het volledig of gedeeltelijk zelfontwikkelende gedrag ...' and 'De risicobeoordeling en de risicoreductie omvatten de risico’s die voortvloeien uit de interacties tussen machines die ... als één geheel functioneren en dus een machine vormen als omschreven in artikel 3, punt 1), d).' Split into lk-ec4c4574-76df-4fdd-919c-2e056263c693 (self-evolving behaviour or logic, with its autonomy condition) and lk-8732ebeb-10da-4b78-a900-cfd63260c5af (integrated whole, with the Article 3, point 1(d) definition quoted); the original is marked SPLIT with both successorIds and review set to null.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7",
+            "p-cd26c88d3198e2525e3940de"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two separately applicable requirements of Annex III Part B general principle 1, last subparagraph: (a) risk assessment and reduction cover lifecycle hazards foreseeable at placing on the market from the intended evolution of fully or partly self-evolving behaviour or logic of products designed to operate with varying levels of autonomy; (b) they cover risks from interactions between machines arranged and controlled to function as an integrated whole (Art. 3 point 1(d)). Each has its own trigger and subject matter, and the conditions array already has to describe them separately; a user cannot apply or cite one without the other.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into two records: one for the self-evolving lifecycle hazards (evidence e1) and one for interaction risks of assemblies functioning as an integrated whole (evidence e2), each with its own condition; keep the manufacturer actor and existing limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the text supports it. The last paragraph of Annex III Part B point 1 holds two sentences with distinct triggers: 'De risicobeoordeling en de risicoreductie omvatten de gevaren die tijdens de levenscyclus ... zouden kunnen optreden ... omdat het de beoogde ontwikkeling betreft van het volledig of gedeeltelijk zelfontwikkelende gedrag ...' and 'De risicobeoordeling en de risicoreductie omvatten de risico’s die voortvloeien uit de interacties tussen machines die ... als één geheel functioneren en dus een machine vormen als omschreven in artikel 3, punt 1), d).' Split into lk-ec4c4574-76df-4fdd-919c-2e056263c693 (self-evolving behaviour or logic, with its autonomy condition) and lk-8732ebeb-10da-4b78-a900-cfd63260c5af (integrated whole, with the Article 3, point 1(d) definition quoted); the original is marked SPLIT with both successorIds and review set to null.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7",
+            "p-cd26c88d3198e2525e3940de"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separate sentences of Annex III Part B point 1 last paragraph with distinct triggers: (e1) foreseeable lifecycle hazards of products designed to operate with varying levels of autonomy and fully or partly self-evolving behaviour or logic, and (e2) risks from interactions of machines arranged and controlled as an integrated whole under Article 3, point 1(d). Each is independently amendable and applies to different products.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into two records: one for the self-evolving/autonomy lifecycle hazards (e1) and one for integrated-assembly interaction risks (e2), each with its own condition; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the text supports it. The last paragraph of Annex III Part B point 1 holds two sentences with distinct triggers: 'De risicobeoordeling en de risicoreductie omvatten de gevaren die tijdens de levenscyclus ... zouden kunnen optreden ... omdat het de beoogde ontwikkeling betreft van het volledig of gedeeltelijk zelfontwikkelende gedrag ...' and 'De risicobeoordeling en de risicoreductie omvatten de risico’s die voortvloeien uit de interacties tussen machines die ... als één geheel functioneren en dus een machine vormen als omschreven in artikel 3, punt 1), d).' Split into lk-ec4c4574-76df-4fdd-919c-2e056263c693 (self-evolving behaviour or logic, with its autonomy condition) and lk-8732ebeb-10da-4b78-a900-cfd63260c5af (integrated whole, with the Article 3, point 1(d) definition quoted); the original is marked SPLIT with both successorIds and review set to null.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7",
+            "p-cd26c88d3198e2525e3940de"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Annex III Part B point 5 makes these general principles apply also to the risk assessment by the manufacturer of partly completed machinery.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention in each successor that the principles also apply to the manufacturer of partly completed machinery (Part B point 5).",
+          "resolutionNote": "Accepted. Annex III Part B point 5: 'Deze algemene beginselen zijn van toepassing op de risicobeoordeling die door de fabrikant van niet voltooide machines wordt verricht.' Both successors quote it (e3) and name the manufacturer of partly completed machinery in the actor, together with the Part B point 1 duty of the manufacturer to have the risk assessment carried out (e2).",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7",
+            "p-6d8be7600869dad41c8bf733"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d8be7600869dad41c8bf733",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd26c88d3198e2525e3940de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a9af7694-1e08-4512-a634-45c64167ca34",
+      "inputSha256": "64a380123125eb6278877554acb6afb883275441cebd9ada62dfad8ede7385c9",
+      "outputSha256": "64f33af271547c6f6bf27cfe3388d969298727af14a579419c96308d5d2907cc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "notes": "LR5 improvement 2026-12-26: Part 4 / point 4.1.2.4 scope condition added; review set to null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] The record has no condition; the duty sits in Annex III 4.1.2.4, which applies to machinery with lifting hazards (Part 4 introduction), and concerns chains and ropes used directly for lifting the load, distinct from the 4.1.2.5(f) testing duty for lifting-accessory components.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition: machinery or related products presenting lifting hazards (Annex III Part 4), point 4.1.2.4.",
+          "resolutionNote": "Accepted. Annex III Part 4 introduction: 'Machines of verwante producten waaraan risico’s in verband met hijs- of hefverrichtingen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essentiële veiligheids- en gezondheidseisen voldoen' (e2); the quoted test sentence stands under heading '4.1.2.4. Schijven, trommels, rollen, kabels en kettingen' (e3), whereas 4.1.2.5(f) separately requires tests 'voor elk van de in de punten a) tot en met d) genoemde typen onderdelen'. A condition now states the Part 4 scope and point 4.1.2.4.",
+          "resolutionEvidence": [
+            "p-f37b26ad2cd5044b3162bb03",
+            "p-eb6494963134e48457d868aa",
+            "p-49d3530850faec79943018a5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturer verification and conformity evidence for lifting machinery.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb6494963134e48457d868aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f37b26ad2cd5044b3162bb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49d3530850faec79943018a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a9bf7d8b-2d13-4c34-9b1a-c72ef7102513",
+      "inputSha256": "48f985d35083a82d13ef481010ec7e5a216f50803c7a510efa325798fed26bbc",
+      "outputSha256": "48f985d35083a82d13ef481010ec7e5a216f50803c7a510efa325798fed26bbc",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Supports asset identification and equipment provenance; manufacturer marking duty is distinct from operator asset registration.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-ae3f4bad-eccf-412b-b1b4-ecfa5ef39a1c",
+      "inputSha256": "ac6588af8e07330c85cbd44d224a3a95c2bf895ab802fb1a5311f64104b9117d",
+      "outputSha256": "33860b749b040770081b3c9c2aa3ceb16527458f5c16607cdd9df2814d51ce62",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "notes": "LR5 improvement 2026-12-26: action names the Annex III 4.3.2 information and label fallback; review set to null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Useful for receiving and checking lifting accessories in construction, logistics and maintenance; the manufacturer is responsible for compliant marking.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] 'The information' in Annex III 4.3.2 last paragraph refers to the first paragraph: identification of the material where needed for safe use and the maximum working load (or the label fallback where marking is impossible). The record does not say which information is meant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Name the information: the 4.3.2 markings (material identification where necessary for safe use; maximum working load), on the accessory or on a firmly attached label.",
+          "resolutionNote": "Accepted. Annex III 4.3.2: 'Hijs- of hefgereedschappen moeten de volgende informatie dragen:' a) 'identificatie van het materiaal wanneer deze informatie nodig is met het oog op het veilige gebruik ervan;' b) 'de maximale werklast.'; and 'Indien het onmogelijk is deze informatie op de hijs- of hefgereedschappen aan te brengen, moet de in de eerste alinea vermelde informatie worden aangebracht op een etiket of een ander gelijkwaardig middel en stevig aan het gereedschap worden bevestigd.' The action now names this information and the label fallback (e2 to e5).",
+          "resolutionEvidence": [
+            "p-43e020f01514d9e143ea46b9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43e020f01514d9e143ea46b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-aeed58ac-bbf5-4926-b7b9-c645067a5e31",
+      "inputSha256": "f38670eda8fe5a552fc8f42d227730fd8236018b2e784583c88be0e9b3eac26a",
+      "outputSha256": "f38670eda8fe5a552fc8f42d227730fd8236018b2e784583c88be0e9b3eac26a",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturers choosing unit verification and indirectly to purchasers of bespoke machinery.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-399e6c6ef5accefd2a2a9def",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-af60123b-2e5b-45d0-81d1-e53d07ad9f82",
+      "inputSha256": "f8a293ecaf8f48d3db23fb4d9c7670cfad21495018c3496cdbe008bdf39d787b",
+      "outputSha256": "73bdff9ba47f961ca31ff29d1359350a2ffd486edadefc812b0f77326682a389",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "notes": "LR5 improvement 2026-12-26: actor includes the authorised representative (Annex VII point 10); review set to null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex VII (Module B) point 10 lets the manufacturer's authorised representative lodge the point 3 application if specified in the mandate; the record names only the manufacturer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: manufacturer, or its authorised representative lodging the application under Annex VII point 10.",
+          "resolutionNote": "Accepted. Annex VII point 10: 'De gemachtigde van de fabrikant kan de in punt 3 bedoelde aanvraag indienen en de in de punten 7.2, 7.4 en 9 vermelde verplichtingen vervullen, op voorwaarde dat deze in het mandaat worden gespecificeerd.' The actor now includes the authorised representative lodging the application where the mandate specifies it (e2).",
+          "resolutionEvidence": [
+            "p-884d0621335bbbbec8db80b3",
+            "p-974808e79cb20f74b05ec169"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Point 3(a) of the EU type-examination module contemplates that the application may be lodged by the manufacturer's authorised representative; the declaration then still accompanies the application.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Actor: manufacturer (or its authorised representative lodging the application) applying for EU type-examination.",
+          "resolutionNote": "Accepted. Point 3(a) of Annex VII ('indien de aanvraag door de gemachtigde van de fabrikant wordt ingediend') and point 10 ('De gemachtigde van de fabrikant kan de in punt 3 bedoelde aanvraag indienen ... op voorwaarde dat deze in het mandaat worden gespecificeerd') support it; the actor now includes the authorised representative (e2 quotes point 10).",
+          "resolutionEvidence": [
+            "p-884d0621335bbbbec8db80b3",
+            "p-4023a7a952d2b92b682aefce"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturers applying for EU type examination, mostly indirect to construction users.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-974808e79cb20f74b05ec169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-884d0621335bbbbec8db80b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4023a7a952d2b92b682aefce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b053b809-2a6f-4dcf-aa02-bd378d96d3c7",
+      "inputSha256": "eed9a159a4cfd4c71725d97951807edfb63cc197f2992d7a81df4d44337efea9",
+      "outputSha256": "8fbb92411bf532877bb25a1426ba6fc176fbd2311805df82001236f794de3ce9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "notes": "LR5 improvement 2026-12-26: plug-removal alternative and the circuits derogation of Annex III point 1.6.3 added as exceptions; review set to null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex III 1.6.3 second paragraph (block 1576) provides that for plug-connected machinery removing the plug is sufficient, provided the operator can check from all accessible places that the plug remains removed; fourth paragraph (block 1578) lets certain circuits stay connected with special measures for operator safety. The record has no exceptions and states the isolation and locking duty as unconditional; the circuits derogation is held in lk-101bf7a1 but the record neither states nor links it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add exceptions with evidence from p-35b3a89282b7c75593232f15 and p-946f9927cb84d95cde968eca block 1576: (1) for machinery supplied through a plug, plug removal suffices if the operator can verify from every accessible place that it remains removed; (2) the circuits derogation of the fourth paragraph, linked to lk-101bf7a1 by an EXCEPTION_TO relationship.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Annex III point 1.6.3, second paragraph: 'Bij machines en verwante producten die met behulp van een stekker van elektriciteit kunnen worden voorzien, volstaat het de stekker te verwijderen, mits de bediener vanaf alle bereikbare plaatsen kan nagaan of de stekker nog altijd verwijderd is.' Fourth paragraph: 'In afwijking van het voorschrift dat in bovenstaande alinea’s is neergelegd, mogen bepaalde stroomkringen aangesloten blijven op hun energiebron ... In dit geval moeten speciale maatregelen worden getroffen om de veiligheid van de bediener te waarborgen.' Both are now exceptions with evidence e2 and e3; the circuits exception names lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622, which already holds an EXCEPTION_TO edge to this record, so no reverse edge was added.",
+          "resolutionEvidence": [
+            "p-946f9927cb84d95cde968eca",
+            "p-35b3a89282b7c75593232f15"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III point 1.6.3 second paragraph, in the same cited passage, provides that for machinery and related products supplied with electricity through a plug, removal of the plug is sufficient, provided the operator can check from every accessible point that the plug remains removed. The record states the isolation and locking duty without this alternative, overstating the duty for plug-connected products.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception (with an evidence quote from p-946f9927cb84d95cde968eca): for plug-supplied products, removing the plug suffices if the operator can verify from all accessible points that it remains removed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Annex III point 1.6.3, second paragraph: 'Bij machines en verwante producten die met behulp van een stekker van elektriciteit kunnen worden voorzien, volstaat het de stekker te verwijderen, mits de bediener vanaf alle bereikbare plaatsen kan nagaan of de stekker nog altijd verwijderd is.' Added as the first exception with evidence e2.",
+          "resolutionEvidence": [
+            "p-946f9927cb84d95cde968eca"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] The fourth paragraph of point 1.6.3 (certain circuits may stay connected, with special measures for operator safety) is recorded separately as lk-101bf7a1 with an EXCEPTION_TO edge to this record; this record does not point to it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention the derogation recorded in lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622.",
+          "resolutionNote": "Accepted. The fourth paragraph of point 1.6.3 ('In afwijking van het voorschrift dat in bovenstaande alinea’s is neergelegd, mogen bepaalde stroomkringen aangesloten blijven op hun energiebron ...') is now the second exception (e3), which names lk-101bf7a1-7f4c-4dcf-af55-4be6c7d32622; a limitation records that it holds the EXCEPTION_TO edge to this record.",
+          "resolutionEvidence": [
+            "p-35b3a89282b7c75593232f15"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to maintenance equipment specifications and safe isolation planning; the missing qualifications prevent universal application of the extracted requirement.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The same point allows verified plug removal for plug-connected electrical machinery and selected connected circuits subject to special operator safety measures. The extracted rule lacks both qualifications.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Both qualifications of Annex III point 1.6.3 are now exceptions: the plug-removal alternative of the second paragraph ('volstaat het de stekker te verwijderen, mits de bediener vanaf alle bereikbare plaatsen kan nagaan of de stekker nog altijd verwijderd is', e2) and the derogation for circuits that may stay connected with special measures for operator safety of the fourth paragraph (e3).",
+          "resolutionEvidence": [
+            "p-946f9927cb84d95cde968eca",
+            "p-35b3a89282b7c75593232f15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35b3a89282b7c75593232f15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b121b99d-17ef-468c-9a7a-c1f28ac8a7e8",
+      "inputSha256": "5aad62456026c11405656a3da9f88f2934baf12281f997de41e692984ee71d53",
+      "outputSha256": "5aad62456026c11405656a3da9f88f2934baf12281f997de41e692984ee71d53",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "notes": "No edit. The remaining remarks are INFO relevance classifications or MINOR remarks that do not mislead about a duty, person, amount, date or exception; they stay OPEN, and the relevance question raised by the NEEDS_HUMAN classification is left for a human decision.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to hydraulic and other fluid systems on construction equipment.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The record combines distinguishable separately testable requirements.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {}
+    }
+  ],
+  "assigned": [
+    "lk-a779ab06-0cd1-4f4a-9c54-ea5fe0f8b489",
+    "lk-a799c6ac-24cd-4cd7-8fa5-538d2838c77a",
+    "lk-a9635287-c5d3-4e1f-84d0-c78fe56f7888",
+    "lk-a9af7694-1e08-4512-a634-45c64167ca34",
+    "lk-a9bf7d8b-2d13-4c34-9b1a-c72ef7102513",
+    "lk-ae3f4bad-eccf-412b-b1b4-ecfa5ef39a1c",
+    "lk-aeed58ac-bbf5-4926-b7b9-c645067a5e31",
+    "lk-af60123b-2e5b-45d0-81d1-e53d07ad9f82",
+    "lk-b053b809-2a6f-4dcf-aa02-bd378d96d3c7",
+    "lk-b121b99d-17ef-468c-9a7a-c1f28ac8a7e8"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10396 propositions, worktree at main ffaf1406659d with the corrections and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10396 records, 4832 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-4abdc073-bc1c-42f1-b809-3be019ea8bb6 and validate.history fr-589bbc41-b7b3-4691-9970-f723553cdf7b",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 7 records at main daddd966a29b, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-873dd64f377cbab8f65f8972, fence 3304 (scope improvement:lp-7ba4cc5ddf6175d46b051cab), routed by improvement.plan fr-7d981def-3b12-4350-a771-aa34a975cb28. Findings handled: the published INITIAL_REVIEW results named in the plan (claude-w25-rev-a, claude-w25-rev-b and the GPT-6.2 chatgpt-20261217-lr7-machinery-10 results); all MAJOR findings resolved, MINOR findings resolved except the GPT ATOMICITY remark on lk-b121b99d (one sentence on pressure resistance and securing against rupture), left OPEN; none dismissed. lk-a9635287 split into lk-ec4c4574-76df-4fdd-919c-2e056263c693 and lk-8732ebeb-10da-4b78-a900-cfd63260c5af (review null, no secondOpinions); four records corrected; five left unchanged with INFO/MINOR remarks open. No typed edge in the corpus points to lk-a9635287. Twin not edited (outside the package): no Directive 2006/42/EC twin of lk-b053b809 has the defect, since lk-62fd14ae-a16b-46c8-8d3f-7c9e24b1000b already states the plug and circuits exceptions."
+}
