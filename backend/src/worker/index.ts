@@ -4494,11 +4494,21 @@ const visitFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> =>
   },
   enabled: async () => (await currentChoices(applianceDeps(c).choices)).maintenanceRegister,
 });
+const inspectionFileDeps = async (c: Context): Promise<recordFiles.RecordFileDeps> => ({
+  ...(await attachedDeps(c)),
+  attached: new D1RecordFileStore(c.env.DB, 'equipment-inspection'),
+  kind: 'equipment-inspection',
+  nameOf: async (inspectionId) => {
+    const one = await equipmentDeps(c).equipment.get(inspectionId);
+    return one === null ? null : `${one.equipment} ${one.inspectedOn}`;
+  },
+  enabled: async () => (await currentChoices(equipmentDeps(c).choices)).equipmentRegister,
+});
 
 /** The files of one kind of record; `owner` is what the answer calls the record's id. */
 function recordFileHandlers(
   deps: (c: Context) => Promise<recordFiles.RecordFileDeps>,
-  owner: 'paperId' | 'visitId',
+  owner: 'paperId' | 'visitId' | 'inspectionId',
 ): Record<'list' | 'get' | 'put' | 'remove', Handler> {
   const shown = ({ id, recordId, ...rest }: recordFiles.RecordFile): Record<string, unknown> => ({
     id,
@@ -4539,8 +4549,9 @@ function recordFileHandlers(
 }
 const paperFiles = recordFileHandlers(paperFileDeps, 'paperId');
 const visitFiles = recordFileHandlers(visitFileDeps, 'visitId');
+const inspectionFiles = recordFileHandlers(inspectionFileDeps, 'inspectionId');
 
-/** Files attached to a record (BC40, BC43, BC57, BC61, BC62 and BC67; ADRs 0116, 0137, 0188 and 0189). */
+/** Files attached to a record (BC37, BC40, BC43, BC57, BC61, BC62 and BC67; ADRs 0111, 0116, 0137, 0188 and 0189). */
 const ATTACHED_FILE_HANDLERS = {
   'companyPaperFiles.list': paperFiles.list,
   'companyPaperFile.get': paperFiles.get,
@@ -4550,6 +4561,10 @@ const ATTACHED_FILE_HANDLERS = {
   'applianceVisitFile.get': visitFiles.get,
   'applianceVisitFile.put': visitFiles.put,
   'applianceVisitFile.remove': visitFiles.remove,
+  'equipmentInspectionFiles.list': inspectionFiles.list,
+  'equipmentInspectionFile.get': inspectionFiles.get,
+  'equipmentInspectionFile.put': inspectionFiles.put,
+  'equipmentInspectionFile.remove': inspectionFiles.remove,
   'publicEventPhoto.get': eventPhotos.get,
   'publicEventPhoto.put': eventPhotos.put,
   'publicEventPhoto.remove': eventPhotos.remove,

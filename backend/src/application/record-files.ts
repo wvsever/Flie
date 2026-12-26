@@ -1,6 +1,7 @@
 /**
- * The paper itself with a record that names one: a company paper (BC67, ADR 0137) or the
- * certificate of a maintenance visit (BC57, ADR 0116). An administrator adds, opens and removes a
+ * The paper itself with a record that names one: a company paper (BC67, ADR 0137), the
+ * certificate of a maintenance visit (BC57, ADR 0116) or the report of an equipment inspection
+ * (BC37, ADR 0111). An administrator adds, opens and removes a
  * scan or PDF. Sealed like every attached file (ADR 0188). A stored file is never replaced.
  */
 import {
@@ -23,7 +24,7 @@ import type { Actor } from './identity-ports';
 import { administrator } from './records';
 import { fail, ok, type Result } from './result';
 
-export type RecordKind = 'company-paper' | 'appliance-visit';
+export type RecordKind = 'company-paper' | 'appliance-visit' | 'equipment-inspection';
 export interface RecordOwner {
   readonly kind: RecordKind;
   readonly id: string;

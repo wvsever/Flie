@@ -110,6 +110,7 @@ export class D1EquipmentInspectionStore implements EquipmentInspectionStore {
       this.audit('equipment-inspection.removed', id, actorId, at),
       this.db.prepare('DELETE FROM equipment_inspections WHERE id = ?').bind(id),
     ]);
-    return (result?.meta.changes ?? 0) === 1;
+    // At least one: a detached file or a cascade counts in the number of rows changed too.
+    return (result?.meta.changes ?? 0) >= 1;
   }
 }

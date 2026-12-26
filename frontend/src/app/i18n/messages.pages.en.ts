@@ -6528,6 +6528,7 @@ export const pagesEn = {
   'equipment.save': 'Record inspection',
   'equipment.list': 'Recorded inspections',
   'equipment.none': 'No inspection recorded.',
+  'equipment.addReport': 'Add the report itself',
   'equipment.nextPassed': 'Next inspection day passed',
   'equipment.inspectedShown': 'inspected on {date} by {company}',
   'equipment.nextShown': 'next by {date}',

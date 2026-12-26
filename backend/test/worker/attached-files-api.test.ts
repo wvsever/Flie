@@ -659,6 +659,13 @@ describe('the certificate of a maintenance visit (BC57, ADR 0116)', () => {
     expect(await keys()).toEqual([]);
   });
 
+  it('does not stop its visit from being removed', async () => {
+    await add();
+    const visit = `/appliance-visits/${VISIT}`;
+    await send('DELETE', visit);
+    expect((await raw('DELETE', visit)).status).toBe(404);
+  });
+
   it('goes at night once its visit or appliance is gone', async () => {
     const id = await add();
     await nightly();
@@ -667,5 +674,75 @@ describe('the certificate of a maintenance visit (BC57, ADR 0116)', () => {
     expect((await raw('GET', file(id))).status).toBe(404);
     await nightly();
     expect([await keys(), await rows('SELECT id FROM appliance_visit_files')]).toEqual([[], []]);
+  });
+});
+
+describe('the report of an equipment inspection (BC37, ADR 0111)', () => {
+  const INSPECTION = 'd1a7c1de-0f43-4b7e-9a51-1c0de0000301';
+  const pdf = { bytes: PDF, type: 'application/pdf' };
+  const file = (id: string): string => `/equipment-inspections/${INSPECTION}/files/${id}`;
+  const files = async (): Promise<unknown> =>
+    (await json(await raw('GET', '/equipment-inspection-files')))['files'];
+  const add = async (): Promise<string> => {
+    const id = crypto.randomUUID();
+    expect((await raw('PUT', file(id), pdf)).status).toBe(201);
+    return id;
+  };
+
+  beforeEach(async () => {
+    await choose({ equipmentRegister: true });
+    const inspection = {
+      id: INSPECTION,
+      kind: 'lifting',
+      equipment: 'Hoist (synthetic)',
+      inspectedOn: today,
+      inspectedBy: 'Example Inspections',
+      result: 'clear',
+    };
+    await send('POST', '/equipment-inspections', inspection, 201);
+  });
+
+  it('is downloaded under the equipment and day, and audited on the inspection', async () => {
+    const id = await add();
+    expect(await files()).toEqual([
+      expect.objectContaining({ id, inspectionId: INSPECTION, sizeBytes: PDF.length }),
+    ]);
+    const read = await raw('GET', file(id));
+    expect(read.headers.get('content-disposition')).toBe(
+      `attachment; filename="Hoist-synthetic-${today}.pdf"`,
+    );
+    expect(await read.text()).toBe(TEXT);
+    expect(
+      await rows(
+        "SELECT resource_id, metadata FROM audit_events WHERE action = 'equipment-inspection.file-added'",
+      ),
+    ).toEqual([{ resource_id: INSPECTION, metadata: JSON.stringify({ fileId: id }) }]);
+  });
+
+  it('is for administrators only, and can only be removed while the register is off', async () => {
+    const id = await add();
+    for (const cookie of [supervisor, employee]) {
+      expect((await raw('GET', '/equipment-inspection-files', { cookie })).status).toBe(403);
+      expect((await raw('GET', file(id), { cookie })).status).toBe(403);
+      expect((await raw('PUT', file(crypto.randomUUID()), { ...pdf, cookie })).status).toBe(403);
+      expect((await raw('DELETE', file(id), { cookie })).status).toBe(403);
+    }
+    await choose({ equipmentRegister: false });
+    expect(await files()).toEqual([]);
+    expect(await refusal(await raw('GET', file(id)))).toEqual([409, 'switched-off']);
+    expect((await raw('DELETE', file(id))).status).toBe(200);
+    expect(await keys()).toEqual([]);
+  });
+
+  it('goes at night once its inspection is gone', async () => {
+    await add();
+    await nightly();
+    expect(await keys()).toHaveLength(1);
+    await send('DELETE', `/equipment-inspections/${INSPECTION}`);
+    await nightly();
+    expect([await keys(), await rows('SELECT id FROM equipment_inspection_files')]).toEqual([
+      [],
+      [],
+    ]);
   });
 });

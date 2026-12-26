@@ -238,6 +238,10 @@ export type RouteId =
   | 'applianceVisitFile.get'
   | 'applianceVisitFile.put'
   | 'applianceVisitFile.remove'
+  | 'equipmentInspectionFiles.list'
+  | 'equipmentInspectionFile.get'
+  | 'equipmentInspectionFile.put'
+  | 'equipmentInspectionFile.remove'
   | 'paperCopies.list'
   | 'paperCopies.add'
   | 'paperCopy.update'
@@ -1086,6 +1090,15 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
   },
   { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  { path: '/equipment-inspection-files', methods: { GET: 'equipmentInspectionFiles.list' } },
+  {
+    path: '/equipment-inspections/:id/files/:fileId',
+    methods: {
+      GET: 'equipmentInspectionFile.get',
+      PUT: 'equipmentInspectionFile.put',
+      DELETE: 'equipmentInspectionFile.remove',
+    },
+  },
   // Acceptance and guarantee dates (BC65), complaints after handover (BC64), money held back
   // (BC68), maintenance contracts (BC76), and what the overview shows of them.
   {
