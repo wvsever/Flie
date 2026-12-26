@@ -1,0 +1,375 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-960aa3c978621ca343edb486",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e65c8222efd48327bbd848c61e2dc63baffeb2f8",
+  "startedAt": "2026-12-26T12:57:52Z",
+  "completedAt": "2026-12-26T13:06:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100",
+    "lk-f7ac6c02-8d95-4ea7-aaf6-3ae074f06101",
+    "lk-f7ac6c03-8d95-4ea7-aaf6-3ae074f06102"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f7ac6c01-8d95-4ea7-aaf6-3ae074f06100",
+      "inputSha256": "e2c745b37acc7e3d5d96204c5a5cb5279d1265958e0595e6f32c49635d7ba838",
+      "outputSha256": "aebf3b3128341780e288b3c80083186e9a54bc365a10ed3c66efb7d32d020ff7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states that art. 11 and Annex IV apply from 2 August 2028 to all high-risk AI systems under art. 6(1) and Annex I. Art. 2(2) as amended by Regulation (EU) 2026/1744 (p-a531c8f2edf4c8d07fe9dfdb) says that to art. 6(1) high-risk systems related to products under Annex I Section B only art. 6(1), art. 60a and arts. 102 to 112 apply (arts. 57 to 59 only in part). Art. 11 and Annex IV therefore do not apply to them. The amended Annex I moves the Machinery Regulation (EU) 2023/1230 into Section B (point 21; the Section A point 1 is deleted; p-4c42de263b20eef7e80a0c15, p-222f08e18c23360bf25d3be9). So AI safety components of construction machinery fall outside this duty, which matters for a construction company. The record does not state this exclusion. It also leaves out art. 2(13): a delegated act may limit arts. 9 to 15 for Annex I Section A systems.",
+          "proposedCorrection": "Limit the 2 August 2028 limb (timing, legalValidity note and title) to art. 6(1) high-risk systems related to Annex I Section A products. Add an exception citing art. 2(2) as amended: art. 11 and Annex IV do not apply to art. 6(1) high-risk systems related to Annex I Section B products, which now include machinery under Regulation (EU) 2023/1230. Note that under art. 2(13) a delegated act may limit art. 11 for Section A systems. Cite art. 2(2) and Annex I Section B as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived consolidated text. Art. 2(2) as amended by Regulation (EU) 2026/1744 reads: 'Op AI-systemen die overeenkomstig artikel 6, lid 1, als AI-systemen met een hoog risico worden aangemerkt die verband houden met producten die vallen onder de in bijlage I, afdeling B, opgenomen harmonisatiewetgeving van de Unie, zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing.' Annex I, under the heading 'Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie', lists as point 21 (inserted by M1) 'Verordening (EU) 2023/1230 ... betreffende machines'; Section A point 1 is marked deleted by M1. An exception now states that art. 11 and Annex IV do not apply to art. 6(1) systems related to Annex I Section B products, naming the Machinery Regulation; timing[0], legalValidity.applicationFrom.note and the title restrict the 2 August 2028 limb to systems under Annex I Section A. The art. 2(13) point is covered by a separate exception citing art. 2(13); no delegated act is archived. applicationFrom value stays 2028-08-02.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-c5514d32db427c235288039b"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states that art. 11 with Annex IV point 1(b), (d) and (e) applies from 2 August 2028 to all high-risk systems under art. 6(1) and Annex I. Under art. 2(2) as amended by Regulation (EU) 2026/1744 (M1), only art. 6(1), art. 60a and arts. 102 to 112 apply to art. 6(1) high-risk AI systems related to products under Annex I Section B harmonisation legislation, so art. 11 and Annex IV do not apply to them. Annex I Section B now also lists Machinery Regulation (EU) 2023/1230 (point 21), whose entry was deleted from Section A. That is the main route by which construction equipment would be high-risk. The record omits this scope exclusion and so overstates the duty for these products, both in the timing and in the condition and the title.",
+          "proposedCorrection": "Add an exception or condition citing art. 2(2) as amended (passage p-a531c8f2edf4c8d07fe9dfdb): the duty does not apply to art. 6(1) high-risk AI systems related to products covered by Annex I Section B (which now includes Machinery Regulation (EU) 2023/1230; passage p-4c42de263b20eef7e80a0c15). Restrict the 2 August 2028 date in timing and in legalValidity.applicationFrom.note to art. 6(1) systems under Annex I Section A.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived consolidated text. Art. 2(2) as amended by Regulation (EU) 2026/1744 reads: 'Op AI-systemen die overeenkomstig artikel 6, lid 1, als AI-systemen met een hoog risico worden aangemerkt die verband houden met producten die vallen onder de in bijlage I, afdeling B, opgenomen harmonisatiewetgeving van de Unie, zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing.' Annex I, under the heading 'Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie', lists as point 21 (inserted by M1) 'Verordening (EU) 2023/1230 ... betreffende machines'; Section A point 1 is marked deleted by M1. An exception now states that art. 11 and Annex IV do not apply to art. 6(1) systems related to Annex I Section B products, naming the Machinery Regulation; timing[0], legalValidity.applicationFrom.note and the title restrict the 2 August 2028 limb to systems under Annex I Section A. The art. 2(13) point is covered by a separate exception citing art. 2(13); no delegated act is archived. applicationFrom value stays 2028-08-02.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-c5514d32db427c235288039b"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] Two points are not mentioned. Under art. 2(13), as amended, a delegated act may restrict the art. 9-15 requirements, art. 11 included, for art. 6(1) systems under Annex I Section A. Under art. 11(2), a single technical document is drawn up for Annex I Section A products.",
+          "proposedCorrection": "Add a limitation noting the art. 2(13) possible restriction by delegated act and the art. 11(2) single technical document for Annex I Section A products.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 2(13) (inserted by M1): 'Voor AI-systemen met een hoog risico als bedoeld in artikel 6, lid 1, kan de toepassing van de specifieke eisen of verplichtingen van de artikelen 9 tot en met 15 en 17 tot en met 25 worden beperkt, indien en voor zover:' with conditions (a) and (b) and delegated acts by 2 August 2027; added as an exception that states no such delegated act is archived, so whether art. 11 is limited stays unknown. Art. 11(2): 'wordt een enkel technisch document opgesteld dat alle informatie bevat zoals uiteengezet in lid 1, alsook de informatie die vereist is op grond van die rechtshandelingen.' added as a condition for Annex I Section A products.",
+          "resolutionEvidence": ["p-c5514d32db427c235288039b", "p-1c95c6f70291caf1e55973c9"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-264 f1] Art. 113(c) sets two start dates. The recorded value is that of the art. 6(1)/Annex I group only; for Annex III systems the source sets 2 December 2027. The note and title say so, and neither date has come, but from 2 December 2027 a search by date would show the rule as future for Annex III systems for eight months.",
+          "proposedCorrection": "Before 2 December 2027, split the record by group or record reviewed intervals.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "OPEN",
+          "resolutionNote": "Kept open (MINOR, no date reached yet). Art. 113, third paragraph, point (c) sets 2 December 2027 (art. 6(2), Annex III) and 2 August 2028 (art. 6(1), Annex I); the record keeps the later date as value, with the earlier one in the timing, note and title, so it is never too early. A split by group or reviewed intervals is still due before 2 December 2027.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c95c6f70291caf1e55973c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to Regulation (EU) 2024/1689 after the archived consolidated text of 27 July 2026, and delegated acts under art. 2(13) or art. 11(3): not archived, not read.",
+        "Regulation (EU) 2023/1230 (Machinery) itself: not read; only its listing in Annex I Section B was used."
+      ],
+      "notes": "Added the art. 2(2) exclusion of Annex I Section B systems (machinery included), the art. 2(13) possible limitation and the art. 11(2) single document; 2 August 2028 limb limited to Annex I Section A."
+    },
+    {
+      "propositionId": "lk-f7ac6c02-8d95-4ea7-aaf6-3ae074f06101",
+      "inputSha256": "f59ada65201b624ce84a233b44e614abfde7e25cc5abd059557df5bfd9d02ebe",
+      "outputSha256": "d206f06164f4d994cd5a80eea9131f6bcb182b8ed89f0d1642495596dff9a9c6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states that art. 11 and Annex IV apply from 2 August 2028 to all high-risk AI systems under art. 6(1) and Annex I. Art. 2(2) as amended by Regulation (EU) 2026/1744 (p-a531c8f2edf4c8d07fe9dfdb) says that to art. 6(1) high-risk systems related to products under Annex I Section B only art. 6(1), art. 60a and arts. 102 to 112 apply (arts. 57 to 59 only in part). Art. 11 and Annex IV therefore do not apply to them. The amended Annex I moves the Machinery Regulation (EU) 2023/1230 into Section B (point 21; the Section A point 1 is deleted; p-4c42de263b20eef7e80a0c15, p-222f08e18c23360bf25d3be9). So AI safety components of construction machinery fall outside this duty, which matters for a construction company. The record does not state this exclusion. It also leaves out art. 2(13): a delegated act may limit arts. 9 to 15 for Annex I Section A systems.",
+          "proposedCorrection": "Limit the 2 August 2028 limb (timing, legalValidity note and title) to art. 6(1) high-risk systems related to Annex I Section A products. Add an exception citing art. 2(2) as amended: art. 11 and Annex IV do not apply to art. 6(1) high-risk systems related to Annex I Section B products, which now include machinery under Regulation (EU) 2023/1230. Note that under art. 2(13) a delegated act may limit art. 11 for Section A systems. Cite art. 2(2) and Annex I Section B as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived consolidated text. Art. 2(2) as amended by Regulation (EU) 2026/1744 reads: 'Op AI-systemen die overeenkomstig artikel 6, lid 1, als AI-systemen met een hoog risico worden aangemerkt die verband houden met producten die vallen onder de in bijlage I, afdeling B, opgenomen harmonisatiewetgeving van de Unie, zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing.' Annex I, under the heading 'Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie', lists as point 21 (inserted by M1) 'Verordening (EU) 2023/1230 ... betreffende machines'; Section A point 1 is marked deleted by M1. An exception now states that art. 11 and Annex IV do not apply to art. 6(1) systems related to Annex I Section B products, naming the Machinery Regulation; timing[0], legalValidity.applicationFrom.note and the title restrict the 2 August 2028 limb to systems under Annex I Section A. The art. 2(13) point is covered by a separate exception citing art. 2(13); no delegated act is archived. applicationFrom value stays 2028-08-02.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-c5514d32db427c235288039b"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states that art. 11 with Annex IV point 1(g) and (h) applies from 2 August 2028 to all high-risk systems under art. 6(1) and Annex I. Under art. 2(2) as amended by Regulation (EU) 2026/1744 (M1), only art. 6(1), art. 60a and arts. 102 to 112 apply to art. 6(1) high-risk AI systems related to products under Annex I Section B harmonisation legislation, so art. 11 and Annex IV do not apply to them. Annex I Section B now also lists Machinery Regulation (EU) 2023/1230 (point 21), whose entry was deleted from Section A. That is the main route by which construction equipment would be high-risk. The record omits this scope exclusion and so overstates the duty for these products, both in the timing and in the condition and the title.",
+          "proposedCorrection": "Add an exception or condition citing art. 2(2) as amended (passage p-a531c8f2edf4c8d07fe9dfdb): the duty does not apply to art. 6(1) high-risk AI systems related to products covered by Annex I Section B (which now includes Machinery Regulation (EU) 2023/1230; passage p-4c42de263b20eef7e80a0c15). Restrict the 2 August 2028 date in timing and in legalValidity.applicationFrom.note to art. 6(1) systems under Annex I Section A.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived consolidated text. Art. 2(2) as amended by Regulation (EU) 2026/1744 reads: 'Op AI-systemen die overeenkomstig artikel 6, lid 1, als AI-systemen met een hoog risico worden aangemerkt die verband houden met producten die vallen onder de in bijlage I, afdeling B, opgenomen harmonisatiewetgeving van de Unie, zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing.' Annex I, under the heading 'Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie', lists as point 21 (inserted by M1) 'Verordening (EU) 2023/1230 ... betreffende machines'; Section A point 1 is marked deleted by M1. An exception now states that art. 11 and Annex IV do not apply to art. 6(1) systems related to Annex I Section B products, naming the Machinery Regulation; timing[0], legalValidity.applicationFrom.note and the title restrict the 2 August 2028 limb to systems under Annex I Section A. The art. 2(13) point is covered by a separate exception citing art. 2(13); no delegated act is archived. applicationFrom value stays 2028-08-02.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-c5514d32db427c235288039b"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] Two points are not mentioned. Under art. 2(13), as amended, a delegated act may restrict the art. 9-15 requirements, art. 11 included, for art. 6(1) systems under Annex I Section A. Under art. 11(2), a single technical document is drawn up for Annex I Section A products.",
+          "proposedCorrection": "Add a limitation noting the art. 2(13) possible restriction by delegated act and the art. 11(2) single technical document for Annex I Section A products.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 2(13) (inserted by M1): 'Voor AI-systemen met een hoog risico als bedoeld in artikel 6, lid 1, kan de toepassing van de specifieke eisen of verplichtingen van de artikelen 9 tot en met 15 en 17 tot en met 25 worden beperkt, indien en voor zover:' with conditions (a) and (b) and delegated acts by 2 August 2027; added as an exception that states no such delegated act is archived, so whether art. 11 is limited stays unknown. Art. 11(2): 'wordt een enkel technisch document opgesteld dat alle informatie bevat zoals uiteengezet in lid 1, alsook de informatie die vereist is op grond van die rechtshandelingen.' added as a condition for Annex I Section A products.",
+          "resolutionEvidence": ["p-c5514d32db427c235288039b", "p-1c95c6f70291caf1e55973c9"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-264 f1] Art. 113(c) sets two start dates. The recorded value is that of the art. 6(1)/Annex I group only; for Annex III systems the source sets 2 December 2027. The note and title say so, and neither date has come, but from 2 December 2027 a search by date would show the rule as future for Annex III systems for eight months.",
+          "proposedCorrection": "Before 2 December 2027, split the record by group or record reviewed intervals.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "OPEN",
+          "resolutionNote": "Kept open (MINOR, no date reached yet). Art. 113, third paragraph, point (c) sets 2 December 2027 (art. 6(2), Annex III) and 2 August 2028 (art. 6(1), Annex I); the record keeps the later date as value, with the earlier one in the timing, note and title, so it is never too early. A split by group or reviewed intervals is still due before 2 December 2027.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c95c6f70291caf1e55973c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to Regulation (EU) 2024/1689 after the archived consolidated text of 27 July 2026, and delegated acts under art. 2(13) or art. 11(3): not archived, not read.",
+        "Regulation (EU) 2023/1230 (Machinery) itself: not read; only its listing in Annex I Section B was used."
+      ],
+      "notes": "Added the art. 2(2) exclusion of Annex I Section B systems (machinery included), the art. 2(13) possible limitation and the art. 11(2) single document; 2 August 2028 limb limited to Annex I Section A."
+    },
+    {
+      "propositionId": "lk-f7ac6c03-8d95-4ea7-aaf6-3ae074f06102",
+      "inputSha256": "b5e141e1bc766770223f8e85d58b7c1ebd08e2d895e8e1b95f20a99dec42a06e",
+      "outputSha256": "2358b24b33239f0e024c766ec85a46c19572192512f88708f5854b05f2cfe27b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states that art. 11 and Annex IV apply from 2 August 2028 to all high-risk AI systems under art. 6(1) and Annex I. Art. 2(2) as amended by Regulation (EU) 2026/1744 (p-a531c8f2edf4c8d07fe9dfdb) says that to art. 6(1) high-risk systems related to products under Annex I Section B only art. 6(1), art. 60a and arts. 102 to 112 apply (arts. 57 to 59 only in part). Art. 11 and Annex IV therefore do not apply to them. The amended Annex I moves the Machinery Regulation (EU) 2023/1230 into Section B (point 21; the Section A point 1 is deleted; p-4c42de263b20eef7e80a0c15, p-222f08e18c23360bf25d3be9). So AI safety components of construction machinery fall outside this duty, which matters for a construction company. The record does not state this exclusion. It also leaves out art. 2(13): a delegated act may limit arts. 9 to 15 for Annex I Section A systems.",
+          "proposedCorrection": "Limit the 2 August 2028 limb (timing, legalValidity note and title) to art. 6(1) high-risk systems related to Annex I Section A products. Add an exception citing art. 2(2) as amended: art. 11 and Annex IV do not apply to art. 6(1) high-risk systems related to Annex I Section B products, which now include machinery under Regulation (EU) 2023/1230. Note that under art. 2(13) a delegated act may limit art. 11 for Section A systems. Cite art. 2(2) and Annex I Section B as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived consolidated text. Art. 2(2) as amended by Regulation (EU) 2026/1744 reads: 'Op AI-systemen die overeenkomstig artikel 6, lid 1, als AI-systemen met een hoog risico worden aangemerkt die verband houden met producten die vallen onder de in bijlage I, afdeling B, opgenomen harmonisatiewetgeving van de Unie, zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing.' Annex I, under the heading 'Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie', lists as point 21 (inserted by M1) 'Verordening (EU) 2023/1230 ... betreffende machines'; Section A point 1 is marked deleted by M1. An exception now states that art. 11 and Annex IV do not apply to art. 6(1) systems related to Annex I Section B products, naming the Machinery Regulation; timing[0], legalValidity.applicationFrom.note and the title restrict the 2 August 2028 limb to systems under Annex I Section A. The art. 2(13) point is covered by a separate exception citing art. 2(13); no delegated act is archived. applicationFrom value stays 2028-08-02.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-c5514d32db427c235288039b"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states that art. 11 with Annex IV point 2(a) applies from 2 August 2028 to all high-risk systems under art. 6(1) and Annex I. Under art. 2(2) as amended by Regulation (EU) 2026/1744 (M1), only art. 6(1), art. 60a and arts. 102 to 112 apply to art. 6(1) high-risk AI systems related to products under Annex I Section B harmonisation legislation, so art. 11 and Annex IV do not apply to them. Annex I Section B now also lists Machinery Regulation (EU) 2023/1230 (point 21), whose entry was deleted from Section A. That is the main route by which construction equipment would be high-risk. The record omits this scope exclusion and so overstates the duty for these products, both in the timing and in the condition and the title.",
+          "proposedCorrection": "Add an exception or condition citing art. 2(2) as amended (passage p-a531c8f2edf4c8d07fe9dfdb): the duty does not apply to art. 6(1) high-risk AI systems related to products covered by Annex I Section B (which now includes Machinery Regulation (EU) 2023/1230; passage p-4c42de263b20eef7e80a0c15). Restrict the 2 August 2028 date in timing and in legalValidity.applicationFrom.note to art. 6(1) systems under Annex I Section A.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; verified in the archived consolidated text. Art. 2(2) as amended by Regulation (EU) 2026/1744 reads: 'Op AI-systemen die overeenkomstig artikel 6, lid 1, als AI-systemen met een hoog risico worden aangemerkt die verband houden met producten die vallen onder de in bijlage I, afdeling B, opgenomen harmonisatiewetgeving van de Unie, zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing.' Annex I, under the heading 'Afdeling B — Lijst van andere harmonisatiewetgeving van de Unie', lists as point 21 (inserted by M1) 'Verordening (EU) 2023/1230 ... betreffende machines'; Section A point 1 is marked deleted by M1. An exception now states that art. 11 and Annex IV do not apply to art. 6(1) systems related to Annex I Section B products, naming the Machinery Regulation; timing[0], legalValidity.applicationFrom.note and the title restrict the 2 August 2028 limb to systems under Annex I Section A. The art. 2(13) point is covered by a separate exception citing art. 2(13); no delegated act is archived. applicationFrom value stays 2028-08-02.",
+          "resolutionEvidence": [
+            "p-a531c8f2edf4c8d07fe9dfdb",
+            "p-222f08e18c23360bf25d3be9",
+            "p-4c42de263b20eef7e80a0c15",
+            "p-c5514d32db427c235288039b"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] Two points are not mentioned. Under art. 2(13), as amended, a delegated act may restrict the art. 9-15 requirements, art. 11 included, for art. 6(1) systems under Annex I Section A. Under art. 11(2), a single technical document is drawn up for Annex I Section A products.",
+          "proposedCorrection": "Add a limitation noting the art. 2(13) possible restriction by delegated act and the art. 11(2) single technical document for Annex I Section A products.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 2(13) (inserted by M1): 'Voor AI-systemen met een hoog risico als bedoeld in artikel 6, lid 1, kan de toepassing van de specifieke eisen of verplichtingen van de artikelen 9 tot en met 15 en 17 tot en met 25 worden beperkt, indien en voor zover:' with conditions (a) and (b) and delegated acts by 2 August 2027; added as an exception that states no such delegated act is archived, so whether art. 11 is limited stays unknown. Art. 11(2): 'wordt een enkel technisch document opgesteld dat alle informatie bevat zoals uiteengezet in lid 1, alsook de informatie die vereist is op grond van die rechtshandelingen.' added as a condition for Annex I Section A products.",
+          "resolutionEvidence": ["p-c5514d32db427c235288039b", "p-1c95c6f70291caf1e55973c9"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-20261224-lr7-dates-264 f1] Art. 113(c) sets two start dates. The recorded value is that of the art. 6(1)/Annex I group only; for Annex III systems the source sets 2 December 2027. The note and title say so, and neither date has come, but from 2 December 2027 a search by date would show the rule as future for Annex III systems for eight months.",
+          "proposedCorrection": "Before 2 December 2027, split the record by group or record reviewed intervals.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "OPEN",
+          "resolutionNote": "Kept open (MINOR, no date reached yet). Art. 113, third paragraph, point (c) sets 2 December 2027 (art. 6(2), Annex III) and 2 August 2028 (art. 6(1), Annex I); the record keeps the later date as value, with the earlier one in the timing, note and title, so it is never too early. A split by group or reviewed intervals is still due before 2 December 2027.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c95c6f70291caf1e55973c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to Regulation (EU) 2024/1689 after the archived consolidated text of 27 July 2026, and delegated acts under art. 2(13) or art. 11(3): not archived, not read.",
+        "Regulation (EU) 2023/1230 (Machinery) itself: not read; only its listing in Annex I Section B was used."
+      ],
+      "notes": "Added the art. 2(2) exclusion of Annex I Section B systems (machinery included), the art. 2(13) possible limitation and the art. 11(2) single document; 2 August 2028 limb limited to Annex I Section A."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; worktree at main e65c8222efd4 with the three corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10413 records, 4849 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-5a6866e2-111f-4790-be50-854389ab2408 and validate.history fr-08ecab39-bcd6-4db0-81be-22baed654262",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main e65c8222efd4, all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-960aa3c978621ca343edb486, fence 3354 (scope improvement:lp-6ba3469b89c41d0079225a78), routed by improvement.plan fr-a1cb1b63-8522-4615-9d0b-dbd0f60d0652. Findings handled: FINAL_REVIEW results of claude-w25-rev-a and claude-w25-rev-b (package lp-6ba3469b89c41d0079225a78) and claude-20261224-lr7-dates-264 (package lp-e8f4c4efeab80068cd97e8b8). MAJOR SCOPE findings and the MINOR EXCEPTIONS finding resolved; the MINOR TIME finding kept OPEN. No split or merge; no typed edges point to these records. Twin candidates not edited (outside the package): lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5 (art. 11 with Annex IV point 1(a) and (c), same 2 August 2028 limb without the art. 2(2) Section B exclusion); other ACTIVE AI Act provider records naming 2 August 2028 without an Annex I Section B reference (not read in full): lk-114e576b, lk-258c5c53, lk-33dc535b, lk-3c7f54e5, lk-43d1c2f8, lk-58fc3037, lk-8b8b2f3b, lk-98b5fbe3, lk-a33e45bd, lk-ad638e3a."
+}
