@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-22340a39-f583-4649-94a1-649b9e6f085e",
   "kind": "obligation",
-  "title": "CLP Article 4(1): classification before market placement",
+  "title": "CLP Article 4(1) and (6): manufacturers, importers and downstream users classify substances and mixtures before placing them on the market; a downstream user may take over the supply-chain classification if it does not change the composition",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -15,6 +15,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Fabrikanten, importeurs en downstreamgebruikers delen stoffen en mengsels in overeenkomstig titel II alvorens zij ze in de handel brengen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "6. Bij het vervullen van hun verantwoordelijkheden als bedoeld in de leden 1 en 4, kunnen downstreamgebruikers de indeling van een stof of mengsel gebruiken zoals die overeenkomstig titel II door een actor in de toeleveringsketen is bepaald, mits zij de samenstelling van de stof of het mengsel niet wijzigen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-999d4913b9797b9ff332b9ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De titels II, III en IV zijn voor stoffen van toepassing met ingang van 1 december 2010 en voor mengsels met ingang van 1 juni 2015."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-a9868fb69f7516fdea69d605",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tot 1 juni 2015 worden mengsels ingedeeld, geëtiketteerd en verpakt overeenkomstig Richtlijn 1999/45/EG."
     }
   ],
   "actor": {
@@ -31,7 +61,12 @@
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "A downstream user may use the classification that an actor in the supply chain determined under Title II, provided it does not change the composition of the substance or mixture (Art. 4(6)).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "timing": [
     {
       "text": "Before market placement.",
@@ -41,16 +76,21 @@
   "quantities": [],
   "limitations": [
     "Distinguish supplier from construction firm merely using purchased products.",
-    "Archived consolidated wording only; effective period, authentic publication, amendments, exceptions and company applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+    "Distributors are not named in Art. 4(1). Other rules not restated here: a harmonised classification in Annex VI, Part 3, replaces the own classification for the hazard classes it covers (Art. 4(3)); Art. 1 keeps certain products, such as waste and finished medicines or cosmetics, outside the Regulation.",
+    "Archived consolidated wording only; authentic publication, later amendments and company applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "b336e29368ade4798e480c8625eb5fe90c71d7403d3024e716d8db9d4c4146a8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Article 4(1) to (11) of CLP was read with Article 2, points 18, 19 and 26, and paragraph 1 is stated correctly: the duty to classify arises before placing on the market. It fits the register's note that a contractor that only uses products is a downstream user without this duty, and becomes a supplier only if it supplies products to a third party."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2015-06-01",
+      "evidenceIds": ["e3", "e4"],
+      "note": "Art. 4(1) and (6) of Regulation (EC) No 1272/2008 are in Title I, in force since 20 January 2009, but they require or rely on classification under Title II. Title II applied to substances from 1 December 2010 and to mixtures from 1 June 2015 (Art. 62); until then mixtures were classified under Directive 1999/45/EC (Art. 61(1)). The later day is used. The quoted text is original (mark B) in the archived consolidated version."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-26"
   }
 }

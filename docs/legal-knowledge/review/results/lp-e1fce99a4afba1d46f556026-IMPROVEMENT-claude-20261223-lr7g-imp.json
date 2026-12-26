@@ -1,0 +1,1962 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e1fce99a4afba1d46f556026",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "startedAt": "2026-12-26T07:05:22Z",
+  "completedAt": "2026-12-26T07:05:22Z",
+  "assigned": [
+    "lk-11630e36-bba3-4346-8dbc-c8a121a3b157",
+    "lk-15a0a9ba-0657-4722-9fb5-c508c01f9acd",
+    "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002",
+    "lk-9167ba0e-67cf-4fc6-a0e3-c2d8ab56dbf9",
+    "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+    "lk-9d5d86bd-2881-4210-aa5c-1048a453af04",
+    "lk-9e936f87-e2d8-4f17-8f16-854c31030895",
+    "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3",
+    "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+    "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+    "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9",
+    "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+    "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+    "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+    "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+    "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+    "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+    "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+    "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+    "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+    "lk-d34183e1-c060-45d3-bc11-06835b259b8a",
+    "lk-f2c84468-7305-4db4-bc60-1390c9649a77",
+    "lk-f2dd1634-c6f5-4db4-b0f2-4d172df1b62e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-11630e36-bba3-4346-8dbc-c8a121a3b157",
+      "inputSha256": "ff7ab9d2bfceb8ebc1ab01e00f20808fe55dec30d3916da70c94e46071d8f210",
+      "outputSha256": "5ac572049391dd76c5f24dee0278b7afa2659f809f154c1ab01205bb41f5524d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that general principle 2 limits the requirement to machinery that presents the hazard.",
+          "resolutionNote": "Added the condition with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The rule itself did not say that it does not apply yet; only a general note did.",
+          "resolutionNote": "Stated the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the transitional rule with its quote.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"],
+          "evidenceIds": ["e10"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule and did not name the provision.",
+          "resolutionNote": "Added the start date and the provision.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so search cannot tell that the rule does not apply yet.",
+          "resolutionNote": "Added applicationFrom 2027-01-20 under Article 54.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ],
+          "evidenceIds": ["e7", "e11", "e12", "e13", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-15a0a9ba-0657-4722-9fb5-c508c01f9acd",
+      "inputSha256": "c2ef5fc89f46cea0070d63a0669d72482829f5dd837b65aff58600f4f12933f7",
+      "outputSha256": "f086d362d16be215878b3fe1a222ef500b2021c53654d580ad2288a6d6b9791b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that general principle 2 limits the requirement to machinery that presents the hazard.",
+          "resolutionNote": "Added the condition with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The rule itself did not say that it does not apply yet; only a general note did.",
+          "resolutionNote": "Stated the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the transitional rule with its quote.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"],
+          "evidenceIds": ["e10"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule and did not name the provision.",
+          "resolutionNote": "Added the start date and the provision.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so search cannot tell that the rule does not apply yet.",
+          "resolutionNote": "Added applicationFrom 2027-01-20 under Article 54.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ],
+          "evidenceIds": ["e7", "e11", "e12", "e13", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+      "inputSha256": "f23ff48afe8c3e07f1578280abfb0c62c8ef2e9d7d5d9c06aeb2848ff6642d29",
+      "outputSha256": "897d4045283b622f0265683249f134dd22a33971a2774bf5965b887348107839",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that general principle 2 limits the requirement to machinery that presents the hazard.",
+          "resolutionNote": "Added the condition with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The rule itself did not say that it does not apply yet; only a general note did.",
+          "resolutionNote": "Stated the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the transitional rule with its quote.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"],
+          "evidenceIds": ["e10"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule.",
+          "resolutionNote": "Added the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so search cannot tell that the rule does not apply yet.",
+          "resolutionNote": "Added applicationFrom 2027-01-20 under Article 54.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ],
+          "evidenceIds": ["e7", "e11", "e12", "e13", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002",
+      "inputSha256": "d9febf805f2de0b83b0663719e2cef3776a2a69328c3d192e36717619962908d",
+      "outputSha256": "0c4064d0ee6e90bd7aa7cfc4b2aed10165185cf40f65c9af36261e36633caddb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not say that the 2014 wording has been replaced. A reader could rely on the exemption for transport for third parties, which the present wording excludes.",
+          "resolutionNote": "Title says that the wording is past and names the added condition.",
+          "resolutionEvidence": ["p-6569e28506651d81ff2aa429", "p-5498413ebd51948f8f2f01d5"],
+          "evidenceIds": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action gave the old conditions without saying that they have been replaced.",
+          "resolutionNote": "Written in the past tense, with its start and a warning.",
+          "resolutionEvidence": [
+            "p-da71c7dfde916c5deccfc776",
+            "p-667c3011a2b3a46e4605904e",
+            "p-6569e28506651d81ff2aa429",
+            "p-5498413ebd51948f8f2f01d5"
+          ],
+          "evidenceIds": ["e1", "e2", "e4", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The replacement was described without a quote for the added condition.",
+          "resolutionNote": "Quoted; the end day is stated as unknown.",
+          "resolutionEvidence": [
+            "p-6569e28506651d81ff2aa429",
+            "p-5498413ebd51948f8f2f01d5",
+            "p-1e91e318ee20845929306966"
+          ],
+          "evidenceIds": ["e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date and no statement of its end.",
+          "resolutionNote": "Art. 48 of Regulation (EU) No 165/2014 makes Art. 45, which inserted the point, apply from 2 March 2015. The quoted insertion is original text (▼B). Ended: replaced by Regulation (EU) 2020/1054, published on 31 July 2020, whose start clause is not archived. The new wording stands in the consolidation of 31 December 2024, so the 2014 wording ended by that day at the latest.",
+          "resolutionEvidence": ["p-667c3011a2b3a46e4605904e"],
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations repeated each other and told the reader to verify current law without saying which record holds it first.",
+          "resolutionNote": "Rewritten; the record with the present wording comes first.",
+          "resolutionEvidence": ["p-6569e28506651d81ff2aa429"],
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e4, e5, e6, e7, e8 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-6569e28506651d81ff2aa429",
+            "p-5498413ebd51948f8f2f01d5",
+            "p-1e91e318ee20845929306966",
+            "p-da71c7dfde916c5deccfc776"
+          ],
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5498413ebd51948f8f2f01d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da71c7dfde916c5deccfc776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e91e318ee20845929306966",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9167ba0e-67cf-4fc6-a0e3-c2d8ab56dbf9",
+      "inputSha256": "2fcf6822e0b23ccf9c6ef630e7f74e83d13d51b63409621fa5e9e6a374e48ca1",
+      "outputSha256": "151d213f73395fc8da7885c80665058489c06d01f7f98a4cfeab8eed969ae2d4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named an \"operator\". In the Regulation that is the person who installs, runs or maintains the machinery. Article 25(3) binds the manufacturer or the person treated as manufacturer.",
+          "resolutionNote": "Named the manufacturer and quoted Article 25(3).",
+          "resolutionEvidence": ["p-204768b46726578da6f94b94"],
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that a safety component is one that is placed on the market separately.",
+          "resolutionNote": "Added this part of the definition with its quote.",
+          "resolutionEvidence": ["p-a4925c4bee0b782875a8f1d3"],
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say when one of the Article 25(3) procedures is not available.",
+          "resolutionNote": "Added the condition for internal production control with its quote.",
+          "resolutionEvidence": ["p-4f462fe5560cb7231bccf53f"],
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out that the Regulation does not cover identical replacement parts from the original manufacturer.",
+          "resolutionNote": "Added the exclusion with its quote.",
+          "resolutionEvidence": ["p-d0ec898dd83f2c6b195b09ca"],
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The note said that the record does not deal with the choice of procedure, which is no longer true.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": ["p-4f462fe5560cb7231bccf53f"],
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The rule itself did not say that it does not apply yet; only a general note did.",
+          "resolutionNote": "Stated the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e8", "e9", "e10"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the transitional rule with its quote.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"],
+          "evidenceIds": ["e11"]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule and did not name the provision.",
+          "resolutionNote": "Added the start date and the provision.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e8", "e9", "e10"]
+        },
+        {
+          "id": "f9",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so search cannot tell that the rule does not apply yet.",
+          "resolutionNote": "Added applicationFrom 2027-01-20 under Article 54.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ],
+          "evidenceIds": ["e8", "e12", "e13", "e14", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-204768b46726578da6f94b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4925c4bee0b782875a8f1d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f462fe5560cb7231bccf53f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0ec898dd83f2c6b195b09ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9b486c27-265b-4d86-b1b4-805218d4a9ea",
+      "inputSha256": "adc3bd7fead3919380bfa6edb97cc5f7a006e76da16fc3df2e28dcf392b2d26e",
+      "outputSha256": "5d5589eadfb6ce2d6a6495cda24a80f1c82c233a034f15383f38630a2e260b81",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that general principle 2 limits the requirement to machinery that presents the hazard.",
+          "resolutionNote": "Added the condition with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The rule itself did not say that it does not apply yet; only a general note did.",
+          "resolutionNote": "Stated the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the transitional rule with its quote.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"],
+          "evidenceIds": ["e8"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule and did not name the provision.",
+          "resolutionNote": "Added the start date and the provision.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so search cannot tell that the rule does not apply yet.",
+          "resolutionNote": "Added applicationFrom 2027-01-20 under Article 54.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ],
+          "evidenceIds": ["e5", "e9", "e10", "e11", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9d5d86bd-2881-4210-aa5c-1048a453af04",
+      "inputSha256": "995e58ab811b8856a06a394716f192bc28a1c6efa1de8606297d1a5197417229",
+      "outputSha256": "87aff9516c223d0a352dea8ceb24ff848d54d53b6dea3a4166b7f4a7826d982a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that point 1.1.2 is not subject to the hazard condition of general principle 2.",
+          "resolutionNote": "Added, with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The rule itself did not say that it does not apply yet; only a general note did.",
+          "resolutionNote": "Stated the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the transitional rule with its quote.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"],
+          "evidenceIds": ["e10"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule.",
+          "resolutionNote": "Added the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so search cannot tell that the rule does not apply yet.",
+          "resolutionNote": "Added applicationFrom 2027-01-20 under Article 54.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ],
+          "evidenceIds": ["e7", "e11", "e12", "e13", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9e936f87-e2d8-4f17-8f16-854c31030895",
+      "inputSha256": "44cf920cd95d84386aa8fd815f6fb9a8a217de19058985004d0c3d90120a57da",
+      "outputSha256": "efd542cb8fbf9780497910b7e18b08850f94e1bbbd159af59112697146ea9aed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The duty was stated without the scope of the tachograph rules. A reader could apply it to light vehicles outside Regulation 561/2006, or overlook that international goods transport above 2.5 tonnes is covered since 1 July 2026.",
+          "resolutionNote": "Scope of Art. 3(1) and of Regulation 561/2006, Art. 2 stated.",
+          "resolutionEvidence": ["p-b980b2e0a5d6cbeb78ffe389", "p-aad2f7fedae942cb597b69da"],
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The exemptions of Art. 3 of Regulation 561/2006 were missing, among them the one for tradespeople who carry their own materials and equipment.",
+          "resolutionNote": "Exemptions that matter for a construction company stated with their limits; the others are referred to.",
+          "resolutionEvidence": [
+            "p-6569e28506651d81ff2aa429",
+            "p-37b581470751bfb978f8e885",
+            "p-b980b2e0a5d6cbeb78ffe389"
+          ],
+          "evidenceIds": ["e12", "e13", "e14", "e15", "e16", "e17", "e18", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The Belgian exemption (Royal Decree of 17 October 2016, Arts. 3 and 40), allowed by Art. 3(2), was missing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-d0077e18884318120fe35c05",
+            "p-b980b2e0a5d6cbeb78ffe389",
+            "p-75afb259de943532efa038d0"
+          ],
+          "evidenceIds": ["e19", "e23", "e21", "e20"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The times to enter were only given as article numbers.",
+          "resolutionNote": "The times are named.",
+          "resolutionEvidence": ["p-df90a8facb09d087c9dd5b32"],
+          "evidenceIds": ["e25", "e26", "e27"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The moments of the two printouts were not listed under timing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-ec7c391134630582e6f1f026"],
+          "evidenceIds": ["e2", "e5"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts of the record: Art. 2(1)(aa) of Regulation (EC) No 561/2006 adds goods vehicles above 2.5 tonnes in international transport or cabotage from 1 July 2026. For the other transport the rule applied earlier: Art. 35(2) is original text and applied from 2 March 2016 (Art. 48). Art. 34(5)(b)(iv), to which it refers, is marked as text of Regulation (EU) 2020/1054, whose start clause is not archived; it is in the consolidation of 31 December 2024. Art. 40 of the Belgian decree was last amended from 19 March 2025.",
+          "resolutionEvidence": [
+            "p-aad2f7fedae942cb597b69da",
+            "p-667c3011a2b3a46e4605904e",
+            "p-c229ad25139764327c724ff8"
+          ],
+          "evidenceIds": ["e8", "e24", "e22"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations said that no effective period was established and left the reader to look up the scope.",
+          "resolutionNote": "Rewritten; what is still not known is named.",
+          "resolutionEvidence": ["p-b980b2e0a5d6cbeb78ffe389"],
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17, e18, e19, e20, e21, e22, e23, e24, e25, e26, e27 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-b980b2e0a5d6cbeb78ffe389",
+            "p-aad2f7fedae942cb597b69da",
+            "p-6569e28506651d81ff2aa429",
+            "p-37b581470751bfb978f8e885",
+            "p-d0077e18884318120fe35c05",
+            "p-75afb259de943532efa038d0",
+            "p-c229ad25139764327c724ff8",
+            "p-667c3011a2b3a46e4605904e",
+            "p-df90a8facb09d087c9dd5b32"
+          ],
+          "evidenceIds": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980b2e0a5d6cbeb78ffe389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0077e18884318120fe35c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df90a8facb09d087c9dd5b32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7c391134630582e6f1f026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9fbdb501-15c7-45f4-9892-c4aa5bbcb7a3",
+      "inputSha256": "0b4a4b52c26e52cbd928b77d6fff85a2cd5a18b6a33c123b020e7b8eb01107ec",
+      "outputSha256": "9cd191af7c8284f54a40a988930ec264032cd9758045790ab22321960511b3a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record limited everything to the emergency mode. Art. 25 bis(3), second paragraph, keeps Art. 25 quater(7) in application after that mode ends.",
+          "resolutionNote": "Added the second paragraph with its quote.",
+          "resolutionEvidence": ["p-ea6e049386eec56992ca7ab2", "p-9a18a603c35e4e8000788c41"],
+          "evidenceIds": ["e6", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "A reader could think that authorised products may carry the CE marking and move freely once the emergency mode ends.",
+          "resolutionNote": "Stated that this rule continues after the emergency mode.",
+          "resolutionEvidence": ["p-7f2386768b3b0e08a11cdd0e", "p-9a18a603c35e4e8000788c41"],
+          "evidenceIds": ["e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say in its rule that the derogation does not apply yet.",
+          "resolutionNote": "Stated the general start of the Regulation and what is not known.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c",
+            "p-134b4650c569fd5d76d35979",
+            "p-db41a88cfdc049dcde96a703"
+          ],
+          "evidenceIds": ["e12", "e13", "e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule and did not name the article.",
+          "resolutionNote": "Named the article, the emergency condition and the open start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c",
+            "p-134b4650c569fd5d76d35979",
+            "p-db41a88cfdc049dcde96a703"
+          ],
+          "evidenceIds": ["e12", "e13", "e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no statement of its start date.",
+          "resolutionNote": "Recorded the start as UNKNOWN, with the reason.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c",
+            "p-134b4650c569fd5d76d35979",
+            "p-db41a88cfdc049dcde96a703"
+          ],
+          "evidenceIds": ["e12", "e13", "e14", "e15", "e16", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea6e049386eec56992ca7ab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a18a603c35e4e8000788c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f2386768b3b0e08a11cdd0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41a88cfdc049dcde96a703",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a00f1f3a-d685-48c7-81bd-1ed14e464cc9",
+      "inputSha256": "33f4e41aae677b4106affe7d3da9ad32f5ef3ce0691135cd887a4bd712639898",
+      "outputSha256": "7574ab2a882b515f5f7e82d88012b277bc6de416060548b8406e30d94c539173",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the notified body may affix its number itself, or that the manufacturer must follow its instructions.",
+          "resolutionNote": "Added Article 24(3), second paragraph, with its quote.",
+          "resolutionEvidence": ["p-9b20d7c1cae891f341f9b7f8"],
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out the alternative for products that cannot be marked themselves.",
+          "resolutionNote": "Added Article 24(1), second sentence, with its quote.",
+          "resolutionEvidence": ["p-9b20d7c1cae891f341f9b7f8"],
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say when the marking must be there.",
+          "resolutionNote": "Added Article 24(2) with its quote.",
+          "resolutionEvidence": ["p-9b20d7c1cae891f341f9b7f8"],
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The rule itself did not say that it does not apply yet; only a general note did.",
+          "resolutionNote": "Stated the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e6", "e7", "e8"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the transitional rule with its quote.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"],
+          "evidenceIds": ["e9"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule and did not name the provision.",
+          "resolutionNote": "Added the start date and the provision.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e6", "e7", "e8"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so search cannot tell that the rule does not apply yet.",
+          "resolutionNote": "Added applicationFrom 2027-01-20 under Article 54.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ],
+          "evidenceIds": ["e6", "e10", "e11", "e12", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b20d7c1cae891f341f9b7f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a4879ef2-342b-4c33-9ef3-51e3899d1c7d",
+      "inputSha256": "4401e21a09a394c9af19d7ce74889e9e66f34f20bb9d189e8d33d29515cc8169",
+      "outputSha256": "db56e5c3d4c07d1498dfc32fea60c43b47d73897b1b0f07551d7c39a56b7a7b2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that general principle 2 limits the requirement to machinery that presents the hazard.",
+          "resolutionNote": "Added the condition with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The rule itself did not say that it does not apply yet; only a general note did.",
+          "resolutionNote": "Stated the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the transitional rule with its quote.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"],
+          "evidenceIds": ["e8"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule and did not name the provision.",
+          "resolutionNote": "Added the start date and the provision.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so search cannot tell that the rule does not apply yet.",
+          "resolutionNote": "Added applicationFrom 2027-01-20 under Article 54.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ],
+          "evidenceIds": ["e5", "e9", "e10", "e11", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a5dd84a4-3788-46a1-8884-2e770553c1d9",
+      "inputSha256": "90526df088daece460fd13a39312907653675c0be918c08c07e24fd6450f1006",
+      "outputSha256": "bd2abb9341895d8f79e4f93948f58ac88b547ebfd1cefc509269646210f4a05a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that general principle 2 limits the requirement to machinery that presents the hazard.",
+          "resolutionNote": "Added the condition with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out what applies when the state of the art does not allow the objective to be reached (general principle 3).",
+          "resolutionNote": "Added the rule with its quote.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"],
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The rule itself did not say that it does not apply yet; only a general note did.",
+          "resolutionNote": "Stated the start date.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies to products already placed on the market.",
+          "resolutionNote": "Added the transitional rule with its quote.",
+          "resolutionEvidence": ["p-bd60525390b43d8906f5cfe8"],
+          "evidenceIds": ["e8"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule and did not name the provision.",
+          "resolutionNote": "Added the start date and the provision.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-26ead602469a1923ba8f064a"
+          ],
+          "evidenceIds": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no start date, so search cannot tell that the rule does not apply yet.",
+          "resolutionNote": "Added applicationFrom 2027-01-20 under Article 54.",
+          "resolutionEvidence": [
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979",
+            "p-675aef8eeba53e2d08597e00",
+            "p-8dbdb43dfa2c698735a02715",
+            "p-fb3129196997b68653a6d98c"
+          ],
+          "evidenceIds": ["e5", "e9", "e10", "e11", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675aef8eeba53e2d08597e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbdb43dfa2c698735a02715",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3129196997b68653a6d98c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a94a01d1-65d7-420c-95e3-1acee5ef4d4b",
+      "inputSha256": "7cedd35835933580f2335a912d5ff5ab5c44b21c09cf56f58cb1d95f41c7a65c",
+      "outputSha256": "670a8a320b217ec985fd68baf46a0b638dfd9c20c7d1a1a0f425fcec7e20b7dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a9cdccf9-caf4-43c7-8cca-9e97b2407596",
+      "inputSha256": "2a100d3744073db09c9cf4878383469ebf7e895cf7a100ca03e6a62ee8773ea6",
+      "outputSha256": "f88b1e6b9a8914a5a9902fc8a8075369a182b0ab4ac43a7ec372a4a6508e51a7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ac12e59a-3b47-4441-96ae-508a1ada48d6",
+      "inputSha256": "e46ba76ccc2ceb93f9d7e7e0dc20c5ccf0d8281925e23c99c9397f9a62c2663c",
+      "outputSha256": "699eaecf634f2ca7aa0a894e4bd1e825cbc508cd3021ff23e85daeca06cfbd5e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-acec0dbd-ab0e-4dc9-8aa2-913a93f09b9e",
+      "inputSha256": "1a962fb675ec2dea80196125e4be8c753249627e21ff7b9e739c009a4bab0fc2",
+      "outputSha256": "7b4e50f323ea6be05da98c3b36524b99ca53343dee8a2acfddef3ca7b164d21d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "The day after the last day of the Article 27 derogation for portable fixing and other impact machinery; the general start is 29 December 2009 (Article 26(1)).",
+          "resolutionEvidence": ["p-bb8064710bb3c640aaf123ed", "p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb8064710bb3c640aaf123ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b2b131dd-91a6-437b-b967-167a7c216195",
+      "inputSha256": "def9cd19a432a17294f3af1194de237e30e1329bb4bc0afa076d1ca487dde0f1",
+      "outputSha256": "4114e1efdc80a461caa50d54e085c7f2b42aebdf140d22edd7c5ba7f6a5467c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c0bc443d-5410-4be6-8977-798ae5222056",
+      "inputSha256": "e8ade440b4bf7585a7ca9cc8ea4c6c7574fcf85a683ca4bfa930d955e2a62a06",
+      "outputSha256": "3bc54fccaca6da8b50ab4d59161a4353f522cb6c0109ab47f6778e1b7bac98cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c6afcd70-1bf3-4f4a-af89-87725f5294db",
+      "inputSha256": "0fb9c9415955f97a5d3bf6c97d35963ce51c492626351361672e0a7167d0a2c9",
+      "outputSha256": "c42faf5d11b43058a1ea644fc3dc7fb402f14d9c2f09a8efbc7c950d96cb153d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c81faafb-b7f2-4c63-ab5d-07760c41fdba",
+      "inputSha256": "c378df51856c58d360aa023592d631b977b9d315e0ff9e798cd57a844fe46eca",
+      "outputSha256": "5537a414d727757325f82dd196285107e4206f98cd360bf57d68889e47ce4b21",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d2b2c4f6-fc87-4c33-9ef9-78928f8503d8",
+      "inputSha256": "ce1c963180811522262619f40454889cf7557d7eb73e284d705d22f8d7399acd",
+      "outputSha256": "f5f8775179237f666558214f15a8d97ecfac860a664e818b747a17cc3ea8ddeb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d34183e1-c060-45d3-bc11-06835b259b8a",
+      "inputSha256": "aac7051d4db57d30feb88da5f26f2e53b39d02ce0bbb734c87cff2185f049f7e",
+      "outputSha256": "7343d051eda9d3771b04c6e58d782cd72d388faa7233bf756a3a315d10ddb17c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f2c84468-7305-4db4-bc60-1390c9649a77",
+      "inputSha256": "8cae9763a283cfb567c46904645fe60ac5a66edba7db4b8a90b969434c9e4766",
+      "outputSha256": "68e05be0664b090df8af18d921904d678e75053836e9f954046b8f4183d727c8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f2dd1634-c6f5-4db4-b0f2-4d172df1b62e",
+      "inputSha256": "3e254ad3e4b59c671df2c14437d9854ab0ba22a2fc8c35eb3510da573f697507",
+      "outputSha256": "e854ff32840df61d52721efe2a555760f3f80209da1541137d38114d7a799454",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Article 26(1): application from 29 December 2009. The quoted text of the Directive is original text (B) in the archived consolidation.",
+          "resolutionEvidence": ["p-1cca5de0d8dd87bf6fa9d5bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-400b6ecd-8f28-4308-a953-18688de4b2a9 and validate.history fr-63692d30-d070-45cf-b39b-2c682eae66c8",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
