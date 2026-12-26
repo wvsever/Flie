@@ -1,0 +1,785 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-516aac1f95d9ddbf0c600258",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffaf1406659dba035b77b8830c5b23c26df6ad20",
+  "startedAt": "2026-12-26T08:56:44Z",
+  "completedAt": "2026-12-26T09:06:16Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-e60271cd-d257-4fe5-a2a8-b4b890e0be39",
+    "lk-e62df074-dc75-4aad-bd4c-9eabbc713ffc",
+    "lk-e99b4080-19ea-447f-9962-4593dfde1da5",
+    "lk-ea2b1591-2682-4971-9af0-46b468fd748c",
+    "lk-ec93ab98-5d19-4cf5-8e66-8a5e69b38645",
+    "lk-ed098e7f-61df-4e16-b9f0-d02e416e3a8b",
+    "lk-ee1ea712-b19b-4cdf-ac36-bc4b5c6e5f65",
+    "lk-f070391d-0a0c-41d9-b2d1-45b09f49a81a",
+    "lk-f0f33183-f05b-46c7-b708-009f76659a0f",
+    "lk-f24ebddc-9a0f-481e-9273-e02973ee3339"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-e60271cd-d257-4fe5-a2a8-b4b890e0be39",
+      "inputSha256": "971dd9f619da00e6c0eab4dd5c2f2461c81600d61be2fcf83c368101b15ff8cd",
+      "outputSha256": "673055777c5feec6bdd4ef051fbd9706d041bd810302ab7cdf8df2b80b0a00c7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to construction equipment manufacturers, including own-use manufacturers. Ordinary operators do not choose conformity modules solely because they use machinery.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: manufacturer or Article 18 person; add a limitation that Art. 25 bis-sexies emergency procedures apply only during an activated emergency phase.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] Article 25(1)-(3) impose the Annex I procedures on manufacturers and on the natural or legal persons referred to in Article 18 (substantial modification); the actor names only the manufacturer. Chapter IV bis emergency procedures (Art. 25 bis, inserted by Regulation (EU) 2024/2748) can alter the procedure only during an activated internal-market emergency phase.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 25(1) reads: \"Fabrikanten of de in artikel 18 bedoelde natuurlijke personen of rechtspersonen passen een van de in de leden 2, 3 en 4 genoemde conformiteitsbeoordelingsprocedures toe\" (paragraphs 2 and 3 repeat the same actors); the actor now names the Article 18 person. Article 25 bis(3) limits Articles 25 ter to 25 sexies to an activated internal market emergency phase; this is added as an exception, with its application date left unchecked.",
+          "resolutionEvidence": [
+            "p-204768b46726578da6f94b94",
+            "p-ea6e049386eec56992ca7ab2",
+            "p-2f7bfe7e2f4d3ad7ad45c1be"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c15c353d745fdc07e27fd082",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cccdbacd32882910694754a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c627a2ccb59779ce245ddb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204768b46726578da6f94b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea6e049386eec56992ca7ab2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: actor extended to the Article 18 person; Article 25 bis emergency-procedure limit added as an exception. INFO relevance classification left open for a human decision."
+    },
+    {
+      "propositionId": "lk-e62df074-dc75-4aad-bd4c-9eabbc713ffc",
+      "inputSha256": "c8d4fcc35ed1a8a351fbffab272ef4ba0926899d0e4bd8f1f4f3cbac464fb3ec",
+      "outputSha256": "560302a8518f21423c54e2792c24990d4a0c67864bb5b9868ebbc2341a6b5cce",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to mobile plant and transmission guarding; distinguish the engine-compartment derogation.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] Movable interlocked guards are required where frequent access to moving transmission parts is anticipated. Annex III 3.4.2 provides a specific exception for certain engine-compartment guards; it is not preserved in the record.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III point 3.4.2 reads \"In afwijking van punt 1.3.8.1 is het bij motoren toegestaan dat de beweegbare afschermingen die de toegang tot de bewegende delen in het motorcompartiment afsluiten, niet in elkaar grijpen\", under conditions on opening by tool, key or a control in a locked enclosed cab. It is added as an exception for machinery presenting hazards due to mobility, with the chapter 3 lead-in quoted.",
+          "resolutionEvidence": ["p-2bee6b0adce3fb4132cc4c12", "p-e0997c81a3bb7aaf14b72f41"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add a condition citing Annex III General principle 2 and an exception/limitation citing General principle 3 (passage p-881ea47ad6e5f0df438c12d7).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III General principles 2 and 3 are not captured: the essential requirement applies only where the hazard is present in intended or foreseeable abnormal use, and where the state of the art does not allow the objective to be met it must be approached as far as possible.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted and stated as a condition and an exception.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-568d707fac43f00eb3ea2fca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b86420c322dc46e54e22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cda06421fee36a750866d1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bee6b0adce3fb4132cc4c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0997c81a3bb7aaf14b72f41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: point 3.4.2 engine-compartment derogation and Annex III Part B points 2 and 3 added. INFO relevance classification left open for a human decision."
+    },
+    {
+      "propositionId": "lk-e99b4080-19ea-447f-9962-4593dfde1da5",
+      "inputSha256": "1ddb35b9100d3912d72c884bd0aa345b15b5d6b57a6445aac8e9d6cc86e86160",
+      "outputSha256": "e73f164e5539356ed02a8d1c24c03ef616fefed38f1fd8e8b5acf4b286bde9e1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to construction installation and commissioning of integrated machinery.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set kind to obligation and retitle e.g. 'EU declaration of incorporation: statement that partly completed machinery must not be put into service before the final machinery is declared conforming (Annex V Part B, point 8; Art. 22(2))'.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] The cited text is item 8 of the Annex V Part B model EU declaration of incorporation (Art. 22(2)): a content requirement for a document the manufacturer draws up. The record's kind 'prohibition' and title 'putting partly completed machinery into service' present it as an operative prohibition on putting into service, which the cited provision does not impose; the action text itself correctly describes a documentation obligation.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviews agree and the text supports them. Annex V Part B point 8 lists \"Een verklaring dat de niet voltooide machine niet in bedrijf mag worden gesteld ...\" as content of the model EU declaration of incorporation; Article 22(2) requires the declaration to follow that model (\"De EU-inbouwverklaring komt qua structuur overeen met het in bijlage V, deel B, opgenomen model\") and Article 11(2) requires manufacturers to draw it up. Kind changed to obligation, title rewritten as a declaration-content duty, Article 22(2) and 11(2) added as evidence, and a limitation states that the cited provisions do not themselves state a separate operative prohibition.",
+          "resolutionEvidence": [
+            "p-470c156abe3e23768e77bd1b",
+            "p-6ce89b4a15961aac8fc30b2b",
+            "p-817127f1b6d13ffc79ccd89e"
+          ]
+        },
+        {
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change kind to obligation and retitle e.g. 'Regulation (EU) 2023/1230 Annex V Part B point 8: EU declaration of incorporation states that the partly completed machinery must not be put into service until the final machinery is declared in conformity'; optionally cite Art. 22(2) as the operative duty.",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] The record is typed as a prohibition and titled as a rule on putting partly completed machinery into service, but the cited binding text (Annex V Part B point 8, read with Art. 22(2) and Art. 11(2)) only requires the manufacturer to include such a statement in the EU declaration of incorporation; the action itself correctly states that content duty. No operative provision read in the Regulation states a standalone prohibition in these terms, so the kind/title overstate the legal force.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviews agree and the text supports them. Annex V Part B point 8 lists \"Een verklaring dat de niet voltooide machine niet in bedrijf mag worden gesteld ...\" as content of the model EU declaration of incorporation; Article 22(2) requires the declaration to follow that model (\"De EU-inbouwverklaring komt qua structuur overeen met het in bijlage V, deel B, opgenomen model\") and Article 11(2) requires manufacturers to draw it up. Kind changed to obligation, title rewritten as a declaration-content duty, Article 22(2) and 11(2) added as evidence, and a limitation states that the cited provisions do not themselves state a separate operative prohibition.",
+          "resolutionEvidence": [
+            "p-470c156abe3e23768e77bd1b",
+            "p-6ce89b4a15961aac8fc30b2b",
+            "p-817127f1b6d13ffc79ccd89e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14bf2a541758b9d75ddae6c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-470c156abe3e23768e77bd1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4023a7a952d2b92b682aefce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817127f1b6d13ffc79ccd89e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ce89b4a15961aac8fc30b2b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: kind prohibition -> obligation, title rewritten as a declaration-content duty; Articles 22(2) and 11(2) added. INFO relevance classification left open for a human decision."
+    },
+    {
+      "propositionId": "lk-ea2b1591-2682-4971-9af0-46b468fd748c",
+      "inputSha256": "d9af520095119f35b2af1869469125c9eef648b5bbf1f4ddcbe02ad25ccfd560",
+      "outputSha256": "f63f7f47cef957b6d29d9b016ad4a85c4d551faba7c30dded46fd4116eafe82e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to equipment commissioning records and manufacturer duties triggered by first intended use, rather than every equipment deployment.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: treat the first use in the Union, in accordance with its intended purpose, of machinery or a related product as putting into service (Art. 3(13)).",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 3 point 13 defines putting into service for 'machines of verwante producten' (machinery or related products); the action text omits related products and does not note that partly completed machinery is not itself put into service.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted for related products: Article 3, point 13, defines \"inbedrijfstelling\" as \"eerste gebruik in de Unie van machines of verwante producten overeenkomstig het gebruiksdoel\"; the action now covers both. The definition says nothing about partly completed machinery, so nothing on that is added.",
+          "resolutionEvidence": ["p-c3df66fcf0df5610ae4acf6b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4925c4bee0b782875a8f1d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3df66fcf0df5610ae4acf6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59a6ba579520b939290b93d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: action now covers related products. INFO relevance classification left open for a human decision."
+    },
+    {
+      "propositionId": "lk-ec93ab98-5d19-4cf5-8e66-8a5e69b38645",
+      "inputSha256": "3de33707d0e78aeb730c9fb0c773ccac277dcd5834cac594f9b111c69479c345",
+      "outputSha256": "84143407d6a0111708ca7d52a36845e1ab565da555b938dac33902d2ae9c8f24",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to classification of mobile construction machinery and related products; user sector alone does not determine manufacturer obligations.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add a condition citing Annex III General principle 2 and an exception/limitation citing General principle 3 (passage p-881ea47ad6e5f0df438c12d7).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III General principles 2 and 3 are not captured: the essential requirement applies only where the hazard is present in intended or foreseeable abnormal use, and where the state of the art does not allow the objective to be met it must be approached as far as possible.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted and stated as a condition and an exception.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-071c4f0f1431045f864da891",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0997c81a3bb7aaf14b72f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1647c3661d5181b098282cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added as a condition and an exception. INFO relevance classification left open for a human decision."
+    },
+    {
+      "propositionId": "lk-ed098e7f-61df-4e16-b9f0-d02e416e3a8b",
+      "inputSha256": "bb498c4f9befe402e88aa01398b1efe490a0f94f56fbb3d8ddb5cea877318a08",
+      "outputSha256": "6970bbc9d50820487cb3ba689ca133f9f06b2bd4164278256749a6298840b0bb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to automation and control system design, indirectly to construction users.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/kind",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Extract the Regulation point 1.2.3 base rule and link this record to it with EXCEPTION_TO.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] This exception qualifies the Annex III point 1.2.3 base rule (starting, restarting and significant changes only by deliberate action on a dedicated control). No ACTIVE Regulation 2023/1230 record for that base rule was found (lk-8a7b42c0 states it for Directive 2006/42/EC), so the exception has no EXCEPTION_TO target.",
+          "id": "f2",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Bounded. The exception qualifies the first paragraph of Annex III point 1.2.3 (\"Het in werking stellen van de machine of het verwante product mag alleen geschieden door een opzettelijk verrichte handeling met een hiervoor bestemd bedieningsorgaan\"), which is now quoted as context in the record. The repository holds no Regulation (EU) 2023/1230 record of that rule (lk-8a7b42c0 states the Directive 2006/42/EC version), so no EXCEPTION_TO edge is added; the record says so in a limitation. Extracting the base rule is outside this package.",
+          "resolutionEvidence": ["p-f1cf743e40b136bc2d0e9af5", "p-fc53959bd4cf97f1a57c02f1"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add a condition citing Annex III General principle 2 and an exception/limitation citing General principle 3 (passage p-881ea47ad6e5f0df438c12d7).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III General principles 2 and 3 are not captured: the essential requirement applies only where the hazard is present in intended or foreseeable abnormal use, and where the state of the art does not allow the objective to be met it must be approached as far as possible.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted and stated as a condition and an exception.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "proposedCorrection": "Create or link the Regulation 1.2.3 main-rule record and add an EXCEPTION_TO relationship.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f2] Kind is exception to the Annex III 1.2.3 rule that starting, restarting and changing operating conditions require a deliberate action on a dedicated control, but the record has no EXCEPTION_TO link and no Regulation-based record of that main rule was found (lk-8a7b42c0 is the Directive 2006/42 version).",
+          "id": "f4",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Bounded. The exception qualifies the first paragraph of Annex III point 1.2.3 (\"Het in werking stellen van de machine of het verwante product mag alleen geschieden door een opzettelijk verrichte handeling met een hiervoor bestemd bedieningsorgaan\"), which is now quoted as context in the record. The repository holds no Regulation (EU) 2023/1230 record of that rule (lk-8a7b42c0 states the Directive 2006/42/EC version), so no EXCEPTION_TO edge is added; the record says so in a limitation. Extracting the base rule is outside this package.",
+          "resolutionEvidence": ["p-f1cf743e40b136bc2d0e9af5", "p-fc53959bd4cf97f1a57c02f1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1cf743e40b136bc2d0e9af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c2baed394c540d0c3698fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added; point 1.2.3 base rule quoted as context; EXCEPTION_TO left out because no Regulation record of the base rule exists. INFO relevance classification left open for a human decision."
+    },
+    {
+      "propositionId": "lk-ee1ea712-b19b-4cdf-ac36-bc4b5c6e5f65",
+      "inputSha256": "8440b16d36cdb3b9c807c4a65af7c2f5900be0afbcabafb2a47c790375921c88",
+      "outputSha256": "776fe37bf743c312ee47437196f83ce2cc7fd7e23ad6cb39bd2dee8c2b7f7dbb",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to safe installation and transport planning; the manufacturer supplies instructions.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "proposedCorrection": "Add Art. 11(7) evidence (p-817127f1b6d13ffc79ccd89e).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] The operative duty for the assembly instructions to accompany the partly completed machinery is Art. 11(7); the record cites only Annex XI.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 11(7) reads \"Fabrikanten zorgen ervoor dat de niet voltooide machine vergezeld gaat van de montagehandleiding in bijlage XI.\"; it is added as evidence e3 for the actor.",
+          "resolutionEvidence": ["p-817127f1b6d13ffc79ccd89e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f2afd28412b0dcad3c3f6d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77bddf82d72443804e719841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-addd611650199f295220ac63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-399e6c6ef5accefd2a2a9def",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817127f1b6d13ffc79ccd89e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Article 11(7) added as evidence. INFO relevance classification left open for a human decision."
+    },
+    {
+      "propositionId": "lk-f070391d-0a0c-41d9-b2d1-45b09f49a81a",
+      "inputSha256": "7b9073a5e66ac3dd51824dba576cc9d5f4281686bae7622c463820db98b2c9e9",
+      "outputSha256": "1e2756c327554e248f34251b7b970b71042eee3342e535d76c1dc52857be2a99",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to battery-powered and autonomous equipment procurement and charging-area administration.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add a condition citing Annex III General principle 2 and an exception/limitation citing General principle 3 (passage p-881ea47ad6e5f0df438c12d7).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III General principles 2 and 3 are not captured: the essential requirement applies only where the hazard is present in intended or foreseeable abnormal use, and where the state of the art does not allow the objective to be met it must be approached as far as possible.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted and stated as a condition and an exception.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34d7ca322e8b09ca38fe3c7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb62bed67be6117885fb2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0dc3b14c6d2a25cd24c4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added as a condition and an exception. INFO relevance classification left open for a human decision."
+    },
+    {
+      "propositionId": "lk-f0f33183-f05b-46c7-b708-009f76659a0f",
+      "inputSha256": "041eeee49bf96a0b7ec9793ea5ccec883e7f1ddf7a8233da492f2b024cae858b",
+      "outputSha256": "1eb80c4f6e5c48f04aa1d554804822f0f16a92e3db6295d6bf961c303b68dc78",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to work-platform procurement and safety equipment compatibility; not a universal duty to use harnesses.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] Where 1.5.15 measures are insufficient, suitable anchorage points must cover the permitted occupants and withstand attachment of personal fall protection equipment. Person-lifting carrier scope is supplied by the chapter and title rather than the actor or condition fields.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted for the scope point; the anchorage-point condition was already stated. The Annex III part 6 lead-in (\"Machines en verwante producten waaraan specifieke risico’s in verband met het heffen of hijsen van personen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essentiële veiligheids- en gezondheidseisen voldoen\") is quoted and the actor now names that scope.",
+          "resolutionEvidence": ["p-f35c1dd7ba5047ff85262872"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add a condition citing Annex III General principle 2 and an exception/limitation citing General principle 3 (passage p-881ea47ad6e5f0df438c12d7).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III General principles 2 and 3 are not captured: the essential requirement applies only where the hazard is present in intended or foreseeable abnormal use, and where the state of the art does not allow the objective to be met it must be approached as far as possible.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted and stated as a condition and an exception.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f35c1dd7ba5047ff85262872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d5eb110efd7488dd3ad4f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III part 6 scope in the actor; Annex III Part B points 2 and 3 added. INFO relevance classification left open for a human decision."
+    },
+    {
+      "propositionId": "lk-f24ebddc-9a0f-481e-9273-e02973ee3339",
+      "inputSha256": "e57ea532fde2bb5af46e3736564488c4e1f703e4d91fe99ab24060007de34183",
+      "outputSha256": "373441d9acf60e5535deead4259c0ee0908c5623cc36145a220c33cae7ac58e0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to fixed-guard maintenance and equipment conformity.",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add a condition citing Annex III General principle 2 and an exception/limitation citing General principle 3 (passage p-881ea47ad6e5f0df438c12d7).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex III General principles 2 and 3 are not captured: the essential requirement applies only where the hazard is present in intended or foreseeable abnormal use, and where the state of the art does not allow the objective to be met it must be approached as far as possible.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex III Part B point 2 (passage p-881ea47ad6e5f0df438c12d7) limits the obligations of the essential requirements to hazards present when the product is used as the manufacturer intends or in foreseeable abnormal circumstances, and point 3 keeps them mandatory but requires the objectives to be pursued as far as possible where the state of the art does not allow them to be met. Both are now quoted and stated as a condition and an exception.",
+          "resolutionEvidence": ["p-881ea47ad6e5f0df438c12d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cda06421fee36a750866d1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2447fa01fa269b432e343afd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43e3ec30a5b3d1ae82176111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-26: Annex III Part B points 2 and 3 added as a condition and an exception. INFO relevance classification left open for a human decision."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "10394 propositions, 0 invalid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10394 records, 4830 edges: 0 errors, 0 cycles"
+    },
+    {
+      "command": "Factory validate.proposition fr-093ff4bf-d3ca-47b1-a80f-e5f69f7576f0",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "allValid true; schema, evidence and graph; only DIFFERS_FROM_MAIN INFO"
+    },
+    {
+      "command": "Factory validate.history fr-7e03ae13-18f5-4e22-927d-1b129ba17c15",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true; IMPROVEMENT_CHAIN_REQUIRED warnings with the input digests used here"
+    }
+  ],
+  "notes": "Improvement of the review package lp-e5b68ea9344f69504fe7c24a: ten records corrected (one MAJOR modality finding and MINOR findings); INFO relevance questions left open for a human decision."
+}

@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-858fadae6ad17e48af867194",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffaf1406659dba035b77b8830c5b23c26df6ad20",
+  "startedAt": "2026-12-26T08:56:43Z",
+  "completedAt": "2026-12-26T09:05:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-c5b1c21d-de3a-449a-8f76-958d9f9e3d1f",
+    "lk-c637ace0-f08f-4f39-96f8-15e11cc4f63d",
+    "lk-c69f7ead-42ab-4b2d-9b14-2f2c5dfb9f1c",
+    "lk-c7e5a528-07f9-4c06-b382-49ec16aae384",
+    "lk-c8b6481f-47e3-48bd-8f83-39b6324ee498",
+    "lk-c949b8a3-dd7c-4663-8780-53fa06546853",
+    "lk-cb2e0d9e-4ad0-46c9-b7f4-7e23347ea1ce",
+    "lk-cb8f7d8b-79c2-48dd-9800-95ab7e20dba2",
+    "lk-cc861f4f-2ae9-48c4-96b4-04cd1ba1b037",
+    "lk-cd36123d-c554-4d6e-aa38-514565af995a"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10396 propositions, worktree at main ffaf14066 with 3 changed records and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10396 records, 4832 edges, 0 errors, 0 dependency cycles, 65 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-189477e0-c02b-4df0-ae96-272e088ca697 and validate.history fr-154c5438-4cd8-46b5-9eca-b06162278232",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main daddd966a29b; schema, evidence and graph: only DIFFERS_FROM_MAIN INFO; expectedDigests matched; history requires the IMPROVEMENT chains used here, successors are NEW_RECORD"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c5b1c21d-de3a-449a-8f76-958d9f9e3d1f",
+      "inputSha256": "388910c7946a37687a7472b48f3da0d3bffe4f95844832f8a45a740f19d452ce",
+      "outputSha256": "cc0ae0a7a8212dfe209b75dbde8f9c794eb5c5cae4df39a7138391c213c3294c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex III point 1.7.5 sets two independently amendable rules with different triggers: (1) any sales literature describing machinery or related products must not contradict the instructions on health and safety aspects; (2) sales literature describing the performance characteristics must contain the same emission information as the instructions. The record merges both into one action without separating the narrower trigger of the second rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into two records citing the same passage: one for the non-contradiction rule (all sales literature describing the product) and one for the emission-data consistency rule, conditioned on sales literature describing performance characteristics; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted on the text, against the other blind review's PASS: Annex III, point 1.7.5, has two sentences with different triggers: 'Verkoopdocumentatie waarin machines of verwante producten worden beschreven, mag niet in tegenspraak zijn met de gebruiksaanwijzing inzake gezondheids- en veiligheidsaspecten.' and 'Verkoopdocumentatie waarin de prestatiekenmerken van machines of verwante producten worden beschreven, moet dezelfde gegevens over emissies bevatten als de gebruiksaanwijzing.' The original is marked SPLIT and keeps its text; successors lk-24da1aef-b7c9-478c-91e5-e5121c2a33fe (non-contradiction, all sales literature describing the product) and lk-1a888e76-16ef-47e2-9d80-df93a3a08cc0 (same emission data, sales literature describing performance characteristics), each with SPLIT_FROM to the original and the quoted sentence.",
+          "resolutionEvidence": ["e1", "p-ecb8fc99edac259e8dd3db0b"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to machinery suppliers' documentation and purchasers comparing safety and emissions data; not a universal contractor obligation.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f2] The extracted text combines distinct separately testable duties; no substantive legal error established.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the split into lk-24da1aef-b7c9-478c-91e5-e5121c2a33fe and lk-1a888e76-16ef-47e2-9d80-df93a3a08cc0, one sentence of Annex III, point 1.7.5, per record.",
+          "resolutionEvidence": ["e1", "p-ecb8fc99edac259e8dd3db0b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecb8fc99edac259e8dd3db0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-24da1aef-b7c9-478c-91e5-e5121c2a33fe",
+        "lk-1a888e76-16ef-47e2-9d80-df93a3a08cc0"
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "LR5 improvement 2026-12-26: split into lk-24da1aef-b7c9-478c-91e5-e5121c2a33fe and lk-1a888e76-16ef-47e2-9d80-df93a3a08cc0; new records carry review null and no secondOpinions. Remaining open finding: INFO relevance classification for a human decision."
+    },
+    {
+      "propositionId": "lk-c637ace0-f08f-4f39-96f8-15e11cc4f63d",
+      "inputSha256": "5783d13817aa2422922cbbf287533775d1139a8965eea0cfcd573acdc96647cf",
+      "outputSha256": "d1e7230585a6727cbb470add9bd058e13045a1554703638e323738a9f26e8567",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex IX point 8 allows the manufacturer's authorised representative to fulfil the point 3.1 obligation on behalf and under the responsibility of the manufacturer if specified in the mandate; point 3.1(a) also contemplates an application lodged by the authorised representative. The record does not mention this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or note that the authorised representative may lodge the application if the mandate specifies it (Annex IX point 8), and that Art. 25quater emergency derogations apply only during an activated internal market emergency.",
+          "resolutionNote": "Accepted: Annex IX, point 8, reads 'De in punten 3.1, 3.5, 5 en 6 vervatte verplichtingen van de fabrikant kunnen namens en onder de verantwoordelijkheid van de fabrikant worden vervuld door de gemachtigde van de fabrikant, op voorwaarde dat zij in het mandaat gespecificeerd zijn.' Added as evidence e2 (passage p-2fea25b6d33a34e80a7239de) and as an exception. The Article 25 quater internal-market-emergency derogation is named in a limitation only.",
+          "resolutionEvidence": ["e2", "p-2fea25b6d33a34e80a7239de"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Annex IX point 8 allows the obligations of point 3.1 to be fulfilled by the authorised representative on behalf and under the responsibility of the manufacturer if specified in the mandate; the record names only the manufacturer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception or note: the application may be lodged by the authorised representative if the mandate specifies it (Annex IX point 8).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: Annex IX, point 8, reads 'De in punten 3.1, 3.5, 5 en 6 vervatte verplichtingen van de fabrikant kunnen namens en onder de verantwoordelijkheid van de fabrikant worden vervuld door de gemachtigde van de fabrikant, op voorwaarde dat zij in het mandaat gespecificeerd zijn.' Added as evidence e2 (passage p-2fea25b6d33a34e80a7239de) and as an exception. The Article 25 quater internal-market-emergency derogation is named in a limitation only.",
+          "resolutionEvidence": ["e2", "p-2fea25b6d33a34e80a7239de"]
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to manufacturers using module H, indirectly to suppliers and equipment purchasers.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e83bd70844cf17bdb683702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fea25b6d33a34e80a7239de",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "LR5 improvement 2026-12-26: corrected as stated in the resolutions; review set to null because it no longer binds the new digest. Remaining open finding: INFO relevance classification for a human decision."
+    },
+    {
+      "propositionId": "lk-c69f7ead-42ab-4b2d-9b14-2f2c5dfb9f1c",
+      "inputSha256": "da0f261246058b52f8a4ad102f701a847926da60b14c958491aae3f88a721473",
+      "outputSha256": "da0f261246058b52f8a4ad102f701a847926da60b14c958491aae3f88a721473",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to woodworking and other guarded processing equipment procurement.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43e3ec30a5b3d1ae82176111",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to its stated actor and says manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-c7e5a528-07f9-4c06-b382-49ec16aae384",
+      "inputSha256": "a447e4a3bee0b3784919dd9d0c0216d53f1f0b145f9a7990c2e03b35cdc5bf92",
+      "outputSha256": "f55faed60131ed622ef4579d62c4471ef4aa372f60653a8b776d90dfda41c7a8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The cited provision (Annex III 4.3.3) concerns lifting machinery or related products only; the actor text says machinery or related product generally, and the condition does not name lifting machinery.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: manufacturer of lifting machinery or related products (Annex III chapter 4).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted: the quoted sentence sits under Annex III, point 4.3.3, 'Hijs- of hefmachines of verwante producten', and itself reads 'Als de maximale werklast afhangt van de configuratie van de hijs- of hefmachine of het verwante product'. Actor and condition now name lifting machinery or related products.",
+          "resolutionEvidence": ["e1", "p-43e020f01514d9e143ea46b9"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to crane and lifting equipment configuration data for safe operation; the marking duty rests with the manufacturer.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43e020f01514d9e143ea46b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "LR5 improvement 2026-12-26: corrected as stated in the resolutions; review set to null because it no longer binds the new digest. Remaining open finding: INFO relevance classification for a human decision."
+    },
+    {
+      "propositionId": "lk-c8b6481f-47e3-48bd-8f83-39b6324ee498",
+      "inputSha256": "1d5bae110b8e2c83d868ab46fce4416d656738dc683c35b7bc0fe6c348127214",
+      "outputSha256": "1d5bae110b8e2c83d868ab46fce4416d656738dc683c35b7bc0fe6c348127214",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Construction firms manufacturing equipment for their own use may fall within manufacturer duties even without sale.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3df66fcf0df5610ae4acf6b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to its stated actor and says manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-c949b8a3-dd7c-4663-8780-53fa06546853",
+      "inputSha256": "7d6c7a23d66c02a44083c81a57c826fcb3e05f2b93620e605bc5a20b725edc8c",
+      "outputSha256": "7d6c7a23d66c02a44083c81a57c826fcb3e05f2b93620e605bc5a20b725edc8c",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to safe procurement of components and maintenance of integrated equipment.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-addd611650199f295220ac63",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to its stated actor and says manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-cb2e0d9e-4ad0-46c9-b7f4-7e23347ea1ce",
+      "inputSha256": "33872f535dbed76edda52986601c47a9aa6b45f320047ef8ad79190395d75c46",
+      "outputSha256": "33872f535dbed76edda52986601c47a9aa6b45f320047ef8ad79190395d75c46",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to machinery scope assessments and compliance classification where several product regulations may overlap; specific risk coverage must be verified case by case.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68775b255ea1d217be81a82a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to its stated actor and says manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-cb8f7d8b-79c2-48dd-9800-95ab7e20dba2",
+      "inputSha256": "db7393b8cb8139a61fc6f463a8fb17ae968054c52398222a3ae27cb1fa77c53e",
+      "outputSha256": "db7393b8cb8139a61fc6f463a8fb17ae968054c52398222a3ae27cb1fa77c53e",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to equipment commissioning dossiers and acceptance checks, without imposing a test-report creation duty on every contractor.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to its stated actor and says manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-cc861f4f-2ae9-48c4-96b4-04cd1ba1b037",
+      "inputSha256": "87205b2db2fa13da6c0becb95f4576cb36b2635b4b30cfed99e6939c500fe65e",
+      "outputSha256": "87205b2db2fa13da6c0becb95f4576cb36b2635b4b30cfed99e6939c500fe65e",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to Flie equipment maintenance schedules and manufacturer documentation; the manufacturer supplies instructions while user duties must be established separately.",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5af4c5c150d1626611860be8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to its stated actor and says manufacturer duties are not automatically site employer duties. Left open."
+    },
+    {
+      "propositionId": "lk-cd36123d-c554-4d6e-aa38-514565af995a",
+      "inputSha256": "edcac36d9f35c36ffff0aa823b56e093c48c182963de25948ac0405ca714b658",
+      "outputSha256": "edcac36d9f35c36ffff0aa823b56e093c48c182963de25948ac0405ca714b658",
+      "digestVersion": "2",
+      "disposition": "NEEDS_HUMAN",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-20261217-lr7-machinery-10 f1] Relevant to construction plant procurement and maintenance; manufacturer responsible for design.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1647c3661d5181b098282cca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2023/1230 and its corrigenda: only the archived EUR-Lex consolidated text was read."
+      ],
+      "notes": "Unchanged. The only open finding is an INFO relevance classification for a human decision; the record already limits the duty to its stated actor and says manufacturer duties are not automatically site employer duties. Left open."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-858fadae6ad17e48af867194, fence 3306 (scope improvement:lp-23f34126e0a76550b0489f77), routed by improvement.plan fr-6d437020-5ba2-474b-9fee-02174384f9e4. All MAJOR and MINOR findings resolved; seven records unchanged with only INFO relevance findings left open for a human decision. No record has a typed edge to the split original lk-c5b1c21d-de3a-449a-8f76-958d9f9e3d1f; no other record quotes Annex III point 1.7.5 and no Directive 2006/42 record of Annex I point 1.7.4.3 was found, so no twin or duplicate."
+}

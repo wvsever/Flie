@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-c83b8cd0-01e5-4809-91fa-3ad23a0da12e",
+  "kind": "threshold",
+  "title": "Regulation (EU) 2023/1230, Annex III point 6.1.1: for machinery intended for lifting or hoisting persons, the component working coefficients of points 4.1.2.4 and 4.1.2.5 are insufficient and must as a rule be doubled",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-f35c1dd7ba5047ff85262872",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in de punten 4.1.2.4 en 4.1.2.5 bepaalde gebruikscoëfficiënten voor componenten zijn niet voldoende voor machines of verwante producten die bestemd zijn voor het heffen of hijsen van personen, en moeten in de regel worden verdubbeld."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-f35c1dd7ba5047ff85262872",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Machines en verwante producten waaraan specifieke risico’s in verband met het heffen of hijsen van personen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essentiële veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+    }
+  ],
+  "actor": {
+    "text": "Manufacturer of machinery or related products intended for lifting or hoisting persons",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Apply component working coefficients that are as a rule double those specified in points 4.1.2.4 and 4.1.2.5, which are not sufficient for this machinery.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Machinery or related products intended for lifting or hoisting persons, within Annex III chapter 6 (specific hazards due to lifting persons), which must meet all relevant requirements of that chapter.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "As a rule twice the component working coefficients specified in points 4.1.2.4 and 4.1.2.5.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Annex III, point 6.1.1, second paragraph, first sentence, only. The carrier suspension or support system is in lk-83e6a25c-8880-4f5d-88fd-47a85cc1de65. The coefficients being doubled are those of points 4.1.2.4 and 4.1.2.5, recorded separately. 'As a rule' ('in de regel') is not defined; when a different factor is acceptable is not stated in this point and stays unknown.",
+    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+    "LR5 improvement 2026-12-26: split from lk-db6083d0-4362-4c6c-8afe-5574611e55eb; one rule of Annex III, point 6.1.1, of Regulation (EU) 2023/1230 per record, quotations re-checked against the archived text.",
+    "Research proposition, not validated; archived wording only (EUR-Lex consolidated text, not the authentic Official Journal text). Verify scope, role, applicable version and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-db6083d0-4362-4c6c-8afe-5574611e55eb",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: doubled component working coefficients for lifting persons."
+    }
+  ],
+  "review": null
+}
