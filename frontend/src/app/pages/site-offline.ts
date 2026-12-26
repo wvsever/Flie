@@ -12,6 +12,7 @@ import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
 import { AccountCache } from '../offline/account-cache';
 import { Session } from '../session/session.service';
+import { SiteSafetyRecords } from './site-safety-records';
 import { SiteWasteRemovals } from './site-waste-removals';
 
 const LOGS: readonly { readonly path: string; readonly label: MessageKey }[] = [
@@ -27,7 +28,7 @@ const LOGS: readonly { readonly path: string; readonly label: MessageKey }[] = [
  */
 @Component({
   selector: 'flie-site-offline',
-  imports: [RouterLink, SiteWasteRemovals],
+  imports: [RouterLink, SiteSafetyRecords, SiteWasteRemovals],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .links {
@@ -52,6 +53,13 @@ const LOGS: readonly { readonly path: string; readonly label: MessageKey }[] = [
         }}</a>
       }
     </div>
+    @if (safety()) {
+      <flie-site-safety-records
+        [siteId]="site().id"
+        [canManage]="session.isAdmin()"
+        [siteActive]="site().state === 'active'"
+      />
+    }
     @if (waste()) {
       <flie-site-waste-removals
         [siteId]="site().id"
@@ -70,6 +78,7 @@ export class SiteOffline implements OnInit {
   readonly site = input.required<Worksite>();
   protected readonly logs = signal<typeof LOGS>([]);
   protected readonly waste = signal(false);
+  protected readonly safety = signal(false);
 
   ngOnInit(): void {
     void this.load();
@@ -82,5 +91,6 @@ export class SiteOffline implements OnInit {
     const shown = await Promise.all(LOGS.map(({ path }) => on(`site-log:${path}:${id}`)));
     this.logs.set(LOGS.filter((_, n) => shown[n]));
     this.waste.set(await on(`waste:${id}`));
+    this.safety.set((await this.cache.get(`safety:${id}`)) !== undefined);
   }
 }

@@ -20,7 +20,7 @@ The Code of well-being at work asks for a risk analysis at three levels: the org
 
 ## Consequences
 
-Not in this slice: attendance, recording a talk offline, a reminder for the review day on the overview or by e-mail, and the inspection dossier. The accident and first-aid log and the equipment inspection register are separate work.
+Not in this slice: attendance, recording a talk offline and a reminder for the review day (both built later, see the amendments), and the inspection dossier. The accident and first-aid log and the equipment inspection register are separate work.
 
 Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
 
@@ -36,3 +36,12 @@ Accepted by the agent, for the reminder left open above. No migration.
 - From the review day, the Overview names each active site with the number of its risk assessments to look at again, for administrators, and the weekly office e-mail counts them without a site ([ADR 0171](0171-open-paperwork-reminders.md)).
 - A later assessment of the same subject on the same site takes the place of an earlier one, on the site's card as well as in the reminder. Capitals and spaces around the subject do not matter.
 - The day is the company's own. Flie still sets no period and does not say that a review is required.
+
+## Amendment, 26 December 2026: a talk without a signal
+
+Accepted by the agent under the owner's wish of 24 December 2026, following [ADR 0175](0175-site-records-without-a-signal.md). No migration and no server change.
+
+- **A new line waits on the phone** when there is no signal and is sent once there is one. The phone chooses its id, so it arrives once. This holds for a supervisor's talk and for what an administrator records.
+- **The lines read last stay readable** on the phone, on the short site page that opens without a signal: subjects, days and references, as before without names. The card shows there only when this phone has read the site's lines before.
+- **The server decides on arrival**, with the same rules. A supervisor's talk that arrives more than six days after it was held is refused; it stays on the phone with the reason until the person throws it away. A line that arrives on a later day shows both days, so nothing is backdated.
+- **Removing** needs a connection.
