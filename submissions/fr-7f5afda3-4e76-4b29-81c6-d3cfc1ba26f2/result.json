@@ -1,0 +1,1822 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8f6e46dabd8299c6e7884fe5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "39a6e83e67a0faea98cf7b8f1114a4ece98fab16",
+  "startedAt": "2026-12-26T02:26:00Z",
+  "completedAt": "2026-12-26T02:26:00Z",
+  "assigned": [
+    "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+    "lk-8751857c-1324-44b2-ab4f-0d3d19aea378",
+    "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
+    "lk-d88df858-7265-44d8-bf92-d9a2af248217"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+      "inputSha256": "39fcf7ade2fa075d8803a4640e3ca8bd79f996a085622a64f2ff946fb55442ba",
+      "outputSha256": "f2d323ee49118764826f7bc3f183ff651b3f21913f1e9f6b71ff9290b0cb09de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record says who fills in and signs the certificates and lists the outer-wall certificate, but names only the contractor. For insulation on the inside of an outer wall the form also requires the accompanying architect to fill it in and sign.",
+          "resolutionNote": "Architect added, only where an architect accompanied the works.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5a8c7078833d5d8bc1947762",
+            "p-c1bb121e812a192479522f44",
+            "p-1f320fce421604eae23ac2fc"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The signature of the accompanying architect was missing.",
+          "resolutionNote": "Added, with the remark that the sheet does not mention it.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-c1bb121e812a192479522f44"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e16"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "When the architect must sign was missing.",
+          "resolutionNote": "Condition added in the same words as lk-8d665199-220d-43fd-bb11-31e554e87cd8.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5a8c7078833d5d8bc1947762",
+            "p-c1bb121e812a192479522f44",
+            "p-1f320fce421604eae23ac2fc"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The binding declaration on the architect or the certified contractor was missing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-7d58df3e39354d818e41cebc",
+            "p-f93bc197723d722760ce2cd6"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e19"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that the binding requirements for the other categories were not read. Arts. 3 and 6 of the same decree require the signed certificate for them too.",
+          "resolutionNote": "Completed with those articles and the single-desk decree.",
+          "resolutionEvidence": [
+            "p-0606e474f00fe97d63a01b4a",
+            "p-64acc00a6cb6cabdeb957933",
+            "p-5a70408ba277ba7fcefa3b02",
+            "p-323910925b8c4d43a9782584",
+            "p-7e3376ce720750c15229d546",
+            "p-7d58df3e39354d818e41cebc",
+            "p-8df5cffd76635044c13ceb83",
+            "p-cd8986e39e69cf8f96d9bad2",
+            "p-c74da19f7d08e35c0cc05983",
+            "p-45779266db614dbeccc59c88",
+            "p-7663b6b1b853ccb496f6e27b",
+            "p-f93bc197723d722760ce2cd6",
+            "p-fddcf9c3f713787d95b6f22f",
+            "p-513ce14a605cc44ec0284e2d",
+            "p-ac52bfad5e28fefa8e518381"
+          ],
+          "evidenceIds": [
+            "e34",
+            "e11",
+            "e12",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named only the contractor.",
+          "resolutionNote": "Architect added.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6"
+          ],
+          "evidenceIds": [
+            "e13"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/schemaVersion",
+          "resolution": "RESOLVED",
+          "explanation": "Schema 1.1.0 has no field for the period of application.",
+          "resolutionNote": "Set to 1.2.0.",
+          "resolutionEvidence": [
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": [
+            "e35",
+            "e36"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "A dated line on the change added.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6"
+          ],
+          "evidenceIds": [
+            "e13"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no period of application.",
+          "resolutionNote": "Start of the binding decree recorded as KNOWN; no end date.",
+          "resolutionEvidence": [
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": [
+            "e35",
+            "e36"
+          ]
+        },
+        {
+          "id": "f10",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e13, e14, e15, e16, e17, e18, e19, e20, e21, e22, e23, e24, e25, e26, e27, e28, e29, e30, e31, e32, e33, e34, e35, e36 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5a8c7078833d5d8bc1947762",
+            "p-c1bb121e812a192479522f44",
+            "p-1f320fce421604eae23ac2fc",
+            "p-7d58df3e39354d818e41cebc",
+            "p-f93bc197723d722760ce2cd6",
+            "p-5a70408ba277ba7fcefa3b02",
+            "p-323910925b8c4d43a9782584",
+            "p-7e3376ce720750c15229d546",
+            "p-8df5cffd76635044c13ceb83",
+            "p-cd8986e39e69cf8f96d9bad2",
+            "p-c74da19f7d08e35c0cc05983",
+            "p-45779266db614dbeccc59c88",
+            "p-7663b6b1b853ccb496f6e27b",
+            "p-fddcf9c3f713787d95b6f22f",
+            "p-513ce14a605cc44ec0284e2d",
+            "p-ac52bfad5e28fefa8e518381",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "e36"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323910925b8c4d43a9782584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8df5cffd76635044c13ceb83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd8986e39e69cf8f96d9bad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45779266db614dbeccc59c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52bfad5e28fefa8e518381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8751857c-1324-44b2-ab4f-0d3d19aea378",
+      "inputSha256": "47d8a3ab1db2499a275ad475666f039b0388851a598cdf140799cd1dc8b49c6c",
+      "outputSha256": "db96ea0eed350c8144446927b0f86b76af132a1bd849d388439a00d87a4b0e5f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/7",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 2, 2°, h) continues with 'Punt 5.5 van de STS71-1 is daarbij niet van toepassing'. The record said that materials, techniques and installers fully meet the STS and left the exclusion out, so the requirement was overstated.",
+          "resolutionNote": "Exclusion stated and the complete point h) quoted; also checked in the last consolidated version.",
+          "resolutionEvidence": [
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-9c980ec94c6b85f69c3db011"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e17",
+            "e9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The exclusion of point 5.5 of STS 71-1 was missing from the exceptions.",
+          "resolutionNote": "Added in the same words as the 2025 record lk-992bb2c9-4ef6-432d-9849-4465359667d6.",
+          "resolutionEvidence": [
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-9c980ec94c6b85f69c3db011"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "resolution": "RESOLVED",
+          "explanation": "The rule on heated rooms was stated for cavity walls only; it applies to all five categories (1°, d), 2°, f), 3°, d), 4°, d) and 5°, d)).",
+          "resolutionNote": "Stated for all five, with the definitions of art. 1. That only cavities without earlier insulation count stays with the cavity wall.",
+          "resolutionEvidence": [
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-7cdb8370cb6fee163447277f",
+            "p-3aa2cbd231975e303c7fdc98",
+            "p-7b0c95757707b118b55623ef",
+            "p-691ce4e670ac16b0c322dd9a",
+            "p-e184a5b1c8e5234db390731e"
+          ],
+          "evidenceIds": [
+            "e35",
+            "e15",
+            "e36",
+            "e37",
+            "e38",
+            "e39"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The rule that existing insulation and finishing layers do not count was quoted but not stated, and the record did not say where the minimum Rd is laid down.",
+          "resolutionNote": "Stated for the four categories it applies to, with the minimum values of the Energiebesluit.",
+          "resolutionEvidence": [
+            "p-7cdb8370cb6fee163447277f",
+            "p-3aa2cbd231975e303c7fdc98",
+            "p-7b0c95757707b118b55623ef",
+            "p-691ce4e670ac16b0c322dd9a",
+            "p-8737384beab149d8bd673e1c"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e23",
+            "e24",
+            "e25",
+            "e61",
+            "e62",
+            "e63",
+            "e64"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/6",
+          "resolution": "RESOLVED",
+          "explanation": "For roofs, the choice between roof and attic floor within one protected volume, the unheated attic and the vapour barrier for pitched roofs were missing.",
+          "resolutionNote": "Art. 2, 1°, e) to g) added.",
+          "resolutionEvidence": [
+            "p-7cdb8370cb6fee163447277f"
+          ],
+          "evidenceIds": [
+            "e40"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The rule on how lambda values are determined was missing.",
+          "resolutionNote": "Added for all five categories.",
+          "resolutionEvidence": [
+            "p-7cdb8370cb6fee163447277f",
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-3aa2cbd231975e303c7fdc98",
+            "p-7b0c95757707b118b55623ef",
+            "p-691ce4e670ac16b0c322dd9a"
+          ],
+          "evidenceIds": [
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The premium area was stated without the limit to the square metres purchased, and without saying that this rule does not exist for cavity walls.",
+          "resolutionNote": "Completed.",
+          "resolutionEvidence": [
+            "p-691ce4e670ac16b0c322dd9a",
+            "p-7cdb8370cb6fee163447277f",
+            "p-3aa2cbd231975e303c7fdc98",
+            "p-7b0c95757707b118b55623ef"
+          ],
+          "evidenceIds": [
+            "e6",
+            "e31",
+            "e32",
+            "e33",
+            "e34"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/8",
+          "resolution": "RESOLVED",
+          "explanation": "For inside wall insulation the registration or certification number, the control task, the moment of the certificate and the validation route of the Energiebesluit were missing.",
+          "resolutionNote": "Completed.",
+          "resolutionEvidence": [
+            "p-7b0c95757707b118b55623ef",
+            "p-8737384beab149d8bd673e1c"
+          ],
+          "evidenceIds": [
+            "e55",
+            "e63"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/9",
+          "resolution": "RESOLVED",
+          "explanation": "The title promised the contents of the certificate, but the listed data were not stated. They must be in the form, certificate, invoices and other evidence together, not in the certificate alone.",
+          "resolutionNote": "Lists added for conditions 9 to 11, including the floor plan for other buildings.",
+          "resolutionEvidence": [
+            "p-7cdb8370cb6fee163447277f",
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-3aa2cbd231975e303c7fdc98",
+            "p-7b0c95757707b118b55623ef",
+            "p-691ce4e670ac16b0c322dd9a"
+          ],
+          "evidenceIds": [
+            "e43",
+            "e44",
+            "e45",
+            "e46",
+            "e47",
+            "e48",
+            "e49",
+            "e50",
+            "e51",
+            "e52",
+            "e53",
+            "e54",
+            "e56",
+            "e57",
+            "e58",
+            "e59",
+            "e60"
+          ]
+        },
+        {
+          "id": "f10",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say for which premiums the rules counted, and did not mention the housing allowance that refers to them.",
+          "resolutionNote": "Scope added; the part on the allowance is marked as a reading.",
+          "resolutionEvidence": [
+            "p-7cdb8370cb6fee163447277f",
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-3aa2cbd231975e303c7fdc98",
+            "p-7b0c95757707b118b55623ef",
+            "p-4bd7238da36d2fdc080c179c",
+            "p-83be7406a5bafaf5da70f3f8",
+            "p-686931ac24f2021a5a9fbb07"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e65",
+            "e66",
+            "e67",
+            "e68"
+          ]
+        },
+        {
+          "id": "f11",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "It was not clear that the exclusion of shared walls holds for cavity, outside and inside insulation, not for roofs and floors.",
+          "resolutionNote": "Categories named.",
+          "resolutionEvidence": [
+            "p-3aa2cbd231975e303c7fdc98",
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-7b0c95757707b118b55623ef"
+          ],
+          "evidenceIds": [
+            "e41",
+            "e4",
+            "e42"
+          ]
+        },
+        {
+          "id": "f12",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say which rules apply to applications before 1 July 2022, what the repeal of the 2025 decree means for old files, or what role the invoice date has.",
+          "resolutionNote": "Three entries added.",
+          "resolutionEvidence": [
+            "p-366ffa492b817df8c66ea865",
+            "p-1697e59ffd9b2af88223e8f9",
+            "p-4acd3ff82dcc79a686f5f91f",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c"
+          ],
+          "evidenceIds": [
+            "e69",
+            "e71",
+            "e72",
+            "e70",
+            "e12"
+          ]
+        },
+        {
+          "id": "f13",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The 2025 decree quoted in e10 to e12 is marked as superseded. The remark is right; its repeal keeps its provisions for earlier applications and does not affect the end date here.",
+          "resolutionNote": "Explained under timing. The status of the source is for the register.",
+          "resolutionEvidence": [
+            "p-56b1af6a0d609d6b5c4022f2",
+            "p-46afd83410b5a3d2fc87313c",
+            "p-366ffa492b817df8c66ea865",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c"
+          ],
+          "evidenceIds": [
+            "e10",
+            "e11",
+            "e12",
+            "e71",
+            "e72"
+          ]
+        },
+        {
+          "id": "f14",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title spoke of the contents of the contractor attestation and of compliance with the STS without the exclusion.",
+          "resolutionNote": "Rewritten.",
+          "resolutionEvidence": [
+            "p-3aa2cbd231975e303c7fdc98",
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-7b0c95757707b118b55623ef",
+            "p-7cdb8370cb6fee163447277f"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e43",
+            "e41",
+            "e4",
+            "e42"
+          ]
+        },
+        {
+          "id": "f15",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The first application date was missing.",
+          "resolutionNote": "Period completed.",
+          "resolutionEvidence": [
+            "p-b670569378bf5169617d2c78",
+            "p-366ffa492b817df8c66ea865"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e12"
+          ]
+        },
+        {
+          "id": "f16",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action did not say that the data may be spread over form, certificate, invoices and other evidence.",
+          "resolutionNote": "Reworded after the text of the decree.",
+          "resolutionEvidence": [
+            "p-7cdb8370cb6fee163447277f",
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-3aa2cbd231975e303c7fdc98"
+          ],
+          "evidenceIds": [
+            "e43",
+            "e46",
+            "e49"
+          ]
+        },
+        {
+          "id": "f17",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "The minimum Rd values were missing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-8737384beab149d8bd673e1c"
+          ],
+          "evidenceIds": [
+            "e61",
+            "e62",
+            "e63",
+            "e64"
+          ]
+        },
+        {
+          "id": "f18",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations gave no references to the records for later applications and did not name what is not archived.",
+          "resolutionNote": "Updated.",
+          "resolutionEvidence": [
+            "p-9c980ec94c6b85f69c3db011",
+            "p-8737384beab149d8bd673e1c"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e61"
+          ]
+        },
+        {
+          "id": "f19",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e16, e17, e18, e19, e20, e21, e22, e23, e24, e25, e26, e27, e28, e29, e30, e31, e32, e33, e34, e35, e36, e37, e38, e39, e40, e41, e42, e43, e44, e45, e46, e47, e48, e49, e50, e51, e52, e53, e54, e55, e56, e57, e58, e59, e60, e61, e62, e63, e64, e65, e66, e67, e68, e69, e70, e71, e72 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-b05cc8705d70beacb6c51f8f",
+            "p-9c980ec94c6b85f69c3db011",
+            "p-7cdb8370cb6fee163447277f",
+            "p-3aa2cbd231975e303c7fdc98",
+            "p-7b0c95757707b118b55623ef",
+            "p-691ce4e670ac16b0c322dd9a",
+            "p-e184a5b1c8e5234db390731e",
+            "p-8737384beab149d8bd673e1c",
+            "p-4bd7238da36d2fdc080c179c",
+            "p-83be7406a5bafaf5da70f3f8",
+            "p-686931ac24f2021a5a9fbb07",
+            "p-1697e59ffd9b2af88223e8f9",
+            "p-4acd3ff82dcc79a686f5f91f",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "e36",
+            "e37",
+            "e38",
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "e43",
+            "e44",
+            "e45",
+            "e46",
+            "e47",
+            "e48",
+            "e49",
+            "e50",
+            "e51",
+            "e52",
+            "e53",
+            "e54",
+            "e55",
+            "e56",
+            "e57",
+            "e58",
+            "e59",
+            "e60",
+            "e61",
+            "e62",
+            "e63",
+            "e64",
+            "e65",
+            "e66",
+            "e67",
+            "e68",
+            "e69",
+            "e70",
+            "e71",
+            "e72"
+          ]
+        },
+        {
+          "id": "f20",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/verifiedOn",
+          "resolution": "RESOLVED",
+          "explanation": "The date of the check was older than this correction.",
+          "resolutionNote": "Set to 2026-12-26; start and end unchanged.",
+          "resolutionEvidence": [
+            "p-b670569378bf5169617d2c78"
+          ],
+          "evidenceIds": [
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b05cc8705d70beacb6c51f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c980ec94c6b85f69c3db011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cdb8370cb6fee163447277f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aa2cbd231975e303c7fdc98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b0c95757707b118b55623ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-691ce4e670ac16b0c322dd9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e184a5b1c8e5234db390731e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8737384beab149d8bd673e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bd7238da36d2fdc080c179c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83be7406a5bafaf5da70f3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-686931ac24f2021a5a9fbb07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1697e59ffd9b2af88223e8f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56b1af6a0d609d6b5c4022f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b670569378bf5169617d2c78",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
+      "inputSha256": "4c22f1617d16f232399085fe241c73bbc7cf166b56135d179c7a8c1a40727037",
+      "outputSha256": "ddb973ef8528d04452e7b1e5a5d40d6a05e489b424cf02ebd12ea9057fb0d415",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "For insulation on the inside of an outer wall the form says 'vult ook de begeleidende architect dit attest in' and has a separate signature block for that architect. The record named only the contractor.",
+          "resolutionNote": "Accompanying architect added as a second person, only where an architect accompanied the works.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5a8c7078833d5d8bc1947762",
+            "p-c1bb121e812a192479522f44",
+            "p-1f320fce421604eae23ac2fc",
+            "p-5ab7db4e0789ee47e0ddde69"
+          ],
+          "evidenceIds": [
+            "e54",
+            "e55",
+            "e56",
+            "e57",
+            "e58",
+            "e81"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action left out the architect who also fills in and signs the outer-wall form.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-c1bb121e812a192479522f44"
+          ],
+          "evidenceIds": [
+            "e54",
+            "e57"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The signature of the accompanying architect, and when it is needed, was missing.",
+          "resolutionNote": "Condition added in the same words as the record on the information sheet (lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2).",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5a8c7078833d5d8bc1947762",
+            "p-c1bb121e812a192479522f44",
+            "p-1f320fce421604eae23ac2fc"
+          ],
+          "evidenceIds": [
+            "e54",
+            "e55",
+            "e56",
+            "e57",
+            "e58"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The binding declaration on the architect or the certified contractor was missing.",
+          "resolutionNote": "Added from arts. 3 and 6 of the 2026 decree.",
+          "resolutionEvidence": [
+            "p-7d58df3e39354d818e41cebc",
+            "p-f93bc197723d722760ce2cd6"
+          ],
+          "evidenceIds": [
+            "e59",
+            "e60"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The record presented the signature only as a statement of the forms. The single-desk decree requires the certificate and the technical decrees say that the contractor fills it in and signs it.",
+          "resolutionNote": "Condition with the binding texts added.",
+          "resolutionEvidence": [
+            "p-0606e474f00fe97d63a01b4a",
+            "p-64acc00a6cb6cabdeb957933",
+            "p-5a70408ba277ba7fcefa3b02",
+            "p-323910925b8c4d43a9782584",
+            "p-7e3376ce720750c15229d546",
+            "p-7d58df3e39354d818e41cebc",
+            "p-8df5cffd76635044c13ceb83",
+            "p-cd8986e39e69cf8f96d9bad2",
+            "p-c74da19f7d08e35c0cc05983",
+            "p-45779266db614dbeccc59c88",
+            "p-7663b6b1b853ccb496f6e27b",
+            "p-f93bc197723d722760ce2cd6",
+            "p-fddcf9c3f713787d95b6f22f",
+            "p-513ce14a605cc44ec0284e2d",
+            "p-ac52bfad5e28fefa8e518381",
+            "p-7cdb8370cb6fee163447277f",
+            "p-30ed0be3a58bfa7ee522a6b0"
+          ],
+          "evidenceIds": [
+            "e77",
+            "e78",
+            "e61",
+            "e62",
+            "e63",
+            "e64",
+            "e65",
+            "e66",
+            "e67",
+            "e68",
+            "e69",
+            "e70",
+            "e71",
+            "e72",
+            "e73",
+            "e74",
+            "e75",
+            "e76",
+            "e80",
+            "e79"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "resolution": "RESOLVED",
+          "explanation": "The information sheet says that the contractor must sign or stamp the certificate, otherwise it is not valid.",
+          "resolutionNote": "Added as guidance, with the difference from the forms and decrees; the subcontractor is added to the actor.",
+          "resolutionEvidence": [
+            "p-5ab7db4e0789ee47e0ddde69",
+            "p-80f5a5893488f50f5bd450a2",
+            "p-b51dce9c47e1c882511a81b6",
+            "p-4450aeb3965c931ea249e7d5"
+          ],
+          "evidenceIds": [
+            "e82",
+            "e81",
+            "e90",
+            "e91"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/6",
+          "resolution": "RESOLVED",
+          "explanation": "The roof form requires the asbestos certificate as well where asbestos is removed.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-0ced43d9ce297f92c3da6053"
+          ],
+          "evidenceIds": [
+            "e89"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/7",
+          "resolution": "RESOLVED",
+          "explanation": "The floor form names a standard that the decree for applications from 1 March 2026 no longer names.",
+          "resolutionNote": "Difference stated.",
+          "resolutionEvidence": [
+            "p-617bd647639864e56b3e205a",
+            "p-a036445ffee946cadd2507e3",
+            "p-8df5cffd76635044c13ceb83"
+          ],
+          "evidenceIds": [
+            "e86",
+            "e87",
+            "e85"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "explanation": "The reviewer thinks that a 2026 floor form, not archived, has replaced the archived one. That is not proven: the sheet links to a file with the same name as the archived file. It is right that the form still covers non-residential buildings.",
+          "resolutionNote": "The facts are stated in the limitation; no replacement is claimed.",
+          "resolutionEvidence": [
+            "p-68a0f0c9ad02c6908f877225",
+            "p-617bd647639864e56b3e205a",
+            "p-a036445ffee946cadd2507e3"
+          ],
+          "evidenceIds": [
+            "e9",
+            "e86",
+            "e85"
+          ]
+        },
+        {
+          "id": "f10",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the certificates are not needed for a loan application.",
+          "resolutionNote": "Added from the sheet.",
+          "resolutionEvidence": [
+            "p-6d43f853bcb9d9c7fe0c44c9"
+          ],
+          "evidenceIds": [
+            "e83"
+          ]
+        },
+        {
+          "id": "f11",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that the forms ask for a KBO number without the exception for foreign contractors.",
+          "resolutionNote": "Added from the category page.",
+          "resolutionEvidence": [
+            "p-37402126d82b6829ca13f4fc"
+          ],
+          "evidenceIds": [
+            "e92"
+          ]
+        },
+        {
+          "id": "f12",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say which decree applies at which application date, which form has a stated period or what role the invoice date has.",
+          "resolutionNote": "Three entries added; the period of the non-residential form is now also quoted from the sheet.",
+          "resolutionEvidence": [
+            "p-5ab7db4e0789ee47e0ddde69",
+            "p-80f5a5893488f50f5bd450a2",
+            "p-46afd83410b5a3d2fc87313c",
+            "p-366ffa492b817df8c66ea865",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3",
+            "p-b670569378bf5169617d2c78",
+            "p-ee0484c0498aadce75e02a4a"
+          ],
+          "evidenceIds": [
+            "e97",
+            "e93",
+            "e94",
+            "e95",
+            "e96",
+            "e84",
+            "e88",
+            "e98",
+            "e99"
+          ]
+        },
+        {
+          "id": "f13",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the consequence of an unsigned certificate is not stated and that the sheet is not cited.",
+          "resolutionNote": "Replaced; the sheet is now cited.",
+          "resolutionEvidence": [
+            "p-5ab7db4e0789ee47e0ddde69",
+            "p-80f5a5893488f50f5bd450a2"
+          ],
+          "evidenceIds": [
+            "e82",
+            "e81"
+          ]
+        },
+        {
+          "id": "f14",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the legal basis was not read.",
+          "resolutionNote": "Says which parts were read and used.",
+          "resolutionEvidence": [
+            "p-0606e474f00fe97d63a01b4a",
+            "p-ac52bfad5e28fefa8e518381"
+          ],
+          "evidenceIds": [
+            "e77",
+            "e61"
+          ]
+        },
+        {
+          "id": "f15",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named only the contractor and not the link with the asbestos certificate.",
+          "resolutionNote": "Architect, subcontractor and asbestos certificate added.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5ab7db4e0789ee47e0ddde69",
+            "p-0ced43d9ce297f92c3da6053"
+          ],
+          "evidenceIds": [
+            "e54",
+            "e81",
+            "e89"
+          ]
+        },
+        {
+          "id": "f16",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The note did not cover the added decrees.",
+          "resolutionNote": "Note completed; the start stays UNKNOWN, no end date.",
+          "resolutionEvidence": [
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": [
+            "e95",
+            "e96"
+          ]
+        },
+        {
+          "id": "f17",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e54, e55, e56, e57, e58, e59, e60, e61, e62, e63, e64, e65, e66, e67, e68, e69, e70, e71, e72, e73, e74, e75, e76, e77, e78, e79, e80, e81, e82, e83, e84, e85, e86, e87, e88, e89, e90, e91, e92, e93, e94, e95, e96, e97, e98, e99 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5a8c7078833d5d8bc1947762",
+            "p-c1bb121e812a192479522f44",
+            "p-1f320fce421604eae23ac2fc",
+            "p-7d58df3e39354d818e41cebc",
+            "p-f93bc197723d722760ce2cd6",
+            "p-0606e474f00fe97d63a01b4a",
+            "p-64acc00a6cb6cabdeb957933",
+            "p-5a70408ba277ba7fcefa3b02",
+            "p-323910925b8c4d43a9782584",
+            "p-7e3376ce720750c15229d546",
+            "p-8df5cffd76635044c13ceb83",
+            "p-cd8986e39e69cf8f96d9bad2",
+            "p-c74da19f7d08e35c0cc05983",
+            "p-45779266db614dbeccc59c88",
+            "p-7663b6b1b853ccb496f6e27b",
+            "p-fddcf9c3f713787d95b6f22f",
+            "p-513ce14a605cc44ec0284e2d",
+            "p-ac52bfad5e28fefa8e518381",
+            "p-7cdb8370cb6fee163447277f",
+            "p-30ed0be3a58bfa7ee522a6b0",
+            "p-5ab7db4e0789ee47e0ddde69",
+            "p-80f5a5893488f50f5bd450a2",
+            "p-6d43f853bcb9d9c7fe0c44c9",
+            "p-617bd647639864e56b3e205a",
+            "p-a036445ffee946cadd2507e3",
+            "p-0ced43d9ce297f92c3da6053",
+            "p-b51dce9c47e1c882511a81b6",
+            "p-4450aeb3965c931ea249e7d5",
+            "p-37402126d82b6829ca13f4fc",
+            "p-46afd83410b5a3d2fc87313c",
+            "p-366ffa492b817df8c66ea865",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3",
+            "p-b670569378bf5169617d2c78",
+            "p-ee0484c0498aadce75e02a4a"
+          ],
+          "evidenceIds": [
+            "e54",
+            "e55",
+            "e56",
+            "e57",
+            "e58",
+            "e59",
+            "e60",
+            "e61",
+            "e62",
+            "e63",
+            "e64",
+            "e65",
+            "e66",
+            "e67",
+            "e68",
+            "e69",
+            "e70",
+            "e71",
+            "e72",
+            "e73",
+            "e74",
+            "e75",
+            "e76",
+            "e77",
+            "e78",
+            "e79",
+            "e80",
+            "e81",
+            "e82",
+            "e83",
+            "e84",
+            "e85",
+            "e86",
+            "e87",
+            "e88",
+            "e89",
+            "e90",
+            "e91",
+            "e92",
+            "e93",
+            "e94",
+            "e95",
+            "e96",
+            "e97",
+            "e98",
+            "e99"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab7db4e0789ee47e0ddde69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323910925b8c4d43a9782584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8df5cffd76635044c13ceb83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd8986e39e69cf8f96d9bad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45779266db614dbeccc59c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52bfad5e28fefa8e518381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cdb8370cb6fee163447277f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ed0be3a58bfa7ee522a6b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ced43d9ce297f92c3da6053",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a036445ffee946cadd2507e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68a0f0c9ad02c6908f877225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37402126d82b6829ca13f4fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b670569378bf5169617d2c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0484c0498aadce75e02a4a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "inputSha256": "c1708b2467eec7355b3ea053d11b9b4327a2aef926a779ab7041649194376782",
+      "outputSha256": "2a41e3fe8728e3030fb976249d2554a2b6a5a4f142ae50147687be3552db9ef8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The decrees of 26 June 2025 and 25 February 2026 say for cavity walls 'Punt 5.5 van de STS71-1 is daarbij niet van toepassing'. The record required full compliance with the STS without this exclusion, so it overstated the requirement.",
+          "resolutionNote": "Exclusion added.",
+          "resolutionEvidence": [
+            "p-323910925b8c4d43a9782584",
+            "p-45779266db614dbeccc59c88",
+            "p-e0d82d27d97c82f95c9bc70f",
+            "p-46afd83410b5a3d2fc87313c",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": [
+            "e100",
+            "e101",
+            "e102",
+            "e110",
+            "e111",
+            "e112"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Full compliance with the STS was stated without the exclusion of point 5.5 of STS 71-1.",
+          "resolutionNote": "Exclusion added.",
+          "resolutionEvidence": [
+            "p-323910925b8c4d43a9782584",
+            "p-45779266db614dbeccc59c88"
+          ],
+          "evidenceIds": [
+            "e100",
+            "e101"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named STS 71-1 without the exclusion, and validation by a certificate holder as a present route for inside insulation.",
+          "resolutionNote": "Exclusion added; validation removed, since it stands next to the row for applications before 1 July 2025.",
+          "resolutionEvidence": [
+            "p-323910925b8c4d43a9782584",
+            "p-45779266db614dbeccc59c88",
+            "p-7d58df3e39354d818e41cebc",
+            "p-f93bc197723d722760ce2cd6",
+            "p-893a202e173824c08b9cbd68"
+          ],
+          "evidenceIds": [
+            "e100",
+            "e101",
+            "e113",
+            "e108",
+            "e109"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "Validation by a certificate holder was stated as a present route. It stands next to the row for applications filed before 1 July 2025 and the 2026 decree does not name it.",
+          "resolutionNote": "Bounded; the binding declaration follows in the next condition.",
+          "resolutionEvidence": [
+            "p-7d58df3e39354d818e41cebc",
+            "p-f93bc197723d722760ce2cd6",
+            "p-893a202e173824c08b9cbd68"
+          ],
+          "evidenceIds": [
+            "e113",
+            "e108",
+            "e109"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The binding declaration for the premium file on inside insulation was missing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-7d58df3e39354d818e41cebc",
+            "p-f93bc197723d722760ce2cd6"
+          ],
+          "evidenceIds": [
+            "e108",
+            "e109"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the accompanying architect also fills in and signs the outer-wall certificate.",
+          "resolutionNote": "Added in the same words as in the records on the certificates.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5a8c7078833d5d8bc1947762",
+            "p-c1bb121e812a192479522f44",
+            "p-1f320fce421604eae23ac2fc"
+          ],
+          "evidenceIds": [
+            "e103",
+            "e104",
+            "e105",
+            "e106",
+            "e107"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation left the STS condition for present applications uncertain.",
+          "resolutionNote": "The decrees that contain it are named.",
+          "resolutionEvidence": [
+            "p-323910925b8c4d43a9782584",
+            "p-45779266db614dbeccc59c88",
+            "p-e0d82d27d97c82f95c9bc70f"
+          ],
+          "evidenceIds": [
+            "e100",
+            "e101",
+            "e102"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e100, e101, e102, e103, e104, e105, e106, e107, e108, e109, e110, e111, e112, e113, e114 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-323910925b8c4d43a9782584",
+            "p-45779266db614dbeccc59c88",
+            "p-e0d82d27d97c82f95c9bc70f",
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5a8c7078833d5d8bc1947762",
+            "p-c1bb121e812a192479522f44",
+            "p-1f320fce421604eae23ac2fc",
+            "p-7d58df3e39354d818e41cebc",
+            "p-f93bc197723d722760ce2cd6",
+            "p-46afd83410b5a3d2fc87313c",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3",
+            "p-893a202e173824c08b9cbd68",
+            "p-6d43f853bcb9d9c7fe0c44c9"
+          ],
+          "evidenceIds": [
+            "e100",
+            "e101",
+            "e102",
+            "e103",
+            "e104",
+            "e105",
+            "e106",
+            "e107",
+            "e108",
+            "e109",
+            "e110",
+            "e111",
+            "e112",
+            "e113",
+            "e114"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/verifiedOn",
+          "resolution": "RESOLVED",
+          "explanation": "The date of the check was older than this correction.",
+          "resolutionNote": "Set to 2026-12-26; start and end unchanged.",
+          "resolutionEvidence": [
+            "p-893a202e173824c08b9cbd68",
+            "p-bb91f6ed55f4cdc5f47e27bb",
+            "p-b8964b8e3f7dc529049cf371",
+            "p-f207a6a863ab948fe1dcd86f"
+          ],
+          "evidenceIds": [
+            "e11",
+            "e13",
+            "e14",
+            "e16",
+            "e21",
+            "e22",
+            "e26"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-323910925b8c4d43a9782584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45779266db614dbeccc59c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0d82d27d97c82f95c9bc70f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-681c3c91-e4e1-4875-a023-2f20e495bb57 and validate.history fr-6f7af3b5-8d73-47e7-94ee-b37e48250532",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
