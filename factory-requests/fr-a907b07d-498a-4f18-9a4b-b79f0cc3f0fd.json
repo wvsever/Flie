@@ -1,0 +1,759 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a907b07d-498a-4f18-9a4b-b79f0cc3f0fd",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3285,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-6d4c97525672078499ce9814",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+      "startedAt": "2026-12-26T07:56:52Z",
+      "completedAt": "2026-12-26T08:02:20Z",
+      "assigned": [
+        "lk-18ae5e93-3887-42d7-a356-7dfb2c2eb21b",
+        "lk-2009f4c9-41e5-43dd-a6fe-7ea808ebaa35",
+        "lk-2cfe919f-de8f-468e-abd1-19f2d39c3b5e",
+        "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+        "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+        "lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a",
+        "lk-6da20170-bc70-4c2d-9865-9eb41762a97c",
+        "lk-87d47b3f-9dcc-4261-9c5d-c3e3cfa52ac7",
+        "lk-d5a3b8f3-c5ca-43ab-af76-f2c871c1d9e3",
+        "lk-d858075e-f09a-4957-bc0d-c1ccd26b6e35",
+        "lk-f0aa3c57-f3bc-497e-8ab6-a8f20a5f2ee3",
+        "lk-f4724431-01e4-42e8-a562-402138445be0"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-18ae5e93-3887-42d7-a356-7dfb2c2eb21b",
+          "inputSha256": "c26114a132c673ec2ed39c8dfb79b81c6547cbc8bf4d5aa1cdd3b2c6f149a41d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-68775b255ea1d217be81a82a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-machinery-regulation-2023-1230: only the EUR-Lex consolidated text of 27 July 2026 is archived, not the authentic Official Journal text."
+          ],
+          "attestation": {
+            "propositionSha256": "c26114a132c673ec2ed39c8dfb79b81c6547cbc8bf4d5aa1cdd3b2c6f149a41d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Binds a Belgian construction company only where it is the manufacturer of the machinery or related product (for example machinery built for its own use); as buyer or user it is the beneficiary of the duty, not its addressee."
+          },
+          "notes": "Retained SPLIT original of Art. 10(7); every quote matches Art. 10(7) of the archived consolidation and the five successors together cover all of its rules. Kept as history; no correction needed."
+        },
+        {
+          "propositionId": "lk-2009f4c9-41e5-43dd-a6fe-7ea808ebaa35",
+          "inputSha256": "eeb090ae7e60d38d9a3b0d7283373ee827096c660e997fedfaa5c81c19309399",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Regulation (EU) 2023/1230 applies in general only from 20 January 2027 (Art. 54, second paragraph; Art. 10 is not among the early-applying provisions of Art. 54(a)-(d)). The record states this correctly but only in a limitation, without a timing claim or legalValidity bound to the Art. 54 quotation; on the review date (26 December 2026) the duty is not yet applicable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a timing claim and legalValidity.applicationFrom 2027-01-20 with an evidence quote from Art. 54 (passage p-a06daab11490f2b92f419673), and consider 'from 20 January 2027' in the title.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68775b255ea1d217be81a82a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-machinery-regulation-2023-1230: only the EUR-Lex consolidated text of 27 July 2026 is archived, not the authentic Official Journal text."
+          ],
+          "attestation": {
+            "propositionSha256": "eeb090ae7e60d38d9a3b0d7283373ee827096c660e997fedfaa5c81c19309399",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Binds a Belgian construction company only where it is the manufacturer of the machinery or related product (for example machinery built for its own use); as buyer or user it is the beneficiary of the duty, not its addressee."
+          },
+          "notes": "Paper-on-request sentence of Art. 10(7) verified verbatim; the unknown starting point of the one-month period is correctly kept UNKNOWN; scope tied to the digital route only as the text's placement and 'echter' show. No duplicate found."
+        },
+        {
+          "propositionId": "lk-2cfe919f-de8f-468e-abd1-19f2d39c3b5e",
+          "inputSha256": "9465d9c8b3307abc1642ec131ed4836b93a39f0e0f89d8fc4e22fede4976a3db",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Regulation (EU) 2023/1230 applies in general only from 20 January 2027 (Art. 54, second paragraph; Art. 10 is not among the early-applying provisions of Art. 54(a)-(d)). The record states this correctly but only in a limitation, without a timing claim or legalValidity bound to the Art. 54 quotation; on the review date (26 December 2026) the duty is not yet applicable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a timing claim and legalValidity.applicationFrom 2027-01-20 with an evidence quote from Art. 54 (passage p-a06daab11490f2b92f419673), and consider 'from 20 January 2027' in the title.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-35b3a89282b7c75593232f15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fc0343e1d78d56eeb3976817",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5bb257bcd368534227ab6449",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-machinery-regulation-2023-1230: only the EUR-Lex consolidated text of 27 July 2026 is archived, not the authentic Official Journal text.",
+            "Belgian determination of the language(s) for machinery instructions under Art. 10(7): not archived; correctly kept unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "9465d9c8b3307abc1642ec131ed4836b93a39f0e0f89d8fc4e22fede4976a3db",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Binds a Belgian construction company only where it is the manufacturer of the machinery or related product (for example machinery built for its own use); as buyer or user it is the beneficiary of the duty, not its addressee."
+          },
+          "notes": "Last sentence of Art. 10(7) and the derogation in Annex III point 1.7.4, second paragraph, verified verbatim; derogation correctly stated as an exception. No duplicate found."
+        },
+        {
+          "propositionId": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+          "inputSha256": "5180f3377dd5488583f8834a0f684dc9ec7e1a0ae8fb1bbc3e915e8e1478742e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Regulation (EU) 2023/1230 applies in general only from 20 January 2027 (Art. 54, second paragraph; Art. 10 is not among the early-applying provisions of Art. 54(a)-(d)). The record states this correctly but only in a limitation, without a timing claim or legalValidity bound to the Art. 54 quotation; on the review date (26 December 2026) the duty is not yet applicable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a timing claim and legalValidity.applicationFrom 2027-01-20 with an evidence quote from Art. 54 (passage p-a06daab11490f2b92f419673), and consider 'from 20 January 2027' in the title.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The first LR5 improvement note still says the covered movements are those of the 'controls inside the carrier', which contradicts the current action, condition 2 and the later note: Annex III point 6.2, third paragraph, refers to the control devices for the movements of the first paragraph without limiting them to devices inside the carrier.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Reword or drop the stale wording 'controls inside the carrier' in the first improvement note so the limitations match the claim.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d5eb110efd7488dd3ad4f43",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-machinery-regulation-2023-1230: only the EUR-Lex consolidated text of 27 July 2026 is archived, not the authentic Official Journal text."
+          ],
+          "attestation": {
+            "propositionSha256": "5180f3377dd5488583f8834a0f684dc9ec7e1a0ae8fb1bbc3e915e8e1478742e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Binds a construction company only as manufacturer of person-lifting machinery (Annex III chapter 6); as user of mobile elevating work platforms or similar it is not the addressee."
+          },
+          "notes": "Annex III chapter 6 scope sentence and point 6.2 paragraphs 1 and 3 verified verbatim; both exceptions (fully enclosed carrier; preset automatic stops where no collision/fall or other risk) correctly stated. Directive counterpart lk-9c0eb2be is a different instrument, not a duplicate."
+        },
+        {
+          "propositionId": "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+          "inputSha256": "420fce7f56a24c2f78223349c659cb840254636bd8048f43393e97642125e63b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-622e3560f43484b167742bcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c29bf470229fe4df0787f386",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8eb248211980f1f29b602aba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8db9db0dceb81639ba56fbd9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5735a62f2d011337dc9263ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-22a16a19c987c1fa0c7b6c80",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c6865e04b44c6768b848751",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c3203adb749151dfa997634",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish decree of 3 May 2013 on the protection of road infrastructure in special road transport and its enforcement decree (entry into force under art. 14): not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "420fce7f56a24c2f78223349c659cb840254636bd8048f43393e97642125e63b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Applies to a construction company that, as user (gebruiker), has exceptional transport of plant or loads escorted on Flemish roads, and to the traffic coordinator it designates."
+          },
+          "notes": "Retained SPLIT original (two actors); quotes verified against arts. 1, 5\u00b0, 8, 9 and 12 \u00a7 1 of the archived Justel consolidation; successors lk-67d6fdc2 and lk-f4724431 together cover its content. Kept as history."
+        },
+        {
+          "propositionId": "lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a",
+          "inputSha256": "c90106aca47f37c84d330b00e401d3bc0df1901c67d7939773e06a63f866508d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-622e3560f43484b167742bcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c29bf470229fe4df0787f386",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c6865e04b44c6768b848751",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c3203adb749151dfa997634",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d29ffd2058d82c605b74d2fb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fffbe15065f518d591668aab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8db9db0dceb81639ba56fbd9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5735a62f2d011337dc9263ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-22a16a19c987c1fa0c7b6c80",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish decree of 3 May 2013 on the protection of road infrastructure in special road transport (definition of 'gebruiker') and the enforcement decree governing entry into force (art. 14): not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "c90106aca47f37c84d330b00e401d3bc0df1901c67d7939773e06a63f866508d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Applies to a construction company that, as user (gebruiker), has exceptional transport of plant or loads escorted on Flemish roads, and to the traffic coordinator it designates."
+          },
+          "notes": "Art. 8, second sentence, verified verbatim (user designates coordinator in writing by name); art. 1, 5\u00b0 definition, art. 7 escort-vehicle thresholds and art. 12 \u00a7 1 derogation verified. Unknown entry-into-force and 'gebruiker' definition correctly kept unknown. One actor, one rule; no duplicate ACTIVE record (lk-b019e1cd is a SPLIT original)."
+        },
+        {
+          "propositionId": "lk-6da20170-bc70-4c2d-9865-9eb41762a97c",
+          "inputSha256": "5f56e49582c7b88a23705d1cb77fcbd434ab031d42f934dfd7895c4873435cb6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Regulation (EU) 2023/1230 applies in general only from 20 January 2027 (Art. 54, second paragraph; Art. 10 is not among the early-applying provisions of Art. 54(a)-(d)). The record states this correctly but only in a limitation, without a timing claim or legalValidity bound to the Art. 54 quotation; on the review date (26 December 2026) the duty is not yet applicable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a timing claim and legalValidity.applicationFrom 2027-01-20 with an evidence quote from Art. 54 (passage p-a06daab11490f2b92f419673), and consider 'from 20 January 2027' in the title.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68775b255ea1d217be81a82a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-machinery-regulation-2023-1230: only the EUR-Lex consolidated text of 27 July 2026 is archived, not the authentic Official Journal text."
+          ],
+          "attestation": {
+            "propositionSha256": "5f56e49582c7b88a23705d1cb77fcbd434ab031d42f934dfd7895c4873435cb6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Binds a Belgian construction company only where it is the manufacturer of the machinery or related product (for example machinery built for its own use); as buyer or user it is the beneficiary of the duty, not its addressee."
+          },
+          "notes": "Art. 10(7) second paragraph points (a)-(c) verified verbatim; trigger (digital format) correctly stated; one rule; no duplicate found."
+        },
+        {
+          "propositionId": "lk-87d47b3f-9dcc-4261-9c5d-c3e3cfa52ac7",
+          "inputSha256": "1bc249945df564ce624790c102e66866081f92ab30f7e2945473c8f2606b297f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Regulation (EU) 2023/1230 applies in general only from 20 January 2027 (Art. 54, second paragraph; Art. 10 is not among the early-applying provisions of Art. 54(a)-(d)). The record states this correctly but only in a limitation, without a timing claim or legalValidity bound to the Art. 54 quotation; on the review date (26 December 2026) the duty is not yet applicable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a timing claim and legalValidity.applicationFrom 2027-01-20 with an evidence quote from Art. 54 (passage p-a06daab11490f2b92f419673), and consider 'from 20 January 2027' in the title.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68775b255ea1d217be81a82a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-machinery-regulation-2023-1230: only the EUR-Lex consolidated text of 27 July 2026 is archived, not the authentic Official Journal text."
+          ],
+          "attestation": {
+            "propositionSha256": "1bc249945df564ce624790c102e66866081f92ab30f7e2945473c8f2606b297f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Binds a Belgian construction company only where it is the manufacturer of the machinery or related product (for example machinery built for its own use); as buyer or user it is the beneficiary of the duty, not its addressee."
+          },
+          "notes": "Art. 10(7) first paragraph verified verbatim; one rule; no duplicate ACTIVE record found (Directive records lk-ee9f29a5 and lk-b1a7ef62 state the Directive's own rules)."
+        },
+        {
+          "propositionId": "lk-d5a3b8f3-c5ca-43ab-af76-f2c871c1d9e3",
+          "inputSha256": "b6f961635db6556842a19dc179758d6b9f26d6c6031e1c057e36c4959e6cfe5f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7eb5932ddcbf0dae8a0629f9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34ccaa1c6d3a6e580c6718e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e3a40ed350dc690956c1f770",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e8f0b6a9500190c8da4313d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-62d69c2fe0bee7b26a22ae0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b7f77a2ad009a379beb969b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db41a88cfdc049dcde96a703",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-134b4650c569fd5d76d35979",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-909fa74a6da28427fa26b1fa",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Directive 2009/127/EC (inserting Annex I point 2.4): not archived; applicationFrom correctly UNKNOWN.",
+            "Belgian transposition of Directive 2006/42/EC: not archived; correctly stated as unverified."
+          ],
+          "attestation": {
+            "propositionSha256": "b6f961635db6556842a19dc179758d6b9f26d6c6031e1c057e36c4959e6cfe5f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "blind": true,
+            "applicabilityBasis": "Design and instruction duty of manufacturers of pesticide application machinery only; an ordinary Belgian construction company is not such a manufacturer, so the duty does not bind it in its normal activity."
+          },
+          "notes": "Annex I point 2.4.5.1, definition 2.4.1 and general principles 2 and 3 of Directive 2006/42/EC verified verbatim; end of application (Reg. 2023/1230 Arts. 51(2), 54) and transitional Art. 52(1) correctly stated with C1 corrigendum marker. One rule; no duplicate found."
+        },
+        {
+          "propositionId": "lk-d858075e-f09a-4957-bc0d-c1ccd26b6e35",
+          "inputSha256": "eb911ad204ef563197bdc892c05f909fa5d204fd74eab9b34a7b9f56284efb1c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "Regulation (EU) 2023/1230 applies in general only from 20 January 2027 (Art. 54, second paragraph; Art. 10 is not among the early-applying provisions of Art. 54(a)-(d)). The record states this correctly but only in a limitation, without a timing claim or legalValidity bound to the Art. 54 quotation; on the review date (26 December 2026) the duty is not yet applicable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a timing claim and legalValidity.applicationFrom 2027-01-20 with an evidence quote from Art. 54 (passage p-a06daab11490f2b92f419673), and consider 'from 20 January 2027' in the title.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a4104fadc3a499dfbb656716",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-machinery-regulation-2023-1230: only the EUR-Lex consolidated text of 27 July 2026 is archived, not the authentic Official Journal text."
+          ],
+          "attestation": {
+            "propositionSha256": "eb911ad204ef563197bdc892c05f909fa5d204fd74eab9b34a7b9f56284efb1c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Binds a Belgian construction company only where it is the manufacturer of the machinery or related product (for example machinery built for its own use); as buyer or user it is the beneficiary of the duty, not its addressee."
+          },
+          "notes": "Third paragraph of Art. 10(7) (paper safety information for non-professional users) verified verbatim; one rule; no duplicate found."
+        },
+        {
+          "propositionId": "lk-f0aa3c57-f3bc-497e-8ab6-a8f20a5f2ee3",
+          "inputSha256": "f33085560a5cf721769476c08a17f40a59fc91594a456d4f148ed03afdd8b40b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-34ccaa1c6d3a6e580c6718e7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e3a40ed350dc690956c1f770",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-59600590ae86543e3ea22cbb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e8f0b6a9500190c8da4313d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7eb5932ddcbf0dae8a0629f9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db41a88cfdc049dcde96a703",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-134b4650c569fd5d76d35979",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-909fa74a6da28427fa26b1fa",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Directive 2009/127/EC (inserting Annex I point 2.4): not archived; applicationFrom correctly UNKNOWN.",
+            "Belgian transposition of Directive 2006/42/EC and the royal decree of 13 March 2011 on sprayer inspection: not archived; correctly stated as unverified."
+          ],
+          "attestation": {
+            "propositionSha256": "f33085560a5cf721769476c08a17f40a59fc91594a456d4f148ed03afdd8b40b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "blind": true,
+            "applicabilityBasis": "Design and instruction duty of manufacturers of pesticide application machinery only; an ordinary Belgian construction company is not such a manufacturer, so the duty does not bind it in its normal activity."
+          },
+          "notes": "Annex I point 2.4.10(e) of Directive 2006/42/EC verified verbatim; manufacturer instruction duty correctly separated from user calibration duties; timing and transitional rules verified in Reg. 2023/1230 Arts. 51(2), 52(1), 54. No duplicate found."
+        },
+        {
+          "propositionId": "lk-f4724431-01e4-42e8-a562-402138445be0",
+          "inputSha256": "d64a91b325e5b2b6330b6e7d85db2eddbf43a4046633520ba92faa284c70417a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-622e3560f43484b167742bcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c29bf470229fe4df0787f386",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8eb248211980f1f29b602aba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c6865e04b44c6768b848751",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c3203adb749151dfa997634",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8db9db0dceb81639ba56fbd9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5735a62f2d011337dc9263ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-22a16a19c987c1fa0c7b6c80",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish decree of 3 May 2013 on the protection of road infrastructure in special road transport and the enforcement decree governing entry into force (art. 14): not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "d64a91b325e5b2b6330b6e7d85db2eddbf43a4046633520ba92faa284c70417a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Applies to a construction company that, as user (gebruiker), has exceptional transport of plant or loads escorted on Flemish roads, and to the traffic coordinator it designates."
+          },
+          "notes": "Arts. 8 (first, third and fourth sentences and second paragraph) and 9 verified verbatim, including the weighing exception and the departure-signal condition; art. 12 \u00a7 1 derogation verified; arts. 10-11 correctly left to other records. One actor; no duplicate found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 8.9
+        }
+      ],
+      "notes": "Blind final review of changed revisions. Each record was verified against the full archived texts of Regulation (EU) 2023/1230 (EUR-Lex consolidation 27 July 2026, incl. M1/M2 amendments, Art. 10, Arts. 50-54, Annex III points 1.7.4 and 6), Directive 2006/42/EC (Annex I general principles and point 2.4) and the Flemish government decree of 20 December 2013 (Justel text to 8 December 2020, arts. 1-15). No other review result was read; the records' own text contains improvement notes but no review conclusion and does not name this session."
+    }
+  },
+  "baseCommit": "9a8a7fd71573b91d9f92bc590c970b10f50406b3",
+  "createdAt": "2026-12-26T08:02:42Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
