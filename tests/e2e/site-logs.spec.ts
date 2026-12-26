@@ -44,6 +44,19 @@ test('the office counts the facilities and writes down who provides them', async
   await expectNoAxeViolations(page);
 });
 
+test('a supervisor reads who provides the facilities, and cannot change them', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto(`/sites/${HARBOUR}`);
+  await page.getByRole('link', { name: 'Toilets, washing, canteen and first aid' }).click();
+  await expect(page.locator('[data-provided="toilets"]')).toContainText('Main contractor');
+  await expect(page.locator('[data-provided="toilets"]')).toContainText('Site binder (demo)');
+  await expect(page.getByRole('button', { name: 'Save', exact: true })).toHaveCount(0);
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: 'test-results/facilities-supervisor.png', fullPage: true });
+  expect(problems).toEqual([]);
+});
+
 test('a supervisor records a round of the signs and a spill offline, and each arrives once', async ({
   browser,
 }) => {
@@ -131,6 +144,42 @@ test('a supervisor records a round of the signs and a spill offline, and each ar
     .click();
   await expect(admin.locator('[data-round]')).toHaveCount(0);
   await expect(admin.locator('[data-contact]')).toHaveCount(0);
+
+  // The Overview names the site while its last round is not of today.
+  const made = await admin.evaluate(
+    async ({ site, madeOn }) =>
+      (
+        await fetch(`/api/v1/worksites/${site}/sign-rounds`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            id: crypto.randomUUID(),
+            madeOn,
+            madeTime: null,
+            reason: 'daily',
+            inOrder: true,
+            remark: null,
+          }),
+        })
+      ).status,
+    { site: HARBOUR, madeOn: day(-1) },
+  );
+  expect(made).toBe(201);
+  await admin.goto('/');
+  const reminder = admin.locator('[data-sign-rounds]');
+  await expect(reminder).toContainText('no round recorded today yet. Last round:');
+  await expectNoAxeViolations(admin);
+  await reminder.scrollIntoViewIfNeeded();
+  await admin.screenshot({ path: 'test-results/sign-reminder.png' });
+  await reminder.getByRole('link').first().click();
+  await admin.getByRole('button', { name: 'In order', exact: true }).click();
+  await expect(admin.getByText('A round is recorded today.')).toBeVisible();
+  const answered = admin.waitForResponse((response) =>
+    response.url().endsWith('/api/v1/missing-sign-rounds'),
+  );
+  await admin.goto('/');
+  expect(await (await answered).json()).toEqual({ sites: [] });
+  await expect(reminder).toHaveCount(0);
   await choose(admin, ['Rounds along the road signs', 'Pollution on site'], false);
   await admin.goto(`/sites/${HARBOUR}/pollution`);
   await expect(admin.getByText('The company does not record this in Flie.')).toBeVisible();

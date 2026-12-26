@@ -12149,8 +12149,10 @@ paths:
       - $ref: '#/components/parameters/Id'
     get:
       operationId: getSiteFacilities
-      summary: Who provides toilets, washing place, canteen and first aid (administrators, BC80, ADR 0149).
+      summary: Who provides toilets, washing place, canteen and first aid (BC80, ADR 0149).
       description: >-
+        The site's supervisor today reads the card alone: committee and previous are null and planned is empty; another
+        site is 404. Only administrators save or remove it.
         planned counts the crew planned together per day from today in the draft plan; the numbers the sector agreement asks
         for are worked out in the browser.
       responses:
@@ -12595,6 +12597,33 @@ paths:
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /missing-sign-rounds:
+    get:
+      operationId: listMissingSignRounds
+      summary: Sites where a street permit covers today and no round is recorded for today (BC87, ADR 0151).
+      description: >-
+        Every active Belgian site for administrators, a supervisor's own today. Only sites with an earlier round, or in
+        Wallonia. Empty while the company choice signRounds is off or the installation has no key.
+      responses:
+        '200':
+          description: The sites, without who made a round.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sites]
+                properties:
+                  sites:
+                    type: array
+                    items:
+                      type: object
+                      required: [worksiteId, siteLabel, lastOn]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        siteLabel: { type: string }
+                        lastOn: { type: [string, 'null'], format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /sign-calls/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'

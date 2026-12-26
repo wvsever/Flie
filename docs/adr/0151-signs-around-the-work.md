@@ -33,3 +33,7 @@ A contractor with a container or a closed lane must keep the signs right the who
 ## Consequences
 
 Not built: a reminder that today's round is missing, workers making rounds, and other towns than Ghent. The public demo has no key, so it leaves this choice off. For a specialist: the keeping period, whether rounds help in a claim, and the rules after 1 June 2027. The Dutch and French texts need a native speaker's review.
+
+## Amendment, 26 December 2026: no round recorded today
+
+While the choice is on, the Overview names each active Belgian site where a permit covers today and no round is recorded for today, with the day of the last one; administrators see every site, supervisors their own. A permit alone asks for no round: a site counts once a round was ever recorded there, or when it lies in Wallonia, the one region where a daily check was found in the law. That limit is this agent's choice, so that a parking ban does not give a line every day. The line says "yet" and never that a rule is broken. It uses the readable day a round's keeping period counts from, so nothing is decrypted and nobody is named. Without the key there is no line, as no round can be recorded. Still not built: workers making rounds, and other towns than Ghent.

@@ -12199,6 +12199,9 @@ export const pagesEn = {
   'signs.round': 'Round',
   'signs.madeToday': 'A round is recorded today.',
   'signs.noneToday': 'No round recorded today.',
+  'signs.missing': 'Signs at {site}: no round recorded today yet. Last round: {day}.',
+  'signs.missingFirst': 'Signs at {site}: no round recorded yet, also not for today.',
+  'signs.missingMore': 'And {count} more sites without a round today.',
   'signs.noPermitToday': 'No street permit covers today, so no round is asked.',
   'signs.reason': 'Why',
   'signs.reason.daily': 'Daily round',
@@ -12319,6 +12322,8 @@ export const pagesEn = {
   'facilities.title': 'Toilets, washing, canteen and first aid',
   'facilities.hint':
     'What the sector agreement asks for the people planned together, and who provides it. Planning stays possible whatever is missing.',
+  'facilities.supervisorHint':
+    'Who provides what on this site, as the office recorded it. Ask the office when something is wrong or missing.',
   'facilities.numbers': 'The numbers',
   'facilities.otherCommittee':
     'Your workers are not under joint committee 124. The royal decree of 25 January 2001 asks for toilets, washing places and a place to eat, without numbers. Look in your own sector’s agreement.',

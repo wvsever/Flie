@@ -12410,6 +12410,11 @@ export const pagesNl: PageMessages = {
   'signs.round': 'Controleronde',
   'signs.madeToday': 'Vandaag is een ronde genoteerd.',
   'signs.noneToday': 'Vandaag nog geen ronde genoteerd.',
+  'signs.missing':
+    'Signalisatie op {site}: vandaag nog geen ronde genoteerd. Laatste ronde: {day}.',
+  'signs.missingFirst':
+    'Signalisatie op {site}: nog geen enkele ronde genoteerd, ook vandaag niet.',
+  'signs.missingMore': 'En nog {count} werven zonder ronde vandaag.',
   'signs.noPermitToday': 'Geen vergunning geldt vandaag, dus er wordt geen ronde gevraagd.',
   'signs.reason': 'Waarom',
   'signs.reason.daily': 'Dagelijkse ronde',
@@ -12532,6 +12537,8 @@ export const pagesNl: PageMessages = {
   'facilities.title': 'Toiletten, wasplaats, refter en eerste hulp',
   'facilities.hint':
     'Wat de sector-cao vraagt voor de mensen die samen gepland zijn, en wie ervoor zorgt. Plannen blijft mogelijk, wat er ook ontbreekt.',
+  'facilities.supervisorHint':
+    'Wie op deze werf waarvoor zorgt, zoals het kantoor het noteerde. Klopt er iets niet of ontbreekt er iets? Vraag het aan het kantoor.',
   'facilities.numbers': 'De aantallen',
   'facilities.otherCommittee':
     'Je arbeiders vallen niet onder paritair comité 124. Het koninklijk besluit van 25 januari 2001 vraagt toiletten, wasplaatsen en een plaats om te eten, zonder aantallen. Kijk in de cao van je eigen sector.',

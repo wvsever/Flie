@@ -165,8 +165,19 @@ describe('the facilities card (BC80)', () => {
     expect(await get(path)).toMatchObject({ card: { items: { changing } } });
   });
 
-  it('is the office only, and gives the ready check who gives first aid', async () => {
-    for (const cookie of [sam, robin]) expect((await send('GET', path, cookie)).status).toBe(403);
+  it('shows a supervisor the card of their own site, without the plan or another site', async () => {
+    expect((await send('GET', path, robin)).status).toBe(403);
+    await send('PUT', `/worksites/${YARD}/facilities`, admin, { ...card, version: 0 });
+    expect(await get(path, sam)).toMatchObject({ card: null, previous: null, planned: [] });
+    await send('PUT', path, admin, { ...card, version: 0 });
+    expect(await get(path, sam)).toMatchObject({ card, committee: null, planned: [] });
+    expect((await send('PUT', path, sam, { ...card, version: 1 })).status).toBe(403);
+    expect((await send('DELETE', path, sam)).status).toBe(403);
+    await env.DB.prepare('DELETE FROM assignments').run();
+    expect((await send('GET', path, sam)).status).toBe(404);
+  });
+
+  it('gives the ready check who gives first aid', async () => {
     await send('PUT', path, admin, {
       items: { firstAid: { by: 'client', from: DAY, paper: 'private' } },
       version: 0,
@@ -294,6 +305,39 @@ describe('signs (BC87): encrypted, and removed in four ways', () => {
         await add(`${site}/sign-contacts`, admin, { ...contact, workerId: crypto.randomUUID() }),
       ),
     ).toEqual([422, 'workerId', 'unknown']);
+  });
+
+  it('names the sites without a round today, where rounds are made or in Wallonia', async () => {
+    const missing = async (cookie = sam): Promise<unknown> =>
+      (await get<{ sites: unknown }>('/missing-sign-rounds', cookie)).sites;
+    const region = (id: string, value: string) =>
+      env.DB.prepare('UPDATE worksites SET region = ?2 WHERE id = ?1').bind(id, value).run();
+    await region(HARBOUR, 'flanders');
+    await permit();
+    await permit(YARD);
+    await region(YARD, 'wallonia');
+    expect(await missing(admin)).toEqual([]);
+    await choose({ signRounds: true });
+    // A permit alone asks for no round outside Wallonia.
+    expect(await missing(admin)).toMatchObject([{ worksiteId: YARD, lastOn: null }]);
+    await add(`${site}/sign-rounds`, sam, round);
+    const last = { worksiteId: HARBOUR, lastOn: '2026-12-01' };
+    expect(await missing(admin)).toHaveLength(2);
+    expect(await missing()).toEqual(
+      expect.arrayContaining([expect.objectContaining(last) as unknown]),
+    );
+    await add(`${site}/sign-rounds`, sam, { ...round, madeOn: DAY });
+    expect(await missing(admin)).toMatchObject([{ worksiteId: YARD }]);
+    // Not once the permit has ended, not without the key, and never for the crew or another site.
+    await env.DB.prepare("UPDATE site_permits SET valid_until = '2026-02-01'").run();
+    expect(await missing(admin)).toEqual([]);
+    await env.DB.prepare("UPDATE site_permits SET valid_until = '2099-12-31'").run();
+    expect(await json(await send('GET', '/missing-sign-rounds', admin, undefined, {}))).toEqual({
+      sites: [],
+    });
+    expect((await send('GET', '/missing-sign-rounds', robin)).status).toBe(403);
+    await env.DB.prepare('DELETE FROM assignments').run();
+    expect(await missing()).toEqual([]);
   });
 
   it('stores nothing readable, and shows it to the office and the supervisor', async () => {

@@ -11,7 +11,6 @@ import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { SiteRegion } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
-import { Session } from '../session/session.service';
 
 interface Choices {
   readonly pollutionLog?: boolean;
@@ -54,7 +53,6 @@ interface Choices {
 export class SiteLogLinks implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
-  private readonly session = inject(Session);
   readonly siteId = input.required<string>();
   readonly country = input.required<string>();
   readonly region = input.required<SiteRegion | null>();
@@ -67,7 +65,7 @@ export class SiteLogLinks implements OnInit {
     const flemish = this.region() === null || this.region() === 'flanders';
     return [
       { path: 'tools', label: 'siteTools.title', on: true },
-      { path: 'facilities', label: 'facilities.title', on: belgian && this.session.isAdmin() },
+      { path: 'facilities', label: 'facilities.title', on: belgian },
       { path: 'pollution', label: 'pollution.title', on: belgian && pollutionLog === true },
       {
         path: 'signs',

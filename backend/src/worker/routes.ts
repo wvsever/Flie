@@ -353,6 +353,7 @@ export type RouteId =
   | 'worksite.signs.addCall'
   | 'signContact.update'
   | 'signRound.update'
+  | 'signRounds.missing'
   | 'signCall.update'
   | 'signRecord.remove'
   | 'signPhoto.get'
@@ -1245,6 +1246,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/worksites/:id/sign-calls', methods: { POST: 'worksite.signs.addCall' } },
   { path: '/sign-contacts/:id', methods: { PUT: 'signContact.update' } },
   { path: '/sign-rounds/:id', methods: { PUT: 'signRound.update' } },
+  { path: '/missing-sign-rounds', methods: { GET: 'signRounds.missing' } },
   { path: '/sign-calls/:id', methods: { PUT: 'signCall.update' } },
   { path: '/sign-records/:id', methods: { DELETE: 'signRecord.remove' } },
   {
