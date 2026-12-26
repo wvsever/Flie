@@ -1,0 +1,1713 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9ff42553628fde61b0086669",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "6440bcb2ffccbe9fc5806e1fe43e7ca64ce471ba",
+  "startedAt": "2026-12-26T10:11:40Z",
+  "completedAt": "2026-12-26T10:11:40Z",
+  "assigned": [
+    "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+    "lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a",
+    "lk-d08befb2-7c2b-4ad4-98d2-9c0e87a04b1b",
+    "lk-d5a3b8f3-c5ca-43ab-af76-f2c871c1d9e3",
+    "lk-e69b5b17-7c94-4d96-b9e5-4fd963ef5016",
+    "lk-e69b5b18-7c94-4d96-b9e5-4fd963ef5017",
+    "lk-e69b5b19-7c94-4d96-b9e5-4fd963ef5018",
+    "lk-e8267430-b738-4d73-8885-4a9ba23be7f3",
+    "lk-f0aa3c57-f3bc-497e-8ab6-a8f20a5f2ee3",
+    "lk-f4724431-01e4-42e8-a562-402138445be0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+      "inputSha256": "b107e0a2ff0fc8a11cca9999d50dd6a863d001f9905518e1453fc66161a4d972",
+      "outputSha256": "a8b9b2717037b1dc01c551a2956fd6709c68f5adbce3269c78d3bef829222eaf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date or end date, although art. 1 sets a fixed term.",
+          "resolutionNote": "Start 1 January 2026 and exclusive end 1 January 2028 added, both from art. 1; the last day is 31 December 2027.",
+          "resolutionEvidence": [
+            "p-48b447cdbbf192925474d73d"
+          ],
+          "evidenceIds": [
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a",
+      "inputSha256": "c90106aca47f37c84d330b00e401d3bc0df1901c67d7939773e06a63f866508d",
+      "outputSha256": "80b6c74c3add2982bbaf55e25dcc32db8fab860c8f012fb0add64426596eb21e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record said who names the coordinator, but not that this person must be recognised (type 1 or 2, depending on the convoy) since 1 April 2022. A user could designate someone who may not do the work.",
+          "resolutionNote": "Recognition added.",
+          "resolutionEvidence": [
+            "p-8db9db0dceb81639ba56fbd9",
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e9",
+            "e10",
+            "e12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named the coordinator without the recognition that art. 11 requires.",
+          "resolutionNote": "Recognition added.",
+          "resolutionEvidence": [
+            "p-8db9db0dceb81639ba56fbd9",
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e9",
+            "e10"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "It was not clear that the exception for agricultural vehicles also covers the recognition.",
+          "resolutionNote": "Clarified.",
+          "resolutionEvidence": [
+            "p-5735a62f2d011337dc9263ea"
+          ],
+          "evidenceIds": [
+            "e7"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what is known about its start.",
+          "resolutionNote": "Start of art. 11 stated; start of art. 8 stated as unknown.",
+          "resolutionEvidence": [
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e10",
+            "e11"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations said that recognition is not covered, and did not name what is still unknown about it.",
+          "resolutionNote": "Replaced by a reference to the art. 6/1 record; dated line added.",
+          "resolutionEvidence": [
+            "p-8db9db0dceb81639ba56fbd9",
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e11"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e8, e9, e10, e11, e12 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-8db9db0dceb81639ba56fbd9",
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f82ff2c749227bbb7adc4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5735a62f2d011337dc9263ea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d08befb2-7c2b-4ad4-98d2-9c0e87a04b1b",
+      "inputSha256": "666044ce9116e6385b50491d26733b047a33288152f4c567c7da96560d30a21c",
+      "outputSha256": "7376aca8ce3db1d2dc73a2561b61543936793cbcbc7bb058f4256804f2525ccd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title \"legacy stock transition\" suggests that all old stock is covered.",
+          "resolutionNote": "Title states the cut-off day, the end day and that only the 2024 changes are concerned.",
+          "resolutionEvidence": [
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the paragraph names no actor.",
+          "resolutionNote": "Said so.",
+          "resolutionEvidence": [
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action did not say from what the goods are exempt.",
+          "resolutionNote": "Relief limited to the changes of Regulation (EU) 2024/2865.",
+          "resolutionEvidence": [
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The list of provisions and the reference date 9 December 2024 were left out, and \"placed on the market\" was not explained, so unsold own stock could be thought to be covered.",
+          "resolutionNote": "List, reference date and the definition of art. 2(18) added.",
+          "resolutionEvidence": [
+            "p-a9868fb69f7516fdea69d605",
+            "p-42af2978fd14645258f6be37"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given as \"archived wording\".",
+          "resolutionNote": "End stated plainly.",
+          "resolutionEvidence": [
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The relief has a start and an end date that were not recorded.",
+          "resolutionNote": "Start 1 July 2026, end 1 July 2028. Day from which the changes of Regulation (EU) 2024/2865 to the listed provisions apply (its Art. 2(2), as replaced by Regulation (EU) 2025/2439), and so the first day on which this relief has effect; until 30 June 2026 those changes were voluntary. Paragraph 7 itself was added to Art. 61 of Regulation (EC) No 1272/2008 by Art. 1, point 35, of Regulation (EU) 2024/2865, which entered into force on the twentieth day after publication and gives point 35 no later start, so the paragraph was in the law before this day.",
+          "resolutionEvidence": [
+            "p-aa2edba3454e27b076a45e53",
+            "p-744120a8990f76cf6bcd6e44",
+            "p-6d52d21cf001bf1fdaa63a06",
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e6",
+            "e2"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limits of the paragraph were given as a general instruction to verify.",
+          "resolutionNote": "Named art. 61(8) as a separate rule and the points the text leaves open.",
+          "resolutionEvidence": [
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definition of placing on the market and the start date were not quoted.",
+          "resolutionNote": "Quotes e3 to e6 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-42af2978fd14645258f6be37",
+            "p-aa2edba3454e27b076a45e53",
+            "p-744120a8990f76cf6bcd6e44",
+            "p-6d52d21cf001bf1fdaa63a06"
+          ],
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-744120a8990f76cf6bcd6e44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d5a3b8f3-c5ca-43ab-af76-f2c871c1d9e3",
+      "inputSha256": "b6f961635db6556842a19dc179758d6b9f26d6c6031e1c057e36c4959e6cfe5f",
+      "outputSha256": "816943a8c84dd008b4907232d90f4240c6ea92e2256abdcce9b01695f1be5d6e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start was UNKNOWN, so default search could not tell that this rule applies today.",
+          "resolutionNote": "Dated by the archived consolidation of 30 May 2026; the note says that the rule very probably applied years earlier. The end date (20 January 2027, exclusive) is unchanged.",
+          "resolutionEvidence": [
+            "p-17ee87b7c08941e625916232",
+            "p-7eb5932ddcbf0dae8a0629f9",
+            "p-1cca5de0d8dd87bf6fa9d5bb"
+          ],
+          "evidenceIds": [
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date and did not name the point of Annex I.",
+          "resolutionNote": "End date and point added.",
+          "resolutionEvidence": [
+            "p-34ccaa1c6d3a6e580c6718e7",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e6",
+            "e8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named only the manufacturer. Article 5(1) puts the duty on the manufacturer or the authorised representative.",
+          "resolutionNote": "Authorised representative added.",
+          "resolutionEvidence": [
+            "p-a0b6022b364b868c51102e32"
+          ],
+          "evidenceIds": [
+            "e9",
+            "e10"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The change was not recorded.",
+          "resolutionNote": "Dated line added.",
+          "resolutionEvidence": [
+            "p-17ee87b7c08941e625916232",
+            "p-7eb5932ddcbf0dae8a0629f9",
+            "p-1cca5de0d8dd87bf6fa9d5bb"
+          ],
+          "evidenceIds": [
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e9, e10, e11, e12, e13, e14 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-a0b6022b364b868c51102e32",
+            "p-17ee87b7c08941e625916232",
+            "p-7eb5932ddcbf0dae8a0629f9",
+            "p-1cca5de0d8dd87bf6fa9d5bb"
+          ],
+          "evidenceIds": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17ee87b7c08941e625916232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb5932ddcbf0dae8a0629f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ccaa1c6d3a6e580c6718e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b17-7c94-4d96-b9e5-4fd963ef5016",
+      "inputSha256": "edad89aa56b76d2d5e134a8941a541d177e59d6a1c5069af741e0ae8793666fe",
+      "outputSha256": "fa09f2c1b01c1fb52c577f69d5f8145d03f09f8a2dfe532e53c4b0165cf0722b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not say what the packaging must state or when.",
+          "resolutionNote": "Title states the content and the condition.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that point 2.3 names no actor.",
+          "resolutionNote": "Said so; the supplier who labels is kept.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out the purpose of the storage information: keeping the reducing agent active and soluble chromium VI below 0.0002 %. Without it \"appropriate\" has no yardstick.",
+          "resolutionNote": "Purpose and limit added.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The use of reducing agents is a condition but was only in the action.",
+          "resolutionNote": "Stated as a condition.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "The limit was missing.",
+          "resolutionNote": "0.0002 % added.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record demands the text without saying that inner packagings of at most 10 ml can be exempt under Annex I, point 1.5.2.4.1, which names mixtures labelled under Part 2 of Annex II expressly.",
+          "resolutionNote": "Exemption added with its cases, its hazard-class limits and what must stay on the inner label. Whether it covers information required \"on the packaging\" is marked as unknown.",
+          "resolutionEvidence": [
+            "p-01b63d64d35d06bd826c7a10",
+            "p-9c820443c607e016e306e9c1",
+            "p-c106d4462bde3b3b7daf2d45",
+            "p-a2526581a2cfc5e15500786a"
+          ],
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The transitional rule for mixtures already on the market was not stated.",
+          "resolutionNote": "Art. 61(7) added.",
+          "resolutionEvidence": [
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e10"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The list did not name the adopted but not archived act that would replace point 1.5.2.4.1.",
+          "resolutionNote": "Named as orientation only, not as evidence; the general note was updated.",
+          "resolutionEvidence": [
+            "p-c106d4462bde3b3b7daf2d45"
+          ],
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: Annex I, point 1.5.2.4.1, in its present wording comes from Annex I, point 10, of Regulation (EU) 2024/2865 and applies from 1 July 2026 (Art. 2(2), as replaced by Regulation (EU) 2025/2439). The label duty in Annex II, point 2.3, is older: original text (mark B), in Title III, which applies to mixtures from 1 June 2015 (Art. 62). Art. 25(6), which gives the scope of Part 2, was also reworded by Regulation (EU) 2024/2865; the earlier wording is not archived.",
+          "resolutionEvidence": [
+            "p-aa2edba3454e27b076a45e53",
+            "p-aba26ade3d73dcc6e97f1073",
+            "p-999d4913b9797b9ff332b9ae"
+          ],
+          "evidenceIds": [
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "id": "f10",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption for small inner packagings, its transition and the start date were not quoted.",
+          "resolutionNote": "Quotes e2 to e13 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-01b63d64d35d06bd826c7a10",
+            "p-9c820443c607e016e306e9c1",
+            "p-c106d4462bde3b3b7daf2d45",
+            "p-a2526581a2cfc5e15500786a",
+            "p-a9868fb69f7516fdea69d605",
+            "p-aa2edba3454e27b076a45e53",
+            "p-aba26ade3d73dcc6e97f1073",
+            "p-999d4913b9797b9ff332b9ae"
+          ],
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c106d4462bde3b3b7daf2d45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2526581a2cfc5e15500786a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba26ade3d73dcc6e97f1073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b18-7c94-4d96-b9e5-4fd963ef5017",
+      "inputSha256": "6e7d6f1a2e89b9855b15f112cda920d443fea158c2197bc95565aaf95496f0f5",
+      "outputSha256": "bf1c242f9f79f2606e340a3b4f9e0fa6a06670271b58d0c93ed46f3819069017",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not state the limit, the statement or the exception.",
+          "resolutionNote": "Title states them.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that point 2.3 names no actor.",
+          "resolutionNote": "Said so; the supplier who labels is kept.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action mixed the duty, the limit and the exception, and did not give the text of EUH203.",
+          "resolutionNote": "Action states the duty with the official Dutch text.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The limit was called \"the stated threshold\" without saying what it is.",
+          "resolutionNote": "Limit stated as the condition.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "The limit of 0.0002 % of the total dry weight of the cement was missing.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The H317 exception was only in the action.",
+          "resolutionNote": "Stated as an exception.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record demands the text without saying that inner packagings of at most 10 ml can be exempt under Annex I, point 1.5.2.4.1, which names mixtures labelled under Part 2 of Annex II expressly.",
+          "resolutionNote": "Exemption added with its cases, its hazard-class limits and what must stay on the inner label.",
+          "resolutionEvidence": [
+            "p-01b63d64d35d06bd826c7a10",
+            "p-9c820443c607e016e306e9c1",
+            "p-c106d4462bde3b3b7daf2d45",
+            "p-a2526581a2cfc5e15500786a"
+          ],
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The transitional rule for mixtures already on the market was not stated.",
+          "resolutionNote": "Art. 61(7) added.",
+          "resolutionEvidence": [
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e11"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The list did not name the adopted but not archived act that would replace point 1.5.2.4.1.",
+          "resolutionNote": "Named as orientation only, not as evidence; the general note was updated.",
+          "resolutionEvidence": [
+            "p-c106d4462bde3b3b7daf2d45"
+          ],
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f10",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: Annex I, point 1.5.2.4.1, in its present wording comes from Annex I, point 10, of Regulation (EU) 2024/2865 and applies from 1 July 2026 (Art. 2(2), as replaced by Regulation (EU) 2025/2439). The label duty in Annex II, point 2.3, is older: original text (mark B), in Title III, which applies to mixtures from 1 June 2015 (Art. 62). Art. 25(6), which gives the scope of Part 2, was also reworded by Regulation (EU) 2024/2865; the earlier wording is not archived.",
+          "resolutionEvidence": [
+            "p-aa2edba3454e27b076a45e53",
+            "p-aba26ade3d73dcc6e97f1073",
+            "p-999d4913b9797b9ff332b9ae"
+          ],
+          "evidenceIds": [
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f11",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption for small inner packagings, its transition and the start date were not quoted.",
+          "resolutionNote": "Quotes e3 to e14 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-01b63d64d35d06bd826c7a10",
+            "p-9c820443c607e016e306e9c1",
+            "p-c106d4462bde3b3b7daf2d45",
+            "p-a2526581a2cfc5e15500786a",
+            "p-a9868fb69f7516fdea69d605",
+            "p-aa2edba3454e27b076a45e53",
+            "p-aba26ade3d73dcc6e97f1073",
+            "p-999d4913b9797b9ff332b9ae"
+          ],
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c106d4462bde3b3b7daf2d45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2526581a2cfc5e15500786a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba26ade3d73dcc6e97f1073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e69b5b19-7c94-4d96-b9e5-4fd963ef5018",
+      "inputSha256": "4d6eaa38e551dfc219c111f625f474cc74de52a1b89a950d00a91999dcfb24a4",
+      "outputSha256": "2643501fafcb322c8899b17d2761c3176ab0401122d96477e35ab6ce1d894dd9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not state the statement or the exception.",
+          "resolutionNote": "Title states them.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that point 2.4 names no actor.",
+          "resolutionNote": "Said so; the supplier who labels is kept.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action did not give the text of EUH204.",
+          "resolutionNote": "Action states the duty with the official Dutch text.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that every form of isocyanate counts (monomer, oligomer, prepolymer).",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The exception was only in the action.",
+          "resolutionNote": "Stated as an exception.",
+          "resolutionEvidence": [
+            "p-ffc0f3590158c7e51d0f438d"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record demands the text without saying that inner packagings of at most 10 ml can be exempt under Annex I, point 1.5.2.4.1, which names mixtures labelled under Part 2 of Annex II expressly.",
+          "resolutionNote": "Exemption added with its cases, its hazard-class limits and what must stay on the inner label.",
+          "resolutionEvidence": [
+            "p-01b63d64d35d06bd826c7a10",
+            "p-9c820443c607e016e306e9c1",
+            "p-c106d4462bde3b3b7daf2d45",
+            "p-a2526581a2cfc5e15500786a"
+          ],
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The transitional rule for mixtures already on the market was not stated.",
+          "resolutionNote": "Art. 61(7) added.",
+          "resolutionEvidence": [
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e11"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The list did not name the adopted but not archived act that would replace point 1.5.2.4.1.",
+          "resolutionNote": "Named as orientation only, not as evidence; the general note was updated.",
+          "resolutionEvidence": [
+            "p-c106d4462bde3b3b7daf2d45"
+          ],
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Latest start among the parts: Annex I, point 1.5.2.4.1, in its present wording comes from Annex I, point 10, of Regulation (EU) 2024/2865 and applies from 1 July 2026 (Art. 2(2), as replaced by Regulation (EU) 2025/2439). The label duty in Annex II, point 2.4, is older: original text (mark B), in Title III, which applies to mixtures from 1 June 2015 (Art. 62). Art. 25(6), which gives the scope of Part 2, was also reworded by Regulation (EU) 2024/2865; the earlier wording is not archived.",
+          "resolutionEvidence": [
+            "p-aa2edba3454e27b076a45e53",
+            "p-aba26ade3d73dcc6e97f1073",
+            "p-999d4913b9797b9ff332b9ae"
+          ],
+          "evidenceIds": [
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f10",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The exemption for small inner packagings, its transition and the start date were not quoted.",
+          "resolutionNote": "Quotes e3 to e14 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-01b63d64d35d06bd826c7a10",
+            "p-9c820443c607e016e306e9c1",
+            "p-c106d4462bde3b3b7daf2d45",
+            "p-a2526581a2cfc5e15500786a",
+            "p-a9868fb69f7516fdea69d605",
+            "p-aa2edba3454e27b076a45e53",
+            "p-aba26ade3d73dcc6e97f1073",
+            "p-999d4913b9797b9ff332b9ae"
+          ],
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c106d4462bde3b3b7daf2d45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2526581a2cfc5e15500786a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba26ade3d73dcc6e97f1073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8267430-b738-4d73-8885-4a9ba23be7f3",
+      "inputSha256": "28d57fcae64eb90a4a3a14a74db024ba5ed43ff1c992fd70505978a640d67607",
+      "outputSha256": "a9926b8c8a6c6b548fe8e54a4c69639fd7bf2711f1938d4b1e061b1f006ae7cf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named the topic but not the duty.",
+          "resolutionNote": "Title states who must do what and when.",
+          "resolutionEvidence": [
+            "p-d96e06a8aeaa6bdf07a449d1"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "\"Suppliers\" is a defined term that includes importers, downstream users and distributors; the record did not say so.",
+          "resolutionNote": "Definition of art. 2(26) added.",
+          "resolutionEvidence": [
+            "p-d96e06a8aeaa6bdf07a449d1",
+            "p-42af2978fd14645258f6be37"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action did not say which title is about labelling and which about packaging.",
+          "resolutionNote": "Clarified.",
+          "resolutionEvidence": [
+            "p-d96e06a8aeaa6bdf07a449d1"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that a distributor or downstream user may rely on the classification of the supply chain, nor that the duty is for packaged goods.",
+          "resolutionNote": "Art. 4(5), 4(6) and 1(1)(b)(ii) added.",
+          "resolutionEvidence": [
+            "p-d96e06a8aeaa6bdf07a449d1",
+            "p-cd0ed5b48853f9812d028a62"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e11",
+            "e12",
+            "e4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "\"Placing on the market\" is a defined term that includes free supply and import.",
+          "resolutionNote": "Definition of art. 2(18) added.",
+          "resolutionEvidence": [
+            "p-d96e06a8aeaa6bdf07a449d1",
+            "p-42af2978fd14645258f6be37"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The record stated the duty for every hazardous product and only said \"check exemptions\".",
+          "resolutionNote": "The exclusions of art. 1(2), (3), (5) and (6) added.",
+          "resolutionEvidence": [
+            "p-cd0ed5b48853f9812d028a62",
+            "p-d1a2936f6e929413b25e034a"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e8",
+            "e9",
+            "e6",
+            "e5",
+            "e10"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The special rules were not named.",
+          "resolutionNote": "Art. 4(7), 23, 25(6) and 29 and the defence exemption named as not worked out.",
+          "resolutionEvidence": [
+            "p-d96e06a8aeaa6bdf07a449d1"
+          ],
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Art. 4(4) of Regulation (EC) No 1272/2008 is in Title I, in force since 20 January 2009, but it requires labelling under Title III and packaging under Title IV. Those titles applied to substances from 1 December 2010 and to mixtures from 1 June 2015 (Art. 62); until then mixtures were labelled and packaged under Directive 1999/45/EC (Art. 61(1)). The later day is used. The quoted text is original (mark B) in the archived consolidated version.",
+          "resolutionEvidence": [
+            "p-999d4913b9797b9ff332b9ae",
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definitions, exclusions and start date were not quoted.",
+          "resolutionNote": "Quotes e2 to e14 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-42af2978fd14645258f6be37",
+            "p-cd0ed5b48853f9812d028a62",
+            "p-d1a2936f6e929413b25e034a",
+            "p-d96e06a8aeaa6bdf07a449d1",
+            "p-999d4913b9797b9ff332b9ae",
+            "p-a9868fb69f7516fdea69d605"
+          ],
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd0ed5b48853f9812d028a62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1a2936f6e929413b25e034a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d4913b9797b9ff332b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9868fb69f7516fdea69d605",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f0aa3c57-f3bc-497e-8ab6-a8f20a5f2ee3",
+      "inputSha256": "f33085560a5cf721769476c08a17f40a59fc91594a456d4f148ed03afdd8b40b",
+      "outputSha256": "fec4cddf0df0523e8e851e56d5451c8b1531fa27d669e8112302f58737007837",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start was UNKNOWN, so default search could not tell that this rule applies today.",
+          "resolutionNote": "Dated by the archived consolidation of 30 May 2026; the note says that the rule very probably applied years earlier. The end date (20 January 2027, exclusive) is unchanged.",
+          "resolutionEvidence": [
+            "p-17ee87b7c08941e625916232",
+            "p-7eb5932ddcbf0dae8a0629f9",
+            "p-1cca5de0d8dd87bf6fa9d5bb"
+          ],
+          "evidenceIds": [
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a rule without an end date and did not name the point of Annex I.",
+          "resolutionNote": "End date and point added.",
+          "resolutionEvidence": [
+            "p-e3a40ed350dc690956c1f770",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4",
+            "e6"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record named only the manufacturer. Article 5(1) puts the duty on the manufacturer or the authorised representative.",
+          "resolutionNote": "Authorised representative added.",
+          "resolutionEvidence": [
+            "p-a0b6022b364b868c51102e32"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The quote did not show that the list concerns the content of the instructions.",
+          "resolutionNote": "Opening sentence of point 2.4.10 quoted.",
+          "resolutionEvidence": [
+            "p-e3a40ed350dc690956c1f770"
+          ],
+          "evidenceIds": [
+            "e13"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The change was not recorded.",
+          "resolutionNote": "Dated line added.",
+          "resolutionEvidence": [
+            "p-17ee87b7c08941e625916232",
+            "p-7eb5932ddcbf0dae8a0629f9",
+            "p-1cca5de0d8dd87bf6fa9d5bb"
+          ],
+          "evidenceIds": [
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e7, e8, e9, e10, e11, e12, e13 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-a0b6022b364b868c51102e32",
+            "p-17ee87b7c08941e625916232",
+            "p-7eb5932ddcbf0dae8a0629f9",
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-e3a40ed350dc690956c1f770"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17ee87b7c08941e625916232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb5932ddcbf0dae8a0629f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3a40ed350dc690956c1f770",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f4724431-01e4-42e8-a562-402138445be0",
+      "inputSha256": "d64a91b325e5b2b6330b6e7d85db2eddbf43a4046633520ba92faa284c70417a",
+      "outputSha256": "733e9573886296a42b589e6906caf7df8d98d18ef93fc869c69fa6ec258ec198",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The record let any person act as traffic coordinator or escort. Since 1 April 2022 art. 11 requires that they are recognised (type 1 or 2, depending on the convoy).",
+          "resolutionNote": "Recognition added.",
+          "resolutionEvidence": [
+            "p-8db9db0dceb81639ba56fbd9",
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e10",
+            "e11",
+            "e12",
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named the coordinator without the recognition that art. 11 requires.",
+          "resolutionNote": "Recognition added.",
+          "resolutionEvidence": [
+            "p-8db9db0dceb81639ba56fbd9",
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "explanation": "It was not clear that the exception for agricultural vehicles also covers the recognition.",
+          "resolutionNote": "Clarified.",
+          "resolutionEvidence": [
+            "p-5735a62f2d011337dc9263ea"
+          ],
+          "evidenceIds": [
+            "e9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what is known about its start.",
+          "resolutionNote": "Start of art. 11 stated; start of arts. 8 and 9 stated as unknown.",
+          "resolutionEvidence": [
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations said that recognition is not covered, and did not name what is still unknown about it.",
+          "resolutionNote": "Replaced by a reference to the art. 6/1 record; dated line added.",
+          "resolutionEvidence": [
+            "p-8db9db0dceb81639ba56fbd9",
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e10",
+            "e13"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e10, e11, e12, e13, e14 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-8db9db0dceb81639ba56fbd9",
+            "p-8f82ff2c749227bbb7adc4ae"
+          ],
+          "evidenceIds": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f82ff2c749227bbb7adc4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5735a62f2d011337dc9263ea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-affe0056-5a2d-4aa5-89c1-433e658c7f79 and validate.history fr-d6cc3ba5-b08e-4503-a79e-9c9b504704a4",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
