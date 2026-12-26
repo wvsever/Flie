@@ -5,38 +5,30 @@ import {
   inject,
   input,
   signal,
+  type OnDestroy,
   type OnInit,
 } from '@angular/core';
 import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { PhotoQueue } from '../offline/photo-queue';
+import { sendOwnedPhotos } from '../offline/send-owned-photos';
 import { PageRun, RunMessage } from '../shared/page-run';
-import { resizeForUpload } from '../shared/photo-resize';
 import { localToday } from '../shared/today';
 import type { SiteRepair } from './inspection-visit-rules';
 import { dueText } from './inspection-visit-text';
+import { SiteLogPhotos } from './site-log-photos';
 
 /**
  * What an inspectorate asked to repair at this site (BC92, ADR 0159), for whoever supervises it:
- * a photo and "done", nothing of a letter, a fine or an order. Not shown without a repair, or
+ * a photo and "done", nothing of a letter, a fine or an order. A photo taken without a signal waits
+ * on the phone until this card opens again with one; the list itself is not kept there. Not shown without a repair, or
  * when it cannot be read; the office sees the whole visit on its own page.
  */
 @Component({
   selector: 'flie-site-inspection-repairs',
-  imports: [RunMessage],
+  imports: [RunMessage, SiteLogPhotos],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styles: `
-    .file-button input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-    }
-    .file-button:focus-within {
-      outline: 3px solid var(--focus, #1d4ed8);
-      outline-offset: 2px;
-    }
-  `,
   template: `
     @if (repairs().length > 0) {
       <section class="card" aria-labelledby="inspection-repairs-heading">
@@ -49,24 +41,18 @@ import { dueText } from './inspection-visit-text';
               <div class="row-main">
                 <span class="row-title">{{ repair.text }}</span>
                 <span class="row-meta">{{ meta(repair) }}</span>
-                @for (photo of repair.photoIds; track photo; let n = $index) {
-                  <a [href]="url(repair, photo)" target="_blank" rel="noopener">{{
-                    i18n.t('visitsBy.photo', { number: n + 1 })
-                  }}</a>
-                }
+                <flie-site-log-photos
+                  [owner]="owner(repair)"
+                  [name]="repair.text"
+                  [photos]="repair.photoIds"
+                  [most]="repair.doneOn === null ? 30 : 0"
+                  [removable]="false"
+                  [camera]="false"
+                  (changed)="refresh()"
+                />
               </div>
               @if (repair.doneOn === null) {
                 <div class="row-actions">
-                  <label class="btn btn-secondary file-button">
-                    {{ i18n.t('photos.add') }}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      [disabled]="run.busy()"
-                      [attr.aria-label]="i18n.t('visitsBy.addPhotoNamed', { text: repair.text })"
-                      (change)="addPhoto(repair, $event)"
-                    />
-                  </label>
                   <button
                     type="button"
                     class="btn btn-primary"
@@ -86,18 +72,31 @@ import { dueText } from './inspection-visit-text';
     }
   `,
 })
-export class SiteInspectionRepairs implements OnInit {
+export class SiteInspectionRepairs implements OnInit, OnDestroy {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  private readonly queue = inject(PhotoQueue);
   readonly siteId = input.required<string>();
 
   protected readonly run = new PageRun(this.i18n, () => this.load());
   protected readonly repairs = signal<readonly SiteRepair[]>([]);
   private readonly today = computed(() => localToday(this.company.timeZone()));
 
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly onOnline = (): void => {
+    this.refresh();
+  };
+
   ngOnInit(): void {
-    this.load().catch(() => undefined);
+    window.addEventListener('online', this.onOnline);
+    // Opened directly, for example after a restart, nothing else has read what waits here.
+    void this.queue.load().then(this.onOnline);
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+    clearTimeout(this.retryTimer);
   }
 
   protected meta(repair: SiteRepair): string {
@@ -105,8 +104,9 @@ export class SiteInspectionRepairs implements OnInit {
     return `${asked}, ${dueText(repair, this.today(), this.i18n)}`;
   }
 
-  protected url(repair: SiteRepair, photoId: string): string {
-    return `/api/v1/inspection-visits/${repair.visitId}/photos/${photoId}`;
+  /** Where a photo of this repair goes: the server needs the line as well as the visit. */
+  protected owner({ visitId, lineId }: SiteRepair): string {
+    return `/inspection-visits/${visitId}?line=${lineId}`;
   }
 
   protected finish(repair: SiteRepair): void {
@@ -120,27 +120,26 @@ export class SiteInspectionRepairs implements OnInit {
     );
   }
 
-  protected async addPhoto(repair: SiteRepair, event: Event): Promise<void> {
-    const field = event.target as HTMLInputElement;
-    const picked = field.files?.[0];
-    field.value = '';
-    if (picked === undefined) return;
-    let image: Blob;
-    try {
-      image = await resizeForUpload(picked);
-    } catch {
-      this.run.message.set({ text: this.i18n.t('photos.unreadable'), error: true });
-      return;
-    }
-    const path = `/inspection-visits/${repair.visitId}/photos/${crypto.randomUUID()}`;
-    await this.run.do(
-      () => this.api.send('PUT', `${path}?line=${repair.lineId}`, image),
-      'records.saved',
-    );
+  /** Reads the list again and sends the photos that wait for it on this phone. */
+  protected refresh(): void {
+    this.load().catch(() => undefined);
   }
 
-  private async load(): Promise<void> {
+  private async load(attempts = 3): Promise<void> {
     const path = `/worksites/${this.siteId()}/inspection-repairs`;
-    this.repairs.set((await this.api.get<{ repairs: SiteRepair[] }>(path)).repairs);
+    const { repairs } = await this.api.get<{ repairs: SiteRepair[] }>(path);
+    this.repairs.set(repairs);
+    const photos = await sendOwnedPhotos(
+      this.queue,
+      new Set(repairs.map((one) => this.owner(one))),
+    );
+    if (photos === 'sent') await this.load(attempts);
+    else if (photos === 'retry' && attempts > 0) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = setTimeout(
+        () => void this.load(attempts - 1).catch(() => undefined),
+        (4 - attempts) * 3000,
+      );
+    }
   }
 }

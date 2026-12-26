@@ -12435,7 +12435,6 @@ export const pagesFr: PageMessages = {
     'Ajoutez une photo de la réparation, puis indiquez que c’est fait. Le bureau voit les deux.',
   'visitsBy.finish': 'Fait',
   'visitsBy.finishNamed': 'Fait : {text}',
-  'visitsBy.addPhotoNamed': 'Ajouter une photo : {text}',
   'records.error.notLifted': 'Notez d’abord quand l’arrêt des travaux a été levé.',
   'officeReminder.declaration':
     'Saisie entre vos mains : le dernier jour pour votre déclaration est le {day}',

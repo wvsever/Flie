@@ -3,6 +3,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { I18n } from '../i18n/i18n.service';
+import { MemoryDeviceStore } from '../offline/device-store';
+import { DEVICE_STORE } from '../offline/device-store.token';
+import { PHOTO_UPLOADER, PhotoQueue } from '../offline/photo-queue';
+import { Session } from '../session/session.service';
 import { shiftDays, localToday } from '../shared/today';
 import { settle } from '../testing/settle';
 import {
@@ -68,6 +72,7 @@ const VISIT: InspectionVisit = {
   photos: [],
   version: 3,
 };
+const VISIT_PATH = '/inspection-visits/v1';
 const words = (element: Element | null): string =>
   element?.textContent.replace(/\s+/g, ' ').trim() ?? '';
 
@@ -315,16 +320,59 @@ describe('the pages about inspections (BC92)', () => {
       photoIds: ['p1'],
     };
     const path = '/api/v1/worksites/s1/inspection-repairs';
+    const uploads: string[] = [];
+    let status = 0;
+    TestBed.overrideProvider(DEVICE_STORE, {
+      useValue: Promise.resolve(new MemoryDeviceStore(true)),
+    });
+    TestBed.overrideProvider(PHOTO_UPLOADER, {
+      useValue: (url: string) => {
+        uploads.push(url);
+        return Promise.resolve({ status, body: null });
+      },
+    });
+    TestBed.overrideProvider(Session, { useValue: { user: () => ({ id: 'u1' }) } });
     const http = TestBed.inject(HttpTestingController);
+    const queue = TestBed.inject(PhotoQueue);
+    const image = new Blob(['x'], { type: 'image/jpeg' });
+    const waiting = await queue.add(
+      '',
+      image,
+      undefined,
+      undefined,
+      undefined,
+      `${VISIT_PATH}?line=l2`,
+    );
+    // Another visit's photo stays where it is.
+    await queue.add('', image, undefined, undefined, undefined, '/inspection-visits/v2?line=l2');
+    if (waiting === 'full') throw new Error('full');
     const fixture = TestBed.createComponent(SiteInspectionRepairs);
     fixture.componentRef.setInput('siteId', 's1');
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
     expect(root.querySelector('section')).toBeNull();
+    await settle(fixture);
     http.expectOne(path).flush({ repairs: [repair] });
     await settle(fixture);
     expect(words(root.querySelector('[data-repair]'))).toContain('Ordered, at once');
-    root.querySelector('button')?.click();
+    // A photo that found no signal waits, and goes when the phone is online again.
+    const sent = `/api/v1${VISIT_PATH}/photos/${waiting.id}?line=l2`;
+    expect(uploads).toEqual([sent]);
+    expect(root.querySelectorAll('[data-waiting-photo]')).toHaveLength(1);
+    status = 201;
+    window.dispatchEvent(new Event('online'));
+    http.expectOne(path).flush({ repairs: [repair] });
+    await settle(fixture);
+    http.expectOne(path).flush({ repairs: [{ ...repair, photoIds: ['p1', waiting.id] }] });
+    await settle(fixture);
+    expect(uploads).toEqual([sent, sent]);
+    expect(root.querySelector('[data-waiting-photo]')).toBeNull();
+    expect([...root.querySelectorAll('img')].map((one) => one.getAttribute('src'))).toEqual([
+      `/api/v1${VISIT_PATH}/photos/p1?line=l2`,
+      `/api/v1${VISIT_PATH}/photos/${waiting.id}?line=l2`,
+    ]);
+    expect(queue.mine().map(({ owner }) => owner)).toEqual(['/inspection-visits/v2?line=l2']);
+    root.querySelector<HTMLButtonElement>('.btn-primary')?.click();
     await settle(fixture);
     http.expectOne('/api/v1/inspection-visits/v1/repairs/l2/finish').flush({ doneOn: TODAY });
     await settle(fixture);
@@ -332,5 +380,7 @@ describe('the pages about inspections (BC92)', () => {
     await settle(fixture);
     expect(words(root.querySelector('[data-repair]'))).toContain('done on');
     expect(root.querySelector('[data-repair] button')).toBeNull();
+    expect(root.querySelector('[data-repair] input')).toBeNull();
+    fixture.destroy();
   });
 });

@@ -64,7 +64,8 @@ export interface QueuedPhoto {
   readonly placeId?: string;
   /**
    * The API path of the record it belongs to, for a photo in a log of the site (BC84, BC87), or of
-   * the photo itself where a record has one.
+   * the photo itself where a record has one. A query goes along, such as the line of a visit by an
+   * inspectorate (BC92).
    */
   readonly owner?: string;
   readonly blob: Blob;
@@ -74,11 +75,19 @@ export interface QueuedPhoto {
   readonly reason: string | null;
 }
 
+/** The API path of one photo of a record, with the query of the record's path at its end. */
+export function ownedPhotoPath(owner: string, photoId: string): string {
+  const [record = '', query] = owner.split('?');
+  return `/api/v1${record}/photos/${photoId}${query === undefined ? '' : `?${query}`}`;
+}
+
 /** Where a waiting photo goes; a site photo also says when it was taken, by this phone's clock. */
 function uploadPath(item: QueuedPhoto): string {
   if (item.owner !== undefined)
     // A record with one photo names the photo itself, such as the receipt of a waste removal (BC52).
-    return `/api/v1${item.owner}${item.owner.endsWith('/photo') ? '' : `/photos/${item.id}`}`;
+    return item.owner.endsWith('/photo')
+      ? `/api/v1${item.owner}`
+      : ownedPhotoPath(item.owner, item.id);
   if (item.placeId !== undefined)
     return `/api/v1/condition-places/${item.placeId}/photos/${item.id}?takenAt=${encodeURIComponent(item.addedAt)}`;
   if (item.findingId !== undefined)

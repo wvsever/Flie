@@ -27,7 +27,7 @@ A further part of the dossier, which is not stored and which more people may pri
 - No worker is linked, so erasing a person does not reach a visit; an administrator removes the photo or the visit.
 - The visit does not feed the weather rules ([BC6](../belgian-construction/bc6.md)) and stops nothing in the planning.
 - The weekly office e-mail counts visits with a last day that is near or past ([ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections)).
-- Not built: photos taken offline.
+- Photos taken offline were left out at first; a supervisor's repair photo now waits on the phone ([amendment of 26 December 2026](#amendment-26-december-2026-a-repair-photo-without-a-signal)).
 - For a specialist: whether the day of presentation counts, how the confirmation days are counted in Wallonia and Brussels, the ground for keeping data about offences (GDPR, art. 10; Act of 30 July 2018, art. 10) and the years. The Dutch and French texts need a native speaker's review.
 
 ## Amendment, 24 December 2026: one snag or inspection as proof
@@ -38,3 +38,13 @@ Accepted by the agent within [BC92](../belgian-construction/bc92.md). No migrati
 - **The server accepts only what exists:** a snag of the visit's own site, or any line of the register, because equipment moves between sites.
 - **The link holds nothing back.** A snag or an inspection is still deleted when its own rules say so. The visit then shows only the page again, and can still be changed.
 - **For administrators.** A supervisor's list of repairs does not show the link.
+
+## Amendment, 26 December 2026: a repair photo without a signal
+
+Accepted by the agent under the owner's wish of 24 December 2026. No migration and no server change.
+
+- **The photo waits on the phone** when the supervisor adds it without a signal, in the queue that work orders, snags and the site logs share, and goes to its repair line once the site's page is open with a connection. It keeps its id, so a repeat arrives once.
+- **The list of repairs is not kept on the phone.** It can say what an inspectorate found, so the card needs a connection to open; only an open card takes a photo without one. "Done" needs a connection too, because the server notes the day.
+- **While it waits, the photo is on the phone as it was taken**, like every waiting photo; the server encrypts it when it arrives. The card still asks to avoid faces and names.
+- **Thumbnails** replace the links, as in the site logs. The phone still offers photos taken earlier.
+- **Limits.** When the visit is closed or the repair removed before the photo arrives, the card is gone and the photo stays in the queue without a place that shows it. The office's own page about visits still needs a connection for a photo.

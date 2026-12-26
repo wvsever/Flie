@@ -100,10 +100,15 @@ test('the foreman repairs what an inspection ordered, and the office follows the
   await expect(card).toContainText(rail);
   await expect(card).not.toContainText('Training proofs');
   const picture = await foreman.screenshot({ clip: { x: 0, y: 0, width: 80, height: 60 } });
+  // Without a signal the photo waits on the phone, and it goes once the signal is back.
+  await context.setOffline(true);
   await card
-    .getByLabel(`Add a photo: ${rail}`)
+    .getByLabel(`Add photo: ${rail}`)
     .setInputFiles({ name: 'rail.png', mimeType: 'image/png', buffer: picture });
-  await expect(card.getByRole('link', { name: 'Photo 1' })).toBeVisible();
+  await expect(card.locator('[data-waiting-photo]')).toContainText('Photo waiting to upload.');
+  await context.setOffline(false);
+  await expect(card.getByRole('link', { name: `Photo 1 of ${rail}` })).toBeVisible();
+  await expect(card.locator('[data-waiting-photo]')).toHaveCount(0);
   await card.getByRole('button', { name: `Done: ${rail}` }).click();
   await expect(card).toContainText('done on');
   await expectNoAxeViolations(foreman);

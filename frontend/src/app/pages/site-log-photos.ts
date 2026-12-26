@@ -10,7 +10,7 @@ import {
 import { Api } from '../api/api';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
-import { PhotoQueue } from '../offline/photo-queue';
+import { ownedPhotoPath, PhotoQueue } from '../offline/photo-queue';
 import { reasonKey, refusalKey } from '../shared/page-run';
 import { resizeForUpload } from '../shared/photo-resize';
 
@@ -95,7 +95,7 @@ import { resizeForUpload } from '../shared/photo-resize';
         <input
           type="file"
           accept="image/*"
-          capture="environment"
+          [attr.capture]="camera() ? 'environment' : null"
           [attr.aria-label]="i18n.t('photos.add') + ': ' + name()"
           (change)="add($event)"
         />
@@ -117,6 +117,8 @@ export class SiteLogPhotos {
   readonly removable = input(true);
   /** False when the installation cannot store them, because it has no key. */
   readonly ready = input(true);
+  /** Opens the camera at once; without it the phone also offers photos taken earlier. */
+  readonly camera = input(true);
   readonly changed = output();
   protected readonly problem = signal<MessageKey | null>(null);
   protected readonly waiting = computed(() =>
@@ -124,7 +126,7 @@ export class SiteLogPhotos {
   );
 
   protected url(photo: string): string {
-    return `/api/v1${this.owner()}/photos/${photo}`;
+    return ownedPhotoPath(this.owner(), photo);
   }
 
   protected refusedKey(reason: string | null): MessageKey {
