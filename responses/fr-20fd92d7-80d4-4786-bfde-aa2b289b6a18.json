@@ -1,0 +1,270 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T07:07:34Z",
+  "executorCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "requestCommit": "3d4bc78dc95f1248dd038b872bcb75ca74dfd3e4",
+  "resourceUsage": {
+   "processCpuNanoseconds": 11549542318,
+   "processPeakRssBytes": 987381760,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 11549541887,
+   "waitedChildCpuNanoseconds": 1967394000,
+   "waitedChildPeakRssBytes": 987381760
+  },
+  "runAttempt": "1",
+  "runId": "51913162455",
+  "startedAt": "2026-12-26T07:07:20Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-20fd92d7-80d4-4786-bfde-aa2b289b6a18",
+ "requestSha256": "1e542f21b808e89779e2db70c897a701bf4d36eb0197f0cf7a3cfaaad389dacf",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "77a0c6f1a7007bdc7c98beae6ff317650cd110378d9b8132522430f1fc4a88a3",
+   "digestVersion": "2",
+   "executorCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+   "mainCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+   "propositionDigests": {
+    "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad": "420fce7f56a24c2f78223349c659cb840254636bd8048f43393e97642125e63b",
+    "lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a": "c90106aca47f37c84d330b00e401d3bc0df1901c67d7939773e06a63f866508d",
+    "lk-f4724431-01e4-42e8-a562-402138445be0": "d64a91b325e5b2b6330b6e7d85db2eddbf43a4046633520ba92faa284c70417a"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "cc66db92c50bd64e6f45c9954f0278f78b6a17454b8d1dd34edc437606941a95",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "dd705bdaa9d9b72265e5f4075cf282b4a053be69d731b6a47b1c3c53163eefce",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest dd705bdaa9d9; this record has 420fce7f56a2",
+      "propositionId": "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "420fce7f56a24c2f78223349c659cb840254636bd8048f43393e97642125e63b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c29bf470229fe4df0787f386",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c29bf470229fe4df0787f386",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c29bf470229fe4df0787f386",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-c29bf470229fe4df0787f386",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-5735a62f2d011337dc9263ea",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c90106aca47f37c84d330b00e401d3bc0df1901c67d7939773e06a63f866508d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c29bf470229fe4df0787f386",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c29bf470229fe4df0787f386",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fffbe15065f518d591668aab",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fffbe15065f518d591668aab",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fffbe15065f518d591668aab",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5735a62f2d011337dc9263ea",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-67d6fdc2-a8c7-4c08-bc51-863f79d2f76a",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "d64a91b325e5b2b6330b6e7d85db2eddbf43a4046633520ba92faa284c70417a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c29bf470229fe4df0787f386",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c29bf470229fe4df0787f386",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c29bf470229fe4df0787f386",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5735a62f2d011337dc9263ea",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f4724431-01e4-42e8-a562-402138445be0",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
