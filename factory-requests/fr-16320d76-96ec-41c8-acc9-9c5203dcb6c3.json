@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-16320d76-96ec-41c8-acc9-9c5203dcb6c3",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3320,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-40460c0eba2eb8e3a821197b",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "fab96d3f4713f2e276b58280821e393d667f6265",
+      "startedAt": "2026-12-26T09:44:24Z",
+      "completedAt": "2026-12-26T09:48:39Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-ai-act-regulation-2024-1689",
+          "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+        "lk-f8a5daea-330a-4301-839b-06503ff3697c",
+        "lk-f8da3c43-b30d-4714-a14c-11c5745bf023"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+          "inputSha256": "9bea58b0dc646f8d23d47007e44f7d47d23777c22b22c5da2aac06b37e883c87",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Article 2(2) of Regulation (EU) 2024/1689, as inserted by Regulation (EU) 2026/1744 (M1, in the archived 27.07.2026 consolidation), provides that for AI systems classified as high-risk under Article 6(1) that relate to products covered by the Union harmonisation legislation in Annex I, Section B, only Article 6(1), Article 60a and Articles 102 to 112 apply. Article 11 and Annex IV therefore do not apply to those systems. M1 also moved Regulation (EU) 2023/1230 (machinery) from Annex I, Section A to Section B (point 21). The record states the obligation for every provider of a high-risk AI system and gives a 2 August 2028 date for all Article 6(1)/Annex I systems without this scope exclusion, which misstates scope precisely for AI safety components of construction machinery.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Add Article 2(2) (passage p-a531c8f2edf4c8d07fe9dfdb) as evidence and a condition: the obligation applies to high-risk AI systems under Article 6(2)/Annex III and to Article 6(1) systems related to Annex I, Section A legislation only; AI systems related to Annex I, Section B products (now including Regulation (EU) 2023/1230 on machinery) are outside Article 11 and Annex IV (only Articles 6(1), 60a and 102-112 apply). Limit the second timing entry to Annex I, Section A systems accordingly.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5c22ea4e81264bdd1b658ec2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c95c6f70291caf1e55973c9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f6e358da9727b6542d06099",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e428ce07092f67101cb9e4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832a64cb73d3a07d36f3c601",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d74437c90f0ce84590a81d82",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e646a810cbb6185380a119d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6c983c5fcebdc0481d942c94",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d09b8586d756ea2887470eff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 2(2) as inserted by M1 (Regulation (EU) 2026/1744): for Art. 6(1) high-risk AI systems related to Annex I Section B products only Art. 6(1), 60a and 102-112 apply; read in the archived HTML (line 332)."
+            },
+            {
+              "passageId": "p-4c42de263b20eef7e80a0c15",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex I Section B now lists Regulation (EU) 2023/1230 (machinery) as point 21 (M1); Section A point 1 deleted."
+            }
+          ],
+          "unreadSources": [
+            "Official Journal texts of Regulation (EU) 2024/1689 and Regulation (EU) 2026/1744 (only the non-binding archived EUR-Lex consolidation 02024R1689-20260727 was read)",
+            "Commission Recommendation (EU) 2025/1099 defining small mid-cap enterprises (not archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "9bea58b0dc646f8d23d47007e44f7d47d23777c22b22c5da2aac06b37e883c87",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a Belgian construction company only where it acts as provider of a high-risk AI system within Article 11 scope; as a deployer it is not the actor.",
+            "blind": true
+          },
+          "notes": "Annex IV points 1(a) and 1(c), Article 11(1) simplified SME/small mid-cap form, Article 111(2) and Article 113 third paragraph point (c) as amended were verified against the archived consolidation; no ACTIVE duplicate found (other Annex IV point 1 records cover points (b), (d), (e), (g), (h)). Blocking issue is the Article 2(2) Annex I Section B scope exclusion."
+        },
+        {
+          "propositionId": "lk-f8a5daea-330a-4301-839b-06503ff3697c",
+          "inputSha256": "dc2dd7f6d57193fe1c25f1c1949fc442bcc23b0fcce60b3546e0b66005bd79c7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-817127f1b6d13ffc79ccd89e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0d0a91bb6a3937aacdbac87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba72fc77938e68cf91a9bcc3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-407b990c209ca3cb527e7000",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal texts of Regulation (EU) 2023/1230 and its amending acts (only the non-binding archived EUR-Lex consolidation 02023R1230-20260727 was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "dc2dd7f6d57193fe1c25f1c1949fc442bcc23b0fcce60b3546e0b66005bd79c7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Belgian construction company only where it is the manufacturer of partly completed machinery; the record correctly says manufacturer duties are not site employer duties.",
+            "blind": true
+          },
+          "notes": "Article 11(7) first to fourth subparagraphs match the archived text, including points (a)-(c) and the free paper copy within one month; language requirement correctly left as a limitation; application date 20 January 2027 (Art. 54) and Art. 52 transition checked; M1/M2 did not amend Art. 11. No ACTIVE duplicate found (Annex XI content records and the Directive 2006/42 record are distinct rules)."
+        },
+        {
+          "propositionId": "lk-f8da3c43-b30d-4714-a14c-11c5745bf023",
+          "inputSha256": "4f5f516dd3b9d1085990485810692ddbeb936394891034b6dbd507039582cea7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Annex IV, Part A is the technical documentation for machinery and related products, drawn up by manufacturers before placing the machinery or related product on the market or putting it into service (Article 10(2)). The actor 'Manufacturer preparing technical documentation' does not say this and could be read to include manufacturers of partly completed machinery (Part B, which has no such points).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Actor: 'Manufacturer of machinery or a related product drawing up the Annex IV, Part A technical documentation (Article 10(2))', optionally with Article 10(2) evidence.",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-acca3c8ff7457f5ab7b6d0d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-099f6435f87df3156bc8e3cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2eda5b90f3aaaa0ead5a7358",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Official Journal texts of Regulation (EU) 2023/1230 and its amending acts (only the non-binding archived EUR-Lex consolidation 02023R1230-20260727 was read)"
+          ],
+          "attestation": {
+            "propositionSha256": "4f5f516dd3b9d1085990485810692ddbeb936394891034b6dbd507039582cea7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Belgian construction company only where it is the manufacturer of machinery or a related product (for example when building machinery for its own use); not a site employer duty.",
+            "blind": true
+          },
+          "notes": "Annex IV Part A points (j) and (k) quoted and paraphrased correctly, with 'where applicable' conditions; Annex IV not amended by M1/M2; application date 20 January 2027. No ACTIVE duplicate found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at fab96d3f4713f2e276b58280821e393d667f6265",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 16.7
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at fab96d3f4713f2e276b58280821e393d667f6265",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 10.8
+        }
+      ]
+    }
+  },
+  "baseCommit": "91ac8552ed8c56037aaa9ff84fa4a8070840d8eb",
+  "createdAt": "2026-12-26T09:49:10Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
