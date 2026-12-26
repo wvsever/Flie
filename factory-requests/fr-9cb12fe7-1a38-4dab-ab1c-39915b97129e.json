@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9cb12fe7-1a38-4dab-ab1c-39915b97129e",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3259,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-c5f1ced23382a26c0e6c33b0",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+      "startedAt": "2026-12-26T06:05:05Z",
+      "completedAt": "2026-12-26T06:08:23Z",
+      "assigned": [
+        "lk-22340a39-f583-4649-94a1-649b9e6f085e",
+        "lk-3864d79a-ea03-4a8f-8fd3-c3f12ae7701e",
+        "lk-395543f0-7531-4e06-809b-1ba081b26f72",
+        "lk-5b6d6712-6af2-45f1-bc82-7f6d80b28f98",
+        "lk-5c83a5c2-1632-4c0a-a59a-3bd14e637470",
+        "lk-7f8a8135-131a-4739-b846-f0480c9e29b8",
+        "lk-8c640d01-7b2c-4c8f-a5e3-bde730bb2c00",
+        "lk-8c640d02-7b2c-4c8f-a5e3-bde730bb2c01",
+        "lk-8c640d07-7b2c-4c8f-a5e3-bde730bb2c06",
+        "lk-8c640d08-7b2c-4c8f-a5e3-bde730bb2c07"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-22340a39-f583-4649-94a1-649b9e6f085e",
+          "inputSha256": "b336e29368ade4798e480c8625eb5fe90c71d7403d3024e716d8db9d4c4146a8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Art. 4(1) is accurately stated, but the same article contains material qualifications that the record leaves to its generic limitation: Art. 4(3) requires a substance with a harmonised Annex VI Part 3 entry to be classified per that entry (Title II self-classification is not performed for the covered hazard classes), and Art. 4(6) lets downstream users rely on upstream classification if they do not change composition. Art. 1(2), (5) and (6) scope exclusions also apply. None makes the stated duty wrong.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation or exception referring to Art. 4(3) harmonised classification, Art. 4(6) reliance (lk-7f8a8135) and the Art. 1(2)/(5) scope exclusions.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-61cd2a31e9b52b3136954791",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6cae4502e68066d33c1d5a58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cd0ed5b48853f9812d028a62",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d1a2936f6e929413b25e034a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-42af2978fd14645258f6be37",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "CLP supplier duties bind a Belgian construction company only when it itself places substances or mixtures on the market (supply to third parties or import); mere use of purchased products does not trigger them.",
+            "propositionSha256": "b336e29368ade4798e480c8625eb5fe90c71d7403d3024e716d8db9d4c4146a8"
+          },
+          "notes": "Quote matches Art. 4(1) (unamended B text) in the 1 July 2026 consolidation; actor, action, timing correct. No duplicate active record found (substance-specific Art. 4(3)/Annex VI records state different rules)."
+        },
+        {
+          "propositionId": "lk-3864d79a-ea03-4a8f-8fd3-c3f12ae7701e",
+          "inputSha256": "43d5576dc352da4bd4d5512832926f8c564b65645cdda65287c5a8f1c2c5b895",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-42af2978fd14645258f6be37",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0f41771cba642cd320a7318",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e8b133d626665d0406ae3b0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "The definition decides whether a construction company supplying or importing products takes on CLP supplier duties; internal use is not supply to a third party.",
+            "propositionSha256": "43d5576dc352da4bd4d5512832926f8c564b65645cdda65287c5a8f1c2c5b895"
+          },
+          "notes": "Art. 2(18) quoted verbatim and paraphrased correctly, including import. No duplicate CLP definition record found."
+        },
+        {
+          "propositionId": "lk-395543f0-7531-4e06-809b-1ba081b26f72",
+          "inputSha256": "3f930aa21c4dc023337a2bb493d1c23214a5076e74c672d4204af791255f3e8b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-70db84ea2d270ae6b5a8764b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-01b63d64d35d06bd826c7a10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-93d9ad5b93252d10a0390712",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "CLP supplier duties bind a Belgian construction company only when it itself places substances or mixtures on the market (supply to third parties or import); mere use of purchased products does not trigger them.",
+            "propositionSha256": "3f930aa21c4dc023337a2bb493d1c23214a5076e74c672d4204af791255f3e8b"
+          },
+          "notes": "Art. 18(1) second subparagraph quoted verbatim; 'without prejudice to Art. 17(2)' (label language) captured. Art. 61(8) transition concerns Art. 18(3) only, not 18(1). No duplicate found."
+        },
+        {
+          "propositionId": "lk-5b6d6712-6af2-45f1-bc82-7f6d80b28f98",
+          "inputSha256": "14ff1cb7c1bea638a90a30f57544582f31327c03d49a25320ed17e7f5fc33411",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-cd0ed5b48853f9812d028a62",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-769d9662a5b2c3624a051268",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d1a2936f6e929413b25e034a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)",
+            "Directive 2006/12/EC on waste and its successor Directive 2008/98/EC (definition of waste, end-of-waste and correlation of references): not archived"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Construction and demolition waste handled by a construction company falls outside CLP's substance/mixture/article concepts while it is waste; other waste rules still apply.",
+            "propositionSha256": "14ff1cb7c1bea638a90a30f57544582f31327c03d49a25320ed17e7f5fc33411"
+          },
+          "notes": "Art. 1(3) quoted correctly; the record already limits itself regarding the repealed Directive 2006/12/EC cross-reference and end-of-waste status. No duplicate found."
+        },
+        {
+          "propositionId": "lk-5c83a5c2-1632-4c0a-a59a-3bd14e637470",
+          "inputSha256": "e82e9b9f1857503501d4c92b49a96f9b337624a0caf84d9e7f3827b200b4edbf",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "The exceptions entry mixes exclusions (manufacturers, importers, distributors, consumers) with an inclusion (REACH Art. 2(7)(c) exempt re-importers are deemed downstream users); an inclusion is not an exception.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Move the deemed inclusion of exempt re-importers to /action or /conditions and keep only the exclusions under /exceptions.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-42af2978fd14645258f6be37",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d0f41771cba642cd320a7318",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e8b133d626665d0406ae3b0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "A construction company using substances or mixtures in its professional activity, without manufacturing or importing them, is a downstream user under CLP.",
+            "propositionSha256": "e82e9b9f1857503501d4c92b49a96f9b337624a0caf84d9e7f3827b200b4edbf"
+          },
+          "notes": "Art. 2(19) quoted verbatim; establishment in the Community and professional/industrial use captured."
+        },
+        {
+          "propositionId": "lk-7f8a8135-131a-4739-b846-f0480c9e29b8",
+          "inputSha256": "816172bd698f47944a6cdc596dbdeeaf42cb7cebdc2cf02a28cce601b4a3f360",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-61cd2a31e9b52b3136954791",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6cae4502e68066d33c1d5a58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-42af2978fd14645258f6be37",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Relevant when a construction company as downstream user places an unchanged purchased mixture on the market (e.g. resupply to a subcontractor) and relies on the supplier's classification.",
+            "propositionSha256": "816172bd698f47944a6cdc596dbdeeaf42cb7cebdc2cf02a28cce601b4a3f360"
+          },
+          "notes": "Art. 4(6) quoted verbatim; permission, scope (duties under paras 1 and 4) and the unchanged-composition condition correctly stated. Distinct from Art. 4(5) for distributors."
+        },
+        {
+          "propositionId": "lk-8c640d01-7b2c-4c8f-a5e3-bde730bb2c00",
+          "inputSha256": "e8472ba2499ff35768e15504f87fa3b1838bf6a4bd174b9b66a61618548f87c1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f6d19ee175f54fe6a7e9e417",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-405a94abb1020db31e984abe",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "blind": true,
+            "applicabilityBasis": "Editorial notice on the EUR-Lex consolidation; it imposes no duty on a construction company and concerns research reliability only.",
+            "propositionSha256": "e8472ba2499ff35768e15504f87fa3b1838bf6a4bd174b9b66a61618548f87c1"
+          },
+          "notes": "Notice quoted verbatim; record correctly presents it as an editorial source notice and not law. Comparable notices exist for other instruments (eIDAS, REACH, machinery) but none duplicates this CLP record."
+        },
+        {
+          "propositionId": "lk-8c640d02-7b2c-4c8f-a5e3-bde730bb2c01",
+          "inputSha256": "094a9500dea16db00b5c871af1f4b02cfb977f0e0d67e7a1d91bfbfb4fb753ec",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The record combines two defined terms (Art. 2(1) hazard class and Art. 2(2) hazard category). Because the category is defined as a subdivision within each class, the pair works as one distinction and the combination is not misleading; separate definition records would be cleaner.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Optionally split into one definition record per term, or keep as a paired distinction.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d0f41771cba642cd320a7318",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d1a2936f6e929413b25e034a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-42af2978fd14645258f6be37",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Construction companies record supplier classifications of products they use (e.g. for chemical risk assessment), which use these terms.",
+            "propositionSha256": "094a9500dea16db00b5c871af1f4b02cfb977f0e0d67e7a1d91bfbfb4fb753ec"
+          },
+          "notes": "Both definitions quoted verbatim from Art. 2 (unamended B text). No other active record defines these terms."
+        },
+        {
+          "propositionId": "lk-8c640d07-7b2c-4c8f-a5e3-bde730bb2c06",
+          "inputSha256": "600c843bfe28f8f44a4c3a4711dadc7279a45180b8160911f40d5e4152ee26dc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-5f11788dd8c44567c7244e4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8e05df32417f01ad28538b3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "Relevant only to a construction-sector business that tints or mixes bespoke paint at a point of sale for consumers or professional users; the limitation correctly excludes painters merely using finished paint.",
+            "propositionSha256": "600c843bfe28f8f44a4c3a4711dadc7279a45180b8160911f40d5e4152ee26dc"
+          },
+          "notes": "Art. 25(8) second subparagraph (inserted by M25) quoted verbatim; the >5 % threshold, UFI pairing and dependence on the first subparagraph (no Annex VIII submission/UFI for the bespoke paint) are correct; definition in the third subparagraph and Annex VIII point 2.2 bis read in the local archive. Distinct from Art. 25(7) and Annex VIII records."
+        },
+        {
+          "propositionId": "lk-8c640d08-7b2c-4c8f-a5e3-bde730bb2c07",
+          "inputSha256": "42f16f522a95737dc46e839252b7e8fe674ac3c1c59606ff819e4905efa2e128",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-245c0898b0b47fbb345ce186",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8e05df32417f01ad28538b3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d146310f1f6688d219cf0aa9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "eu-clp-regulation-1272-2008: later consolidated version 02008R1272-20270101 (1 January 2027, not yet in force on review date) is not archived; read only the 1 July 2026 consolidation",
+            "Authentic Official Journal publications of Regulation (EC) 1272/2008 and its amending acts (only the non-binding EUR-Lex consolidation is archived)"
+          ],
+          "attestation": {
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "blind": true,
+            "applicabilityBasis": "CLP supplier duties bind a Belgian construction company only when it itself places substances or mixtures on the market (supply to third parties or import); mere use of purchased products does not trigger them.",
+            "propositionSha256": "42f16f522a95737dc46e839252b7e8fe674ac3c1c59606ff819e4905efa2e128"
+          },
+          "notes": "Art. 27 quoted verbatim (unamended B text); rule and the clearly-duplicate/redundant exception correctly stated. No duplicate found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 16.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at fe98a7a59185957c1c91d9f5f4ea840cf70a317a",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 9.5
+        }
+      ],
+      "effort": {
+        "toolCalls": 30
+      },
+      "notes": "Blind initial review against the archived EUR-Lex Dutch consolidation of 1 July 2026 (sha256 7cfd9444...800d); all members are unconnected CLP records with no dependency relationships."
+    }
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "createdAt": "2026-12-26T06:08:43Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
