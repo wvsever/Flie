@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-18ae5e93-3887-42d7-a356-7dfb2c2eb21b",
   "kind": "obligation",
   "title": "Machinery instructions and product model identification",
@@ -119,7 +119,19 @@
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
     "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
-    "LR5 improvement 2026-12-26: the conditions of Article 10(7) for digital instructions, paper on request, paper safety information for non-professional users and language are stated with their quotations. The language set by Belgium is not recorded here."
+    "LR5 improvement 2026-12-26: the conditions of Article 10(7) for digital instructions, paper on request, paper safety information for non-professional users and language are stated with their quotations. The language set by Belgium is not recorded here.",
+    "LR5 improvement 2026-12-26: split by rule, because Article 10(7) sets five rules with their own triggers: the base duty to supply the Annex III instructions and information with a clear model description (lk-87d47b3f-9dcc-4261-9c5d-c3e3cfa52ac7), the digital-format duties (a) to (c) (lk-6da20170-bc70-4c2d-9865-9eb41762a97c), paper instructions on request at purchase (lk-2009f4c9-41e5-43dd-a6fe-7ea808ebaa35), paper safety information for products used by non-professional users (lk-d858075e-f09a-4957-bc0d-c1ccd26b6e35) and the language rule with the Annex III, point 1.7.4, derogation for maintenance instructions (lk-2cfe919f-de8f-468e-abd1-19f2d39c3b5e). The original text is kept for history."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record: Article 10(7) of Regulation (EU) 2023/1230 sets independently amendable rules with their own triggers (base supply duty, digital-format duties, paper on request, paper safety information for non-professional users, language). Original meaning and history are kept.",
+    "successorIds": [
+      "lk-87d47b3f-9dcc-4261-9c5d-c3e3cfa52ac7",
+      "lk-6da20170-bc70-4c2d-9865-9eb41762a97c",
+      "lk-2009f4c9-41e5-43dd-a6fe-7ea808ebaa35",
+      "lk-d858075e-f09a-4957-bc0d-c1ccd26b6e35",
+      "lk-2cfe919f-de8f-468e-abd1-19f2d39c3b5e"
+    ]
+  }
 }
