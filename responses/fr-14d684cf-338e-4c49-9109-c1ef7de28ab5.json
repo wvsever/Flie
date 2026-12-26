@@ -1,0 +1,104 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T07:07:38Z",
+  "executorCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "requestCommit": "3d4bc78dc95f1248dd038b872bcb75ca74dfd3e4",
+  "resourceUsage": {
+   "processCpuNanoseconds": 217131542,
+   "processPeakRssBytes": 1017618432,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 217131212,
+   "waitedChildCpuNanoseconds": 4670000,
+   "waitedChildPeakRssBytes": 1017618432
+  },
+  "runAttempt": "1",
+  "runId": "51913162455",
+  "startedAt": "2026-12-26T07:07:38Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-14d684cf-338e-4c49-9109-c1ef7de28ab5",
+ "requestSha256": "00830008068b4ccab1aaa50a6c75b03b3b738ee335702b4de4c4a6f29b507aa2",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "f5405c4d57c7b77f1cb973bd79de58732b4ca5a11c3a2571cb81950b12071f24",
+   "digestVersion": "2",
+   "executorCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+   "mainCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+   "propositionDigests": {
+    "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82": "5180f3377dd5488583f8834a0f684dc9ec7e1a0ae8fb1bbc3e915e8e1478742e"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "a0b1803846b3e9399fa81d47b3c5ad5ef1362127adafc4c31514d67a27ec591c",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "9aa4dc7cdf61adcb694761f10f7c12c0acaf908ecc09d6a860d01ac8bbfb164b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9aa4dc7cdf61; this record has 5180f3377dd5",
+      "propositionId": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5180f3377dd5488583f8834a0f684dc9ec7e1a0ae8fb1bbc3e915e8e1478742e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f35c1dd7ba5047ff85262872",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f35c1dd7ba5047ff85262872",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f35c1dd7ba5047ff85262872",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
