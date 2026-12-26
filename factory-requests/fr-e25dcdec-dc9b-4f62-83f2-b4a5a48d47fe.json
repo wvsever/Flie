@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-e25dcdec-dc9b-4f62-83f2-b4a5a48d47fe",
+  "sessionId": "claude-20261224-lr7-dates-276",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3368,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-adf98ed1d08e14c91a57fb60",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-276"
+      },
+      "baseCommit": "ceb2894b97b27d82266fd707ea7d61d053c6017f",
+      "startedAt": "2026-12-26T17:11:37Z",
+      "completedAt": "2026-12-26T17:17:23Z",
+      "assigned": [
+        "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+        "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-c8d19b0f-f8af-4532-b875-948d31bfc008",
+          "inputSha256": "cbcfc1c7a3da335819b82f2b969017e232bf4f435f0e583b0bf4fccbbaff5162",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e12",
+                "e13",
+                "e14"
+              ],
+              "rootCause": "OTHER",
+              "explanation": "The structured start date is 2024-01-01, the date for the last group only (industrial use, or end use not subject to notification, point 1.3). The label duty itself already applied from 1 January 2021 to mixtures for consumer and professional use (points 1.1 and 1.2). A lookup on the structured date alone would miss the duty for those mixtures in 2021-2023. The timing field and the note state all three start dates correctly, and the present position is not affected, so nobody is misled about a current duty.",
+              "proposedCorrection": "Use 2021-01-01 as the first application date, supported by e12 and e13, and keep 1 January 2024 for the last group in the note, as record lk-5b32ebd1-f1af-4f16-a2ea-f03bd4a08ddf does for the creation of the UFI under the same points."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9cc939fa2516b7c405892521",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a02a2746f02d8be13946bee",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5f11788dd8c44567c7244e4c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d146310f1f6688d219cf0aa9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9c820443c607e016e306e9c1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-85de53858830bd1745a1ecdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56d8365323c9ccec7e27dc9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9e3dfd11e100fe82dab3ff41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-67cc19028c4b748098ba99da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b46ee06b21ef0fddb3b726cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb3ba1487dcce670beb8c29f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-42261f18ca80ae08fca0d007",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-279884ece5e3436328e9c37d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-44aac83212310cbe76722f93",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e771df0230b297d19153f7a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa2edba3454e27b076a45e53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac9bd87bfff7f6e06f31ec77",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b7107f684a7a786ea4842a8e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-347b5334483bb7e669e87931",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f4c0976b07a75d27ab36f89",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Delegated Regulation (EU) 2020/11: start clause not archived; EUR-Lex page returned empty",
+            "Delegated Regulation (EU) 2020/1677: not archived; only an extract of a stored EUR-Lex copy was seen",
+            "Other language versions of the consolidated CLP Regulation"
+          ],
+          "notes": "Read Art. 25 (all paragraphs), 29 and 45 and Annex VIII, Part A, in the archived consolidation of 1 July 2026. The duty in Art. 25(7) and the choice in Art. 29(4 bis) are quoted correctly. The four alternative places match point 5.3 paragraph by paragraph: inner packaging, outer packaging only if the inner one makes it impossible, unpackaged mixtures (a duty, not a choice), and the safety data sheet for packaged mixtures for industrial sites. The health or physical hazard condition matches point 3.1; the exclusions in point 2.2 (research mixtures, only gases under pressure or explosives) and bespoke paint are referred to other records, which hold them. Distributors: Regulation 2024/2865 Art. 1 point 24(b) and Annex IV, application from 1 January 2027 under Regulation 2025/2439; the record presents this as future, which is right on the review date, and gives both the trigger and the proof exception of Art. 45(1c). The transition to 1 January 2025 and its loss after a change match points 1.4 and 1.5. Art. 61(7) and (8) contain no separate transition for Art. 25(7). Annex I point 1.5.2.4.1 was read; the reference is adequate although that point has further conditions besides 10 ml. The one remark concerns the choice of the structured start date. On EUR-Lex a stored English copy of Regulation 2020/1677 gave entry into force on the day after publication and the same content of point 5.3; the page for Regulation 2020/11 returned empty. Blind: no reviewer conclusion was seen. One limitation of the record is an improver's note on what was changed in an earlier revision; it states no review verdict.",
+          "attestation": {
+            "propositionSha256": "cbcfc1c7a3da335819b82f2b969017e232bf4f435f0e583b0bf4fccbbaff5162",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Art. 25(7) binds a construction company only if it places hazardous mixtures on the market itself as importer or downstream user (from 2027 also as a covered distributor), for example an importer of sealants or mortars; the record says that buying or using a mixture is not enough.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006",
+          "inputSha256": "fc8a20c7b60fa3b198529adc928195ba6cca933f5dbe76f05d8e6f809741fa71",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "INFO",
+              "path": "/quantities/0",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "explanation": "The unnumbered note directly under table 3.11.2 says that the concentration limits in the table are by weight for solids and liquids and by volume for gases. The record gives 0.1 % and 1 % without that basis. The numbers are right; the basis would make them usable for gases.",
+              "proposedCorrection": "Optionally add that the limits in table 3.11.2 are per cent by weight for solids and liquids and per cent by volume for gases, with that note quoted."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-24414755f55fe4fb69110694",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78eabc3c9c249102542f8d2e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-278f2f9bc1ffc1fc8aeb3b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad000ee568c187e4a62d2744",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2c07e7517fbd8b506c025bb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3c7d6537782822f2fabb8b0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Delegated Regulation (EU) 2023/707: not archived; only an extract of a stored EUR-Lex copy was seen",
+            "Other language versions of REACH Art. 31(3)"
+          ],
+          "notes": "Read section 3.11 from the definitions to point 3.11.4.3, with table 3.11.2 and both notes, and REACH Art. 31 in the archived consolidation of 22 June 2026. Note 1 is quoted exactly: category 2, human health, at least 0.1 %, safety data sheet available on request. The record rightly says that the note names no actor and marks the supplier as a reading; this fits REACH Art. 31, where the supplier gives the sheet to the recipient. The mixture itself is category 2 only from 1 %, so the note matters mainly from 0.1 % to below 1 %. Date: point 3.11.3.4 gives 1 May 2026 for mixtures, with relief until 1 May 2028 for mixtures on the market before that day. It literally covers classification under the criteria; the record says openly that it is not express whether note 1 follows it, and does not decide the point. The substance dates 1 May 2025 and 1 November 2026 match point 3.11.2.4; both have passed. The REACH limitation was compared with Art. 31(3): the archived Dutch point (a) indeed reads 0.1 % by weight and 0.2 % by volume, and point (b) does not name category 2 endocrine disruptors. Leaving that relation open is justified. The parallel environmental note (section 4.2) is a different hazard class and is not claimed here. On EUR-Lex a stored English copy of Regulation 2023/707 confirmed note 1 in substance and entry into force on the twentieth day after publication. The INFO remark only concerns the weight or volume basis.",
+          "attestation": {
+            "propositionSha256": "fc8a20c7b60fa3b198529adc928195ba6cca933f5dbe76f05d8e6f809741fa71",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The note concerns construction products such as resins, coatings or sealants with a category 2 endocrine disruptor: a construction company that supplies such a mixture must have the sheet available, and one that buys it can ask its supplier for it.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at ceb2894b97b27d82266fd707ea7d61d053c6017f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at ceb2894b97b27d82266fd707ea7d61d053c6017f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 8.8
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-clp-amending-regulation-2024-2865",
+          "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+        },
+        {
+          "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+          "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+        },
+        {
+          "sourceId": "eu-clp-regulation-1272-2008",
+          "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+        },
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        }
+      ]
+    }
+  },
+  "baseCommit": "ceb2894b97b27d82266fd707ea7d61d053c6017f",
+  "createdAt": "2026-12-26T17:17:24Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
