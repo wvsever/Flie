@@ -1,0 +1,548 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-76477eb4-4f29-4013-8bac-89f4eff3ccb3",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3239,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a56ba946b3f8ffe20b89bcea",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+      "startedAt": "2026-12-26T05:18:39Z",
+      "completedAt": "2026-12-26T05:23:35Z",
+      "assigned": [
+        "lk-1990a6ce-16d6-4e22-bcf3-4efb01187343",
+        "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5",
+        "lk-23b12f89-dc46-4603-8cee-d873e3af4329",
+        "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
+        "lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f",
+        "lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4",
+        "lk-594a9f13-c4b1-4473-89d4-154db9b3cad2",
+        "lk-72f1bc73-57ad-4dca-a50b-771368c78c4a",
+        "lk-9e936f87-e2d8-4f17-8f16-854c31030895",
+        "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+        "lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1990a6ce-16d6-4e22-bcf3-4efb01187343",
+          "inputSha256": "faf6eb5f34b57470202bfc3e141a2d0ce6714f353979a503c1537265efbf4452",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The title does not name Regulation (EU) 2023/1230 Annex III 4.1.3, while the active Directive 2006/42/EC record lk-67559f4f-1e9a-4571-9244-882b4af1ab1e carries an almost identical title; read alone the title does not say which instrument or period it covers.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Title such as 'Regulation (EU) 2023/1230, Annex III 4.1.3: manufacturer ensures fitness for purpose of ready-to-use lifting machinery, including the static and dynamic tests of point 4.1.2.3'.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3e3e9852e8b16d78265f85ec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d4f513a48512a6b07adf031c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "English language version of Regulation (EU) 2023/1230 not archived; Dutch consolidated text of 27 July 2026 (M1, M2, C1, C2) read."
+          ],
+          "attestation": {
+            "propositionSha256": "faf6eb5f34b57470202bfc3e141a2d0ce6714f353979a503c1537265efbf4452",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 2023/1230 applies directly in Belgium from 20 January 2027 (art. 54); a Belgian construction company is bound only where it is a manufacturer, including one that makes lifting products for its own use (art. 3(18)(b)) or substantially modifies them (art. 18); site-employer use duties are not stated.",
+            "blind": true
+          },
+          "notes": "Annex III 4.1.3 checked in the 27.07.2026 consolidation: actor, take-or-have-taken modality, timing and place-of-use rule match; arts. 51(2), 52(1), 54 checked; lk-67559f4f is the Directive rule with a transition note, not a duplicate."
+        },
+        {
+          "propositionId": "lk-21b62d3e-632a-4720-b77b-756b21a8f3a5",
+          "inputSha256": "7a1708a6156d89c7cb0b2b1a8d8268760ba5ac83d8c0f399fa2f503cc622deac",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "Art. 24(1), first sentence, in the same paragraph as the cited alternative, requires the CE marking to be affixed visibly, legibly and indelibly; the record cites art. 24(1) but does not state that manner requirement.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the manner of affixing (visible, legible, indelible, art. 24(1) first sentence) with its own quote from p-9b20d7c1cae891f341f9b7f8, or note in limitations that it is not stated here.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-470c156abe3e23768e77bd1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4023a7a952d2b92b682aefce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-974808e79cb20f74b05ec169",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ca75f58fe122a5869e3a4a0d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9b20d7c1cae891f341f9b7f8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-204768b46726578da6f94b94",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "English language version of Regulation (EU) 2023/1230 not archived; Dutch consolidated text of 27 July 2026 (M1, M2, C1, C2) read."
+          ],
+          "attestation": {
+            "propositionSha256": "7a1708a6156d89c7cb0b2b1a8d8268760ba5ac83d8c0f399fa2f503cc622deac",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 2023/1230 applies directly in Belgium from 20 January 2027 (art. 54); a Belgian construction company is bound only where it is a manufacturer, including one that makes lifting products for its own use (art. 3(18)(b)) or substantially modifies them (art. 18); site-employer use duties are not stated.",
+            "blind": true
+          },
+          "notes": "Annex VI points 1, 4.1 and 5 and art. 24(1)-(3) checked; module A carries no notified-body number (art. 24(3) refers only to art. 25(2)(a)-(c) and 25(3)(b)-(d)); module C record lk-7df71b86 and Directive record lk-6ad58e63 are not duplicates."
+        },
+        {
+          "propositionId": "lk-23b12f89-dc46-4603-8cee-d873e3af4329",
+          "inputSha256": "29ef57c8b787a7949deeaec7c2098f38486e9724944693be5c6c006486917147",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "English language version of Regulation (EU) 2023/1230 not archived; Dutch consolidated text of 27 July 2026 (M1, M2, C1, C2) read."
+          ],
+          "attestation": {
+            "propositionSha256": "29ef57c8b787a7949deeaec7c2098f38486e9724944693be5c6c006486917147",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 2023/1230 applies directly in Belgium from 20 January 2027 (art. 54); a Belgian construction company is bound only where it is a manufacturer, including one that makes lifting products for its own use (art. 3(18)(b)) or substantially modifies them (art. 18); site-employer use duties are not stated.",
+            "blind": true
+          },
+          "notes": "Historical compound record kept as SPLIT; its two rules of Annex III 4.1.2.5(c) are covered exactly by successors lk-72f1bc73 and lk-e9761e55; content unchanged and not to be cited."
+        },
+        {
+          "propositionId": "lk-2fe4cd3b-ad5e-46f4-bdf7-d1da90d9d5bd",
+          "inputSha256": "ed4cacb8b212b95a15413edbf6e9485b879febc8a2e42b7394c469ee01260cbe",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "English language version of Regulation (EU) 2023/1230 not archived; Dutch consolidated text of 27 July 2026 (M1, M2, C1, C2) read."
+          ],
+          "attestation": {
+            "propositionSha256": "ed4cacb8b212b95a15413edbf6e9485b879febc8a2e42b7394c469ee01260cbe",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 2023/1230 applies directly in Belgium from 20 January 2027 (art. 54); a Belgian construction company is bound only where it is a manufacturer, including one that makes lifting products for its own use (art. 3(18)(b)) or substantially modifies them (art. 18); site-employer use duties are not stated.",
+            "blind": true
+          },
+          "notes": "Historical compound record kept as SPLIT; its two rules of Annex III 4.1.2.5(a) are covered exactly by successors lk-4e7ed8fe and lk-4a70ea7e; content unchanged and not to be cited."
+        },
+        {
+          "propositionId": "lk-4a70ea7e-858b-45cc-8899-8d24cc9a410f",
+          "inputSha256": "4b0a759e36a7e66744ee547b68b5a64da5e9ec3280d50e0d162b0cdfe4ca3c99",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "English language version of Regulation (EU) 2023/1230 not archived; Dutch consolidated text of 27 July 2026 (M1, M2, C1, C2) read."
+          ],
+          "attestation": {
+            "propositionSha256": "4b0a759e36a7e66744ee547b68b5a64da5e9ec3280d50e0d162b0cdfe4ca3c99",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 2023/1230 applies directly in Belgium from 20 January 2027 (art. 54); a Belgian construction company is bound only where it is a manufacturer, including one that makes lifting products for its own use (art. 3(18)(b)) or substantially modifies them (art. 18); site-employer use duties are not stated.",
+            "blind": true
+          },
+          "notes": "Annex III 4.1.2.5(a) second sentence verified; the 4.1.2.4 adjustable-installation exception correctly kept out; atomic; no active duplicate found."
+        },
+        {
+          "propositionId": "lk-4e7ed8fe-b340-4825-a568-2af5ab4f3aa4",
+          "inputSha256": "a97dc43d0d295a4dbc125d1da405991d9bb52a6008a04e2f08fe788e24658e78",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d5eb110efd7488dd3ad4f43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f37b26ad2cd5044b3162bb03",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "English language version of Regulation (EU) 2023/1230 not archived; Dutch consolidated text of 27 July 2026 (M1, M2, C1, C2) read."
+          ],
+          "attestation": {
+            "propositionSha256": "a97dc43d0d295a4dbc125d1da405991d9bb52a6008a04e2f08fe788e24658e78",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 2023/1230 applies directly in Belgium from 20 January 2027 (art. 54); a Belgian construction company is bound only where it is a manufacturer, including one that makes lifting products for its own use (art. 3(18)(b)) or substantially modifies them (art. 18); site-employer use duties are not stated.",
+            "blind": true
+          },
+          "notes": "Annex III 4.1.2.5(a) first sentence, 4.1.1(c) definition and 6.1.1 doubling verified; 'as a rule 5' stated as non-absolute; 4.1.2.4 and 4.1.2.5(f) correctly excluded; no active duplicate found."
+        },
+        {
+          "propositionId": "lk-594a9f13-c4b1-4473-89d4-154db9b3cad2",
+          "inputSha256": "fe755fa69df96f11507598543e08eb7e7f3199fe51c32824f63b9bae17c30f58",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "The record is kind 'exception' (permission to drive without a card) but has no EXCEPTION_TO edge to the rule it relaxes; the active record lk-c8e4a5d2-8b19-4f37-9ca0-6e32f7b815d4 states the art. 34(1) duty to use driver cards or recording sheets for every day of driving.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Consider an EXCEPTION_TO relationship to lk-c8e4a5d2-8b19-4f37-9ca0-6e32f7b815d4 with its digest, after checking that record states art. 34(1).",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0af81d151156b3b8cc50725d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9f04403be525c3644a10137e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 165/2014: no consolidated text later than 31 December 2024 is archived; the archived consolidation includes amendments M1 (Regulation (EU) 2020/1054) and M2 (Regulation (EU) 2024/1230); later amendments could not be excluded.",
+            "Regulation (EC) 561/2006 scope and exemptions not read for this package."
+          ],
+          "attestation": {
+            "propositionSha256": "fe755fa69df96f11507598543e08eb7e7f3199fe51c32824f63b9bae17c30f58",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 165/2014 applies directly in Belgium to drivers of vehicles within the scope of Regulation (EC) 561/2006 (art. 3), which can include construction company goods vehicles; scope for a given journey is not established.",
+            "blind": true
+          },
+          "notes": "Art. 29(4)-(5) verified in the 31.12.2024 consolidation; permission, 15 calendar days, return-to-undertaking extension and proof proviso match; art. 35(2) correctly left to lk-9e936f87."
+        },
+        {
+          "propositionId": "lk-72f1bc73-57ad-4dca-a50b-771368c78c4a",
+          "inputSha256": "02851353c2109edd5925a6bc0e54f597199270a61ee27e0a3bbcd092eae16947",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66e9b21b2aecce1ee3e7ffb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f35c1dd7ba5047ff85262872",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d5eb110efd7488dd3ad4f43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f37b26ad2cd5044b3162bb03",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "English language version of Regulation (EU) 2023/1230 not archived; Dutch consolidated text of 27 July 2026 (M1, M2, C1, C2) read."
+          ],
+          "attestation": {
+            "propositionSha256": "02851353c2109edd5925a6bc0e54f597199270a61ee27e0a3bbcd092eae16947",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 2023/1230 applies directly in Belgium from 20 January 2027 (art. 54); a Belgian construction company is bound only where it is a manufacturer, including one that makes lifting products for its own use (art. 3(18)(b)) or substantially modifies them (art. 18); site-employer use duties are not stated.",
+            "blind": true
+          },
+          "notes": "Annex III 4.1.2.5(c) first three sentences, 4.1.1(c) and 6.1.1 verified; conditions and higher-value rule correctly stated; no active duplicate found."
+        },
+        {
+          "propositionId": "lk-9e936f87-e2d8-4f17-8f16-854c31030895",
+          "inputSha256": "44cf920cd95d84386aa8fd815f6fb9a8a217de19058985004d0c3d90120a57da",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-df2db74d0b8b34e1e274e169",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ec7c391134630582e6f1f026",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-74dceaf0e2e68304a6702714",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 165/2014: no consolidated text later than 31 December 2024 is archived; the archived consolidation includes amendments M1 (Regulation (EU) 2020/1054) and M2 (Regulation (EU) 2024/1230); later amendments could not be excluded.",
+            "Regulation (EC) 561/2006 scope and exemptions not read for this package."
+          ],
+          "attestation": {
+            "propositionSha256": "44cf920cd95d84386aa8fd815f6fb9a8a217de19058985004d0c3d90120a57da",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 165/2014 applies directly in Belgium to drivers of vehicles within the scope of Regulation (EC) 561/2006 (art. 3), which can include construction company goods vehicles; scope for a given journey is not established.",
+            "blind": true
+          },
+          "notes": "Art. 35(2)(a)-(b) and art. 34(5)(b)(ii)-(iv) verified; duty applies whenever the card is damaged, defective, lost or stolen, independent of art. 29(5); atomic."
+        },
+        {
+          "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+          "inputSha256": "2ea0ad45ac4afb226c57832804e62e6c294ad09fad4659904aea42e6c1a6b5c9",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8d39a9e7e6dbd788df7ba00c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0af81d151156b3b8cc50725d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9f04403be525c3644a10137e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df2db74d0b8b34e1e274e169",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ec7c391134630582e6f1f026",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-74dceaf0e2e68304a6702714",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 165/2014: no consolidated text later than 31 December 2024 is archived; the archived consolidation includes amendments M1 (Regulation (EU) 2020/1054) and M2 (Regulation (EU) 2024/1230); later amendments could not be excluded.",
+            "Regulation (EC) 561/2006 scope and exemptions not read for this package."
+          ],
+          "attestation": {
+            "propositionSha256": "2ea0ad45ac4afb226c57832804e62e6c294ad09fad4659904aea42e6c1a6b5c9",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 165/2014 applies directly in Belgium to drivers of vehicles within the scope of Regulation (EC) 561/2006 (art. 3), which can include construction company goods vehicles; scope for a given journey is not established.",
+            "blind": true
+          },
+          "notes": "Historical compound record kept as SPLIT; art. 29(5) and art. 35(2) are covered by successors lk-594a9f13 and lk-9e936f87; content unchanged and not to be cited."
+        },
+        {
+          "propositionId": "lk-e9761e55-0872-46e9-b120-7ebc4dc83e3d",
+          "inputSha256": "d0da40ce0d70864553e73a80b3d15622e0f82de8211f1c2ac7eaf817681c38e8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-eb6494963134e48457d868aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49d3530850faec79943018a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b3ad709470042de5f5b142d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bca7cd1444230586cce761ad",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "English language version of Regulation (EU) 2023/1230 not archived; Dutch consolidated text of 27 July 2026 (M1, M2, C1, C2) read."
+          ],
+          "attestation": {
+            "propositionSha256": "d0da40ce0d70864553e73a80b3d15622e0f82de8211f1c2ac7eaf817681c38e8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Regulation (EU) 2023/1230 applies directly in Belgium from 20 January 2027 (art. 54); a Belgian construction company is bound only where it is a manufacturer, including one that makes lifting products for its own use (art. 3(18)(b)) or substantially modifies them (art. 18); site-employer use duties are not stated.",
+            "blind": true
+          },
+          "notes": "Annex III 4.1.2.5(c) last sentence verified, including both permitted locations; atomic; no active duplicate found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 17.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 9.4
+        }
+      ],
+      "notes": "Blind final review against the archived Dutch consolidations (2023/1230 of 27.07.2026; 165/2014 of 31.12.2024) read in full for the relevant articles and annexes. No MAJOR or CRITICAL finding; three MINOR points."
+    }
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "createdAt": "2026-12-26T05:23:48Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
