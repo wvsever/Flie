@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7b8d133285a54f4e7b95d108",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3b7e8085dc1fc615ad708b37df197672408a19b6",
+  "startedAt": "2026-12-26T08:24:49Z",
+  "completedAt": "2026-12-26T08:30:20Z",
+  "assigned": [
+    "lk-e69b5b19-7c94-4d96-b9e5-4fd963ef5018",
+    "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+    "lk-e69b5b1f-7c94-4d96-b9e5-4fd963ef501e",
+    "lk-e69b5b20-7c94-4d96-b9e5-4fd963ef501f",
+    "lk-e69b5b21-7c94-4d96-b9e5-4fd963ef5020",
+    "lk-e69b5b22-7c94-4d96-b9e5-4fd963ef5021",
+    "lk-e69b5b23-7c94-4d96-b9e5-4fd963ef5022",
+    "lk-e69b5b24-7c94-4d96-b9e5-4fd963ef5023",
+    "lk-e69b5b25-7c94-4d96-b9e5-4fd963ef5024",
+    "lk-e69b5b27-7c94-4d96-b9e5-4fd963ef5026"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e69b5b19-7c94-4d96-b9e5-4fd963ef5018",
+      "inputSha256": "4d6eaa38e551dfc219c111f625f474cc74de52a1b89a950d00a91999dcfb24a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Annex II 2.4 applies through Article 25(6) (as amended by Regulation 2024/2865, applying to mixtures containing the Part 2 substances whatever their classification). The record does not mention the linked labelling derogations: Article 29 with Annex I 1.5.1 (fold-out/tie-on labels) and Annex I 1.5.2.4.1(c) (inner packaging of at most 10 ml inside a compliant outer packaging, only for mixtures not classified in the listed classes, which excludes respiratory sensitisers).",
+          "proposedCorrection": "Add a limitation or exception citing Article 25(6), Article 29 and Annex I 1.5.1/1.5.2.4.1(c) of the archived 1 July 2026 consolidation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106f9f5a605d16125a55633d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd0ed5b48853f9812d028a62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c106d4462bde3b3b7daf2d45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4d6eaa38e551dfc219c111f625f474cc74de52a1b89a950d00a91999dcfb24a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "EUH204 wording and the 'unless already indicated' condition match Annex II 2.4 (unamended, ▼B) in the 1 July 2026 consolidation; Regulation 2024/2865 and 2025/2439 do not amend point 2.4. No other active record states EUH204 for Annex II 2.4."
+    },
+    {
+      "propositionId": "lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019",
+      "inputSha256": "372c15148872c01f0650fa893205fdb7e93c2952150a626978a385f04a73fc85",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "True duplicate: the only rule stated (EUH208 may be omitted for the substance concerned where the mixture is labelled under point 2.4 or 2.5) is already stated, from the same sentence of p-899ba0dd3f34f17e0d10ad56, as the exception of active record lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a, which also carries the EUH208 obligation it qualifies.",
+          "proposedCorrection": "Merge into lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a (keep that record) and mark this record MERGED with a successor edge.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The title 'sensitising substances supplementary labelling' suggests the whole of point 2.8, while the record covers only the permissive EUH208 omission.",
+          "proposedCorrection": "If retained, retitle to the EUH208 omission where the mixture is labelled under point 2.4 or 2.5.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-899ba0dd3f34f17e0d10ad56",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b859f2b7816a2246894d8802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "372c15148872c01f0650fa893205fdb7e93c2952150a626978a385f04a73fc85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "Quote and reading are correct (▼M12 sentence of Annex II 2.8); disposition is MERGE only because the rule duplicates lk-f7ac6c0b-8d95-4ea7-aaf6-3ae074f0610a."
+    },
+    {
+      "propositionId": "lk-e69b5b1f-7c94-4d96-b9e5-4fd963ef501e",
+      "inputSha256": "fd31c220696406277c75dfad4a23bafcd33095be7b4c7ba4c4936a64c3d7eccf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fff14ff085951ee329b2d473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b469c6ed6ddff88836564fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6175e4918db0aae39a98f2b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fd31c220696406277c75dfad4a23bafcd33095be7b4c7ba4c4936a64c3d7eccf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "NL row of the EUH201/201A table in Annex III Part 3 is quoted exactly and matches the Annex II 2.1 Dutch wording; Article 25(6) requires Part 3 wording. Combined EUH201/EUH201A string mirrors the table; the action asks to pick the variant."
+    },
+    {
+      "propositionId": "lk-e69b5b20-7c94-4d96-b9e5-4fd963ef501f",
+      "inputSha256": "7847d5c46cdb68fec7276657e9d2f0b8be748f11599c9c5a0a2f5bc1a7d76025",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6175e4918db0aae39a98f2b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fff14ff085951ee329b2d473",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38794e193aacf59316b6e429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffc0f3590158c7e51d0f438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01b63d64d35d06bd826c7a10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7847d5c46cdb68fec7276657e9d2f0b8be748f11599c9c5a0a2f5bc1a7d76025",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "FR row of the EUH202 table in Annex III Part 3 quoted exactly. Not a duplicate of the Annex II 2.2 obligation record lk-f7ac6c08-8d95-4ea7-aaf6-3ae074f06107, which records the obligation and Dutch wording."
+    },
+    {
+      "propositionId": "lk-e69b5b21-7c94-4d96-b9e5-4fd963ef5020",
+      "inputSha256": "1d31ff04fbf5dffc09a1cf3407e5aa47d5f1a5d30a8c3c5547ea6b37784fdb91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c19dad646279121077cda98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d8087c1851dfc3386961632",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-017c1742d269b2140b8e8841",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1d31ff04fbf5dffc09a1cf3407e5aa47d5f1a5d30a8c3c5547ea6b37784fdb91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "Annex IV Table 6.2 P251 (▼M4) wording and assignment to aerosols categories 1, 2 and 3 confirmed; no later amendment in the archived consolidation or in 2024/2865."
+    },
+    {
+      "propositionId": "lk-e69b5b22-7c94-4d96-b9e5-4fd963ef5021",
+      "inputSha256": "7c8d84273a7deaa6996f36b29f0f8ac8963f03a588b9623edd62f1ad844e95f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c946bf293af6800b68d8551",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b918ac944b9370e7e20fa24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca1832bf6e0daeaaa5becd1f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7c8d84273a7deaa6996f36b29f0f8ac8963f03a588b9623edd62f1ad844e95f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "Annex IV P211 (▼M4) wording confirmed, assigned to aerosols categories 1 and 2 only; the record defers category checks to the limitation."
+    },
+    {
+      "propositionId": "lk-e69b5b23-7c94-4d96-b9e5-4fd963ef5022",
+      "inputSha256": "56fe542ef74e7af43182596db0b9aa30daadc1ccb778edb9251b71a8f6b01334",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca1832bf6e0daeaaa5becd1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c946bf293af6800b68d8551",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d8087c1851dfc3386961632",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "56fe542ef74e7af43182596db0b9aa30daadc1ccb778edb9251b71a8f6b01334",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "Annex IV P223 (▼M12) wording confirmed for water-reactive categories 1 and 2, used where emphasis of the hazard statement is deemed necessary; the record says 'where assigned' and refers to the selection conditions."
+    },
+    {
+      "propositionId": "lk-e69b5b24-7c94-4d96-b9e5-4fd963ef5023",
+      "inputSha256": "c50d25a38ec60b08750feb36bf5a64bacfd079d8a282f81ffae8cc4a59fa3d34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-017c1742d269b2140b8e8841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c19dad646279121077cda98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0f6b1d98a007ff485762545",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c50d25a38ec60b08750feb36bf5a64bacfd079d8a282f81ffae8cc4a59fa3d34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "Annex IV P270 wording confirmed (acute oral 1-4, acute dermal 1-2, lactation, STOT SE 1-2, STOT RE 1)."
+    },
+    {
+      "propositionId": "lk-e69b5b25-7c94-4d96-b9e5-4fd963ef5024",
+      "inputSha256": "6edd9c3de9d4f7698edf251ab44b5155ecfd2397701b9aec4571a30e3c22d90e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The quoted condition is the skin corrosion 1A/1B/1C row of P280 in Annex IV Table 6.2, but neither title nor action names P280, and the action merges the mandatory selection (gloves/clothing and eye/face protection) with the optional further specification of the type of protection ('kan').",
+          "proposedCorrection": "Name P280 and skin corrosion 1A/1B/1C in the title; state that the supplier must specify gloves/clothing and eye/face protection and may further specify the type.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e0cb3aaa7e42c5d94519f43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0f6b1d98a007ff485762545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8059c4014a72371ac2c05d87",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6edd9c3de9d4f7698edf251ab44b5155ecfd2397701b9aec4571a30e3c22d90e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "Quote matches the P280 condition column for skin corrosion (▼M19 entry); actor text bounds it to skin corrosion. No duplicate found."
+    },
+    {
+      "propositionId": "lk-e69b5b27-7c94-4d96-b9e5-4fd963ef5026",
+      "inputSha256": "edfcc851f8590a58c46c40212e168516b14f0ab32b9cba92281a045665d669e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7087a1f822f460abb6f42631",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67f46975c306a76f96a25d43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b3355eee7dfeec6b5a7846",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "edfcc851f8590a58c46c40212e168516b14f0ab32b9cba92281a045665d669e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLP is a directly applicable EU regulation in force in Belgium; it binds a Belgian construction company only where it places the mixture on the market as a supplier, otherwise the label content is information received from the supplier.",
+        "blind": true
+      },
+      "notes": "Annex IV Table 6.3 P310 (▼M4) condition quoted exactly. Not a duplicate of lk-b264e19b-33b9-4eba-b1df-e99fc4a96276, which covers the separate combined entry P301 + P310."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3b7e8085dc1fc615ad708b37df197672408a19b6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.2
+    }
+  ],
+  "notes": "Read the archived CLP Dutch consolidation of 1 July 2026 (Articles 1, 17-25, 29; Annex I 1.5; Annex II Part 2; Annex III Part 3; Annex IV Tables 6.2-6.3) and checked Regulation 2024/2865 and 2025/2439 for amendments to these points (none to Annex II Part 2 points, Annex III or Annex IV). Duplicate search across propositions/ by quote, statement code and passage ID.",
+  "effort": {
+    "toolCalls": 40
+  }
+}
