@@ -26,13 +26,26 @@ jobs:
       actions: write
       checks: read
     steps:
+      # Only one worker runs at a time, so a stalled download stops every merge. Git gives up
+      # after a minute without data, but that limit does not cover opening the connection: there
+      # curl waits five minutes. So a first attempt that hangs is cut off and made once more.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
         with:
           ref: main
           persist-credentials: false
-        # Only one worker runs at a time, so a stalled download stops every merge. Git gives up
-        # after a minute without data and the action tries again (three attempts).
-        timeout-minutes: 5
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+          GIT_HTTP_LOW_SPEED_TIME: '60'
+      - name: Check out main again after a failed or stalled first attempt
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+        timeout-minutes: 3
         env:
           GIT_HTTP_LOW_SPEED_LIMIT: '1000'
           GIT_HTTP_LOW_SPEED_TIME: '60'
