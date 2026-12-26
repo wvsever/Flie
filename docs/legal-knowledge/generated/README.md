@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1427. Passage ranges: 179074.
+Sources: 1431. Passage ranges: 179373.
 
 ## Extraction status
 
-- EXTRACTED: 1396
+- EXTRACTED: 1400
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -577,6 +577,7 @@ Sources: 1427. Passage ranges: 179074.
 | [Civil Code Book 8 (evidence), act of 13 April 2019, consolidated](sources/civil-code-book-8-evidence-2019.md) | VERIFIED | EXTRACTED | 66 |
 | [Royal decree of 15 May 2024 implementing articles 24, 25, 31 and 37 of the Programme Act of 26 December 2022 (registration of presence for cleaning, in force 1 September 2024), Justel consolidated text](sources/cleaning-attendance-royal-decree-2024.md) | VERIFIED | EXTRACTED | 29 |
 | [Act of 5 December 1968 on collective labour agreements and joint committees, consolidated](sources/collective-agreements-act-1968.md) | VERIFIED | EXTRACTED | 102 |
+| [Royal decree of 26 March 2024 amending the Codex on well-being at work as regards the common internal service for prevention and protection at work (book II, title 2), NUMAC 2024201646, Gazette of 2 May 2024](sources/common-internal-prevention-service-royal-decree-2024-03-26.md) | VERIFIED | EXTRACTED | 33 |
 | [Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch)](sources/constitutional-court-special-act-1989-01-06.md) | VERIFIED | EXTRACTED | 205 |
 | [Royal decree of 7 June 2013 under art. 337/2, § 3 of the Programme Act (I) of 27 December 2006 setting the criteria for the nature of the labour relationship in certain immovable works; text as published in the Gazette of 25 June 2013](sources/construction-labour-relations-royal-decree-2013-06-07.md) | VERIFIED | EXTRACTED | 8 |
 | [Act of 9 May 2019 on the compulsory professional liability insurance of architects, surveyors, safety and health coordinators and other construction service providers, consolidated](sources/construction-liability-insurance-act-2019.md) | VERIFIED | EXTRACTED | 60 |
@@ -880,6 +881,8 @@ Sources: 1427. Passage ranges: 179074.
 | [Act of 17 July 2023 amending the Employment Contracts Act and the Work Rules Act on annual holiday and incapacity (art. 31/2)](sources/holiday-illness-act-2023-07-17.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 8 February 2023 amending the royal decree of 30 March 1967 on annual holidays of employees](sources/holiday-royal-decree-2023-02-08.md) | VERIFIED | EXTRACTED | 30 |
 | [Royal decree of 28 September 2023 amending arts. 46, 48 and 49 of the royal decree of 30 March 1967 on annual holidays of employees](sources/holiday-royal-decree-2023-09-28.md) | VERIFIED | EXTRACTED | 20 |
+| [Act of 20 March 2023 amending the Employment Contracts Act of 3 July 1978 to limit the duration of successive fixed-term and replacement contracts (art. 11quater), NUMAC 2023202193, Justel file 2023-03-20/08, Gazette of 28 April 2023](sources/incapacity-act-2023-03-20.md) | VERIFIED | EXTRACTED | 13 |
+| [Act of 19 December 2025 implementing a strengthened return-to-work policy in case of incapacity for work, NUMAC 2025009870, Gazette of 30 December 2025, consolidated with the acts of 22 February 2026 and 30 November 2026](sources/incapacity-return-to-work-act-2025-12-19.md) | VERIFIED | EXTRACTED | 78 |
 | [Income Tax Code 1992, Justel page: title and list of amending acts only, no article text (Justel stopped updating it in 2002)](sources/income-tax-code-1992.md) | RELATED_DOCUMENT_FOUND | EXTRACTED | 83 |
 | [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), all historical versions, FisconetPlus](sources/income-tax-code-art-154bis-historical.md) | VERIFIED | EXTRACTED | 42 |
 | [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), version for income 2025, FisconetPlus](sources/income-tax-code-art-154bis-income-2025.md) | VERIFIED | EXTRACTED | 1 |
@@ -1180,6 +1183,7 @@ Sources: 1427. Passage ranges: 179074.
 | [Royal decree of 30 June 1996 on the indication of prices of products and services and the order form (bestelbon), Justel consolidated text](sources/price-indication-order-form-royal-decree-1996-06-30.md) | VERIFIED | EXTRACTED | 41 |
 | [Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data, consolidated](sources/privacy-act-2018.md) | VERIFIED | EXTRACTED | 399 |
 | [Royal decree of 9 December 2026 amending the royal decrees of 18 April 2017 and 18 June 2017 on the award of public contracts in the classic and special sectors, as regards accessibility requirements, NUMAC 2026009496, Gazette of 18 December 2026, Codex document 1042601](sources/procurement-accessibility-amendment-royal-decree-2026-12-09.md) | VERIFIED | EXTRACTED | 47 |
+| [Royal decree of 22 June 2017 amending the royal decree of 14 January 2013 on the general rules for the execution of public contracts and setting the start date of the act of 16 February 2017, NUMAC 2017012261, Gazette of 27 June 2017; annex 1 (list of services) missing](sources/procurement-execution-amendment-royal-decree-2017-06-22.md) | VERIFIED | EXTRACTED | 175 |
 | [Royal decree of 4 September 2023 amending the royal decree of 14 January 2013 on the general execution rules of public contracts (performance bond) and the royal decree of 9 March 2022 on electronic invoicing, NUMAC 2023045155, Gazette of 21 September 2023, Codex document 1038848](sources/procurement-execution-amendment-royal-decree-2023-09-04.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 14 January 2013 on the general execution rules of public procurement contracts, Justel consolidated text](sources/procurement-execution-rules-2013.md) | VERIFIED | EXTRACTED | 589 |
 | [Act of 25 February 1991 on liability for defective products, Justel page (repealed from 1 January 2025 by the Act of 7 February 2024, Civil Code Book 6; title and amendment list only)](sources/product-liability-act-1991-02-25.md) | SUPERSEDED | EXTRACTED | 7 |
