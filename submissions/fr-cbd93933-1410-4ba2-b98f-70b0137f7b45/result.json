@@ -1,0 +1,774 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8090c2b43b6042f9a2f0902c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "startedAt": "2026-12-26T05:18:39Z",
+  "completedAt": "2026-12-26T05:28:39Z",
+  "assigned": [
+    "lk-06606e95-c01c-449c-804b-c7978491d6fa",
+    "lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f",
+    "lk-3cea8cff-72ff-411d-aee3-510ad9193933",
+    "lk-3e599a14-74a4-4a18-8af9-e2880215f5a4",
+    "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+    "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002",
+    "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912",
+    "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+    "lk-701232c8-d32c-4d21-894b-ed1a1836671c",
+    "lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef",
+    "lk-ec4f6e84-7a33-4b69-98a8-d7440ad4c748",
+    "lk-f18b2aac-101e-4421-a04d-9225c4a36db4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06606e95-c01c-449c-804b-c7978491d6fa",
+      "inputSha256": "6e42fa39708aee6cf9abb0cd9e4d38ab5abd09c6710bf211ec21eee813df9e10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 39, second paragraph, lets a bicycle-drawn trailer above 80 kg be used if it has a brake system that works automatically when the cyclist brakes; such use is no breach of art. 39 and does not trigger art. 40. Art. 35 likewise disapplies arts. 32-34 to folklore vehicles under conditions. Neither is mentioned; low construction relevance.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "Add to exceptions or a limitation that art. 39 second paragraph (braked trailer above 80 kg) and art. 35 (folklore vehicles, arts. 32-34) narrow the breaches that trigger art. 40.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd6762ca3144d028b8f36710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-620a91b8a870e2da896bd3db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba32058bcccd687d87b4572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0f2cf87c1dd2beaea7b65b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-744580074a94b9e2d2a27771",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12aea6a5af80fb8c9fb45508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b92dc41e6055b2e204862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e16fc07833258e45481ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a164929194ad5925de1c17d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dea17de37332e2a51b18339c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc9d0a9dc66e79cdca0c12f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f18b2aac-101e-4421-a04d-9225c4a36db4": "a8f0f96bf52cac96aa3ef582969afae76c58ce6b2440457e4acc2ecfb308d0d1"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 19 July 2024 and of 26 June 2026: not archived, consolidation relied on",
+        "Royal decree of 15 March 1968, mass provisions: only art. 1 is archived (vehicle-technical-royal-decree-1968)"
+      ],
+      "attestation": {
+        "propositionSha256": "6e42fa39708aee6cf9abb0cd9e4d38ab5abd09c6710bf211ec21eee813df9e10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies within the Flemish Region from 1 June 2027 to drivers of vehicles on the public road, including construction companies' vans, trucks and trailers; not yet in force on the review date.",
+        "blind": true
+      },
+      "notes": "Art. 40 wording, trigger (arts. 30-34, 39 and the 1968 mass rules), actor and consequence match the text; arts. 47-49 exceptions correct; entry into force 1 June 2027 per art. 62 as amended. One rule. Read the whole archived Justel text of the Flemish traffic regulation (arts. 1-63, art. 62 as amended by the decree of 26 June 2026) and the archived start-date decree of 26 June 2026."
+    },
+    {
+      "propositionId": "lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f",
+      "inputSha256": "eb4e3e4a21fd7067b935d38878515bea5f3dd542e41ad252241d0eae6a8001ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d29ffd2058d82c605b74d2fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffbe15065f518d591668aab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622e3560f43484b167742bcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5735a62f2d011337dc9263ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a16a19c987c1fa0c7b6c80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c6865e04b44c6768b848751",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c3203adb749151dfa997634",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 30 October 2020 on recognition of escort companies and escorts: not archived",
+        "Enforcement decree on special road transport referred to in art. 14 (entry into force): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "eb4e3e4a21fd7067b935d38878515bea5f3dd542e41ad252241d0eae6a8001ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to users of exceptional transport in the Flemish Region, such as construction companies moving oversized machinery; legal force is bounded by the archived 'onbepaald' entry-into-force note.",
+        "blind": true
+      },
+      "notes": "Art. 7 §§ 1-4 thresholds (bounds and exclusive/inclusive limits), number of escort vehicles, positions and the § 4 safety departure match the text; art. 12 agricultural derogation (excluding § 2, 5°-7°) correctly stated; art. 6/1 left to its own record. One threshold rule of one article. No duplicate found. Read the whole archived Justel text of the 2013 exceptional-transport decree (arts. 1-15, NL; FR header checked for the same update date 8 December 2020)."
+    },
+    {
+      "propositionId": "lk-3cea8cff-72ff-411d-aee3-510ad9193933",
+      "inputSha256": "9d2fca3a039a75d8dd6f1f46bf7339661e5cdbf67487bcfac20a612d62cfcacd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b532059e6d54b9b4ddcafe63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d29ffd2058d82c605b74d2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fffbe15065f518d591668aab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f": "eb4e3e4a21fd7067b935d38878515bea5f3dd542e41ad252241d0eae6a8001ae"
+      },
+      "unreadSources": [
+        "Flemish government decree of 30 October 2020 on recognition of escort companies and escorts: not archived",
+        "Enforcement decree on special road transport referred to in art. 14 (entry into force): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "9d2fca3a039a75d8dd6f1f46bf7339661e5cdbf67487bcfac20a612d62cfcacd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to users of exceptional transport in the Flemish Region, such as construction companies moving oversized machinery; legal force is bounded by the archived 'onbepaald' entry-into-force note.",
+        "blind": true
+      },
+      "notes": "Art. 6/1 three cumulative conditions, link to art. 7 and insertion by BVR 2020-10-30/20 art. 37 with Inwerkingtreding 01-04-2022 match the archive. Recognition decree unread and bounded as unknown. Read the whole archived Justel text of the 2013 exceptional-transport decree (arts. 1-15, NL; FR header checked for the same update date 8 December 2020)."
+    },
+    {
+      "propositionId": "lk-3e599a14-74a4-4a18-8af9-e2880215f5a4",
+      "inputSha256": "c5c778dcff7881185920b5bc64e93cad39500addf826822e82217a5c1dabb4ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-408546f03c1f8cc302c87c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf9c4c7d1ef43d4e9de7ff64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec423a4ba8dc35193e783f2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6762ca3144d028b8f36710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-620a91b8a870e2da896bd3db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba32058bcccd687d87b4572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dea17de37332e2a51b18339c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b92dc41e6055b2e204862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e16fc07833258e45481ac0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 19 July 2024 and of 26 June 2026: not archived, consolidation relied on"
+      ],
+      "attestation": {
+        "propositionSha256": "c5c778dcff7881185920b5bc64e93cad39500addf826822e82217a5c1dabb4ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies within the Flemish Region from 1 June 2027 to drivers of vehicles on the public road, including construction companies' vans, trucks and trailers; not yet in force on the review date.",
+        "blind": false
+      },
+      "notes": "Historical record kept unchanged with lifecycle SPLIT and successor edges to lk-f18b2aac and lk-06606e95, as the atomicity probe requires; its quotations and claims match arts. 30, 40 and 47. The successors carry the corrected content. Blind false: the record's own lifecycle reason and improvement note state a prior atomicity conclusion on it. Read the whole archived Justel text of the Flemish traffic regulation (arts. 1-63, art. 62 as amended by the decree of 26 June 2026) and the archived start-date decree of 26 June 2026."
+    },
+    {
+      "propositionId": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+      "inputSha256": "c64628e1d963296db5ed7fef9a06a0c10afff6f8a96c25fe35b7ad1b817b8976",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 23: where an electronic plate-based control system is used, the special arrangement for limited parking is checked on the number plate and no municipal or disability parking card needs to be displayed; the record states the card is then displayed. Art. 24 (wheel clamp on breach of section 3) and art. 48 (priority vehicles) are also not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 23 as a qualification of the card-display duties in the art. 16 exceptions, and art. 24 (wheel clamp) and art. 48 as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-003eca83c7e198d963db56df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7cb2155b23c965f37f6604c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9edebcbea145579c61781777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ce302adbbd2f976e6f4d26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1483b934767d3b19ea2a7a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8a008e66fd5a1d3ccb91c78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-908e323813b6c59e95cc188f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fb2cb7002d4127b641444e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-744580074a94b9e2d2a27771",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12aea6a5af80fb8c9fb45508",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 19 July 2024 and of 26 June 2026: not archived, consolidation relied on",
+        "Royal decree of 18 April 1974 on public holidays (definition of working day): not archived with this source; municipal parking regulations: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c64628e1d963296db5ed7fef9a06a0c10afff6f8a96c25fe35b7ad1b817b8976",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies within the Flemish Region from 1 June 2027 to drivers of vehicles on the public road, including construction companies' vans, trucks and trailers; not yet in force on the review date.",
+        "blind": true
+      },
+      "notes": "Arts. 14-16 (scope signs, default 9-18 h on working days, two hours, disc display and setting, art. 16 §§ 1-3) and art. 19 § 1 second paragraph match the text. One parking-disc regime with its exceptions. Read the whole archived Justel text of the Flemish traffic regulation (arts. 1-63, art. 62 as amended by the decree of 26 June 2026) and the archived start-date decree of 26 June 2026."
+    },
+    {
+      "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002",
+      "inputSha256": "d9febf805f2de0b83b0663719e2cef3776a2a69328c3d192e36717619962908d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6c4230d14cc18760e6902c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da71c7dfde916c5deccfc776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-405db8705bb88fbe72bb0fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ead12ac5d76b15863689d31b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667c3011a2b3a46e4605904e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6aabadef603f58ecdcb8b14c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2020/1054: not archived; the date the 2014 wording ceased to apply stays unknown, as the record states"
+      ],
+      "attestation": {
+        "propositionSha256": "d9febf805f2de0b83b0663719e2cef3776a2a69328c3d192e36717619962908d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU regulation directly applicable in Belgium; the tools-of-trade exemption history concerns construction firms' vehicles up to 7.5 t.",
+        "blind": true
+      },
+      "notes": "Art. 45(1) of Regulation 165/2014 inserts point (a bis) in the quoted wording; art. 48 applies art. 45 from 2 March 2015 and the rest from 2 March 2016; the 31 December 2024 consolidation of 561/2006 shows (a bis) under marker M3 (Regulation 2020/1054) with the craft-goods limb and not-for-hire condition. Historical amendment, not a duplicate of the current exemption lk-f5c2a876."
+    },
+    {
+      "propositionId": "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912",
+      "inputSha256": "aadf4f98d876bd5a165c6557ed011f45fd2dd9f61a74550a9394a8b8d66fe635",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "From 1 June 2027 art. 5 of the Flemish traffic regulation makes road users follow immediately the directions of traffic coordinators and escorts of exceptional vehicles (art. 1, 5° and 6° of this decree), prescribes a disc with sign C3 or the red light to stop or divert traffic, and a retroreflective vest. This counterpart of the art. 10 powers is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation noting art. 5 of the Flemish traffic regulation (from 1 June 2027) as the road-user duty and the means (C3 disc or red light, vest) for these directions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eb248211980f1f29b602aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5735a62f2d011337dc9263ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a16a19c987c1fa0c7b6c80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 30 October 2020 on recognition of escort companies and escorts: not archived",
+        "Enforcement decree on special road transport referred to in art. 14 (entry into force): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "aadf4f98d876bd5a165c6557ed011f45fd2dd9f61a74550a9394a8b8d66fe635",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to users of exceptional transport in the Flemish Region, such as construction companies moving oversized machinery; legal force is bounded by the archived 'onbepaald' entry-into-force note.",
+        "blind": true
+      },
+      "notes": "Art. 10 duty and four powers match the text and are kept distinct as duty and powers of one actor; art. 12 derogation correct; police escort above 70 km/h correctly left to art. 6. Read the whole archived Justel text of the 2013 exceptional-transport decree (arts. 1-15, NL; FR header checked for the same update date 8 December 2020)."
+    },
+    {
+      "propositionId": "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+      "inputSha256": "dd705bdaa9d9b72265e5f4075cf282b4a053be69d731b6a47b1c3c53163eefce",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record joins the user's own duty to designate the traffic coordinator in writing by name (art. 8, first paragraph, second sentence) with the coordinator's duties to lead, instruct, follow the route, report obstacles and check before departure (arts. 8-9), and with the escorts' duty to work under the coordinator's directions. The actor field names these different actors. For a construction company as user, the written designation is a distinct, separately actionable obligation, so the record is not one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e7",
+            "e10",
+            "e11",
+            "e2",
+            "e8",
+            "e3",
+            "e9",
+            "e4"
+          ],
+          "proposedCorrection": "Split into (a) the user's duty to designate the traffic coordinator in writing by name (art. 8, e1, with the art. 1, 5° definition) and (b) the coordinator's duties under arts. 8-9 with the departure condition; keep the escort's subordination as context of (b) or its own record; keep this record as SPLIT history.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-622e3560f43484b167742bcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c29bf470229fe4df0787f386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eb248211980f1f29b602aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5735a62f2d011337dc9263ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a16a19c987c1fa0c7b6c80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c6865e04b44c6768b848751",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c3203adb749151dfa997634",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 30 October 2020 on recognition of escort companies and escorts: not archived",
+        "Enforcement decree on special road transport referred to in art. 14 (entry into force): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "dd705bdaa9d9b72265e5f4075cf282b4a053be69d731b6a47b1c3c53163eefce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to users of exceptional transport in the Flemish Region, such as construction companies moving oversized machinery; legal force is bounded by the archived 'onbepaald' entry-into-force note.",
+        "blind": true
+      },
+      "notes": "Quotations and the art. 12 derogation are accurate; only atomicity blocks. Read the whole archived Justel text of the 2013 exceptional-transport decree (arts. 1-15, NL; FR header checked for the same update date 8 December 2020)."
+    },
+    {
+      "propositionId": "lk-701232c8-d32c-4d21-894b-ed1a1836671c",
+      "inputSha256": "d114330528e8ee20f53898d73f483aa3325da8d5936dd3c30605035b5f9d6485",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d29ffd2058d82c605b74d2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fffbe15065f518d591668aab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622e3560f43484b167742bcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b532059e6d54b9b4ddcafe63",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 30 October 2020 on recognition of escort companies and escorts: not archived",
+        "Enforcement decree on special road transport referred to in art. 14 (entry into force): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d114330528e8ee20f53898d73f483aa3325da8d5936dd3c30605035b5f9d6485",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to users of exceptional transport in the Flemish Region, such as construction companies moving oversized machinery; legal force is bounded by the archived 'onbepaald' entry-into-force note.",
+        "blind": false
+      },
+      "notes": "Historical record kept unchanged with lifecycle SPLIT and successor edges to lk-1d59f05b and lk-3cea8cff; its quotations and thresholds match arts. 6/1 and 7. Blind false: the record's own lifecycle reason and improvement note state a prior atomicity conclusion on it. Read the whole archived Justel text of the 2013 exceptional-transport decree (arts. 1-15, NL; FR header checked for the same update date 8 December 2020)."
+    },
+    {
+      "propositionId": "lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef",
+      "inputSha256": "7c891b076bb8d81f0adbdc58cdec3fad462bf2926adaee34457b0289cc0cc1a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-622e3560f43484b167742bcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c29bf470229fe4df0787f386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eb248211980f1f29b602aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db9db0dceb81639ba56fbd9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 30 October 2020 on recognition of escort companies and escorts: not archived",
+        "Enforcement decree on special road transport referred to in art. 14 (entry into force): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7c891b076bb8d81f0adbdc58cdec3fad462bf2926adaee34457b0289cc0cc1a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to users of exceptional transport in the Flemish Region, such as construction companies moving oversized machinery; legal force is bounded by the archived 'onbepaald' entry-into-force note.",
+        "blind": false
+      },
+      "notes": "Historical record kept unchanged with lifecycle SPLIT and successor edges to lk-5f1be6f7 and lk-5a22ab92; quotations match arts. 8-10. The remaining atomicity defect is raised on successor lk-5f1be6f7. Blind false: the record's own lifecycle reason and improvement note state a prior atomicity conclusion on it. Read the whole archived Justel text of the 2013 exceptional-transport decree (arts. 1-15, NL; FR header checked for the same update date 8 December 2020)."
+    },
+    {
+      "propositionId": "lk-ec4f6e84-7a33-4b69-98a8-d7440ad4c748",
+      "inputSha256": "2515a30725faee990dec02786ac4391bf5f311c9a340e3d966e15944c8de7123",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-880abcc80da75f93798b6a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-687b9e156e44b1b8bedb8d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-003eca83c7e198d963db56df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dea17de37332e2a51b18339c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b92dc41e6055b2e204862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e16fc07833258e45481ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f066c1e4f190a0d71b46f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc1c75a2f5f2ae36dd0d734",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61227a9f347460675afb0e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a164929194ad5925de1c17d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc9d0a9dc66e79cdca0c12f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7cce2f204ad4694d0ea1408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 19 July 2024 and of 26 June 2026: not archived, consolidation relied on",
+        "Royal decree of 15 March 1968 speed limits for vehicles without suspension: only art. 1 is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2515a30725faee990dec02786ac4391bf5f311c9a340e3d966e15944c8de7123",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies within the Flemish Region from 1 June 2027 to drivers of vehicles on the public road, including construction companies' vans, trucks and trailers; not yet in force on the review date.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 1, 2° and 5°, the sign clause, § 2 (25 km/h) and the federal Code art. 40 § 2, 2° (works contractors' combinations) match the archived texts; arts. 47, 48 and 50 exceptions correct. One vehicle-type speed-limit rule. Read the whole archived Justel text of the Flemish traffic regulation (arts. 1-63, art. 62 as amended by the decree of 26 June 2026) and the archived start-date decree of 26 June 2026."
+    },
+    {
+      "propositionId": "lk-f18b2aac-101e-4421-a04d-9225c4a36db4",
+      "inputSha256": "a8f0f96bf52cac96aa3ef582969afae76c58ce6b2440457e4acc2ecfb308d0d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-408546f03c1f8cc302c87c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf9c4c7d1ef43d4e9de7ff64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec423a4ba8dc35193e783f2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dea17de37332e2a51b18339c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b92dc41e6055b2e204862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65e16fc07833258e45481ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a164929194ad5925de1c17d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9d0a9dc66e79cdca0c12f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the decree of 19 July 2024 and of 26 June 2026: not archived, consolidation relied on"
+      ],
+      "attestation": {
+        "propositionSha256": "a8f0f96bf52cac96aa3ef582969afae76c58ce6b2440457e4acc2ecfb308d0d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies within the Flemish Region from 1 June 2027 to drivers of vehicles on the public road, including construction companies' vans, trucks and trailers; not yet in force on the review date.",
+        "blind": true
+      },
+      "notes": "Art. 30 §§ 1-6 fully and accurately stated, actor as worded (§ 4 driver, otherwise passive); arts. 47-49 exceptions correct; art. 35 does not cover art. 30; consequence left to lk-06606e95. No duplicate active record found. Read the whole archived Justel text of the Flemish traffic regulation (arts. 1-63, art. 62 as amended by the decree of 26 June 2026) and the archived start-date decree of 26 June 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 17.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.4
+    }
+  ],
+  "notes": "Blind FINAL_REVIEW of the prepared bundle fr-994659f5-fb59-46b6-bf2c-6973fdbe3cff at 77b0ab43; all member digests recomputed on main and matching. Archived sources read locally from that commit."
+}
