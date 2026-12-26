@@ -1,0 +1,806 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-1a48ce9b-de5d-4622-921b-d213a0bba7a8",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3223,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-8090c2b43b6042f9a2f0902c",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+      "startedAt": "2026-12-26T05:18:39Z",
+      "completedAt": "2026-12-26T05:25:03Z",
+      "assigned": [
+        "lk-06606e95-c01c-449c-804b-c7978491d6fa",
+        "lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f",
+        "lk-3cea8cff-72ff-411d-aee3-510ad9193933",
+        "lk-3e599a14-74a4-4a18-8af9-e2880215f5a4",
+        "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+        "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002",
+        "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912",
+        "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+        "lk-701232c8-d32c-4d21-894b-ed1a1836671c",
+        "lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef",
+        "lk-ec4f6e84-7a33-4b69-98a8-d7440ad4c748",
+        "lk-f18b2aac-101e-4421-a04d-9225c4a36db4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-06606e95-c01c-449c-804b-c7978491d6fa",
+          "inputSha256": "6e42fa39708aee6cf9abb0cd9e4d38ab5abd09c6710bf211ec21eee813df9e10",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The limitation says the mass provisions of the royal decree of 15 March 1968 are 'not archived with this source'. That decree is archived in the repository as vehicle-technical-royal-decree-1968. The wording is not false, but it could suggest the text is unavailable.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say that the 1968 mass provisions are archived as vehicle-technical-royal-decree-1968 but were not read for this record."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bd6762ca3144d028b8f36710",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-620a91b8a870e2da896bd3db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ba32058bcccd687d87b4572",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f0f2cf87c1dd2beaea7b65b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-744580074a94b9e2d2a27771",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12aea6a5af80fb8c9fb45508",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b92dc41e6055b2e204862a2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-65e16fc07833258e45481ac0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a164929194ad5925de1c17d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dea17de37332e2a51b18339c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc9d0a9dc66e79cdca0c12f4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-f18b2aac-101e-4421-a04d-9225c4a36db4": "a8f0f96bf52cac96aa3ef582969afae76c58ce6b2440457e4acc2ecfb308d0d1"
+          },
+          "unreadSources": [
+            "Flemish traffic regulation (flemish-traffic-regulation-government-decree-2024-07-19): Official Gazette publication not checked; archived Justel consolidation updated to 10 July 2026 read in full for the cited articles, including art. 62 as amended (1 June 2027).",
+            "vehicle-technical-royal-decree-1968 (royal decree of 15 March 1968): archived but not read for this review; the mass and speed limits it sets are not verified."
+          ],
+          "attestation": {
+            "propositionSha256": "6e42fa39708aee6cf9abb0cd9e4d38ab5abd09c6710bf211ec21eee813df9e10",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Drivers of company vans, trucks and trailers in the Flemish Region are subject to art. 40 when the load or mass rules are breached.",
+            "blind": true
+          },
+          "notes": "Art. 40, first and second paragraphs, checked against the archived text, together with arts. 30-34, 38, 39, 47-49 and 62. The trigger, the duty to unload, unhitch or put away, the detention and the exemptions are stated correctly. The dependency on lk-f18b2aac is bound to its current digest. No duplicate ACTIVE record found."
+        },
+        {
+          "propositionId": "lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f",
+          "inputSha256": "eb4e3e4a21fd7067b935d38878515bea5f3dd542e41ad252241d0eae6a8001ae",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d29ffd2058d82c605b74d2fb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fffbe15065f518d591668aab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-622e3560f43484b167742bcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8db9db0dceb81639ba56fbd9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5735a62f2d011337dc9263ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-22a16a19c987c1fa0c7b6c80",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c6865e04b44c6768b848751",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c3203adb749151dfa997634",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish government decree on enforcement of the protection of road infrastructure in special road transport, to which art. 14 links entry into force: not archived; the decree's own entry into force is 'onbepaald' in Justel and was not established.",
+            "Flemish government decree of 30 October 2020 on recognition of escort companies and escorts (incl. its art. 3 insurance): not archived, not read."
+          ],
+          "attestation": {
+            "propositionSha256": "eb4e3e4a21fd7067b935d38878515bea5f3dd542e41ad252241d0eae6a8001ae",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies moving oversized plant or prefabricated elements in Flanders as users of exceptional transport must arrange the art. 7 escorts.",
+            "blind": true
+          },
+          "notes": "All art. 7 thresholds (\u00a7\u00a7 1-3), the positions, the \u00a7 4 derogation and the art. 12 derogation match the archived text. Boundaries such as '> 30 and <= 35 m' and the absence of an upper mass bound in \u00a7 1 are correct. The uncertain entry into force is properly kept as a limitation. No duplicate ACTIVE record found."
+        },
+        {
+          "propositionId": "lk-3cea8cff-72ff-411d-aee3-510ad9193933",
+          "inputSha256": "9d2fca3a039a75d8dd6f1f46bf7339661e5cdbf67487bcfac20a612d62cfcacd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b532059e6d54b9b4ddcafe63",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d29ffd2058d82c605b74d2fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fffbe15065f518d591668aab",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-1d59f05b-95ca-4b50-ad9b-47d8c304402f": "eb4e3e4a21fd7067b935d38878515bea5f3dd542e41ad252241d0eae6a8001ae"
+          },
+          "unreadSources": [
+            "Flemish government decree on enforcement of the protection of road infrastructure in special road transport, to which art. 14 links entry into force: not archived; the decree's own entry into force is 'onbepaald' in Justel and was not established.",
+            "Flemish government decree of 30 October 2020 on recognition of escort companies and escorts (incl. its art. 3 insurance): not archived, not read."
+          ],
+          "attestation": {
+            "propositionSha256": "9d2fca3a039a75d8dd6f1f46bf7339661e5cdbf67487bcfac20a612d62cfcacd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that needs an art. 7 escort for exceptional transport in Flanders may only use a recognised escort company.",
+            "blind": true
+          },
+          "notes": "Art. 6/1 and its three cumulative conditions are quoted correctly, with the 'or equivalent from another region' alternative for 1\u00b0 and 2\u00b0. The 1 April 2022 insertion date comes from the Justel annotation and is stated as such. The base decree's 'onbepaald' entry into force is flagged. The dependency on lk-1d59f05b is bound. No duplicate found."
+        },
+        {
+          "propositionId": "lk-3e599a14-74a4-4a18-8af9-e2880215f5a4",
+          "inputSha256": "c5c778dcff7881185920b5bc64e93cad39500addf826822e82217a5c1dabb4ed",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "INFO",
+              "path": "/lifecycle",
+              "explanation": "The record joins two rules: art. 30 and art. 40 (in /timing). This is already handled by the SPLIT lifecycle and the successors lk-f18b2aac and lk-06606e95, which are reviewed separately.",
+              "resolution": "RESOLVED"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/limitations/3",
+              "explanation": "The historical limitation says the royal decree of 3 June 2024 is not archived. It is archived as public-road-code-royal-decree-2024. The record is kept unchanged as history, so this is noted only.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-408546f03c1f8cc302c87c54",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bf9c4c7d1ef43d4e9de7ff64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec423a4ba8dc35193e783f2f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd6762ca3144d028b8f36710",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-620a91b8a870e2da896bd3db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ba32058bcccd687d87b4572",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dea17de37332e2a51b18339c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b92dc41e6055b2e204862a2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-65e16fc07833258e45481ac0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish traffic regulation (flemish-traffic-regulation-government-decree-2024-07-19): Official Gazette publication not checked; archived Justel consolidation updated to 10 July 2026 read in full for the cited articles, including art. 62 as amended (1 June 2027).",
+            "vehicle-technical-royal-decree-1968 (royal decree of 15 March 1968): archived but not read for this review; the mass and speed limits it sets are not verified."
+          ],
+          "attestation": {
+            "propositionSha256": "c5c778dcff7881185920b5bc64e93cad39500addf826822e82217a5c1dabb4ed",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Historical compound record on art. 30 load securing and art. 40 immobilisation, which apply to construction company vehicles in Flanders from 1 June 2027.",
+            "blind": false
+          },
+          "notes": "Historical SPLIT original. Its legal content matches arts. 30 and 40 of the archived text. The record's limitations contain an 'LR5 improvement' note describing what an earlier review led to, so I do not attest blindness."
+        },
+        {
+          "propositionId": "lk-4977cfdd-b8a7-4e7e-901c-8ffdb0bf8d43",
+          "inputSha256": "c64628e1d963296db5ed7fef9a06a0c10afff6f8a96c25fe35b7ad1b817b8976",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/1",
+              "explanation": "Art. 23 provides that where an electronic monitoring system based on the registration plate checks the special parking arrangement, no municipal parking card or disability card needs to be displayed. The art. 16 exceptions state the display duty without this qualification.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add art. 23: with plate-based electronic monitoring of the special arrangement, the municipal or disability parking card need not be displayed."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-003eca83c7e198d963db56df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b7cb2155b23c965f37f6604c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9edebcbea145579c61781777",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b2ce302adbbd2f976e6f4d26",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1483b934767d3b19ea2a7a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8a008e66fd5a1d3ccb91c78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-908e323813b6c59e95cc188f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5fb2cb7002d4127b641444e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-744580074a94b9e2d2a27771",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12aea6a5af80fb8c9fb45508",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish traffic regulation (flemish-traffic-regulation-government-decree-2024-07-19): Official Gazette publication not checked; archived Justel consolidation updated to 10 July 2026 read in full for the cited articles, including art. 62 as amended (1 June 2027).",
+            "Royal decree of 18 April 1974 on public holidays (referenced for 'werkdag'): not read.",
+            "Municipal parking regulations: not covered."
+          ],
+          "attestation": {
+            "propositionSha256": "c64628e1d963296db5ed7fef9a06a0c10afff6f8a96c25fe35b7ad1b817b8976",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Company vans of a construction company parked near sites in Flemish limited-parking zones are subject to the disc rules from 1 June 2027.",
+            "blind": false
+          },
+          "notes": "Arts. 14-16 and 19 \u00a7 1 checked against the archived text. The scope, the default hours (working days 9:00-18:00, two hours), the working-day definition, the disc duties and all three art. 16 exceptions are correct. Art. 24 (wheel clamp on a breach) is not stated; that is acceptable. No duplicate ACTIVE Flemish record found; the Brussels records are a different instrument. The record's limitations contain an 'LR5 improvement' note describing what an earlier review led to, so I do not attest blindness."
+        },
+        {
+          "propositionId": "lk-52d7f63b-13ac-49e2-b1e4-8cf053a90002",
+          "inputSha256": "d9febf805f2de0b83b0663719e2cef3776a2a69328c3d192e36717619962908d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a6c4230d14cc18760e6902c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da71c7dfde916c5deccfc776",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-405db8705bb88fbe72bb0fce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ead12ac5d76b15863689d31b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-667c3011a2b3a46e4605904e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6aabadef603f58ecdcb8b14c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6569e28506651d81ff2aa429",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-37b581470751bfb978f8e885",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2020/1054: not archived; the date from which the 2014 wording of Article 3(a bis) ceased to apply was not verified. EUR-Lex consolidations are not authentic; Official Journal not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "d9febf805f2de0b83b0663719e2cef3776a2a69328c3d192e36717619962908d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The tools-of-trade exemption history concerns construction companies' vans and light trucks up to 7.5 t carrying their own equipment.",
+            "blind": false
+          },
+          "notes": "Art. 45(1) of Regulation 165/2014 inserts point (a bis) as quoted. Art. 48 applies art. 45 from 2 March 2015. The 561/2006 consolidation of 31 December 2024 shows (a bis) replaced by M3 (2020/1054), with the craft-goods limb and the not-for-hire condition. The end date of the 2014 wording is correctly left UNKNOWN. Not a duplicate of lk-f5c2a876, which holds the current wording. The record's limitations contain an 'LR5 improvement' note describing what an earlier review led to, so I do not attest blindness."
+        },
+        {
+          "propositionId": "lk-5a22ab92-b7ca-43ce-b3ea-bae05c802912",
+          "inputSha256": "aadf4f98d876bd5a165c6557ed011f45fd2dd9f61a74550a9394a8b8d66fe635",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The art. 10 second-paragraph powers ('is bevoegd om') are recorded as a condition, labelled 'Powers (not duties)'. They are a separate permissive modality, not a condition of the first-paragraph duty. The text is correct, but the structure could be read as a condition.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Move the powers out of /conditions, for example into the action text as permissions or into a note, and keep the condition array for actual conditions."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8eb248211980f1f29b602aba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8db9db0dceb81639ba56fbd9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5735a62f2d011337dc9263ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-22a16a19c987c1fa0c7b6c80",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish government decree on enforcement of the protection of road infrastructure in special road transport, to which art. 14 links entry into force: not archived; the decree's own entry into force is 'onbepaald' in Justel and was not established."
+          ],
+          "attestation": {
+            "propositionSha256": "aadf4f98d876bd5a165c6557ed011f45fd2dd9f61a74550a9394a8b8d66fe635",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Escorts and traffic coordinators of exceptional transport for construction loads in Flanders have these duties and powers.",
+            "blind": true
+          },
+          "notes": "Art. 10 matches the archived text, including the at most 70 km/h limit for stopping traffic. The limitation that police escort is needed above 70 km/h (art. 6 \u00a7 1, 3\u00b0) is accurate. The art. 12 derogation is stated correctly. No duplicate found."
+        },
+        {
+          "propositionId": "lk-5f1be6f7-c108-483e-bd34-07280ebf60ad",
+          "inputSha256": "dd705bdaa9d9b72265e5f4075cf282b4a053be69d731b6a47b1c3c53163eefce",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/actor",
+              "explanation": "Art. 8, second sentence, puts the written designation of the coordinator on the user, while the rest of arts. 8-9 are duties of the coordinator and escorts. The actor field names both, so nothing is misread. A separate record for the user's designation duty would follow the one-actor rule more closely.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally split the user's duty to designate the coordinator in writing by name (art. 8, first paragraph, second sentence) into its own record."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-622e3560f43484b167742bcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c29bf470229fe4df0787f386",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8eb248211980f1f29b602aba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8db9db0dceb81639ba56fbd9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5735a62f2d011337dc9263ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-22a16a19c987c1fa0c7b6c80",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c6865e04b44c6768b848751",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a7eee1e83fc36bc7bc9a389",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c3203adb749151dfa997634",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish government decree on enforcement of the protection of road infrastructure in special road transport, to which art. 14 links entry into force: not archived; the decree's own entry into force is 'onbepaald' in Justel and was not established."
+          ],
+          "attestation": {
+            "propositionSha256": "dd705bdaa9d9b72265e5f4075cf282b4a053be69d731b6a47b1c3c53163eefce",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company acting as user of an exceptional transport in Flanders must designate the traffic coordinator, whose duties govern the convoy.",
+            "blind": true
+          },
+          "notes": "Arts. 8-9 match the archived text: the general lead, the measures, the directions, the escorts working under them, the route and permit conditions, the obstacle reporting, the pre-departure checks except weighing, and the departure signal. The art. 12 derogation is correct. No duplicate found."
+        },
+        {
+          "propositionId": "lk-701232c8-d32c-4d21-894b-ed1a1836671c",
+          "inputSha256": "d114330528e8ee20f53898d73f483aa3325da8d5936dd3c30605035b5f9d6485",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "INFO",
+              "path": "/lifecycle",
+              "explanation": "The record joins art. 7 with the separately inserted art. 6/1, which has a different actor. This is handled by the SPLIT lifecycle and the successors lk-1d59f05b and lk-3cea8cff.",
+              "resolution": "RESOLVED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d29ffd2058d82c605b74d2fb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fffbe15065f518d591668aab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-622e3560f43484b167742bcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b532059e6d54b9b4ddcafe63",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish government decree on enforcement of the protection of road infrastructure in special road transport, to which art. 14 links entry into force: not archived; the decree's own entry into force is 'onbepaald' in Justel and was not established.",
+            "Flemish government decree of 30 October 2020 on recognition of escort companies and escorts (incl. its art. 3 insurance): not archived, not read."
+          ],
+          "attestation": {
+            "propositionSha256": "d114330528e8ee20f53898d73f483aa3325da8d5936dd3c30605035b5f9d6485",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Historical compound record on the escort thresholds and the recognised escort company rule for exceptional transport in Flanders.",
+            "blind": false
+          },
+          "notes": "Historical SPLIT original. Its thresholds and art. 6/1 conditions match the archived text. The record's limitations contain an 'LR5 improvement' note describing what an earlier review led to, so I do not attest blindness."
+        },
+        {
+          "propositionId": "lk-b019e1cd-6ca3-451a-a384-eb3c3f0b16ef",
+          "inputSha256": "7c891b076bb8d81f0adbdc58cdec3fad462bf2926adaee34457b0289cc0cc1a5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "INFO",
+              "path": "/lifecycle",
+              "explanation": "The record joins arts. 8-9 with art. 10, which has a different actor set and modality. This is handled by the SPLIT lifecycle and the successors lk-5f1be6f7 and lk-5a22ab92.",
+              "resolution": "RESOLVED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-622e3560f43484b167742bcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c29bf470229fe4df0787f386",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d2b5e550fd4aa1f77c7d719",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8eb248211980f1f29b602aba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8db9db0dceb81639ba56fbd9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish government decree on enforcement of the protection of road infrastructure in special road transport, to which art. 14 links entry into force: not archived; the decree's own entry into force is 'onbepaald' in Justel and was not established."
+          ],
+          "attestation": {
+            "propositionSha256": "7c891b076bb8d81f0adbdc58cdec3fad462bf2926adaee34457b0289cc0cc1a5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Historical compound record on the coordinator's duties and the escort's traffic powers for exceptional transport in Flanders.",
+            "blind": false
+          },
+          "notes": "Historical SPLIT original. Its content matches arts. 8-10 of the archived text. The record's limitations contain an 'LR5 improvement' note describing what an earlier review led to, so I do not attest blindness."
+        },
+        {
+          "propositionId": "lk-ec4f6e84-7a33-4b69-98a8-d7440ad4c748",
+          "inputSha256": "2515a30725faee990dec02786ac4391bf5f311c9a340e3d966e15944c8de7123",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-880abcc80da75f93798b6a94",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-687b9e156e44b1b8bedb8d59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-003eca83c7e198d963db56df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dea17de37332e2a51b18339c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b92dc41e6055b2e204862a2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-65e16fc07833258e45481ac0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-73f066c1e4f190a0d71b46f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4dc1c75a2f5f2ae36dd0d734",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-61227a9f347460675afb0e99",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a164929194ad5925de1c17d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc9d0a9dc66e79cdca0c12f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7cce2f204ad4694d0ea1408",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish traffic regulation (flemish-traffic-regulation-government-decree-2024-07-19): Official Gazette publication not checked; archived Justel consolidation updated to 10 July 2026 read in full for the cited articles, including art. 62 as amended (1 June 2027).",
+            "vehicle-technical-royal-decree-1968 (royal decree of 15 March 1968): archived but not read for this review; the mass and speed limits it sets are not verified.",
+            "public-road-code-royal-decree-2024: only art. 40 (as amended by the royal decree of 30 June 2026) was read; its definitions were not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "2515a30725faee990dec02786ac4391bf5f311c9a340e3d966e15944c8de7123",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction company trucks above 3.5 t, unsuspended plant and contractors' multi-vehicle combinations between base and site are covered by these Flemish limits from 1 June 2027.",
+            "blind": false
+          },
+          "notes": "Art. 12 \u00a7\u00a7 1-2 match the archived text: 90 km/h above 3.5 t, the 1968 limit or 40 km/h, the sign rule, and 25 km/h for an emergency or auxiliary coupling and for art. 40 \u00a7 2 combinations towing more than one vehicle. Art. 40 \u00a7 2, 2\u00b0 of the royal decree of 3 June 2024 was verified in the archived text. The art. 47, 48 and 50 exemptions are correct. The record does not mention buses under \u00a7 1, 2\u00b0; that is not material. No duplicate found. The record's limitations contain an 'LR5 improvement' note describing what an earlier review led to, so I do not attest blindness."
+        },
+        {
+          "propositionId": "lk-f18b2aac-101e-4421-a04d-9225c4a36db4",
+          "inputSha256": "a8f0f96bf52cac96aa3ef582969afae76c58ce6b2440457e4acc2ecfb308d0d1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-408546f03c1f8cc302c87c54",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bf9c4c7d1ef43d4e9de7ff64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec423a4ba8dc35193e783f2f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dea17de37332e2a51b18339c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b92dc41e6055b2e204862a2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-65e16fc07833258e45481ac0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a164929194ad5925de1c17d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc9d0a9dc66e79cdca0c12f4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish traffic regulation (flemish-traffic-regulation-government-decree-2024-07-19): Official Gazette publication not checked; archived Justel consolidation updated to 10 July 2026 read in full for the cited articles, including art. 62 as amended (1 June 2027)."
+          ],
+          "attestation": {
+            "propositionSha256": "a8f0f96bf52cac96aa3ef582969afae76c58ce6b2440457e4acc2ecfb308d0d1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Load arrangement and securing on construction company vans, trucks and trailers in the Flemish Region from 1 June 2027.",
+            "blind": true
+          },
+          "notes": "Art. 30 \u00a7\u00a7 1-6 are stated completely and correctly. Arts. 47, 48 and 49 are correctly listed as exemptions. Art. 35 does not cover art. 30, and art. 31 is a separate rule. No duplicate ACTIVE Flemish record found; lk-99ae4790 is the Brussels code."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 16.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 77b0ab4378470041498a21f4c180fc92651f155f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 10.5
+        }
+      ],
+      "notes": "Final review of the changed and split revisions against the archived Justel and EUR-Lex texts on origin/main 77b0ab43. Every member passes; only MINOR or INFO points are open. Blindness is attested false where the record text carries LR5 improvement notes."
+    }
+  },
+  "baseCommit": "77b0ab4378470041498a21f4c180fc92651f155f",
+  "createdAt": "2026-12-26T05:25:39Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
