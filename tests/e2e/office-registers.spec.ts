@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
 
 // BC67, BC72, BC73 and BC78 (ADRs 0137 to 0140): the office's registers, from an administrator's
 // first line to the paper it prints.
@@ -105,7 +105,10 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expect(page.getByText('Nobody has anything from the company.')).toBeVisible();
 });
 
-test('a theft with a photo and a summary, and the products on board of a van', async ({ page }) => {
+test('a theft with a photo and a summary, and the products on board of a van', async ({
+  page,
+  baseURL,
+}) => {
   await signInAs(page, /Alex Admin/);
   await page.goto('/damage-files');
   await page.getByLabel('What happened').selectOption('theft');
@@ -152,5 +155,28 @@ test('a theft with a photo and a summary, and the products on board of a van', a
   const load = page.getByRole('article', { name: 'Dangerous products on board' });
   await expect(load).toContainText('UN 1950 (demo)');
   await expect(load).toContainText('In all: 4.5 l');
+  await expectNoAxeViolations(page);
+
+  // Its driver of today reads the same lines on the phone, once the company shows the sheets there.
+  await setCompanyChoices(baseURL, { workerProductSheets: true });
+  const assigned = await page.evaluate(
+    async ({ workerId, startsOn }) => {
+      const answer = await fetch('/api/v1/vehicles');
+      const { vehicles } = (await answer.json()) as { vehicles: { id: string; label: string }[] };
+      const van = vehicles.find(({ label }) => label === 'Load van (demo)');
+      const response = await fetch(`/api/v1/vehicles/${van?.id ?? ''}/assignments`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ workerId, startsOn, endsOn: null }),
+      });
+      return response.status;
+    },
+    { workerId: '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02', startsOn: day(0) },
+  );
+  expect(assigned).toBe(201);
+  await signInAs(page, /Robin Worker/);
+  const aboard = page.getByRole('region', { name: 'Safety data sheets for today' });
+  await expect(aboard).toContainText('Load van (demo)');
+  await expect(aboard).toContainText('UN 1950 (demo)');
   await expectNoAxeViolations(page);
 });

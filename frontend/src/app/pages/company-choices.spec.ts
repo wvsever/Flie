@@ -275,7 +275,7 @@ describe('CompanyChoicesPage', () => {
       'Workers record deliveries of material',
       'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
       'On sites with energy evidence, a work order asks to photograph insulation before it is covered',
-      'Workers open the safety data sheets of their sites of today',
+      'Workers open the safety data sheets of their sites of today and of what is recorded in the van they drive',
       'Workers open the appliance or complaint of their work order, and record the visit or repair',
       'A tick list of measures for a day marked as cold or hot',
       'Each worker’s kilometres of the year, towards the mobility day',

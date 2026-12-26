@@ -214,6 +214,64 @@ describe('hazardous products', () => {
     }
   });
 
+  it('gives a driver what is on board of the vehicle they hold today, with its sheet', async () => {
+    const product = await add({ transportLine: 'UN 1950 AEROSOLS (demo)' });
+    await putSheet(product.id, PDF);
+    const [van, load] = [crypto.randomUUID(), crypto.randomUUID()];
+    const at = '2026-01-05T08:00:00Z';
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM vehicle_assignments'),
+      env.DB.prepare(
+        "INSERT INTO vehicles (id, label, odometer_unit, created_at, updated_at) VALUES (?1, 'Van 9 (demo)', 'km', ?2, ?2)",
+      ).bind(van, at),
+      env.DB.prepare(
+        `INSERT INTO vehicle_loads (id, vehicle_id, product_id, packages, amount_thousandths, unit,
+           counted_on, created_at, updated_at) VALUES (?, ?, ?, 6, 750, 'l', ?, ?, ?)`,
+      ).bind(load, van, product.id, today, at, at),
+    ]);
+    const hold = (startsOn: string, endsOn: string | null) =>
+      env.DB.prepare(
+        `INSERT INTO vehicle_assignments (id, vehicle_id, worker_id, starts_on, ends_on, created_at, updated_at)
+         SELECT ?1, ?2, id, ?3, ?4, ?5, ?5 FROM workers WHERE user_id = ?6`,
+      )
+        .bind(crypto.randomUUID(), van, startsOn, endsOn, at, DEMO.employee)
+        .run();
+    const mine = async () =>
+      (
+        await json<{ products: { id: string; onBoard?: object }[] }>(
+          await get('/me/product-sheets', employee),
+        )
+      ).products.filter(({ onBoard }) => onBoard !== undefined);
+    const sheet = async () =>
+      (await get(`/hazardous-products/${product.id}/sheet`, employee)).status;
+    await choose(true);
+    // Until yesterday: the van is somebody else's today.
+    await hold('2026-01-05', addDays(today, -1));
+    expect(await mine()).toEqual([]);
+    expect(await sheet()).toBe(404);
+    await hold(today, null);
+    expect(await mine()).toMatchObject([
+      {
+        id: product.id,
+        worksiteLabel: null,
+        hasFile: true,
+        onBoard: {
+          id: load,
+          vehicleLabel: 'Van 9 (demo)',
+          packages: 6,
+          amountThousandths: 750,
+          unit: 'l',
+          countedOn: today,
+          transportLine: 'UN 1950 AEROSOLS (demo)',
+        },
+      },
+    ]);
+    expect(await sheet()).toBe(200);
+    await choose(false);
+    expect(await mine()).toEqual([]);
+    expect(await sheet()).toBe(404);
+  });
+
   it('names products with or perhaps with diisocyanates in the ready-to-start check and dossier', async () => {
     const yes = await add();
     const unknown = await add({

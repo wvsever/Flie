@@ -6979,7 +6979,7 @@ export const pagesFr: PageMessages = {
   'choices.workerScreens.serviceJobs':
     'Les travailleurs ouvrent l’appareil ou la plainte de leur bon de travail, et notent la visite ou la réparation',
   'choices.workerScreens.productSheets':
-    'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour',
+    'Les travailleurs ouvrent les fiches de données de sécurité de leurs chantiers du jour et de ce qui est noté dans la camionnette qu’ils conduisent',
   'choices.workerScreens.note':
     'Chaque choix est désactivé par défaut. Le désactiver le masque sur le téléphone et ne refuse rien : un ticket, trajet, demande ou réserve déjà sur un téléphone est toujours accepté, et les tickets d’un travailleur en attente de décision ou refusés ainsi que ses demandes de congé récentes restent visibles. Les superviseurs et administrateurs gardent toutes les cartes.',
   'crewPermits.until': 'jusqu’au {date}',
@@ -9077,7 +9077,7 @@ export const pagesFr: PageMessages = {
   'siteProducts.delivered': 'Livré le {date}',
   'siteProducts.archived': 'Ce chantier est archivé : rien n’est ajouté.',
   'siteProducts.tooMany': 'Ce chantier a déjà le nombre maximal de produits.',
-  'mySheets.title': 'Fiches de données de sécurité de votre chantier',
+  'mySheets.title': 'Fiches de données de sécurité du jour',
   'mySheets.none': 'Aucune fiche enregistrée : demandez à votre chef avant de l’utiliser.',
   'waste.title': 'Évacuations de déchets',
   'waste.hint':
