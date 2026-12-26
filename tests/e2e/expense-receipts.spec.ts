@@ -139,9 +139,18 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
   const office = await officeContext.newPage();
   await signInAs(office, /Alex Admin/);
   await office.goto('/expense-receipts');
+  // First marked as paid by the company itself: it leaves the list, and is put back.
+  const payBack = office.getByRole('button', {
+    name: /^Record as paid back to Robin Worker \(demo\)/,
+  });
+  await office.getByRole('button', { name: /^No repayment needed for Robin Worker/ }).click();
+  await expect(office.getByText(/^Recorded that no repayment is needed for Robin/)).toBeVisible();
+  await expect(payBack).toHaveCount(0);
+  await office.getByText(/^Paid back or not needed/).click();
   await office
-    .getByRole('button', { name: /^Record as paid back to Robin Worker \(demo\)/ })
+    .getByRole('button', { name: /^Undo: Robin Worker \(demo\): €12\.80 .*no repayment needed$/ })
     .click();
+  await payBack.click();
   await expect(office.getByText(/^Recorded as paid back to Robin Worker/)).toBeVisible();
   // Right under the download button: large enough to tap, whatever font is installed.
   const link = await office.locator('a[data-invoice-export]').boundingBox();

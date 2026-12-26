@@ -58,6 +58,7 @@ const receipt = (over: Partial<ExpenseReceipt>): ExpenseReceipt => ({
   decidedByName: null,
   decidedAt: null,
   repaidOn: null,
+  repaymentNotNeeded: false,
   version: 1,
   submittedAt: '2026-12-01T16:00:00.000Z',
   submitterName: 'Robin Worker (demo)',
