@@ -1,0 +1,758 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bba1e9a03cb200c33a3dacd5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b14cee5c1e3f6923be1805ef43e17da4d139dbf5",
+  "startedAt": "2026-12-26T02:43:48Z",
+  "completedAt": "2026-12-26T02:50:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "sourceSha256": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c"
+    }
+  ],
+  "assigned": [
+    "lk-140f79dd-cb87-4f6c-89d9-2e8e77892da7",
+    "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+    "lk-2f18af0a-44d7-4977-865d-ba027353db15",
+    "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9",
+    "lk-8c76d543-5b0c-4327-a3a4-d5b8ab065ce1",
+    "lk-9bed14c9-598c-49b5-8af1-fb73b030dc49",
+    "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85",
+    "lk-bdfb1dde-98cc-4345-8cea-a84ef6ab5ed7",
+    "lk-e0c63463-fbd7-47a2-88d4-2771dc654a1a",
+    "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-140f79dd-cb87-4f6c-89d9-2e8e77892da7",
+      "inputSha256": "06f7730565b93997ab1c231355cd0bb2b4e75a1d5c04ee6f49e1456f512f9dd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 20 § 3, first paragraph (inserted by the decree of 18 June 2026, in force 9 July 2026, passage p-13e7549d444d60ec1ff7f202) makes the whole decree, except arts. 4 and 5, inapplicable to priority vehicles on a priority mission. The record has no exceptions array entry for this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 20 § 3 exclusion of priority vehicles on a priority mission as an exception, citing p-13e7549d444d60ec1ff7f202.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0ca02d71bce4ed61f081b84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aee095ebe4a522e8c562983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13e7549d444d60ec1ff7f202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f28c5d71766005926f25b9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45d0567dfd7e6e1b8bf8fed3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4 § 5 hand-over of authorisations"
+        },
+        {
+          "passageId": "p-881605a4836e3740491f9d56",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1 definitions from the federal Code"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "06f7730565b93997ab1c231355cd0bb2b4e75a1d5c04ee6f49e1456f512f9dd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies move oversize machinery and elements under exceptional transport authorisations on Brussels roads.",
+        "blind": true
+      },
+      "notes": "Art. 19 §§ 1-2 read in the archived Justel consolidation (text to 29 June 2026), with the whole decree incl. arts. 1, 2, 4 § 5, 20, 25-26. Wording, actor, deposit condition and 1 June 2027 commencement (art. 26 as amended) match. No other record states art. 19."
+    },
+    {
+      "propositionId": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+      "inputSha256": "3713b8e6704a9e357f8fe29a17cb156a14440219401fd47807cde9474a5cc138",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independent rules from different sections of the decree: art. 6 (Chapter 2, section 1: every road user takes all measures to avoid damaging the road, drivers moderating speed, reducing load or taking another route) and art. 21 (Chapter 4, section 3: vehicles with metal tracks may not drive on the public road, except military vehicles). They have different actors, modality (duty vs ban) and exceptions; one record per rule is required.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into (a) an obligation record for art. 6 (evidence e1, e3) and (b) a prohibition record for art. 21 with the military-vehicle exception (evidence e2, e3); keep the works-zone limitation on (b).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 20 § 3, first paragraph (in force 9 July 2026) excludes priority vehicles on a priority mission from the whole decree except arts. 4 and 5, so also from arts. 6 and 21; only the military exception of art. 21 is listed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 20 § 3 priority-vehicle exclusion to both successor records, citing p-13e7549d444d60ec1ff7f202.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fcdb5c755f3298d55eb53cbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498e0d7e8a7350900093648d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a94efe2bb17a0b30d529401",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13e7549d444d60ec1ff7f202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c9f3730c4123846a82daf57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13809dd6c3e77781282c85be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f368821688ec54215b77d170",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f28c5d71766005926f25b9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3713b8e6704a9e357f8fe29a17cb156a14440219401fd47807cde9474a5cc138",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies drive heavy and tracked machinery on Brussels public roads.",
+        "blind": true
+      },
+      "notes": "Quotations of arts. 6, 21 and 26 verified in the full archived decree; content correct, but compound. No other active record states art. 6 or art. 21 of this decree."
+    },
+    {
+      "propositionId": "lk-2f18af0a-44d7-4977-865d-ba027353db15",
+      "inputSha256": "1dfefdbad94f91e3be97dc946ca46e331ce8f96d6c3c9fb928ed1ff81481c775",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The decree partially transposes Directive 2014/94/EU (art. 1). Later EU law on alternative-fuels infrastructure, in particular Regulation (EU) 2023/1804, is not archived, so whether the Directive and this Brussels decree still apply, or are displaced by directly applicable EU connector rules, cannot be verified here. The record says currency was not checked but names no instrument.",
+          "resolution": "OPEN",
+          "missingSource": "Regulation (EU) 2023/1804 on the deployment of alternative fuels infrastructure",
+          "proposedCorrection": "Name Regulation (EU) 2023/1804 as the unarchived later EU instrument whose effect on the decree and the Directive is UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7a9a217b863b5b2b88f144a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6502319cd93582448a131ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c77729f703ca6d6006206",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c920804ef7d90df28f959e75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9297b5177940e5f3783b213e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1742cfccd64c49a87554110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff5b6615bb790315ebaed98",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decree title"
+        },
+        {
+          "passageId": "p-4f3057cbbca16c5974701d6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "preamble and art. 4 hydrogen"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2023/1804 (AFIR): not archived; needed to confirm continued application of the decree."
+      ],
+      "attestation": {
+        "propositionSha256": "1dfefdbad94f91e3be97dc946ca46e331ce8f96d6c3c9fb928ed1ff81481c775",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical contractors install and replace EV charging points in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Whole decree of 28 March 2019 read (Gazette pp. 41244-41246, arts. 1-6, FR and NL columns): definitions, art. 3 §§ 2-3 thresholds, exclusions, connector standards and the 18 November 2017 date match; no entry-into-force article; FR/NL wording difference correctly recorded. No duplicate record."
+    },
+    {
+      "propositionId": "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9",
+      "inputSha256": "25e2fd02492c042e5a0a687f23ecead18a4451133bd35a503b8abdbe4a316079",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a910d2167b313c5fa98e82c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3501155fd83e314914ec267d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-956619f0d723404d1dfd1ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dee6a3e4ce57861467d5333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ab3e8689f5f84e8589f956d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8cfdaad3e8b248e36aab7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7447f0caf412680f47e28602",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated AREI Book 1 (RD 8 September 2019) not archived: the surrounding text of 6.5.7.2 b.6 cannot be read."
+      ],
+      "attestation": {
+        "propositionSha256": "25e2fd02492c042e5a0a687f23ecead18a4451133bd35a503b8abdbe4a316079",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical installers and building contractors whose installations undergo AREI control visits receive these reports.",
+        "blind": true
+      },
+      "notes": "Whole RD 13 August 2026 read (arts. 1-5, Report to the King, Council of State note). Art. 3 wording matches; publication 15 September 2026 and art. 4 give 1 November 2026. No duplicate."
+    },
+    {
+      "propositionId": "lk-8c76d543-5b0c-4327-a3a4-d5b8ab065ce1",
+      "inputSha256": "096f05d800084eb410728fc442fcd733211db26081973affb9719d9aee9d29b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148f87920c29d12a6b24b739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3699c950026c88ef09ff85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a55a67f247228df73605c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26844da2320b0db863168bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0f388d63-fdbc-405d-ac6e-1d02c8b8d297": "d0e3a704fd46f40e001c622cd310459bb090f47f360f69d531bd6e5d6be1f686",
+        "lk-776769e8-ddec-4564-8eed-fd960f1ef36c": "f1acf8f1e124477b7c32d3d1541b78c528bb7795d7d32b2265810dc3be336705"
+      },
+      "unreadSources": [
+        "Act of 18 February 1969 and Act of 21 June 1985 (Belgian penalties): not archived.",
+        "AETR text: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "096f05d800084eb410728fc442fcd733211db26081973affb9719d9aee9d29b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies carry their own materials and machinery in vehicles above 3.5 t, which falls under Regulation 561/2006 unless an art. 3 exemption applies.",
+        "blind": true
+      },
+      "notes": "Art. 10(3) and its option for Member States, art. 4(p), art. 2(1)-(3) incl. the 1 July 2026 point (a bis), art. 3 points (aa), (h), (ha), art. 29 and TCA arts. 465 and Annex 31 Part B Section 2 art. 7(3) verified. Belgian choice and penalties correctly kept UNKNOWN (Acts of 1969 and 1985 not archived). Dependency targets art. 10(1) and 10(2) read at current digests. No other record states art. 10(3)."
+    },
+    {
+      "propositionId": "lk-9bed14c9-598c-49b5-8af1-fb73b030dc49",
+      "inputSha256": "20213cd18c208d82728cece24283899b81464bc9ac65af0e1c437477c8e336a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record states no commencement although it is determinable from archived binding text: the decree was published in the Belgian Official Gazette of 10 August 2026 (Gazette page image arei-amendment-royal-decree-2026-07-20-gazette, page 42221, and Justel 'Publicatie'), and art. 36 sets entry into force on the first day of the second month after publication, i.e. 1 October 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: in force from 1 October 2026 (art. 36, publication 10 August 2026), citing art. 36 (p-22a5f98a03a3ce1da345486c) and the Gazette page.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-470e57b5780cfbd7ba7b882c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dca679c7803382e7a285ffb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb300560ccaee39c4be39b42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 36 commencement"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel publication metadata"
+        },
+        {
+          "passageId": "p-d98e891945eb14fc361af3fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette header 10.08.2026"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 36 in the Gazette"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated AREI Book 3 (RD 8 September 2019) not archived: the rest of 7.1.6.3 b.2 cannot be read."
+      ],
+      "attestation": {
+        "propositionSha256": "20213cd18c208d82728cece24283899b81464bc9ac65af0e1c437477c8e336a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical contractors build temporary high-voltage overhead lines (e.g. diversions during works) under AREI Book 3.",
+        "blind": true
+      },
+      "notes": "Art. 14 (replacing 7.1.6.3 b.2 first paragraph) verified in the Justel text and the Gazette page image; exception correctly stated. No duplicate."
+    },
+    {
+      "propositionId": "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85",
+      "inputSha256": "87182b669dca1d579c04eaf8b9c733a89be371b7b1dbd6a95f5fe3b2b1fb121a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d2b30ff0e4fbbcd29a229386",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a910d2167b313c5fa98e82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3501155fd83e314914ec267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-956619f0d723404d1dfd1ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dee6a3e4ce57861467d5333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ab3e8689f5f84e8589f956d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8cfdaad3e8b248e36aab7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7447f0caf412680f47e28602",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated AREI Book 1 (RD 8 September 2019) not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "87182b669dca1d579c04eaf8b9c733a89be371b7b1dbd6a95f5fe3b2b1fb121a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical installers and building contractors obtain conformity inspection reports before an installation is put into use.",
+        "blind": true
+      },
+      "notes": "Art. 2 (new 6.4.6.4 b.6) verified: confirmation that the agent-visitor signed the diagrams and plans 'voor gezien' and the latest date of the chapter 6.5 control visit; 1 November 2026 correct. No duplicate."
+    },
+    {
+      "propositionId": "lk-bdfb1dde-98cc-4345-8cea-a84ef6ab5ed7",
+      "inputSha256": "a99e97d5d348b21703080117291cd4183c0336971d054de1eb87b472aebd6192",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record states no commencement although it is determinable from archived binding text: the decree was published in the Belgian Official Gazette of 10 August 2026 (Gazette page image arei-amendment-royal-decree-2026-07-20-gazette, page 42221, and Justel 'Publicatie'), and art. 36 sets entry into force on the first day of the second month after publication, i.e. 1 October 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: in force from 1 October 2026 (art. 36, publication 10 August 2026), citing art. 36 (p-22a5f98a03a3ce1da345486c) and the Gazette page.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c6150b9715ee7f61d4ea7bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43a419b99cb925f7dee013ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 36 commencement"
+        },
+        {
+          "passageId": "p-d98e891945eb14fc361af3fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette header 10.08.2026"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 36 in the Gazette"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated AREI Book 3 (RD 8 September 2019) not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "a99e97d5d348b21703080117291cd4183c0336971d054de1eb87b472aebd6192",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical contractors build and modify overhead line supports under AREI Book 3.",
+        "blind": true
+      },
+      "notes": "Art. 17 (three paragraphs inserted before 7.1.6.3 d.1) verified; scope, good-workmanship rule and derogation for existing second-category supports correctly stated. Other records cite art. 17 only as context for art. 25 changes; no duplicate."
+    },
+    {
+      "propositionId": "lk-e0c63463-fbd7-47a2-88d4-2771dc654a1a",
+      "inputSha256": "e0521a53a755d4c18d987876d514d4ed79a971f6bf5526933e703721f4cf11d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 1 only repeals 'de derde alinea' of 4.2.4.3 b. That this paragraph is the sealing rule for the input terminals of the RCDs of domestic installations, and the domestic-installation condition, come only from the Report to the King (e2), which is interpretive. The consolidated AREI Book 1 is not archived, so the identity of the repealed paragraph is not verified in binding text.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "State in the limitations that the content of the repealed third paragraph is known only from the Report to the King and that the consolidated Book 1 was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4fc47ef91d8b5e0c570b88d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2b30ff0e4fbbcd29a229386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a910d2167b313c5fa98e82c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c49fcad3a97b0a874d6ae8d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e315ac85b017b0c494d68963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bab5adf41643ae1f7f5ab2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3501155fd83e314914ec267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-956619f0d723404d1dfd1ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dee6a3e4ce57861467d5333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ab3e8689f5f84e8589f956d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8cfdaad3e8b248e36aab7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7447f0caf412680f47e28602",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated AREI Book 1 (RD 8 September 2019, as amended 2023-2025) not archived: wording of 4.2.4.3 b before repeal."
+      ],
+      "attestation": {
+        "propositionSha256": "e0521a53a755d4c18d987876d514d4ed79a971f6bf5526933e703721f4cf11d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical installers of domestic installations deal with RCD sealing at the conformity check.",
+        "blind": true
+      },
+      "notes": "Whole RD 13 August 2026 read. Art. 1 wording and 1 November 2026 commencement correct; the Report is correctly labelled interpretive."
+    },
+    {
+      "propositionId": "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a",
+      "inputSha256": "9a9d8fd244b65156dffa270041e71939bdeae3cd964c0dff1eec734cca6ce5bd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The commencement is settled by binding text and is not in conflict. Art. 36 (identical in the Dutch and French text of the Gazette) sets entry into force on the first day of the second month after publication; the archived Gazette page image (page 42221, header 'BELGISCH STAATSBLAD — 10.08.2026') and the Justel 'Publicatie: 10 augustus 2026' line both give publication on 10 August 2026, so the decree entered into force on 1 October 2026. The Justel line 'Inwerkingtreding : 10 augustus 2026' is database metadata, not law, and cannot override art. 36. The record treats this metadata as a competing source, leaves the date as 'authoritative verification pending' and is framed as a statement about archive metadata rather than a legal rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Restate as: the royal decree of 20 July 2026 (NUMAC 2026005788) enters into force on 1 October 2026 (art. 36; published in the Belgian Official Gazette of 10 August 2026), citing art. 36 and the Gazette page; keep the Justel 'Inwerkingtreding' annotation only as a limitation noting the database discrepancy.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bcf1609e0e3e078d498675c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41f5adf44e85955ebb5413f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfaeccb55f4277291b4fa4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0944917b2c6e77705a46f36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b96ab846f77480066c904d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98e891945eb14fc361af3fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette header 10.08.2026"
+        },
+        {
+          "passageId": "p-167b966a860b20681e9a22bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 36 in the Gazette (NL/FR)"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9a9d8fd244b65156dffa270041e71939bdeae3cd964c0dff1eec734cca6ce5bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical contractors working on overhead lines need the date from which the amended AREI Book 3 chapter 7.1 rules apply.",
+        "blind": true
+      },
+      "notes": "Justel text and Gazette page image read (pp. 42221-42234, arts. 1-37). No other record states the commencement of this decree; several records already use 1 October 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at bd9c6cbda859ee4ecb764148af068e4b39305cd0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.6
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}
