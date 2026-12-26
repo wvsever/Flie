@@ -32,7 +32,29 @@ describe('reading a supplier’s UBL file (BC38, ADR 0080)', () => {
       payableCents: null,
       iban: null,
       paymentReference: '',
+      lines: [{ name: 'Synthetic roof work', quantityThousandths: null, unitCode: '' }],
     });
+  });
+
+  it('reads the quantity of each line, also of a credit note', () => {
+    const line = (kind: 'Invoice' | 'CreditNote', quantity: string) =>
+      read({
+        kind,
+        replace: [
+          [
+            '<cbc:ID>1</cbc:ID><cac:Item>',
+            `<cbc:ID>1</cbc:ID><cbc:${kind === 'Invoice' ? 'Invoiced' : 'Credited'}Quantity unitCode="MTR">${quantity}</cbc:${kind === 'Invoice' ? 'Invoiced' : 'Credited'}Quantity><cac:Item>`,
+          ],
+        ],
+      }).lines[0];
+    expect(line('Invoice', '2.5000')).toEqual({
+      name: 'Synthetic roof work',
+      quantityThousandths: 2500,
+      unitCode: 'MTR',
+    });
+    expect(line('Invoice', '-1')?.quantityThousandths).toBe(-1000);
+    expect(line('Invoice', '0.0001')?.quantityThousandths).toBeNull();
+    expect(line('CreditNote', '3')?.quantityThousandths).toBe(3000);
   });
 
   it('names what the file leaves out', () => {

@@ -5929,6 +5929,17 @@ export const pagesEn = {
   'purchases.refused.http-404': 'You were not on this site that day, or it no longer exists.',
   'purchases.refused.other': 'It was refused. Check it and try again.',
   'purchases.invoicesOpen': 'Invoices not approved yet',
+  'invoiceFile.choose': 'Read the quantities from the invoice file (optional)',
+  'invoiceFile.hint':
+    'The XML file of this invoice, as you receive it over Peppol. It is read on this device and not sent.',
+  'invoiceFile.lines': 'Lines of the invoice file',
+  'invoiceFile.noQuantity': 'The file has no quantity Flie can use here. Type it yourself.',
+  'invoiceFile.notOrdered': 'Not on an order',
+  'invoiceFile.fill': 'Fill in these quantities',
+  'invoiceFile.other': 'This file is {number} from {supplier}, not the document on this page.',
+  'invoiceFile.read':
+    '{matched} of {count} lines have the same name and unit as an order line. Choose the others yourself.',
+  'invoiceFile.filled': 'Quantities filled in: {count}. Check them, then save.',
   'invoiceOrder.open': 'Order',
   'invoiceOrder.openNamed': 'Match {number} to an order',
   'invoiceOrder.title': 'Invoice and order',

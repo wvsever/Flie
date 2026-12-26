@@ -6090,6 +6090,18 @@ export const pagesFr: PageMessages = {
   'purchases.refused.http-404': 'Vous n’étiez pas sur ce chantier ce jour-là, ou il n’existe plus.',
   'purchases.refused.other': 'C’est refusé. Vérifiez et réessayez.',
   'purchases.invoicesOpen': 'Factures pas encore approuvées',
+  'invoiceFile.choose': 'Lire les quantités dans le fichier de la facture (facultatif)',
+  'invoiceFile.hint':
+    'Le fichier XML de cette facture, tel que vous le recevez par Peppol. Il est lu sur cet appareil et n’est pas envoyé.',
+  'invoiceFile.lines': 'Lignes du fichier de la facture',
+  'invoiceFile.noQuantity':
+    'Le fichier n’a pas ici de quantité que Flie peut utiliser. Tapez-la vous-même.',
+  'invoiceFile.notOrdered': 'Pas dans une commande',
+  'invoiceFile.fill': 'Remplir ces quantités',
+  'invoiceFile.other': 'Ce fichier est {number} de {supplier}, pas le document de cette page.',
+  'invoiceFile.read':
+    '{matched} lignes sur {count} ont le même nom et la même unité qu’une ligne de commande. Choisissez les autres vous-même.',
+  'invoiceFile.filled': 'Quantités remplies : {count}. Vérifiez-les, puis enregistrez.',
   'invoiceOrder.open': 'Commande',
   'invoiceOrder.openNamed': 'Lier {number} à une commande',
   'invoiceOrder.title': 'Facture et commande',

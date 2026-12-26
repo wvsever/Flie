@@ -6043,6 +6043,18 @@ export const pagesNl: PageMessages = {
   'purchases.refused.http-404': 'Je was die dag niet op deze werf, of ze bestaat niet meer.',
   'purchases.refused.other': 'Het werd geweigerd. Kijk het na en probeer opnieuw.',
   'purchases.invoicesOpen': 'Nog niet goedgekeurde facturen',
+  'invoiceFile.choose': 'De hoeveelheden uit het factuurbestand lezen (optioneel)',
+  'invoiceFile.hint':
+    'Het XML-bestand van deze factuur, zoals u het via Peppol ontvangt. Het wordt op dit toestel gelezen en niet verstuurd.',
+  'invoiceFile.lines': 'Lijnen van het factuurbestand',
+  'invoiceFile.noQuantity':
+    'Het bestand heeft hier geen hoeveelheid die Flie kan gebruiken. Typ ze zelf.',
+  'invoiceFile.notOrdered': 'Niet op een bestelling',
+  'invoiceFile.fill': 'Deze hoeveelheden invullen',
+  'invoiceFile.other': 'Dit bestand is {number} van {supplier}, niet het document op deze pagina.',
+  'invoiceFile.read':
+    '{matched} van {count} lijnen hebben dezelfde naam en eenheid als een bestellijn. Kies de andere zelf.',
+  'invoiceFile.filled': 'Hoeveelheden ingevuld: {count}. Kijk ze na en bewaar.',
   'invoiceOrder.open': 'Bestelling',
   'invoiceOrder.openNamed': '{number} aan een bestelling koppelen',
   'invoiceOrder.title': 'Factuur en bestelling',
