@@ -1,0 +1,84 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T03:55:46Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "1ecc689c1ecc403a8037777554cb3841c666a904",
+  "resourceUsage": {
+   "processCpuNanoseconds": 11289965719,
+   "processPeakRssBytes": 958164992,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 11289965419,
+   "waitedChildCpuNanoseconds": 8903186000,
+   "waitedChildPeakRssBytes": 958164992
+  },
+  "runAttempt": "1",
+  "runId": "51893142218",
+  "startedAt": "2026-12-26T03:55:10Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-67d7dbf7-9d5e-4504-a8e9-d3a5d8ff61da",
+ "requestSha256": "05ddef758a1e8740889ae569f57378efdca8ce4e8e472d8039a46e9ae51ea306",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-26T07:55:20Z",
+   "fence": 3196,
+   "members": [
+    {
+     "digest": "3713b8e6704a9e357f8fe29a17cb156a14440219401fd47807cde9474a5cc138",
+     "id": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d"
+    },
+    {
+     "digest": "25e2fd02492c042e5a0a687f23ecead18a4451133bd35a503b8abdbe4a316079",
+     "id": "lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9"
+    },
+    {
+     "digest": "87182b669dca1d579c04eaf8b9c733a89be371b7b1dbd6a95f5fe3b2b1fb121a",
+     "id": "lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85"
+    },
+    {
+     "digest": "9a9d8fd244b65156dffa270041e71939bdeae3cd964c0dff1eec734cca6ce5bd",
+     "id": "lk-f80cc073-a4e8-47f3-97b6-46ce22adef6a"
+    }
+   ],
+   "packageId": "lp-6fe3077373becefcd7c084dc",
+   "role": "IMPROVER",
+   "session": "claude-w25-imp",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e1",
+    "passageId": "p-498e0d7e8a7350900093648d",
+    "propositionId": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+    "sourceId": "brussels-public-road-code-2024"
+   },
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e2",
+    "passageId": "p-3c9f3730c4123846a82daf57",
+    "propositionId": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+    "sourceId": "brussels-public-road-code-2024"
+   },
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e3",
+    "passageId": "p-c6188d3a919beb78120e861f",
+    "propositionId": "lk-2605bc8b-407a-40f7-85a1-e08a6b610b8d",
+    "sourceId": "brussels-public-road-code-2024"
+   }
+  ],
+  "fence": 3196,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 6060,
+  "waitingReviews": {}
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
