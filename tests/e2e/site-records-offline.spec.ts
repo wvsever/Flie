@@ -39,6 +39,39 @@ const signalBack = async (page: Page): Promise<void> => {
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
 };
 
+test('a supervisor records a toolbox talk without a signal, with the app closed in between', async ({
+  page,
+  context,
+}) => {
+  const talk = `Trenches ${String(Date.now())} (demo)`;
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto('/sites');
+  await expect(page.getByText('Harbour Lane 12 (demo)').first()).toBeVisible();
+  await page.goto(`/sites/${HARBOUR}`);
+  const card = page.getByRole('region', { name: 'Risk assessments and toolbox talks' });
+  await expect(card).toBeVisible();
+  await kept(page);
+  await expect(card).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByText('Below is what you can still record')).toBeVisible();
+  await card.getByText('Record a toolbox talk').click();
+  await card.getByLabel('Subject').fill(talk);
+  await card.getByRole('button', { name: 'Record', exact: true }).click();
+  await expect(card.getByRole('status')).toContainText('Kept on this phone.');
+  const line = card.getByRole('listitem').filter({ hasText: talk });
+  await expect(line).toContainText('waiting to be sent');
+  await expectNoAxeViolations(page);
+  await page.reload();
+  await expect(line).toContainText('waiting to be sent');
+
+  await signalBack(page);
+  await expect(line).not.toContainText('waiting to be sent', { timeout: 30_000 });
+  await page.reload();
+  await expect(line).toHaveCount(1);
+});
+
 test('a supervisor writes the diary and records waste with its receipt without a signal', async ({
   page,
   context,

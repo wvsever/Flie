@@ -6,12 +6,18 @@ import {
   inject,
   input,
   signal,
+  untracked,
+  type OnDestroy,
+  type OnInit,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { AccountCache } from '../offline/account-cache';
+import { Outbox, type OutboxAction } from '../offline/outbox';
 import { localToday, shiftDays } from '../shared/today';
+import { withWaiting, type Shown } from './site-log-rules';
 
 export type SiteSafetyKind = 'risk-assessment' | 'toolbox-talk';
 export interface SiteSafetyRecord {
@@ -35,6 +41,8 @@ interface Draft {
 
 /** A supervisor records a talk of today or the six days before, as in the site diary. */
 const SUPERVISOR_DAYS = 6;
+/** Where a line is added, with the site's id. */
+const RECORDS = /^\/worksites\/([^/]+)\/safety-records$/;
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'site-archived': 'safetyRecords.siteArchived',
   'too-many-records': 'safetyRecords.tooMany',
@@ -47,7 +55,8 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
 /**
  * A site's risk assessments and toolbox talks (BC37, ADR 0089): what each was about, its day and
  * where the office keeps it. Administrators record both; the site's supervisor reads them and
- * records a talk. No copy, no attendance list and no names; nothing says a site needs one.
+ * records a talk. No copy, no attendance list and no names; nothing says a site needs one. A new
+ * line waits on the phone without a signal, and the lines read last stay readable there.
  */
 @Component({
   selector: 'flie-site-safety-records',
@@ -57,6 +66,14 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
       <section class="card" aria-labelledby="safety-records-heading">
         <h2 id="safety-records-heading">{{ i18n.t('safetyRecords.title') }}</h2>
         <p class="small muted">{{ i18n.t('safetyRecords.hint') }}</p>
+        @for (one of refused(); track one.id) {
+          <div class="notice notice-error" role="alert" data-refused>
+            <p>{{ refusedText(one) }}</p>
+            <button type="button" class="btn btn-secondary" (click)="throwAway(one)">
+              {{ i18n.t('photos.remove') }}
+            </button>
+          </div>
+        }
         @for (group of groups(); track group.kind) {
           <h3 class="small">{{ i18n.t(groupKey(group.kind)) }}</h3>
           <ul class="rows">
@@ -72,8 +89,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     }
                   </span>
                   <span class="row-meta">{{ details(record) }}</span>
+                  @if (record.waiting) {
+                    <span class="row-meta">{{ i18n.t('siteCondition.waiting') }}</span>
+                  }
                 </div>
-                @if (canManage()) {
+                @if (canManage() && !record.waiting) {
                   <div class="row-actions">
                     <button
                       type="button"
@@ -194,17 +214,42 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
     }
   `,
 })
-export class SiteSafetyRecords {
+export class SiteSafetyRecords implements OnInit, OnDestroy {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  private readonly outbox = inject(Outbox);
+  private readonly cache = inject(AccountCache);
   readonly siteId = input.required<string>();
   /** Administrators record both kinds and remove; a supervisor records a talk. */
   readonly canManage = input(false);
   readonly siteActive = input(true);
 
   protected readonly kinds: readonly SiteSafetyKind[] = ['risk-assessment', 'toolbox-talk'];
-  protected readonly records = signal<readonly SiteSafetyRecord[] | null>(null);
+  /** As the server or, without a signal, this phone last had them; null before either. */
+  private readonly stored = signal<readonly SiteSafetyRecord[] | null>(null);
+  /** The lines this phone adds to the site. */
+  private readonly own = computed(() =>
+    this.outbox.actions().filter(({ path }) => RECORDS.exec(path)?.[1] === this.siteId()),
+  );
+  protected readonly refused = computed(() =>
+    this.own().filter(({ state }) => state === 'rejected'),
+  );
+  /** The latest first, with those still on this phone. */
+  protected readonly records = computed((): Shown<SiteSafetyRecord>[] | null => {
+    const stored = this.stored();
+    if (stored === null) return null;
+    const sent = this.outbox
+      .confirmed()
+      .filter(({ path }) => RECORDS.exec(path)?.[1] === this.siteId());
+    return withWaiting(
+      stored,
+      [...sent, ...this.own().filter(({ state }) => state === 'pending')],
+      RECORDS,
+      { id: '', name: '' },
+      () => ({ recordedAt: new Date().toISOString() }),
+    ).sort((a, b) => b.doneOn.localeCompare(a.doneOn));
+  });
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
@@ -224,10 +269,49 @@ export class SiteSafetyRecords {
   /** Kept until the line is saved or edited, so sending the same line again adds it once. */
   private sendId: string = crypto.randomUUID();
 
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly onOnline = (): void => {
+    void this.again();
+  };
+
   constructor() {
     effect(() => {
-      void this.load(this.siteId());
+      this.siteId();
+      untracked(() => {
+        this.stored.set(null);
+        // Opened directly, for example after a restart, nothing else has read what waits here.
+        void this.outbox
+          .load()
+          .catch(() => undefined)
+          .then(() => this.again());
+      });
     });
+  }
+
+  ngOnInit(): void {
+    window.addEventListener('online', this.onOnline);
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('online', this.onOnline);
+    clearTimeout(this.retryTimer);
+  }
+
+  /** Sends what waits, then reads the lines again. */
+  private async again(attempts = 3): Promise<void> {
+    if (this.own().some(({ state }) => state === 'pending')) await this.outbox.sync();
+    await this.load(this.siteId(), attempts);
+  }
+
+  protected refusedText({ body, reason }: OutboxAction): string {
+    return this.i18n.t('waste.notSent', {
+      name: String(body['subject']),
+      reason: this.i18n.t(this.refusal(new ApiError(409, reason, null))),
+    });
+  }
+
+  protected throwAway({ id }: OutboxAction): void {
+    void this.outbox.discard(id);
   }
 
   private empty(kind: SiteSafetyKind): Draft {
@@ -264,7 +348,7 @@ export class SiteSafetyRecords {
     );
   }
 
-  protected details(record: SiteSafetyRecord): string {
+  protected details(record: Shown<SiteSafetyRecord>): string {
     const day = (value: string): string => this.i18n.formatLocalDate(value);
     const received = localToday(this.company.timeZone(), new Date(record.recordedAt));
     return [
@@ -279,7 +363,7 @@ export class SiteSafetyRecords {
         ? ''
         : this.i18n.t('safetyRecords.referenceShown', { reference: record.reference }),
       // A line added later says so, so it never looks written on the day itself.
-      received === record.doneOn
+      received === record.doneOn || record.waiting
         ? ''
         : this.i18n.t('safetyRecords.recordedShown', { date: day(received) }),
     ]
@@ -292,17 +376,26 @@ export class SiteSafetyRecords {
     const draft = this.draft();
     const optional = (value: string): string | null => (value.trim() === '' ? null : value.trim());
     await this.run(async () => {
-      await this.api.send('POST', `/worksites/${this.siteId()}/safety-records`, {
-        id: this.sendId,
+      // Kept on this phone first; a refusal while the person looks stays in the form.
+      const id = this.sendId;
+      await this.outbox.add(`/worksites/${this.siteId()}/safety-records`, {
+        id,
         kind: this.talk() ? 'toolbox-talk' : 'risk-assessment',
         subject: draft.subject.trim(),
         reference: optional(draft.reference),
         doneOn: draft.doneOn,
         reviewOn: this.talk() ? null : optional(draft.reviewOn),
       });
+      await this.outbox.sync();
+      const left = this.outbox.actions().find((action) => action.id === id);
+      if (left?.state === 'rejected') {
+        await this.outbox.discard(id);
+        throw new ApiError(409, left.reason, null);
+      }
       this.sendId = crypto.randomUUID();
       this.draft.set(this.empty(draft.kind));
-      this.message.set({ text: this.i18n.t('safetyRecords.saved'), error: false });
+      const key = left === undefined ? 'safetyRecords.saved' : 'waste.waiting';
+      this.message.set({ text: this.i18n.t(key), error: false });
     });
   }
 
@@ -328,26 +421,49 @@ export class SiteSafetyRecords {
     }
   }
 
-  private async load(siteId: string): Promise<void> {
+  private async load(siteId: string, attempts = 3): Promise<void> {
     try {
+      const included = this.outbox.confirmed();
       const answer = await this.api.get<{ records: SiteSafetyRecord[] }>(
         `/worksites/${siteId}/safety-records`,
       );
-      if (siteId === this.siteId()) this.records.set(answer.records);
+      if (siteId !== this.siteId()) return;
+      this.stored.set(answer.records);
+      this.outbox.clearConfirmed(included);
+      await this.cache.put(`safety:${siteId}`, answer.records);
     } catch (error: unknown) {
       // A site the person cannot read shows nothing; the page already says why.
       if (error instanceof ApiError && (error.status === 403 || error.status === 404)) return;
+      if (error instanceof ApiError && error.status === 0 && siteId === this.siteId()) {
+        const kept = await this.cache.get<SiteSafetyRecord[]>(`safety:${siteId}`);
+        if (kept !== undefined) {
+          if (this.stored() === null) this.stored.set(kept);
+          this.retry(siteId, attempts);
+          return;
+        }
+      }
       this.fail(error);
     }
   }
 
+  /** The connection often returns in steps: tries a few times more, while there is a signal. */
+  private retry(siteId: string, attempts: number): void {
+    if (attempts === 0 || !navigator.onLine) return;
+    clearTimeout(this.retryTimer);
+    this.retryTimer = setTimeout(
+      () => {
+        if (siteId === this.siteId()) void this.again(attempts - 1);
+      },
+      (4 - attempts) * 3000,
+    );
+  }
+
+  private refusal(error: unknown): MessageKey {
+    if (!(error instanceof ApiError)) return 'error.generic';
+    return REFUSALS[error.reason ?? ''] ?? error.messageKey();
+  }
+
   private fail(error: unknown): void {
-    const refusal = error instanceof ApiError ? REFUSALS[error.reason ?? ''] : undefined;
-    this.message.set({
-      text: this.i18n.t(
-        refusal ?? (error instanceof ApiError ? error.messageKey() : 'error.generic'),
-      ),
-      error: true,
-    });
+    this.message.set({ text: this.i18n.t(this.refusal(error)), error: true });
   }
 }
