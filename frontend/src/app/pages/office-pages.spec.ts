@@ -292,6 +292,43 @@ describe('office pages', () => {
     });
   });
 
+  it("chooses a day for a line of Flie's, marks it when due and removes the day", async () => {
+    const chosen = {
+      id: 'd1',
+      version: 3,
+      line: 'action-plan',
+      dueMonth: 1,
+      dueDay: 1,
+      firstYear: YEAR,
+    };
+    const page = await render(OfficeYear, { '/office-line-days': list(chosen) });
+    expect(badges(page.root)).toEqual(['To do']);
+    expect(page.root.textContent).toContain('Your day:');
+    await page.press('Reminder day of Training plan');
+    page.type('day-dueDay', '31');
+    page.type('day-dueMonth', '3');
+    await page.submit();
+    const sent = page.http.expectOne({ method: 'POST', url: '/api/v1/office-line-days' });
+    expect(sent.request.body).toMatchObject({
+      line: 'training-plan',
+      dueDay: 31,
+      dueMonth: 3,
+      firstYear: YEAR,
+    });
+    sent.flush({});
+    await page.answer();
+    await page.press('Reminder day of Prevention action plan for next year');
+    await page.submit();
+    const changed = page.http.expectOne({ method: 'PUT', url: '/api/v1/office-line-days/d1' });
+    expect(changed.request.body).toMatchObject({ line: 'action-plan', dueMonth: 1, version: 3 });
+    changed.flush({});
+    await page.answer();
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await page.press('Remove the day of Prevention action plan for next year');
+    page.http.expectOne({ method: 'DELETE', url: '/api/v1/office-line-days/d1' });
+    confirm.mockRestore();
+  });
+
   it('shows what is on hire with its cost so far, and drops hire facts of an own tool', async () => {
     const page = await render(Tools, { ...LOOKUPS, '/tools': list(DIGGER) });
     expect(badges(page.root)).toEqual(['Hire ends soon', 'Inspection day passed']);

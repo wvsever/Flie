@@ -139,6 +139,22 @@ export const REGISTERS = {
         : null;
     },
   },
+  /** The day the company chose for one of Flie's own lines. */
+  officeLineDays: {
+    table: 'office_line_days',
+    resource: 'office-line-day',
+    fields: {
+      line: { column: 'line', type: 'choice', values: OFFICE_LINES, required: true },
+      dueMonth: { column: 'due_month', type: 'number', min: 1, max: 12, required: true },
+      dueDay: { column: 'due_day', type: 'number', min: 1, max: 31, required: true },
+      firstYear: { column: 'first_year', type: 'number', min: 2020, max: 2100, required: true },
+    },
+    audit: ['line', 'dueMonth', 'dueDay', 'firstYear'],
+    order: 'due_month, due_day, id',
+    max: OFFICE_LINES.length,
+    check: ({ dueMonth, dueDay }) =>
+      existsInYear(Number(dueMonth), Number(dueDay)) ? null : ['dueDay', 'date'],
+  },
   officeTicks: {
     table: 'office_ticks',
     resource: 'office-tick',

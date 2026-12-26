@@ -2428,6 +2428,7 @@ const damageDeps = (c: Context): damagePhotos.DamagePhotoDeps => ({
 const companyPapersRoutes = registerRoutes(REGISTERS.companyPapers);
 const paperCopiesRoutes = registerRoutes(REGISTERS.paperCopies);
 const officeTasksRoutes = registerRoutes(REGISTERS.officeTasks);
+const officeLineDaysRoutes = registerRoutes(REGISTERS.officeLineDays);
 const officeTicksRoutes = registerRoutes(REGISTERS.officeTicks);
 const toolsRoutes = registerRoutes(REGISTERS.tools);
 const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
@@ -2448,6 +2449,10 @@ const OFFICE_HANDLERS = {
   'officeTasks.add': officeTasksRoutes.add,
   'officeTask.update': officeTasksRoutes.update,
   'officeTask.remove': officeTasksRoutes.remove,
+  'officeLineDays.list': officeLineDaysRoutes.list,
+  'officeLineDays.add': officeLineDaysRoutes.add,
+  'officeLineDay.update': officeLineDaysRoutes.update,
+  'officeLineDay.remove': officeLineDaysRoutes.remove,
   'officeTicks.list': officeTicksRoutes.list,
   'officeTicks.add': officeTicksRoutes.add,
   'officeTick.update': officeTicksRoutes.update,

@@ -237,6 +237,7 @@ export const AUDIT_RECORD_TYPES = [
   'company-paper',
   'company-paper-copy',
   'office-task',
+  'office-line-day',
   'office-tick',
   'tool',
   'worker-item',

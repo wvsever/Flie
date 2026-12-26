@@ -47,6 +47,10 @@ Accepted by the agent. An administrator can add the paper to its line: a PDF or 
 - **Removal.** A file goes when an administrator removes it. When the paper goes, by hand or under retention, the next nightly run deletes row and object. The files count in the storage budget.
 - **A renewal starts without files**, because the new paper is another document.
 
+### Amendment, 26 December 2026: a day for Flie's own yearly lines
+
+Accepted by the agent. Flie's four lines had no day, so nothing reminded the office of them. **The company may now choose a day per line**, with the first year it counts for; from then on the line counts as the company's own lines do: from 30 days before, on the page, the Overview and in the weekly e-mail, until it is ticked. **Flie proposes no day** and still does not say which lines the company owes. Another list described in the same register (migration 0295, `office_line_days`), at most one day per line. Removing the day leaves the line. No extra database call at night.
+
 ## Retention
 
 Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.
@@ -57,4 +61,4 @@ A copy of the existing register code per list; a generic register an administrat
 
 ## Consequences
 
-Not built: a day for Flie's own yearly lines. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.
+For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.

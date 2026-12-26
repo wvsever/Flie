@@ -166,6 +166,7 @@ describe('office registers', () => {
     '/company-papers',
     '/company-paper-copies',
     '/office-tasks',
+    '/office-line-days',
     '/office-ticks',
     '/tools',
     '/worker-items',
@@ -210,6 +211,18 @@ describe('office registers', () => {
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2 }, 'dueDay', 'required'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2, dueDay: 30 }, 'dueDay', 'date'],
     ['/office-tasks', { name: 'A', firstYear: 2026, lastYear: 2025 }, 'lastYear', 'order'],
+    [
+      '/office-line-days',
+      { line: 'action-plan', firstYear: 2026, dueMonth: 2, dueDay: 30 },
+      'dueDay',
+      'date',
+    ],
+    [
+      '/office-line-days',
+      { line: 'action-plan', firstYear: 2026, dueMonth: 2 },
+      'dueDay',
+      'required',
+    ],
     ['/office-ticks', { year, outcome: 'done', doneOn: today }, 'line', 'one-of'],
     ['/tools', { ...DRILL, dayCostCents: 100 }, 'dayCostCents', 'not-allowed'],
     ['/tools', { ...DRILL, worksiteId: HARBOUR, vehicleId: NOWHERE }, 'vehicleId', 'one-of'],
@@ -329,6 +342,28 @@ describe('company papers and the office year', () => {
       taskId: task.id,
     });
     expect(await on('2025-12-20')).toBe(1);
+  });
+
+  it("asks for a line of Flie's from the day the company chose, until it is ticked", async () => {
+    const on = async (day: string): Promise<unknown> =>
+      (await env.DB.prepare(OFFICE_DUE).bind(day).first<{ tasks: number }>())?.tasks;
+    const day = { line: 'action-plan', dueMonth: 11, dueDay: 1, firstYear: 2026 };
+    const chosen = await add('/office-line-days', day);
+    expect(
+      await reasonOf(await api('POST', '/office-line-days', { ...day, id: crypto.randomUUID() })),
+    ).toEqual([409, undefined, 'already-recorded']);
+    expect([await on('2025-11-01'), await on('2026-10-01'), await on('2026-10-02')]).toEqual([
+      0, 0, 1,
+    ]);
+    // The tick of another line or year does not count.
+    const tick = { outcome: 'done', doneOn: today };
+    await add('/office-ticks', { ...tick, year: 2026, line: 'training-plan' });
+    await add('/office-ticks', { ...tick, year: 2025, line: 'action-plan' });
+    expect(await on('2026-10-02')).toBe(1);
+    await add('/office-ticks', { ...tick, year: 2026, line: 'action-plan' });
+    expect(await on('2026-10-02')).toBe(0);
+    await api('DELETE', `/office-line-days/${chosen.id}`);
+    expect(await on('2027-11-01')).toBe(0);
   });
 
   it('e-mails counts once a week, only while the choice is on', async () => {
