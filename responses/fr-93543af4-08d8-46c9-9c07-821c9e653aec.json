@@ -1,0 +1,126 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T09:59:11Z",
+  "executorCommit": "95304fcc8aef1e972f970cc253a6262a1c28e823",
+  "requestCommit": "a2d133a45433484fb501362f2604eba843340a3d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 45787101,
+   "processPeakRssBytes": 1075490816,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 45786780,
+   "waitedChildCpuNanoseconds": 19750000,
+   "waitedChildPeakRssBytes": 1075490816
+  },
+  "runAttempt": "1",
+  "runId": "51931308498",
+  "startedAt": "2026-12-26T09:59:11Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2942,
+   "path": "responses/fr-93543af4-08d8-46c9-9c07-821c9e653aec/plan.json",
+   "sha256": "9f949161d3f46f03e74d78ed28209fb4d77f491752093b612c3e8f303999bd16"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-93543af4-08d8-46c9-9c07-821c9e653aec",
+ "requestSha256": "525c8cad5d0eb5aaec2bdd4881aa036d718503197c2bec9414befcf8cd02866b",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 0,
+   "RECHECK": 0,
+   "REMARKS": 1
+  },
+  "items": [
+   {
+    "currentDigest": "e10884f95c36145fe6e1d00395aef728add7ba46451d108e5432068e541aefe5",
+    "id": "lk-d2eef8e9-99fd-4a0a-893f-5ecc75044ded",
+    "pinnedDigest": "e10884f95c36145fe6e1d00395aef728add7ba46451d108e5432068e541aefe5",
+    "readinessReasons": [],
+    "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-6d86ef4affab5b0281f31f57-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-6d86ef4affab5b0281f31f57-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8e0cfb331df3af60d4233d57-FINAL_REVIEW-run-opus-round9-20261226-h.json"
+     }
+    ],
+    "route": "REMARKS"
+   },
+   {
+    "currentDigest": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+    "id": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22",
+    "pinnedDigest": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: SPLIT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: SPLIT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-6d86ef4affab5b0281f31f57-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-6d86ef4affab5b0281f31f57-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-db7d75a32fbeec6701ccd3e0-FINAL_REVIEW-run-opus-round9-20261226-j.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "198788cf8ee08ba9dec919d13aafec5b2ddd0d36ea97c0c29f4522770c8699f4",
+      "id": "lk-f794f3ea-34b3-4df2-b3db-c049970dce22"
+     }
+    ],
+    "packageId": "lp-1addbf8d42d11f644ecd432c",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-6d86ef4affab5b0281f31f57"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
