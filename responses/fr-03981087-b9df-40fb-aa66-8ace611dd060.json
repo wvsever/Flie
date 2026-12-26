@@ -1,0 +1,65 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T04:06:57Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "1fa61ce2b9223a74dc91bcdeb8b0e41c55d075b7",
+  "resourceUsage": {
+   "processCpuNanoseconds": 3396387147,
+   "processPeakRssBytes": 958447616,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 3396386608,
+   "waitedChildCpuNanoseconds": 8182859000,
+   "waitedChildPeakRssBytes": 958447616
+  },
+  "runAttempt": "1",
+  "runId": "51894226881",
+  "startedAt": "2026-12-26T04:06:29Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-03981087-b9df-40fb-aa66-8ace611dd060",
+ "requestSha256": "67ce554493365ea5484068055992362d74aae020f2936354076c4d88f683103b",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-26T08:06:31Z",
+   "fence": 3213,
+   "members": [
+    {
+     "digest": "eeb34b8f42066b3df49d34abccd7e247382b4dc9d87979c270e5dd8f568c4c08",
+     "id": "lk-e5a094e3-91fe-4a62-93a4-846724783c13"
+    }
+   ],
+   "packageId": "lp-ab1ea594791e5cda125afd68",
+   "role": "IMPROVER",
+   "session": "claude-20261223-lr7g-imp",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e1",
+    "passageId": "p-408546f03c1f8cc302c87c54",
+    "propositionId": "lk-e5a094e3-91fe-4a62-93a4-846724783c13",
+    "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19"
+   },
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e2",
+    "passageId": "p-408546f03c1f8cc302c87c54",
+    "propositionId": "lk-e5a094e3-91fe-4a62-93a4-846724783c13",
+    "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19"
+   }
+  ],
+  "fence": 3213,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 6077,
+  "waitingReviews": {}
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
