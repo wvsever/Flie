@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000083",
   "kind": "obligation",
-  "title": "VLAREM archived Food infection prevention and hygiene",
+  "title": "VLAREM II art. 5.49.0.2, § 1: prevention of food infections in care institutions (rubric 49)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,32 +15,43 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§ 1. Onverminderd de van toepassing zijnde hyginische voedselnormen, dienen de nodige maatregelen getroffen om voedsel-toxi-infecties te voorkomen. Daartoe dienen inzonderheid:\n1° groenten en aardappelen in een afzonderlijke uitsluitend daartoe bestemde ruimte worden opgeslagen en in een afzonderlijke keuken bereid;\n2° rauw vlees afzonderlijk en koel bewaard en afzonderlijk bewerkt;\n3° nauwgezette controles op de temperatuur van de koele ruimten, koelkasten, diepvriestoestellen, opwarmings- en warmhoudtoestellen uitgevoerd;\n4° strenge handhygiëne toegepast."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-3ea504ba43b00e53f523f5ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de instellingen bedoeld in rubriek 49 van de indelingslijst."
     }
   ],
   "actor": {
-    "text": "Operator within the specified food preparation scope",
+    "text": "Operator of an institution of rubric 49 (care institutions). The paragraph itself is passive and names no actor.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Separate specified ingredients and raw meat, maintain chilled storage and monitor temperatures and hand hygiene.",
+    "text": "Takes the necessary measures to prevent food infections, in particular: stores vegetables and potatoes in a separate room and prepares them in a separate kitchen; keeps raw meat separate and cool and handles it separately; checks the temperature of cold rooms, refrigerators, freezers and heating and hot-holding appliances carefully; applies strict hand hygiene.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Institutions of rubric 49.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The food hygiene standards that apply remain in force; the list of measures is not exhaustive.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Archived VLAREM II plain-text provision only; source includes historical versions with missing effective dates. Verify current consolidated provision, applicable classification, exemptions, permit conditions and authentic publication before use.",
+    "LR5 improvement 2026-12-26: the limit to care institutions and the missing measures added.",
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "7b83b2870af036c31a193703761d3c871aaba0e67b284e1995e1373aa0da2618",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 5.49.0.2 was read; the food hygiene rule binds care institutions of rubric 49 (chapter 5.49), which a construction or field-service company never runs. Rejected as of no use to a company running Flie."
-  }
+  "review": null
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7252c0e8-8cb9-46e8-8d1d-d1229c8201ac",
   "kind": "obligation",
-  "title": "VLAREM archived swimming facility architectural requirements",
+  "title": "VLAREM II art. 5.32.8.1.11, §§ 1 to 3: access for emergency services and safe, washable materials in swimming facilities",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -45,6 +45,46 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "Bij dompelbaden en hot whirlpools waarvoor de eerste vergunning is verleend vóór 1 oktober 2019, geldt dit artikel vanaf 1 oktober 2022."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-324cd789d45b6f698ef64d1a",
+      "versionId": "",
+      "versionStart": "2024-03-09",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de inrichtingen, vermeld in rubriek 32.8 van de indelingslijst, met uitzondering van de inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld. De voormelde inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld, moeten wel voldoen aan de bepalingen van deze afdeling die betrekking hebben op het waterbehandelingssysteem alsook op de kwaliteitsvereisten van het water en de opslag van chemicaliën."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-324cd789d45b6f698ef64d1a",
+      "versionId": "",
+      "versionStart": "2024-03-09",
+      "versionEnd": "",
+      "quote": "Specifiek voor open zwemgelegenheden en zones voor waterrecreatie zijn, wat deze subafdeling betreft, alleen artikel 5.32.8.1.1 en artikel 5.32.8.1.10, §1 en §4, van toepassing."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-324cd789d45b6f698ef64d1a",
+      "versionId": "",
+      "versionStart": "2024-03-09",
+      "versionEnd": "",
+      "quote": "Specifiek voor vrije zwemzones is, wat deze subafdeling betreft, alleen dit artikel van toepassing."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ff294e9fbdcab06155a0812e",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Alle interne uitrustingen en recreatieve of therapeutische voorzieningen mogen de veiligheid van de baders niet in gevaar brengen."
     }
   ],
   "actor": {
@@ -52,11 +92,25 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Keep bath and hall easily accessible for emergency services, make pool walls and bottom non-injurious and easy to wash, and make internal equipment from durable, corrosion-resistant, washable material.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Keeps the bath and the pool hall easily accessible for emergency services; makes pool walls and bottom easy to wash and such that visitors cannot hurt themselves; makes internal equipment and recreational or therapeutic facilities of durable, corrosion-resistant, easily washable material on which visitors cannot hurt themselves, and such that they do not endanger bathers.",
+    "evidenceIds": ["e1", "e2", "e3", "e8"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Installations of rubric 32.8 of the classification list.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Not for installations connected to hotels or apartment buildings that are not opened to the public. They only have to meet the provisions of the section on the water treatment system, water quality and the storage of chemicals.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Not for open swimming places, water recreation zones and free swimming zones.",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
   "timing": [
     {
       "text": "For immersion baths and hot whirlpools first permitted before 1 October 2019, from 1 October 2022.",
@@ -65,9 +119,11 @@
   ],
   "quantities": [],
   "limitations": [
+    "§ 4 (European standards for recreational or therapeutic facilities) and § 5 (springboards) of the article are not covered here.",
     "Section 5.32.8 applies to classified fixed baths and swimming facilities; the obligations fall on the operator. A builder or renovator of a pool is named here only as the party likely to execute the design, which the text does not state.",
     "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
-    "Research proposition rejected by Fable; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "LR5 improvement 2026-12-26: the scope of the section and the safety of the equipment added; a remark on an earlier review removed.",
+    "Research proposition, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "secondOpinions": [
     {
@@ -77,14 +133,5 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "ae865659829e54571e3501f42e7c4e1f9c54c1fc7e4c7f53cf43fc9f284d82ff",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5.32.8.1.11 §§ 1 to 3 (from 1 October 2019) were read and the quotes are exact, but the norms bind the operator of a classified swimming facility and not the builder, as the proposition's own limitation says. Rejected as a duty that binds only others."
-  }
+  "review": null
 }

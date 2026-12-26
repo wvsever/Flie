@@ -55,6 +55,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de releasedatum en de wijze van verspreiding;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-fadc0a40596e164454f75198",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in lid 1, punten a) en b) genoemde verplichtingen gelden niet voor aanbieders van AI-modellen die worden vrijgegeven in het kader van een vrije en opensource licentie die de raadpleging, het gebruik, de wijziging en distributie van het model mogelijk maakt en waarvan de parameters, met inbegrip van de wegingen, de informatie over de modelarchitectuur en de informatie over het gebruik van het model, openbaar worden gemaakt. Deze uitzondering is niet van toepassing op AI-modellen voor algemene doeleinden met systeemrisico's."
     }
   ],
   "actor": {
@@ -71,21 +81,18 @@
       "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Not for models released under a free and open-source licence with public parameters, unless they are general-purpose models with systemic risk (art. 53(2)).",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Selected elements only; remainder and Article 53 exceptions require review.",
+    "Selected elements only; the other elements were not checked.",
+    "LR5 improvement 2026-12-26: the open-source exception of art. 53(2) added.",
     "Archived consolidated wording only; effective period, authentic publication, amendments, exceptions and company applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "096bba4fc2bd6edfa2208fc9de07797c1f8521f050e57496b0077ac7d35fe2a5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex XII and art. 53(1)(b) and (2) of the AI Act were read and points 1(a) to (c) are stated correctly as minimum elements, with the remainder and the open-source exception flagged. It binds the provider of the model behind an AI agent and tells the project what an integrator may expect."
-  }
+  "review": null
 }

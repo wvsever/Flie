@@ -1,0 +1,2095 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d6ed8098c5aed231d7e09bbb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round10-improver-20261226-3",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "640c85d464a56a812aec927dc06abcb8444ceca3",
+  "startedAt": "2026-12-26T07:45:30Z",
+  "completedAt": "2026-12-26T07:47:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000044",
+    "lk-7016b71a-2f4a-42a2-af92-000000000045",
+    "lk-7016b71a-2f4a-42a2-af92-000000000046",
+    "lk-7016b71a-2f4a-42a2-af92-000000000047",
+    "lk-7016b71a-2f4a-42a2-af92-000000000048",
+    "lk-7016b71a-2f4a-42a2-af92-000000000050",
+    "lk-7016b71a-2f4a-42a2-af92-000000000052",
+    "lk-7016b71a-2f4a-42a2-af92-000000000053",
+    "lk-7016b71a-2f4a-42a2-af92-000000000051",
+    "lk-7016b71a-2f4a-42a2-af92-000000000031",
+    "lk-7016b71a-2f4a-42a2-af92-000000000066",
+    "lk-7016b71a-2f4a-42a2-af92-000000000080",
+    "lk-7016b71a-2f4a-42a2-af92-000000000081",
+    "lk-7016b71a-2f4a-42a2-af92-000000000086",
+    "lk-7016b71a-2f4a-42a2-af92-000000000085",
+    "lk-7016b71a-2f4a-42a2-af92-000000000010",
+    "lk-7016b71a-2f4a-42a2-af92-000000000042",
+    "lk-7016b71a-2f4a-42a2-af92-000000000056",
+    "lk-7016b71a-2f4a-42a2-af92-000000000057",
+    "lk-7016b71a-2f4a-42a2-af92-000000000069",
+    "lk-7016b71a-2f4a-42a2-af92-000000000070",
+    "lk-7016b71a-2f4a-42a2-af92-000000000083",
+    "lk-7016b71a-2f4a-42a2-af92-000000000091",
+    "lk-7252c0e8-8cb9-46e8-8d1d-d1229c8201ac",
+    "lk-af3a4591-80ce-448e-a993-7d413b2634f1",
+    "lk-4d73521c-d58e-4211-8067-6f05146359c3",
+    "lk-125e3268-f612-4694-9b06-826db98c575c",
+    "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+    "lk-255f4b65-121b-48fc-9ac5-c722e33e6f15",
+    "lk-dd1b76a7-b0d7-4937-8cb9-224e17d95a27",
+    "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1",
+    "lk-9336c0d9-fcfd-4f71-8ea8-73ad0c73d090",
+    "lk-a0e931a9-797c-4080-8aa1-289a836b9dc2",
+    "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074",
+    "lk-f07b7ae9-ea5e-4081-af38-57023baa9704",
+    "lk-f6373069-0c05-4f15-85f8-70adb2eac8a0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000044",
+      "inputSha256": "f438722624b5b2771c44741a8d872f69cc1e6f57e0a70e6f695f3c1549444027",
+      "outputSha256": "e01b7541b1f0fd96ea7252bd88c08f7510bdb6a3bfb5af46b852588f23e30c3a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The record says only 'covered filling floor' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator of the filling centre.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Filling floor §3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Retain well-fitting solid covers and the specific openings to which they apply; separate the design constraints.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49daffc1c7d3019685fb0d13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000045",
+      "inputSha256": "2dc26a4a7ffb787c824cb0511ed7fc858ba59e93be116c06d9c1486c37a8db58",
+      "outputSha256": "69c7bb49a09909e9ecd0592c96856255f115d1d5afafe7323d13a46f50b2b3f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The record says only 'covered filling floor' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator of the filling centre.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Filling floor §4.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e2d1913d574576e538f2e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000046",
+      "inputSha256": "3cfd9907bc39ad6e48248b9222c27c2278a72e6bf83a5162fca4822364ab5d9c",
+      "outputSha256": "ca55283012baae1c21c5a25b37c979b5cb0a6546b94480ef8bdaef15130a9bfc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The record says only 'filling operation' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Also say that the supervised area is the fenced zone of art. 5.16.4.3.3 and that the designated person is present continuously during filling, loading and unloading to direct the work.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.16.4.3.7 §1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Distinguish operator permission/supervision from the designated person's emergency competence and continuous presence.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4eba319d286dc849dd181f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000047",
+      "inputSha256": "a2693a7e09e0e2f093f81f4455a454762c98130b7adb282b6b9355b2f0ddbb9e",
+      "outputSha256": "2b7699d0967680ea5b7effb95fed15d033ca61a6fad0dcac3adc55a14fc0ed6e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The record says only 'covered receptacles' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator or person filling movable LPG receptacles.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.16.4.3.7 §2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc026732957521ad150359ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000048",
+      "inputSha256": "d4186a5c97c46d0d82f5bf29f672cf3356acb9e31b7db557a92c5731cfc2031c",
+      "outputSha256": "659f2ac0704976406be02007a7c839749bff0f336c638645f9e4e3476c2c493b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The record says only 'covered reservoirs' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Operator or person filling or emptying the reservoirs of such a centre.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.16.4.3.7 §3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-942ebcec335f664339c7979d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000050",
+      "inputSha256": "4d4a0f402485def6633e1ad6e850d0baa3472b7d5e5b7e0c646da2d4dd50977c",
+      "outputSha256": "4346886348956fa5c30d8a49fda7e9124b9101ff564c53845b8bd038efddba9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The record says only 'covered filling installation' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator of the filling centre.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.16.4.3.7 §5.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b62049e0be772a31f9ba7d97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000052",
+      "inputSha256": "7799fe2505ca8ff84ed3df266a26e96c1d3887d5c3b436b9ee33e1121509f197",
+      "outputSha256": "1a4c1838bac0f808702658c73d02a08aef83a6721056df51a0068d67a9b5afcd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The record says only 'covered receptacles' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator or person filling movable LPG receptacles.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.16.4.3.7 §7.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0690e7a52b18834fcf84a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000053",
+      "inputSha256": "79a63ad0e98f9bace73efad8aa72234c5912ab79d739f5238fa03b1ece392f69",
+      "outputSha256": "f3923a499989a34789258e439961dba6b9c11e0a7717cd0f6da91108661ab6c7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The record says only 'covered cylinders' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator or person filling LPG cylinders.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.16.4.3.7 §8.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to LPG filling centres of subrubric 16.4 and the exclusion of art. 5.16.4.1.1 added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb3965d2587a8cf8956257ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000051",
+      "inputSha256": "d085786f9dd8798dff9e51fe97a52d5fb7278c4c1e7eac6d2fa11db540a5d906",
+      "outputSha256": "fa173e7c6c7552dee85a24491c5fec0922cdddea69ec46288ce99f8c2ee43c02",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The action combines a ban on smoking and unprotected fire for everyone near the installation with a duty to display that ban, and gives both to 'persons near covered filling installation'. Persons nearby do not have to put up signs; § 6 states the display duty impersonally and it is for the operator of the installation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split: (1) prohibition for any person within less than 5 m of the filling installation; (2) obligation of the operator to display the ban conspicuously and legibly, or with regulatory pictograms, on the outer wall of each access door to the fenced zone. Mark the operator as an inference from the context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df because it combined separate articles.",
+          "resolutionEvidence": ["p-d29f503520e3f72ef8464995"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] The record says only 'covered filling installation' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. ",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df because it combined separate articles.",
+          "resolutionEvidence": ["p-d29f503520e3f72ef8464995"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round10-20261226-d f3] Art. 5.16.4.3.3 § 1 also bans smoking, glowing objects and fire in the entire fenced zone, so the 5 m distance is not the only limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to the wider ban of art. 5.16.4.3.3 § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df because it combined separate articles.",
+          "resolutionEvidence": ["p-d29f503520e3f72ef8464995"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.16.4.3.7 §6.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df because it combined separate articles.",
+          "resolutionEvidence": ["p-d29f503520e3f72ef8464995"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] The record assigns the signposting action to persons near the installation; distinguish the operator's signage duty from the conduct prohibition.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df. Split into lk-492b70db-984d-4197-aec8-27c63c77f469, lk-2b89715f-a328-4796-a834-0f27c7c506df because it combined separate articles.",
+          "resolutionEvidence": ["p-d29f503520e3f72ef8464995"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d29f503520e3f72ef8464995",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-492b70db-984d-4197-aec8-27c63c77f469",
+        "lk-2b89715f-a328-4796-a834-0f27c7c506df"
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000031",
+      "inputSha256": "a800c7c9dec16c3a48be1d950a6ad901c79530449b68d37e97d14e90d9a70915",
+      "outputSha256": "ea808670988ae655191607232aeaa1db4af563575bfa3b9e56299592b4bb5b46",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] Omits the transitional exception in art. 5.41.2.6, 3° (p-1b2d37d393b8de04c7874c2b): for installations lawfully operating before 1 January 2004, art. 5.41.2.4 § 4 applies only to rooms fully renovated after 1 January 2004. The record states the floor duty without exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception: for installations already lawfully operating before 1 January 2004 the floor requirement applies only to rooms fully renovated after that date (art. 5.41.2.6, 3°), and cite that passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to textile dry-cleaning and the exception for older installations added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] 'Party responsible for rooms containing liquid solvent' reaches any room with solvent. § 4 is part of art. 5.41.2.4, in section 5.41.2 on chemical cleaning of textiles, which applies to rubrics 41.4 and 59.8 (art. 5.41.2.1 § 1). The record does not mention dry cleaning.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: operator of a textile dry-cleaning installation (rubrics 41.4 and 59.8). Add that scope as a condition citing art. 5.41.2.1 § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to textile dry-cleaning and the exception for older installations added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.41.2.4 §4.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to textile dry-cleaning and the exception for older installations added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Check and retain applicable historical renovation transition in art. 5.41.2.6; do not assume the requirement applies to every existing room.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to textile dry-cleaning and the exception for older installations added.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2194a96fb76d17f33f682f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42583e6cc342859f1ef64dd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b2d37d393b8de04c7874c2b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000066",
+      "inputSha256": "277f0b2133828bcbf601d45b3246e5b75443e051736c528f29644789a57fbfab",
+      "outputSha256": "edd15b9ab152b61af5fc6f707fb59feafa84e8063f67c55687a4843f6858f0c6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The cited article applies 'onverminderd' art. 5.4.1.3 § 2 (p-649dc9007ad47510e56ba090): white lead above 2 % by weight (as metal, in dry matter) may not be produced at all in a class 3 installation and in class 1 or 2 only if the environmental permit expressly allows it. The record reduces this to 'observe applicable prohibitions' and never says that production is subject to a ban or an express permit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: production is prohibited in class 3 installations and allowed in class 1 or 2 only when expressly permitted (art. 5.4.1.3 § 2), and cite that passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The ban and the express permit, and the seven conditions, stated.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] Seven separate technical requirements (separate melting room and hood, wetting, ban on manual scraping and sieving, enclosed mechanical crushing, packing, loading, mixing) are summarised as 'enclosure, ventilation, dust-control and handling requirements', so the ban on manual knocking-off, scraping and sieving (3°) is not visible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the ban on manual knocking-off, scraping and sieving separately and list the seven conditions, or split them if the record is kept for use.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The ban and the express permit, and the seven conditions, stated.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.4.2.4.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The ban and the express permit, and the seven conditions, stated.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve the prohibition relationship and identify separately assessable safeguards; this classification does not establish permission to manufacture.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The ban and the express permit, and the seven conditions, stated.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65b8aee2c5415ac26efb8617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-649dc9007ad47510e56ba090",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000080",
+      "inputSha256": "6aff6bfb948f19914b2e9f5a6bf35d94dfddbce80d070ecad1c5d0772e73731e",
+      "outputSha256": "48ab20c2d8f4d9ad2523b70abc75480b2782ec6a5b6ee145e5cc936de433421f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] 'Operator of installation within the provision' and the title 'Waste gas capture and chimney dispersion' give no scope. The article belongs to chapter 5.46, 'Wasserijen' (laundries, table of contents p-416c7ac9a8f79823a1855950), which applies only to rubric 46 (art. 5.46.0.1, p-9dfd5d12b23e6660fa17a96d). Read alone, the record looks like a general rule for all waste gases.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: operator of a classified laundry (rubric 46). Add the condition from art. 5.46.0.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to laundries of rubric 46 and the source of the chimney height added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] 'Prescribed height' does not name the referenced method. Art. 4.4.2.3 § 1 uses the calculation system of annex 4.4.1 when emissions exceed the values of art. 4.4.2.2 § 2, lets the permit allow an equivalent code, and § 2 covers a lower actual chimney.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 4.4.2.3 as the source of the minimum height and note its trigger and alternatives.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to laundries of rubric 46 and the source of the chimney height added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.46.0.2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to laundries of rubric 46 and the source of the chimney height added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Retain the explicit minimum-height calculation cross-reference and sector scope; no generic chimney dimension can be inferred.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to laundries of rubric 46 and the source of the chimney height added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1903b3e10d05693196fafb05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dfd5d12b23e6660fa17a96d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000081",
+      "inputSha256": "6ae9beddedb5bae72e3b9007e939e4d5a43f9a0efaf2086b26f84ef4abca3c21",
+      "outputSha256": "1f6c5d154af7d2b8f75a3be5f45d1c6fe98a66e0c79c7c080a3a9bd7818dca4c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The action 'apply the stated exclusion from the section scope' does not say what is excluded from what, and the limits of the exclusion are missing. § 2 excludes this storage from chapter 5.48 and describes it as falling outside the classification list and VLAREM II altogether. The definitions for chapter 5.48 in art. 1.1.2 (p-645d629bf34875fb8b1b516a) limit it: at most 30 consecutive calendar days for IMDG goods, for other goods the period set by the harbour master; wet bulk is outside the exception, dry bulk also except for exceptional, non-permanent short storage; handling only, no processing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: chapter 5.48 does not apply to short-duration transit storage on the quays (voorkaaien), which falls outside the classification list and VLAREM II. Add as conditions the definitions of 'kortstondige opslag' and 'voorkaaien' and the bulk and handling limits, citing art. 1.1.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. What is excluded and the limits of art. 1.1.2 added. The archived version of art. 1.1.2 is that of 3 November 2026.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.48.0.1 §2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. What is excluded and the limits of art. 1.1.2 added. The archived version of art. 1.1.2 is that of 3 November 2026.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Explicitly retain short-duration front-quay location, exclusion from classification list/regulation, and chapter-level scope.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. What is excluded and the limits of art. 1.1.2 added. The archived version of art. 1.1.2 is that of 3 November 2026.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44ea2aa5927b1650aaaecdd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-645d629bf34875fb8b1b516a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000086",
+      "inputSha256": "9a15148aa9c64ae90048664bd9e8cdfbd568a5696b0670114341a767f51548f3",
+      "outputSha256": "14a6a8e847156f430c1ae0756805a1f3bb6b1f9e6b106ab6d6bcac3d8705f9f2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The exception is too wide. The text drops only particular measures of the highest eligible level, when it is adequately shown, in consultation with the competent authority and on scientific data, that 'bepaalde maatregelen van dit risiconiveau overbodig zijn'. The record says the measures of the higher class apply 'unless the competent authority agrees', which would release the user from the whole level and turns consultation plus proof into mere agreement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: in case of doubt about the level, apply the strictest protective measures of the highest risk level eligible in the case. Exception (own field): particular measures of that level may be left out where it is adequately shown, in consultation with the competent authority and on scientific data, that they are superfluous.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted after reading the archived text. The exception limited to particular superfluous measures.",
+          "resolutionEvidence": ["p-8eb7ee90e4deea06c8defd90"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] 'Higher risk class' suggests a choice between two classes; the text refers to the highest risk level that comes into consideration.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'highest eligible risk level'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted after reading the archived text. The exception limited to particular superfluous measures.",
+          "resolutionEvidence": ["p-8eb7ee90e4deea06c8defd90"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Contained use risk assessment §3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The exception limited to particular superfluous measures.",
+          "resolutionEvidence": ["p-8eb7ee90e4deea06c8defd90"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] State the highest plausible level and measure-specific exception based on sufficient scientific proof in consultation with authority.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The exception limited to particular superfluous measures.",
+          "resolutionEvidence": ["p-8eb7ee90e4deea06c8defd90"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8eb7ee90e4deea06c8defd90",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000085",
+      "inputSha256": "e1114a11a52d9bc9d8d7424be89f3d6b169e7e45ad28ee29dbcc98ffcde8219f",
+      "outputSha256": "dbfead4db0c1a959cc908a75a7df71db693bebf2cdb1925392ae521cf0689e1c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] 'Contained use' is not explained: chapter 5.51 concerns genetically modified and pathogenic organisms (rubric 51), and the classification follows from the user's risk analysis under § 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name genetically modified or pathogenic organisms in title and actor, and add that the class results from the § 1 risk analysis made before each use.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The kind of organisms and the link to the risk analysis added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Contained use risk analysis §§1–3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The kind of organisms and the link to the risk analysis added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Retain the four risk-level definitions and pre-use analysis procedure; do not classify without the separate uncertainty rule.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The kind of organisms and the link to the risk analysis added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9342f6cbf9120538a36195bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3699cbd865f3197c6e49a45e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000010",
+      "inputSha256": "ec79da29326f0c58efc8ab5e88bdd2c2ce307311df1cf346d0a90814e3c3e4bc",
+      "outputSha256": "2637db5793e8dbd68bc23edb8b40e64897e7efd2179489c958f35af2bc0f1474",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] The actor refers to art. 5.2.3bis.2.2, which is the duty itself and not the scope. Art. 5.2.3bis.2.1 (p-cc1edb91d0521585de39fe60) limits it to rubric 2.3.4.3: experimental incineration or co-incineration of less than 50 tonnes of waste a year.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name experimental waste incineration or co-incineration (rubric 2.3.4.3) in title and actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The rubric added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.2.3bis.2.2.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The rubric added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Specify rubric 2.3.4.3, rather than a generic covered experiment; the neighboring scope provision is explicit.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The rubric added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fa8e4ff17fe098aee9c9b2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1edb91d0521585de39fe60",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000042",
+      "inputSha256": "58e789b0021d4704ad3efc7eace8dabe1f70018ddf611227590123cf9072618d",
+      "outputSha256": "2594669853617cbdd6f7767c8264b046b138dc10b82c408ba51a2cab292398ce",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] 'Operator of covered compartmentalised storage' does not say what is covered. The paragraph is art. 5.13.0.3 § 3, in chapter 5.13 on pharmaceutical substances, which applies to rubric 13 (art. 5.13.0.1 § 1, p-5a629975f54bd86fda811d7b). The archive has a separate, identical rule for printing works in art. 5.11.0.3 § 3, so the scope matters.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name operators of rubric 13 pharmaceutical installations in title and actor, and add art. 5.13.0.1 § 1 as a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the separate containment facilities added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] The action names only containment pits; the text also covers the separate containment facilities of the compartmentalised storage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'and the separate containment facilities of the compartmentalised storage'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the separate containment facilities added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Compartmentalised storage §3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the separate containment facilities added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Include separate collection installations for compartmentalised storage, not merely pits.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to rubric 13 and the separate containment facilities added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c174062e5b07f8af4264e05b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a629975f54bd86fda811d7b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000056",
+      "inputSha256": "a3d22b9d5bb573a3c68774f5fceca4989ba347cd8bee8a525b6500b893bfce52",
+      "outputSha256": "0e335108e9f7475940dedccf241d4e7866e09bb098989cb9226264e2e0ec7568",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] 'Competent authorities' is not in the cited article, which is impersonal. Art. 2.2.4.2.1 (p-7d21b8fc42adfd3671fcf844) gives the task to 'het bestuur', and annex 2.2.4.7 lists the authorities. The action also omits the strategic noise maps and that the action plans are based on the maps.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 2.2.4.2.1 for the actor, and add the strategic noise maps and the link between maps and plans.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The actor, the strategic maps and the basis of the plans added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 2.2.4.1.1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The actor, the strategic maps and the basis of the plans added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Include strategic noise maps and map-based action plans; distinguish public authority measures from operator noise limits.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The actor, the strategic maps and the basis of the plans added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f29f60cf0f2ba87fcb0f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d21b8fc42adfd3671fcf844",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000057",
+      "inputSha256": "b42bb451fca85228a75379a4cbf5a215457c014fd4e326d34cfa1ea771346694",
+      "outputSha256": "aa0bbacc1d852d666317cd971648d09d1c046eddff4c2740080e769a6f2b0ba4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] Omits that the referenced table covers physical, chemical and microbiological properties and that they must be met at the abstraction point ('op de winplaats').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both elements to the action.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The kinds of properties and the abstraction point added.",
+          "resolutionEvidence": ["p-aa5868bd5d9e10f96952581a"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 2.3.2.1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The kinds of properties and the abstraction point added.",
+          "resolutionEvidence": ["p-aa5868bd5d9e10f96952581a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa5868bd5d9e10f96952581a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000069",
+      "inputSha256": "1e2effcb9e0da3fc40edf12d058617850e55148cbbf51a5e2c3b55a8b9d4e011",
+      "outputSha256": "17eaa58e88a7223f1c34a6d6889b87f2f7bc7034cf4bf7d477b72deca830f210",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] Omits § 3 of the same article (p-bf7d5349b166700860bf3e9a): the prohibition of § 2 does not apply to existing installations or parts of them. The record gives the prohibition without any exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 5.11.0.1 § 3 for existing installations or parts of them, with the definition of 'bestaande ingedeelde inrichting' in art. 1.1.2 and the limits in arts. 3.2.2.1 and 3.2.2.2 on later additions and changes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The kind of installation, the areas and the exception for existing installations added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] The action 'observe the listed protected-area siting prohibition' names neither the areas nor the installations; § 1 (p-1032570fe74bb941bc617f1b) covers rubric 11 printing and graphic industry.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: do not operate a rubric 11 printing and graphic industry installation wholly or partly in a water catchment area or protection zone I, II or III.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The kind of installation, the areas and the exception for existing installations added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.11.0.1 §§1–3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The kind of installation, the areas and the exception for existing installations added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve the §3 exception and rubric 11 scope before drawing a siting conclusion.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The kind of installation, the areas and the exception for existing installations added.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b356fe8ab7af5cb2e192e273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1032570fe74bb941bc617f1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf7d5349b166700860bf3e9a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000070",
+      "inputSha256": "bd70dfa448daa6c4e769ac9bba1812332039789c3b5834fcd6051b14ea6bd4fd",
+      "outputSha256": "3b2b098a75aa610467f062ba12c562e75d5d8135abcd5132c003e26357ddeb4a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] Omits § 3 of the same article (p-f9fa26506596a8e69f35bbed): the prohibition of § 2 does not apply to existing installations or parts of them. The record gives the prohibition without any exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 5.13.0.1 § 3 for existing installations or parts of them, with the definition of 'bestaande ingedeelde inrichting' in art. 1.1.2 and the limits in arts. 3.2.2.1 and 3.2.2.2 on later additions and changes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The kind of installation, the areas and the exception for existing installations added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] The action 'observe the listed protected-area siting prohibition' names neither the areas nor the installations; § 1 (p-5a629975f54bd86fda811d7b) covers rubric 13 pharmaceutical substances.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: do not operate a rubric 13 pharmaceutical substances installation wholly or partly in a water catchment area or protection zone I, II or III.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The kind of installation, the areas and the exception for existing installations added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.13.0.1 §§1–3.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The kind of installation, the areas and the exception for existing installations added.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve the §3 exception and rubric 13 scope; similar wording in chapter 5.11 does not imply duplication.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The kind of installation, the areas and the exception for existing installations added.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a8144ce5bcbe8be0c551e90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a629975f54bd86fda811d7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9fa26506596a8e69f35bbed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000083",
+      "inputSha256": "7b83b2870af036c31a193703761d3c871aaba0e67b284e1995e1373aa0da2618",
+      "outputSha256": "d5d92bb333e5fa1ef033032ed978068122be5dfba3f096f0cf47fbf9f3ba8de0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] 'Operator within the specified food preparation scope' specifies nothing, and the title reads as a general food hygiene rule. Chapter 5.49 covers care institutions ('Verzorgingsinstellingen', table of contents p-416c7ac9a8f79823a1855950) and applies only to rubric 49 (art. 5.49.0.1, p-3ea504ba43b00e53f523f5ce): recognised polyclinics, residential care centres and hospitals. A company canteen is not covered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: operator of a care institution of rubric 49. Add art. 5.49.0.1 as a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to care institutions and the missing measures added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] The action omits the separate storage room and separate kitchen for vegetables and potatoes, temperature checks of heating and hot-holding appliances, and that the list is not exhaustive ('inzonderheid') and applies without prejudice to food hygiene standards.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add these elements.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to care institutions and the missing measures added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.49.0.2 §1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to care institutions and the missing measures added.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Distinguish designated storage room and separate preparation kitchen, raw-meat separation, temperature controls and hand hygiene.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The limit to care institutions and the missing measures added.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ecfa637802a4f8ae9fdb906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea504ba43b00e53f523f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000091",
+      "inputSha256": "bc72c496361d3194486051c706ff856b09ed4c7a49a9274c013bed43759c5801",
+      "outputSha256": "5bb1d26fc3830a506d4235f80c8fb9ab17971e9cf4896a616ed44eaf84bb4325",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] A threshold record without its threshold: action and quantities give neither the maximum total emission of 15 % of the solvent input nor the batch limit of not more than 500 kg of pure end product per batch. The action 'apply the stated total emission limit' has no content without the Dutch quotation. It also does not say that the limit replaces the emission limit conditions expressed in mg/Nm³.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: for batch processes of at most 500 kg pure end product per batch, keep total emission at or below 15 % of solvent input, in place of the mg/Nm³ emission limit conditions. Add both figures to quantities and the batch size to conditions.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted after reading the archived text. Both limit values stated.",
+          "resolutionEvidence": ["p-4aabc5bcb93aa74a011a0be1"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] Chapter 5.59 on activities using organic solvents applies alongside the other chapters of part 5 (art. 5.59.1.1), so its emission limits may also apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention chapter 5.59 as possibly applying in addition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Both limit values stated.",
+          "resolutionEvidence": ["p-4aabc5bcb93aa74a011a0be1"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.7.16.1.",
+          "evidenceIds": ["e1"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Both limit values stated.",
+          "resolutionEvidence": ["p-4aabc5bcb93aa74a011a0be1"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Specify maximum 15% total emission relative to solvent input for batches no larger than 500 kg pure final product; verify the current sector rule.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Both limit values stated.",
+          "resolutionEvidence": ["p-4aabc5bcb93aa74a011a0be1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4aabc5bcb93aa74a011a0be1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7252c0e8-8cb9-46e8-8d1d-d1229c8201ac",
+      "inputSha256": "ae865659829e54571e3501f42e7c4e1f9c54c1fc7e4c7f53cf43fc9f284d82ff",
+      "outputSha256": "14e1788e05a053337a9535e49025316cd0fbe124f485f90ed245d832b923dd90",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] Omits the scope exclusions of art. 5.32.8.1.1 (from 9 March 2024, p-324cd789d45b6f698ef64d1a). Baths attached to hotels or apartment buildings and not open to the public are outside the section except for water treatment, water quality and chemical storage, so art. 5.32.8.1.11 does not bind them; open swimming places, water recreation zones and free swimming zones are not subject to it either. Rubric 32.8.1 also excludes baths of private homes not open to the public. The actor 'operator of a bath or swimming facility' has no such limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Limit the actor to operators of installations in rubric 32.8.1 and add these exclusions, citing art. 5.32.8.1.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The scope of the section and the safety of the equipment added; a remark on an earlier review removed.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] The action leaves out that internal equipment and facilities must not be able to injure visitors (§ 3, in quote e3), and § 3 second paragraph, § 4 (CEN standards) and § 5 (springboard) are neither covered nor mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the non-injury requirement for equipment and mention §§ 3 second paragraph, 4 and 5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The scope of the section and the safety of the equipment added; a remark on an earlier review removed.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round10-20261226-d f3] The limitation 'rejected by Fable' is reviewer commentary inside a digest-bearing field; it is not a legal limit and it discloses an earlier conclusion to blind reviewers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the review status from the limitations.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. The scope of the section and the safety of the equipment added; a remark on an earlier review removed.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Art. 5.32.8.1.11 §§1–4.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The scope of the section and the safety of the equipment added; a remark on an earlier review removed.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Preserve non-injury and independent equipment-safety requirement and distinguish CEN standard reference for recreational/therapeutic facilities.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. The scope of the section and the safety of the equipment added; a remark on an earlier review removed.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca118f8e9e70a46a0f090665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4fddad4ff4520ddbddbd5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff294e9fbdcab06155a0812e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-af3a4591-80ce-448e-a993-7d413b2634f1",
+      "inputSha256": "037d6d05468fa8e0b0c3d9d9446b523abdbcd25997cc223e07acb88584443c9b",
+      "outputSha256": "3ca11fc5a19dc597bf6f2536fab774c7a1036c273a9400392016f5b55e518b5d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] Omits art. 5.53.6.3.3 (from 6 October 2024, p-05083acc619310cdc321c2d7), which expressly derogates from art. 5.53.2.3 in the subsection on extractions for the public water supply: re-drilling, and drilling reserve wells, is allowed within the delimited catchment area or protection zone type I; the limit of less than 10 m counts only where no such area is delimited. The record presents the 10 m condition as general.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add the exception: for public water supply extractions (subsection 5.53.6.3) art. 5.53.6.3.3 applies instead, with its own location condition; cite that passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The derogation for the public water supply, the notice period, the ban in protection zones and the recognised drilling company added.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] Related current provisions in the same archive are missing. Art. 5.53.1.2 (p-d0fbf5a8f1bee3c6137112da) lets only a VLAREL-recognised drilling company carry out the drilling, construction, alteration or taking out of service of a well; the record mentions recognition only for filling abandoned wells. Art. 5.53.1.4 (p-c7c14940e11209a1d52d2c93) prohibits rubric 53 installations deeper than 2.5 m in protection zones I and II unless necessary for drinking water production. Art. 5.53.5.2 (p-57d5ade63fb89a6a55777762) requires at least two days' notice before constructing or filling an extraction subject to permit or notification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add these three provisions as limitations or relations, and name the recognised drilling company in the actor note.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The derogation for the public water supply, the notice period, the ban in protection zones and the recognised drilling company added.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.53.6.3.3 (version from 6 October 2024, same chapter 5.53, subsection 5.53.6.3 on groundwater extraction for public water supply) applies 'in afwijking van artikel 5.53.2.3': for public-supply wells re-drilling and drilling reserve wells is allowed on different conditions (new installations on the permitted plots and inside the delineated water-catchment area or protection zone type I; the less-than-10-m test applies only where neither is delineated). The record states the 10 m condition as universal and does not mention this derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an exception (or a linked EXCEPTION_TO record) for public water supply extractions under art. 5.53.6.3.3, quoting passage p-05083acc619310cdc321c2d7, and limit the 10 m condition to extractions outside that subsection.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The derogation for the public water supply, the notice period, the ban in protection zones and the recognised drilling company added.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3527c6381cada72deb9a4db9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05083acc619310cdc321c2d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d5ade63fb89a6a55777762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7c14940e11209a1d52d2c93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0fbf5a8f1bee3c6137112da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4d73521c-d58e-4211-8067-6f05146359c3",
+      "inputSha256": "7f593048963718ee59869e88209cd5ac027dfa5b34f86885b9b44ca16d1a974b",
+      "outputSha256": "f37561c7fbca5784a15f91dd8745bdb33d9148044785cdc6ceb5ad345f304b55",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-round10-20261226-d f1] Neither title, actor nor action says that this is about storing slurry or other liquid manure; 'foil basin' reads like any lined basin, for example a construction water basin. Art. 1.1.2 defines a foliebassin as a storage place for slurry or other liquid fertilisers in a foil-lined pit. The record also leaves the binding force open although the archive shows it: art. 5.28.2.3 § 2 a) (p-c073a1522e039932ae74d02a) requires slurry stores to be built according to annex 5.28, chapter 3 for foil basins and manure bags, in installations of rubric 28.2 other than stores attached to rubrics 9.3 to 9.8 (art. 5.28.2.1 § 1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name slurry and liquid fertiliser storage in title, actor and action; add art. 5.28.2.3 § 2 a) as the binding link with the scope and exclusion of art. 5.28.2.1 § 1; remove the statement that the link was not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718 because it combined separate articles.",
+          "resolutionEvidence": ["p-2c556eeecbebdf4e631b0135", "p-8715f897616a558e7d5273fd"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-d f2] Three independent rules are combined: the fence or equivalent protection (construction, foil basins only), the ban on storing poultry slurry (foil basins and manure bags) and the condition for using mixers (foil basins only). They have different addressees, triggers and objects, and one is a prohibition while the record is an obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three records: fencing obligation (builder or operator), poultry slurry storage prohibition (user), and mixer use only with a protective cage (user).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718 because it combined separate articles.",
+          "resolutionEvidence": ["p-2c556eeecbebdf4e631b0135", "p-8715f897616a558e7d5273fd"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-opus-round10-20261226-d f3] The limitation 'rejected by Fable' is reviewer commentary inside a digest-bearing field.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the review status from the limitations.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718 because it combined separate articles.",
+          "resolutionEvidence": ["p-2c556eeecbebdf4e631b0135", "p-8715f897616a558e7d5273fd"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f1] The archived wording and publisher version metadata do not establish current legal force for Annex 5.28 §§5–6.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Authentic applicable VLAREM II text, amendment/commencement chain and transitional provisions as of 2026-12-17",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718 because it combined separate articles.",
+          "resolutionEvidence": ["p-2c556eeecbebdf4e631b0135", "p-8715f897616a558e7d5273fd"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[GPT-6.2 chatgpt-lr7-vlarem-agent6-20261217 f2] Identify the binding provision and distinguish builder from operator; the annex also expressly preserves worker-protection requirements.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718. Split into lk-99e0848e-5bb9-4af8-95bf-29a60218ef64, lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac, lk-6954233e-4834-4d89-bcf7-d169b49d2718 because it combined separate articles.",
+          "resolutionEvidence": ["p-2c556eeecbebdf4e631b0135", "p-8715f897616a558e7d5273fd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c556eeecbebdf4e631b0135",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8715f897616a558e7d5273fd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-99e0848e-5bb9-4af8-95bf-29a60218ef64",
+        "lk-ec099ea4-be5e-4ad6-9ffc-93497d3e70ac",
+        "lk-6954233e-4834-4d89-bcf7-d169b49d2718"
+      ]
+    },
+    {
+      "propositionId": "lk-125e3268-f612-4694-9b06-826db98c575c",
+      "inputSha256": "218314711a64720afdd85110425c0a5cb0338b47ec2a065237c39b6d874c98bd",
+      "outputSha256": "e653ab820abaa15e137a6bc00cf95dc27db0d6624ef4f42290006a7449e4cfb9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] Art. 50(2) itself excludes systems that perform an assistive function for standard editing or do not substantially alter the input data, and uses authorised by law to detect, prevent, investigate or prosecute criminal offences. The record only tells the reader to read that scope, and the action does not say what art. 50(2) requires.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the art. 50(2) duty (machine-readable marking and detectability of synthetic output) in the action, add its two exceptions with a quote, and note that systems placed on the market from 2 August 2026 do not have this transition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The duty of art. 50(2) and its exceptions stated.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aec36169b0562a76aa9daf1f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5",
+      "inputSha256": "765cceb994c50d111a2bc67c04c2740dd2d11cde93e326ec9ca518fee24712ee",
+      "outputSha256": "fa4bf0f84e9d4e9e57a78039fb428594971434b2e0ac049c4509a9ea319b9358",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] The record has no conditions and nowhere says that the duty concerns high-risk AI systems only. Art. 11(1) requires this documentation for a high-risk AI system, before it is placed on the market or put into service, and the opening words of Annex IV limit the listed items to what applies to the AI system concerned (\"zoals van toepassing op het betreffende AI-systeem\"). Title and actor therefore read as a duty of every AI provider.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: \"Provider of a high-risk AI system\". Conditions: the system is high-risk under art. 6; the documentation is drawn up before it is placed on the market or put into service and kept up to date; the Annex IV items apply as applicable to the system. Quote art. 11(1) and the opening words of Annex IV, and put \"high-risk\" in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to high-risk systems, the moment and the application dates added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-opus-round10-20261226-b f2] Art. 11 is in Chapter III, section 2. Under art. 113(c) of the same archived text that section applies only from 2 December 2027 (Annex III systems) or 2 August 2028 (Annex I systems). The record states a present obligation without this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two application dates with a quote of art. 113(c), or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The limit to high-risk systems, the moment and the application dates added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f0e0d41ab3f9df350ba1d6f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c95c6f70291caf1e55973c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c22ea4e81264bdd1b658ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-255f4b65-121b-48fc-9ac5-c722e33e6f15",
+      "inputSha256": "4506628fff5627d1f73a1fce6c30bc3283ee803dc521736804d1ceb5dad3e40b",
+      "outputSha256": "8bab2fe3bdac8528aa8adbc8db9efd1a8da5662f28287ec300897d3714ab4970",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] The condition only repeats the article number. Art. 49(2) concerns a provider that considers its Annex III system not to be high-risk under art. 6(3); registration comes before placing on the market or putting into service. The quoted heading of section B says \"high-risk\", so without this the reader can conclude the opposite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: \"The provider considers, under Article 6(3), that its Annex III system is not high-risk (Article 49(2)).\" Quote art. 49(2) and add that the authorised representative registers where applicable.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The case of art. 49(2) stated.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f317df9ab9c2a829dd3bb3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4610159d3ebe1733394d90a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-dd1b76a7-b0d7-4937-8cb9-224e17d95a27",
+      "inputSha256": "7c90dfa419e7fae713175aa2bddf01781ee51d4ddffb9d9962932fb27211ed0b",
+      "outputSha256": "f7550d772250ade4b64569b6b467f4c4dd3e3b7e6d856fd93636ab2f7ff76aa0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] The condition only repeats the article number. Art. 49(1) concerns Annex III high-risk systems other than those of point 2 (critical infrastructure, registered nationally under art. 49(5)), before placing on the market or putting into service.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: \"The system is an Annex III high-risk AI system, other than one of Annex III point 2.\" Quote art. 49(1) and add that the authorised representative registers where applicable.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The case of art. 49(1) stated.",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4503db820b44041184bcc409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4610159d3ebe1733394d90a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1",
+      "inputSha256": "00364b625733f575dc4f38a0cdc728e35359d05f88247f56457defdb8878a4be",
+      "outputSha256": "e0bf05e8d93f800fd797f54e18f7d5d2ecd5fffc8b8c5c98208d87efbc2bf34e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] \"Persons responsible for Article 60 registration\" does not say who bears the duty, although the archived text does: art. 60(4)(c) puts the registration on the provider or prospective provider. Deployers only appear in the registered data (Annex IX, point 2) and as test partners, so the open wording can be read to include a company that merely takes part in a test. Title, action and conditions also do not say that this concerns high-risk AI systems.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: \"The provider or prospective provider that tests a high-risk AI system in real-world conditions under Article 60.\" Quote art. 60(4)(c) and put \"high-risk AI systems\" in the title and condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The provider as actor, the limit to high-risk systems and the other registration routes added.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-b f2] Art. 60(4)(c) and art. 49(4)(d) and (5) set other registration routes: systems of Annex III points 1, 6 and 7 (law enforcement, migration, asylum, border control) go in a non-public section with only Annex IX points 1, 2, 3 and 5, and critical-infrastructure systems (point 2) are registered nationally.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both deviations as exceptions with quotes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The provider as actor, the limit to high-risk systems and the other registration routes added.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-673468fe55f099a96234de16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-632cec2f0d94240eeccc779b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9336c0d9-fcfd-4f71-8ea8-73ad0c73d090",
+      "inputSha256": "096bba4fc2bd6edfa2208fc9de07797c1f8521f050e57496b0077ac7d35fe2a5",
+      "outputSha256": "b28b774e241be457524e63748cebfd53494287c647b128498cc61d8379190a80",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] Art. 53(2) exempts models released under a free and open-source licence with public parameters, unless they carry systemic risk. The record only says that art. 53 exceptions require review, although the text is in the same archived source.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the art. 53(2) exemption and its systemic-risk limit as an exception with a quote.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The open-source exception of art. 53(2) added.",
+          "resolutionEvidence": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74199e71b2caadf1a501b3ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fadc0a40596e164454f75198",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a0e931a9-797c-4080-8aa1-289a836b9dc2",
+      "inputSha256": "956da6db5698acb8fa1e23cdad2f0f5644d4f4c4b5061c7a4893afdb26fa4eee",
+      "outputSha256": "864c8165c4387fc1d3aebce104e22878d51a430d6e9f66bd1ea61b0d917fcdcd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] The cited text sets application dates; it does not require operators to \"distinguish\" categories. The operative effect (sections 1 to 3 of Chapter III apply from the date for the category) is not stated in the action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Action: \"Chapter III, sections 1, 2 and 3 (except Article 6(5)) apply from the date set for the category of high-risk system.\" Add as a limitation that art. 111(2) limits the effect for systems already on the market before that date.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted after reading the archived text. The action now states the effect of the dates.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074",
+      "inputSha256": "883e8618c3332ffe570d1be2572fc25058a4ab0635342c6441d5f5f3b0a06c88",
+      "outputSha256": "e51f666f95e55fdf833fddced206739ce4b3dd23e9c5824034df16f0dee95ecd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] The record states that on approval the premium is committed and paid, but art. 11.11.9, the next article, suspends commitment or payment when the premium taker is accused of taking part in a heritage infringement or offence, and ends the right after a final finding of guilt. The record does not point to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation or relationship to lk-434a3efd-e5b0-4229-b3f0-87da9d16c8e4 (suspension) and lk-a95cbf8b-b6fa-4199-982f-5b63e1e225cf (forfeiture).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The link to art. 11.11.9 added.",
+          "resolutionEvidence": ["p-e0b4caf58b19318f49cd0a8f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f07b7ae9-ea5e-4081-af38-57023baa9704",
+      "inputSha256": "065fddcbc33e7697660cfe935984318f1320b0eac5479aade9c9cbb09d801ef1",
+      "outputSha256": "f8db108ccc645716b4a0f4d9f3dda389cce78ba00eb0af6675bdc4d7b2dcc8b4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] The record joins two duties with different content and different exceptions: (a) temporary storage in suitable packaging or containers, from which inert waste and non-tar asphalt are exempt; (b) regular removal for processing without spreading waste, from which VLAREM II or the permit may deviate. In the text the exemption belongs to the first duty and the permit deviation to the second. A company can meet one duty and breach the other, and each can be amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (1) storage in suitable packaging or containers, with the hazardous-substance proviso and the inert and non-tar asphalt exemption (e1, e2, e5), and (2) regular removal for processing under art. 4.1.6.2 without spreading waste outside the installation, with the deviation by VLAREM II or the permit (e3, e4, e5). Keep this record as the source of SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-f4f9c7d6-b0e5-4274-8c9c-cea157f75088, lk-1be0410e-5e69-4380-bb12-2fe9f92104a2. Split into lk-f4f9c7d6-b0e5-4274-8c9c-cea157f75088, lk-1be0410e-5e69-4380-bb12-2fe9f92104a2 because it combined separate articles.",
+          "resolutionEvidence": ["p-529b6aa4abc469f1e8bb6584", "p-daba1ad11a1c421daa62aa5a"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus run-opus-round10-20261226-b f2] The limitation says the proposition was \"reviewed by Fable against the saved texts\". That is a review statement about an earlier revision, not a limit of the claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the reviewer reference from the successors and keep \"Research proposition, not validated\".",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted after reading the archived text. Split into lk-f4f9c7d6-b0e5-4274-8c9c-cea157f75088, lk-1be0410e-5e69-4380-bb12-2fe9f92104a2. Split into lk-f4f9c7d6-b0e5-4274-8c9c-cea157f75088, lk-1be0410e-5e69-4380-bb12-2fe9f92104a2 because it combined separate articles.",
+          "resolutionEvidence": ["p-529b6aa4abc469f1e8bb6584", "p-daba1ad11a1c421daa62aa5a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-529b6aa4abc469f1e8bb6584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-f4f9c7d6-b0e5-4274-8c9c-cea157f75088",
+        "lk-1be0410e-5e69-4380-bb12-2fe9f92104a2"
+      ]
+    },
+    {
+      "propositionId": "lk-f6373069-0c05-4f15-85f8-70adb2eac8a0",
+      "inputSha256": "5371cbed55d149018902ed671ce5e6c2918cfd5c8cd57a420ed1eba52145eaba",
+      "outputSha256": "bdbbf5ea0ec93f3543b350501306e80802bf90b908b209d48cd8a9d8aaf43171",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-opus-round10-20261226-b f1] The words \"in fixed tanks\" are not in the quoted passages; they come from art. 5.17.3.3.1, § 1, which also limits the subsection to stores of rubric 17.1.2.2 of the classification list. The rubric is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Quote art. 5.17.3.3.1, § 1 and state the condition as \"a store of dangerous gases in fixed tanks of rubric 17.1.2.2 of the classification list, existing on 1 May 1999\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The subrubric and its source added.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 6225 all earlier claims on these records were complete and none was active. Findings raised against the current text by earlier reviewers of other sessions are answered here too."
+}

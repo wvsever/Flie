@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1",
   "kind": "obligation",
-  "title": "AI Act Annex IX: registration of real-world tests",
+  "title": "AI Act Annex IX: registration of tests of high-risk AI systems in real-world conditions",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
   "evidence": [
@@ -35,11 +35,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "informatie over het opschorten of beëindigen van tests onder reële omstandigheden."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-632cec2f0d94240eeccc779b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de aanbieder of potentiële aanbieder, met uitzondering van aanbieders of potentiële aanbieders van in de punten 1, 6 en 7 van bijlage III bedoelde AI-systemen met een hoog risico op de gebieden rechtshandhaving, migratie, asiel en grenstoezichtsbeheer en AI-systemen met een hoog risico als bedoeld in punt 2 van bijlage III, heeft het testen onder reële omstandigheden geregistreerd overeenkomstig artikel 71, lid 4, met een Uniebreed uniek identificatienummer en de in bijlage IX gespecificeerde informatie;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-632cec2f0d94240eeccc779b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de aanbieder of potentiële aanbieder van in de punten 1, 6 en 7 van bijlage III bedoelde AI-systemen met een hoog risico op de gebieden van rechtshandhaving, migratie, asiel en grenstoezichtsbeheer, heeft het testen onder reële omstandigheden geregistreerd in het beveiligde niet-openbare gedeelte van de EU-databank overeenkomstig artikel 49, lid 4, punt d), met een Uniebreed uniek identificatienummer en de daarin gespecificeerde informatie;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-632cec2f0d94240eeccc779b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de aanbieder of potentiële aanbieder van in punt 2 van bijlage III bedoelde AI-systemen met een hoog risico heeft het testen onder reële omstandigheden geregistreerd overeenkomstig artikel 49, lid 5;"
     }
   ],
   "actor": {
-    "text": "Persons responsible for Article 60 registration of real-world tests.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Provider or prospective provider that tests a high-risk AI system in real-world conditions (art. 60(4)(c)).",
+    "evidenceIds": ["e1", "e4"]
   },
   "action": {
     "text": "Provide and maintain required test information including unique EU-wide identifier and suspension or termination status.",
@@ -47,25 +77,26 @@
   },
   "conditions": [
     {
-      "text": "Real-world tests require registration under Article 60.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Tests in real-world conditions under art. 60 of high-risk AI systems.",
+      "evidenceIds": ["e1", "e4"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Annex III points 1, 6 and 7 (law enforcement, migration, asylum and border control): registration in the secure non-public section of the EU database under art. 49(4)(d).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Annex III point 2 (critical infrastructure): registration at national level (art. 49(5)).",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Not a requirement for every software unit or integration test; read full Article 60 and Annex IX.",
+    "LR5 improvement 2026-12-26: the provider as actor, the limit to high-risk systems and the other registration routes added.",
     "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "00364b625733f575dc4f38a0cdc728e35359d05f88247f56457defdb8878a4be",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Annex IX of the AI Act was read in full and points 1 and 5 are stated correctly. It applies only to real-world tests of Annex III high-risk systems registered under art. 60, so it matters only if a Flie function were ever classed high-risk and tested that way."
-  }
+  "review": null
 }

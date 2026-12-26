@@ -15,6 +15,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Aanbieders van AI-systemen, met inbegrip van AI-systemen voor algemene doeleinden, die synthetische audio-, beeld-, video- of tekstinhoud genereren en vóór 2 augustus 2026 in de handel zijn gebracht, nemen de nodige stappen om uiterlijk op 2 december 2026 aan artikel 50, lid 2, te voldoen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-aec36169b0562a76aa9daf1f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zorgen ervoor dat de outputs van het AI-systeem worden gemarkeerd in een machineleesbaar formaat en detecteerbaar zijn als kunstmatig gegenereerd of gemanipuleerd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-aec36169b0562a76aa9daf1f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verplichting is niet van toepassing voor zover de AI-systemen een ondersteunende functie voor standaardbewerking vervullen of de door de gebruiksverantwoordelijke of de semantiek daarvan verstrekte inputdata niet substantieel wijzigen, of wanneer het bij wet is toegestaan strafbare feiten op te sporen, te voorkomen, te onderzoeken of te vervolgen."
     }
   ],
   "actor": {
@@ -22,8 +42,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Take necessary steps to comply with Article 50(2).",
-    "evidenceIds": ["e1"]
+    "text": "Takes the necessary steps to comply with art. 50(2): the output is marked in a machine-readable format and can be detected as artificially generated or manipulated.",
+    "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
@@ -31,7 +51,12 @@
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Art. 50(2) does not apply where the system assists standard editing or does not substantially change the input data, or where the law allows the use to detect, prevent, investigate or prosecute criminal offences.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "timing": [
     {
       "text": "By 2 December 2026 in the archived amended text.",
@@ -40,17 +65,10 @@
   ],
   "quantities": [],
   "limitations": [
+    "Systems placed on the market from 2 August 2026 do not have this transition.",
     "Read Article 50(2) scope and exceptions, authentic amendment, and current dates; distinguish provider from deployer.",
+    "LR5 improvement 2026-12-26: the duty of art. 50(2) and its exceptions stated.",
     "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "218314711a64720afdd85110425c0a5cb0338b47ec2a065237c39b6d874c98bd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Art. 111(2) to (4) of the AI Act was read in the consolidated text of 27 July 2026 and paragraph 4 states the dates as quoted. It binds providers of content-generating AI systems, which bears on the transparency duties of the AI agent a company uses; the company itself is a deployer."
-  }
+  "review": null
 }

@@ -1,0 +1,1610 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2e353eeb89674a7e0e9494da",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round10-20261226-d",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d05d59a98ded23ab3c39b108a4d87c505305d8d9",
+  "startedAt": "2026-12-26T07:40:53Z",
+  "completedAt": "2026-12-26T07:44:36Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000031",
+    "lk-7016b71a-2f4a-42a2-af92-000000000048",
+    "lk-7016b71a-2f4a-42a2-af92-000000000066",
+    "lk-7016b71a-2f4a-42a2-af92-000000000080",
+    "lk-7016b71a-2f4a-42a2-af92-000000000081",
+    "lk-7016b71a-2f4a-42a2-af92-000000000086",
+    "lk-7252c0e8-8cb9-46e8-8d1d-d1229c8201ac",
+    "lk-af3a4591-80ce-448e-a993-7d413b2634f1",
+    "lk-4d73521c-d58e-4211-8067-6f05146359c3",
+    "lk-7016b71a-2f4a-42a2-af92-000000000007",
+    "lk-7016b71a-2f4a-42a2-af92-000000000010",
+    "lk-7016b71a-2f4a-42a2-af92-000000000042",
+    "lk-7016b71a-2f4a-42a2-af92-000000000044",
+    "lk-7016b71a-2f4a-42a2-af92-000000000045",
+    "lk-7016b71a-2f4a-42a2-af92-000000000046",
+    "lk-7016b71a-2f4a-42a2-af92-000000000047",
+    "lk-7016b71a-2f4a-42a2-af92-000000000050",
+    "lk-7016b71a-2f4a-42a2-af92-000000000051",
+    "lk-7016b71a-2f4a-42a2-af92-000000000052",
+    "lk-7016b71a-2f4a-42a2-af92-000000000053",
+    "lk-7016b71a-2f4a-42a2-af92-000000000056",
+    "lk-7016b71a-2f4a-42a2-af92-000000000057",
+    "lk-7016b71a-2f4a-42a2-af92-000000000069",
+    "lk-7016b71a-2f4a-42a2-af92-000000000070",
+    "lk-7016b71a-2f4a-42a2-af92-000000000083",
+    "lk-7016b71a-2f4a-42a2-af92-000000000085",
+    "lk-7016b71a-2f4a-42a2-af92-000000000091"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000031",
+      "inputSha256": "a800c7c9dec16c3a48be1d950a6ad901c79530449b68d37e97d14e90d9a70915",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Omits the transitional exception in art. 5.41.2.6, 3° (p-1b2d37d393b8de04c7874c2b): for installations lawfully operating before 1 January 2004, art. 5.41.2.4 § 4 applies only to rooms fully renovated after 1 January 2004. The record states the floor duty without exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception: for installations already lawfully operating before 1 January 2004 the floor requirement applies only to rooms fully renovated after that date (art. 5.41.2.6, 3°), and cite that passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "'Party responsible for rooms containing liquid solvent' reaches any room with solvent. § 4 is part of art. 5.41.2.4, in section 5.41.2 on chemical cleaning of textiles, which applies to rubrics 41.4 and 59.8 (art. 5.41.2.1 § 1). The record does not mention dry cleaning.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: operator of a textile dry-cleaning installation (rubrics 41.4 and 59.8). Add that scope as a condition citing art. 5.41.2.1 § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8dcdf78ef133e1eddc58e6b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2194a96fb76d17f33f682f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d22c8a5d97dfd38b3af9aef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b2d37d393b8de04c7874c2b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a800c7c9dec16c3a48be1d950a6ad901c79530449b68d37e97d14e90d9a70915",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of textile dry-cleaning installations; a contractor meets it only as a design requirement when laying such a floor for a client.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.41.2.1 and 5.41.2.3 to 5.41.2.6."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000048",
+      "inputSha256": "d4186a5c97c46d0d82f5bf29f672cf3356acb9e31b7db557a92c5731cfc2031c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record says only 'covered reservoirs' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Operator or person filling or emptying the reservoirs of such a centre.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc026732957521ad150359ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-942ebcec335f664339c7979d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b77dd987ded557b1e8e7b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d4186a5c97c46d0d82f5bf29f672cf3356acb9e31b7db557a92c5731cfc2031c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 16.4 LPG filling centres; a construction company that merely uses gas cylinders does not fill them, so the method-and-tools rule is not its own duty.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.16.1.1, 5.16.4.1.1 and 5.16.4.3.1 to 5.16.4.3.7; text identical in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000066",
+      "inputSha256": "277f0b2133828bcbf601d45b3246e5b75443e051736c528f29644789a57fbfab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The cited article applies 'onverminderd' art. 5.4.1.3 § 2 (p-649dc9007ad47510e56ba090): white lead above 2 % by weight (as metal, in dry matter) may not be produced at all in a class 3 installation and in class 1 or 2 only if the environmental permit expressly allows it. The record reduces this to 'observe applicable prohibitions' and never says that production is subject to a ban or an express permit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: production is prohibited in class 3 installations and allowed in class 1 or 2 only when expressly permitted (art. 5.4.1.3 § 2), and cite that passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Seven separate technical requirements (separate melting room and hood, wetting, ban on manual scraping and sieving, enclosed mechanical crushing, packing, loading, mixing) are summarised as 'enclosure, ventilation, dust-control and handling requirements', so the ban on manual knocking-off, scraping and sieving (3°) is not visible.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the ban on manual knocking-off, scraping and sieving separately and list the seven conditions, or split them if the record is kept for use.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b41eed069b5a47e27bb2daf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b8aee2c5415ac26efb8617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a765cae28d7dca486c734bce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-649dc9007ad47510e56ba090",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "277f0b2133828bcbf601d45b3246e5b75443e051736c528f29644789a57fbfab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "White-lead manufacture under rubric 4 is a chemical industry activity, not something a construction company does.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.4.1.1, 5.4.1.3 and 5.4.2.4."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000080",
+      "inputSha256": "6aff6bfb948f19914b2e9f5a6bf35d94dfddbce80d070ecad1c5d0772e73731e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "'Operator of installation within the provision' and the title 'Waste gas capture and chimney dispersion' give no scope. The article belongs to chapter 5.46, 'Wasserijen' (laundries, table of contents p-416c7ac9a8f79823a1855950), which applies only to rubric 46 (art. 5.46.0.1, p-9dfd5d12b23e6660fa17a96d). Read alone, the record looks like a general rule for all waste gases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: operator of a classified laundry (rubric 46). Add the condition from art. 5.46.0.1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Prescribed height' does not name the referenced method. Art. 4.4.2.3 § 1 uses the calculation system of annex 4.4.1 when emissions exceed the values of art. 4.4.2.2 § 2, lets the permit allow an equivalent code, and § 2 covers a lower actual chimney.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 4.4.2.3 as the source of the minimum height and note its trigger and alternatives.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9dfd5d12b23e6660fa17a96d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1903b3e10d05693196fafb05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb44e01636a65d6f97dae455",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-416c7ac9a8f79823a1855950",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6aff6bfb948f19914b2e9f5a6bf35d94dfddbce80d070ecad1c5d0772e73731e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 46 laundries, not construction companies.",
+        "blind": true
+      },
+      "notes": "Read chapter 5.46 and art. 4.4.2.3."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000081",
+      "inputSha256": "6ae9beddedb5bae72e3b9007e939e4d5a43f9a0efaf2086b26f84ef4abca3c21",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action 'apply the stated exclusion from the section scope' does not say what is excluded from what, and the limits of the exclusion are missing. § 2 excludes this storage from chapter 5.48 and describes it as falling outside the classification list and VLAREM II altogether. The definitions for chapter 5.48 in art. 1.1.2 (p-645d629bf34875fb8b1b516a) limit it: at most 30 consecutive calendar days for IMDG goods, for other goods the period set by the harbour master; wet bulk is outside the exception, dry bulk also except for exceptional, non-permanent short storage; handling only, no processing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: chapter 5.48 does not apply to short-duration transit storage on the quays (voorkaaien), which falls outside the classification list and VLAREM II. Add as conditions the definitions of 'kortstondige opslag' and 'voorkaaien' and the bulk and handling limits, citing art. 1.1.2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aaee197392f98573ff44a29c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44ea2aa5927b1650aaaecdd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74087b914f20e6cb953ffbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-645d629bf34875fb8b1b516a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6ae9beddedb5bae72e3b9007e939e4d5a43f9a0efaf2086b26f84ef4abca3c21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns transit storage at quays in the Flemish seaports; storage of building materials on a construction site is not transit storage of shipped goods.",
+        "blind": true
+      },
+      "notes": "Read art. 5.48.0.1, rubric 48.1 and the chapter 5.48 definitions."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000086",
+      "inputSha256": "9a15148aa9c64ae90048664bd9e8cdfbd568a5696b0670114341a767f51548f3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The exception is too wide. The text drops only particular measures of the highest eligible level, when it is adequately shown, in consultation with the competent authority and on scientific data, that 'bepaalde maatregelen van dit risiconiveau overbodig zijn'. The record says the measures of the higher class apply 'unless the competent authority agrees', which would release the user from the whole level and turns consultation plus proof into mere agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: in case of doubt about the level, apply the strictest protective measures of the highest risk level eligible in the case. Exception (own field): particular measures of that level may be left out where it is adequately shown, in consultation with the competent authority and on scientific data, that they are superfluous.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Higher risk class' suggests a choice between two classes; the text refers to the highest risk level that comes into consideration.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'highest eligible risk level'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9342f6cbf9120538a36195bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eb7ee90e4deea06c8defd90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ec0b30eb9791d9f9f9bb85a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df84cddf1c3fa24c484aeb57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-3699cbd865f3197c6e49a45e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a15148aa9c64ae90048664bd9e8cdfbd568a5696b0670114341a767f51548f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Contained use of genetically modified or pathogenic organisms (rubric 51) is laboratory or biotechnology work, not construction.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.51.1.1 to 5.51.3.1."
+    },
+    {
+      "propositionId": "lk-7252c0e8-8cb9-46e8-8d1d-d1229c8201ac",
+      "inputSha256": "ae865659829e54571e3501f42e7c4e1f9c54c1fc7e4c7f53cf43fc9f284d82ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Omits the scope exclusions of art. 5.32.8.1.1 (from 9 March 2024, p-324cd789d45b6f698ef64d1a). Baths attached to hotels or apartment buildings and not open to the public are outside the section except for water treatment, water quality and chemical storage, so art. 5.32.8.1.11 does not bind them; open swimming places, water recreation zones and free swimming zones are not subject to it either. Rubric 32.8.1 also excludes baths of private homes not open to the public. The actor 'operator of a bath or swimming facility' has no such limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Limit the actor to operators of installations in rubric 32.8.1 and add these exclusions, citing art. 5.32.8.1.1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action leaves out that internal equipment and facilities must not be able to injure visitors (§ 3, in quote e3), and § 3 second paragraph, § 4 (CEN standards) and § 5 (springboard) are neither covered nor mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the non-injury requirement for equipment and mention §§ 3 second paragraph, 4 and 5.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation 'rejected by Fable' is reviewer commentary inside a digest-bearing field; it is not a legal limit and it discloses an earlier conclusion to blind reviewers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the review status from the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-381723a1bc215aaabf2c5ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca118f8e9e70a46a0f090665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4fddad4ff4520ddbddbd5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff294e9fbdcab06155a0812e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fda6bf4522893e58c8d83e5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae865659829e54571e3501f42e7c4e1f9c54c1fc7e4c7f53cf43fc9f284d82ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty lies on the operator of a public bath; a pool builder or renovator meets it only as a design requirement of the client.",
+        "blind": false
+      },
+      "notes": "Not blind: a limitation of the record states an earlier reviewer conclusion. The transition date appears in §§ 1, 2 and 3, so the timing holds for all three."
+    },
+    {
+      "propositionId": "lk-af3a4591-80ce-448e-a993-7d413b2634f1",
+      "inputSha256": "037d6d05468fa8e0b0c3d9d9446b523abdbcd25997cc223e07acb88584443c9b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Omits art. 5.53.6.3.3 (from 6 October 2024, p-05083acc619310cdc321c2d7), which expressly derogates from art. 5.53.2.3 in the subsection on extractions for the public water supply: re-drilling, and drilling reserve wells, is allowed within the delimited catchment area or protection zone type I; the limit of less than 10 m counts only where no such area is delimited. The record presents the 10 m condition as general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add the exception: for public water supply extractions (subsection 5.53.6.3) art. 5.53.6.3.3 applies instead, with its own location condition; cite that passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Related current provisions in the same archive are missing. Art. 5.53.1.2 (p-d0fbf5a8f1bee3c6137112da) lets only a VLAREL-recognised drilling company carry out the drilling, construction, alteration or taking out of service of a well; the record mentions recognition only for filling abandoned wells. Art. 5.53.1.4 (p-c7c14940e11209a1d52d2c93) prohibits rubric 53 installations deeper than 2.5 m in protection zones I and II unless necessary for drinking water production. Art. 5.53.5.2 (p-57d5ade63fb89a6a55777762) requires at least two days' notice before constructing or filling an extraction subject to permit or notification.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add these three provisions as limitations or relations, and name the recognised drilling company in the actor note.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-495056c89be37053114ea341",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3527c6381cada72deb9a4db9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4900c5dfba2e50eeca4794",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05083acc619310cdc321c2d7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-d0fbf5a8f1bee3c6137112da",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-c7c14940e11209a1d52d2c93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-57d5ade63fb89a6a55777762",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [
+        "Annex 5.53.1 (code of good practice for wells): archived only as scanned images; not read for this review."
+      ],
+      "attestation": {
+        "propositionSha256": "037d6d05468fa8e0b0c3d9d9446b523abdbcd25997cc223e07acb88584443c9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A recognised well-drilling contractor re-drilling a permitted extraction well in Flanders works under these conditions, although the permit holder is the operator.",
+        "blind": false
+      },
+      "notes": "Not blind: the limitations mention an earlier Fable review. The five conditions and the 10 m limit match the text."
+    },
+    {
+      "propositionId": "lk-4d73521c-d58e-4211-8067-6f05146359c3",
+      "inputSha256": "7f593048963718ee59869e88209cd5ac027dfa5b34f86885b9b44ca16d1a974b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Neither title, actor nor action says that this is about storing slurry or other liquid manure; 'foil basin' reads like any lined basin, for example a construction water basin. Art. 1.1.2 defines a foliebassin as a storage place for slurry or other liquid fertilisers in a foil-lined pit. The record also leaves the binding force open although the archive shows it: art. 5.28.2.3 § 2 a) (p-c073a1522e039932ae74d02a) requires slurry stores to be built according to annex 5.28, chapter 3 for foil basins and manure bags, in installations of rubric 28.2 other than stores attached to rubrics 9.3 to 9.8 (art. 5.28.2.1 § 1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name slurry and liquid fertiliser storage in title, actor and action; add art. 5.28.2.3 § 2 a) as the binding link with the scope and exclusion of art. 5.28.2.1 § 1; remove the statement that the link was not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independent rules are combined: the fence or equivalent protection (construction, foil basins only), the ban on storing poultry slurry (foil basins and manure bags) and the condition for using mixers (foil basins only). They have different addressees, triggers and objects, and one is a prohibition while the record is an obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three records: fencing obligation (builder or operator), poultry slurry storage prohibition (user), and mixer use only with a protective cage (user).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation 'rejected by Fable' is reviewer commentary inside a digest-bearing field.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the review status from the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed1d7e72b8e18afafc2d8b8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c556eeecbebdf4e631b0135",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8715f897616a558e7d5273fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adee974d881f76337baa10bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7f593048963718ee59869e88209cd5ac027dfa5b34f86885b9b44ca16d1a974b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns agricultural manure storage; a contractor building such a basin meets the fence rule only as a design requirement.",
+        "blind": false
+      },
+      "notes": "Not blind: a limitation of the record states an earlier reviewer conclusion. Chapter III of annex 5.28 read in full."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000007",
+      "inputSha256": "67cbed2c8358229f23d2109cdb61fe23b1ff2c57161c7e65a1e9742e4bd096a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a290cdeb6720ac1966c51ff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9b65c6ec9719ac8c8ab3f92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b9f36719eadb8d0b2521d03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "67cbed2c8358229f23d2109cdb61fe23b1ff2c57161c7e65a1e9742e4bd096a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A general scope rule for the environmental quality standards of part 2; it puts no direct duty on a construction company.",
+        "blind": true
+      },
+      "notes": "Territory and the reservation for express contrary provisions match art. 2.1.1 § 1; §§ 2 and 3 concern government tasks."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000010",
+      "inputSha256": "ec79da29326f0c58efc8ab5e88bdd2c2ce307311df1cf346d0a90814e3c3e4bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor refers to art. 5.2.3bis.2.2, which is the duty itself and not the scope. Art. 5.2.3bis.2.1 (p-cc1edb91d0521585de39fe60) limits it to rubric 2.3.4.3: experimental incineration or co-incineration of less than 50 tonnes of waste a year.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name experimental waste incineration or co-incineration (rubric 2.3.4.3) in title and actor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc1edb91d0521585de39fe60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa8e4ff17fe098aee9c9b2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-920af34b715216ac1b42a88e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec79da29326f0c58efc8ab5e88bdd2c2ce307311df1cf346d0a90814e3c3e4bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of experimental waste incineration installations (rubric 2.3.4.3), which is not a construction activity.",
+        "blind": true
+      },
+      "notes": "Notification content, addressee and the minimum of one week match the text."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000042",
+      "inputSha256": "58e789b0021d4704ad3efc7eace8dabe1f70018ddf611227590123cf9072618d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "'Operator of covered compartmentalised storage' does not say what is covered. The paragraph is art. 5.13.0.3 § 3, in chapter 5.13 on pharmaceutical substances, which applies to rubric 13 (art. 5.13.0.1 § 1, p-5a629975f54bd86fda811d7b). The archive has a separate, identical rule for printing works in art. 5.11.0.3 § 3, so the scope matters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name operators of rubric 13 pharmaceutical installations in title and actor, and add art. 5.13.0.1 § 1 as a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action names only containment pits; the text also covers the separate containment facilities of the compartmentalised storage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'and the separate containment facilities of the compartmentalised storage'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ce4eae29028adb0add9c853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c174062e5b07f8af4264e05b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ef173b0a81be784b12918ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea8292e008999e1293671b8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-5a629975f54bd86fda811d7b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "58e789b0021d4704ad3efc7eace8dabe1f70018ddf611227590123cf9072618d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds pharmaceutical installations of rubric 13, not construction companies.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.13.0.1 to 5.13.0.3 and compared with art. 5.11.0.3."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000044",
+      "inputSha256": "f438722624b5b2771c44741a8d872f69cc1e6f57e0a70e6f695f3c1549444027",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record says only 'covered filling floor' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator of the filling centre.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c4ae9cc0c7da38292741a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49daffc1c7d3019685fb0d13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e2d1913d574576e538f2e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f438722624b5b2771c44741a8d872f69cc1e6f57e0a70e6f695f3c1549444027",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 16.4 LPG filling centres; a construction company that merely uses gas cylinders does not fill them, so the floor and drainage design is not its own duty.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.16.1.1, 5.16.4.1.1 and 5.16.4.3.1 to 5.16.4.3.7; text identical in the archived Codex copy of 13 December 2026. Content of § 3 is rendered correctly."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000045",
+      "inputSha256": "2dc26a4a7ffb787c824cb0511ed7fc858ba59e93be116c06d9c1486c37a8db58",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record says only 'covered filling floor' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator of the filling centre.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49daffc1c7d3019685fb0d13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e2d1913d574576e538f2e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d21f5c966161a61a523646b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2dc26a4a7ffb787c824cb0511ed7fc858ba59e93be116c06d9c1486c37a8db58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 16.4 LPG filling centres; a construction company that merely uses gas cylinders does not fill them, so keeping the filling floor clean is not its own duty.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.16.1.1, 5.16.4.1.1 and 5.16.4.3.1 to 5.16.4.3.7; text identical in the archived Codex copy of 13 December 2026. Content of § 4 is rendered correctly."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000046",
+      "inputSha256": "3cfd9907bc39ad6e48248b9222c27c2278a72e6bf83a5162fca4822364ab5d9c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record says only 'filling operation' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Also say that the supervised area is the fenced zone of art. 5.16.4.3.3 and that the designated person is present continuously during filling, loading and unloading to direct the work.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d21f5c966161a61a523646b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eba319d286dc849dd181f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc026732957521ad150359ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3cfd9907bc39ad6e48248b9222c27c2278a72e6bf83a5162fca4822364ab5d9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 16.4 LPG filling centres; a construction company that merely uses gas cylinders does not fill them, so supervising filling operations is not its own duty.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.16.1.1, 5.16.4.1.1 and 5.16.4.3.1 to 5.16.4.3.7; text identical in the archived Codex copy of 13 December 2026. The alternative of permission or supervision is rendered correctly."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000047",
+      "inputSha256": "a2693a7e09e0e2f093f81f4455a454762c98130b7adb282b6b9355b2f0ddbb9e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record says only 'covered receptacles' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator or person filling movable LPG receptacles.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4eba319d286dc849dd181f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc026732957521ad150359ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-942ebcec335f664339c7979d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a2693a7e09e0e2f093f81f4455a454762c98130b7adb282b6b9355b2f0ddbb9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 16.4 LPG filling centres; a construction company that merely uses gas cylinders does not fill them, so the ban on filling defective receptacles is not its own duty.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.16.1.1, 5.16.4.1.1 and 5.16.4.3.1 to 5.16.4.3.7; text identical in the archived Codex copy of 13 December 2026. The prohibition itself is rendered correctly."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000050",
+      "inputSha256": "4d4a0f402485def6633e1ad6e850d0baa3472b7d5e5b7e0c646da2d4dd50977c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record says only 'covered filling installation' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator of the filling centre.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b77dd987ded557b1e8e7b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b62049e0be772a31f9ba7d97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d29f503520e3f72ef8464995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4d4a0f402485def6633e1ad6e850d0baa3472b7d5e5b7e0c646da2d4dd50977c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 16.4 LPG filling centres; a construction company that merely uses gas cylinders does not fill them, so placing an extinguisher at the filling installation is not its own duty.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.16.1.1, 5.16.4.1.1 and 5.16.4.3.1 to 5.16.4.3.7; text identical in the archived Codex copy of 13 December 2026. The alternative of powder or carbon dioxide is rendered correctly."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000051",
+      "inputSha256": "d085786f9dd8798dff9e51fe97a52d5fb7278c4c1e7eac6d2fa11db540a5d906",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action combines a ban on smoking and unprotected fire for everyone near the installation with a duty to display that ban, and gives both to 'persons near covered filling installation'. Persons nearby do not have to put up signs; § 6 states the display duty impersonally and it is for the operator of the installation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split: (1) prohibition for any person within less than 5 m of the filling installation; (2) obligation of the operator to display the ban conspicuously and legibly, or with regulatory pictograms, on the outer wall of each access door to the fenced zone. Mark the operator as an inference from the context.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record says only 'covered filling installation' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. ",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.16.4.3.3 § 1 also bans smoking, glowing objects and fire in the entire fenced zone, so the 5 m distance is not the only limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to the wider ban of art. 5.16.4.3.3 § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b62049e0be772a31f9ba7d97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d29f503520e3f72ef8464995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0690e7a52b18834fcf84a8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d085786f9dd8798dff9e51fe97a52d5fb7278c4c1e7eac6d2fa11db540a5d906",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 16.4 LPG filling centres; a construction company that merely uses gas cylinders does not fill them, so displaying the ban is not its own duty. Its workers must still respect the ban when on such a site.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.16.1.1, 5.16.4.1.1 and 5.16.4.3.1 to 5.16.4.3.7; text identical in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000052",
+      "inputSha256": "7799fe2505ca8ff84ed3df266a26e96c1d3887d5c3b436b9ee33e1121509f197",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record says only 'covered receptacles' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator or person filling movable LPG receptacles.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d29f503520e3f72ef8464995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0690e7a52b18834fcf84a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3965d2587a8cf8956257ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7799fe2505ca8ff84ed3df266a26e96c1d3887d5c3b436b9ee33e1121509f197",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 16.4 LPG filling centres; a construction company that merely uses gas cylinders does not fill them, so the ban on filling receptacles past their inspection date is not its own duty.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.16.1.1, 5.16.4.1.1 and 5.16.4.3.1 to 5.16.4.3.7; text identical in the archived Codex copy of 13 December 2026. The prohibition itself is rendered correctly."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000053",
+      "inputSha256": "79a63ad0e98f9bace73efad8aa72234c5912ab79d739f5238fa03b1ece392f69",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record says only 'covered cylinders' and nowhere identifies what covers it. The cited paragraph belongs to subsection 5.16.4.3, headed 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (table of contents, p-522dacacc5141a0894b839f1), within section 5.16.4, which applies to rubric 16.4 and not to loading and unloading tank lorries, tank wagons and tank containers (art. 5.16.4.1.1, p-f3480a381e2960978446f584). Read alone, the record appears to reach other filling activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the scope in title, actor and conditions: LPG filling centres for movable receptacles classified under rubric 16.4 (VLAREM II subsection 5.16.4.3); add the art. 5.16.4.1.1 exclusion for loading and unloading tank lorries, tank wagons and tank containers. Actor: operator or person filling LPG cylinders.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0690e7a52b18834fcf84a8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb3965d2587a8cf8956257ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d8861b4192ed970de25f680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "79a63ad0e98f9bace73efad8aa72234c5912ab79d739f5238fa03b1ece392f69",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 16.4 LPG filling centres; a construction company that merely uses gas cylinders does not fill them, so the leak check after filling is not its own duty.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.16.1.1, 5.16.4.1.1 and 5.16.4.3.1 to 5.16.4.3.7; text identical in the archived Codex copy of 13 December 2026. Both check points and the timing are rendered correctly."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000056",
+      "inputSha256": "a3d22b9d5bb573a3c68774f5fceca4989ba347cd8bee8a525b6500b893bfce52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Competent authorities' is not in the cited article, which is impersonal. Art. 2.2.4.2.1 (p-7d21b8fc42adfd3671fcf844) gives the task to 'het bestuur', and annex 2.2.4.7 lists the authorities. The action also omits the strategic noise maps and that the action plans are based on the maps.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 2.2.4.2.1 for the actor, and add the strategic noise maps and the link between maps and plans.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bee5d592b3ba3cabc6d2973d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f29f60cf0f2ba87fcb0f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa5868bd5d9e10f96952581a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d21b8fc42adfd3671fcf844",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a3d22b9d5bb573a3c68774f5fceca4989ba347cd8bee8a525b6500b893bfce52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A government policy task on environmental noise; it puts no duty on a construction company.",
+        "blind": true
+      },
+      "notes": "Read arts. 2.2.4.1.1 to 2.2.4.3.1, and arts. 2.2.4.4.1, 2.2.4.5.1 and 2.2.4.6 in part."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000057",
+      "inputSha256": "b42bb451fca85228a75379a4cbf5a215457c014fd4e326d34cfa1ea771346694",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Omits that the referenced table covers physical, chemical and microbiological properties and that they must be met at the abstraction point ('op de winplaats').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both elements to the action.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f29f60cf0f2ba87fcb0f9d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa5868bd5d9e10f96952581a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7484ce193177c35f8f6172a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b42bb451fca85228a75379a4cbf5a215457c014fd4e326d34cfa1ea771346694",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A reference to water quality standards for surface water used for drinking water; it puts no direct duty on a construction company.",
+        "blind": true
+      },
+      "notes": "Annex 2.3.2, art. 1, is present in the archived text and contains the table."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000069",
+      "inputSha256": "1e2effcb9e0da3fc40edf12d058617850e55148cbbf51a5e2c3b55a8b9d4e011",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Omits § 3 of the same article (p-bf7d5349b166700860bf3e9a): the prohibition of § 2 does not apply to existing installations or parts of them. The record gives the prohibition without any exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 5.11.0.1 § 3 for existing installations or parts of them, with the definition of 'bestaande ingedeelde inrichting' in art. 1.1.2 and the limits in arts. 3.2.2.1 and 3.2.2.2 on later additions and changes.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action 'observe the listed protected-area siting prohibition' names neither the areas nor the installations; § 1 (p-1032570fe74bb941bc617f1b) covers rubric 11 printing and graphic industry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: do not operate a rubric 11 printing and graphic industry installation wholly or partly in a water catchment area or protection zone I, II or III.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1032570fe74bb941bc617f1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b356fe8ab7af5cb2e192e273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf7d5349b166700860bf3e9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e2effcb9e0da3fc40edf12d058617850e55148cbbf51a5e2c3b55a8b9d4e011",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 11 printing and graphic industry installations, not construction companies.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.11.0.1 to 5.11.0.3 and the rules on existing installations in arts. 3.2.1.1 to 3.2.2.2."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000070",
+      "inputSha256": "bd70dfa448daa6c4e769ac9bba1812332039789c3b5834fcd6051b14ea6bd4fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Omits § 3 of the same article (p-f9fa26506596a8e69f35bbed): the prohibition of § 2 does not apply to existing installations or parts of them. The record gives the prohibition without any exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of art. 5.13.0.1 § 3 for existing installations or parts of them, with the definition of 'bestaande ingedeelde inrichting' in art. 1.1.2 and the limits in arts. 3.2.2.1 and 3.2.2.2 on later additions and changes.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action 'observe the listed protected-area siting prohibition' names neither the areas nor the installations; § 1 (p-5a629975f54bd86fda811d7b) covers rubric 13 pharmaceutical substances.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: do not operate a rubric 13 pharmaceutical substances installation wholly or partly in a water catchment area or protection zone I, II or III.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a629975f54bd86fda811d7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8144ce5bcbe8be0c551e90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9fa26506596a8e69f35bbed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd70dfa448daa6c4e769ac9bba1812332039789c3b5834fcd6051b14ea6bd4fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds operators of rubric 13 pharmaceutical substances installations, not construction companies.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.13.0.1 to 5.13.0.3 and the rules on existing installations in arts. 3.2.1.1 to 3.2.2.2."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000083",
+      "inputSha256": "7b83b2870af036c31a193703761d3c871aaba0e67b284e1995e1373aa0da2618",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "'Operator within the specified food preparation scope' specifies nothing, and the title reads as a general food hygiene rule. Chapter 5.49 covers care institutions ('Verzorgingsinstellingen', table of contents p-416c7ac9a8f79823a1855950) and applies only to rubric 49 (art. 5.49.0.1, p-3ea504ba43b00e53f523f5ce): recognised polyclinics, residential care centres and hospitals. A company canteen is not covered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: operator of a care institution of rubric 49. Add art. 5.49.0.1 as a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action omits the separate storage room and separate kitchen for vegetables and potatoes, temperature checks of heating and hot-holding appliances, and that the list is not exhaustive ('inzonderheid') and applies without prejudice to food hygiene standards.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add these elements.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-975950b2b7e1a87b7266f5b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ecfa637802a4f8ae9fdb906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea11bda3ba178ffc31c71bd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-416c7ac9a8f79823a1855950",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        },
+        {
+          "passageId": "p-3ea504ba43b00e53f523f5ce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7b83b2870af036c31a193703761d3c871aaba0e67b284e1995e1373aa0da2618",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds hospitals, care homes and polyclinics of rubric 49; a construction site canteen is not such an institution.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.49.0.1 to 5.49.0.4 and rubric 49."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000085",
+      "inputSha256": "e1114a11a52d9bc9d8d7424be89f3d6b169e7e45ad28ee29dbcc98ffcde8219f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Contained use' is not explained: chapter 5.51 concerns genetically modified and pathogenic organisms (rubric 51), and the classification follows from the user's risk analysis under § 1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name genetically modified or pathogenic organisms in title and actor, and add that the class results from the § 1 risk analysis made before each use.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3699cbd865f3197c6e49a45e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9342f6cbf9120538a36195bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eb7ee90e4deea06c8defd90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df84cddf1c3fa24c484aeb57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle in the archived source"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e1114a11a52d9bc9d8d7424be89f3d6b169e7e45ad28ee29dbcc98ffcde8219f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Contained use of genetically modified or pathogenic organisms is laboratory or biotechnology work, not construction.",
+        "blind": true
+      },
+      "notes": "The four levels and their meaning are in the full quotation and are rendered consistently."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000091",
+      "inputSha256": "bc72c496361d3194486051c706ff856b09ed4c7a49a9274c013bed43759c5801",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "A threshold record without its threshold: action and quantities give neither the maximum total emission of 15 % of the solvent input nor the batch limit of not more than 500 kg of pure end product per batch. The action 'apply the stated total emission limit' has no content without the Dutch quotation. It also does not say that the limit replaces the emission limit conditions expressed in mg/Nm³.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: for batch processes of at most 500 kg pure end product per batch, keep total emission at or below 15 % of solvent input, in place of the mg/Nm³ emission limit conditions. Add both figures to quantities and the batch size to conditions.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Chapter 5.59 on activities using organic solvents applies alongside the other chapters of part 5 (art. 5.59.1.1), so its emission limits may also apply.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention chapter 5.59 as possibly applying in addition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-727940890039b373b6d4df4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4aabc5bcb93aa74a011a0be1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8feabe27c0ae47842754295d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bc72c496361d3194486051c706ff856b09ed4c7a49a9274c013bed43759c5801",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Fine-chemical and pharmaceutical batch production is not a construction activity.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.7.1.1 to 5.7.1.3 and 5.59.1.1, and arts. 5.7.1.4 and 5.59.2.1 in part. The Codex text shows no dated version beyond the insertion of 1 May 1999."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "run once by the orchestrator at d05d59a98ded23ab3c39b108a4d87c505305d8d9 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 12.0,
+      "detail": "run once by the orchestrator at d05d59a98ded23ab3c39b108a4d87c505305d8d9 for the wave"
+    }
+  ]
+}

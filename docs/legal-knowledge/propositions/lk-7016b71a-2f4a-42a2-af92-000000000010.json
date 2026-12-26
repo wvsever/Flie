@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000010",
   "kind": "deadline",
-  "title": "VLAREM archived experiment advance notification",
+  "title": "VLAREM II art. 5.2.3bis.2.2: notice of experimental waste incineration or co-incineration (rubric 2.3.4.3)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,17 +15,32 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De datum en de aard van ieder experiment moet minstens één week op voorhand gemeld worden aan de toezichthoudende overheid. (ing. B.V.R. 12 december 2003, art. 17, I: 13 februari 2004) ]"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-cc1edb91d0521585de39fe60",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze voorwaarden zijn van toepassing op inrichtingen, ingedeeld volgens rubriek 2.3.4.3 van de indelingslijst."
     }
   ],
   "actor": {
-    "text": "Operator conducting experiment covered by article 5.2.3bis.2.2.",
+    "text": "Operator of an installation of rubric 2.3.4.3 that carries out an experiment.",
     "evidenceIds": ["e1"]
   },
   "action": {
     "text": "Notify supervisory authority of date and nature of each experiment.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Installations of rubric 2.3.4.3.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -36,16 +51,8 @@
   "quantities": [],
   "limitations": [
     "Archived VLAREM II plain-text provision only; source includes historical versions with missing effective dates. Verify current consolidated provision, applicable classification, exemptions, permit conditions and authentic publication before use.",
+    "LR5 improvement 2026-12-26: the rubric added.",
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "ec79da29326f0c58efc8ab5e88bdd2c2ce307311df1cf346d0a90814e3c3e4bc",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: The experiment notice concerns waste incineration under rubric 2.3.4.3, which a construction company does not run."
-  }
+  "review": null
 }
