@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-14d684cf-338e-4c49-9109-c1ef7de28ab5",
+  "sessionId": "claude-w25-imp",
+  "operation": "validate.proposition",
+  "parameters": {
+    "propositions": {
+      "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82",
+        "kind": "obligation",
+        "title": "Regulation (EU) 2023/1230, Annex III point 6.2: hold-to-run controls for the carrier movements of person-lifting machinery and exceptions",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bedieningsorganen voor de in de eerste alinea bedoelde bewegingen moeten van het \u201chold-to-run\u201d-type (waarbij de bediening moet worden aangehouden) zijn, behalve indien de drager volledig omsloten is. Indien er geen risico bestaat dat personen of voorwerpen op de drager botsen of vallen en er geen andere risico\u2019s verbonden zijn het laten stijgen en dalen van de drager, mogen bedieningsorganen die bewegingen met automatische stilstand op van tevoren ingestelde posities mogelijk maken, worden gebruikt in plaats van bedieningsorganen van het \u201chold-to-run\u201d-type."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de veiligheidseisen niet verplichten tot andere oplossingen, moet de drager in de regel zodanig zijn ontworpen en gebouwd dat de personen in de drager beschikken over bedieningsorganen om de drager te laten stijgen en dalen en in voorkomend geval andere verplaatsingen te laten uitvoeren."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-machinery-regulation-2023-1230",
+            "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+            "passageId": "p-f35c1dd7ba5047ff85262872",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Machines en verwante producten waaraan specifieke risico\u2019s in verband met het heffen of hijsen van personen verbonden zijn, moeten aan alle in dit hoofdstuk opgenomen relevante essenti\u00eble veiligheids- en gezondheidseisen voldoen (zie Algemene beginselen, punt 4)."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer of machinery or related product within the scope of the cited provision",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Make the control devices for the movements referred to in point 6.2, first paragraph (raising and lowering the carrier and, where appropriate, its other movements) of the hold-to-run type, except when the carrier is fully enclosed; controls with automatic stops at preset positions may be used instead where there is no risk of persons or objects on the carrier colliding or falling and no other risk from raising and lowering the carrier.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Machinery or related product presenting specific hazards due to the lifting of persons (Annex III chapter 6).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "The control devices concerned are those for the movements referred to in point 6.2, first paragraph: raising and lowering the carrier and, where appropriate, making it perform other movements. The third paragraph identifies the control devices by these movements and does not limit them to the control devices that the first paragraph requires as a rule inside the carrier.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Fully enclosed carrier: hold-to-run not required.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Controls with automatic stops at preset positions may replace hold-to-run controls where there is no risk of persons or objects on the carrier colliding or falling and no other risk from raising and lowering the carrier.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+          "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule.",
+          "LR5 improvement 2026-12-26: the movements covered are stated (controls inside the carrier for raising, lowering and other carrier movements, Annex III point 6.2, first paragraph) and the chapter 6 scope is added; the two exceptions are stated separately.",
+          "LR5 improvement 2026-12-26: the hold-to-run rule is stated for the control devices for the movements referred to in point 6.2, first paragraph (raising, lowering and, where appropriate, other carrier movements), as the third paragraph identifies them, without limiting it to the control devices located in the carrier."
+        ],
+        "review": null
+      }
+    },
+    "expectedDigests": {
+      "lk-4cd55bfa-a31b-4b13-970f-27fb326eea82": "9aa4dc7cdf61adcb694761f10f7c12c0acaf908ecc09d6a860d01ac8bbfb164b"
+    }
+  },
+  "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "createdAt": "2026-12-26T07:05:40Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
