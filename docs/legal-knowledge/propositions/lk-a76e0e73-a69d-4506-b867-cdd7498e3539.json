@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a76e0e73-a69d-4506-b867-cdd7498e3539",
   "kind": "exception",
-  "title": "REACH art. 2(1) and (2): the regulation does not apply to radioactive substances under Directive 96/29/Euratom, substances under customs supervision that are not treated or processed, non-isolated intermediates and the transport of dangerous substances; waste is not a substance, mixture or article",
+  "title": "REACH art. 2(1) and (2): the regulation does not apply to radioactive substances under Directive 96/29/Euratom, substances under customs supervision that are not treated or processed and substances in temporary storage, a free zone or free warehouse for re-export or transit, non-isolated intermediates and the transport of dangerous substances; waste is not a substance, mixture or article",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -55,6 +55,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "radioactieve stoffen die binnen het toepassingsgebied van Richtlijn 96/29/Euratom van de Raad van 13 mei 1996"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a07f77b8a62028b95d18ec41",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en stoffen die in tijdelijke opslag zijn, zich in een vrije zone of een vrij entrepot bevinden met het oog op wederuitvoer, of in transito zijn;"
     }
   ],
   "actor": {
@@ -62,8 +72,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "REACH does not apply to: (a) radioactive substances within the scope of Directive 96/29/Euratom; (b) substances under customs supervision that are not treated or processed and that are in temporary storage, in a free zone or free warehouse for re-export, or in transit; (c) non-isolated intermediates; (d) the carriage of dangerous substances by rail, road, inland waterway, sea or air.",
-    "evidenceIds": ["e1", "e5", "e2", "e3"]
+    "text": "REACH does not apply to: (a) radioactive substances within the scope of Directive 96/29/Euratom; (b) substances under customs supervision that are not treated or processed, and substances in temporary storage, in a free zone or free warehouse for re-export, or in transit; (c) non-isolated intermediates; (d) the carriage of dangerous substances by rail, road, inland waterway, sea or air.",
+    "evidenceIds": ["e1", "e5", "e2", "e3", "e6"]
   },
   "conditions": [
     {
@@ -77,6 +87,8 @@
   "limitations": [
     "Other partial exemptions of art. 2 (defence, food, medicines, recovered substances and others) are not listed here.",
     "LR5 improvement 2026-12-26: the exclusions themselves stated instead of the opening words only.",
+    "Point (b) follows the word \"en\" of the Dutch text. That text does not make clear whether storage, a free zone or transit is a separate group or a further condition for substances under customs supervision; other language versions were not compared.",
+    "LR5 improvement 2026-12-26: the storage and transit part of the customs exclusion quoted and its ambiguity named.",
     "Check the current consolidated REACH text and precise supply-chain role and exemptions. No executable rule."
   ],
   "review": null
