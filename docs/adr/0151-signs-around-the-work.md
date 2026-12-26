@@ -36,4 +36,14 @@ Not built: a reminder that today's round is missing, workers making rounds, and 
 
 ## Amendment, 26 December 2026: no round recorded today
 
-While the choice is on, the Overview names each active Belgian site where a permit covers today and no round is recorded for today, with the day of the last one; administrators see every site, supervisors their own. A permit alone asks for no round: a site counts once a round was ever recorded there, or when it lies in Wallonia, the one region where a daily check was found in the law. That limit is this agent's choice, so that a parking ban does not give a line every day. The line says "yet" and never that a rule is broken. It uses the readable day a round's keeping period counts from, so nothing is decrypted and nobody is named. Without the key there is no line, as no round can be recorded. Still not built: workers making rounds, and other towns than Ghent.
+While the choice is on, the Overview names each active Belgian site where a permit covers today and no round is recorded for today, with the day of the last one; administrators see every site, supervisors their own. A permit alone asks for no round: a site counts once a round was ever recorded there, or when it lies in Wallonia, the one region where a daily check was found in the law. That limit is this agent's choice, so that a parking ban does not give a line every day. The line says "yet" and never that a rule is broken. It uses the readable day a round's keeping period counts from, so nothing is decrypted and nobody is named. Without the key there is no line, as no round can be recorded. Still not built: other towns than Ghent. Workers can make rounds since the second amendment of this day.
+
+## Second amendment, 26 December 2026: workers record a round
+
+Accepted by the agent; no migration. Built locally with synthetic data.
+
+- **A company choice, off by default** (`workerSignRounds`, under what a worker's phone shows, [ADR 0045](0045-company-choices.md)), which works only while `signRounds` is on. Today then shows each site the worker is assigned to that day and where a street permit covers the day, with "in order", or "not in order" and a remark (`GET /me/sign-rounds`).
+- **They add, and nothing more.** The card says whether a round was recorded today, never by whom. Contacts, calls, other rounds, photos, changes and removals stay with the office and the site's supervisor, who read who made the round.
+- **Without a signal** the round waits on the phone, as a supervisor's does. The server takes it for a day the worker was on that site, at most 7 days ago; that number is this agent's choice. A round that arrived before is confirmed again, also after the worker left the site.
+- **Same record, same rules:** encrypted, no location, the company's years, in the member's export, and under "Former member" after erasure.
+- The card says to call the supervisor at once when something is dangerous. Flie sends no message about a round that is not in order.

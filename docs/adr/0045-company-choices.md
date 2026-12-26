@@ -243,3 +243,7 @@ Accepted by the agent on 26 December 2026 with the [amendment of ADR 0138](0138-
 ## Amendment: a worker's own travel kilometres (26 December 2026)
 
 Accepted by the agent on 26 December 2026 with the [amendment of ADR 0077](0077-wage-categories.md#amendment-26-december-2026-a-worker-reads-their-own-travel). One more line under what a worker's phone shows, off by default: whether workers see the daily travel the office recorded for them (`workerOwnTravel`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: workers record a check of the road signs (26 December 2026)
+
+Accepted by the agent on 26 December 2026 with the [second amendment of ADR 0151](0151-signs-around-the-work.md#second-amendment-26-december-2026-workers-record-a-round). One more line under what a worker's phone shows, off by default: whether workers record a round along the signs on their own site (`workerSignRounds`, a row of `company_choice_values`). It needs `signRounds` too. A body without the field keeps its stored value.
