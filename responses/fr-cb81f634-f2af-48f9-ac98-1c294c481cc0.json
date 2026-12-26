@@ -1,0 +1,381 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T03:53:21Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "655a7c65c41efb9f03bfb2de03574d5ce634dcc0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 38946123,
+   "processPeakRssBytes": 993611776,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 38946022,
+   "waitedChildCpuNanoseconds": 18670000,
+   "waitedChildPeakRssBytes": 993611776
+  },
+  "runAttempt": "1",
+  "runId": "51892792541",
+  "startedAt": "2026-12-26T03:53:21Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 11043,
+   "path": "responses/fr-cb81f634-f2af-48f9-ac98-1c294c481cc0/plan.json",
+   "sha256": "a1e3e523c5d809781f1716a469448179a1976a9861109854d3800bf9dc6930eb"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-cb81f634-f2af-48f9-ac98-1c294c481cc0",
+ "requestSha256": "37c01c1087438733b4efaaf05885317153064b375d360d5868a9a699885e47c2",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 9,
+   "NO_EDIT": 1,
+   "RECHECK": 0,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "aff6f9bb20e20055453cf6546b3906e412ecc7aaaecdffc1f5d65149c722fe61",
+    "id": "lk-8bcfbab4-fb38-44da-a28e-963f1aa4fda3",
+    "pinnedDigest": "aff6f9bb20e20055453cf6546b3906e412ecc7aaaecdffc1f5d65149c722fe61",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261217-lr7-machinery-10: NEEDS_HUMAN"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "NEEDS_HUMAN",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-20500cf00072c010497910b8-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "46e5884f7751afb3cbe227e8bf3830592b07e83d99572a95db0408710bf96253",
+    "id": "lk-8c12d5ce-788e-4af4-8e94-ce5b9eb8783f",
+    "pinnedDigest": "46e5884f7751afb3cbe227e8bf3830592b07e83d99572a95db0408710bf96253",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261217-lr7-machinery-10: NEEDS_HUMAN"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "NEEDS_HUMAN",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-6828a4f772664e8a0ff70cc1-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "91e6cdcc1bf2c2139e8b31185da40cc611e32f9588a9f560f6a967af62bf2d7d",
+    "id": "lk-8c6312ab-355e-40c3-839f-f29e2bed2636",
+    "pinnedDigest": "91e6cdcc1bf2c2139e8b31185da40cc611e32f9588a9f560f6a967af62bf2d7d",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261217-lr7-machinery-10: NEEDS_HUMAN"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "NEEDS_HUMAN",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-e4b515c2e1d73ccec1cdecd5-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "b5f55a1c708bbe63ab2acbbacc17112dc0779bbee2302e796af7017ec632441a",
+    "id": "lk-8ed51bde-3d30-4c86-b14f-a7bded1ab94a",
+    "pinnedDigest": "b5f55a1c708bbe63ab2acbbacc17112dc0779bbee2302e796af7017ec632441a",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261217-lr7-machinery-10: NEEDS_HUMAN"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "NEEDS_HUMAN",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-a069a046a759e2c59da6960f-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "113220e0164a1a82b27f3a4feb07c4c4e1021571b7447ccb9943d0fe698f24e5",
+    "id": "lk-8f061057-abec-4aeb-bc1a-639a04b45b34",
+    "pinnedDigest": "113220e0164a1a82b27f3a4feb07c4c4e1021571b7447ccb9943d0fe698f24e5",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261217-lr7-machinery-10: NEEDS_HUMAN"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "NEEDS_HUMAN",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-3e1bc29659a7c64f4ed4802a-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "ed34b6fed7618a1ba75c5237fc3cae6032d9012774fc6a792c3099dc4c735aa6",
+    "id": "lk-9167ba0e-67cf-4fc6-a0e3-c2d8ab56dbf9",
+    "pinnedDigest": "ed34b6fed7618a1ba75c5237fc3cae6032d9012774fc6a792c3099dc4c735aa6",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261217-lr7-machinery-10: NEEDS_HUMAN"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "NEEDS_HUMAN",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-acf57c39f5f02aeb9f726661-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "6ffd193d9609333c3c54f3a048bfaa280e1e76aba64260aa6515392570bf7a5b",
+    "id": "lk-937fd172-120a-45bf-91d1-3934395e5e38",
+    "pinnedDigest": "6ffd193d9609333c3c54f3a048bfaa280e1e76aba64260aa6515392570bf7a5b",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261217-lr7-machinery-10: NEEDS_HUMAN"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "NEEDS_HUMAN",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-a6224f48ae73e3eba0650c18-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "4671c681ce739e741efd7e84ed6a5690f1fc86568c4f05a53a01ff40d736620b",
+    "id": "lk-9579b526-8b0e-4c6e-99c1-c55e8ef7515f",
+    "pinnedDigest": "4671c681ce739e741efd7e84ed6a5690f1fc86568c4f05a53a01ff40d736620b",
+    "readinessReasons": [],
+    "reason": "current gate met and no review findings or follow-ups",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-0b7004311e3b51f509042be2-FINAL_REVIEW-claude-20261224-lr7-dates-181.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "NO_EDIT"
+   },
+   {
+    "currentDigest": "a8c3bb4e47d9a1a2684e2ae2113c21dd4762543bb154ba17a606ad2a73f3c0f1",
+    "id": "lk-98211f52-efaf-4b9f-ac54-f363b21e6214",
+    "pinnedDigest": "a8c3bb4e47d9a1a2684e2ae2113c21dd4762543bb154ba17a606ad2a73f3c0f1",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261217-lr7-machinery-10: NEEDS_HUMAN"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     },
+     {
+      "disposition": "NEEDS_HUMAN",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-e4b515c2e1d73ccec1cdecd5-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "fa3e37f20f1da2d14285ef5749e01f30c90d0aab384e3697aeb1ff13585652df",
+    "id": "lk-9b1d0831-cd4c-412a-844e-21181b902f62",
+    "pinnedDigest": "fa3e37f20f1da2d14285ef5749e01f30c90d0aab384e3697aeb1ff13585652df",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-20261217-lr7-machinery-10: NEEDS_HUMAN"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "NEEDS_HUMAN",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-6bb751ef4e4875522ac51c7f-INITIAL_REVIEW-chatgpt-20261217-lr7-machinery-10.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-9fc651273e0aa77b07dda5db-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "aff6f9bb20e20055453cf6546b3906e412ecc7aaaecdffc1f5d65149c722fe61",
+      "id": "lk-8bcfbab4-fb38-44da-a28e-963f1aa4fda3"
+     },
+     {
+      "digest": "46e5884f7751afb3cbe227e8bf3830592b07e83d99572a95db0408710bf96253",
+      "id": "lk-8c12d5ce-788e-4af4-8e94-ce5b9eb8783f"
+     },
+     {
+      "digest": "91e6cdcc1bf2c2139e8b31185da40cc611e32f9588a9f560f6a967af62bf2d7d",
+      "id": "lk-8c6312ab-355e-40c3-839f-f29e2bed2636"
+     },
+     {
+      "digest": "b5f55a1c708bbe63ab2acbbacc17112dc0779bbee2302e796af7017ec632441a",
+      "id": "lk-8ed51bde-3d30-4c86-b14f-a7bded1ab94a"
+     },
+     {
+      "digest": "113220e0164a1a82b27f3a4feb07c4c4e1021571b7447ccb9943d0fe698f24e5",
+      "id": "lk-8f061057-abec-4aeb-bc1a-639a04b45b34"
+     },
+     {
+      "digest": "ed34b6fed7618a1ba75c5237fc3cae6032d9012774fc6a792c3099dc4c735aa6",
+      "id": "lk-9167ba0e-67cf-4fc6-a0e3-c2d8ab56dbf9"
+     },
+     {
+      "digest": "6ffd193d9609333c3c54f3a048bfaa280e1e76aba64260aa6515392570bf7a5b",
+      "id": "lk-937fd172-120a-45bf-91d1-3934395e5e38"
+     },
+     {
+      "digest": "a8c3bb4e47d9a1a2684e2ae2113c21dd4762543bb154ba17a606ad2a73f3c0f1",
+      "id": "lk-98211f52-efaf-4b9f-ac54-f363b21e6214"
+     },
+     {
+      "digest": "fa3e37f20f1da2d14285ef5749e01f30c90d0aab384e3697aeb1ff13585652df",
+      "id": "lk-9b1d0831-cd4c-412a-844e-21181b902f62"
+     }
+    ],
+    "packageId": "lp-f6e129a1f2685e2606456883",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-9fc651273e0aa77b07dda5db"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
