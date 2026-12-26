@@ -1,0 +1,110 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T03:59:47Z",
+  "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+  "requestCommit": "f46bb966d9ce0139b8d6af01fe482aae404dcb12",
+  "resourceUsage": {
+   "processCpuNanoseconds": 203399856,
+   "processPeakRssBytes": 1027600384,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 203399433,
+   "waitedChildCpuNanoseconds": 3622000,
+   "waitedChildPeakRssBytes": 1027600384
+  },
+  "runAttempt": "1",
+  "runId": "51893540163",
+  "startedAt": "2026-12-26T03:59:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-c90d3088-8f2b-4c81-8bf4-48fea554c988",
+ "requestSha256": "600a77f16fb0ebf5f7fd81327348039b4f6e4ee2de38b0ada995569f14098b7a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "29d2417d8e7ce09aa1040cfad9abe6a1549ab9f1db62f35f70506cb9f542668e",
+   "digestVersion": "2",
+   "executorCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "mainCommit": "3800156975222248b2c45883df94f896a78701b7",
+   "propositionDigests": {
+    "lk-e5a094e3-91fe-4a62-93a4-846724783c13": "720248389f451055a84a71a889fccad40692eeba9a07306cae4cbc6c095384a2"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "9dcd32a6064ac3dc318a377967e84ca763202e5d84d9de88b4eb443fea7ecb90",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "eeb34b8f42066b3df49d34abccd7e247382b4dc9d87979c270e5dd8f568c4c08",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest eeb34b8f4206; this record has 720248389f45",
+      "propositionId": "lk-e5a094e3-91fe-4a62-93a4-846724783c13",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "720248389f451055a84a71a889fccad40692eeba9a07306cae4cbc6c095384a2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-408546f03c1f8cc302c87c54",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-408546f03c1f8cc302c87c54",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-da66ec27b48244ef0bde6917",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e76976572aeebbd8240d5fb6",
+      "sourceId": "flemish-traffic-regulation-start-date-decree-2026-06-26",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e5a094e3-91fe-4a62-93a4-846724783c13",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
