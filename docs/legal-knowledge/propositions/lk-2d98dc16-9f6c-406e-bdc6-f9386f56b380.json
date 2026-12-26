@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-2d98dc16-9f6c-406e-bdc6-f9386f56b380",
   "kind": "reference",
-  "title": "Synergrid G6/02 (04/2005), § 6.4: anyone who finds a non-conformity or leak and is supposed to know the dangers, such as a gas installer or inspection body, is expected to report it to the network operator and, if there is immediate danger, to make the situation safe and inform the network operator and the end user at once",
+  "title": "Synergrid G6/02 (04/2005), § 6.4: a person not acting for the network operator who finds a non-conformity or leak and knows the dangers, such as a gas installer or inspection body, is expected (Dutch edition) or has the duty (French edition) to report it to the network operator and, if there is immediate danger, to make the installation safe and inform the network operator at once; the Dutch edition also names the end user",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -25,36 +25,67 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Indien de inbreuk onmiddellijk gevaar inhoudt, wordt verwacht dat hij de nodige schikkingen neemt om de\ntoestand veilig te stellen en dat hij de distributienetbeheerder en de eindafnemer hiervan onmiddellijk op de\nhoogte stelt."
+    },
+    {
+      "id": "e9",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005-fr",
+      "sourceSha256": "8eaa76e5382ba08eb6bd0313f96add6c8393dadac6492528a8c248766091d20f",
+      "passageId": "p-626a684e32273016ac7bf252",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toute personne qui constate une non-conformité ou une non-étanchéité et qui est informée des dangers\npossibles qui y sont liés – p. ex. un installateur gaz naturel, un organisme de contrôle – a comme devoir de\nsignaler cette infraction au GRD."
+    },
+    {
+      "id": "e10",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005-fr",
+      "sourceSha256": "8eaa76e5382ba08eb6bd0313f96add6c8393dadac6492528a8c248766091d20f",
+      "passageId": "p-626a684e32273016ac7bf252",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si l'infraction présente un danger immédiat, il doit prendre les dispositions nécessaires pour mettre l'installation\nen sécurité et informer immédiatement le GRD."
+    },
+    {
+      "id": "e11",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca",
+      "passageId": "p-f6d81896e12bf4d8bfea7f8a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "6.4 Bijzondere richtlijnen indien de inbreuk vastgesteld wordt door een persoon die niet\nhandelt in opdracht van de DNB"
     }
   ],
   "actor": {
-    "text": "Anyone who finds a non-conformity or leak and is supposed to know the possible dangers, for example a gas installer or an inspection body.",
-    "evidenceIds": ["e7"]
+    "text": "Anyone who does not act for the network operator, finds a non-conformity or leak and is supposed to know the possible dangers, for example a gas installer or an inspection body.",
+    "evidenceIds": ["e11", "e7", "e9"]
   },
   "action": {
-    "text": "Is expected to report the breach to the distribution network operator.",
-    "evidenceIds": ["e7"]
+    "text": "Is expected (Dutch edition) or has the duty (French edition) to report the breach to the distribution network operator.",
+    "evidenceIds": ["e7", "e9"]
   },
   "conditions": [
     {
-      "text": "Immediate danger: the finder is also expected to make the situation safe.",
-      "evidenceIds": ["e8"]
+      "text": "Immediate danger: the finder is expected (Dutch) or must (French) also make the installation safe.",
+      "evidenceIds": ["e8", "e10"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Immediate danger: the finder is expected to inform the network operator and the end user at once.",
-      "evidenceIds": ["e8"]
+      "text": "Immediate danger: the network operator is informed at once; the Dutch edition adds the end user.",
+      "evidenceIds": ["e8", "e10"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Source: Synergrid technical prescription G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the end user's gas installation (Dutch PDF, archived SHA-256 b1ec24da…; Poppler text extraction). This is a technical standard of the federation of network operators applied by distribution system operators (DNB), not binding law per se; it says it sets the procedure 'in the framework of' art. 48 of the Royal Decree of 28 June 1971 and lists the regulator's gas distribution technical regulation only as a reference 'where applicable'; neither text was read here, so what they themselves require was not checked.",
     "Currency not verified: version 04/2005 may have been replaced or supplemented by a later Synergrid edition, by regional gas technical regulations or by the DSOs' own procedures; whether it still applies on 9 December 2026 was not checked.",
-    "Section 6.4 is phrased as an expectation ('wordt verwacht'), not as a legal duty; whether a regional rule imposes a reporting duty on installers was not verified. The non-limitative list of typical breaches (ventilation, piping, stop tap, flue) in § 6.3 and the level 1 piping measures were read and not claimed in detail. Passages p-e3613b00fa08e0194093fc2d, p-58af830fe038bdae778e2a8a and p-f6d81896e12bf4d8bfea7f8a are context passages after the assigned p-eed5f410eeda9f7a93bbccbd.",
+    "The two editions of the same version 04/2005 differ: the Dutch text says 'wordt verwacht' (is expected), the French text 'a comme devoir' and 'doit' (has the duty, must), and only the Dutch text names the end user among those to inform. The difference is not reconciled here. Neither edition is law; whether a regional rule imposes a reporting duty on installers was not verified. The non-limitative list of typical breaches (ventilation, piping, stop tap, flue) in § 6.3 and the level 1 piping measures were read and not claimed in detail. Passages p-e3613b00fa08e0194093fc2d, p-58af830fe038bdae778e2a8a and p-f6d81896e12bf4d8bfea7f8a are context passages after the assigned p-eed5f410eeda9f7a93bbccbd.",
     "The document rests on art. 48 of the royal decree of 28 June 1971. In Flanders that decree is repealed by art. 77 of the Flemish Government decree of 29 May 2026 (in force 26 July 2026 per the Justel header); art. 72 of the new decree holds the tightness check at meter opening and the conformity certificate there.",
     "Split on 26 December 2026 from lk-8048af7e-84a6-422e-a985-5b58118d15f9; this record states only the expectation towards a knowledgeable finder (§ 6.4).",
+    "LR5 improvement 2026-12-26: the French edition read and its different wording stated.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": null,
