@@ -1,0 +1,167 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-26T11:58:46Z",
+  "executorCommit": "a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+  "requestCommit": "ae8e0f15d23152eafb2f5b696d8f103e65503ee1",
+  "resourceUsage": {
+   "processCpuNanoseconds": 210420114,
+   "processPeakRssBytes": 101699584,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 210420450,
+   "waitedChildCpuNanoseconds": 30383798000,
+   "waitedChildPeakRssBytes": 1021542400
+  },
+  "runAttempt": "1",
+  "runId": "51944180135",
+  "startedAt": "2026-12-26T11:58:14Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 10121,
+   "path": "responses/fr-05a76032-846e-418d-b1bc-3406db64c4ff/context/lk-dc894aec-2edb-4560-9fa0-481b6cec7e11.md",
+   "sha256": "f2ea30c9e4db3beaf5ba70da53e2b8c2cc32f1ec0f5680e194b5e0918df032ab"
+  },
+  {
+   "bytes": 10121,
+   "path": "responses/fr-05a76032-846e-418d-b1bc-3406db64c4ff/context/lk-ddb579d9-c248-4d57-9399-e4db9e6445ef.md",
+   "sha256": "7a1e01865ac4724c242f294bf026873e4e13edc75c4c76ff71097f7a79d78cc6"
+  },
+  {
+   "bytes": 14654,
+   "path": "responses/fr-05a76032-846e-418d-b1bc-3406db64c4ff/context/shared.md",
+   "sha256": "a8019d9ae27a44a40aeecd1b3ac09378d19a12bf2bbaa6fd7b8bce69a99c7ae4"
+  },
+  {
+   "bytes": 2658,
+   "path": "responses/fr-05a76032-846e-418d-b1bc-3406db64c4ff/passages/p-0074ca14a0f1fada6ebdc238.txt",
+   "sha256": "39f206f4eddf9029fdae5559ca0078c814df15457cafd23ec0a2170c85ab891d"
+  },
+  {
+   "bytes": 2951,
+   "path": "responses/fr-05a76032-846e-418d-b1bc-3406db64c4ff/passages/p-326ac67e985281f9b39e2c44.txt",
+   "sha256": "f8f21a7085683fc7ca6ac8ffed154e6852b3d066b995758612b3c81c05a707b2"
+  },
+  {
+   "bytes": 2658,
+   "path": "responses/fr-05a76032-846e-418d-b1bc-3406db64c4ff/passages/p-b1289343d104e4149bda02b2.txt",
+   "sha256": "3c67642ece3ded32f6baff66a0795e3c676afbe582deca4b06d380ee2e70cee0"
+  },
+  {
+   "bytes": 2817,
+   "path": "responses/fr-05a76032-846e-418d-b1bc-3406db64c4ff/passages/p-bee87e466dc14756a786af95.txt",
+   "sha256": "17d72f255310c8c51110e939664d8f6b09e0a9e17e7b25e7bd5b01a2805acfc9"
+  },
+  {
+   "bytes": 1926,
+   "path": "responses/fr-05a76032-846e-418d-b1bc-3406db64c4ff/review-bundle-index.json",
+   "sha256": "ac904ca4f45b6f61a03b8e454234c7e239bf52edb535f03c008f2fc6af7dc74a"
+  },
+  {
+   "bytes": 18774,
+   "path": "responses/fr-05a76032-846e-418d-b1bc-3406db64c4ff/review-bundle.md",
+   "sha256": "f8b134e1580349531ac2da705128c2554507565988aeca4eabce770bb57a72f3"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-05a76032-846e-418d-b1bc-3406db64c4ff",
+ "requestSha256": "d4f18296998f92047b4206b608157f8b6cd3f030d4996e34c704df6e922142d7",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 14.5
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 9.6
+   }
+  ],
+  "knownReviewExposure": [],
+  "members": [
+   {
+    "digest": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+    "id": "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11"
+   },
+   {
+    "digest": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+    "id": "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef"
+   }
+  ],
+  "note": "review and secondOpinions are hidden; digest-bearing text remains intact. No detected exposure does not prove blindness; attest truthfully.",
+  "preparation": {
+   "baseCommit": "a0da36416bfb73222e75aa98fa4c8992e8dac74b",
+   "blindnessVerified": false,
+   "candidatePassageCount": 4,
+   "context": {
+    "bundles": [
+     {
+      "bytes": 10121,
+      "digest": "da44df8d1d9de5a4c53e310e315d4d32766d3033ba4a16bdb437800704c754bd",
+      "file": "context/lk-dc894aec-2edb-4560-9fa0-481b6cec7e11.md",
+      "id": "lk-dc894aec-2edb-4560-9fa0-481b6cec7e11"
+     },
+     {
+      "bytes": 10121,
+      "digest": "2f6693c99c9504d4311bfc112e9c06db4bd7eb19900b06b540b4ade7e4c6a02e",
+      "file": "context/lk-ddb579d9-c248-4d57-9399-e4db9e6445ef.md",
+      "id": "lk-ddb579d9-c248-4d57-9399-e4db9e6445ef"
+     }
+    ],
+    "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty section never proves that no exception, amendment or derogation exists",
+    "sharedContext": {
+     "bytes": 14654,
+     "bytesSaved": 5588,
+     "duplicateExcerpts": 4,
+     "file": "context/shared.md",
+     "originalBytes": 20242
+    }
+   },
+   "contextBytes": 34896,
+   "contextLocatorCountsByPriority": {
+    "directContext": 0,
+    "inbound": 0,
+    "other": 2,
+    "target": 2
+   },
+   "contextTextGapDetected": false,
+   "indexedBundlePassageCount": 4,
+   "knownReviewExposure": [],
+   "legalApproval": false,
+   "missingPassageIds": [],
+   "omittedContextLocatorCountsByPriority": {
+    "directContext": 0,
+    "inbound": 0,
+    "other": 0,
+    "target": 0
+   },
+   "omittedPassageIds": [],
+   "packageId": "lp-a4f4daa9b3207d77c292d572",
+   "prefetchBudgetLimited": false,
+   "prefetchedBytes": 11084,
+   "prefetchedPassageIds": [
+    "p-0074ca14a0f1fada6ebdc238",
+    "p-bee87e466dc14756a786af95",
+    "p-326ac67e985281f9b39e2c44",
+    "p-b1289343d104e4149bda02b2"
+   ],
+   "sameArticleCandidateIds": [],
+   "states": [
+    "READY_FOR_REVIEW"
+   ],
+   "temporalApplicabilityVerified": false,
+   "temporalCuePassageIds": []
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-a",
+ "status": "OK"
+}
