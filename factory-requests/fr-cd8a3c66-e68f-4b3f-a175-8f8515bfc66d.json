@@ -1,0 +1,804 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-cd8a3c66-e68f-4b3f-a175-8f8515bfc66d",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3272,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-5fcf2ca5df1bffbbd371dbd3",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+      "startedAt": "2026-12-26T07:15:32Z",
+      "completedAt": "2026-12-26T07:20:05Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-directive-2006-42",
+          "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-496dd14b-c212-4673-bf55-097430b2bf25",
+        "lk-7b9d1e4c-e8d2-4c71-9a3b-f1e7a9c20006",
+        "lk-a1c9b7e4-e8d2-4c71-9a3b-f1e7a9c20009",
+        "lk-b186acee-3c83-4a14-9cee-704d07be2b28",
+        "lk-b7f2e8a1-e8d2-4c71-9a3b-f1e7a9c2000a",
+        "lk-c6c171d3-4f4a-4748-bb6d-32369566c409",
+        "lk-d1b3c7e9-e5a1-4bd7-9c32-a9c7d1b20007",
+        "lk-e34af287-c91e-49db-8572-e6e8d1b72bc8",
+        "lk-e6d123af-b0a2-42de-9a65-c52e7c89d51b",
+        "lk-ea91b3c7-e5a1-4bd7-9c32-a9c7d1b20006",
+        "lk-ec121e96-ec45-4df8-92c7-aa9e2ca53801"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-496dd14b-c212-4673-bf55-097430b2bf25",
+          "inputSha256": "feaec94543ac8e6f25ee5c61b5f3add35d21d4f6184979b2ebbed3c4b6ecb4c8",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027.",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Article 13(1) (p-c916cc9bf09ef413d5277737) places the duty to draw up the declaration of incorporation on the manufacturer or its authorised representative; the actor names only the manufacturer.",
+              "proposedCorrection": "Actor: manufacturer of partly completed machinery or its authorised representative, when drawing up the declaration of incorporation (Annex II, part 1, B, point 5).",
+              "resolution": "OPEN",
+              "rootCause": "OVERGENERALISED",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-241683d68744746965522f25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4d4234b5a2521172750695ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-682550577e12b75390a5819a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c916cc9bf09ef413d5277737",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Directive art. 13: manufacturer or authorised representative of partly completed machinery"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read"
+          ],
+          "notes": "Quote verified verbatim in Annex II, part 1, B, point 5. No duplicate found in propositions/."
+        },
+        {
+          "propositionId": "lk-7b9d1e4c-e8d2-4c71-9a3b-f1e7a9c20006",
+          "inputSha256": "4570e6ccfa8ded97c78ae1c93fcb6841fbb2c5ba0bce002459ad40abc94d17a3",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027. The archived Regulation contains its own, different objection period (two months, art. 47(6) as amended by Regulation 2026/1744).",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/kind",
+              "explanation": "The record is a procedural rule on the entry into force of delegated acts under Article 21a(6), not a definition; kind \"definition\" misclassifies it. It creates no duty for a construction company.",
+              "proposedCorrection": "Change kind to a procedural/condition kind (for example \"condition\") and state in the limitations that it has no direct construction-company relevance.",
+              "resolution": "OPEN",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-925b58c9a4f5ec55f4490f7b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-61f2a2abc637af9fc2439721",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5285050b25db7f94cdeaee0d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read"
+          ],
+          "notes": "Quotes verified verbatim in Article 21a(6) (inserted by Regulation 2019/1243). The CPR and driving-time objection-period records are other instruments, not duplicates."
+        },
+        {
+          "propositionId": "lk-a1c9b7e4-e8d2-4c71-9a3b-f1e7a9c20009",
+          "inputSha256": "36c6c6edccda4121939af2d915a6ca453c0d33e12c274371df590e22c1864aee",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027.",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "Article 21b (p-5285050b25db7f94cdeaee0d) limits the national transposition of Articles 21c-21g to machinery in an Article 28 Regulation (EU) 2024/2747 implementing act, designated crisis-relevant, during an activated internal market emergency mode; these prerequisites are only hinted at in the limitations.",
+              "proposedCorrection": "Add a condition citing Article 21b(1)-(3) and keep activation and Belgian transposition as UNKNOWN.",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "The same derogation is recorded as an exception inside lk-6ad58e63-c959-46b1-b29d-82b11158daa9 (Article 5(1)(f) CE marking duty). This is not a true duplicate (standalone prohibition versus an exception within the CE-marking duty) but the records are not linked.",
+              "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-6ad58e63-c959-46b1-b29d-82b11158daa9 with its digest, or explain why none is needed.",
+              "resolution": "OPEN",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-81ea19ccfca3ef74e62f5196",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e4a803bdc0a3ba67567fef3e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee33387469d7f72d6af84ebe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5285050b25db7f94cdeaee0d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Directive art. 21b: emergency rules apply only with an Article 28 Regulation 2024/2747 implementing act, crisis-relevant designation and an active emergency mode"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read",
+            "Directive (EU) 2024/2749 (amending act M6, transposition and application dates) and Regulation (EU) 2024/2747: not archived, not read"
+          ],
+          "notes": "Quote verified verbatim in Article 21d(7). lk-6ad58e63-c959-46b1-b29d-82b11158daa9 holds the same derogation only as an exception; not treated as a true duplicate."
+        },
+        {
+          "propositionId": "lk-b186acee-3c83-4a14-9cee-704d07be2b28",
+          "inputSha256": "dbcba515fa6412e13210ef285f68a93fb2fcbbc4469d83a2ca1a348f0aa358ce",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027.",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Annex VII, part B, is the documentation that the manufacturer or its authorised representative must ensure is drawn up (Article 13(1)(a), p-c916cc9bf09ef413d5277737); the testing sentence itself names the manufacturer, so the actor is acceptable, but the record does not say that the duty sits in the relevant technical documentation for partly completed machinery (Annex VII B) rather than the machinery technical file (Annex VII A, p-165a0960e5787b5dfc9dbb52, which has a parallel sentence).",
+              "proposedCorrection": "Name Annex VII, part B, in the action and distinguish the parallel Annex VII, part A, duty for complete machinery.",
+              "resolution": "OPEN",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-165a0960e5787b5dfc9dbb52",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d072b41dd7eb81ac3a8e47cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab43fd43555fe8f7b0e3a9bf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c916cc9bf09ef413d5277737",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Directive art. 13: manufacturer or authorised representative of partly completed machinery"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read"
+          ],
+          "notes": "Quote verified verbatim in Annex VII, part B. No duplicate found."
+        },
+        {
+          "propositionId": "lk-b7f2e8a1-e8d2-4c71-9a3b-f1e7a9c2000a",
+          "inputSha256": "18c1d29339f1c011ec3227afb4f67ddaab155b6abd8e2f65e445e0b50e3a4336",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027.",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The condition \"Separate paragraph 6 preservation for machinery already placed on market or put into service\" cites e1 and e2, which do not contain Article 21e(6). Paragraph 6 is a material exception to e2: machinery placed on the market or put into service that complies keeps the presumption after the emergency mode ends unless there are sufficient reasons to believe it presents a risk.",
+              "proposedCorrection": "Quote Article 21e(6) as new evidence and restate it as an exception to the end of the presumption, including the risk proviso; keep Article 21b prerequisites as conditions.",
+              "resolution": "OPEN",
+              "rootCause": "EXTRACTION",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e4a803bdc0a3ba67567fef3e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee33387469d7f72d6af84ebe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c0f1c0b18d7e0fccc0a93353",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5285050b25db7f94cdeaee0d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Directive art. 21b: emergency rules apply only with an Article 28 Regulation 2024/2747 implementing act, crisis-relevant designation and an active emergency mode"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read",
+            "Directive (EU) 2024/2749 (amending act M6, transposition and application dates) and Regulation (EU) 2024/2747: not archived, not read"
+          ],
+          "notes": "Quotes verified verbatim in Article 21e(5). No duplicate found."
+        },
+        {
+          "propositionId": "lk-c6c171d3-4f4a-4748-bb6d-32369566c409",
+          "inputSha256": "b3e3ee88786d1c0704c5d1e0bd51fc0d5eaac1ac1a48931c537fbb6636cd6416",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027. This matters in particular here: the 15-year retention runs far beyond 20 January 2027, and Regulation art. 52(2) keeps EC type-examination certificates valid until they expire, but the archived texts do not say expressly whether the Annex IX retention duty survives the repeal; that must be stated as UNKNOWN rather than left implicit.",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "explanation": "Annex IX point 9.3 (same passage p-6e01967bb1a7c01ea9cb11ff) repeats the 15-year retention after the five-yearly validity review; the record could cite it for completeness.",
+              "proposedCorrection": "Optionally cite the Annex IX point 9.3 sentence as supporting evidence.",
+              "resolution": "OPEN",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ab43fd43555fe8f7b0e3a9bf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e01967bb1a7c01ea9cb11ff",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-02d6bc769327c8c4a8ac2767",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read"
+          ],
+          "notes": "Quote verified verbatim in Annex IX point 4. No duplicate found (\"gedurende 15 jaar\" appears only here)."
+        },
+        {
+          "propositionId": "lk-d1b3c7e9-e5a1-4bd7-9c32-a9c7d1b20007",
+          "inputSha256": "dc9fa15056ada9c3867c8c4c9acf4e0251409e2d69866c7364e0e7ec0de52147",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027.",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "Article 18(1) obliges Member States to ensure that the parties and persons involved are bound to confidentiality; the action states the confidentiality duty as directly binding. The persons' duty arises from national law, whose Belgian wording is not archived.",
+              "proposedCorrection": "State the action as: Member States ensure that all parties and persons involved in applying the Directive are bound to confidentiality ...; keep the Belgian implementing wording UNKNOWN.",
+              "resolution": "OPEN",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-375855448035a9765232865d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7fe620f9391f7db728309a22",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-64850fc8a99dccfefedcfcde",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read"
+          ],
+          "notes": "Quotes verified verbatim in Article 18(1)-(2). Other confidentiality records concern different instruments; no duplicate."
+        },
+        {
+          "propositionId": "lk-e34af287-c91e-49db-8572-e6e8d1b72bc8",
+          "inputSha256": "fb4964cca802d83c4a3f12da7d70ed20af216facc91323f3f1c4bdd0d89d1436",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027.",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-59600590ae86543e3ea22cbb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a27051d422b400d1e9eb18f8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bffae9e99e94336ffb6b10ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e3a40ed350dc690956c1f770",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Directive art. 5: duties of the manufacturer or authorised representative"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read"
+          ],
+          "notes": "Quotes verified verbatim in Annex I points 3 and 3.3.1. Actor is consistent with Article 5(1)(a). No duplicate found."
+        },
+        {
+          "propositionId": "lk-e6d123af-b0a2-42de-9a65-c52e7c89d51b",
+          "inputSha256": "10f4acc64b888a6cee04355727a16408d0c9ee6768190ff88907a77d02381b16",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027.",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Article 5(1)(e) (p-a0b6022b364b868c51102e32) places the duty to draw up the EC declaration of conformity on the manufacturer or its authorised representative; the actor names only the manufacturer.",
+              "proposedCorrection": "Actor: manufacturer or authorised representative drawing up the EC declaration of conformity (Annex II, part 1, A, point 2).",
+              "resolution": "OPEN",
+              "rootCause": "OVERGENERALISED",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-70d911b07c1b2c4e88260444",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-241683d68744746965522f25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4d4234b5a2521172750695ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Directive art. 5: duties of the manufacturer or authorised representative"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read"
+          ],
+          "notes": "Quote verified verbatim in Annex II, part 1, A, point 2. The parallel point 2 for declarations of incorporation is a separate rule. No duplicate found."
+        },
+        {
+          "propositionId": "lk-ea91b3c7-e5a1-4bd7-9c32-a9c7d1b20006",
+          "inputSha256": "511b08cd9667cbd9244747f8766613d0d4f7aeacc2190561fb695dd8869f955c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027. After repeal, notified-body duties follow Regulation (EU) 2023/1230 (not linked here), while existing certificates remain valid until expiry (art. 52(2)).",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c916cc9bf09ef413d5277737",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b74e077bb31d691715595e41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ae7cf83d1d3ed6af6cb6683",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read"
+          ],
+          "notes": "Quote verified verbatim in Article 14(6), first sentence; the follow-up notification duty is a separate rule. No duplicate found."
+        },
+        {
+          "propositionId": "lk-ec121e96-ec45-4df8-92c7-aa9e2ca53801",
+          "inputSha256": "807ceefcdc3167e25842dafae45b4582d6dc9ddd7c122dc64176858d8f38a16c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The record states a Directive 2006/42/EC rule as current without its end of application. The archived Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (art. 51(2), p-26ead602469a1923ba8f064a) and applies from that day (art. 54, p-a06daab11490f2b92f419673); art. 52 (p-bd60525390b43d8906f5cfe8) keeps only market availability of products placed on the market before that date and the validity of existing EC type-examination certificates and approval decisions. The generic limitation 'check ... transition' leaves an archived, fixed repeal date unstated, so the record would read as a current obligation after 19 January 2027.",
+              "proposedCorrection": "Add a timing claim with evidence from Regulation (EU) 2023/1230 arts. 51(2), 52 and 54: the rule applies up to and including 19 January 2027; from 20 January 2027 the Directive is repealed and references to it are read as references to the Regulation (Annex XII correlation table). Mark the title 'until 19 January 2027' and, where a corresponding Regulation rule exists, name it or state that it is not yet linked.",
+              "rootCause": "STALE_VERSION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Article 13(1)(b) (p-c916cc9bf09ef413d5277737) requires the manufacturer or its authorised representative to ensure the assembly instructions are drawn up; the actor names only the manufacturer and the action does not say that the content is that of the assembly instructions (Annex VI).",
+              "proposedCorrection": "Actor: manufacturer of partly completed machinery or its authorised representative; action: the assembly instructions (Annex VI) must describe the conditions ...",
+              "resolution": "OPEN",
+              "rootCause": "OVERGENERALISED",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8d72dc514ad8421b5ebc8f12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-755e353b8734af93a09a6378",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cbc1b5ad6526b973ee4cc019",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c916cc9bf09ef413d5277737",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Directive art. 13: manufacturer or authorised representative of partly completed machinery"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 51(2): Directive 2006/42/EC repealed with effect from 20 January 2027"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 52: transitional provisions"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation (EU) 2023/1230 art. 54: application from 20 January 2027"
+            }
+          ],
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC (royal decree of 12 August 2008 on machinery, as amended): not archived, not read"
+          ],
+          "notes": "Quote verified verbatim in Annex VI. lk-6a2f147d-a39d-4c72-9b56-8e21d4f9a015 covers the Article 13 duty to draw up the instructions, not their content; not a duplicate."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 15.4
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 10.0
+        }
+      ],
+      "notes": "Blind final review: only the prepared bundle record text, the archived Directive and Regulation texts and other propositions' record text (not their review fields) were read. No item is a PASS, so no attestation is carried; had one been given it would be blind true (no earlier review conclusion and no reference to this session appear in the records' own text)."
+    }
+  },
+  "baseCommit": "87711119d5b3e6f78cd2331af0c441a4a5d1b7d1",
+  "createdAt": "2026-12-26T07:20:16Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
